@@ -1,0 +1,21 @@
+Alte URL;Neue URL (Vorschlag);Neuer Inhaltstyp;Weiterleitung;Bemerkung
+https://www.wir-mittendrin.de/;/;Seite (statische Startseite, Seitenaufbau);keine;Slug unverändert
+https://www.wir-mittendrin.de/anna-roles-haus/;/anna-roles-haus/;Seite;keine;Slug unverändert
+https://www.wir-mittendrin.de/ueber-uns/;/ueber-uns/;Seite + Personen-Modul (Gruppe Vorstand);keine;Vorstandsliste als vw_person
+https://www.wir-mittendrin.de/foerderprojekte/;/foerderprojekte/;Projektübersicht (vw_project-Archiv oder Seite mit Projektliste – Entscheidung Phase 6);keine;Archiv-Slug muss konfigurierbar sein (Kollision Seite/Archiv vermeiden)
+(Abschnitt auf /foerderprojekte/) Unser Snoezelraum;/foerderprojekte/snoezelraum/;Projekt (vw_project);neu (Anker #c… optional);bisher nur Abschnitt
+(Abschnitt auf /foerderprojekte/) Unsere Hühner;/foerderprojekte/huehner/;Projekt (vw_project);neu;bisher nur Abschnitt
+(Abschnitt auf /foerderprojekte/) Fußgruppe im Wahner Karnevalszug;/foerderprojekte/karnevals-fussgruppe/;Projekt (vw_project);neu;bisher nur Abschnitt
+https://www.wir-mittendrin.de/freunde-foerderer/;/freunde-foerderer/;Seite + Partner-Modul;keine;Unterstützerliste als vw_partner oder Pattern „Dankesliste“
+https://www.wir-mittendrin.de/spenden/;/spenden/;Seite (Spendenbox-Block);keine;Bankdaten in Vereinsdaten
+https://www.wir-mittendrin.de/kontakt/;/kontakt/;Seite (Formular-Block, Downloads);keine;Formular neu (bisher ohne Felder)
+—;/mitglied-werden/;Seite (Mitgliedschaft, Download Antrag, Anfrageformular);neu;Vorschlag; Inhalte vom Verein
+https://www.wir-mittendrin.de/impressum/;/impressum/;Seite (Rechtstext);keine;Inhalt vom Verein prüfen lassen (TMG→DDG)
+https://www.wir-mittendrin.de/datenschutz/;/datenschutz/;Seite (Datenschutzseite in WP-Einstellungen);keine;Inhalt neu erstellen lassen (neue Technik/Dienste)
+https://www.wir-mittendrin.de/sitemap/;/sitemap/;Seite mit Core-Block „Seitenliste“;keine;alternativ 301 auf / (Entscheidung Verein)
+https://www.wir-mittendrin.de/sitemap.xml;/wp-sitemap.xml;XML-Sitemap (Core oder SEO-Plugin);301;bei SEO-Plugin dessen Sitemap-URL
+https://www.wir-mittendrin.de/index.php;/;–;301 (nur falls mit Parametern aufgerufen);WordPress nutzt index.php selbst – nur TYPO3-Parameter-URLs umleiten
+https://www.wir-mittendrin.de/fileadmin/user_upload/Mitgliedsantrag/Mietgliedsantrag_neu_03.11.2025_mit_Eintragsfeldern_11.05.pdf;/wp-content/uploads/…/mitgliedsantrag.pdf;Medium (PDF);301;Dateiname korrigieren
+https://www.wir-mittendrin.de/fileadmin/user_upload/Einverstaendniserklaerung_zu_Fotoaufnahmen.pdf;/wp-content/uploads/…/einverstaendniserklaerung-fotoaufnahmen.pdf;Medium (PDF);301;
+https://www.wir-mittendrin.de/fileadmin/wirmittendrin/logo.svg;/wp-content/uploads/…/logo-wir-mittendrin.svg;Medium (SVG);301;Logo-Download für Spender (Spendenseite); SVG-Upload in WP absichern
+https://www.wir-mittendrin.de/fileadmin/*;(Mediathek);Medien;301 (Muster) oder 410;nur für extern verlinkte Dateien sinnvoll; Prüfung über Server-Logs/Search Console des Vereins

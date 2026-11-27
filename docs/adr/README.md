@@ -1,0 +1,97 @@
+# Architekturentscheidungen (ADRs)
+
+Stand: 27.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bis ADR-020) und Abschnitt 28 (Qualitätspunkte Q1–Q6 aus Freigabe 2, aufgenommen in ADR-005, ADR-020 sowie ADR-021 bis ADR-023).
+
+## Index
+
+| Nr. | Titel | Status | Datei |
+|---|---|---|---|
+| ADR-001 | Trennung von Theme und Plugin | bestätigt | [ADR-001-trennung-theme-plugin.md](ADR-001-trennung-theme-plugin.md) |
+| ADR-002 | Kompatibilität (WordPress-, PHP- und Browser-Mindestversionen) | vorgeschlagen – Verifikation Phase 1b läuft | [ADR-002-kompatibilitaet.md](ADR-002-kompatibilitaet.md) |
+| ADR-003 | Repository-Struktur als Monorepo | vorgeschlagen | [ADR-003-repo-struktur-monorepo.md](ADR-003-repo-struktur-monorepo.md) |
+| ADR-004 | Vertrieb über GitHub Releases mit eigenem Update-Kanal | entschieden | [ADR-004-vertrieb-github-releases.md](ADR-004-vertrieb-github-releases.md) |
+| ADR-005 | Designwechsel mit Snapshots, Global-Styles-Revisionen, Entwurfsebene und sicherer Vorschau (inkl. Q1) | Spike in Phase 2 ausstehend | [ADR-005-designwechsel-snapshots-entwurfsebene.md](ADR-005-designwechsel-snapshots-entwurfsebene.md) |
+| ADR-006 | Eigene Formularlösung im Plugin, keine Datei-Uploads in 1.0 | entschieden | [ADR-006-formulare-eigene-loesung.md](ADR-006-formulare-eigene-loesung.md) |
+| ADR-007 | Veranstaltungen als Inhaltstyp mit eigener Termin-Tabelle | vorgeschlagen | [ADR-007-termine-termin-tabelle.md](ADR-007-termine-termin-tabelle.md) |
+| ADR-008 | Frontend-JavaScript auf Basis der Interactivity API | vorgeschlagen | [ADR-008-frontend-js-interactivity-api.md](ADR-008-frontend-js-interactivity-api.md) |
+| ADR-009 | Englische Quellstrings mit deutscher Übersetzung in Du-Form | bestätigt | [ADR-009-sprache-uebersetzung.md](ADR-009-sprache-uebersetzung.md) |
+| ADR-010 | Schriften lokal eingebunden, OFL-lizenziert | vorgeschlagen | [ADR-010-schriften-lokal-ofl.md](ADR-010-schriften-lokal-ofl.md) |
+| ADR-011 | Demomedien nur CC0 oder selbst erstellt | vorgeschlagen | [ADR-011-demomedien-cc0.md](ADR-011-demomedien-cc0.md) |
+| ADR-012 | Lizenzierung (GPL-2.0-or-later) und Lizenzregister | bestätigt (vorläufig) | [ADR-012-lizenz.md](ADR-012-lizenz.md) |
+| ADR-013 | Mechanik des Einsteigermodus | Spike in Phase 2 ausstehend | [ADR-013-einsteigermodus-mechanik.md](ADR-013-einsteigermodus-mechanik.md) |
+| ADR-014 | SEO-Basis nur ohne erkanntes SEO-Plugin | vorgeschlagen | [ADR-014-seo-basis.md](ADR-014-seo-basis.md) |
+| ADR-015 | Unterstützte Integrationen mit anderen Plugins | vorgeschlagen | [ADR-015-unterstuetzte-integrationen.md](ADR-015-unterstuetzte-integrationen.md) |
+| ADR-016 | Vereinfachte Seitenabschnittsverwaltung „Seitenaufbau“ | Spike in Phase 2 ausstehend (Prototyp A/B) | [ADR-016-seitenaufbau-panel.md](ADR-016-seitenaufbau-panel.md) |
+| ADR-017 | Schlüsselverwaltung für Formulardaten (Umschlagverschlüsselung, `wp_salt` verworfen) | vorgeschlagen | [ADR-017-schluesselverwaltung-formulardaten.md](ADR-017-schluesselverwaltung-formulardaten.md) |
+| ADR-018 | Updates mit Ed25519-signierten Manifesten und Paketen | vorgeschlagen; Spike in Phase 2 ausstehend (Signaturprüfung) | [ADR-018-updates-signierte-manifeste.md](ADR-018-updates-signierte-manifeste.md) |
+| ADR-019 | Vererbung globaler und individueller Gestaltung | vorgeschlagen | [ADR-019-vererbung-gestaltung.md](ADR-019-vererbung-gestaltung.md) |
+| ADR-020 | Informationsarchitektur der Administrationsoberfläche (inkl. Q4, Q5) | bestätigt; Q4/Q5-Ergänzungen vorgeschlagen | [ADR-020-admin-informationsarchitektur.md](ADR-020-admin-informationsarchitektur.md) |
+| ADR-021 | Sicheres Entfernen von Demoinhalten (Q2) | vorgeschlagen | [ADR-021-demo-entfernung-fingerabdruck.md](ADR-021-demo-entfernung-fingerabdruck.md) |
+| ADR-022 | Gleichzeitige Bearbeitung, optimistisches Sperren (Q3) | vorgeschlagen | [ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md](ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md) |
+| ADR-023 | Designabnahme an vollständigen Webseiten (Q6) | vorgeschlagen | [ADR-023-designabnahme-vollstaendige-webseiten.md](ADR-023-designabnahme-vollstaendige-webseiten.md) |
+
+Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
+
+## Statuswerte
+
+| Status | Bedeutung |
+|---|---|
+| vorgeschlagen | Vorschlag des Projektteams, noch nicht ausdrücklich durch den Auftraggeber bestätigt bzw. noch nicht validiert |
+| Spike in Phase X ausstehend | Richtung festgelegt, technische Machbarkeit wird in Phase X per Spike/Prototyp geprüft; das Ergebnis wird in der ADR nachgetragen |
+| entschieden | Entscheidung getroffen (z. B. vor Freigabe 1 im Plan Abschnitt 0 festgehalten) |
+| bestätigt | ausdrücklich durch den Auftraggeber bestätigt (Freigabe 1 bzw. Ergänzungen E1–E12) |
+| ersetzt durch ADR-nnn | nicht mehr gültig; die Datei bleibt erhalten |
+
+## ADR-Prozess (Vorschlag)
+
+1. **Anlass:** Jede wesentliche technische Entscheidung (Plan Abschnitt 21) – insbesondere Architektur, Datenmodell, Sicherheit, Kompatibilität, Abhängigkeiten und Lizenzen, Anhebung der Mindestversion (Entscheidungsregel in ADR-002).
+2. **Anlegen:** neue Datei `ADR-nnn-kurzer-titel.md` (fortlaufende Nummer, Kebab-Case, deutsch) nach der Vorlage unten, Status „vorgeschlagen“, Eintrag in den Index.
+3. **Validieren:** Spikes, Prototypen und Primärquellen-Prüfungen werden in „Offene Punkte und Validierung“ verlinkt; Ergebnisse werden in derselben ADR nachgetragen.
+4. **Entscheiden:** Statuswechsel mit Datum; bei Entscheidungen des Auftraggebers mit Verweis auf die Freigabe.
+5. **Ändern:** Bestehende ADRs werden nicht inhaltlich umgeschrieben, sondern durch eine neue ADR ersetzt („ersetzt durch ADR-nnn“). Kleinere Präzisierungen werden mit Datum am Ende der ADR vermerkt.
+6. **Nachverfolgung:** Backlog-Einträge verweisen in der Spalte „Offene Entscheidung“ auf die ADR (Plan 27.1); Phasenberichte nennen geänderte ADRs (Plan 27.3, Punkt 2).
+
+**Abkürzungen in den ADRs:** „PA n“ = Projektauftrag Abschnitt n (`docs/projekt/projektauftrag.md`); „E1–E12“ = Ergänzungen aus Freigabe 1, „Q1–Q6“ = Qualitätspunkte aus Freigabe 2 (`docs/projekt/ergaenzungen-freigaben.md`); „Plan n“ = Abschnitt n in `docs/entwicklungsplan.md`.
+
+## Vorlage
+
+```markdown
+# ADR-nnn: Titel
+
+| Feld | Wert |
+|---|---|
+| Status | vorgeschlagen \| entschieden \| bestätigt \| Spike in Phase X ausstehend \| ersetzt durch ADR-nnn |
+| Datum | TT.MM.JJJJ |
+| Entscheider | Auftraggeber/Projektteam |
+| Betrifft | Komponenten |
+
+## Kontext
+
+Problem und relevante Anforderungen (PA n, E1–E12, Q1–Q6, Plan-Abschnitte).
+
+## Entscheidung
+
+Konkrete Festlegung.
+
+## Betrachtete Alternativen
+
+| Alternative | Bewertung |
+|---|---|
+| … | verworfen/nicht gewählt, weil … |
+
+## Konsequenzen
+
+**Positiv**
+- …
+
+**Negativ / Risiken**
+- …
+
+## Offene Punkte und Validierung
+
+- Spike/Prototyp, Primärquellen, Test-IDs (T-…), Phase
+
+## Verweise
+
+- Plan-Abschnitte, Projektauftrag, Ergänzungen, verwandte ADRs
+```
