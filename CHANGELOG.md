@@ -7,7 +7,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 ## [Unreleased]
 
 ### Added
-
+- Phase 1b: Backlog (1.562 Einträge), Anforderungsmatrix, Testkatalog (257 Test-IDs), Konsistenzprüfung `tools/projekt/check-backlog.py`, Phasenbericht 1b
 - Projektdokumentation Phase 1/1b:
   - Entwicklungsplan in freigegebener Fassung (`docs/entwicklungsplan.md`)
   - Projektauftrag sowie Ergänzungen und Freigaben (`docs/projekt/projektauftrag.md`, `docs/projekt/ergaenzungen-freigaben.md`)

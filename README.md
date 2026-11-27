@@ -44,9 +44,9 @@ Details: Entwicklungsplan Abschnitt 5 und ADR-003. Aktuell existiert nur `docs/`
 | [docs/projekt/projektauftrag.md](docs/projekt/projektauftrag.md) | ursprünglicher Projektauftrag (wörtlich) | vorhanden |
 | [docs/projekt/ergaenzungen-freigaben.md](docs/projekt/ergaenzungen-freigaben.md) | Ergänzungen E1–E12 und Qualitätspunkte Q1–Q6 (wörtlich) | vorhanden |
 | [docs/projekt/lizenzen.md](docs/projekt/lizenzen.md) | Lizenzregister | Gerüst |
-| `docs/projekt/backlog.md` | Backlog aller Anforderungen | in Erstellung (Phase 1b) |
-| `docs/projekt/anforderungsmatrix.md` | Anforderung → Komponente → Phase → Test | in Erstellung (Phase 1b) |
-| `docs/projekt/core-funktionen.md` | Verifikation der WordPress-Core-Funktionen an Primärquellen | in Erstellung (Phase 1b) |
+| `docs/projekt/backlog.md` | Backlog aller Anforderungen (1.562 Einträge) | angelegt, laufend gepflegt |
+| `docs/projekt/anforderungsmatrix.md` | Anforderung → Komponente → Phase → Test | angelegt |
+| `docs/projekt/core-funktionen.md` + `kompatibilitaet.md` | Verifikation der WordPress-Core-Funktionen und Versionen an Primärquellen | abgeschlossen (27.11.2026) |
 | [docs/adr/](docs/adr/README.md) | Architekturentscheidungen ADR-001 bis ADR-023 mit Index | vorhanden |
 | [docs/berichte/](docs/berichte/) | Phasenberichte und [Vorlage](docs/berichte/vorlage-phasenbericht.md) | Vorlage vorhanden |
 | [docs/designs/](docs/designs/) | Gestaltungsspezifikationen je Design (u. a. `tradition.md`) | offen (Phase 1b) |
