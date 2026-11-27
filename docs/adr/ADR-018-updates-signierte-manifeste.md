@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen; Spike in Phase 2 ausstehend (Signaturprüfung)** |
+| Status | **vorgeschlagen; Signaturweg in Phase 1b geklärt (eigene Prüfung), Umsetzung Phase 2/9** |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme, Plugin, Release-Prozess |
@@ -20,7 +20,7 @@
 **Herkunftsprüfung:**
 - Release-Manifest `release.json` (Version, Paket-URL, SHA-256, Mindestvoraussetzungen, Kompatibilitätsbereich, Hinweise), signiert mit **Ed25519** (`release.json.sig`).
 - Fest eingebettete öffentliche Schlüssel in Theme und Plugin (Liste für Schlüsselrotation).
-- ZIP ebenfalls signiert. Bevorzugt Core-Signaturprüfung von `download_url()` über `wp_signature_hosts` / `wp_trusted_keys` (Spike: ob sie für Theme- und Plugin-Upgrades greift); sonst eigene Prüfung im Hook `upgrader_pre_download` mit `sodium_crypto_sign_verify_detached` und SHA-256-Abgleich.
+- ZIP ebenfalls signiert. **Eigene Prüfung im Hook `upgrader_pre_download`** mit `sodium_crypto_sign_verify_detached` und SHA-256-Abgleich. Ergebnis Phase 1b: Die Core-Signaturprüfung von `download_url()` greift für Theme- und Plugin-Updates nicht, weil `WP_Upgrader::run()` `download_package()` immer mit `$check_signatures = false` aufruft (verifiziert in wordpress-develop 7.0.0, 7.1.5 und Branch 7.2). `wp_trusted_keys()` liefert keinen Standardschlüssel, und die Prüfung scheitert standardmäßig nur weich.
 - Fehlende oder ungültige Signatur: Update wird **abgebrochen**, mit verständlicher Meldung.
 - Signierschlüssel nur offline bzw. als geschütztes CI-Secret; Rotation und Kompromittierung in `docs/entwickler/release.md`.
 
@@ -30,7 +30,7 @@
 
 **Automatische Updates:** native Schalter getrennt für Theme und Plugin; zusätzlich „Nur Fehlerbehebungs- und Sicherheitsupdates automatisch“ (Filter `auto_update_theme`/`auto_update_plugin`, SemVer-Vergleich). Standard: aus, Empfehlung im Cockpit.
 
-**Migrationen und Wiederherstellung:** versioniert, idempotent, schrittweise, fortsetzbar; beim ersten Admin-Request nach dem Update oder per WP-CLI. Vor jedem Schritt Sicherung genau der betroffenen Optionen, Meta und Tabellenzeilen in `vw_migration_backup` (mit Ablaufdatum). Bei Fehler: Rollback des Schritts, Hinweis, alte Datenversion bleibt nutzbar (Lesecode N-1), „Erneut versuchen“. Fehlgeschlagene Paket-Updates fängt der native Rollback bzw. Recovery-Modus auf; manuelles Downgrade per ZIP-Upload ist dokumentiert.
+**Migrationen und Wiederherstellung:** versioniert, idempotent, schrittweise, fortsetzbar; beim ersten Admin-Request nach dem Update oder per WP-CLI. Vor jedem Schritt Sicherung genau der betroffenen Optionen, Meta und Tabellenzeilen in `vw_migration_backup` (mit Ablaufdatum). Bei Fehler: Rollback des Schritts, Hinweis, alte Datenversion bleibt nutzbar (Lesecode N-1), „Erneut versuchen“. Fehlgeschlagene Paket-Updates (Fehler bei der Installation) rollt WordPress seit 6.3 für Plugins und Themes zurück. Der Rollback nach einem Fatal Error bei Auto-Updates (seit 6.6) gilt laut Phase 1b **nur für aktive Plugins, nicht für Themes**. Für das Theme sind deshalb die Kompatibilitätssperre, Smoke-Tests im Release-Prozess und das dokumentierte manuelle Downgrade die Absicherung; manuelles Downgrade per ZIP-Upload ist dokumentiert.
 
 **Backups:** kein eigenes Backup-System; Dokumentation von UpdraftPlus, BackWPup und hosterseitigen Backups mit Checkliste vor Updates.
 
@@ -55,7 +55,8 @@
 
 ## Offene Punkte und Validierung
 
-- **Spike Phase 2:** Update-Signaturprüfung (`download_url()`-Signaturprüfung, Verifikation an Primärquellen in Phase 1b, ADR-002); Rollback von Auto-Updates verifizieren.
+- **Phase 1b erledigt:** Core-Signaturprüfung greift im Upgrader nicht, daher eigene Prüfung (siehe oben). Rollback-Verhalten verifiziert (`docs/projekt/core-funktionen.md`).
+- **Phase 2:** Prototyp der eigenen Prüfung in `upgrader_pre_download` inklusive Negativtests.
 - Tests (Plan 18.1): PHPUnit-Migrationstests mit Fixtures jeder veröffentlichten Schema-Version; E2E: Installation N-1 und N-2 per ZIP, Inhalte anlegen, Update, Prüfung; Negativtests: manipuliertes ZIP, falsche Signatur, inkompatible Kombination, abgebrochene Migration. Test-IDs noch zu vergeben.
 
 ## Verweise

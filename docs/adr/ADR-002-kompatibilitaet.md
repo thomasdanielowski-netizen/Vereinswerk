@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen – Verifikation Phase 1b läuft** |
+| Status | **vorgeschlagen (nach Verifikation Phase 1b angepasst) – Bestätigung durch den Auftraggeber ausstehend** |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme, Plugin, CI, Dokumentation, Installationspakete |
@@ -13,7 +13,17 @@
 - E10 verlangt die Verifikation der Mindestversionen und aller benötigten WordPress-Funktionen an **offiziellen Primärquellen**, eine nachvollziehbare Entscheidung zwischen Fallback und Anhebung der Mindestversion sowie konsistente Angaben in Dokumentation und Installationspaketen.
 - Faktenlage zum Planungszeitpunkt (Plan 1, 2): wordpress.org und php.net waren nicht erreichbar; die Versionsangaben stammen aus einer Websuche vom 27.11.2026 und sind **noch nicht an Primärquellen geprüft**.
 
-## Entscheidung (Vorschlag)
+## Ergebnis der Verifikation (Phase 1b, 27.11.2026)
+
+Die Prüfung an Primärquellen (`docs/projekt/kompatibilitaet.md`, `docs/projekt/core-funktionen.md`) ergibt folgende Änderungen am Vorschlag:
+- **Minimum WordPress 7.1 statt 7.0:** Tabs-Block und öffentliche Icon-API gibt es erst ab 7.1. Ein Fallback auf 7.0 bräuchte ein zweites Datenmodell, was die Entscheidungsregel ausschließt. Ab dem Release von 7.2 (geplant 08.12.2026) deckt die N-1-Regel 7.2 und 7.1 ab.
+- **PHP 8.3 als Minimum bestätigt.** Getestet blockierend: 8.3, 8.4, 8.5. PHP 8.6 (erschienen 19.11.2026) läuft als nicht blockierender Job, bis WordPress die Unterstützung listet.
+- **Datenbank-Empfehlung:** MySQL 8.4 LTS+ bzw. MariaDB 10.11 LTS+. MySQL 8.0 und MariaDB 10.6 haben 2026 ihr Support-Ende erreicht.
+- **Korrektur der Begründung:** Der „Grid-Block“ ist kein neuer 7.0-Block (Layout-Typ `grid` seit 6.3); beim Cover-Block ist in 7.0 nur das eingebettete Video neu.
+
+Die folgende Entscheidung ist der **ursprüngliche Vorschlag**. Maßgeblich ist die Matrix in `kompatibilitaet.md`, Abschnitt 4.
+
+## Entscheidung (ursprünglicher Vorschlag)
 
 | Komponente | Minimum | Getestet (CI) |
 |---|---|---|

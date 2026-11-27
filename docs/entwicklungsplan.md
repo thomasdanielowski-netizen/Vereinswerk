@@ -47,11 +47,17 @@ Vereine und gemeinnützige Organisationen brauchen eine professionelle Webseite,
 
 | Komponente | Minimum | Getestet (CI) | Begründung |
 |---|---|---|---|
-| WordPress | **7.0** | 7.0, 7.1, 7.2 (nach Release) + Gutenberg-Plugin (aktuell) als „Vorschau“-Job | Ab 7.0 gibt es Content-only-Bearbeitung für Patterns und Template Parts, Pattern Overrides für eigene Blöcke, Sichtbarkeit von Blöcken, Grid-Block, Video im Cover-Block und PHP-only-Blockregistrierung. Unterstützt wird immer die aktuelle und die vorherige Hauptversion (N-1). |
+| WordPress | **7.1** (Phase 1b; vorher 7.0) | 7.1, 7.2 (nach Release) + Gutenberg-Plugin (aktuell) als „Vorschau“-Job | Ab 7.0 gibt es Content-only-Bearbeitung für Patterns und Template Parts, Pattern Overrides für eigene Blöcke, Sichtbarkeit von Blöcken, Grid-Block, Video im Cover-Block und PHP-only-Blockregistrierung. Unterstützt wird immer die aktuelle und die vorherige Hauptversion (N-1). |
 | PHP | **8.3** | 8.3, 8.4, 8.5 (+ 8.6, sobald verfügbar) | Für 8.2 endet der Sicherheitssupport vor dem ersten stabilen Release. |
-| MySQL / MariaDB | wie WordPress-Core (5.5.5+); empfohlen MySQL 8.0+ / MariaDB 10.6+ | MariaDB LTS in wp-env | Eigene Tabelle nur für Termine (Abschnitt 7) |
+| MySQL / MariaDB | wie WordPress-Core (5.5.5+); empfohlen MySQL 8.4 LTS+ / MariaDB 10.11 LTS+ (Phase 1b) | MariaDB LTS in wp-env | Eigene Tabelle nur für Termine (Abschnitt 7) |
 | theme.json | Schema **Version 3** (aktuell; wird in Phase 2 gegen `schemas.wp.org` geprüft) | – | |
 | Browser | jeweils die letzten 2 Versionen von Chrome, Firefox, Edge, Safari (macOS/iOS), Chrome Android | Playwright: Chromium, Firefox, WebKit | |
+
+> **Ergebnis Phase 1b (27.11.2026):** Verifiziert an Primärquellen in `docs/projekt/kompatibilitaet.md` und `docs/projekt/core-funktionen.md`.
+> - **Aktueller Stand:** WordPress 7.1.5 aktuell (7.1 seit 19.08.2026; 7.2 RC3 am 24.11.2026, Release geplant 08.12.2026); PHP 8.6.0 erschienen am 19.11.2026; theme.json Version 3.
+> - **Minimum:** wird auf **WordPress 7.1** angehoben (Tabs-Block und Icon-API erst ab 7.1); PHP 8.3 bestätigt.
+> - **Core statt Eigenentwicklung:** Accordion (6.9), Breadcrumbs (7.0), Icon (7.0) und Tabs (7.1) sind Core-Blöcke. Die Core-Lightbox hat seit 7.0 Galerie-Navigation. Damit entfallen `vereinswerk/tabs`, `vereinswerk/breadcrumbs` und `vereinswerk/gallery-lightbox` (Abschnitte 3 und 12 sind entsprechend zu lesen).
+> - **Echtzeit-Zusammenarbeit** ist nicht im Core (Q3 bleibt eigenständig zu lösen).
 
 **Verifikation in Phase 1b (Ergänzung 10):**
 - Jede benötigte Core-Funktion wird mit **Primärquelle** (Dev Note auf make.wordpress.org, Block-Editor-Handbuch, Core-Quellcode des Tags) und der Version, ab der sie verfügbar ist, in einer Funktionsliste `docs/projekt/core-funktionen.md` belegt.
@@ -79,11 +85,11 @@ Grundsatz: **Erst Core, dann Erweiterung, zuletzt Eigenentwicklung.** Jede Eigen
 | Schutz vor Fehlbedienung | Block Locking, `templateLock`, Content-only-Bearbeitung, Revisionen | Einsteigermodus, Rollenregeln, verständliche Warnhinweise |
 | Hero | Cover-Block (Mindesthöhe, Fokuspunkt, Überlagerung, Video) | Hero-Patterns, Einstellungen pro Gerät, Slideshow-Block |
 | Akkordeon / FAQ | Details-Block bzw. Accordion-Block (sofern im Core) | Block-Styles, FAQ-Pattern, optional strukturierte Daten |
-| Registerkarten | in Phase 2 prüfen, ob ein Core-Block existiert | sonst eigener barrierefreier Block |
-| Galerie / Lightbox | Galerie-Block, „Bei Klick vergrößern“ (nur Einzelbild) | Galerie-Lightbox mit Vor/Zurück und Wischgesten, Filter- und Kategoriegalerie, Vorher-Nachher-Block, Masonry/Collage als Styles |
+| Registerkarten | **Core-Tabs-Block seit 7.1** (Phase 1b) | Block-Styles, Patterns |
+| Galerie / Lightbox | Galerie-Block, „Bei Klick vergrößern“ **mit Galerie-Navigation, Pfeiltasten, Wischgesten, Escape, Fokussteuerung seit 7.0** (Phase 1b) | Filter- und Kategoriegalerie, Vorher-Nachher-Block, Masonry/Collage als Styles; Lightbox nur gestalten |
 | Navigation | Navigation-Block mit Overlay, Untermenüs, Fokussteuerung | Header-Layouts, Varianten des mobilen Menüs (seitlich/vollflächig), Infoleiste |
 | Sticky Header | Position „sticky“ (Group-Block) | Einstellung im Admin |
-| Breadcrumbs | in Phase 2 prüfen, ob ein Core-Block existiert | sonst eigener Block + strukturierte Daten |
+| Breadcrumbs | **Core-Breadcrumbs-Block seit 7.0** (Phase 1b, ohne JSON-LD) | Styles + strukturierte Daten (nur ohne SEO-Plugin) |
 | Beiträge / Aktuelles | Beitragssystem, Kategorien, Schlagwörter, Query Loop, Archive, Suche | Layout-Patterns (Karten, Liste, Magazin), Karussell, ähnliche Beiträge |
 | Strukturierte Inhalte | `register_post_type`, Taxonomien, `register_post_meta`, Block Bindings API | Inhaltstypen Projekte, Veranstaltungen, Personen, Partner, Formulare |
 | Medien | Mediathek, responsive Bildgrößen, WebP/AVIF, Lazy Loading, `fetchpriority` | Hinweise zu Bildgröße und Format, Urheberfelder, Hinweise auf fehlende Alternativtexte |
@@ -367,7 +373,7 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 | Bearbeiten | springt im Editor zum Block (`selectBlock` + Scroll) bzw. öffnet die Seite im Editor an dieser Stelle |
 | Verschieben | Drag-and-drop **und** Buttons „Nach oben“/„Nach unten“, „An Position …“, tastaturbedienbar, Ansage über `speak()` (aria-live) |
 | Duplizieren / Löschen | `duplicateBlocks` / `removeBlocks` nach Bestätigungsdialog (Rückgängig über Undo, zusätzlich ist der Stand in den Revisionen) |
-| Ein- und Ausblenden | Bevorzugt die Core-Blocksichtbarkeit (WP 7.0, in 1b zu verifizieren), sonst das Attribut `vereinswerk.hidden` über einen Filter auf `render_block`. Ausgeblendete Abschnitte werden im Frontend nicht ausgegeben, bleiben im Inhalt und sind im Editor als „ausgeblendet“ markiert. |
+| Ein- und Ausblenden | Phase 1b: Core-Blocksichtbarkeit gibt es ab 7.0, aber nur per CSS (Markup bleibt im DOM) und mit festen Breakpoints. Zum vollständigen Ausblenden ist deshalb vorgesehen: das Attribut `vereinswerk.hidden` über einen Filter auf `render_block`. Ausgeblendete Abschnitte werden im Frontend nicht ausgegeben, bleiben im Inhalt und sind im Editor als „ausgeblendet“ markiert. |
 | Als Vorlage speichern | nativer **Pattern-Mechanismus** (`wp_block`, wahlweise synchronisiert oder nicht); erscheint unter „Meine Vorlagen“ in der Bibliothek |
 | „Abschnitt hinzufügen“ | großer, gut sichtbarer Button zwischen und unter den Abschnitten, öffnet die Vorlagenbibliothek (9.2) |
 
@@ -514,14 +520,14 @@ Anmerkungen:
 | `vereinswerk/membership-tiers` | Mitgliedschaftsarten/Beiträge | ja |
 | `vereinswerk/downloads` | Dateiliste mit Format, Größe, Datum aus der Mediathek | ja |
 | `vereinswerk/form` + `field-*` | Formularbaukasten (Text, Mehrzeilig, E-Mail, Telefon, Auswahl, Mehrfachauswahl, Checkbox, Datum, Überschrift, Info) | normaler POST, serverseitige Validierung |
-| `vereinswerk/gallery-lightbox` (Erweiterung des Core-Galerie-Blocks) | Vollbild mit Vor/Zurück, Wischen, Escape, Fokus-Rückgabe | Bilder verlinken auf die Originaldatei |
+| ~~`vereinswerk/gallery-lightbox`~~ | **entfällt (Phase 1b):** Core-Lightbox kann seit 7.0 Galerie-Navigation | – |
 | `vereinswerk/gallery-filter` | Galerie mit Kategorien/Filter | alle Bilder sichtbar |
 | `vereinswerk/before-after` | Vorher-Nachher (Range-Input, tastaturbedienbar) | beide Bilder untereinander |
 | `vereinswerk/privacy-embed` + Filter auf `core/embed` | Zwei-Klick-Lösung für YouTube/Vimeo/Karten, Consent-Plugin-Hooks | Link zum Dienst |
 | `vereinswerk/map-link` | Kartenlink mit lokalem Platzhalterbild | ja |
 | `vereinswerk/counter` | Kennzahl, optional animiert hochzählend | Zahl statisch |
-| `vereinswerk/tabs` | nur falls kein Core-Block existiert | alle Panels untereinander |
-| `vereinswerk/breadcrumbs` (Theme) | nur falls kein Core-Block existiert | ja |
+| ~~`vereinswerk/tabs`~~ | **entfällt (Phase 1b):** Core-Tabs seit 7.1 | – |
+| ~~`vereinswerk/breadcrumbs`~~ | **entfällt (Phase 1b):** Core-Breadcrumbs seit 7.0; JSON-LD ergänzt das SEO-Modul | – |
 
 **Patterns (Theme, Core-Blöcke; plugin-abhängige werden nur mit Plugin registriert):**
 - **Abschnitte:**
@@ -848,7 +854,7 @@ Nach jeder Phase gibt es einen **strukturierten Phasenbericht** (Abschnitt 27.3)
 | Nr. | Entscheidung | Vorschlag | Status |
 |---|---|---|---|
 | ADR-001 | Trennung Theme/Plugin | wie Abschnitt 4 | **bestätigt** |
-| ADR-002 | Kompatibilität | WP ≥ 7.0, PHP ≥ 8.3, eine Quelle (`requirements.json`) | vorgeschlagen, Verifikation in Phase 1b |
+| ADR-002 | Kompatibilität | **WP ≥ 7.1** (nach Verifikation), PHP ≥ 8.3, eine Quelle (`requirements.json`) | angepasst in Phase 1b, Bestätigung ausstehend |
 | ADR-003 | Repo-Struktur | Monorepo mit npm-Workspaces + Composer | vorgeschlagen |
 | ADR-004 | Vertrieb | eigener Vertrieb, GitHub Releases | **entschieden** |
 | ADR-005 | Designwechsel | Snapshots pro Design + Global-Styles-Revisionen + Entwurfsebene, sichere Vorschau | Spike in Phase 2 |
@@ -935,7 +941,7 @@ Ablage als `docs/berichte/phase-<n>.md`, zusätzlich eine Zusammenfassung im Cha
 |---|---|---|---|
 | Q1 | **Die Entwurfsebene kollidiert nicht mit dem Site Editor** | Der Entwurf speichert die **Basis-Revision** der Global Styles (ID + `post_modified` + Hash des `wp_global_styles`-Inhalts). Beim Veröffentlichen wird verglichen: Hat sich die Basis im Site Editor geändert, wird nichts überschrieben. Stattdessen öffnet sich eine verständliche Zusammenführung pro Eigenschaft („Im Site Editor geändert: Linkfarbe. Dein Entwurf: Buttonfarbe. Beides übernehmen?“). Der Entwurf enthält nur **Differenzen** (geänderte Pfade), kein vollständiges Abbild. Der Site Editor zeigt einen Hinweis, wenn ein Vereinswerk-Entwurf existiert. | Phase 2 Spike (ADR-005), Phase 4b E2E `T-E2E-DRAFT-CONFLICT` |
 | Q2 | **Demo entfernen löscht nichts Produktives** | Beim Import werden pro Objekt `_vereinswerk_demo` + **Fingerabdruck** gespeichert (Hash von Inhalt bzw. Datei, `post_modified`). Entfernt wird nur, was unverändert ist **und** nirgends außerhalb von Demo-Inhalten verwendet wird. Die Verwendungsprüfung umfasst Block-Referenzen, Beitragsbilder, Galerien, Menüs, Template Parts, Optionen, Patterns und Meta. Alles Veränderte oder Verwendete wird **behalten und aufgelistet**, mit Option „Demo-Kennzeichnung entfernen (als eigenen Inhalt übernehmen)“. Vor dem Löschen gibt es eine Vorschau mit der Liste; Inhalte wandern in den Papierkorb, Medien werden erst nach erneuter Bestätigung gelöscht. | Phase 7, PHPUnit `T-UNIT-DEMO-*`, E2E `T-E2E-DEMO-REMOVE` |
-| Q3 | **Gleichzeitige Bearbeitung ohne stilles Überschreiben** | Inhalte: native Beitragssperre („wird gerade von … bearbeitet“) und gegebenenfalls die Echtzeit-Zusammenarbeit aus WP 7.0 (in 1b verifizieren). Vereinswerk-Einstellungen, Designs und Assistenten: **optimistisches Sperren**. Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`); bei Abweichung antwortet sie mit HTTP 409 und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“). Zusätzlich gibt es eine weiche Sperre per Heartbeat-API mit Anzeige, wer einen Bereich gerade geöffnet hat. Formular-, Projekt- und Termin-Meta laufen über den Beitrags-Lock. | Phase 2 (Registry-API), Phase 4b E2E mit 2 Browser-Kontexten `T-E2E-CONCURRENCY` |
+| Q3 | **Gleichzeitige Bearbeitung ohne stilles Überschreiben** | Inhalte: native Beitragssperre („wird gerade von … bearbeitet“). Echtzeit-Zusammenarbeit ist laut Phase 1b **nicht** im Core (aus 7.0 entfernt, in 7.1 nicht aktiv, nicht auf der 7.2-Roadmap). Vereinswerk-Einstellungen, Designs und Assistenten: **optimistisches Sperren**. Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`); bei Abweichung antwortet sie mit HTTP 409 und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“). Zusätzlich gibt es eine weiche Sperre per Heartbeat-API mit Anzeige, wer einen Bereich gerade geöffnet hat. Formular-, Projekt- und Termin-Meta laufen über den Beitrags-Lock. | Phase 2 (Registry-API), Phase 4b E2E mit 2 Browser-Kontexten `T-E2E-CONCURRENCY` |
 | Q4 | **Admin wirkt wie eine eigenständige Premium-Anwendung** | eigene App-Hülle innerhalb von wp-admin: Vollflächen-Layout mit eigener Navigation (drei Aufgabenbereiche), eigener Kopfzeile (Vereinslogo, Design-Status, Vorschau-/Veröffentlichen-Leiste) und eigenem Admin-Designsystem (Typografie, Abstände, Farben, Zustände, Mikro-Animationen mit Reduced Motion, Illustrationen für leere Zustände). Es basiert auf `@wordpress/components`, damit Barrierefreiheit und Updates von Core profitieren. Die WP-Admin-Menüleiste bleibt erreichbar, Core-Hinweise anderer Plugins werden in einen eigenen Hinweisbereich verschoben statt die App zu zerstören. Die Qualität wird in Phase 4a anhand der Entwürfe abgenommen. | Phase 4a/4b, visuelle Regression der Admin-App |
 | Q5 | **Einsteigermodus konsequent für Laien** | Er wird **aus den Nutzertests abgeleitet**, nicht aus der Technik: Jede Option im Einsteigermodus braucht eine Begründung aus einem Nutzerszenario. Grundsätze: Standard zuerst, maximal 5–7 sichtbare Optionen pro Bereich, Auswahl über Bilder statt Zahlen, keine Einheiten (px/rem) und keine Fachbegriffe, jede Aktion umkehrbar. Prüfung über eine „Einsteiger-Checkliste“ pro Bildschirm im UX-Review und die Messwerte der Nutzertests (Fehlklicks, Hilfebedarf). | Phase 4a Review, Nutzertest-Runden 1–3 |
 | Q6 | **Designbewertung an vollständigen Webseiten** | Die Abnahme jedes Designs erfolgt an einer **vollständig gerenderten Demowebsite**: alle Seitentypen (Start, Über uns, Projekte-Übersicht und -Detail, Aktuelles und Beitrag, Termine und Termin, Team, Partner, Spenden, Mitgliedschaft, Kontakt, Galerie, FAQ, Downloads, Suche, 404) in 1440/1024/768/390 px als Ganzseiten-Screenshots und als begehbare Instanz. Bewertungsbogen: Gesamteindruck, Konsistenz, Typografie, Farben, Abstände, Bilder, Mobile. Einzelkomponenten-Tests ergänzen das nur. | Phase 3 (Baseline), Phase 7/8 Abnahme `T-VIS-SITE-*`, `T-MAN-DESIGN-REVIEW` |
