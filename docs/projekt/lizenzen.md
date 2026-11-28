@@ -1,6 +1,6 @@
 # Lizenzregister
 
-Stand: 28.11.2026 · Status: **in Pflege** (Phase 3: Schriften, Wellenform, Platzhalterbilder ergänzt; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
+Stand: 28.11.2026 · Status: **in Pflege** (Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
 
 ## Regeln
 
@@ -84,6 +84,9 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 | Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden (Phase 7) |
 | Platzhalterbilder der Bewertungsseite (`tests/fixtures/review-site/media/*.jpg`, `logo.png`) | Phase 3 | CC0 (selbst erstellt, abstrakte Formen, sichtbarer Platzhalterhinweis) | ja | erzeugt mit `tools/fixtures/make-placeholders.py` (reproduzierbar); nur Testdaten, nicht im Produkt | **vorhanden** |
 | Wellenform `themes/wir-mittendrin/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
+| Platzhalterbilder der Vorlagen `themes/wir-mittendrin/assets/images/vorlagen/*.jpg` (banner, fest, garten, gemeinschaft, hochformat) | Phase 4b-2 | CC0 (selbst erstellt aus den Platzhaltern der Bewertungsseite, abstrakte Formen) | ja | abgeleitet aus `tests/fixtures/review-site/media/` (`tools/fixtures/make-placeholders.py`); die Prüfung vor dem Veröffentlichen erkennt sie als Platzhalter | **ausgeliefert** |
+| Partner-Logos `vorlagen/logo-1.svg` … `logo-3.svg` und Kartenbild `vorlagen/karte.svg` | Phase 5a | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet: einfache Formen und Text „Logo“ bzw. stilisierte Karte ohne echte Geodaten) | ja | eigene SVG-Pfade, keine Übernahme fremder Logos oder Kartendienste | **ausgeliefert** |
+| Vorlagenvideo `themes/wir-mittendrin/assets/videos/vorlage.mp4` (52 KB, ohne Ton) und Standbild `vorlagen/video-poster.jpg` | Phase 5a | CC0 (selbst erzeugt) | ja | mit FFmpeg aus synthetischen Quellen (`lavfi`, Farbverläufe und Formen) erzeugt, H.264; Standbild = Bild bei Sekunde 2; kein fremdes Material | **ausgeliefert** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

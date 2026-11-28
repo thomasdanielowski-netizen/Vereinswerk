@@ -69,6 +69,12 @@
 - Der Sprung aus „Boxen“ zu einer Seite mit eigener Gestaltung wählt das betroffene Element aus (`vw_panel=gestaltung&vw_style=…`); vorher öffnete er nur die Seite.
 - Die überschreibbaren Eigenschaften (9, `OVERRIDE_PATHS`) bleiben unverändert; Slider- und weitere Kartenwerte folgen in Phase 5/6.
 
+## Fortschreibung Phase 5a (28.11.2026)
+
+- **Boxen:** Der globale Kartenstil (Bildschirm „Boxen“, Bereich `layout`, `--wp--custom--card--*`) bleibt die Grundlage. Varianten am Block (`wm-box--*`, Blockstil) sind bewusste, sichtbare Abweichungen; `OVERRIDE_PATHS` musste dafür nicht erweitert werden, weil Klassen keine überschriebenen Werte sind.
+- **Slider (E06.08):** Gleiches Prinzip für Einstellungen: globale Standards im Bereich `slider` (Gestalten › Bewegung und Slider), der Block speichert nur Abweichungen und der Editor markiert sie („weicht ab“, „Standard der Webseite“). Siehe ADR-031 Nr. 6.
+- **Experteneinstellungen** (Typografie, Breiten, Abstände, Button- und Bildstil, Kopf- und Fußbereich-Extras) gehören zum Bereich `layout` und werden wie die übrigen Werte pro Design gesichert (ADR-005).
+
 ## Verweise
 
 - Plan Abschnitte 9.3, 12 (Ergänzung 6), 22, 24

@@ -917,7 +917,8 @@
 	}
 
 	&__h1 {
-		color: var(--p-primary);
+		// Wie auf der Webseite: Überschriftenfarbe (nicht die Hauptfarbe).
+		color: var(--p-heading);
 		font-family: var(--p-heading-font);
 		font-size: 26px;
 		font-weight: 700;
@@ -939,9 +940,12 @@
 		border-radius: 999px;
 		color: var(--p-button-text);
 		display: inline-block;
-		font-size: 12px;
+		// Wie auf der Webseite große, fette Beschriftung (≥ 14 pt fett):
+		// dieselbe Kontrastregel wie bei echten Buttons (check-contrast.mjs).
+		font-size: 19px;
 		font-weight: 700;
-		padding: 6px 14px;
+		line-height: 1.2;
+		padding: 6px 16px;
 	}
 
 	&__cards {

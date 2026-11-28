@@ -91,6 +91,13 @@
 - **Abschnittsnamen** kommen aus `metadata.name` der Vorlagen.
 - **Offen:** Die Miniaturen der Abschnitte bleiben klein; die Bibliothek rendert ihre Vorschauen erst, wenn sie sichtbar werden.
 
+## Fortschreibung Phase 5a (28.11.2026)
+
+- **Abschnittsoptionen (A10.42–56) über Core-Unterstützungen:** Hintergrund, Bild, Abstände, Breite, Ausrichtung, Rahmen, Ecken, Sichtbarkeit pro Gerät und responsive Stile kommen aus Core 7.1; es gibt keine eigenen Regler dafür. Neu ist nur die Animation je Abschnitt (ADR-032).
+- **Einsteigermodus (ADR-013):** Die Liste der erlaubten Blöcke ist um die Registerkarten (`core/tab-list`, `core/tab-panels`, `core/tab-panel`) und die Bausteine der Beitragsübersicht (`core/query` mit Kindblöcken) ergänzt, damit Vorlagen aus der Bibliothek auch im Einsteigermodus vollständig bearbeitbar sind.
+- **Layoutschutz** aus 4b-2 gilt unverändert für alle neuen Abschnittsmuster (Hero, Boxen, Abschnitte, Galerien, Slider): Im Einsteigermodus sind nur Inhalte änderbar (A34.20/21). Ein `templateLock` im Muster ist deshalb nicht nötig.
+- **Box-Darstellung (A13.20–33):** Panel „Box-Darstellung“ (`src/editor/box-panel.js`) mit Ecken, Lage von Bild/Icon und „gleich hohe Boxen“; die Oberfläche (Rahmen, Fläche, Schatten, schlicht) bleibt bei den Blockstilen.
+
 ## Verweise
 
 - Plan Abschnitte 9, 9.1, 9.2, 20, 22 (Phase 2, 4b)

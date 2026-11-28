@@ -78,6 +78,13 @@
 - Visuell: `patterns.visual.js` (4 Designs, 390 px Pixelvergleich, 1440 px Sichtprüfung)
 - Nutzertest-Szenarien 13, 14, 15, 18, 19 (Runde 1, vorbereitet)
 
+## Fortschreibung Phase 5a (28.11.2026)
+
+- **Umfang:** 94 Muster (vorher 38): 18 Boxen, 10 Hero-Layouts, 14 weitere Abschnitte, Galerien, Slider, Kennzahlen.
+- **Kategorien** ergänzt: „Informationen“, „Medien“, „Beiträge“, „Kleine Elemente“; „Banner“ heißt jetzt „Hero und Banner“.
+- **Sperrgrund `plugin`:** Muster mit Blöcken des Begleitplugins (Slider, Vorher-Nachher, Galerie-Filter, Kennzahl) werden ohne Plugin automatisch gesperrt (`PatternLibrary::missing_blocks`, ADR-031 Nr. 8). Ein Eintrag in `pattern-meta.php` ist dafür nicht nötig.
+- **Prüfung der Muster:** `tools/patterns/check-patterns.cjs` lädt jedes Muster im Editor und vergleicht gespeichertes mit erwartetem Markup (keine „ungültigen Blöcke“). Die Muster entstehen aus Generatoren (`tools/patterns/gen_*.py`), damit Markup, Metadaten und Übersetzungen zusammenpassen.
+
 ## Verweise
 
 - Plan §9, §9.1–9.3

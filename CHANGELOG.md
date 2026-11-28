@@ -6,8 +6,26 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.5.0] – 28.11.2026 (Entwicklungsstand Phase 5a „Bausteine“, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
 ### Added
 - Header `Update URI` in Theme und Plugin (eigener Vertrieb nach ADR-004): WordPress fragt für diese Pakete nicht bei wordpress.org nach Updates; die Paketprüfung lässt genau diese eine Meldung von Theme Check und Plugin Check zu (Freigabe 10)
+- Eigene Blöcke im Begleitplugin, statisch gespeichert und ohne Plugin weiter sichtbar (ADR-031): Slider/Karussell mit Slides (Bilder, Hero, Bild-Text, Karten, Infoboxen, Beiträge, Zitate, Erfahrungsberichte), Vorher-Nachher, Galerie mit Filter, Kennzahl mit Hochzählen
+- Slider: Pfeile, Punkte, sichtbare Pause, Tastatur, Wischen, Ansage der Position; Autoplay standardmäßig aus; ohne JavaScript eine scrollbare Liste; Slide-Verwaltung mit Miniaturen, Sortieren per Ziehen oder Schaltflächen, Duplizieren, Ausblenden; globale Standards mit markierten Abweichungen
+- 56 neue Vorlagen (jetzt 94): 18 Boxentypen, 10 Hero-Layouts (u. a. mit selbst gehostetem Video und Pause), Abschnitte (Zeitleiste, Registerkarten, Akkordeon/FAQ, Downloads, Kontakt, Kartenlink, Beitragsübersicht u. a.), Galerien, Slider; neue Kategorien
+- Box-Darstellung: Ecken, Bild seitlich/hinterlegt, Icon seitlich, gleich hohe Boxen mit Subgrid (Buttons auf einer Linie), Hinweis bei deutlich längeren Kartentexten
+- Galerien: Stile Kacheln, Masonry, Collage, waagerecht (Tastatur-scrollbar); Bildkategorien und Urheberangabe in der Mediathek (Ausgabe in der Bildunterschrift); Schnellstart „Meine erste Bildergalerie“
+- Bildfokus und eigenes Bild für Smartphones an Cover, Bild und Medien-Text; dezente Animationen pro Element, global abschaltbar, auf Smartphones standardmäßig aus, immer aus bei reduzierter Bewegung (ADR-032)
+- Experteneinstellungen in „Webseite gestalten“: Schrift und Layout (Größe, Gewicht, Zeilenabstand, Laufweite, fließende Größen, Breiten, Abstände, Button- und Bildstil), Bewegung und Slider, Mobile Darstellung, Barrierefreiheit (u. a. Links immer unterstreichen)
+- Kopfbereich: Vereinsname und Untertitel neben dem Logo, Infoleiste mit Telefon, E-Mail und Social Media, Suche, Brotkrumen; Fußbereich: Reihenfolge der Spalten; Vereinsdaten: Social-Media-Adressen
+
+### Fixed
+- Vorschaubilder der Fußbereich-Varianten füllen ihre Kachel (waren seit 0.3.0 zu klein)
+- Slider: Die Pause-Schaltfläche reagierte in Safari (WebKit) nicht auf Mausklicks
+
+### Changed
+- „Banner“ heißt in der Vorlagenbibliothek „Hero und Banner“
+- Hilfetext zu Animationen verweist auf „Webseite gestalten › Bewegung und Slider“
 
 ## [0.4.1] – 28.11.2026 (Umbenennung; Funktionsumfang wie 0.4.0; nicht für den Produktivbetrieb)
 

@@ -73,6 +73,7 @@ Zusätzlich:
 | `wir_mittendrin_pattern_library` | Einträge der Vorlagenbibliothek ergänzen oder ändern (`name`, `title`, `description`, `categories`, `keywords`, `use`, `module`, `available`, `reason`, `postTypes`); Kategorien `wir-mittendrin-*` |
 | `wir_mittendrin_update_trusted_keys` | öffentliche Update-Schlüssel (Tests, Schlüsselrotation) |
 | `wir_mittendrin_disable_emoji_loader` | Emoji-Lader wieder zulassen (Standard: aus) |
+| `wir_mittendrin_motion_allowed` | Bewegung auf der Webseite erlaubt (bool; Theme: Gestalten › Bewegung). `false` schaltet Autoplay, Überblenden und Hochzählen der Plugin-Blöcke ab (ADR-031/032) |
 
 ## Einstellungen registrieren (Beispiel)
 
@@ -117,6 +118,24 @@ Abgeleitete Schlüssel (Phase 3): `postal_city`, `address`, `email_link` (`mailt
 | `card_radius` | string | `''`, `eckig`, `leicht`, `rund` → `vw-card-radius-*` |
 | `card_spacing` | string | `''`, `kompakt`, `normal`, `grosszuegig` → `vw-card-space-*` |
 
+| `header_site_title`, `header_tagline` | bool | Vereinsname und Untertitel neben dem Logo (ohne Dopplung, wenn die Variante den Namen schon zeigt) |
+| `topbar`, `topbar_phone`, `topbar_email`, `topbar_social` | bool | Infoleiste über dem Kopfbereich mit Telefon, E-Mail und Social Media aus `organization` (in `zweizeilig` nur Social Media) |
+| `header_search` | bool | Suche im Kopfbereich (Smartphone: eigene Zeile `.vw-mobile-search`) |
+| `breadcrumbs` | bool | `core/breadcrumbs` unter dem Kopfbereich, nicht auf der Startseite |
+| `footer_order` | string | Reihenfolge der Spalten im Fußbereich, z. B. `2,1,3` (Muster `^([1-4](,[1-4]){0,3})?$`) |
+| `type_scale` | string | `''`, `kompakt`, `gross`, `sehr-gross` → `vw-type-*` |
+| `heading_weight` | string | `''`, `400`, `600`, `700`, `800` → `vw-heading-weight-*` |
+| `line_height`, `heading_tracking` | string | `''`, `eng`, `normal`, `weit` → `vw-leading-*`, `vw-tracking-*` |
+| `fluid_type` | bool | fließende Schriftgrößen (Standard an); aus → `settings.typography.fluid = false` |
+| `content_width` | string | `''`, `schmal`, `normal`, `breit` → `vw-content-*` |
+| `max_width` | string | `''`, `normal`, `breit`, `sehr-breit` → `vw-wide-*` |
+| `section_spacing` | string | `''`, `kompakt`, `normal`, `grosszuegig` → `vw-section-space-*` |
+| `button_style` | string | `''`, `rund`, `eckig`, `kontur` → `vw-buttons-*` |
+| `image_style` | string | `''`, `abgerundet`, `eckig`, `schatten` → `vw-images-*` (nur Bilder im Inhalt) |
+| `links_underlined` | bool | Links in Texten unterstreichen (Standard an) → `vw-links-underlined` |
+
+Ab Phase 5a; Modus (Einsteiger/Experte) je Schlüssel steht in der Registry (`mode`).
+
 Alle Werte gehören zum Design und werden vom Design-Manager pro Design gesichert. In der Vorschau mit Entwurf (`vw_preview_draft`) gelten auch unveröffentlichte Werte.
 
 ## Weitere Einstellungen (Phase 4b)
@@ -143,3 +162,40 @@ Texte sind englische Quelltexte; nach Änderungen `node tools/gen-manifest-strin
 - Einsatzbeispiel und benötigtes Modul stehen in `inc/Editor/pattern-meta.php`.
 - Startseiten-Aufbauten verweisen mit `core/pattern` auf Abschnitte; `PatternLibrary::content()` löst die Verweise für serverseitig angelegte Seiten auf.
 - Bilder sind eigene Platzhalter in `assets/images/vorlagen/` (CC0, mit Hinweis „Platzhalter“). Die Prüfung vor dem Veröffentlichen erkennt nicht ersetzte Platzhalter.
+- Ab Phase 5a weitere Kategorien `-boxen`, `-informationen`, `-medien`, `-beitraege`, `-elemente`. Muster mit Blöcken des Begleitplugins sind ohne Plugin gesperrt (`reason: plugin`, ADR-031).
+
+## Einstellungsbereiche `effects` (Theme) und `slider` (Plugin), Phase 5a
+
+| Bereich › Schlüssel | Typ | Bedeutung |
+|---|---|---|
+| `effects` › `animations` | bool | Animationen auf der ganzen Webseite (Standard an; `prefers-reduced-motion` gilt immer) |
+| `effects` › `animations_mobile` | bool | Animationen auch auf Smartphones (Standard aus) |
+| `slider` › `per_view`, `per_view_tablet`, `per_view_mobile` | int 1–5 | sichtbare Slides je Gerät |
+| `slider` › `gap`, `aspect_ratio`, `height` | string | Abstand, Seitenverhältnis, Höhe |
+| `slider` › `autoplay`, `interval`, `duration`, `effect` | bool, int, int, `slide`/`fade` | Wiedergabe (Autoplay Standard aus, A12.37) |
+| `slider` › `loop`, `arrows`, `dots` | bool | Endlosschleife, Pfeile, Punkte |
+
+Registry-Schlüssel sind `snake_case`, die Block-Attribute `camelCase` (`Blocks::setting_key()`). Rückfallwerte: `Blocks::SLIDER_FALLBACK`.
+
+## Blöcke des Begleitplugins (Phase 5a, ADR-031)
+
+| Block | Attribute | Ausgabe ohne Plugin |
+|---|---|---|
+| `wir-mittendrin/slider` | `type`, `label`, `perView`, `perViewTablet`, `perViewMobile`, `gap`, `aspectRatio`, `height`, `autoplay`, `interval`, `duration`, `effect`, `loop`, `arrows`, `dots` (nur Abweichungen vom globalen Standard) | Scroll-Snap-Liste |
+| `wir-mittendrin/slide` | `isHidden` | Inhalt der Slide (ausgeblendete Slides rendert das Plugin nicht) |
+| `wir-mittendrin/before-after` | `beforeId`, `beforeUrl`, `beforeAlt`, `afterId`, `afterUrl`, `afterAlt`, `beforeLabel`, `afterLabel`, `position` | beide Bilder untereinander |
+| `wir-mittendrin/gallery-filter` | – (umschließt `core/gallery`; Kategorien aus `wm_media_category`) | normale Galerie |
+| `wir-mittendrin/counter` | `value`, `prefix`, `suffix`, `label`, `animate` | Zahl als Text |
+
+Die Server-Ausgabe ergänzt ARIA-Angaben, Bedienelemente und übersetzte Texte (`render_block_wir-mittendrin/*`). Medien: Taxonomie `wm_media_category` (REST `wp/v2/wm_media_category`), Metafeld `_wir_mittendrin_credit` (Urheberangabe, in der Bildunterschrift ausgegeben).
+
+## Block-Erweiterungen des Themes (Phase 5a, ADR-032)
+
+| Attribut | Blöcke | Wirkung |
+|---|---|---|
+| `wirMittendrinAnimation` | Gruppe, Spalten, Spalte, Bild, Cover, Medien-Text, Galerie, Überschrift, Buttons | `fade`, `slide-up` (Skript-Modul), `zoom`, `lift` (CSS) |
+| `wirMittendrinFocalMobile` | Cover, Bild, Medien-Text | Bildfokus `{x,y}` unterhalb des Smartphone-Breakpoints |
+| `wirMittendrinMobileImage` | Cover, Bild, Medien-Text | eigenes Smartphone-Bild `{id,url}` als `<picture>`-Quelle |
+
+Box-Varianten (A13.20–33) sind Klassen: `wm-box--round`, `wm-box--square`, `wm-box--media-side`, `wm-box--media-behind`, `wm-box--avatar`, `wm-box--icon-side`; Kartenraster `wm-cards` (gleich hohe Boxen mit Subgrid) und `wm-cards--natural` (freie Höhe).
+

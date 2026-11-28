@@ -123,9 +123,14 @@ function setup( slider ) {
 				hover: false,
 				focus: false,
 			} );
-			pauseButton.textContent = running
+			const label = running
 				? pauseButton.dataset.labelPause
 				: pauseButton.dataset.labelPlay;
+			// Nur bei Änderung schreiben: WebKit verwirft sonst den Klick, wenn der Textknoten
+			// zwischen Drücken und Loslassen ersetzt wird (mouseenter/focusin rufen schedule auf).
+			if ( pauseButton.textContent !== label ) {
+				pauseButton.textContent = label;
+			}
 			pauseButton.setAttribute(
 				'aria-pressed',
 				state.paused ? 'true' : 'false'

@@ -156,7 +156,10 @@ export default function SlidesPanel( { clientId } ) {
 										'wir-mittendrin-core'
 									) }
 									onClick={ () =>
-										duplicateBlocks( [ slide.clientId ] )
+										duplicateBlocks(
+											[ slide.clientId ],
+											false
+										)
 									}
 								/>
 								<Button

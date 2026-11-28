@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.4.1\n"
+"Project-Id-Version: Wir-mittendrin 0.5.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T16:03:58+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:29:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -829,271 +829,271 @@ msgstr "Video abspielen"
 msgid "Pause video"
 msgstr "Video anhalten"
 
-#: inc/Design/Layout.php:66
+#: inc/Design/Layout.php:67
 msgid "Back to top"
 msgstr "Nach oben"
 
-#: inc/Design/Layout.php:121
+#: inc/Design/Layout.php:122
 msgid "Header and footer"
 msgstr "Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:122
+#: inc/Design/Layout.php:123
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
 
-#: inc/Design/Layout.php:134
+#: inc/Design/Layout.php:135
 msgid "Header layout"
 msgstr "Aufbau des Kopfbereichs"
 
-#: inc/Design/Layout.php:135
-#: inc/Design/Layout.php:147
+#: inc/Design/Layout.php:136
+#: inc/Design/Layout.php:148
 msgid "Leave empty to use the layout recommended by the design."
 msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
 
-#: inc/Design/Layout.php:146
+#: inc/Design/Layout.php:147
 msgid "Footer layout"
 msgstr "Aufbau des Fußbereichs"
 
-#: inc/Design/Layout.php:158
+#: inc/Design/Layout.php:159
 msgid "Highlighted button in the header: label"
 msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
 
-#: inc/Design/Layout.php:159
+#: inc/Design/Layout.php:160
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
 
-#: inc/Design/Layout.php:170
+#: inc/Design/Layout.php:171
 msgid "Highlighted button in the header: target"
 msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
 
-#: inc/Design/Layout.php:171
+#: inc/Design/Layout.php:172
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
-#: inc/Design/Layout.php:183
+#: inc/Design/Layout.php:184
 msgid "Compact logo (symbol)"
 msgstr "Kompaktes Logo (Bildzeichen)"
 
-#: inc/Design/Layout.php:184
+#: inc/Design/Layout.php:185
 msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
 msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
 
-#: inc/Design/Layout.php:198
+#: inc/Design/Layout.php:199
 #: src/admin/screens/header-settings.js:236
 msgid "Logo size"
 msgstr "Logo-Größe"
 
-#: inc/Design/Layout.php:199
+#: inc/Design/Layout.php:200
 msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
 msgstr "Leer lassen, um die vom Design empfohlene Größe zu nutzen. Auf Smartphones erscheint das Logo etwas kleiner."
 
-#: inc/Design/Layout.php:210
+#: inc/Design/Layout.php:211
 msgid "Keep the header visible when scrolling"
 msgstr "Kopfbereich beim Scrollen sichtbar halten"
 
-#: inc/Design/Layout.php:211
+#: inc/Design/Layout.php:212
 msgid "Leave empty to use the behaviour of the header layout."
 msgstr "Leer lassen, um das Verhalten des gewählten Aufbaus zu nutzen."
 
-#: inc/Design/Layout.php:222
+#: inc/Design/Layout.php:223
 msgid "Link “Back to top” in the footer"
 msgstr "Link „Nach oben“ im Fußbereich"
 
-#: inc/Design/Layout.php:223
+#: inc/Design/Layout.php:224
 msgid "Helps visitors on long pages to get back to the menu quickly."
 msgstr "Hilft Besucherinnen und Besuchern auf langen Seiten, schnell zum Menü zurückzukommen."
 
-#: inc/Design/Layout.php:233
+#: inc/Design/Layout.php:234
 msgid "Appearance of cards"
 msgstr "Aussehen der Karten"
 
-#: inc/Design/Layout.php:234
+#: inc/Design/Layout.php:235
 msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
 msgstr "Gilt für alle Karten im Stil „Karte“. Leer lassen, um das Aussehen des Designs zu nutzen."
 
-#: inc/Design/Layout.php:245
+#: inc/Design/Layout.php:246
 msgid "Corners of cards and boxes"
 msgstr "Ecken von Karten und Kästen"
 
-#: inc/Design/Layout.php:246
+#: inc/Design/Layout.php:247
 msgid "Applies to all card styles. Leave empty to use the corners of the design."
 msgstr "Gilt für alle Kartenstile. Leer lassen, um die Ecken des Designs zu nutzen."
 
-#: inc/Design/Layout.php:257
+#: inc/Design/Layout.php:258
 msgid "Inner spacing of cards"
 msgstr "Innenabstand der Karten"
 
-#: inc/Design/Layout.php:258
+#: inc/Design/Layout.php:259
 msgid "Space between the edge of a card and its content."
 msgstr "Abstand zwischen dem Rand einer Karte und ihrem Inhalt."
 
-#: inc/Design/Layout.php:269
+#: inc/Design/Layout.php:270
 msgid "Design options"
 msgstr "Design-Optionen"
 
-#: inc/Design/Layout.php:270
+#: inc/Design/Layout.php:271
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
 
-#: inc/Design/Layout.php:309
+#: inc/Design/Layout.php:310
 msgid "Show the name of the organisation next to the logo"
 msgstr "Vereinsnamen neben dem Logo zeigen"
 
-#: inc/Design/Layout.php:309
+#: inc/Design/Layout.php:310
 msgid "Useful if the logo does not contain the name."
 msgstr "Sinnvoll, wenn der Name nicht im Logo steht."
 
-#: inc/Design/Layout.php:310
+#: inc/Design/Layout.php:311
 msgid "Show the subtitle below the name"
 msgstr "Untertitel unter dem Namen zeigen"
 
-#: inc/Design/Layout.php:310
+#: inc/Design/Layout.php:311
 msgid "The subtitle is set under Settings › General (“Tagline”)."
 msgstr "Den Untertitel legst du unter Einstellungen › Allgemein fest („Untertitel“)."
 
-#: inc/Design/Layout.php:311
+#: inc/Design/Layout.php:312
 msgid "Information bar above the header"
 msgstr "Infoleiste über dem Kopfbereich"
 
-#: inc/Design/Layout.php:311
+#: inc/Design/Layout.php:312
 msgid "A narrow bar with phone, e-mail and social media from the organisation details."
 msgstr "Eine schmale Leiste mit Telefon, E-Mail und Social Media aus den Vereinsdaten."
 
-#: inc/Design/Layout.php:312
+#: inc/Design/Layout.php:313
 msgid "Phone number in the information bar"
 msgstr "Telefonnummer in der Infoleiste"
 
-#: inc/Design/Layout.php:313
+#: inc/Design/Layout.php:314
 msgid "E-mail address in the information bar"
 msgstr "E-Mail-Adresse in der Infoleiste"
 
-#: inc/Design/Layout.php:314
+#: inc/Design/Layout.php:315
 msgid "Social media links in the information bar"
 msgstr "Social-Media-Links in der Infoleiste"
 
-#: inc/Design/Layout.php:314
+#: inc/Design/Layout.php:315
 msgid "The addresses are entered under Organisation details › Social media."
 msgstr "Die Adressen trägst du unter Vereinsdaten › Social Media ein."
 
-#: inc/Design/Layout.php:315
+#: inc/Design/Layout.php:316
 msgid "Search in the header"
 msgstr "Suche im Kopfbereich"
 
-#: inc/Design/Layout.php:315
+#: inc/Design/Layout.php:316
 msgid "A search field next to the menu."
 msgstr "Ein Suchfeld neben dem Menü."
 
-#: inc/Design/Layout.php:316
+#: inc/Design/Layout.php:317
 msgid "Breadcrumb navigation below the header"
 msgstr "Brotkrumen-Navigation unter dem Kopfbereich"
 
-#: inc/Design/Layout.php:316
+#: inc/Design/Layout.php:317
 msgid "Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page."
 msgstr "Zeigt, wo eine Seite liegt, z. B. „Startseite › Projekte › Schulgarten“. Nicht auf der Startseite."
 
-#: inc/Design/Layout.php:320
+#: inc/Design/Layout.php:321
 msgid "Order of the footer columns"
 msgstr "Reihenfolge der Spalten im Fußbereich"
 
-#: inc/Design/Layout.php:321
+#: inc/Design/Layout.php:322
 msgid "Change the order of the columns; on smartphones they appear one below the other in this order."
 msgstr "Ändere die Reihenfolge der Spalten; auf Smartphones erscheinen sie in dieser Reihenfolge untereinander."
 
-#: inc/Design/Layout.php:326
+#: inc/Design/Layout.php:327
 msgid "Font size overall"
 msgstr "Schriftgröße insgesamt"
 
-#: inc/Design/Layout.php:326
+#: inc/Design/Layout.php:327
 msgid "Makes all texts a little smaller or larger – helpful for older visitors."
 msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere Besucherinnen und Besucher."
 
-#: inc/Design/Layout.php:327
+#: inc/Design/Layout.php:328
 msgid "Weight of the headings"
 msgstr "Stärke der Überschriften"
 
-#: inc/Design/Layout.php:328
+#: inc/Design/Layout.php:329
 msgid "Line height of texts"
 msgstr "Zeilenabstand der Texte"
 
-#: inc/Design/Layout.php:328
+#: inc/Design/Layout.php:329
 msgid "More space between lines makes long texts easier to read."
 msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
 
-#: inc/Design/Layout.php:329
+#: inc/Design/Layout.php:330
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
 
-#: inc/Design/Layout.php:330
+#: inc/Design/Layout.php:331
 msgid "Responsive font sizes"
 msgstr "Mitwachsende Schriftgrößen"
 
-#: inc/Design/Layout.php:330
+#: inc/Design/Layout.php:331
 msgid "Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply."
 msgstr "Überschriften wachsen und schrumpfen stufenlos mit der Bildschirmbreite. Ausgeschaltet gelten feste Größen."
 
-#: inc/Design/Layout.php:331
+#: inc/Design/Layout.php:332
 msgid "Width of text areas"
 msgstr "Breite der Textbereiche"
 
-#: inc/Design/Layout.php:331
+#: inc/Design/Layout.php:332
 msgid "Narrow text areas are easier to read; wide ones show more side by side."
 msgstr "Schmale Textbereiche lesen sich leichter, breite zeigen mehr nebeneinander."
 
-#: inc/Design/Layout.php:332
+#: inc/Design/Layout.php:333
 msgid "Maximum page width"
 msgstr "Größte Seitenbreite"
 
-#: inc/Design/Layout.php:332
+#: inc/Design/Layout.php:333
 msgid "Width of wide sections such as card grids."
 msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
 
-#: inc/Design/Layout.php:333
+#: inc/Design/Layout.php:334
 msgid "Space between sections"
 msgstr "Abstand zwischen Abschnitten"
 
-#: inc/Design/Layout.php:334
+#: inc/Design/Layout.php:335
 msgid "Button style"
 msgstr "Stil der Buttons"
 
-#: inc/Design/Layout.php:335
+#: inc/Design/Layout.php:336
 msgid "Image style"
 msgstr "Stil der Bilder"
 
-#: inc/Design/Layout.php:335
+#: inc/Design/Layout.php:336
 msgid "Applies to images in the content; header images and logos stay unchanged."
 msgstr "Gilt für Bilder im Inhalt; Titelbilder und Logos bleiben unverändert."
 
-#: inc/Design/Layout.php:336
+#: inc/Design/Layout.php:337
 msgid "Always underline links in texts"
 msgstr "Links in Texten immer unterstreichen"
 
-#: inc/Design/Layout.php:336
+#: inc/Design/Layout.php:337
 msgid "Recommended: links can then be recognised without colour."
 msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
 
-#: inc/Design/Layout.php:463
+#: inc/Design/Layout.php:464
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:505
+#: inc/Design/Layout.php:506
 #: patterns/banner-bild.php:33
 #: patterns/hero-spenden.php:32
 #: patterns/karten-zwei.php:53
 msgid "Donate now"
 msgstr "Jetzt spenden"
 
-#: inc/Design/Layout.php:633
-#: inc/Design/Layout.php:635
+#: inc/Design/Layout.php:652
+#: inc/Design/Layout.php:654
 #: patterns/hidden-404.php:19
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
 
-#: inc/Design/Layout.php:638
+#: inc/Design/Layout.php:657
 msgid "Search …"
 msgstr "Suchen …"
 
-#: inc/Design/Layout.php:710
+#: inc/Design/Layout.php:742
 #: src/admin/screens/organization.js:31
 msgid "Social media"
 msgstr "Social Media"

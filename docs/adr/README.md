@@ -36,6 +36,8 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-028 | Einrichtungsassistent und Schnellstart (Zustand statt Sofortänderung, Abschluss mit Sicherung, nichts überschreiben, Sprache der Webseite) | entschieden (Freigabe 9) | [ADR-028-einrichtungsassistent-schnellstart.md](ADR-028-einrichtungsassistent-schnellstart.md) |
 | ADR-029 | Vorlagenbibliothek, Layoutschutz, Vererbungsanzeige und Hinweise vor dem Veröffentlichen | entschieden (Freigabe 9) | [ADR-029-vorlagenbibliothek.md](ADR-029-vorlagenbibliothek.md) |
 | ADR-030 | Produktname „Wir-mittendrin“ statt „Vereinswerk“ (Schreibweisen, keine Migration, `Update URI` nach ADR-004) | entschieden (28.11.2026; Freigaben 9 und 10) | [ADR-030-produktname-wir-mittendrin.md](ADR-030-produktname-wir-mittendrin.md) |
+| ADR-031 | Eigene Blöcke im Begleitplugin: statisch gespeichert, Skript-Module, Sperre ohne Plugin | entschieden (Phase 5a) | [ADR-031-plugin-bloecke.md](ADR-031-plugin-bloecke.md) |
+| ADR-032 | Smartphone-Bildfokus und Animationen als Erweiterung von Core-Blöcken | entschieden (Phase 5a) | [ADR-032-bildfokus-animationen.md](ADR-032-bildfokus-animationen.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Wir-mittendrin – Beispielinhalte und Startzustand (nur Testinstallation)
  * Description:       Legt die Beispielinhalte des fiktiven „Beispielverein Sonnenseite e. V.“ an und stellt für Nutzertests einen definierten Startzustand her („Leer“ oder „Beispielverein“, Werkzeuge › Wir-mittendrin-Startzustand). Nur für Testinstallationen – überschreibt Titel, Logo und Vereinsdaten der Seite.
- * Version:           0.4.1
+ * Version:           0.5.0
  * Requires at least: 7.1
  * Requires PHP:      8.3
  * Author:            Wir-mittendrin-Projekt

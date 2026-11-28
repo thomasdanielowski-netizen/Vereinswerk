@@ -67,8 +67,12 @@ test.describe( 'Vorlagenbibliothek', () => {
 
 		await dialog
 			.getByRole( 'searchbox', { name: 'Search templates' } )
-			.fill( 'numbers' );
-		await expect( dialog.getByText( /2 templates/ ) ).toBeVisible();
+			.fill( 'key figures' );
+		// Die Bibliothek wächst mit jeder Phase; geprüft wird die Trefferanzeige, nicht eine feste Zahl.
+		await expect( dialog.getByText( /\d+ templates?/ ) ).toBeVisible();
+		await expect( dialog.locator( '.vw-library__item' ) ).not.toHaveCount(
+			0
+		);
 		await dialog
 			.getByRole( 'button', { name: 'Preview “Four key figures”' } )
 			.click();
@@ -159,7 +163,7 @@ test.describe( 'Vorlagenbibliothek', () => {
 		await page.getByRole( 'button', { name: 'Add section' } ).click();
 		const dialog = page.getByRole( 'dialog', { name: 'Add section' } );
 		await dialog
-			.getByRole( 'button', { name: 'Favourite: Quote' } )
+			.getByRole( 'button', { name: 'Favourite: Quote', exact: true } )
 			.click();
 		await dialog
 			.getByRole( 'button', { name: 'Favourites', exact: true } )

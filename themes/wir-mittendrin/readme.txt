@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.4.1
+Stable tag: 0.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Wir-mittendrin, (C) 2026 Wir-mittendrin-Projekt.
 Wir-mittendrin is distributed under the terms of the GNU GPL v2 or later.
 
 == Changelog ==
+
+= 0.5.0 =
+* Building blocks: 94 patterns (boxes, heroes, sections, galleries, sliders), image focus for smartphones, gentle animations, expert settings for typography, layout, header and footer.
 
 = 0.1.0 =
 * Technical foundation: theme.json design tokens, templates, administration shell, design manager prototype.
