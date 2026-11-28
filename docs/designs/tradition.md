@@ -188,7 +188,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 | A13 | Kartenplatzhalter: eigenes, lizenziertes Bild statt Google-Maps-Screenshot | Urheberrecht | gering |
 | A14 | Wellen-SVG neu gezeichnet (ähnliche Form) | keine Übernahme fremder Gestaltungsdateien | minimal |
 | A15 | Agentur-Link der bisherigen Seite entfällt (frei konfigurierbarer Zusatzlink) | gehört nicht zum Theme | – |
-| A16 | Links, Markenwort im Fließtext und orange Textstellen in `#A34709` statt `#B9520A` (Token `accent-strong`); aktiver Menüpunkt ebenfalls in dieser Farbe statt `#EA670C` | `#B9520A` erreicht auf Weiß 4,91 : 1, auf den grauen Boxen (`#F0F0F0`) aber nur 4,30 : 1; `#EA670C` als Menütext in 20 px/400 nur 3,25 : 1. Ergänzt in Phase 3 (Befund der Kontrastprüfung) | gering (etwas dunkleres Orange in Texten) |
+| A16 | Links, Markenwort im Fließtext und orange Textstellen in `#A34709` statt `#B9520A` (Token `accent-strong`); aktiver Menüpunkt ebenfalls in dieser Farbe statt `#EA670C` | `#B9520A` erreicht auf Weiß 4,91 : 1, auf den grauen Boxen (`#F0F0F0`) aber nur 4,30 : 1; `#EA670C` als Menütext in 20 px/400 nur 3,25 : 1. Ergänzt in Phase 3 (Befund der Kontrastprüfung); **entschieden 28.11.2026, Auftraggeber** | gering (etwas dunkleres Orange in Texten) |
 
 ## 12. Benötigte Originalressourcen (vom Verein bereitzustellen)
 

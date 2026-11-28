@@ -39,7 +39,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kontrastbericht, path: test-results/contrast/ }
-      - run: VEREINSWERK_PHASE=3 python3 tools/projekt/check-backlog.py
+      - run: VEREINSWERK_PHASE=4a python3 tools/projekt/check-backlog.py
       - name: Reproduzierbarer ZIP-Build
         run: |
           node tools/build-zip.mjs

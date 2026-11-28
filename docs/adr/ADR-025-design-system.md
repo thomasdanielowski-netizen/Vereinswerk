@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (Phase 3, 28.11.2026); Bestätigung durch den Auftraggeber mit Phasenbericht 3 |
+| Status | **entschieden und bestätigt** (Phase 3; Bestätigung durch den Auftraggeber am 28.11.2026, inkl. „Designwechsel nur über Vereinswerk“) |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
 | Betrifft | `themes/vereinswerk/theme.json`, `designs/`, `styles/sections/`, `patterns/header-*`/`footer-*`, `inc/Design/`, `assets/css/`, `packages/contrast/`, `tools/check-contrast.mjs`, `tools/check-theme-json.mjs` |

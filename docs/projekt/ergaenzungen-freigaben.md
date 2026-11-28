@@ -344,3 +344,22 @@ Lege mir nach Abschluss der Phase 1b den vorgesehenen Phasenbericht einschließl
 Warte anschließend auf meine Freigabe für Phase 2.
 
 Der bisher vereinbarte Funktionsumfang bleibt vollständig erhalten. Unser Ziel ist weiterhin ein ausgereiftes, zukunftsorientiertes Premium-Produkt mit außergewöhnlich einfacher Bedienbarkeit.
+
+## Freigabe 3 – Phase 2 (28.11.2026)
+
+Wortlaut: „Freigabe für Phase 2, Entscheidungen 1–3 wie empfohlen“ (Phasenbericht 1b). Nachgetragen in Phase 4a.
+
+## Freigabe 4 – Phase 3 (28.11.2026)
+
+Wortlaut: „Freigabe für Phase 3“ (Phasenbericht 2). Nachgetragen in Phase 4a.
+
+## Freigabe 5 – Designs und Phase 4a (28.11.2026)
+
+Auswahl des Auftraggebers auf die Fragen zum Phasenbericht 3:
+
+| Punkt | Entscheidung |
+|---|---|
+| Designabnahme | Die vier Designs werden anhand der Bildschirmfotos freigegeben; eine Ansicht in der laufenden Umgebung ist nicht nötig („Erst Phase-4a-Plan“). Ein ausgefüllter Bewertungsbogen (T-MAN-DESIGN-REVIEW) liegt nicht vor. |
+| Tradition A16 | angenommen: `#A34709` für orange Texte, Links und das Markenwort im Fließtext |
+| Designwechsel | nur über Vereinswerk → Webseite gestalten; keine Auswahl unter „Stile durchsuchen“ im Website-Editor (ADR-025) |
+| Phase 4a | Plan freigegeben. UX-Entwürfe mit `@wordpress/components` und Beispieldaten; Ablage als privates Artifact auf claude.ai und im Repository; Testleitfaden für 2–3 Personen wird mitgeliefert |

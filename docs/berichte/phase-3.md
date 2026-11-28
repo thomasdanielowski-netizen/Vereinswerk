@@ -7,7 +7,7 @@
 | Branch | `claude/phase-3-design-system` (von `claude/phase-2-fundament`) |
 | Stand | Commit `04254dc` (Code und Baseline) + Abschlusscommit dieses Berichts; CI grün (Lauf 46128105098, 15/15 Jobs) |
 | Verfasst von | Claude (Projektteam) |
-| Freigabe für Phase 4 | **ausstehend** |
+| Freigabe für Phase 4 | **erteilt am 28.11.2026** (Designs anhand der Bildschirmfotos; A16 angenommen; Designwechsel nur über Vereinswerk; siehe `docs/projekt/ergaenzungen-freigaben.md`, Freigabe 5) |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und/oder in der CI, mit Nachweis).
 > - **Emuliert:** alle Bildschirmbreiten und die Browser-Engines Firefox/WebKit in Playwright.
