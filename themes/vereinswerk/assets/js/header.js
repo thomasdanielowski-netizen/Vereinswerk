@@ -1,14 +1,23 @@
 /**
- * Vereinswerk: Zustand „beim Scrollen“ für fixierte Kopfbereiche (unter 1 kB, ohne Abhängigkeiten).
- * Setzt `vw-is-scrolled` am Kopfbereich, sobald die Seite gescrollt ist. Die Gestaltung
- * (Hintergrund, Schatten, kompaktes Logo) liegt im CSS; Übergänge entfallen bei
- * `prefers-reduced-motion` über das Basis-CSS.
+ * Vereinswerk: fixierte Kopfbereiche (klein, ohne Abhängigkeiten).
+ * - Setzt `vw-is-scrolled`, sobald die Seite gescrollt ist (Gestaltung im CSS; Übergänge
+ *   entfallen bei `prefers-reduced-motion` über das Basis-CSS).
+ * - Misst die tatsächliche Höhe als `--vw-header-h`: Bricht das Menü um, liegt ein
+ *   transparenter Kopfbereich trotzdem vollständig über dem Banner.
  */
 ( function () {
 	const header = document.querySelector( '.vw-site-header.vw-is-sticky' );
 	if ( ! header ) {
 		return;
 	}
+	const root = document.documentElement;
+	const measure = function () {
+		root.style.setProperty( '--vw-header-h', header.offsetHeight + 'px' );
+	};
+	if ( 'ResizeObserver' in window ) {
+		new window.ResizeObserver( measure ).observe( header );
+	}
+	measure();
 	let ticking = false;
 	const update = function () {
 		header.classList.toggle( 'vw-is-scrolled', window.scrollY > 8 );

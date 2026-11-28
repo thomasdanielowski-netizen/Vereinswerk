@@ -209,7 +209,7 @@ header.wp-block-template-part .vw-site-header {
 @media (min-width: 782px) {
 
 	.vw-has-hero header.wp-block-template-part:has(.vw-header--transparent, .vw-header--klassisch) {
-		margin-bottom: calc(-1 * var(--wp--custom--header--height));
+		margin-bottom: calc(-1 * var(--vw-header-h, var(--wp--custom--header--height)));
 	}
 
 	.vw-has-hero .vw-site-header:is(.vw-header--transparent, .vw-header--klassisch):not(.vw-is-scrolled) {
@@ -222,7 +222,7 @@ header.wp-block-template-part .vw-site-header {
 	}
 
 	.vw-has-hero:has(.vw-header--transparent, .vw-header--klassisch) .vw-hero {
-		padding-top: calc(var(--wp--custom--header--height) + var(--wp--preset--spacing--40));
+		padding-top: calc(var(--vw-header-h, var(--wp--custom--header--height)) + var(--wp--preset--spacing--40));
 	}
 }
 

@@ -292,6 +292,13 @@ Prüfkriterium ist jeweils der Vergleich von Inhalten, Menüs, Meta, Optionen un
 
 ### 8.3 Die vier Designs (gestalterische Spezifikation, Werte werden in Phase 3 finalisiert)
 
+> **Stand 28.11.2026 (Phase 3 umgesetzt):**
+> - Die finalen Werte stehen in `themes/vereinswerk/designs/<slug>/theme.json` und in den Steckbriefen `docs/designs/`.
+> - Abweichungen von dieser Tabelle:
+>   - Gemeinschaft nutzt **Nunito Sans** statt Source Sans 3 (ADR-010).
+>   - Die Designs liegen in `designs/` statt als Style Variations in `styles/` (ADR-025).
+>   - Die Palette hat 22 Farben.
+
 | Merkmal | 1 Gemeinschaft (Standard) | 2 Lebensfreude | 3 Klarheit | 4 Tradition – Wir mittendrin |
 |---|---|---|---|---|
 | Charakter | warm, menschlich, einladend | emotional, bildstark, kontrastreich | ruhig, minimal, maximal lesbar | vertrautes Bild der Referenzseite |

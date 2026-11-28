@@ -687,7 +687,7 @@ Gemeinsame Rahmenbedingungen für alle Szenarien:
 
 ## Ergebnisse Phase 3 (28.11.2026)
 
-CI-Lauf RUNID (Branch `claude/phase-3-design-system`). Emulierte Viewports; echte Geräte, Browser-Handtests und Hilfstechnik sind nicht Teil dieser Ergebnisse (Plan §20).
+CI-Lauf siehe Phasenbericht 3 (Branch `claude/phase-3-design-system`). Emulierte Viewports; echte Geräte, Browser-Handtests und Hilfstechnik sind nicht Teil dieser Ergebnisse (Plan §20).
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
