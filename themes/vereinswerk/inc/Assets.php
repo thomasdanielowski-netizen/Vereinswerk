@@ -34,7 +34,8 @@ final class Assets {
 	 * CSS pro Block (nur wenn der Block auf der Seite vorkommt).
 	 */
 	public static function block_styles(): void {
-		foreach ( glob( Theme::path( 'assets/css/blocks/*.css' ) ) ?: array() as $file ) {
+		$files = glob( Theme::path( 'assets/css/blocks/*.css' ) );
+		foreach ( false === $files ? array() : $files as $file ) {
 			$block = str_replace( '--', '/', basename( $file, '.css' ) );
 			wp_enqueue_block_style(
 				$block,

@@ -15,7 +15,9 @@ function stripTags( html = '' ) {
 
 function richText( value ) {
 	// RichText-Werte sind Strings oder (ab WP 6.5) RichTextData-Objekte mit toString().
-	return stripTags( value === undefined || value === null ? '' : String( value ) );
+	return stripTags(
+		value === undefined || value === null ? '' : String( value )
+	);
 }
 
 /**
@@ -35,7 +37,13 @@ export function summarizeBlock( block ) {
 		if ( name === 'core/paragraph' && ! result.text ) {
 			result.text = richText( attributes.content );
 		}
-		if ( IMAGE_BLOCKS.includes( name ) && ( attributes.url || attributes.mediaUrl || attributes.id || attributes.mediaId ) ) {
+		if (
+			IMAGE_BLOCKS.includes( name ) &&
+			( attributes.url ||
+				attributes.mediaUrl ||
+				attributes.id ||
+				attributes.mediaId )
+		) {
 			result.images++;
 		}
 		if ( name === 'core/button' ) {
@@ -45,7 +53,8 @@ export function summarizeBlock( block ) {
 	};
 	walk( block );
 	if ( result.text.length > 90 ) {
-		result.text = result.text.slice( 0, 87 ).replace( /\s+\S*$/, '' ) + ' …';
+		result.text =
+			result.text.slice( 0, 87 ).replace( /\s+\S*$/, '' ) + ' …';
 	}
 	return result;
 }

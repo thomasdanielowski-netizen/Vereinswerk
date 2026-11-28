@@ -33,6 +33,7 @@
 			<property name="text_domain" type="array">
 				<element value="vereinswerk"/>
 				<element value="vereinswerk-core"/>
+				<element value="vereinswerk-kernel"/>
 			</property>
 		</properties>
 	</rule>
@@ -41,7 +42,6 @@
 			<property name="prefixes" type="array">
 				<element value="vereinswerk"/>
 				<element value="Vereinswerk"/>
-				<element value="vw"/>
 			</property>
 		</properties>
 	</rule>

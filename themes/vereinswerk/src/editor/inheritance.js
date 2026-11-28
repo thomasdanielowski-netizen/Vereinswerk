@@ -11,19 +11,35 @@
  * @type {Object<string, string[]>}
  */
 export const OVERRIDE_PATHS = {
-	background: [ 'backgroundColor', 'style.color.background', 'gradient', 'style.color.gradient' ],
+	background: [
+		'backgroundColor',
+		'style.color.background',
+		'gradient',
+		'style.color.gradient',
+	],
 	text: [ 'textColor', 'style.color.text' ],
 	fontSize: [ 'fontSize', 'style.typography.fontSize' ],
 	padding: [ 'style.spacing.padding' ],
 	margin: [ 'style.spacing.margin' ],
 	radius: [ 'style.border.radius' ],
-	border: [ 'borderColor', 'style.border.color', 'style.border.width', 'style.border.style' ],
+	border: [
+		'borderColor',
+		'style.border.color',
+		'style.border.width',
+		'style.border.style',
+	],
 	shadow: [ 'style.shadow' ],
 	aspectRatio: [ 'aspectRatio', 'style.dimensions.aspectRatio' ],
 };
 
 function getPath( object, path ) {
-	return path.split( '.' ).reduce( ( value, key ) => ( value && typeof value === 'object' ? value[ key ] : undefined ), object );
+	return path
+		.split( '.' )
+		.reduce(
+			( value, key ) =>
+				value && typeof value === 'object' ? value[ key ] : undefined,
+			object
+		);
 }
 
 function isSet( value ) {
@@ -44,21 +60,32 @@ function isSet( value ) {
  */
 export function detectOverrides( attributes = {} ) {
 	return Object.keys( OVERRIDE_PATHS ).filter( ( id ) =>
-		OVERRIDE_PATHS[ id ].some( ( path ) => isSet( getPath( attributes, path ) ) )
+		OVERRIDE_PATHS[ id ].some( ( path ) =>
+			isSet( getPath( attributes, path ) )
+		)
 	);
 }
 
 function removePath( object, path ) {
-	const [ head, ...rest ] = path.split( '.' );
-	if ( ! object || typeof object !== 'object' || ! ( head in object ) ) {
+	if ( ! object || typeof object !== 'object' ) {
 		return object;
 	}
+	const parts = path.split( '.' );
+	const head = parts[ 0 ];
+	if ( ! ( head in object ) ) {
+		return object;
+	}
+	const rest = parts.slice( 1 );
 	const copy = { ...object };
 	if ( rest.length === 0 ) {
 		delete copy[ head ];
 	} else {
 		const child = removePath( copy[ head ], rest.join( '.' ) );
-		if ( child && typeof child === 'object' && Object.keys( child ).length === 0 ) {
+		if (
+			child &&
+			typeof child === 'object' &&
+			Object.keys( child ).length === 0
+		) {
 			delete copy[ head ];
 		} else {
 			copy[ head ] = child;

@@ -54,4 +54,4 @@ if ( ! function_exists( 'vereinswerk_kernel_boot' ) ) {
 		\Vereinswerk\Kernel\V1\Kernel::boot( $dir, (string) $candidates[ $dir ] );
 	}
 	add_action( 'after_setup_theme', 'vereinswerk_kernel_boot', 1 );
-}
+}//end if

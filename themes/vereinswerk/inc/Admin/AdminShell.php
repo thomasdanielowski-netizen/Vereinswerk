@@ -155,13 +155,13 @@ final class AdminShell {
 			'vereinswerk-admin',
 			'window.vereinswerkAdmin = ' . wp_json_encode(
 				array(
-					'area'        => self::current_area(),
-					'areas'       => $areas,
-					'sections'    => $sections,
-					'siteUrl'     => home_url( '/' ),
+					'area'         => self::current_area(),
+					'areas'        => $areas,
+					'sections'     => $sections,
+					'siteUrl'      => home_url( '/' ),
 					'activeDesign' => DesignManager::active(),
 					'pluginActive' => defined( 'VEREINSWERK_CORE_VERSION' ),
-					'can'         => array(
+					'can'          => array(
 						'designs' => current_user_can( 'edit_theme_options' ),
 						'manage'  => current_user_can( 'manage_options' ),
 					),

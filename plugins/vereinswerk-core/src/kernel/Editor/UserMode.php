@@ -20,9 +20,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class UserMode {
 
-	public const META      = 'vereinswerk_mode';
-	public const BEGINNER  = 'beginner';
-	public const EXPERT    = 'expert';
+	public const META     = 'vereinswerk_mode';
+	public const BEGINNER = 'beginner';
+	public const EXPERT   = 'expert';
 
 	/**
 	 * Hooks registrieren.
@@ -115,11 +115,11 @@ final class UserMode {
 	}
 
 	/**
-	 * theme.json-Einstellungen im Editor einschränken.
+	 * Einstellungen aus theme.json im Editor einschränken.
 	 *
 	 * @param WP_Theme_JSON_Data $theme_json Daten.
 	 */
-	public static function restrict_theme_json( $theme_json ) {
+	public static function restrict_theme_json( WP_Theme_JSON_Data $theme_json ): WP_Theme_JSON_Data {
 		if ( ! self::applies() ) {
 			return $theme_json;
 		}
@@ -142,7 +142,7 @@ final class UserMode {
 		if ( ! self::applies() || ! $context instanceof WP_Block_Editor_Context || 'core/edit-post' !== $context->name ) {
 			return $allowed;
 		}
-		$curated = array(
+		$curated    = array(
 			'core/paragraph',
 			'core/heading',
 			'core/list',

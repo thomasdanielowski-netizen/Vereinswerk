@@ -44,8 +44,8 @@ final class SignatureVerifier {
 	 * @var array<string,string>
 	 */
 	private const PACKAGES = array(
-		'theme:vereinswerk'                                => 'vereinswerk',
-		'plugin:vereinswerk-core/vereinswerk-core.php'     => 'vereinswerk-core',
+		'theme:vereinswerk'                            => 'vereinswerk',
+		'plugin:vereinswerk-core/vereinswerk-core.php' => 'vereinswerk-core',
 	);
 
 	/**

@@ -1,6 +1,7 @@
 /*
- * Vereinswerk – Basis-Styles (Phase 2, bewusst minimal; Designsysteme folgen in Phase 3).
- * Farben, Schriften und Abstände kommen ausschließlich aus theme.json (Design-Tokens).
+ * Vereinswerk – Basis-Styles (Phase 2, bewusst minimal).
+ * Die Designsysteme folgen in Phase 3. Farben, Schriften und
+ * Abstände kommen ausschließlich aus theme.json (Design-Tokens).
  */
 
 html {
@@ -18,6 +19,7 @@ html {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
 	*,
 	*::before,
 	*::after {

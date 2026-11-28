@@ -52,7 +52,8 @@ final class DesignManager {
 	 */
 	public static function designs(): array {
 		$designs = array();
-		foreach ( glob( Theme::path( 'styles/*.json' ) ) ?: array() as $file ) {
+		$files   = glob( Theme::path( 'styles/*.json' ) );
+		foreach ( false === $files ? array() : $files as $file ) {
 			$data = wp_json_file_decode( $file, array( 'associative' => true ) );
 			if ( ! is_array( $data ) || ! empty( $data['blockTypes'] ) ) {
 				continue;
@@ -142,16 +143,16 @@ final class DesignManager {
 		if ( $state['active'] === $slug ) {
 			return true;
 		}
-		$previous                         = $state['active'];
+		$previous                        = $state['active'];
 		$state['snapshots'][ $previous ] = array(
 			'data'     => self::current_user_data(),
 			'saved_at' => current_time( 'mysql', true ),
 			'saved_by' => get_current_user_id(),
 		);
-		$target = isset( $state['snapshots'][ $slug ]['data'] ) && is_array( $state['snapshots'][ $slug ]['data'] )
+		$target                          = isset( $state['snapshots'][ $slug ]['data'] ) && is_array( $state['snapshots'][ $slug ]['data'] )
 			? $state['snapshots'][ $slug ]['data']
 			: self::factory_data( $slug );
-		$result = self::write_user_data( (array) $target );
+		$result                          = self::write_user_data( (array) $target );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
@@ -199,8 +200,8 @@ final class DesignManager {
 	 * @param array<string,mixed> $changes Pfad (z. B. "styles.color.background") => Wert.
 	 */
 	public static function save_draft( array $changes ): void {
-		$state = self::state();
-		$base  = $state['draft']['base'] ?? self::current_user_data();
+		$state          = self::state();
+		$base           = $state['draft']['base'] ?? self::current_user_data();
 		$state['draft'] = array(
 			'changes'   => array_merge( (array) ( $state['draft']['changes'] ?? array() ), $changes ),
 			'base'      => $base,
@@ -252,7 +253,7 @@ final class DesignManager {
 				);
 			}
 			$merged = $changed_elsewhere;
-		}
+		}//end if
 		foreach ( (array) $draft['changes'] as $path => $value ) {
 			$current = self::set_path( $current, (string) $path, $value );
 		}
@@ -280,7 +281,7 @@ final class DesignManager {
 	 *
 	 * @param WP_Theme_JSON_Data $theme_json Benutzerdaten.
 	 */
-	public static function preview_filter( $theme_json ) {
+	public static function preview_filter( WP_Theme_JSON_Data $theme_json ): WP_Theme_JSON_Data {
 		$slug = self::requested_preview();
 		if ( null === $slug ) {
 			return $theme_json;
@@ -393,7 +394,11 @@ final class DesignManager {
 			$path = '' === $prefix ? (string) $key : $prefix . '.' . $key;
 			$va   = $a[ $key ] ?? null;
 			$vb   = $b[ $key ] ?? null;
-			if ( is_array( $va ) && is_array( $vb ) && ! array_is_list( $va ) && ! array_is_list( $vb ) ) {
+			// Fehlt ein Teilbaum auf einer Seite, werden nur die tatsächlich gesetzten Blätter verglichen.
+			$is_map = static fn( $value ): bool => is_array( $value ) && ( array() === $value || ! array_is_list( $value ) );
+			$va     = ( null === $va && $is_map( $vb ) ) ? array() : $va;
+			$vb     = ( null === $vb && $is_map( $va ) ) ? array() : $vb;
+			if ( $is_map( $va ) && $is_map( $vb ) ) {
 				$paths = array_merge( $paths, self::diff_paths( $va, $vb, $path ) );
 			} elseif ( $va !== $vb ) {
 				$paths[] = $path;

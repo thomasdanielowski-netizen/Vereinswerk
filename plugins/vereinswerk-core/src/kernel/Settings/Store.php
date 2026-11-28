@@ -218,15 +218,17 @@ final class Store {
 		if ( $current === $expected_etag ) {
 			return;
 		}
-		$draft     = $this->read_draft( $section );
-		$published = $this->read_published( $section );
+		$draft       = $this->read_draft( $section );
+		$published   = $this->read_published( $section );
 		$draft_newer = strtotime( $draft['modified'] . ' UTC' ) >= strtotime( $published['modified'] . ' UTC' );
+		// phpcs:disable WordPress.Security.EscapeOutput.ExceptionNotEscaped -- Daten, keine Ausgabe; die Meldung wird im RestController maskiert.
 		throw new ConflictException(
 			$current,
 			$draft_newer ? $draft['modified_by'] : $published['modified_by'],
 			$draft_newer ? $draft['modified'] : $published['modified'],
 			$draft['changes']
 		);
+		// phpcs:enable
 	}
 
 	/**

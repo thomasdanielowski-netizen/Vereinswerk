@@ -213,7 +213,7 @@ final class RestController {
 					'changes'     => $conflict->changes,
 				)
 			);
-		}
+		}//end try
 		return $this->section_response( $section );
 	}
 

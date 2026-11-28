@@ -10,26 +10,52 @@ import Designs from './designs';
 import SettingsForm from './settings-form';
 import './admin.scss';
 
-const config = window.vereinswerkAdmin || { area: 'overview', areas: [], sections: [], can: {} };
+const config = window.vereinswerkAdmin || {
+	area: 'overview',
+	areas: [],
+	sections: [],
+	can: {},
+};
 
 function Placeholder( { children } ) {
-	return <p className="vw-admin__placeholder">{ children || __( 'This area is being built (Phase 4).', 'vereinswerk' ) }</p>;
+	return (
+		<p className="vw-admin__placeholder">
+			{ children ||
+				__( 'This area is being built (Phase 4).', 'vereinswerk' ) }
+		</p>
+	);
 }
 
 function Overview() {
-	const tiles = config.areas.filter( ( a ) => [ 'content', 'design', 'manage' ].includes( a.id ) );
+	const tiles = config.areas.filter( ( a ) =>
+		[ 'content', 'design', 'manage' ].includes( a.id )
+	);
 	return (
 		<>
-			<p>{ __( 'Welcome! Choose what you would like to do.', 'vereinswerk' ) }</p>
+			<p>
+				{ __(
+					'Welcome! Choose what you would like to do.',
+					'vereinswerk'
+				) }
+			</p>
 			<div className="vw-admin__tiles">
 				{ tiles.map( ( area ) => (
-					<a key={ area.id } className="vw-admin__tile" href={ area.url }>
+					<a
+						key={ area.id }
+						className="vw-admin__tile"
+						href={ area.url }
+					>
 						<strong>{ area.label }</strong>
 					</a>
 				) ) }
 			</div>
 			{ ! config.pluginActive && (
-				<p className="vw-admin__hint">{ __( 'Tip: The free companion plugin “Vereinswerk Core” adds projects, events, team, partners and forms.', 'vereinswerk' ) }</p>
+				<p className="vw-admin__hint">
+					{ __(
+						'Tip: The free companion plugin “Vereinswerk Core” adds projects, events, team, partners and forms.',
+						'vereinswerk'
+					) }
+				</p>
 			) }
 		</>
 	);
@@ -50,13 +76,20 @@ function Content() {
 					</li>
 				) ) }
 			</ul>
-			<Placeholder>{ __( 'Projects, events, team and partners follow with Vereinswerk Core (Phase 6).', 'vereinswerk' ) }</Placeholder>
+			<Placeholder>
+				{ __(
+					'Projects, events, team and partners follow with Vereinswerk Core (Phase 6).',
+					'vereinswerk'
+				) }
+			</Placeholder>
 		</>
 	);
 }
 
 function Manage() {
-	const pluginSections = config.sections.filter( ( s ) => s.area === 'manage' && s.settings );
+	const pluginSections = config.sections.filter(
+		( s ) => s.area === 'manage' && s.settings
+	);
 	return (
 		<>
 			<h2>{ __( 'Organisation details', 'vereinswerk' ) }</h2>
@@ -78,10 +111,22 @@ function Help() {
 		apiFetch( { path: '/vereinswerk/v1/settings-index' } ).then( setIndex );
 	}, [] );
 	const q = term.trim().toLowerCase();
-	const hits = q ? index.filter( ( e ) => [ e.label, e.help, e.sectionLabel, ...( e.keywords || [] ) ].join( ' ' ).toLowerCase().includes( q ) ) : [];
+	const hits = q
+		? index.filter( ( e ) =>
+				[ e.label, e.help, e.sectionLabel, ...( e.keywords || [] ) ]
+					.join( ' ' )
+					.toLowerCase()
+					.includes( q )
+			)
+		: [];
 	return (
 		<>
-			<SearchControl __nextHasNoMarginBottom label={ __( 'Search settings', 'vereinswerk' ) } value={ term } onChange={ setTerm } />
+			<SearchControl
+				__nextHasNoMarginBottom
+				label={ __( 'Search settings', 'vereinswerk' ) }
+				value={ term }
+				onChange={ setTerm }
+			/>
 			<ul className="vw-admin__search-results" aria-live="polite">
 				{ hits.map( ( e ) => (
 					<li key={ `${ e.section }.${ e.key }` }>
@@ -90,12 +135,23 @@ function Help() {
 					</li>
 				) ) }
 			</ul>
-			<Placeholder>{ __( 'The full manual follows in later phases.', 'vereinswerk' ) }</Placeholder>
+			<Placeholder>
+				{ __(
+					'The full manual follows in later phases.',
+					'vereinswerk'
+				) }
+			</Placeholder>
 		</>
 	);
 }
 
-const VIEWS = { overview: Overview, content: Content, design: Designs, manage: Manage, help: Help };
+const VIEWS = {
+	overview: Overview,
+	content: Content,
+	design: Designs,
+	manage: Manage,
+	help: Help,
+};
 
 function App() {
 	const View = VIEWS[ config.area ] || Overview;
@@ -108,7 +164,14 @@ function App() {
 					<ul>
 						{ config.areas.map( ( a ) => (
 							<li key={ a.id }>
-								<a href={ a.url } aria-current={ a.id === config.area ? 'page' : undefined }>
+								<a
+									href={ a.url }
+									aria-current={
+										a.id === config.area
+											? 'page'
+											: undefined
+									}
+								>
 									{ a.label }
 								</a>
 							</li>

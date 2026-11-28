@@ -26,21 +26,21 @@ final class UsageIndex {
 	 * @var array<string,string>
 	 */
 	public const OVERRIDES = array(
-		'backgroundColor'               => 'background',
-		'style.color.background'        => 'background',
-		'textColor'                     => 'text',
-		'style.color.text'              => 'text',
-		'fontSize'                      => 'fontSize',
-		'style.typography.fontSize'     => 'fontSize',
-		'style.spacing.padding'         => 'padding',
-		'style.spacing.margin'          => 'margin',
-		'style.border.radius'           => 'radius',
-		'style.border.width'            => 'border',
-		'style.border.color'            => 'border',
-		'borderColor'                   => 'border',
-		'style.shadow'                  => 'shadow',
-		'style.dimensions.aspectRatio'  => 'aspectRatio',
-		'aspectRatio'                   => 'aspectRatio',
+		'backgroundColor'              => 'background',
+		'style.color.background'       => 'background',
+		'textColor'                    => 'text',
+		'style.color.text'             => 'text',
+		'fontSize'                     => 'fontSize',
+		'style.typography.fontSize'    => 'fontSize',
+		'style.spacing.padding'        => 'padding',
+		'style.spacing.margin'         => 'margin',
+		'style.border.radius'          => 'radius',
+		'style.border.width'           => 'border',
+		'style.border.color'           => 'border',
+		'borderColor'                  => 'border',
+		'style.shadow'                 => 'shadow',
+		'style.dimensions.aspectRatio' => 'aspectRatio',
+		'aspectRatio'                  => 'aspectRatio',
 	);
 
 	/**
@@ -169,7 +169,7 @@ final class UsageIndex {
 	/**
 	 * Rekursiv durch Blöcke laufen.
 	 *
-	 * @param array<int,array<string,mixed>> $blocks Blöcke.
+	 * @param array<int,array<string,mixed>>    $blocks Blöcke.
 	 * @param array<string,array<string,mixed>> $usage  Ergebnis (per Referenz).
 	 */
 	private static function walk( array $blocks, array &$usage ): void {
