@@ -132,7 +132,9 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 				await page.goto( pageUrl, { waitUntil: 'networkidle' } );
 				await page.addStyleTag( {
 					content:
-						'*,*::before,*::after{transition:none!important;animation:none!important}',
+						// Fixierter Kopfbereich (z. B. Lebensfreude) bleibt im Fluss, damit er
+						// Aufnahmen einzelner Abschnitte je nach Scrollposition nicht überdeckt.
+						'*,*::before,*::after{transition:none!important;animation:none!important}header.wp-block-template-part{position:relative!important}',
 				} );
 				await page.evaluate( async () => {
 					for (
