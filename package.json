@@ -31,6 +31,7 @@
 		"zip": "npm run build && node tools/build-zip.mjs"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
 		"@playwright/test": "1.63.0",
 		"@wordpress/e2e-test-utils-playwright": "3.3.0",
 		"@wordpress/env": "12.2.0",
