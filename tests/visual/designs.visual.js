@@ -29,6 +29,7 @@ const WIDTHS = [
 	{ width: 390, height: 844 },
 ];
 const FULL = path.join( __dirname, '../../test-results/visual/full' );
+const NARROW = { width: 320, height: 640 };
 
 async function rest() {
 	const context = await request.newContext( {
@@ -114,6 +115,23 @@ for ( const design of DESIGNS ) {
 			}
 		} );
 
+		test( 'alle Seiten @ 320px ohne Überlauf', async ( { browser } ) => {
+			const context = await browser.newContext( {
+				viewport: NARROW,
+				deviceScaleFactor: 1,
+			} );
+			const page = await context.newPage();
+			for ( const target of PAGES ) {
+				await page.goto( target.url, { waitUntil: 'networkidle' } );
+				const overflow = await page.evaluate(
+					() =>
+						document.documentElement.scrollWidth - window.innerWidth
+				);
+				expect( overflow, `${ target.name } bei 320 px` ).toBe( 0 );
+			}
+			await context.close();
+		} );
+
 		for ( const viewport of WIDTHS ) {
 			for ( const target of PAGES ) {
 				test( `${ target.name } @ ${ viewport.width }px`, async ( {
@@ -126,7 +144,11 @@ for ( const design of DESIGNS ) {
 					} );
 					const page = await context.newPage();
 					const external = [];
+					const fonts = new Set();
 					page.on( 'request', ( req ) => {
+						if ( req.resourceType() === 'font' ) {
+							fonts.add( new URL( req.url() ).pathname );
+						}
 						const url = new URL( req.url() );
 						if (
 							! [ 'localhost', '127.0.0.1' ].includes(
@@ -151,7 +173,28 @@ for ( const design of DESIGNS ) {
 					);
 					expect( overflow, 'kein horizontaler Überlauf' ).toBe( 0 );
 
-					if ( viewport.width === 1440 || viewport.width === 390 ) {
+					// T-A11Y-HEADINGS: Sprunglink, genau eine H1, Landmarks.
+					await expect( page.locator( 'h1' ) ).toHaveCount( 1 );
+					await expect( page.locator( '#wp-skip-link' ) ).toHaveCount(
+						1
+					);
+					await expect( page.locator( 'main' ) ).toHaveCount( 1 );
+
+					// T-PERF-FONTS: höchstens 2 Familien und 4 Dateien, nur WOFF2, nur lokal.
+					expect( fonts.size ).toBeLessThanOrEqual( 4 );
+					for ( const font of fonts ) {
+						expect( font ).toMatch(
+							/\/themes\/vereinswerk\/assets\/fonts\/.+\.woff2$/
+						);
+					}
+					const families = new Set(
+						[ ...fonts ].map(
+							( f ) => f.split( '/' ).slice( -2, -1 )[ 0 ]
+						)
+					);
+					expect( families.size ).toBeLessThanOrEqual( 2 );
+
+					{
 						const results = await new AxeBuilder( { page } )
 							.withTags( [
 								'wcag2a',

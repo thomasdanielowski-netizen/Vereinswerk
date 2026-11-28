@@ -265,6 +265,11 @@ header.wp-block-template-part .vw-site-header {
 	margin: 0;
 }
 
+/* Buttons behalten die normale Größe (Kontrastregel „große Schrift“, z. B. Tradition). */
+.vw-header-topbar .wp-element-button {
+	font-size: var(--wp--preset--font-size--medium);
+}
+
 .vw-header-main {
 	padding-block: var(--wp--preset--spacing--30);
 }

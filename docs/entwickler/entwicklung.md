@@ -26,8 +26,12 @@ npm run env:start     # WordPress 7.1.5 + SQLite unter http://localhost:8889 (ad
 | Lint | `composer lint` (PHPCS), `composer analyse` (PHPStan, Level 6), `npm run lint:js`, `npm run lint:css` |
 | Unit-Tests JS | `npm run test:js` (Vitest) |
 | PHPUnit | `composer test` (WordPress-Testsuite, lokal SQLite) |
-| E2E | `npm run test:e2e -- --trace off` (Playwright, benötigt laufende Umgebung) |
-| Projektprüfungen | `npm run check` (Voraussetzungen, Kern-Kopien, theme.json-Schema, Backlog) |
+| E2E | `npm run test:e2e -- --trace off` (Chromium) bzw. `npm run test:e2e:all -- --trace off` (zusätzlich Firefox und WebKit) |
+| Visuelle Prüfung | `npm run test:visual` (legt die Bewertungsseite an; 120 Aufnahmen; Baseline aus der CI maßgeblich, siehe `design-system.md`) |
+| Bewertungsseite anlegen | `npm run seed:review` |
+| Kontrastprüfung | `npm run check:contrast` (alle Designs, WCAG 2.2 AA) |
+| Schriften neu bauen | `python3 tools/fonts/build-fonts.py` (venv mit fonttools und brotli, siehe `tools/fonts/fonts.json`) |
+| Projektprüfungen | `npm run check` (Voraussetzungen, Kern-Kopien, theme.json-Schema und Vollständigkeit der Designs, Kontrast, Backlog) |
 | Kern synchronisieren | `npm run sync:kernel` |
 | Übersetzungen | `npm run i18n` (POT, de_DE.po/.mo, JSON für Skripte) |
 | Installationspakete | `npm run zip` → `dist/` (reproduzierbar, mit unsigniertem Manifest) |

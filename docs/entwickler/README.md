@@ -1,9 +1,10 @@
-# Entwicklerhandbuch (Stand Phase 2)
+# Entwicklerhandbuch (Stand Phase 3)
 
 | Kapitel | Inhalt |
 |---|---|
 | [entwicklung.md](entwicklung.md) | Voraussetzungen, Einrichtung, Befehle, Tests, Build, Übersetzungen, Coding-Standards |
 | [architektur.md](architektur.md) | Aufbau Theme / Plugin / gemeinsamer Kern, Verzeichnisstruktur, Datenflüsse |
 | [schnittstellen.md](schnittstellen.md) | REST-Routen, Hooks und Filter, Einstellungs-Registry, Block-Bindings |
+| [design-system.md](design-system.md) | Design-Tokens, Designs, Komponenten, Kopf-/Fußbereich-Varianten, Optionen, Kontrastprüfung, fünftes Design hinzufügen |
 
-Weitere Kapitel (Datenmodell, Design-Tokens, eigene Blöcke, Release-Prozess) folgen mit den jeweiligen Phasen.
+Weitere Kapitel (Datenmodell, eigene Blöcke, Release-Prozess) folgen mit den jeweiligen Phasen.

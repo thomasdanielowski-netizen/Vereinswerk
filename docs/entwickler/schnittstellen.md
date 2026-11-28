@@ -35,7 +35,7 @@ Zusätzlich: Benutzer-Meta `vereinswerk_mode` über `/wp/v2/users/me`.
 |---|---|
 | `vereinswerk_kernel_candidates` | Kernkopien (intern) |
 | `vereinswerk_settings_sanitize` | zusätzliche Prüfung/Bereinigung je Bereich (`WP_Error` möglich) |
-| `vereinswerk_designs` | Designs ergänzen (fünftes Design ohne Umbau) |
+| `vereinswerk_designs` | Designs ergänzen (fünftes Design ohne Umbau): `slug => {title, file, dir}`, siehe `design-system.md` |
 | `vereinswerk_admin_sections` | Bereiche in die Verwaltung einhängen (Plugin) |
 | `vereinswerk_user_mode` | Modus eines Nutzers übersteuern (z. B. je Rolle) |
 | `vereinswerk_beginner_blocks` | erlaubte Blöcke im Einsteigermodus |
@@ -67,3 +67,16 @@ Ein doppelt registrierter Schlüssel wirft im Debug-Modus eine Ausnahme (E5: ein
 ## Block-Bindings
 
 `{"source":"vereinswerk/organization","args":{"key":"email"}}`: liefert den **veröffentlichten** Wert eines Feldes der Vereinsdaten (maskiert). Entwürfe erscheinen nie im Frontend.
+
+Abgeleitete Schlüssel (Phase 3): `postal_city`, `address`, `email_link` (`mailto:`, kodiert), `phone_link` (`tel:`), `copyright` („© Jahr Name“, Jahr zur Laufzeit), `privacy_link`, `iban_line`, `bic_line`. Ist der Wert leer, gibt das Theme den Block gar nicht aus (kein leerer Absatz).
+
+## Einstellungsbereich `layout` (Theme, Phase 3)
+
+| Schlüssel | Typ | Bedeutung |
+|---|---|---|
+| `header_variant` | string | `''` (Standard des Designs) oder `links`, `zentriert`, `geteilt`, `zweizeilig`, `kompakt`, `transparent`, `klassisch` |
+| `footer_variant` | string | `''` oder `1sp`, `2sp`, `3sp`, `4sp`, `kompakt`, `umfangreich`, `klassisch` |
+| `header_button_label`, `header_button_url` | string | hervorgehobener Button im Kopfbereich (nur mit Ziel sichtbar; wechselt mit allen Designs) |
+| `design_options` | string[] | aktivierte Optionen des Designs (z. B. `originalfarbe`) |
+
+Variante und Optionen gehören zum Design und werden vom Design-Manager pro Design gesichert.

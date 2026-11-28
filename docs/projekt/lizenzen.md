@@ -1,6 +1,6 @@
 # Lizenzregister
 
-Stand: 27.11.2026 · Status: **Gerüst** (Phase 1b). Es ist noch kein Code und keine Abhängigkeit im Repository installiert. Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
+Stand: 28.11.2026 · Status: **in Pflege** (Phase 3: Schriften, Wellenform, Platzhalterbilder ergänzt; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
 
 ## Regeln
 
@@ -58,31 +58,32 @@ Hinweis: Die Versionsangaben aus den Registry-Abfragen sind nicht mit der Kompat
 
 ## 4. Schriften
 
-Geprüft am 27.11.2026 im Repository `google/fonts` (Branch `main`): `ofl/<familie>/METADATA.pb` (Feld `license: "OFL"`) und `ofl/<familie>/OFL.txt` („licensed under the SIL Open Font License, Version 1.1“). Die Schriften werden **nicht** über Google Fonts geladen, sondern lokal ausgeliefert (ADR-010). Bezugsquelle und Version der gebündelten Dateien werden in Phase 3 festgelegt.
+Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit `5026800714d07231937d92eb4cceabf06e05d74e` (`tools/fonts/fonts.json`). **Verarbeitung:** `tools/fonts/build-fonts.py` (fonttools 4.60.1, brotli 1.1.0): Achsen außer `wght` fixiert, Teilmenge Latin + Latin-Ext (Unicode-Bereiche in `fonts.json`), WOFF2 ohne Hinting. Nach OFL-1.1 ist das Ergebnis eine „Modified Version“; keine der gebündelten Familien führt einen Reserved Font Name (geprüft in `OFL.txt`), die Namen dürfen also bleiben. Ausgeliefert wird je Familie `OFL.txt` mit Copyright-Zeile in `themes/vereinswerk/assets/fonts/<familie>/`. Die Schriften werden **nicht** über Google Fonts geladen (keine externen Anfragen, geprüft in `tests/visual/`).
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Figtree (Design 1, Überschriften) | offen | OFL-1.1 | nicht als Codelizenz zu bewerten; OFL-1.1 erlaubt die Bündelung mit Software bei Beilage des Lizenztexts (Bedingung 2 der OFL-1.1) – Einordnung zu bestätigen | google/fonts `ofl/figtree`; Upstream github.com/erikdkennedy/figtree; Copyright 2022 The Figtree Project Authors | geplant, Lizenz geprüft |
-| Source Sans 3 (Design 1, Text) | offen | OFL-1.1, **Reserved Font Name „Source“** | wie Figtree; **zusätzlich zu prüfen:** ob ein Subset (Latin + Latin-Ext, Plan 16) als „Modified Version“ den reservierten Namen nicht tragen darf (Bedingung 3 der OFL-1.1: gilt nur für den primären, Nutzern angezeigten Schriftnamen) | google/fonts `ofl/sourcesans3`; Upstream github.com/adobe-fonts/source-sans; Copyright 2010–2020 Adobe | geplant, Lizenz geprüft, RFN-Frage offen |
-| Fraunces (Design 2, Überschriften) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/fraunces`; Upstream github.com/undercasetype/Fraunces; Copyright 2018 The Fraunces Project Authors | geplant, Lizenz geprüft |
-| Inter (Design 2, Text) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/inter`; Upstream github.com/rsms/inter; Copyright 2020 The Inter Project Authors | geplant, Lizenz geprüft |
-| Atkinson Hyperlegible Next (Design 3) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/atkinsonhyperlegiblenext`; Upstream github.com/googlefonts/atkinson-hyperlegible-next; Copyright 2020–2024 The Atkinson Hyperlegible Next Project Authors | geplant, Lizenz geprüft |
-| Open Sans (Design 4 „Tradition“, Text und Überschriften; ersetzt die Schriftdateien der Referenzseite) | offen (variable Schrift `OpenSans[wdth,wght]`) | OFL-1.1 (kein Reserved Font Name im Lizenztext) | wie Figtree | google/fonts `ofl/opensans` (METADATA.pb `license: "OFL"`, OFL.txt: „Copyright 2020 The Open Sans Project Authors“), geprüft am 27.11.2026 | geplant, Lizenz geprüft |
-| Schrift Design 4 „Tradition“ | offen | zu prüfen | zu prüfen | ergibt sich aus der Analyse der Referenzseite (Phase 1b); Originalschrift nur bei nachgewiesener Lizenz, sonst OFL-Alternative | offen |
-
-Bei Auslieferung: `assets/fonts/{familie}/LICENSE` (OFL-Text inkl. Copyright-Zeile) je Familie (Plan Abschnitt 5).
+| Figtree (Gemeinschaft, Überschriften) | google/fonts `5026800714`, Figtree[wght].ttf → `figtree-normal.woff2` (wght 400–800) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/figtree` am angegebenen Commit; Copyright 2022 The Figtree Project Authors | **ausgeliefert** (Phase 3) |
+| Nunito Sans (Gemeinschaft, Text; ersetzt Source Sans 3, ADR-010) | google/fonts `5026800714`, NunitoSans[YTLC,opsz,wdth,wght] + Italic → `nunito-sans-{normal,italic}.woff2` (wght 400–700; opsz 12, YTLC 500, wdth 100 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/nunitosans` am angegebenen Commit; Copyright 2016 The Nunito Sans Project Authors; kein Reserved Font Name | **ausgeliefert** (Phase 3) |
+| Fraunces (Lebensfreude, Überschriften) | google/fonts `5026800714`, Fraunces[SOFT,WONK,opsz,wght] → `fraunces-normal.woff2` (wght 400–800; opsz 72, SOFT 50, WONK 0 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/fraunces` am angegebenen Commit; Copyright 2018 The Fraunces Project Authors | **ausgeliefert** (Phase 3) |
+| Inter (Lebensfreude, Text) | google/fonts `5026800714`, Inter[opsz,wght] + Italic → `inter-{normal,italic}.woff2` (wght 400–700; opsz 14 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/inter` am angegebenen Commit; Copyright 2020 The Inter Project Authors | **ausgeliefert** (Phase 3) |
+| Atkinson Hyperlegible Next (Klarheit) | google/fonts `5026800714`, AtkinsonHyperlegibleNext[wght] + Italic → `atkinson-hyperlegible-next-{normal,italic}.woff2` (wght 400–800) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/atkinsonhyperlegiblenext` am angegebenen Commit; Copyright 2020–2024 The Atkinson Hyperlegible Next Project Authors | **ausgeliefert** (Phase 3) |
+| Open Sans (Tradition; ersetzt die Schriftdateien der Referenzseite) | google/fonts `5026800714`, OpenSans[wdth,wght] + Italic → `open-sans-{normal,italic}.woff2` (wght 400–700; wdth 100 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/opensans` am angegebenen Commit; Copyright 2020 The Open Sans Project Authors; kein Reserved Font Name | **ausgeliefert** (Phase 3) |
+| Source Sans 3 | – | OFL-1.1, Reserved Font Name „Source“ | – | – | **nicht verwendet** (ersetzt durch Nunito Sans, ADR-010) |
 
 ## 5. Icons
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Eigenes lokales Icon-Set (`themes/vereinswerk/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen |
+| Eigenes lokales Icon-Set (`themes/vereinswerk/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen; **in Phase 3 werden keine Icons ausgeliefert** (die Designs nutzen keine Symbole). Festlegung mit den Modulen in Phase 5 |
+| Icons der WordPress-Oberfläche (`@wordpress/icons`, Menü-Button, Editor) | mit WordPress 7.1 | GPL-2.0-or-later | ja | Teil von WordPress, nicht von Vereinswerk ausgeliefert | genutzt |
 
 ## 6. Demomedien
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden |
+| Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden (Phase 7) |
+| Platzhalterbilder der Bewertungsseite (`tests/fixtures/review-site/media/*.jpg`, `logo.png`) | Phase 3 | CC0 (selbst erstellt, abstrakte Formen, sichtbarer Platzhalterhinweis) | ja | erzeugt mit `tools/fixtures/make-placeholders.py` (reproduzierbar); nur Testdaten, nicht im Produkt | **vorhanden** |
+| Wellenform `themes/vereinswerk/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

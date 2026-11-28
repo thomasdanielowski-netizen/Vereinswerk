@@ -188,6 +188,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 | A13 | Kartenplatzhalter: eigenes, lizenziertes Bild statt Google-Maps-Screenshot | Urheberrecht | gering |
 | A14 | Wellen-SVG neu gezeichnet (ähnliche Form) | keine Übernahme fremder Gestaltungsdateien | minimal |
 | A15 | Agentur-Link der bisherigen Seite entfällt (frei konfigurierbarer Zusatzlink) | gehört nicht zum Theme | – |
+| A16 | Links, Markenwort im Fließtext und orange Textstellen in `#A34709` statt `#B9520A` (Token `accent-strong`); aktiver Menüpunkt ebenfalls in dieser Farbe statt `#EA670C` | `#B9520A` erreicht auf Weiß 4,91 : 1, auf den grauen Boxen (`#F0F0F0`) aber nur 4,30 : 1; `#EA670C` als Menütext in 20 px/400 nur 3,25 : 1. Ergänzt in Phase 3 (Befund der Kontrastprüfung) | gering (etwas dunkleres Orange in Texten) |
 
 ## 12. Benötigte Originalressourcen (vom Verein bereitzustellen)
 
@@ -203,6 +204,19 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 | Kartenplatzhalter (lizenziert) | JPG/WebP | offen |
 
 Bis diese Ressourcen vorliegen, verwendet die Demo **deutlich gekennzeichnete Platzhalter** („Platzhalter – Foto vom Verein einsetzen“).
+
+## 12a. Umsetzungsstand Phase 3 (28.11.2026)
+
+| Bereich | Stand |
+|---|---|
+| Tokens (Farben, Typografie, Abstände, Formen) | umgesetzt in `designs/tradition/theme.json` gemäß §2–4, inkl. A16 |
+| Kopfbereich „klassisch“ | umgesetzt: transparent über dem Banner, beim Scrollen weiß mit Schatten und kompaktem Logo (70 px); Spenden-Button als Kontur-Pille. **Offen:** kompaktes Bildzeichen-Logo als zweites Logo-Feld (Phase 4, Vereinsdaten); Menü-Umbruch bei 1200 px (Core: 600 px, Backlog) |
+| Banner | Mindesthöhe 830 px ab 1200 px Breite, weißer Schleier 60 %, Markenwort orange; die Banner-Patterns „Tradition groß/Seite“ folgen in Phase 5 |
+| Welle | eigene SVG (A14) als Trenner, „Welle unten“ für Gruppe/Banner und im Fußbereich |
+| Bilder | Block-Style „Versetzter Schatten“ (Pfirsich 44 %), Radius `clamp(1.25rem, 3vw, 2.5rem)` |
+| Fußbereich „klassisch“ | Welle, drei Spalten (Logo + Name, Kontakt aus den Vereinsdaten, Menü mit weißen Punkten), Unterzeile; Fläche `#B9520A` (A3) |
+| Option „Originalfarbe“ | im Manifest (`design.json`), Kontrastwarnung in der Kontrastprüfung und im visuellen Test; Anzeige in der Verwaltung ab Phase 4b |
+| Vergleich mit der Referenz | erster Bildschirm bei 1440 und 390 px in `docs/berichte/phase-3/tradition-vergleich-*.jpg`; Ganzseiten-Vergleich mit dem Demo-Set „Tradition“ (Phase 5/7) |
 
 ## 13. Abnahme
 
