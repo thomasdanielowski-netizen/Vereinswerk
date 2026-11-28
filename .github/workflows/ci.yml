@@ -1,0 +1,146 @@
+# Vereinswerk – kontinuierliche Integration (Plan §20, ADR-024).
+# PHPUnit und E2E laufen wie lokal gegen WordPress + SQLite (tools/local-env);
+# ein zusätzlicher wp-env-Job mit MariaDB ist vorerst nicht blockierend.
+name: CI
+
+on:
+  push:
+    branches: [ main, 'claude/**' ]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Projektprüfungen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/sync-kernel.mjs --check
+      - run: node tools/check-requirements.mjs
+      - run: node tools/check-theme-json.mjs
+      - run: VEREINSWERK_PHASE=2 python3 tools/projekt/check-backlog.py
+      - name: Reproduzierbarer ZIP-Build
+        run: |
+          node tools/build-zip.mjs
+          sha256sum dist/*.zip > first.sha
+          node tools/build-zip.mjs
+          sha256sum -c first.sha
+      - uses: actions/upload-artifact@v4
+        with: { name: pakete, path: dist/ }
+
+  php-lint:
+    name: PHP ${{ matrix.php }} – Syntax, PHPCS, PHPStan
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.3', '8.4', '8.5' ]
+        experimental: [ false ]
+        include:
+          - php: '8.6'
+            experimental: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: none, tools: composer }
+      - run: composer install --no-interaction --no-progress
+      - run: find themes plugins packages -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 -P4 php -l
+      - run: vendor/bin/phpcs
+        if: matrix.php == '8.3'
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+        if: matrix.php == '8.3'
+
+  js:
+    name: JavaScript/CSS – Lint, Unit-Tests, Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run test:js
+      - run: npm run build
+
+  phpunit:
+    name: PHPUnit (WP 7.1, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.3', '8.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: none, tools: composer }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+      - run: npm run build
+      - run: node tools/local-env/local-env.mjs setup
+      - run: composer test
+
+  e2e:
+    name: E2E (Playwright, Chromium)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run env:start
+      - run: npm run test:e2e -- --trace off
+      - name: PHP-Fehlerprotokoll muss leer sein
+        if: always()
+        run: test ! -s .local/debug.log || (cat .local/debug.log; exit 1)
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with: { name: e2e-ergebnisse, path: test-results/ }
+
+  packages:
+    name: Installationspakete, Theme Check, Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/build-zip.mjs
+      - run: node tools/local-env/local-env.mjs setup
+      - run: tools/local-env/check-packages.sh
+
+  wp-env-mariadb:
+    name: wp-env mit MariaDB (Vorschau, nicht blockierend)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx wp-env start
+      - run: npx wp-env run tests-cli wp theme activate vereinswerk
+      - run: npx wp-env run tests-cli wp plugin activate vereinswerk-core
+      - run: npx wp-env run tests-cli wp eval 'echo \Vereinswerk\Kernel\V1\Kernel::instance()->version;'
+      - run: npx wp-env run tests-cli wp db query 'SELECT VERSION();'

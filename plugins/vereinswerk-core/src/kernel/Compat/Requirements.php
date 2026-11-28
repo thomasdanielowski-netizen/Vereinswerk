@@ -36,7 +36,7 @@ final class Requirements {
 		if ( version_compare( $wp, self::MIN_WP, '<' ) ) {
 			$problems[] = sprintf(
 				/* translators: 1: installed WordPress version, 2: required version. */
-				__( 'WordPress %1$s is installed, but Vereinswerk needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider.', 'vereinswerk-kernel' ),
+				__( 'WordPress %1$s is installed, but Vereinswerk needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider.', 'vereinswerk-core' ),
 				$wp,
 				self::MIN_WP
 			);
@@ -44,7 +44,7 @@ final class Requirements {
 		if ( version_compare( PHP_VERSION, self::MIN_PHP, '<' ) ) {
 			$problems[] = sprintf(
 				/* translators: 1: installed PHP version, 2: required version. */
-				__( 'Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your hosting provider can usually change this in the customer area.', 'vereinswerk-kernel' ),
+				__( 'Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your hosting provider can usually change this in the customer area.', 'vereinswerk-core' ),
 				PHP_VERSION,
 				self::MIN_PHP
 			);

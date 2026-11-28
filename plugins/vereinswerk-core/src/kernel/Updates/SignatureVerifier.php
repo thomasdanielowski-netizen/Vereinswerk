@@ -112,13 +112,13 @@ final class SignatureVerifier {
 			return $reply;
 		}
 		if ( is_object( $upgrader ) && isset( $upgrader->skin ) && is_object( $upgrader->skin ) && method_exists( $upgrader->skin, 'feedback' ) ) {
-			$upgrader->skin->feedback( __( 'Checking the origin of the Vereinswerk update …', 'vereinswerk-kernel' ) );
+			$upgrader->skin->feedback( __( 'Checking the origin of the Vereinswerk update …', 'vereinswerk-core' ) );
 		}
 
 		$manifest  = self::fetch( $package . '.json', 65536 );
 		$signature = self::fetch( $package . '.json.sig', 1024 );
 		if ( is_wp_error( $manifest ) || is_wp_error( $signature ) ) {
-			return self::error( 'vereinswerk_update_unverifiable', __( 'The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later.', 'vereinswerk-kernel' ) );
+			return self::error( 'vereinswerk_update_unverifiable', __( 'The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later.', 'vereinswerk-core' ) );
 		}
 
 		if ( ! function_exists( 'download_url' ) ) {
@@ -149,16 +149,16 @@ final class SignatureVerifier {
 	public static function verify( string $file, string $manifest_json, string $signature_b64, string $slug ) {
 		$keys = self::trusted_keys();
 		if ( array() === $keys ) {
-			return self::error( 'vereinswerk_update_no_keys', __( 'This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page.', 'vereinswerk-kernel' ) );
+			return self::error( 'vereinswerk_update_no_keys', __( 'This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page.', 'vereinswerk-core' ) );
 		}
-		$signature = base64_decode( trim( $signature_b64 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Signaturformat.
-		if ( false === $signature || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) ) {
-			return self::error( 'vereinswerk_update_bad_signature', __( 'The update signature is invalid. The update was not installed.', 'vereinswerk-kernel' ) );
+		$signature = self::decode( $signature_b64 );
+		if ( null === $signature || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) ) {
+			return self::error( 'vereinswerk_update_bad_signature', __( 'The update signature is invalid. The update was not installed.', 'vereinswerk-core' ) );
 		}
 		$valid = false;
 		foreach ( $keys as $key_b64 ) {
-			$key = base64_decode( (string) $key_b64, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Schlüsselformat.
-			if ( false === $key || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen( $key ) ) {
+			$key = self::decode( (string) $key_b64 );
+			if ( null === $key || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen( $key ) ) {
 				continue;
 			}
 			if ( sodium_crypto_sign_verify_detached( $signature, $manifest_json, $key ) ) {
@@ -167,15 +167,15 @@ final class SignatureVerifier {
 			}
 		}
 		if ( ! $valid ) {
-			return self::error( 'vereinswerk_update_bad_signature', __( 'The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'vereinswerk_update_bad_signature', __( 'The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed.', 'vereinswerk-core' ) );
 		}
 		$manifest = json_decode( $manifest_json, true );
 		if ( ! is_array( $manifest ) || ( $manifest['slug'] ?? '' ) !== $slug || empty( $manifest['sha256'] ) || empty( $manifest['version'] ) ) {
-			return self::error( 'vereinswerk_update_manifest_mismatch', __( 'The update information does not belong to this package. The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'vereinswerk_update_manifest_mismatch', __( 'The update information does not belong to this package. The update was not installed.', 'vereinswerk-core' ) );
 		}
 		$hash = hash_file( 'sha256', $file );
 		if ( false === $hash || ! hash_equals( strtolower( (string) $manifest['sha256'] ), $hash ) ) {
-			return self::error( 'vereinswerk_update_hash_mismatch', __( 'The downloaded update file is damaged or was modified (checksum does not match). The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'vereinswerk_update_hash_mismatch', __( 'The downloaded update file is damaged or was modified (checksum does not match). The update was not installed.', 'vereinswerk-core' ) );
 		}
 		return $manifest;
 	}
@@ -204,7 +204,7 @@ final class SignatureVerifier {
 					'vereinswerk_update_incompatible',
 					sprintf(
 						/* translators: 1: package name, 2: required version. */
-						__( 'This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed.', 'vereinswerk-kernel' ),
+						__( 'This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed.', 'vereinswerk-core' ),
 						'vereinswerk' === $other ? 'Vereinswerk (Theme)' : 'Vereinswerk Core',
 						(string) $min_version
 					)
@@ -256,6 +256,19 @@ final class SignatureVerifier {
 			return new WP_Error( 'vereinswerk_http', 'HTTP ' . (int) wp_remote_retrieve_response_code( $response ) );
 		}
 		return (string) wp_remote_retrieve_body( $response );
+	}
+
+	/**
+	 * Base64 (Standardalphabet) strikt dekodieren; null bei ungültiger Eingabe.
+	 *
+	 * @param string $value Base64-Text.
+	 */
+	private static function decode( string $value ): ?string {
+		try {
+			return sodium_base642bin( trim( $value ), SODIUM_BASE64_VARIANT_ORIGINAL );
+		} catch ( \SodiumException $e ) {
+			return null;
+		}
 	}
 
 	/**

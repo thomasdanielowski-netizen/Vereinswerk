@@ -28,7 +28,8 @@
 		"check:backlog": "python3 tools/projekt/check-backlog.py",
 		"check:theme-json": "node tools/check-theme-json.mjs",
 		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:backlog",
-		"zip": "npm run build && node tools/build-zip.mjs"
+		"zip": "npm run build && node tools/build-zip.mjs",
+		"i18n": "node tools/i18n/build.mjs"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",

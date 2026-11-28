@@ -151,14 +151,14 @@ final class SignatureVerifier {
 		if ( array() === $keys ) {
 			return self::error( 'vereinswerk_update_no_keys', __( 'This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page.', 'vereinswerk-kernel' ) );
 		}
-		$signature = base64_decode( trim( $signature_b64 ), true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Signaturformat.
-		if ( false === $signature || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) ) {
+		$signature = self::decode( $signature_b64 );
+		if ( null === $signature || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) ) {
 			return self::error( 'vereinswerk_update_bad_signature', __( 'The update signature is invalid. The update was not installed.', 'vereinswerk-kernel' ) );
 		}
 		$valid = false;
 		foreach ( $keys as $key_b64 ) {
-			$key = base64_decode( (string) $key_b64, true ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.obfuscation_base64_decode -- Schlüsselformat.
-			if ( false === $key || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen( $key ) ) {
+			$key = self::decode( (string) $key_b64 );
+			if ( null === $key || SODIUM_CRYPTO_SIGN_PUBLICKEYBYTES !== strlen( $key ) ) {
 				continue;
 			}
 			if ( sodium_crypto_sign_verify_detached( $signature, $manifest_json, $key ) ) {
@@ -256,6 +256,19 @@ final class SignatureVerifier {
 			return new WP_Error( 'vereinswerk_http', 'HTTP ' . (int) wp_remote_retrieve_response_code( $response ) );
 		}
 		return (string) wp_remote_retrieve_body( $response );
+	}
+
+	/**
+	 * Base64 (Standardalphabet) strikt dekodieren; null bei ungültiger Eingabe.
+	 *
+	 * @param string $value Base64-Text.
+	 */
+	private static function decode( string $value ): ?string {
+		try {
+			return sodium_base642bin( trim( $value ), SODIUM_BASE64_VARIANT_ORIGINAL );
+		} catch ( \SodiumException $e ) {
+			return null;
+		}
 	}
 
 	/**

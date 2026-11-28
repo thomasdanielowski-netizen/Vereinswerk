@@ -113,7 +113,7 @@ final class RestController {
 	public function can_manage( WP_REST_Request $request ) {
 		$section = $this->registry->section( (string) $request['section'] );
 		if ( null === $section ) {
-			return new WP_Error( 'vereinswerk_unknown_section', __( 'This settings area does not exist.', 'vereinswerk-kernel' ), array( 'status' => 404 ) );
+			return new WP_Error( 'vereinswerk_unknown_section', __( 'This settings area does not exist.', 'vereinswerk-core' ), array( 'status' => 404 ) );
 		}
 		return current_user_can( $section['capability'] );
 	}
@@ -189,7 +189,7 @@ final class RestController {
 		if ( '' === $etag ) {
 			return new WP_Error(
 				'vereinswerk_precondition_required',
-				__( 'The current state of the settings is missing. Please reload the page and try again.', 'vereinswerk-kernel' ),
+				__( 'The current state of the settings is missing. Please reload the page and try again.', 'vereinswerk-core' ),
 				array( 'status' => 428 )
 			);
 		}
@@ -197,12 +197,12 @@ final class RestController {
 			$write( $etag );
 		} catch ( ConflictException $conflict ) {
 			$user = $conflict->changed_by ? get_userdata( $conflict->changed_by ) : false;
-			$name = $user ? $user->display_name : __( 'Someone else', 'vereinswerk-kernel' );
+			$name = $user ? $user->display_name : __( 'Someone else', 'vereinswerk-core' );
 			return new WP_Error(
 				'vereinswerk_conflict',
 				sprintf(
 					/* translators: %s: name of the person who changed the settings. */
-					__( '%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again.', 'vereinswerk-kernel' ),
+					__( '%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again.', 'vereinswerk-core' ),
 					$name
 				),
 				array(

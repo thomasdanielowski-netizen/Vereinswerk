@@ -26,6 +26,11 @@ defined( 'ABSPATH' ) || exit;
  * Theme und Plugin greifen über `Kernel::instance()` bzw. die Action
  * `vereinswerk_kernel_loaded` auf die Dienste zu.
  */
+/*
+ * Hinweis Text-Domain: Im Quellcode steht 'vereinswerk'. tools/sync-kernel.mjs ersetzt sie
+ * je Kopie durch 'vereinswerk' (Theme) bzw. 'vereinswerk-core' (Plugin), damit jedes Paket die
+ * Kern-Texte über seine eigenen Sprachdateien übersetzt.
+ */
 final class Kernel {
 
 	/**
@@ -60,7 +65,6 @@ final class Kernel {
 		if ( null !== self::$instance ) {
 			return;
 		}
-		load_textdomain( 'vereinswerk-kernel', $dir . '/languages/vereinswerk-kernel-' . determine_locale() . '.mo' );
 		$registry       = new Registry();
 		self::$instance = new self( $dir, $version, $registry, new Store( $registry ) );
 

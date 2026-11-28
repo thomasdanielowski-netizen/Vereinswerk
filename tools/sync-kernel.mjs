@@ -12,10 +12,20 @@ const ROOT = path.resolve(
 	'..'
 );
 const SRC = path.join( ROOT, 'packages/kernel-php/src' );
+// Jede Kopie verwendet die Text-Domain ihres Pakets (Theme Check / Plugin Check, Sprachpakete).
 const TARGETS = [
-	'themes/vereinswerk/inc/kernel',
-	'plugins/vereinswerk-core/src/kernel',
-].map( ( t ) => path.join( ROOT, t ) );
+	{ dir: 'themes/vereinswerk/inc/kernel', domain: 'vereinswerk' },
+	{ dir: 'plugins/vereinswerk-core/src/kernel', domain: 'vereinswerk-core' },
+].map( ( t ) => ( { ...t, dir: path.join( ROOT, t.dir ) } ) );
+const SOURCE_DOMAIN = 'vereinswerk-kernel';
+const transform = ( buffer, file, domain ) =>
+	file.endsWith( '.php' )
+		? Buffer.from(
+				buffer
+					.toString( 'utf8' )
+					.replaceAll( `'${ SOURCE_DOMAIN }'`, `'${ domain }'` )
+			)
+		: buffer;
 const REQ = JSON.parse(
 	fs.readFileSync( path.join( ROOT, 'tools/requirements.json' ), 'utf8' )
 );
@@ -47,10 +57,14 @@ if ( ! check ) {
 
 const files = list( SRC );
 const drift = [];
-for ( const target of TARGETS ) {
+for ( const { dir: target, domain } of TARGETS ) {
 	const existing = list( target );
 	for ( const f of files ) {
-		const src = fs.readFileSync( path.join( SRC, f ) );
+		const src = transform(
+			fs.readFileSync( path.join( SRC, f ) ),
+			f,
+			domain
+		);
 		const dest = path.join( target, f );
 		if ( check ) {
 			if (

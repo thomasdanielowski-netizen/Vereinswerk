@@ -1,0 +1,796 @@
+# Copyright (C) 2026 Vereinswerk-Projekt
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vereinswerk 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/vereinswerk\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Deutsch (Du)\n"
+"MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T06:49:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vereinswerk\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/Admin/AdminShell.php:67
+#: inc/Admin/AdminShell.php:68
+#: src/admin/index.js:162
+msgid "Vereinswerk"
+msgstr "Vereinswerk"
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/thomasdanielowski-netizen/Vereinswerk"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Block theme for clubs, associations and non-profit organisations: four complete designs, simple guided administration, accessible and privacy-friendly. Works on its own; the companion plugin \"Vereinswerk Core\" adds projects, events, team, partners and forms."
+msgstr "Block-Theme für Vereine, Fördervereine und gemeinnützige Organisationen: vier vollständige Designs, einfache geführte Verwaltung, barrierearm und datenschutzfreundlich. Funktioniert eigenständig; das Begleitplugin \"Vereinswerk Core\" ergänzt Projekte, Veranstaltungen, Team, Partner und Formulare."
+
+#. Author of the theme
+#: style.css
+msgid "Vereinswerk-Projekt"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:40
+msgid "Overview"
+msgstr "Übersicht"
+
+#: inc/Admin/AdminShell.php:44
+msgid "Manage content"
+msgstr "Inhalte pflegen"
+
+#: inc/Admin/AdminShell.php:48
+msgid "Design the website"
+msgstr "Webseite gestalten"
+
+#: inc/Admin/AdminShell.php:52
+msgid "Manage the website"
+msgstr "Webseite verwalten"
+
+#: inc/Admin/AdminShell.php:56
+msgid "Help"
+msgstr "Hilfe"
+
+#: inc/Admin/AdminShell.php:107
+msgid "You are not allowed to open this area."
+msgstr "Du darfst diesen Bereich nicht öffnen."
+
+#: inc/Admin/AdminShell.php:112
+msgid "The Vereinswerk administration needs JavaScript."
+msgstr "Die Vereinswerk-Verwaltung benötigt JavaScript."
+
+#: inc/Design/DesignManager.php:140
+#: inc/Design/DesignManager.php:182
+msgid "This design does not exist."
+msgstr "Dieses Design gibt es nicht."
+
+#: inc/Design/DesignManager.php:247
+msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
+msgstr "Einige Eigenschaften aus deinem Entwurf wurden inzwischen geändert (zum Beispiel im Website-Editor). Damit diese Änderungen nicht überschrieben werden, wurde nichts veröffentlicht. Sieh dir beide Fassungen an und entscheide, welche gelten soll."
+
+#: inc/Design/DesignManager.php:464
+msgid "The design settings could not be saved."
+msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
+
+#. translators: 1: installed WordPress version, 2: required version.
+#: inc/kernel/Compat/Requirements.php:39
+#, php-format
+msgid "WordPress %1$s is installed, but Vereinswerk needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider."
+msgstr "Installiert ist WordPress %1$s, Vereinswerk benötigt aber mindestens WordPress %2$s. Bitte aktualisiere WordPress (Dashboard › Aktualisierungen) oder frage deinen Webhoster."
+
+#. translators: 1: installed PHP version, 2: required version.
+#: inc/kernel/Compat/Requirements.php:47
+#, php-format
+msgid "Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your hosting provider can usually change this in the customer area."
+msgstr "Dein Server nutzt PHP %1$s, Vereinswerk benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
+
+#: inc/kernel/Organization/Organization.php:43
+#: inc/kernel/Organization/Organization.php:177
+#: src/admin/index.js:95
+msgid "Organisation details"
+msgstr "Vereinsdaten"
+
+#: inc/kernel/Organization/Organization.php:44
+msgid "Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections."
+msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins. Sie erscheinen im Kopf- und Fußbereich, bei den Kontaktangaben und im Spendenbereich."
+
+#: inc/kernel/Organization/Organization.php:62
+msgid "Name of the organisation"
+msgstr "Name des Vereins"
+
+#: inc/kernel/Organization/Organization.php:62
+msgid "Shown in the header (if no logo is used), in the footer and in search results."
+msgstr "Erscheint im Kopfbereich (wenn kein Logo verwendet wird), im Fußbereich und in Suchergebnissen."
+
+#: inc/kernel/Organization/Organization.php:63
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: inc/kernel/Organization/Organization.php:63
+msgid "One or two sentences about what your organisation does."
+msgstr "Ein oder zwei Sätze darüber, was dein Verein macht."
+
+#: inc/kernel/Organization/Organization.php:64
+msgid "Street and number"
+msgstr "Straße und Hausnummer"
+
+#: inc/kernel/Organization/Organization.php:65
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#: inc/kernel/Organization/Organization.php:66
+msgid "City"
+msgstr "Ort"
+
+#: inc/kernel/Organization/Organization.php:68
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: inc/kernel/Organization/Organization.php:69
+msgid "Public contact address. Use a general address rather than a personal one."
+msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine persönliche Adresse."
+
+#: inc/kernel/Organization/Organization.php:87
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: inc/kernel/Organization/Organization.php:88
+msgid "Account holder"
+msgstr "Kontoinhaber"
+
+#: inc/kernel/Organization/Organization.php:88
+msgid "Exactly as registered with the bank."
+msgstr "Genau so, wie bei der Bank hinterlegt."
+
+#: inc/kernel/Organization/Organization.php:89
+msgid "Bank"
+msgstr "Bank"
+
+#: inc/kernel/Organization/Organization.php:90
+msgid "IBAN"
+msgstr "IBAN"
+
+#: inc/kernel/Organization/Organization.php:90
+msgid "International bank account number. It is checked for typing errors when you save."
+msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler geprüft."
+
+#: inc/kernel/Organization/Organization.php:91
+msgid "BIC"
+msgstr "BIC"
+
+#: inc/kernel/Organization/Organization.php:120
+msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
+msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
+
+#: inc/kernel/Organization/Organization.php:134
+msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
+
+#: inc/kernel/Settings/RestController.php:116
+msgid "This settings area does not exist."
+msgstr "Diesen Einstellungsbereich gibt es nicht."
+
+#: inc/kernel/Settings/RestController.php:192
+msgid "The current state of the settings is missing. Please reload the page and try again."
+msgstr "Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal."
+
+#: inc/kernel/Settings/RestController.php:200
+msgid "Someone else"
+msgstr "Jemand anderes"
+
+#. translators: %s: name of the person who changed the settings.
+#: inc/kernel/Settings/RestController.php:205
+#, php-format
+msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
+msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."
+
+#: inc/kernel/Updates/SignatureVerifier.php:115
+msgid "Checking the origin of the Vereinswerk update …"
+msgstr "Herkunft des Vereinswerk-Updates wird geprüft …"
+
+#: inc/kernel/Updates/SignatureVerifier.php:121
+msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
+msgstr "Das Update konnte nicht geprüft werden, weil seine Signatur nicht geladen werden konnte. Es wurde nichts geändert. Bitte versuche es später noch einmal."
+
+#: inc/kernel/Updates/SignatureVerifier.php:152
+msgid "This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page."
+msgstr "Diese Installation kennt noch keinen vertrauenswürdigen Schlüssel für Vereinswerk-Updates, deshalb wurde das Update nicht installiert. Bitte installiere Updates von Hand über die offizielle Release-Seite."
+
+#: inc/kernel/Updates/SignatureVerifier.php:156
+msgid "The update signature is invalid. The update was not installed."
+msgstr "Die Signatur des Updates ist ungültig. Das Update wurde nicht installiert."
+
+#: inc/kernel/Updates/SignatureVerifier.php:170
+msgid "The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed."
+msgstr "Das Update konnte nicht als offizielle Vereinswerk-Version bestätigt werden (Signaturprüfung fehlgeschlagen). Das Update wurde nicht installiert."
+
+#: inc/kernel/Updates/SignatureVerifier.php:174
+msgid "The update information does not belong to this package. The update was not installed."
+msgstr "Die Update-Informationen gehören nicht zu diesem Paket. Das Update wurde nicht installiert."
+
+#: inc/kernel/Updates/SignatureVerifier.php:178
+msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
+msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert (Prüfsumme stimmt nicht). Das Update wurde nicht installiert."
+
+#. translators: 1: package name, 2: required version.
+#: inc/kernel/Updates/SignatureVerifier.php:207
+#, php-format
+msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
+msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
+
+#: patterns/hidden-404.php
+msgctxt "Pattern title"
+msgid "404 content"
+msgstr "Inhalt der 404-Seite"
+
+#: patterns/hidden-404.php:12
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+#: patterns/hidden-404.php:16
+msgid "The page you are looking for does not exist (anymore). Try the search or go to the home page."
+msgstr "Die gesuchte Seite gibt es nicht (mehr). Nutze die Suche oder geh zur Startseite."
+
+#: patterns/hidden-404.php:19
+#: patterns/hidden-search-form.php:11
+msgid "Search"
+msgstr "Suchen"
+
+#: patterns/hidden-no-results.php
+msgctxt "Pattern title"
+msgid "No results"
+msgstr "Keine Ergebnisse"
+
+#: patterns/hidden-no-results.php:12
+msgid "Nothing found. Please try a different search term."
+msgstr "Nichts gefunden. Versuche es mit einem anderen Suchbegriff."
+
+#: patterns/hidden-search-form.php
+msgctxt "Pattern title"
+msgid "Search form"
+msgstr "Suchformular"
+
+#: src/admin/designs.js:37
+msgid "Done. Your content, menus and pictures were not changed."
+msgstr "Erledigt. Deine Inhalte, Menüs und Bilder wurden nicht verändert."
+
+#: src/admin/designs.js:57
+msgid "Choose the overall look of your website. Your content, menus and pictures always stay the same; only the design changes. Your adjustments are kept for each design."
+msgstr "Wähle das Erscheinungsbild deiner Webseite. Inhalte, Menüs und Bilder bleiben immer gleich, nur die Gestaltung ändert sich. Deine Anpassungen werden für jedes Design aufbewahrt."
+
+#: src/admin/designs.js:80
+msgid "Active"
+msgstr "Aktiv"
+
+#: src/admin/designs.js:91
+msgid "Preview"
+msgstr "Vorschau"
+
+#: src/admin/designs.js:103
+#: src/admin/designs.js:132
+msgid "Use this design"
+msgstr "Dieses Design verwenden"
+
+#: src/admin/designs.js:116
+#: src/admin/designs.js:131
+msgid "Reset design settings"
+msgstr "Gestaltung zurücksetzen"
+
+#. translators: %s: design name
+#: src/admin/designs.js:152
+#, js-format
+msgid "Reset all design adjustments of “%s” to the original state? Content is not affected."
+msgstr "Alle Gestaltungsanpassungen von „%s“ auf den Auslieferungszustand zurücksetzen? Inhalte sind davon nicht betroffen."
+
+#. translators: %s: design name
+#: src/admin/designs.js:160
+#, js-format
+msgid "Switch to “%s”? Stays the same: pages, posts, menus, pictures, organisation details. Changes: colours, fonts and the look of header, footer and boxes. Your adjustments to the current design are saved and come back when you switch back."
+msgstr "Zu „%s“ wechseln? Bleibt gleich: Seiten, Beiträge, Menüs, Bilder, Vereinsdaten. Ändert sich: Farben, Schriften und das Aussehen von Kopf- und Fußbereich und Boxen. Deine Anpassungen am aktuellen Design werden gesichert und sind wieder da, wenn du zurückwechselst."
+
+#: src/admin/index.js:24
+msgid "This area is being built (Phase 4)."
+msgstr "Dieser Bereich entsteht gerade (Phase 4)."
+
+#: src/admin/index.js:36
+msgid "Welcome! Choose what you would like to do."
+msgstr "Willkommen! Wähle, was du tun möchtest."
+
+#: src/admin/index.js:54
+msgid "Tip: The free companion plugin “Vereinswerk Core” adds projects, events, team, partners and forms."
+msgstr "Tipp: Das kostenlose Begleitplugin „Vereinswerk Core“ ergänzt Projekte, Veranstaltungen, Team, Partner und Formulare."
+
+#: src/admin/index.js:66
+msgid "Pages"
+msgstr "Seiten"
+
+#: src/admin/index.js:67
+msgid "Posts"
+msgstr "Beiträge"
+
+#: src/admin/index.js:68
+msgid "Pictures and files"
+msgstr "Bilder und Dateien"
+
+#: src/admin/index.js:80
+msgid "Projects, events, team and partners follow with Vereinswerk Core (Phase 6)."
+msgstr "Projekte, Veranstaltungen, Team und Partner folgen mit Vereinswerk Core (Phase 6)."
+
+#: src/admin/index.js:126
+msgid "Search settings"
+msgstr "Einstellungen durchsuchen"
+
+#: src/admin/index.js:139
+msgid "The full manual follows in later phases."
+msgstr "Das vollständige Handbuch folgt in späteren Phasen."
+
+#: src/admin/index.js:163
+msgid "Vereinswerk areas"
+msgstr "Vereinswerk-Bereiche"
+
+#: src/admin/settings-form.js:102
+msgid "Draft saved. It is not visible on the website yet."
+msgstr "Entwurf gespeichert. Auf der Webseite ist er noch nicht sichtbar."
+
+#: src/admin/settings-form.js:126
+msgid "Published. The changes are now visible on the website."
+msgstr "Veröffentlicht. Die Änderungen sind jetzt auf der Webseite sichtbar."
+
+#: src/admin/settings-form.js:155
+msgid "You are looking at an unpublished draft. Visitors still see the published version."
+msgstr "Du siehst einen unveröffentlichten Entwurf. Besucher sehen weiterhin die veröffentlichte Fassung."
+
+#: src/admin/settings-form.js:169
+msgid "Load current version"
+msgstr "Aktuellen Stand laden"
+
+#. translators: %s: setting name
+#: src/admin/settings-form.js:223
+#, js-format
+msgid "Reset “%s” to the default"
+msgstr "„%s“ auf den Standard zurücksetzen"
+
+#: src/admin/settings-form.js:245
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+#: src/admin/settings-form.js:252
+msgid "Save draft"
+msgstr "Entwurf speichern"
+
+#: src/admin/settings-form.js:259
+msgid "Discard changes"
+msgstr "Änderungen verwerfen"
+
+#: src/common/confirm-dialog.js:23
+msgid "Please confirm"
+msgstr "Bitte bestätigen"
+
+#: src/common/confirm-dialog.js:30
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/editor/index.js:42
+#: src/editor/index.js:46
+msgid "Page structure"
+msgstr "Seitenaufbau"
+
+#: src/editor/index.js:76
+msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
+msgstr "Bitte speichere zuerst deine Änderungen. Danach kannst du den Modus wechseln – es geht nichts verloren."
+
+#: src/editor/index.js:96
+msgid "Switch to beginner mode"
+msgstr "Zum Einsteigermodus wechseln"
+
+#: src/editor/index.js:97
+msgid "Switch to expert mode"
+msgstr "Zum Expertenmodus wechseln"
+
+#: src/editor/index.js:105
+msgid "Background colour"
+msgstr "Hintergrundfarbe"
+
+#: src/editor/index.js:106
+msgid "Text colour"
+msgstr "Textfarbe"
+
+#: src/editor/index.js:107
+msgid "Font size"
+msgstr "Schriftgröße"
+
+#: src/editor/index.js:108
+msgid "Inner spacing"
+msgstr "Innenabstand"
+
+#: src/editor/index.js:109
+msgid "Outer spacing"
+msgstr "Außenabstand"
+
+#: src/editor/index.js:110
+msgid "Rounded corners"
+msgstr "Abgerundete Ecken"
+
+#: src/editor/index.js:111
+msgid "Border"
+msgstr "Rahmen"
+
+#: src/editor/index.js:112
+msgid "Shadow"
+msgstr "Schatten"
+
+#: src/editor/index.js:113
+msgid "Image proportions"
+msgstr "Bildformat"
+
+#: src/editor/index.js:128
+msgid "Design of this element"
+msgstr "Gestaltung dieses Elements"
+
+#: src/editor/index.js:138
+msgid "Global"
+msgstr "Global"
+
+#: src/editor/index.js:140
+msgid "This element uses the global design settings of your website."
+msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
+
+#: src/editor/index.js:148
+msgid "These properties were changed individually for this element. Everything else follows the global design."
+msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
+
+#: src/editor/index.js:158
+msgid "Individual"
+msgstr "Individuell"
+
+#: src/editor/index.js:176
+msgid "Use global setting"
+msgstr "Globale Einstellung verwenden"
+
+#: src/editor/index.js:192
+msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
+msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
+
+#. translators: %s: heading text
+#: src/editor/page-structure.js:45
+#, js-format
+msgid "Heading “%s”"
+msgstr "Überschrift „%s“"
+
+#. translators: %d: number of images
+#: src/editor/page-structure.js:58
+#, js-format
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] "%d Bild"
+msgstr[1] "%d Bilder"
+
+#. translators: %d: number of buttons
+#: src/editor/page-structure.js:71
+#, js-format
+msgid "%d button"
+msgid_plural "%d buttons"
+msgstr[0] "%d Schaltfläche"
+msgstr[1] "%d Schaltflächen"
+
+#: src/editor/page-structure.js:81
+msgid "Empty section"
+msgstr "Leerer Abschnitt"
+
+#. translators: 1: position, 2: total
+#: src/editor/page-structure.js:98
+#, js-format
+msgid "Section %1$d of %2$d"
+msgstr "Abschnitt %1$d von %2$d"
+
+#. translators: 1: section name, 2: new position
+#: src/editor/page-structure.js:115
+#, js-format
+msgid "%1$s moved to position %2$d."
+msgstr "%1$s wurde an Position %2$d verschoben."
+
+#. translators: %s: section name
+#: src/editor/page-structure.js:136
+#, js-format
+msgid "Edit section “%s”"
+msgstr "Abschnitt „%s“ bearbeiten"
+
+#: src/editor/page-structure.js:152
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: src/editor/page-structure.js:161
+msgid "Move up"
+msgstr "Nach oben"
+
+#: src/editor/page-structure.js:171
+msgid "Move down"
+msgstr "Nach unten"
+
+#: src/editor/page-structure.js:181
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: src/editor/page-structure.js:193
+msgid "Show on the website"
+msgstr "Auf der Webseite zeigen"
+
+#: src/editor/page-structure.js:194
+msgid "Hide on the website"
+msgstr "Auf der Webseite ausblenden"
+
+#: src/editor/page-structure.js:205
+msgid "Section is visible again."
+msgstr "Der Abschnitt ist wieder sichtbar."
+
+#: src/editor/page-structure.js:209
+msgid "Section is hidden on the website. It is kept on this page."
+msgstr "Der Abschnitt ist auf der Webseite ausgeblendet. Er bleibt auf dieser Seite erhalten."
+
+#: src/editor/page-structure.js:222
+msgid "Delete"
+msgstr "Löschen"
+
+#: src/editor/page-structure.js:231
+msgid "Delete section?"
+msgstr "Abschnitt löschen?"
+
+#: src/editor/page-structure.js:232
+msgid "Delete section"
+msgstr "Abschnitt löschen"
+
+#: src/editor/page-structure.js:233
+msgid "Keep section"
+msgstr "Abschnitt behalten"
+
+#: src/editor/page-structure.js:238
+msgid "Section deleted. You can undo this with “Undo” (Ctrl+Z)."
+msgstr "Abschnitt gelöscht. Du kannst das mit „Rückgängig“ (Strg+Z) zurücknehmen."
+
+#. translators: %s: section name
+#: src/editor/page-structure.js:248
+#, js-format
+msgid "Delete the section “%s”? You can undo this afterwards or restore an earlier version of the page."
+msgstr "Den Abschnitt „%s“ löschen? Du kannst das danach rückgängig machen oder eine frühere Fassung der Seite wiederherstellen."
+
+#. translators: %d: position
+#: src/editor/page-structure.js:281
+#, js-format
+msgid "Section moved to position %d."
+msgstr "Abschnitt an Position %d verschoben."
+
+#: src/editor/page-structure.js:294
+msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
+msgstr "Hier siehst du alle Abschnitte dieser Seite von oben nach unten. Du kannst sie verschieben, duplizieren, ausblenden oder löschen – die Inhalte selbst bearbeitest du direkt auf der Seite."
+
+#: src/editor/page-structure.js:301
+msgid "This page has no sections yet. Add the first one with the button below."
+msgstr "Diese Seite hat noch keine Abschnitte. Füge mit der Schaltfläche unten den ersten hinzu."
+
+#: src/editor/page-structure.js:309
+msgid "Sections of this page"
+msgstr "Abschnitte dieser Seite"
+
+#: src/editor/page-structure.js:335
+msgid "Add section"
+msgstr "Abschnitt hinzufügen"
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr "Hauptfarbe"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr "Zweitfarbe"
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr "Akzentfarbe"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr "Hintergrund"
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Alternative background"
+msgstr "Alternativer Hintergrund"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface (cards and boxes)"
+msgstr "Fläche (Karten und Boxen)"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr "Text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Headings"
+msgstr "Überschriften"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Links"
+msgstr "Links"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Button background"
+msgstr "Schaltfläche Hintergrund"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Button text"
+msgstr "Schaltfläche Text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Borders"
+msgstr "Rahmen"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header background"
+msgstr "Kopfbereich Hintergrund"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header text"
+msgstr "Kopfbereich Text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer background"
+msgstr "Fußbereich Hintergrund"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer text"
+msgstr "Fußbereich Text"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Success"
+msgstr "Erfolg"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr "Warnung"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Error"
+msgstr "Fehler"
+
+#: theme.json
+msgctxt "Color name"
+msgid "Focus indicator"
+msgstr "Fokusmarkierung"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Body text"
+msgstr "Fließtext"
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Headings"
+msgstr "Überschriften"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr "Klein"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr "Normal"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr "Groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Very large"
+msgstr "Sehr groß"
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr "Riesig"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr "XS"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr "S"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr "M"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr "L"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr "XL"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XL"
+msgstr "2XL"
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3XL"
+msgstr "3XL"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Soft"
+msgstr "Weich"
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr "Mittel"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr "Kopfbereich"
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr "Fußbereich"
+
+#: styles/gemeinschaft.json
+msgctxt "Style variation name"
+msgid "Gemeinschaft"
+msgstr "Gemeinschaft"
+
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Style variation description"
+msgid "Draft (Phase 2 stub for the design-switch spike). Complete design follows in Phase 3."
+msgstr "Entwurf (Platzhalter aus Phase 2 für den Designwechsel-Prototyp). Das vollständige Design folgt in Phase 3."
+
+#: styles/klarheit.json
+msgctxt "Style variation name"
+msgid "Klarheit"
+
+msgstr "Klarheit"

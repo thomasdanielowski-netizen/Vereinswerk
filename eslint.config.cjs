@@ -27,6 +27,11 @@ module.exports = [
 		},
 	},
 	{
+		// Das ZIP-Format erfordert Bit-Operationen (Zeitstempel, Dateiattribute).
+		files: [ 'tools/build-zip.mjs' ],
+		rules: { 'no-bitwise': 'off' },
+	},
+	{
 		files: [ 'tests/e2e/**/*.js' ],
 		rules: {
 			// Playwright-Testdateien importieren @playwright/test (Entwicklungsabhängigkeit).

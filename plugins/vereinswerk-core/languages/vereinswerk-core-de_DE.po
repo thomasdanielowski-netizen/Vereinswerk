@@ -1,0 +1,273 @@
+# Copyright (C) 2026 Vereinswerk-Projekt
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vereinswerk Core 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vereinswerk-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Deutsch (Du)\n"
+"MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T06:49:09+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vereinswerk-core\n"
+
+#. Plugin Name of the plugin
+#: vereinswerk-core.php
+#: src/Admin/AdminIntegration.php:70
+msgid "Vereinswerk Core"
+msgstr "Vereinswerk Core"
+
+#. Plugin URI of the plugin
+#: vereinswerk-core.php
+msgid "https://github.com/thomasdanielowski-netizen/Vereinswerk"
+msgstr ""
+
+#. Description of the plugin
+#: vereinswerk-core.php
+msgid "Companion plugin for the Vereinswerk theme: projects, events, team, partners, donations, membership and privacy-friendly forms. Content stays available when the theme is changed."
+msgstr "Begleitplugin zum Vereinswerk-Theme: Projekte, Veranstaltungen, Team, Partner, Spenden, Mitgliedschaft und datenschutzfreundliche Formulare. Die Inhalte bleiben bei einem Theme-Wechsel erhalten."
+
+#. Author of the plugin
+#: vereinswerk-core.php
+msgid "Vereinswerk-Projekt"
+msgstr ""
+
+#: src/Admin/AdminIntegration.php:37
+#: src/Modules/ModuleRegistry.php:92
+msgid "Modules"
+msgstr "Module"
+
+#: src/Admin/AdminIntegration.php:38
+msgid "Switch functions on or off without losing content."
+msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
+
+#: src/Admin/AdminIntegration.php:53
+#: src/Admin/AdminIntegration.php:54
+msgid "Vereinswerk"
+msgstr "Vereinswerk"
+
+#: src/Admin/AdminIntegration.php:68
+msgid "You are not allowed to open this area."
+msgstr "Du darfst diesen Bereich nicht öffnen."
+
+#: src/Admin/AdminIntegration.php:71
+msgid "Vereinswerk Core is active. The full administration is available together with the Vereinswerk theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
+msgstr "Vereinswerk Core ist aktiv. Die vollständige Verwaltung gibt es zusammen mit dem Vereinswerk-Theme; mit anderen Themes kannst du die Inhaltsfunktionen und Blöcke des Plugins im normalen WordPress-Editor nutzen."
+
+#. translators: 1: installed WordPress version, 2: required version.
+#: src/kernel/Compat/Requirements.php:39
+#, php-format
+msgid "WordPress %1$s is installed, but Vereinswerk needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider."
+msgstr "Installiert ist WordPress %1$s, Vereinswerk benötigt aber mindestens WordPress %2$s. Bitte aktualisiere WordPress (Dashboard › Aktualisierungen) oder frage deinen Webhoster."
+
+#. translators: 1: installed PHP version, 2: required version.
+#: src/kernel/Compat/Requirements.php:47
+#, php-format
+msgid "Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your hosting provider can usually change this in the customer area."
+msgstr "Dein Server nutzt PHP %1$s, Vereinswerk benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
+
+#: src/kernel/Organization/Organization.php:43
+#: src/kernel/Organization/Organization.php:177
+msgid "Organisation details"
+msgstr "Vereinsdaten"
+
+#: src/kernel/Organization/Organization.php:44
+msgid "Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections."
+msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins. Sie erscheinen im Kopf- und Fußbereich, bei den Kontaktangaben und im Spendenbereich."
+
+#: src/kernel/Organization/Organization.php:62
+msgid "Name of the organisation"
+msgstr "Name des Vereins"
+
+#: src/kernel/Organization/Organization.php:62
+msgid "Shown in the header (if no logo is used), in the footer and in search results."
+msgstr "Erscheint im Kopfbereich (wenn kein Logo verwendet wird), im Fußbereich und in Suchergebnissen."
+
+#: src/kernel/Organization/Organization.php:63
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: src/kernel/Organization/Organization.php:63
+msgid "One or two sentences about what your organisation does."
+msgstr "Ein oder zwei Sätze darüber, was dein Verein macht."
+
+#: src/kernel/Organization/Organization.php:64
+msgid "Street and number"
+msgstr "Straße und Hausnummer"
+
+#: src/kernel/Organization/Organization.php:65
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#: src/kernel/Organization/Organization.php:66
+msgid "City"
+msgstr "Ort"
+
+#: src/kernel/Organization/Organization.php:68
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: src/kernel/Organization/Organization.php:69
+msgid "Public contact address. Use a general address rather than a personal one."
+msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine persönliche Adresse."
+
+#: src/kernel/Organization/Organization.php:87
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: src/kernel/Organization/Organization.php:88
+msgid "Account holder"
+msgstr "Kontoinhaber"
+
+#: src/kernel/Organization/Organization.php:88
+msgid "Exactly as registered with the bank."
+msgstr "Genau so, wie bei der Bank hinterlegt."
+
+#: src/kernel/Organization/Organization.php:89
+msgid "Bank"
+msgstr "Bank"
+
+#: src/kernel/Organization/Organization.php:90
+msgid "IBAN"
+msgstr "IBAN"
+
+#: src/kernel/Organization/Organization.php:90
+msgid "International bank account number. It is checked for typing errors when you save."
+msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler geprüft."
+
+#: src/kernel/Organization/Organization.php:91
+msgid "BIC"
+msgstr "BIC"
+
+#: src/kernel/Organization/Organization.php:120
+msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
+msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
+
+#: src/kernel/Organization/Organization.php:134
+msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
+
+#: src/kernel/Settings/RestController.php:116
+msgid "This settings area does not exist."
+msgstr "Diesen Einstellungsbereich gibt es nicht."
+
+#: src/kernel/Settings/RestController.php:192
+msgid "The current state of the settings is missing. Please reload the page and try again."
+msgstr "Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal."
+
+#: src/kernel/Settings/RestController.php:200
+msgid "Someone else"
+msgstr "Jemand anderes"
+
+#. translators: %s: name of the person who changed the settings.
+#: src/kernel/Settings/RestController.php:205
+#, php-format
+msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
+msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."
+
+#: src/kernel/Updates/SignatureVerifier.php:115
+msgid "Checking the origin of the Vereinswerk update …"
+msgstr "Herkunft des Vereinswerk-Updates wird geprüft …"
+
+#: src/kernel/Updates/SignatureVerifier.php:121
+msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
+msgstr "Das Update konnte nicht geprüft werden, weil seine Signatur nicht geladen werden konnte. Es wurde nichts geändert. Bitte versuche es später noch einmal."
+
+#: src/kernel/Updates/SignatureVerifier.php:152
+msgid "This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page."
+msgstr "Diese Installation kennt noch keinen vertrauenswürdigen Schlüssel für Vereinswerk-Updates, deshalb wurde das Update nicht installiert. Bitte installiere Updates von Hand über die offizielle Release-Seite."
+
+#: src/kernel/Updates/SignatureVerifier.php:156
+msgid "The update signature is invalid. The update was not installed."
+msgstr "Die Signatur des Updates ist ungültig. Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:170
+msgid "The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed."
+msgstr "Das Update konnte nicht als offizielle Vereinswerk-Version bestätigt werden (Signaturprüfung fehlgeschlagen). Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:174
+msgid "The update information does not belong to this package. The update was not installed."
+msgstr "Die Update-Informationen gehören nicht zu diesem Paket. Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:178
+msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
+msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert (Prüfsumme stimmt nicht). Das Update wurde nicht installiert."
+
+#. translators: 1: package name, 2: required version.
+#: src/kernel/Updates/SignatureVerifier.php:207
+#, php-format
+msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
+msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
+
+#: src/Modules/ModuleRegistry.php:39
+msgid "Funded projects"
+msgstr "Förderprojekte"
+
+#: src/Modules/ModuleRegistry.php:40
+msgid "Present the projects your organisation supports, with status, pictures and optional funding progress."
+msgstr "Stelle die Projekte vor, die dein Verein unterstützt – mit Status, Bildern und optionalem Finanzierungsstand."
+
+#: src/Modules/ModuleRegistry.php:44
+msgid "Events"
+msgstr "Veranstaltungen"
+
+#: src/Modules/ModuleRegistry.php:45
+msgid "Publish dates with calendar, list and calendar download (ICS)."
+msgstr "Veröffentliche Termine mit Kalender, Liste und Kalender-Download (ICS)."
+
+#: src/Modules/ModuleRegistry.php:49
+msgid "Team and board"
+msgstr "Team und Vorstand"
+
+#: src/Modules/ModuleRegistry.php:50
+msgid "Show board members, team and contact persons. Contact details are only shown if you allow it."
+msgstr "Zeige Vorstand, Team und Ansprechpersonen. Kontaktdaten erscheinen nur, wenn du das erlaubst."
+
+#: src/Modules/ModuleRegistry.php:54
+msgid "Partners and sponsors"
+msgstr "Partner und Sponsoren"
+
+#: src/Modules/ModuleRegistry.php:55
+msgid "Show logos and descriptions of partners and sponsors."
+msgstr "Zeige Logos und Beschreibungen von Partnern und Sponsoren."
+
+#: src/Modules/ModuleRegistry.php:59
+msgid "Donations"
+msgstr "Spenden"
+
+#: src/Modules/ModuleRegistry.php:60
+msgid "Donation box with bank details, copy button for the IBAN and payment QR code."
+msgstr "Spendenbox mit Bankverbindung, Kopierknopf für die IBAN und Überweisungs-QR-Code."
+
+#: src/Modules/ModuleRegistry.php:64
+msgid "Membership"
+msgstr "Mitgliedschaft"
+
+#: src/Modules/ModuleRegistry.php:65
+msgid "Membership types, fees and membership enquiries."
+msgstr "Mitgliedschaftsarten, Beiträge und Mitgliedschaftsanfragen."
+
+#: src/Modules/ModuleRegistry.php:69
+msgid "Forms"
+msgstr "Formulare"
+
+#: src/Modules/ModuleRegistry.php:70
+msgid "Contact and enquiry forms with spam protection that does not use external services."
+msgstr "Kontakt- und Anfrageformulare mit Spamschutz ohne externe Dienste."
+
+#: src/Modules/ModuleRegistry.php:74
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/Modules/ModuleRegistry.php:75
+msgid "Download lists with file type, size and date."
+msgstr "Downloadlisten mit Dateityp, Größe und Datum."
+
+#: src/Modules/ModuleRegistry.php:93
+msgid "Switch the functions of Vereinswerk Core on or off. Switching a module off hides it but never deletes its content."
+
+msgstr "Schalte die Funktionen von Vereinswerk Core ein oder aus. Ein ausgeschaltetes Modul wird ausgeblendet, seine Inhalte werden aber nie gelöscht."

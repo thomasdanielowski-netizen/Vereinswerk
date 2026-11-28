@@ -182,12 +182,17 @@ test.describe( 'Vereinswerk-Verwaltung', () => {
 		await editorPage.waitForURL( /wp-admin/ );
 
 		await editorPage.goto( '/wp-admin/admin.php?page=vereinswerk' );
-		const nav = editorPage.getByRole( 'navigation', {
-			name: 'Vereinswerk areas',
-		} );
-		await expect( nav ).toContainText( 'Manage content' );
-		await expect( nav ).not.toContainText( 'Design the website' );
-		await expect( nav ).not.toContainText( 'Manage the website' );
+		// Sprachunabhängig über die Ziele der Navigation prüfen.
+		const nav = editorPage.locator( '.vw-admin__header nav' );
+		await expect(
+			nav.locator( 'a[href*="page=vereinswerk-content"]' )
+		).toHaveCount( 1 );
+		await expect(
+			nav.locator( 'a[href*="page=vereinswerk-design"]' )
+		).toHaveCount( 0 );
+		await expect(
+			nav.locator( 'a[href*="page=vereinswerk-manage"]' )
+		).toHaveCount( 0 );
 
 		// Direkter Aufruf wird serverseitig verweigert.
 		const denied = await editorPage.goto(

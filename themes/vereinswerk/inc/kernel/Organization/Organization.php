@@ -40,8 +40,8 @@ final class Organization {
 		$registry->register_section(
 			self::SECTION,
 			array(
-				'label'       => __( 'Organisation details', 'vereinswerk-kernel' ),
-				'description' => __( 'Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections.', 'vereinswerk-kernel' ),
+				'label'       => __( 'Organisation details', 'vereinswerk' ),
+				'description' => __( 'Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections.', 'vereinswerk' ),
 				'capability'  => 'manage_options',
 				'owner'       => 'kernel',
 				'area'        => 'manage',
@@ -59,14 +59,14 @@ final class Organization {
 			$extra
 		);
 		$fields = array(
-			'name'           => $text( __( 'Name of the organisation', 'vereinswerk-kernel' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'vereinswerk-kernel' ), 120 ),
-			'description'    => $text( __( 'Short description', 'vereinswerk-kernel' ), __( 'One or two sentences about what your organisation does.', 'vereinswerk-kernel' ), 300 ),
-			'street'         => $text( __( 'Street and number', 'vereinswerk-kernel' ), '', 120 ),
-			'postal_code'    => $text( __( 'Postal code', 'vereinswerk-kernel' ), '', 12 ),
-			'city'           => $text( __( 'City', 'vereinswerk-kernel' ), '', 80 ),
+			'name'           => $text( __( 'Name of the organisation', 'vereinswerk' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'vereinswerk' ), 120 ),
+			'description'    => $text( __( 'Short description', 'vereinswerk' ), __( 'One or two sentences about what your organisation does.', 'vereinswerk' ), 300 ),
+			'street'         => $text( __( 'Street and number', 'vereinswerk' ), '', 120 ),
+			'postal_code'    => $text( __( 'Postal code', 'vereinswerk' ), '', 12 ),
+			'city'           => $text( __( 'City', 'vereinswerk' ), '', 80 ),
 			'email'          => $text(
-				__( 'Email address', 'vereinswerk-kernel' ),
-				__( 'Public contact address. Use a general address rather than a personal one.', 'vereinswerk-kernel' ),
+				__( 'Email address', 'vereinswerk' ),
+				__( 'Public contact address. Use a general address rather than a personal one.', 'vereinswerk' ),
 				120,
 				array(
 					'schema' => array(
@@ -84,11 +84,11 @@ final class Organization {
 					),
 				)
 			),
-			'phone'          => $text( __( 'Phone number', 'vereinswerk-kernel' ), '', 40 ),
-			'account_holder' => $text( __( 'Account holder', 'vereinswerk-kernel' ), __( 'Exactly as registered with the bank.', 'vereinswerk-kernel' ), 120 ),
-			'bank_name'      => $text( __( 'Bank', 'vereinswerk-kernel' ), '', 120 ),
-			'iban'           => $text( __( 'IBAN', 'vereinswerk-kernel' ), __( 'International bank account number. It is checked for typing errors when you save.', 'vereinswerk-kernel' ), 42 ),
-			'bic'            => $text( __( 'BIC', 'vereinswerk-kernel' ), '', 11 ),
+			'phone'          => $text( __( 'Phone number', 'vereinswerk' ), '', 40 ),
+			'account_holder' => $text( __( 'Account holder', 'vereinswerk' ), __( 'Exactly as registered with the bank.', 'vereinswerk' ), 120 ),
+			'bank_name'      => $text( __( 'Bank', 'vereinswerk' ), '', 120 ),
+			'iban'           => $text( __( 'IBAN', 'vereinswerk' ), __( 'International bank account number. It is checked for typing errors when you save.', 'vereinswerk' ), 42 ),
+			'bic'            => $text( __( 'BIC', 'vereinswerk' ), '', 11 ),
 		);
 		foreach ( $fields as $key => $args ) {
 			$registry->register( self::SECTION, $key, $args );
@@ -117,7 +117,7 @@ final class Organization {
 			if ( ! self::is_valid_iban( $iban ) ) {
 				return new WP_Error(
 					'vereinswerk_invalid_iban',
-					__( 'The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement.', 'vereinswerk-kernel' ),
+					__( 'The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement.', 'vereinswerk' ),
 					array(
 						'status' => 400,
 						'field'  => 'iban',
@@ -131,7 +131,7 @@ final class Organization {
 			if ( ! preg_match( '/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic ) ) {
 				return new WP_Error(
 					'vereinswerk_invalid_bic',
-					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'vereinswerk-kernel' ),
+					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'vereinswerk' ),
 					array(
 						'status' => 400,
 						'field'  => 'bic',
@@ -174,7 +174,7 @@ final class Organization {
 		register_block_bindings_source(
 			'vereinswerk/organization',
 			array(
-				'label'              => __( 'Organisation details', 'vereinswerk-kernel' ),
+				'label'              => __( 'Organisation details', 'vereinswerk' ),
 				'get_value_callback' => array( self::class, 'binding_value' ),
 			)
 		);

@@ -1,0 +1,794 @@
+# Copyright (C) 2026 Vereinswerk-Projekt
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Vereinswerk 0.1.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/vereinswerk\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-28T06:49:08+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vereinswerk\n"
+
+#. Theme Name of the theme
+#: style.css
+#: inc/Admin/AdminShell.php:67
+#: inc/Admin/AdminShell.php:68
+#: src/admin/index.js:162
+msgid "Vereinswerk"
+msgstr ""
+
+#. Theme URI of the theme
+#: style.css
+msgid "https://github.com/thomasdanielowski-netizen/Vereinswerk"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Block theme for clubs, associations and non-profit organisations: four complete designs, simple guided administration, accessible and privacy-friendly. Works on its own; the companion plugin \"Vereinswerk Core\" adds projects, events, team, partners and forms."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Vereinswerk-Projekt"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:40
+msgid "Overview"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:44
+msgid "Manage content"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:48
+msgid "Design the website"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:52
+msgid "Manage the website"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:56
+msgid "Help"
+msgstr ""
+
+#: inc/Admin/AdminShell.php:107
+msgid "You are not allowed to open this area."
+msgstr ""
+
+#: inc/Admin/AdminShell.php:112
+msgid "The Vereinswerk administration needs JavaScript."
+msgstr ""
+
+#: inc/Design/DesignManager.php:140
+#: inc/Design/DesignManager.php:182
+msgid "This design does not exist."
+msgstr ""
+
+#: inc/Design/DesignManager.php:247
+msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
+msgstr ""
+
+#: inc/Design/DesignManager.php:464
+msgid "The design settings could not be saved."
+msgstr ""
+
+#. translators: 1: installed WordPress version, 2: required version.
+#: inc/kernel/Compat/Requirements.php:39
+#, php-format
+msgid "WordPress %1$s is installed, but Vereinswerk needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider."
+msgstr ""
+
+#. translators: 1: installed PHP version, 2: required version.
+#: inc/kernel/Compat/Requirements.php:47
+#, php-format
+msgid "Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your hosting provider can usually change this in the customer area."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:43
+#: inc/kernel/Organization/Organization.php:177
+#: src/admin/index.js:95
+msgid "Organisation details"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:44
+msgid "Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:62
+msgid "Name of the organisation"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:62
+msgid "Shown in the header (if no logo is used), in the footer and in search results."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:63
+msgid "Short description"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:63
+msgid "One or two sentences about what your organisation does."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:64
+msgid "Street and number"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:65
+msgid "Postal code"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:66
+msgid "City"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:68
+msgid "Email address"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:69
+msgid "Public contact address. Use a general address rather than a personal one."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:87
+msgid "Phone number"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:88
+msgid "Account holder"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:88
+msgid "Exactly as registered with the bank."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:89
+msgid "Bank"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:90
+msgid "IBAN"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:90
+msgid "International bank account number. It is checked for typing errors when you save."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:91
+msgid "BIC"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:120
+msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:134
+msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgstr ""
+
+#: inc/kernel/Settings/RestController.php:116
+msgid "This settings area does not exist."
+msgstr ""
+
+#: inc/kernel/Settings/RestController.php:192
+msgid "The current state of the settings is missing. Please reload the page and try again."
+msgstr ""
+
+#: inc/kernel/Settings/RestController.php:200
+msgid "Someone else"
+msgstr ""
+
+#. translators: %s: name of the person who changed the settings.
+#: inc/kernel/Settings/RestController.php:205
+#, php-format
+msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:115
+msgid "Checking the origin of the Vereinswerk update …"
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:121
+msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:152
+msgid "This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:156
+msgid "The update signature is invalid. The update was not installed."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:170
+msgid "The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:174
+msgid "The update information does not belong to this package. The update was not installed."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:178
+msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
+msgstr ""
+
+#. translators: 1: package name, 2: required version.
+#: inc/kernel/Updates/SignatureVerifier.php:207
+#, php-format
+msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
+msgstr ""
+
+#: patterns/hidden-404.php
+msgctxt "Pattern title"
+msgid "404 content"
+msgstr ""
+
+#: patterns/hidden-404.php:12
+msgid "Page not found"
+msgstr ""
+
+#: patterns/hidden-404.php:16
+msgid "The page you are looking for does not exist (anymore). Try the search or go to the home page."
+msgstr ""
+
+#: patterns/hidden-404.php:19
+#: patterns/hidden-search-form.php:11
+msgid "Search"
+msgstr ""
+
+#: patterns/hidden-no-results.php
+msgctxt "Pattern title"
+msgid "No results"
+msgstr ""
+
+#: patterns/hidden-no-results.php:12
+msgid "Nothing found. Please try a different search term."
+msgstr ""
+
+#: patterns/hidden-search-form.php
+msgctxt "Pattern title"
+msgid "Search form"
+msgstr ""
+
+#: src/admin/designs.js:37
+msgid "Done. Your content, menus and pictures were not changed."
+msgstr ""
+
+#: src/admin/designs.js:57
+msgid "Choose the overall look of your website. Your content, menus and pictures always stay the same; only the design changes. Your adjustments are kept for each design."
+msgstr ""
+
+#: src/admin/designs.js:80
+msgid "Active"
+msgstr ""
+
+#: src/admin/designs.js:91
+msgid "Preview"
+msgstr ""
+
+#: src/admin/designs.js:103
+#: src/admin/designs.js:132
+msgid "Use this design"
+msgstr ""
+
+#: src/admin/designs.js:116
+#: src/admin/designs.js:131
+msgid "Reset design settings"
+msgstr ""
+
+#. translators: %s: design name
+#: src/admin/designs.js:152
+#, js-format
+msgid "Reset all design adjustments of “%s” to the original state? Content is not affected."
+msgstr ""
+
+#. translators: %s: design name
+#: src/admin/designs.js:160
+#, js-format
+msgid "Switch to “%s”? Stays the same: pages, posts, menus, pictures, organisation details. Changes: colours, fonts and the look of header, footer and boxes. Your adjustments to the current design are saved and come back when you switch back."
+msgstr ""
+
+#: src/admin/index.js:24
+msgid "This area is being built (Phase 4)."
+msgstr ""
+
+#: src/admin/index.js:36
+msgid "Welcome! Choose what you would like to do."
+msgstr ""
+
+#: src/admin/index.js:54
+msgid "Tip: The free companion plugin “Vereinswerk Core” adds projects, events, team, partners and forms."
+msgstr ""
+
+#: src/admin/index.js:66
+msgid "Pages"
+msgstr ""
+
+#: src/admin/index.js:67
+msgid "Posts"
+msgstr ""
+
+#: src/admin/index.js:68
+msgid "Pictures and files"
+msgstr ""
+
+#: src/admin/index.js:80
+msgid "Projects, events, team and partners follow with Vereinswerk Core (Phase 6)."
+msgstr ""
+
+#: src/admin/index.js:126
+msgid "Search settings"
+msgstr ""
+
+#: src/admin/index.js:139
+msgid "The full manual follows in later phases."
+msgstr ""
+
+#: src/admin/index.js:163
+msgid "Vereinswerk areas"
+msgstr ""
+
+#: src/admin/settings-form.js:102
+msgid "Draft saved. It is not visible on the website yet."
+msgstr ""
+
+#: src/admin/settings-form.js:126
+msgid "Published. The changes are now visible on the website."
+msgstr ""
+
+#: src/admin/settings-form.js:155
+msgid "You are looking at an unpublished draft. Visitors still see the published version."
+msgstr ""
+
+#: src/admin/settings-form.js:169
+msgid "Load current version"
+msgstr ""
+
+#. translators: %s: setting name
+#: src/admin/settings-form.js:223
+#, js-format
+msgid "Reset “%s” to the default"
+msgstr ""
+
+#: src/admin/settings-form.js:245
+msgid "Publish"
+msgstr ""
+
+#: src/admin/settings-form.js:252
+msgid "Save draft"
+msgstr ""
+
+#: src/admin/settings-form.js:259
+msgid "Discard changes"
+msgstr ""
+
+#: src/common/confirm-dialog.js:23
+msgid "Please confirm"
+msgstr ""
+
+#: src/common/confirm-dialog.js:30
+msgid "Cancel"
+msgstr ""
+
+#: src/editor/index.js:42
+#: src/editor/index.js:46
+msgid "Page structure"
+msgstr ""
+
+#: src/editor/index.js:76
+msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
+msgstr ""
+
+#: src/editor/index.js:96
+msgid "Switch to beginner mode"
+msgstr ""
+
+#: src/editor/index.js:97
+msgid "Switch to expert mode"
+msgstr ""
+
+#: src/editor/index.js:105
+msgid "Background colour"
+msgstr ""
+
+#: src/editor/index.js:106
+msgid "Text colour"
+msgstr ""
+
+#: src/editor/index.js:107
+msgid "Font size"
+msgstr ""
+
+#: src/editor/index.js:108
+msgid "Inner spacing"
+msgstr ""
+
+#: src/editor/index.js:109
+msgid "Outer spacing"
+msgstr ""
+
+#: src/editor/index.js:110
+msgid "Rounded corners"
+msgstr ""
+
+#: src/editor/index.js:111
+msgid "Border"
+msgstr ""
+
+#: src/editor/index.js:112
+msgid "Shadow"
+msgstr ""
+
+#: src/editor/index.js:113
+msgid "Image proportions"
+msgstr ""
+
+#: src/editor/index.js:128
+msgid "Design of this element"
+msgstr ""
+
+#: src/editor/index.js:138
+msgid "Global"
+msgstr ""
+
+#: src/editor/index.js:140
+msgid "This element uses the global design settings of your website."
+msgstr ""
+
+#: src/editor/index.js:148
+msgid "These properties were changed individually for this element. Everything else follows the global design."
+msgstr ""
+
+#: src/editor/index.js:158
+msgid "Individual"
+msgstr ""
+
+#: src/editor/index.js:176
+msgid "Use global setting"
+msgstr ""
+
+#: src/editor/index.js:192
+msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
+msgstr ""
+
+#. translators: %s: heading text
+#: src/editor/page-structure.js:45
+#, js-format
+msgid "Heading “%s”"
+msgstr ""
+
+#. translators: %d: number of images
+#: src/editor/page-structure.js:58
+#, js-format
+msgid "%d image"
+msgid_plural "%d images"
+msgstr[0] ""
+msgstr[1] ""
+
+#. translators: %d: number of buttons
+#: src/editor/page-structure.js:71
+#, js-format
+msgid "%d button"
+msgid_plural "%d buttons"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/editor/page-structure.js:81
+msgid "Empty section"
+msgstr ""
+
+#. translators: 1: position, 2: total
+#: src/editor/page-structure.js:98
+#, js-format
+msgid "Section %1$d of %2$d"
+msgstr ""
+
+#. translators: 1: section name, 2: new position
+#: src/editor/page-structure.js:115
+#, js-format
+msgid "%1$s moved to position %2$d."
+msgstr ""
+
+#. translators: %s: section name
+#: src/editor/page-structure.js:136
+#, js-format
+msgid "Edit section “%s”"
+msgstr ""
+
+#: src/editor/page-structure.js:152
+msgid "Hidden"
+msgstr ""
+
+#: src/editor/page-structure.js:161
+msgid "Move up"
+msgstr ""
+
+#: src/editor/page-structure.js:171
+msgid "Move down"
+msgstr ""
+
+#: src/editor/page-structure.js:181
+msgid "Duplicate"
+msgstr ""
+
+#: src/editor/page-structure.js:193
+msgid "Show on the website"
+msgstr ""
+
+#: src/editor/page-structure.js:194
+msgid "Hide on the website"
+msgstr ""
+
+#: src/editor/page-structure.js:205
+msgid "Section is visible again."
+msgstr ""
+
+#: src/editor/page-structure.js:209
+msgid "Section is hidden on the website. It is kept on this page."
+msgstr ""
+
+#: src/editor/page-structure.js:222
+msgid "Delete"
+msgstr ""
+
+#: src/editor/page-structure.js:231
+msgid "Delete section?"
+msgstr ""
+
+#: src/editor/page-structure.js:232
+msgid "Delete section"
+msgstr ""
+
+#: src/editor/page-structure.js:233
+msgid "Keep section"
+msgstr ""
+
+#: src/editor/page-structure.js:238
+msgid "Section deleted. You can undo this with “Undo” (Ctrl+Z)."
+msgstr ""
+
+#. translators: %s: section name
+#: src/editor/page-structure.js:248
+#, js-format
+msgid "Delete the section “%s”? You can undo this afterwards or restore an earlier version of the page."
+msgstr ""
+
+#. translators: %d: position
+#: src/editor/page-structure.js:281
+#, js-format
+msgid "Section moved to position %d."
+msgstr ""
+
+#: src/editor/page-structure.js:294
+msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
+msgstr ""
+
+#: src/editor/page-structure.js:301
+msgid "This page has no sections yet. Add the first one with the button below."
+msgstr ""
+
+#: src/editor/page-structure.js:309
+msgid "Sections of this page"
+msgstr ""
+
+#: src/editor/page-structure.js:335
+msgid "Add section"
+msgstr ""
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr ""
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Accent"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Color name"
+msgid "Alternative background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Surface (cards and boxes)"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Headings"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Links"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Button background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Button text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Borders"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Header text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer background"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Footer text"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Success"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Error"
+msgstr ""
+
+#: theme.json
+msgctxt "Color name"
+msgid "Focus indicator"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Body text"
+msgstr ""
+
+#: theme.json
+msgctxt "Font family name"
+msgid "Headings"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Normal"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Very large"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "S"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "M"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "L"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "2XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Space size name"
+msgid "3XL"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Soft"
+msgstr ""
+
+#: theme.json
+msgctxt "Shadow name"
+msgid "Medium"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Header"
+msgstr ""
+
+#: theme.json
+msgctxt "Template part name"
+msgid "Footer"
+msgstr ""
+
+#: styles/gemeinschaft.json
+msgctxt "Style variation name"
+msgid "Gemeinschaft"
+msgstr ""
+
+#: styles/gemeinschaft.json
+#: styles/klarheit.json
+msgctxt "Style variation description"
+msgid "Draft (Phase 2 stub for the design-switch spike). Complete design follows in Phase 3."
+msgstr ""
+
+#: styles/klarheit.json
+msgctxt "Style variation name"
+msgid "Klarheit"
+msgstr ""
