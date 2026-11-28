@@ -1,5 +1,6 @@
 # Abhängigkeiten und Build-Ergebnisse
 node_modules/
+node_modules
 vendor/
 build/
 dist/
