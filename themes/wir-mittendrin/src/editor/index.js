@@ -35,6 +35,7 @@ import PageStructure, {
 	useLayoutProtection,
 } from './page-structure';
 import './prepublish';
+import './effects';
 import { isHidden } from './summary';
 import './editor.scss';
 

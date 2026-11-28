@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T14:16:14+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:09:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -47,6 +47,7 @@ msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
+#: src/Blocks/Blocks.php:72
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -277,5 +278,75 @@ msgstr "Downloadlisten mit Dateityp, Größe und Datum."
 
 #: src/Modules/ModuleRegistry.php:93
 msgid "Switch the functions of Wir-mittendrin Core on or off. Switching a module off hides it but never deletes its content."
-
 msgstr "Schalte die Funktionen von Wir-mittendrin Core ein oder aus. Ein ausgeschaltetes Modul wird ausgeblendet, seine Inhalte werden aber nie gelöscht."
+
+#: src-js/blocks/counter/edit.js:19
+msgid "Key figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/edit.js:23
+msgid "Number"
+msgstr "Zahl"
+
+#: src-js/blocks/counter/edit.js:24
+msgid "For example 250 or 1.250. Other entries such as 3,5 or 24/7 are shown as they are."
+msgstr "Zum Beispiel 250 oder 1.250. Andere Angaben wie 3,5 oder 24/7 werden so angezeigt, wie sie sind."
+
+#: src-js/blocks/counter/edit.js:36
+msgid "Before the number"
+msgstr "Vor der Zahl"
+
+#: src-js/blocks/counter/edit.js:48
+msgid "After the number"
+msgstr "Nach der Zahl"
+
+#: src-js/blocks/counter/edit.js:52
+msgid "For example +, % or a unit."
+msgstr "Zum Beispiel +, % oder eine Einheit."
+
+#: src-js/blocks/counter/edit.js:63
+msgid "Count up when the number comes into view"
+msgstr "Hochzählen, sobald die Zahl sichtbar wird"
+
+#: src-js/blocks/counter/edit.js:69
+msgid "Only for visitors who allow motion. The final number is always readable."
+msgstr "Nur für Besucher, die Bewegung zulassen. Die endgültige Zahl ist immer lesbar."
+
+#: src-js/blocks/counter/edit.js:73
+msgid "This entry is not a whole number, so it is shown without counting."
+msgstr "Diese Angabe ist keine ganze Zahl und wird deshalb ohne Hochzählen angezeigt."
+
+#: src-js/blocks/counter/edit.js:96
+msgid "What is counted, e.g. members"
+msgstr "Was wird gezählt, z. B. Mitglieder"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block title"
+msgid "Key figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block description"
+msgid "A number with a short label, for example members or hours of volunteering. It counts up gently if visitors allow motion."
+msgstr "Eine Zahl mit kurzer Beschriftung, zum Beispiel Mitglieder oder Stunden Ehrenamt. Sie zählt sanft hoch, wenn Besucher Bewegung zulassen."
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "number"
+msgstr "Zahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "statistic"
+msgstr "Statistik"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "counter"
+
+msgstr "Zähler"

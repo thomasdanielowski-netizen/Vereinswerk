@@ -522,3 +522,72 @@ body.vw-card-space-grosszuegig {
 	min-height: 44px;
 	padding: 0.6em 1em;
 }
+
+/* ----------------------------------------------------------------------------
+ * Bewegung (ADR-032, A27): nur dezent, nie zur Bedienung nötig.
+ * Ohne JavaScript bleibt alles sichtbar;
+ * `wm-anim--pending` setzt erst das Skript-Modul.
+ * ------------------------------------------------------------------------- */
+.wm-anim--fade,
+.wm-anim--slide-up {
+	transition:
+		opacity 0.6s ease-out,
+		transform 0.6s ease-out;
+}
+
+.wm-anim--fade.wm-anim--pending {
+	opacity: 0;
+}
+
+.wm-anim--slide-up.wm-anim--pending {
+	opacity: 0;
+	transform: translateY(1.5rem);
+}
+
+/* Bei Mausberührung: leicht anheben (Karten) oder Bild sanft vergrößern. */
+.wm-anim--lift {
+	transition:
+		transform 0.25s ease-out,
+		box-shadow 0.25s ease-out;
+}
+
+.wm-anim--lift:hover,
+.wm-anim--lift:focus-within {
+	transform: translateY(-4px);
+	box-shadow: var(--wp--preset--shadow--natural, 0 6px 18px rgb(0 0 0 / 0.12));
+}
+
+.wm-anim--zoom {
+	overflow: hidden;
+}
+
+.wm-anim--zoom img {
+	transition: transform 0.5s ease-out;
+}
+
+.wm-anim--zoom:hover img,
+.wm-anim--zoom:focus-within img {
+	transform: scale(1.04);
+}
+
+.wm-no-motion .wm-anim,
+.wm-no-motion .wm-anim img {
+	transition: none !important;
+	transform: none !important;
+	opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.wm-anim,
+	.wm-anim img {
+		transition: none !important;
+		transform: none !important;
+		opacity: 1 !important;
+	}
+}
+
+/* Smartphone-Bild im Titelbild: <picture> verändert die Fläche nicht. */
+.wm-picture {
+	display: contents;
+}

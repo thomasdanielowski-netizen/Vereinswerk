@@ -143,9 +143,12 @@ final class PatternLibrary {
 			if ( array() === $cats || false === ( $pattern['inserter'] ?? true ) ) {
 				continue;
 			}
-			$extra   = $meta[ $name ] ?? array();
-			$module  = (string) ( $extra['module'] ?? '' );
-			$reason  = self::unavailable_reason( $module );
+			$extra  = $meta[ $name ] ?? array();
+			$module = (string) ( $extra['module'] ?? '' );
+			$reason = self::unavailable_reason( $module );
+			if ( '' === $reason && array() !== self::missing_blocks( (string) ( $pattern['content'] ?? '' ) ) ) {
+				$reason = 'plugin';
+			}
 			$items[] = array(
 				'name'        => $name,
 				'title'       => (string) $pattern['title'],
@@ -200,6 +203,27 @@ final class PatternLibrary {
 			return 'plugin';
 		}
 		return self::module_enabled( $module ) ? '' : 'module';
+	}
+
+	/**
+	 * Blöcke des Begleitplugins, die eine Vorlage braucht, die aber nicht registriert sind
+	 * (Plugin nicht aktiv oder nicht gebaut; ADR-031).
+	 *
+	 * @param string $content Inhalt der Vorlage.
+	 * @return list<string>
+	 */
+	public static function missing_blocks( string $content ): array {
+		if ( ! preg_match_all( '#<!--\s+wp:(wir-mittendrin/[a-z0-9-]+)#', $content, $matches ) ) {
+			return array();
+		}
+		$registry = \WP_Block_Type_Registry::get_instance();
+		$missing  = array();
+		foreach ( array_unique( $matches[1] ) as $name ) {
+			if ( ! $registry->is_registered( $name ) ) {
+				$missing[] = $name;
+			}
+		}
+		return $missing;
 	}
 
 	/**

@@ -17,6 +17,7 @@ use WirMittendrin\Theme\Admin\QuickStart;
 use WirMittendrin\Theme\Design\BlockStyles;
 use WirMittendrin\Theme\Design\DesignManager;
 use WirMittendrin\Theme\Design\DesignRestController;
+use WirMittendrin\Theme\Design\Effects;
 use WirMittendrin\Theme\Design\Layout;
 use WirMittendrin\Theme\Editor\EditorAssets;
 use WirMittendrin\Theme\Editor\PatternLibrary;
@@ -38,6 +39,7 @@ final class Theme {
 		DesignManager::register();
 		BlockStyles::register();
 		Layout::register();
+		Effects::register();
 		( new DesignRestController() )->register();
 		EditorAssets::register();
 		PatternLibrary::register();

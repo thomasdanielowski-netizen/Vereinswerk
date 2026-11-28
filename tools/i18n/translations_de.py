@@ -226,3 +226,7 @@ DE.update(ADMIN)
 from translations_de_editor import EDITOR  # noqa: E402
 
 DE.update(EDITOR)
+
+from translations_de_5a import PHASE5A  # noqa: E402
+
+DE.update(PHASE5A)

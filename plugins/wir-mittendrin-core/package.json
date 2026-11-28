@@ -2,7 +2,22 @@
 	"name": "@wir-mittendrin/core",
 	"version": "0.4.1",
 	"private": true,
-	"description": "Wir-mittendrin Core \u2013 Begleitplugin",
+	"description": "Wir-mittendrin Core – Begleitplugin",
 	"license": "GPL-2.0-or-later",
-	"scripts": {}
+	"scripts": {
+		"build": "wp-scripts build --experimental-modules --webpack-src-dir=src-js/blocks --output-path=build/blocks && wp-scripts build-blocks-manifest --input=build/blocks --output=build/blocks/blocks-manifest.php",
+		"start": "wp-scripts start --experimental-modules --webpack-src-dir=src-js/blocks --output-path=build/blocks"
+	},
+	"dependencies": {
+		"@wordpress/block-editor": "20.1.0",
+		"@wordpress/blocks": "17.2.0",
+		"@wordpress/components": "45.0.0",
+		"@wordpress/compose": "9.2.0",
+		"@wordpress/data": "11.2.0",
+		"@wordpress/element": "10.2.0",
+		"@wordpress/i18n": "7.2.0",
+		"@wordpress/icons": "21.0.0",
+		"@wordpress/interactivity": "8.2.0"
+	},
+	"$comment": "Blöcke (ADR-031): Quellen in src-js/blocks/<name>/ mit block.json; Ausgabe build/blocks/ samt blocks-manifest.php. Die @wordpress/*-Pakete sind Externals (window.wp.* bzw. Skript-Module von Core)."
 }

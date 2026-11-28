@@ -15,8 +15,8 @@
 	"scripts": {
 		"build": "npm run build --workspaces --if-present",
 		"start": "npm run start --workspaces --if-present",
-		"lint:js": "wp-scripts lint-js themes/wir-mittendrin/src themes/wir-mittendrin/assets/js tests/e2e tests/visual tests/js tools packages/contrast packages/admin-ui/src prototypes/admin/src tests/ux",
-		"lint:css": "wp-scripts lint-style \"themes/wir-mittendrin/**/*.{css,scss}\" \"packages/admin-ui/src/**/*.scss\" \"prototypes/admin/src/**/*.scss\" \"!**/build/**\" \"!**/node_modules/**\"",
+		"lint:js": "wp-scripts lint-js themes/wir-mittendrin/src themes/wir-mittendrin/assets/js plugins/wir-mittendrin-core/src-js tests/e2e tests/visual tests/js tools packages/contrast packages/admin-ui/src prototypes/admin/src tests/ux",
+		"lint:css": "wp-scripts lint-style \"themes/wir-mittendrin/**/*.{css,scss}\" \"packages/admin-ui/src/**/*.scss\" \"plugins/wir-mittendrin-core/src-js/**/*.scss\" \"prototypes/admin/src/**/*.scss\" \"!**/build/**\" \"!**/node_modules/**\"",
 		"test:js": "wp-scripts test-unit-js tests/js",
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js --project chromium",
 		"test:e2e:all": "playwright test --config tests/e2e/playwright.config.js",

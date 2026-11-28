@@ -43,9 +43,32 @@ const PACKAGES = [
 		dir: 'plugins/wir-mittendrin-core',
 		domain: 'wir-mittendrin-core',
 		po: 'languages/wir-mittendrin-core-de_DE.po',
-		entries: {},
+		// Je Block ein Editor-Skript (ADR-031): src-js/blocks/<name>/ → build/blocks/<name>/index.js.
+		entries: blockEntries( 'plugins/wir-mittendrin-core' ),
 	},
 ];
+
+/**
+ * Zuordnung Quellordner → Editor-Skript für die Blöcke eines Pakets.
+ *
+ * @param {string} pkgDir Paketordner relativ zum Projekt.
+ * @return {Object<string,string>} Zuordnung.
+ */
+function blockEntries( pkgDir ) {
+	const src = path.join( ROOT, pkgDir, 'src-js/blocks' );
+	if ( ! fs.existsSync( src ) ) {
+		return {};
+	}
+	return Object.fromEntries(
+		fs
+			.readdirSync( src, { withFileTypes: true } )
+			.filter( ( entry ) => entry.isDirectory() )
+			.map( ( entry ) => [
+				`src-js/blocks/${ entry.name }/`,
+				`build/blocks/${ entry.name }/index.js`,
+			] )
+	);
+}
 
 for ( const pkg of PACKAGES ) {
 	const dir = path.join( ROOT, pkg.dir );

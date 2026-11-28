@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T14:16:13+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:09:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -21,8 +21,8 @@ msgstr "Aktionen"
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:131
-#: src/admin/app.js:136
+#: src/admin/app.js:133
+#: src/admin/app.js:138
 msgid "Publish"
 msgstr "Veröffentlichen"
 
@@ -31,9 +31,9 @@ msgid "Save draft"
 msgstr "Entwurf speichern"
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:258
-#: src/admin/screens/colors-fonts.js:526
-#: src/admin/screens/designs.js:275
+#: src/admin/app.js:263
+#: src/admin/screens/colors-fonts.js:529
+#: src/admin/screens/designs.js:286
 msgid "Preview"
 msgstr "Vorschau"
 
@@ -70,7 +70,7 @@ msgstr "Vorschau ansehen"
 
 #: packages/admin-ui/src/components/draft-banner.js:36
 #: src/admin/components/section-actions.js:113
-#: src/admin/screens/navigation.js:420
+#: src/admin/screens/navigation.js:432
 msgid "Discard"
 msgstr "Verwerfen"
 
@@ -117,17 +117,17 @@ msgid "Show"
 msgstr "Zeigen"
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:247
+#: src/editor/index.js:253
 msgid "Global"
 msgstr "Global"
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:267
+#: src/editor/index.js:273
 msgid "Individual"
 msgstr "Individuell"
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:285
+#: src/editor/index.js:291
 msgid "Use global setting"
 msgstr "Globale Einstellung verwenden"
 
@@ -176,16 +176,16 @@ msgstr "Gut lesbar (große Schrift)"
 msgid "Only suitable for large text"
 msgstr "Nur für große Schrift geeignet"
 
-#: packages/admin-ui/src/logic.js:48
+#: packages/admin-ui/src/logic.js:51
 msgid "Hard to read"
 msgstr "Schwer lesbar"
 
-#: packages/admin-ui/src/logic.js:98
+#: packages/admin-ui/src/logic.js:101
 msgid "All changes are published."
 msgstr "Alle Änderungen sind veröffentlicht."
 
 #. translators: %d: number of unpublished changes.
-#: packages/admin-ui/src/logic.js:102
+#: packages/admin-ui/src/logic.js:105
 #, js-format
 msgid "You are looking at an unpublished draft (%d change)."
 msgid_plural "You are looking at an unpublished draft (%d changes)."
@@ -197,7 +197,7 @@ msgstr[1] "Du siehst einen unveröffentlichten Entwurf (%d Änderungen)."
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
 #: src/admin/app.js:81
-#: src/admin/app.js:282
+#: src/admin/app.js:287
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -257,7 +257,7 @@ msgid "Empty: everybody chooses for themselves. Otherwise the mode is fixed for 
 msgstr "Leer: Jede Person wählt selbst. Sonst ist der Modus für diese Rolle fest vorgegeben. Ein Wechsel löscht nie etwas."
 
 #: inc/Admin/AdminShell.php:63
-#: src/admin/screens/cockpit.js:208
+#: src/admin/screens/cockpit.js:217
 #: src/admin/screens/index-entries.js:11
 #: src/admin/screens/index-entries.js:118
 #: src/admin/screens/index-entries.js:128
@@ -265,17 +265,17 @@ msgid "Overview"
 msgstr "Übersicht"
 
 #: inc/Admin/AdminShell.php:67
-#: src/admin/screens/cockpit.js:181
+#: src/admin/screens/cockpit.js:187
 #: src/admin/screens/hubs.js:60
 #: src/admin/screens/index-entries.js:14
 msgid "Manage content"
 msgstr "Inhalte pflegen"
 
 #: inc/Admin/AdminShell.php:71
-#: src/admin/screens/boxes.js:171
-#: src/admin/screens/cockpit.js:188
+#: src/admin/screens/boxes.js:177
+#: src/admin/screens/cockpit.js:194
 #: src/admin/screens/colors-fonts.js:342
-#: src/admin/screens/designs.js:193
+#: src/admin/screens/designs.js:195
 #: src/admin/screens/footer-settings.js:55
 #: src/admin/screens/header-settings.js:188
 #: src/admin/screens/hubs.js:115
@@ -295,8 +295,8 @@ msgstr "Webseite gestalten"
 
 #: inc/Admin/AdminShell.php:75
 #: src/admin/screens/admin-settings.js:30
-#: src/admin/screens/cockpit.js:198
-#: src/admin/screens/hubs.js:219
+#: src/admin/screens/cockpit.js:204
+#: src/admin/screens/hubs.js:228
 #: src/admin/screens/index-entries.js:58
 #: src/admin/screens/index-entries.js:217
 #: src/admin/screens/modules.js:39
@@ -306,7 +306,7 @@ msgid "Manage the website"
 msgstr "Webseite verwalten"
 
 #: inc/Admin/AdminShell.php:79
-#: src/admin/screens/help.js:165
+#: src/admin/screens/help.js:168
 #: src/admin/screens/index-entries.js:80
 #: src/admin/screens/index-entries.js:241
 msgid "Help"
@@ -325,7 +325,7 @@ msgid "Wir-mittendrin is active. A short assistant helps you set up your website
 msgstr "Wir-mittendrin ist aktiv. Ein kurzer Assistent hilft dir, deine Webseite Schritt für Schritt einzurichten – du kannst ihn jederzeit überspringen."
 
 #: inc/Admin/Assistant.php:74
-#: src/admin/screens/cockpit.js:115
+#: src/admin/screens/cockpit.js:118
 msgid "Start setup"
 msgstr "Einrichtung starten"
 
@@ -646,7 +646,7 @@ msgid "Text"
 msgstr "Text"
 
 #: inc/Design/BlockStyles.php:59
-#: src/editor/index.js:185
+#: src/editor/index.js:191
 msgid "Rounded corners"
 msgstr "Abgerundete Ecken"
 
@@ -717,9 +717,9 @@ msgid "Forms and module settings"
 msgstr "Formulare und Einstellungen der Module"
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:155
+#: src/admin/app.js:157
 #: src/admin/screens/colors-fonts.js:343
-#: src/admin/screens/hubs.js:137
+#: src/admin/screens/hubs.js:140
 #: src/admin/screens/index-entries.js:28
 #: src/admin/screens/index-entries.js:153
 msgid "Colours and fonts"
@@ -754,6 +754,31 @@ msgstr "Diese Version gibt es nicht mehr."
 #: inc/Design/DesignManager.php:857
 msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
+
+#: inc/Design/Effects.php:65
+#: src/editor/effects.js:123
+msgid "Motion"
+msgstr "Bewegung"
+
+#: inc/Design/Effects.php:66
+msgid "Gentle animations when sections appear and when the mouse moves over cards and images. Visitors who have reduced motion in their system settings never see animations."
+msgstr "Dezente Animationen, wenn Abschnitte erscheinen oder die Maus über Karten und Bilder fährt. Wer in den Systemeinstellungen Bewegung reduziert hat, sieht nie Animationen."
+
+#: inc/Design/Effects.php:78
+msgid "Allow animations"
+msgstr "Animationen erlauben"
+
+#: inc/Design/Effects.php:79
+msgid "Switch off to show all content without any motion, on every page."
+msgstr "Ausschalten zeigt alle Inhalte auf allen Seiten ohne jede Bewegung."
+
+#: inc/Design/Effects.php:89
+msgid "Animations on smartphones too"
+msgstr "Animationen auch auf Smartphones"
+
+#: inc/Design/Effects.php:90
+msgid "Off by default: on small screens content appears immediately, which saves battery and is calmer."
+msgstr "Standardmäßig aus: Auf kleinen Bildschirmen erscheinen Inhalte sofort – das schont den Akku und wirkt ruhiger."
 
 #: inc/Design/Layout.php:62
 msgid "Back to top"
@@ -1104,7 +1129,7 @@ msgstr "Zweizeilig mit Infoleiste"
 
 #: inc/Design/Manifest.php:44
 #: inc/Design/Manifest.php:61
-#: src/admin/screens/boxes.js:342
+#: src/admin/screens/boxes.js:357
 msgid "Compact"
 msgstr "Kompakt"
 
@@ -1259,8 +1284,8 @@ msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP
 
 #: inc/kernel/Organization/Organization.php:43
 #: inc/kernel/Organization/Organization.php:178
-#: src/admin/app.js:168
-#: src/admin/screens/hubs.js:230
+#: src/admin/app.js:170
+#: src/admin/screens/hubs.js:239
 #: src/admin/screens/index-entries.js:63
 #: src/admin/screens/index-entries.js:216
 #: src/admin/screens/organization.js:50
@@ -1575,7 +1600,7 @@ msgstr "Fußbereich: drei Spalten"
 #: patterns/footer-4sp.php:35
 #: patterns/footer-umfangreich.php:36
 #: src/admin/screens/assistant.js:31
-#: src/admin/screens/hubs.js:161
+#: src/admin/screens/hubs.js:167
 #: src/admin/screens/index-entries.js:40
 #: src/admin/screens/index-entries.js:193
 #: src/admin/screens/navigation.js:153
@@ -2040,107 +2065,107 @@ msgstr "Mitglied des Vereins"
 msgid "Published. The changes are now visible on your website."
 msgstr "Veröffentlicht. Die Änderungen sind jetzt auf deiner Webseite sichtbar."
 
-#: src/admin/app.js:135
+#: src/admin/app.js:137
 msgid "Publish all changes?"
 msgstr "Alle Änderungen veröffentlichen?"
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:143
+#: src/admin/app.js:145
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] "%d Änderung wird auf deiner Webseite sichtbar:"
 msgstr[1] "%d Änderungen werden auf deiner Webseite sichtbar:"
 
-#: src/admin/app.js:160
+#: src/admin/app.js:162
 #: src/admin/screens/tools.js:25
 msgid "Header, footer and boxes"
 msgstr "Kopfbereich, Fußbereich und Boxen"
 
-#: src/admin/app.js:172
-#: src/admin/screens/hubs.js:241
+#: src/admin/app.js:177
+#: src/admin/screens/hubs.js:250
 #: src/admin/screens/index-entries.js:67
-#: src/admin/screens/modules.js:41
+#: src/admin/screens/modules.js:42
 #: src/admin/screens/tools.js:36
 msgid "Modules"
 msgstr "Module"
 
-#: src/admin/app.js:175
+#: src/admin/app.js:180
 #: src/admin/screens/admin-settings.js:31
-#: src/admin/screens/hubs.js:252
+#: src/admin/screens/hubs.js:261
 #: src/admin/screens/index-entries.js:72
 #: src/admin/screens/tools.js:33
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/admin/app.js:179
+#: src/admin/app.js:184
 msgid "Earlier versions remain available under “Tools”."
 msgstr "Frühere Stände bleiben unter „Werkzeuge“ erhalten."
 
-#: src/admin/app.js:199
+#: src/admin/app.js:204
 #: src/admin/screens/assistant.js:27
-#: src/admin/screens/boxes.js:166
-#: src/admin/screens/header-settings.js:246
+#: src/admin/screens/boxes.js:172
+#: src/admin/screens/header-settings.js:249
 #: src/admin/screens/help.js:16
 #: src/admin/screens/help.js:35
-#: src/admin/screens/help.js:58
-#: src/admin/screens/help.js:83
+#: src/admin/screens/help.js:61
+#: src/admin/screens/help.js:86
 msgid "Design"
 msgstr "Design"
 
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:213
+#: src/admin/app.js:218
 #, js-format
 msgid "Draft: %d"
 msgstr "Entwurf: %d"
 
-#: src/admin/app.js:216
+#: src/admin/app.js:221
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr "veröffentlicht"
 
-#: src/admin/app.js:225
+#: src/admin/app.js:230
 msgid "Expert mode (set by the administration)"
 msgstr "Expertenmodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:229
+#: src/admin/app.js:234
 msgid "Beginner mode (set by the administration)"
 msgstr "Einsteigermodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:236
+#: src/admin/app.js:241
 msgid "Operating mode"
 msgstr "Bedienmodus"
 
-#: src/admin/app.js:240
+#: src/admin/app.js:245
 msgid "Beginner"
 msgstr "Einsteiger"
 
-#: src/admin/app.js:244
+#: src/admin/app.js:249
 msgid "Expert"
 msgstr "Experte"
 
-#: src/admin/app.js:268
-#: src/admin/screens/assistant.js:152
+#: src/admin/app.js:273
+#: src/admin/screens/assistant.js:154
 msgid "View website"
 msgstr "Zur Webseite"
 
-#: src/admin/app.js:425
+#: src/admin/app.js:430
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-#: src/admin/app.js:440
+#: src/admin/app.js:445
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
-#: src/admin/app.js:441
+#: src/admin/app.js:446
 msgid "Leave page"
 msgstr "Seite verlassen"
 
-#: src/admin/app.js:442
+#: src/admin/app.js:447
 msgid "Stay here"
 msgstr "Hier bleiben"
 
-#: src/admin/app.js:448
+#: src/admin/app.js:453
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr "Deine letzten Änderungen sind noch nicht als Entwurf gespeichert. Wenn du jetzt gehst, gehen sie verloren."
 
@@ -2244,7 +2269,7 @@ msgid "Draft saved automatically. Visible on the website only after publishing."
 msgstr "Entwurf automatisch gespeichert. Auf der Webseite erst nach dem Veröffentlichen sichtbar."
 
 #: src/admin/components/section-actions.js:112
-#: src/admin/screens/navigation.js:419
+#: src/admin/screens/navigation.js:431
 msgid "Discard changes?"
 msgstr "Änderungen verwerfen?"
 
@@ -2253,7 +2278,7 @@ msgid "Your unpublished changes on this page will be removed. The published stat
 msgstr "Deine unveröffentlichten Änderungen auf dieser Seite werden entfernt. Der veröffentlichte Stand bleibt, wie er ist."
 
 #: src/admin/components/section-actions.js:132
-#: src/admin/screens/designs.js:422
+#: src/admin/screens/designs.js:433
 msgid "Reset"
 msgstr "Zurücksetzen"
 
@@ -2262,14 +2287,14 @@ msgid "All settings on this page go back to the default of the design. This is s
 msgstr "Alle Einstellungen dieser Seite gehen auf den Standard des Designs zurück. Das wird zuerst als Entwurf gespeichert, du kannst es dir also vor dem Veröffentlichen ansehen."
 
 #: src/admin/components/settings-fields.js:40
-#: src/admin/screens/designs.js:337
-#: src/admin/screens/header-settings.js:445
+#: src/admin/screens/designs.js:348
+#: src/admin/screens/header-settings.js:451
 msgid "On"
 msgstr "An"
 
 #: src/admin/components/settings-fields.js:41
-#: src/admin/screens/designs.js:338
-#: src/admin/screens/header-settings.js:449
+#: src/admin/screens/designs.js:349
+#: src/admin/screens/header-settings.js:455
 msgid "Off"
 msgstr "Aus"
 
@@ -2296,7 +2321,7 @@ msgid "Done: “%s” is active. Your content, menus and images were not changed
 msgstr "Fertig: „%s“ ist aktiv. Deine Inhalte, Menüs und Bilder wurden nicht verändert."
 
 #: src/admin/hooks/use-designs.js:91
-#: src/admin/screens/cockpit.js:164
+#: src/admin/screens/cockpit.js:170
 #: src/admin/screens/header-settings.js:79
 #: src/admin/screens/navigation.js:101
 #: src/admin/screens/navigation.js:140
@@ -2377,12 +2402,12 @@ msgstr "Farben und Schrift"
 
 #: src/admin/screens/assistant.js:30
 #: src/admin/screens/hubs.js:71
-#: src/admin/screens/quick-start.js:513
+#: src/admin/screens/quick-start.js:528
 msgid "Pages"
 msgstr "Seiten"
 
 #: src/admin/screens/assistant.js:32
-#: src/admin/screens/hubs.js:176
+#: src/admin/screens/hubs.js:185
 #: src/admin/screens/index-entries.js:48
 #: src/admin/screens/index-entries.js:91
 #: src/admin/screens/page-layouts.js:23
@@ -2397,314 +2422,314 @@ msgstr "Zusammenfassung"
 msgid "Current"
 msgstr "Aktuell"
 
-#: src/admin/screens/assistant.js:87
-#: src/admin/screens/designs.js:240
+#: src/admin/screens/assistant.js:88
+#: src/admin/screens/designs.js:245
 #: src/admin/screens/footer-settings.js:112
 msgid "Recommended"
 msgstr "Empfohlen"
 
-#: src/admin/screens/assistant.js:112
+#: src/admin/screens/assistant.js:114
 msgid "Done! Your website is set up."
 msgstr "Geschafft! Eure Webseite ist eingerichtet."
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:125
+#: src/admin/screens/assistant.js:127
 #, js-format
 msgid "Edit “%s”"
 msgstr "„%s“ bearbeiten"
 
-#: src/admin/screens/assistant.js:140
+#: src/admin/screens/assistant.js:142
 msgid "New pages are drafts. Check them, replace the placeholder texts and images, and then publish them."
 msgstr "Neue Seiten sind Entwürfe. Prüfe sie, ersetze die Platzhaltertexte und -bilder und veröffentliche sie dann."
 
-#: src/admin/screens/assistant.js:155
+#: src/admin/screens/assistant.js:157
 msgid "Go to overview"
 msgstr "Zur Übersicht"
 
-#: src/admin/screens/assistant.js:254
+#: src/admin/screens/assistant.js:256
 msgid "Saved. You can continue the setup at any time from the overview."
 msgstr "Gespeichert. Du kannst die Einrichtung jederzeit in der Übersicht fortsetzen."
 
-#: src/admin/screens/assistant.js:286
+#: src/admin/screens/assistant.js:288
 msgid "Name of your club"
 msgstr "Name eures Vereins"
 
-#: src/admin/screens/assistant.js:292
+#: src/admin/screens/assistant.js:294
 msgid "What does your club do? (one or two sentences)"
 msgstr "Was macht euer Verein? (ein bis zwei Sätze)"
 
-#: src/admin/screens/assistant.js:296
+#: src/admin/screens/assistant.js:298
 msgid "Appears on the website and in search engines. You can change it later."
 msgstr "Erscheint auf der Webseite und in Suchmaschinen. Du kannst das später ändern."
 
-#: src/admin/screens/assistant.js:305
+#: src/admin/screens/assistant.js:307
 msgid "Also use the name as the title of the website"
 msgstr "Den Namen auch als Titel der Webseite verwenden"
 
 #. translators: %s: current website title.
-#: src/admin/screens/assistant.js:311
+#: src/admin/screens/assistant.js:313
 #, js-format
 msgid "Current title: %s"
 msgstr "Aktueller Titel: %s"
 
-#: src/admin/screens/assistant.js:319
+#: src/admin/screens/assistant.js:321
 msgid "Someone has already started changing the club data. Your entries will be added to that draft and not published automatically."
 msgstr "Jemand hat schon begonnen, die Vereinsdaten zu ändern. Deine Angaben kommen in diesen Entwurf und werden nicht automatisch veröffentlicht."
 
-#: src/admin/screens/assistant.js:330
+#: src/admin/screens/assistant.js:332
 #: src/admin/screens/header-settings.js:99
 msgid "Choose logo"
 msgstr "Logo wählen"
 
-#: src/admin/screens/assistant.js:335
+#: src/admin/screens/assistant.js:337
 msgid "Selected logo"
 msgstr "Ausgewähltes Logo"
 
-#: src/admin/screens/assistant.js:341
+#: src/admin/screens/assistant.js:343
 msgid "No logo yet? Skip this step – the name of your club will then be shown in text."
 msgstr "Noch kein Logo? Überspringe den Schritt – dann erscheint der Vereinsname in Schrift."
 
-#: src/admin/screens/assistant.js:351
+#: src/admin/screens/assistant.js:353
 msgid "Which design do you like?"
 msgstr "Welches Design gefällt euch?"
 
 #. translators: %s: design name.
 #. translators: %s: template name.
-#: src/admin/screens/assistant.js:379
+#: src/admin/screens/assistant.js:384
 #: src/editor/library.js:377
 #, js-format
 msgid "Preview “%s”"
 msgstr "Vorschau „%s“"
 
-#: src/admin/screens/assistant.js:387
+#: src/admin/screens/assistant.js:392
 msgid "There is an unpublished design draft. The design and colours will only be changed after it has been published or discarded."
 msgstr "Es gibt einen unveröffentlichten Gestaltungsentwurf. Design und Farben werden erst geändert, wenn er veröffentlicht oder verworfen ist."
 
-#: src/admin/screens/assistant.js:398
+#: src/admin/screens/assistant.js:403
 #: src/admin/screens/colors-fonts.js:376
 msgid "Colours"
 msgstr "Farben"
 
-#: src/admin/screens/assistant.js:409
+#: src/admin/screens/assistant.js:414
 msgid "Matches the design"
 msgstr "Passt zum Design"
 
-#: src/admin/screens/assistant.js:424
+#: src/admin/screens/assistant.js:429
 msgid "Font"
 msgstr "Schrift"
 
-#: src/admin/screens/assistant.js:439
+#: src/admin/screens/assistant.js:444
 #: src/admin/screens/colors-fonts.js:126
 #: src/admin/screens/colors-fonts.js:498
 msgid "Together"
 msgstr "Gemeinsam"
 
-#: src/admin/screens/assistant.js:458
+#: src/admin/screens/assistant.js:463
 msgid "Street and house number"
 msgstr "Straße und Hausnummer"
 
-#: src/admin/screens/assistant.js:462
+#: src/admin/screens/assistant.js:467
 msgid "Postcode"
 msgstr "PLZ"
 
-#: src/admin/screens/assistant.js:463
+#: src/admin/screens/assistant.js:468
 msgid "Town"
 msgstr "Ort"
 
-#: src/admin/screens/assistant.js:464
+#: src/admin/screens/assistant.js:469
 msgid "Email address for enquiries"
 msgstr "E-Mail-Adresse für Anfragen"
 
-#: src/admin/screens/assistant.js:468
+#: src/admin/screens/assistant.js:473
 msgid "Phone (optional)"
 msgstr "Telefon (freiwillig)"
 
-#: src/admin/screens/assistant.js:473
+#: src/admin/screens/assistant.js:481
 msgid "Preferably a general address, not a private one."
 msgstr "Am besten eine allgemeine Adresse, keine private."
 
-#: src/admin/screens/assistant.js:492
+#: src/admin/screens/assistant.js:500
 msgid "Which pages should we create?"
 msgstr "Welche Seiten sollen wir anlegen?"
 
-#: src/admin/screens/assistant.js:495
+#: src/admin/screens/assistant.js:503
 msgid "New pages are created as drafts. Existing pages are never changed."
 msgstr "Neue Seiten werden als Entwurf angelegt. Vorhandene Seiten werden nie verändert."
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:506
+#: src/admin/screens/assistant.js:514
 #, js-format
 msgid "“%s” already exists."
 msgstr "„%s“ gibt es schon."
 
-#: src/admin/screens/assistant.js:523
+#: src/admin/screens/assistant.js:534
 msgid "Use the existing page (recommended)"
 msgstr "Vorhandene Seite verwenden (empfohlen)"
 
-#: src/admin/screens/assistant.js:541
+#: src/admin/screens/assistant.js:552
 msgid "Also create a new page as a draft"
 msgstr "Zusätzlich eine neue Seite als Entwurf anlegen"
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:555
+#: src/admin/screens/assistant.js:566
 #, js-format
 msgid "%s (required)"
 msgstr "%s (Pflicht)"
 
-#: src/admin/screens/assistant.js:578
+#: src/admin/screens/assistant.js:589
 msgid "Fill new pages with sample texts"
 msgstr "Neue Seiten mit Beispieltexten füllen"
 
-#: src/admin/screens/assistant.js:582
+#: src/admin/screens/assistant.js:593
 msgid "Sample texts and placeholder images show what a page could look like. You replace them later."
 msgstr "Beispieltexte und Platzhalterbilder zeigen, wie eine Seite aussehen kann. Du ersetzt sie später."
 
 #. translators: 1: menu name, 2: number of entries.
-#: src/admin/screens/assistant.js:598
+#: src/admin/screens/assistant.js:609
 #, js-format
 msgid "Your menu “%1$s” has %2$d entry."
 msgid_plural "Your menu “%1$s” has %2$d entries."
 msgstr[0] "Euer Menü „%1$s“ hat %2$d Eintrag."
 msgstr[1] "Euer Menü „%1$s“ hat %2$d Einträge."
 
-#: src/admin/screens/assistant.js:614
+#: src/admin/screens/assistant.js:625
 msgid "Add the new pages to the menu (recommended)"
 msgstr "Die neuen Seiten ins Menü aufnehmen (empfohlen)"
 
-#: src/admin/screens/assistant.js:625
+#: src/admin/screens/assistant.js:636
 msgid "Leave the menu unchanged"
 msgstr "Das Menü unverändert lassen"
 
-#: src/admin/screens/assistant.js:630
+#: src/admin/screens/assistant.js:644
 msgid "We create a menu with these pages. You can change the order later under “Navigation”."
 msgstr "Wir legen ein Menü mit diesen Seiten an. Die Reihenfolge änderst du später unter „Navigation“."
 
-#: src/admin/screens/assistant.js:650
+#: src/admin/screens/assistant.js:664
 msgid "Pages appear in the menu as soon as they are published. Legal notice and privacy policy are linked in the footer."
 msgstr "Seiten erscheinen im Menü, sobald sie veröffentlicht sind. Impressum und Datenschutz stehen im Fußbereich."
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:664
+#: src/admin/screens/assistant.js:678
 #, js-format
 msgid "Your home page is “%s”."
 msgstr "Eure Startseite ist „%s“."
 
-#: src/admin/screens/assistant.js:670
+#: src/admin/screens/assistant.js:684
 msgid "Your website does not have its own home page yet."
 msgstr "Eure Webseite hat noch keine eigene Startseite."
 
-#: src/admin/screens/assistant.js:682
+#: src/admin/screens/assistant.js:696
 msgid "Keep the existing home page (recommended)"
 msgstr "Vorhandene Startseite behalten (empfohlen)"
 
-#: src/admin/screens/assistant.js:695
+#: src/admin/screens/assistant.js:709
 msgid "Create a new home page as a draft – the old one stays"
 msgstr "Neue Startseite als Entwurf anlegen – die alte bleibt erhalten"
 
-#: src/admin/screens/assistant.js:699
+#: src/admin/screens/assistant.js:713
 msgid "Create a home page as a draft (recommended)"
 msgstr "Startseite als Entwurf anlegen (empfohlen)"
 
-#: src/admin/screens/assistant.js:711
+#: src/admin/screens/assistant.js:725
 msgid "Not now"
 msgstr "Jetzt nicht"
 
-#: src/admin/screens/assistant.js:717
+#: src/admin/screens/assistant.js:731
 msgid "Layout of the new home page"
 msgstr "Aufbau der neuen Startseite"
 
-#: src/admin/screens/assistant.js:734
+#: src/admin/screens/assistant.js:748
 msgid "As soon as you publish the new page, it becomes the home page of your website."
 msgstr "Sobald du die neue Seite veröffentlichst, wird sie zur Startseite deiner Webseite."
 
-#: src/admin/screens/assistant.js:745
+#: src/admin/screens/assistant.js:759
 msgid "This is what we set up now"
 msgstr "Das richten wir jetzt ein"
 
-#: src/admin/screens/assistant.js:750
+#: src/admin/screens/assistant.js:764
 msgid "Club:"
 msgstr "Verein:"
 
-#: src/admin/screens/assistant.js:756
+#: src/admin/screens/assistant.js:771
 msgid "Design:"
 msgstr "Design:"
 
-#: src/admin/screens/assistant.js:772
+#: src/admin/screens/assistant.js:789
 msgid "Contact:"
 msgstr "Kontakt:"
 
-#: src/admin/screens/assistant.js:781
+#: src/admin/screens/assistant.js:799
 msgid "New pages (draft):"
 msgstr "Neue Seiten (Entwurf):"
 
-#: src/admin/screens/assistant.js:791
+#: src/admin/screens/assistant.js:809
 msgid "Home page:"
 msgstr "Startseite:"
 
-#: src/admin/screens/assistant.js:794
+#: src/admin/screens/assistant.js:812
 msgid "new home page as a draft"
 msgstr "neue Startseite als Entwurf"
 
-#: src/admin/screens/assistant.js:798
+#: src/admin/screens/assistant.js:816
 msgid "stays unchanged"
 msgstr "bleibt unverändert"
 
-#: src/admin/screens/assistant.js:810
+#: src/admin/screens/assistant.js:828
 msgid "Preview the design"
 msgstr "Design in der Vorschau ansehen"
 
-#: src/admin/screens/assistant.js:815
+#: src/admin/screens/assistant.js:833
 msgid "Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later."
 msgstr "Vorhandene Inhalte werden nicht überschrieben. Die aktuelle Gestaltung wird vorher gesichert, und alles lässt sich später ändern."
 
-#: src/admin/screens/assistant.js:837
-#: src/admin/screens/cockpit.js:281
+#: src/admin/screens/assistant.js:855
+#: src/admin/screens/cockpit.js:290
 msgid "Setup"
 msgstr "Einrichtung"
 
-#: src/admin/screens/assistant.js:840
+#: src/admin/screens/assistant.js:858
 msgid "Continue later"
 msgstr "Später fortsetzen"
 
-#: src/admin/screens/assistant.js:846
+#: src/admin/screens/assistant.js:864
 msgid "Setup steps"
 msgstr "Schritte der Einrichtung"
 
-#: src/admin/screens/assistant.js:874
+#: src/admin/screens/assistant.js:892
 msgid "(done)"
 msgstr "(erledigt)"
 
-#: src/admin/screens/assistant.js:879
+#: src/admin/screens/assistant.js:897
 msgid "(skipped)"
 msgstr "(übersprungen)"
 
-#: src/admin/screens/assistant.js:897
-#: src/admin/screens/cockpit.js:302
+#: src/admin/screens/assistant.js:918
+#: src/admin/screens/cockpit.js:311
 msgid "Setup progress"
 msgstr "Einrichtungsfortschritt"
 
 #. translators: 1: current step, 2: number of steps.
-#: src/admin/screens/assistant.js:908
+#: src/admin/screens/assistant.js:929
 #: src/admin/screens/quick-start.js:86
 #, js-format
 msgid "Step %1$d of %2$d"
 msgstr "Schritt %1$d von %2$d"
 
-#: src/admin/screens/assistant.js:928
+#: src/admin/screens/assistant.js:949
 #: src/admin/screens/quick-start.js:104
 msgid "Back"
 msgstr "Zurück"
 
-#: src/admin/screens/assistant.js:937
+#: src/admin/screens/assistant.js:958
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/admin/screens/assistant.js:945
+#: src/admin/screens/assistant.js:966
 #: src/admin/screens/quick-start.js:196
 msgid "Next"
 msgstr "Weiter"
 
-#: src/admin/screens/assistant.js:954
+#: src/admin/screens/assistant.js:975
 msgid "Finish setup"
 msgstr "Einrichtung abschließen"
 
@@ -2768,135 +2793,135 @@ msgstr "Kartenstil"
 msgid "Own setting"
 msgstr "Eigene Einstellung"
 
-#: src/admin/screens/boxes.js:102
+#: src/admin/screens/boxes.js:105
 msgid "Action"
 msgstr "Aktion"
 
-#: src/admin/screens/boxes.js:125
+#: src/admin/screens/boxes.js:128
 #: src/admin/screens/tools.js:176
 msgid "Open page"
 msgstr "Seite öffnen"
 
-#: src/admin/screens/boxes.js:137
+#: src/admin/screens/boxes.js:140
 msgid "In the page, select the card and choose “Use global setting” in the panel “Design of this element”."
 msgstr "Wähle auf der Seite die Karte aus und klicke im Bereich „Gestaltung dieses Elements“ auf „Globale Einstellung verwenden“."
 
-#: src/admin/screens/boxes.js:146
+#: src/admin/screens/boxes.js:149
 msgid "All consistent"
 msgstr "Alles einheitlich"
 
-#: src/admin/screens/boxes.js:148
+#: src/admin/screens/boxes.js:151
 msgid "All cards use the global setting."
 msgstr "Alle Karten nutzen die globale Einstellung."
 
-#: src/admin/screens/boxes.js:165
+#: src/admin/screens/boxes.js:171
 #: src/admin/screens/colors-fonts.js:391
 #: src/admin/screens/colors-fonts.js:481
 #: src/admin/screens/header-settings.js:245
 msgid "Standard"
 msgstr "Standard"
 
-#: src/admin/screens/boxes.js:172
-#: src/admin/screens/hubs.js:167
+#: src/admin/screens/boxes.js:178
+#: src/admin/screens/hubs.js:176
 #: src/admin/screens/index-entries.js:44
 #: src/admin/screens/index-entries.js:203
 msgid "Boxes and sections"
 msgstr "Boxen und Abschnitte"
 
-#: src/admin/screens/boxes.js:173
+#: src/admin/screens/boxes.js:179
 msgid "The look of all cards and boxes on your website. Single sections can differ from it."
 msgstr "Das Aussehen aller Karten und Kästen auf deiner Webseite. Einzelne Abschnitte können davon abweichen."
 
-#: src/admin/screens/boxes.js:180
+#: src/admin/screens/boxes.js:186
 msgid "How cards and boxes look on all pages."
 msgstr "Wie Karten und Kästen auf allen Seiten aussehen."
 
-#: src/admin/screens/boxes.js:184
+#: src/admin/screens/boxes.js:190
 msgid "All cards change, except those you designed individually on a page."
 msgstr "Alle Karten ändern sich, außer denen, die du auf einer Seite individuell gestaltet hast."
 
-#: src/admin/screens/boxes.js:188
+#: src/admin/screens/boxes.js:194
 msgid "The default of the design. Individual deviations only if a section should stand out."
 msgstr "Der Standard des Designs. Individuelle Abweichungen nur, wenn ein Abschnitt besonders hervorstechen soll."
 
-#: src/admin/screens/boxes.js:192
+#: src/admin/screens/boxes.js:198
 msgid "On all pages with cards, e.g. “What we do” on the home page."
 msgstr "Auf allen Seiten mit Karten, z. B. „Was wir tun“ auf der Startseite."
 
-#: src/admin/screens/boxes.js:196
+#: src/admin/screens/boxes.js:202
 msgid "“Restore default”; single sections with “Use global setting” in the page."
 msgstr "„Standard wiederherstellen“; einzelne Abschnitte mit „Globale Einstellung verwenden“ auf der Seite."
 
-#: src/admin/screens/boxes.js:203
+#: src/admin/screens/boxes.js:209
 msgid "Global setting"
 msgstr "Globale Einstellung"
 
-#: src/admin/screens/boxes.js:211
+#: src/admin/screens/boxes.js:217
 msgid "look of the design"
 msgstr "Aussehen des Designs"
 
-#: src/admin/screens/boxes.js:217
+#: src/admin/screens/boxes.js:223
 msgid "Appearance"
 msgstr "Darstellung"
 
-#: src/admin/screens/boxes.js:233
+#: src/admin/screens/boxes.js:239
 msgid "Coloured area"
 msgstr "Farbige Fläche"
 
-#: src/admin/screens/boxes.js:241
+#: src/admin/screens/boxes.js:250
 msgid "With border"
 msgstr "Mit Rahmen"
 
-#: src/admin/screens/boxes.js:249
+#: src/admin/screens/boxes.js:261
 msgid "With shadow"
 msgstr "Mit Schatten"
 
-#: src/admin/screens/boxes.js:257
+#: src/admin/screens/boxes.js:272
 msgid "Plain"
 msgstr "Schlicht"
 
-#: src/admin/screens/boxes.js:270
+#: src/admin/screens/boxes.js:285
 msgid "corners of the design"
 msgstr "Ecken des Designs"
 
-#: src/admin/screens/boxes.js:276
+#: src/admin/screens/boxes.js:291
 msgid "Corners"
 msgstr "Ecken"
 
-#: src/admin/screens/boxes.js:292
+#: src/admin/screens/boxes.js:307
 msgid "Square"
 msgstr "Eckig"
 
-#: src/admin/screens/boxes.js:297
+#: src/admin/screens/boxes.js:312
 msgid "Slightly rounded"
 msgstr "Leicht abgerundet"
 
-#: src/admin/screens/boxes.js:305
+#: src/admin/screens/boxes.js:320
 msgid "Round"
 msgstr "Rund"
 
-#: src/admin/screens/boxes.js:315
+#: src/admin/screens/boxes.js:330
 msgid "spacing of the design"
 msgstr "Abstand des Designs"
 
-#: src/admin/screens/boxes.js:321
-#: src/editor/index.js:183
+#: src/admin/screens/boxes.js:336
+#: src/editor/index.js:189
 msgid "Inner spacing"
 msgstr "Innenabstand"
 
-#: src/admin/screens/boxes.js:352
+#: src/admin/screens/boxes.js:367
 msgid "Normal"
 msgstr "Normal"
 
-#: src/admin/screens/boxes.js:362
+#: src/admin/screens/boxes.js:377
 msgid "Generous"
 msgstr "Großzügig"
 
-#: src/admin/screens/boxes.js:378
+#: src/admin/screens/boxes.js:393
 msgid "Show in the preview"
 msgstr "In der Vorschau zeigen"
 
-#: src/admin/screens/boxes.js:383
+#: src/admin/screens/boxes.js:398
 msgid "Sections with their own design"
 msgstr "Abschnitte mit eigener Gestaltung"
 
@@ -2923,7 +2948,7 @@ msgid "Hide area “%s”"
 msgstr "Bereich „%s“ ausblenden"
 
 #: src/admin/screens/cockpit.js:97
-#: src/admin/screens/help.js:175
+#: src/admin/screens/help.js:178
 msgid "Run the setup assistant again"
 msgstr "Einrichtungsassistent erneut starten"
 
@@ -2933,127 +2958,127 @@ msgstr "Einrichtungsassistent erneut starten"
 msgid "Continue setup (step %1$d of %2$d)"
 msgstr "Einrichtung fortsetzen (Schritt %1$d von %2$d)"
 
-#: src/admin/screens/cockpit.js:161
+#: src/admin/screens/cockpit.js:164
 msgid "Hidden. You can show it again at any time."
 msgstr "Ausgeblendet. Du kannst es jederzeit wieder einblenden."
 
-#: src/admin/screens/cockpit.js:182
+#: src/admin/screens/cockpit.js:188
 msgid "Pages, posts and images"
 msgstr "Seiten, Beiträge und Bilder"
 
-#: src/admin/screens/cockpit.js:189
+#: src/admin/screens/cockpit.js:195
 msgid "Design, colours, fonts, header and footer"
 msgstr "Design, Farben, Schriften, Kopf- und Fußbereich"
 
-#: src/admin/screens/cockpit.js:199
+#: src/admin/screens/cockpit.js:205
 msgid "Organisation details, modules, backups"
 msgstr "Vereinsdaten, Module, Sicherungen"
 
 #. translators: %s: first name or display name.
-#: src/admin/screens/cockpit.js:211
+#: src/admin/screens/cockpit.js:220
 #, js-format
 msgid "Hello, %s!"
 msgstr "Hallo, %s!"
 
-#: src/admin/screens/cockpit.js:214
+#: src/admin/screens/cockpit.js:223
 msgid "What would you like to do today?"
 msgstr "Was möchtest du heute tun?"
 
-#: src/admin/screens/cockpit.js:236
+#: src/admin/screens/cockpit.js:245
 msgid "Quick actions"
 msgstr "Schnell erledigt"
 
-#: src/admin/screens/cockpit.js:242
-#: src/admin/screens/help.js:180
+#: src/admin/screens/cockpit.js:251
+#: src/admin/screens/help.js:186
 #: src/admin/screens/index-entries.js:127
 #: src/admin/screens/quick-start.js:72
 msgid "Quick start"
 msgstr "Schnellstart"
 
-#: src/admin/screens/cockpit.js:245
+#: src/admin/screens/cockpit.js:254
 msgid "New post"
 msgstr "Neuer Beitrag"
 
-#: src/admin/screens/cockpit.js:248
+#: src/admin/screens/cockpit.js:257
 msgid "New page"
 msgstr "Neue Seite"
 
-#: src/admin/screens/cockpit.js:255
+#: src/admin/screens/cockpit.js:264
 msgid "Upload images"
 msgstr "Bilder hochladen"
 
-#: src/admin/screens/cockpit.js:263
+#: src/admin/screens/cockpit.js:272
 msgid "Edit home page"
 msgstr "Startseite bearbeiten"
 
-#: src/admin/screens/cockpit.js:271
-#: src/admin/screens/cockpit.js:438
+#: src/admin/screens/cockpit.js:280
+#: src/admin/screens/cockpit.js:450
 msgid "Change design"
 msgstr "Design ändern"
 
 #. translators: 1: completed steps, 2: total steps.
-#: src/admin/screens/cockpit.js:288
+#: src/admin/screens/cockpit.js:297
 #, js-format
 msgid "%1$d of %2$d steps completed"
 msgstr "%1$d von %2$d Schritten erledigt"
 
-#: src/admin/screens/cockpit.js:318
+#: src/admin/screens/cockpit.js:330
 msgid "Still missing"
 msgstr "Fehlt noch"
 
-#: src/admin/screens/cockpit.js:325
+#: src/admin/screens/cockpit.js:337
 msgid "Everything important is done"
 msgstr "Alles Wichtige ist erledigt"
 
-#: src/admin/screens/cockpit.js:330
+#: src/admin/screens/cockpit.js:342
 msgid "There is nothing missing at the moment. New hints appear here automatically."
 msgstr "Im Moment fehlt nichts. Neue Hinweise erscheinen hier automatisch."
 
 #. translators: %s: hint title.
-#: src/admin/screens/cockpit.js:368
+#: src/admin/screens/cockpit.js:380
 #, js-format
 msgid "Hide hint “%s”"
 msgstr "Hinweis „%s“ ausblenden"
 
 #. translators: %d: number of completed items.
-#: src/admin/screens/cockpit.js:387
+#: src/admin/screens/cockpit.js:399
 #, js-format
 msgid "Done (%d)"
 msgstr "Erledigt (%d)"
 
-#: src/admin/screens/cockpit.js:417
+#: src/admin/screens/cockpit.js:429
 msgid "Active design"
 msgstr "Aktives Design"
 
 #. translators: %s: design name.
-#: src/admin/screens/cockpit.js:426
+#: src/admin/screens/cockpit.js:438
 #, js-format
 msgid "Home page in the design %s"
 msgstr "Startseite im Design %s"
 
-#: src/admin/screens/cockpit.js:445
+#: src/admin/screens/cockpit.js:457
 msgid "Recently edited"
 msgstr "Zuletzt bearbeitet"
 
 #. translators: 1: pages, 2: posts, 3: images.
-#: src/admin/screens/cockpit.js:452
+#: src/admin/screens/cockpit.js:464
 #, js-format
 msgid "%1$d pages · %2$d posts · %3$d images"
 msgstr "%1$d Seiten · %2$d Beiträge · %3$d Bilder"
 
-#: src/admin/screens/cockpit.js:463
+#: src/admin/screens/cockpit.js:475
 msgid "Nothing has been published yet."
 msgstr "Noch nichts veröffentlicht."
 
-#: src/admin/screens/cockpit.js:472
+#: src/admin/screens/cockpit.js:484
 msgid "Drafts"
 msgstr "Entwürfe"
 
-#: src/admin/screens/cockpit.js:478
+#: src/admin/screens/cockpit.js:490
 msgid "There are no drafts at the moment."
 msgstr "Im Moment gibt es keine Entwürfe."
 
-#: src/admin/screens/cockpit.js:498
+#: src/admin/screens/cockpit.js:510
 msgid "Show hidden hints and areas again"
 msgstr "Ausgeblendete Hinweise und Bereiche wieder zeigen"
 
@@ -3194,20 +3219,20 @@ msgstr "Schriften"
 msgid "Font pair"
 msgstr "Schriftpaar"
 
-#: src/admin/screens/colors-fonts.js:511
+#: src/admin/screens/colors-fonts.js:514
 msgid "Back to the colours and fonts of the design"
 msgstr "Zurück zu den Farben und Schriften des Designs"
 
-#: src/admin/screens/colors-fonts.js:519
+#: src/admin/screens/colors-fonts.js:522
 msgid "Design versions"
 msgstr "Gestaltungsversionen"
 
-#: src/admin/screens/colors-fonts.js:543
+#: src/admin/screens/colors-fonts.js:546
 msgid "Preview with your content"
 msgstr "Vorschau mit deinen Inhalten"
 
 #: src/admin/screens/designs.js:25
-#: src/admin/screens/header-settings.js:483
+#: src/admin/screens/header-settings.js:495
 #: src/editor/library.js:32
 msgid "Computer"
 msgstr "Computer"
@@ -3260,131 +3285,131 @@ msgstr "Zu „%s“ wechseln?"
 msgid "Switch design"
 msgstr "Design wechseln"
 
-#: src/admin/screens/designs.js:99
+#: src/admin/screens/designs.js:100
 msgid "Stays the same"
 msgstr "Bleibt gleich"
 
-#: src/admin/screens/designs.js:107
+#: src/admin/screens/designs.js:109
 msgid "Changes"
 msgstr "Ändert sich"
 
 #. translators: 1: design name, 2: date.
-#: src/admin/screens/designs.js:119
+#: src/admin/screens/designs.js:121
 #, js-format
 msgid "Your earlier changes in “%1$s” will be restored (saved on %2$s)."
 msgstr "Deine früheren Anpassungen in „%1$s“ werden wiederhergestellt (Stand %2$s)."
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:128
+#: src/admin/screens/designs.js:130
 #, js-format
 msgid "“%s” starts with its default values."
 msgstr "„%s“ startet mit seinen Standardwerten."
 
 #. translators: %s: current design name.
-#: src/admin/screens/designs.js:136
+#: src/admin/screens/designs.js:138
 #, js-format
 msgid "Your changes in “%s” remain saved."
 msgstr "Deine Anpassungen in „%s“ bleiben gespeichert."
 
-#: src/admin/screens/designs.js:194
-#: src/admin/screens/hubs.js:126
+#: src/admin/screens/designs.js:196
+#: src/admin/screens/hubs.js:129
 #: src/admin/screens/index-entries.js:24
 #: src/admin/screens/index-entries.js:140
 msgid "Designs"
 msgstr "Designs"
 
-#: src/admin/screens/designs.js:195
+#: src/admin/screens/designs.js:197
 msgid "A design defines colours, fonts, shapes, header and footer. Your content stays unchanged when you switch."
 msgstr "Ein Design bestimmt Farben, Schriften, Formen sowie Kopf- und Fußbereich. Deine Inhalte bleiben beim Wechsel unverändert."
 
-#: src/admin/screens/designs.js:202
+#: src/admin/screens/designs.js:204
 msgid "You choose one of the design worlds for your whole website."
 msgstr "Du wählst eine der Designwelten für deine gesamte Webseite."
 
-#: src/admin/screens/designs.js:206
+#: src/admin/screens/designs.js:208
 msgid "Colours, fonts, shapes, header and footer change. Texts, images, pages and menus stay the same."
 msgstr "Farben, Schriften, Formen, Kopf- und Fußbereich ändern sich. Texte, Bilder, Seiten und Menüs bleiben gleich."
 
-#: src/admin/screens/designs.js:210
+#: src/admin/screens/designs.js:212
 msgid "“Gemeinschaft” suits most organisations. Look at every design in the preview first."
 msgstr "„Gemeinschaft“ passt für die meisten Vereine. Sieh dir jedes Design zuerst in der Vorschau an."
 
-#: src/admin/screens/designs.js:214
+#: src/admin/screens/designs.js:216
 msgid "On all pages of your website."
 msgstr "Auf allen Seiten deiner Webseite."
 
-#: src/admin/screens/designs.js:215
+#: src/admin/screens/designs.js:220
 msgid "Right after switching with “Undo”, or later by choosing the previous design again. Your changes are kept for each design."
 msgstr "Direkt nach dem Wechsel über „Rückgängig“ oder später, indem du das vorherige Design wieder wählst. Deine Anpassungen bleiben pro Design gespeichert."
 
-#: src/admin/screens/designs.js:235
+#: src/admin/screens/designs.js:240
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/admin/screens/designs.js:248
+#: src/admin/screens/designs.js:256
 msgid "Suitable for:"
 msgstr "Geeignet für:"
 
 #. translators: %s: date.
-#: src/admin/screens/designs.js:257
+#: src/admin/screens/designs.js:268
 #, js-format
 msgid "Your earlier changes are saved (%s)."
 msgstr "Deine früheren Anpassungen sind gespeichert (Stand %s)."
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:271
+#: src/admin/screens/designs.js:282
 #, js-format
 msgid "Preview of %s"
 msgstr "Vorschau von %s"
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:287
+#: src/admin/screens/designs.js:298
 #, js-format
 msgid "Use %s"
 msgstr "%s verwenden"
 
-#: src/admin/screens/designs.js:291
+#: src/admin/screens/designs.js:302
 msgid "Use"
 msgstr "Verwenden"
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:308
+#: src/admin/screens/designs.js:319
 #, js-format
 msgid "Settings of “%s”"
 msgstr "Einstellungen von „%s“"
 
-#: src/admin/screens/designs.js:315
+#: src/admin/screens/designs.js:326
 msgid "This design has no additional options."
 msgstr "Dieses Design hat keine zusätzlichen Optionen."
 
-#: src/admin/screens/designs.js:323
+#: src/admin/screens/designs.js:334
 msgid "This design offers additional options in expert mode."
 msgstr "Dieses Design bietet im Expertenmodus zusätzliche Optionen."
 
-#: src/admin/screens/designs.js:354
+#: src/admin/screens/designs.js:365
 msgid "the option colour"
 msgstr "der Optionsfarbe"
 
-#: src/admin/screens/designs.js:372
+#: src/admin/screens/designs.js:383
 msgid "Adjust colours and fonts"
 msgstr "Farben und Schriften anpassen"
 
-#: src/admin/screens/designs.js:384
+#: src/admin/screens/designs.js:395
 msgid "Reset design"
 msgstr "Design zurücksetzen"
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:419
+#: src/admin/screens/designs.js:430
 #, js-format
 msgid "Reset “%s”?"
 msgstr "„%s“ zurücksetzen?"
 
-#: src/admin/screens/designs.js:431
+#: src/admin/screens/designs.js:442
 msgid "Your colour, font and header changes in this design go back to the default. Content, menus and images stay unchanged. A backup is created automatically first."
 msgstr "Deine Farb-, Schrift- und Kopfbereich-Anpassungen in diesem Design gehen auf den Standard zurück. Inhalte, Menüs und Bilder bleiben unverändert. Vorher wird automatisch eine Sicherung angelegt."
 
 #: src/admin/screens/footer-settings.js:56
-#: src/admin/screens/hubs.js:155
+#: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
 #: src/admin/screens/index-entries.js:180
 msgid "Footer"
@@ -3415,7 +3440,7 @@ msgid "“Discard changes” or “Restore default”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
 #: src/admin/screens/footer-settings.js:87
-#: src/admin/screens/header-settings.js:317
+#: src/admin/screens/header-settings.js:320
 msgid "Layout"
 msgstr "Aufbau"
 
@@ -3456,7 +3481,7 @@ msgid "Compact logo"
 msgstr "Kompaktes Logo"
 
 #: src/admin/screens/header-settings.js:189
-#: src/admin/screens/hubs.js:146
+#: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
 #: src/admin/screens/index-entries.js:168
 msgid "Header"
@@ -3490,85 +3515,85 @@ msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“; nach d
 msgid "size of the design"
 msgstr "Größe des Designs"
 
-#: src/admin/screens/header-settings.js:256
+#: src/admin/screens/header-settings.js:259
 msgid "Small"
 msgstr "Klein"
 
-#: src/admin/screens/header-settings.js:266
+#: src/admin/screens/header-settings.js:269
 msgid "Medium"
 msgstr "Mittel"
 
-#: src/admin/screens/header-settings.js:276
+#: src/admin/screens/header-settings.js:279
 msgid "Large"
 msgstr "Groß"
 
-#: src/admin/screens/header-settings.js:289
+#: src/admin/screens/header-settings.js:292
 msgid "Compact logo for smartphones and when scrolling"
 msgstr "Kompaktes Logo für Smartphone und beim Scrollen"
 
-#: src/admin/screens/header-settings.js:297
+#: src/admin/screens/header-settings.js:300
 msgid "Optional, for example only the symbol without lettering. Without a compact logo, the normal logo is shown smaller."
 msgstr "Optional, z. B. nur das Bildzeichen ohne Schriftzug. Ohne kompaktes Logo wird das normale Logo verkleinert."
 
-#: src/admin/screens/header-settings.js:326
+#: src/admin/screens/header-settings.js:329
 msgid "Layout of the header"
 msgstr "Aufbau des Kopfbereichs"
 
 #. translators: %s: design name.
-#: src/admin/screens/header-settings.js:347
+#: src/admin/screens/header-settings.js:350
 #, js-format
 msgid "Recommended for %s"
 msgstr "Empfohlen für %s"
 
-#: src/admin/screens/header-settings.js:365
+#: src/admin/screens/header-settings.js:368
 msgid "Show more layouts"
 msgstr "Weitere Varianten zeigen"
 
-#: src/admin/screens/header-settings.js:372
+#: src/admin/screens/header-settings.js:378
 msgid "Highlighted button"
 msgstr "Hervorgehobener Button"
 
-#: src/admin/screens/header-settings.js:383
+#: src/admin/screens/header-settings.js:389
 msgid "Label"
 msgstr "Beschriftung"
 
-#: src/admin/screens/header-settings.js:384
+#: src/admin/screens/header-settings.js:390
 msgid "e.g. Donate now"
 msgstr "z. B. Jetzt spenden"
 
-#: src/admin/screens/header-settings.js:405
+#: src/admin/screens/header-settings.js:411
 msgid "Leads to"
 msgstr "Führt zu"
 
-#: src/admin/screens/header-settings.js:407
+#: src/admin/screens/header-settings.js:413
 msgid "Address of the page, e.g. /donate/. Without a target no button is shown."
 msgstr "Adresse der Seite, z. B. /spenden/. Ohne Ziel wird kein Button angezeigt."
 
-#: src/admin/screens/header-settings.js:424
+#: src/admin/screens/header-settings.js:430
 msgid "behaviour of the layout"
 msgstr "Verhalten des Aufbaus"
 
-#: src/admin/screens/header-settings.js:430
+#: src/admin/screens/header-settings.js:436
 msgid "Stay at the top when scrolling"
 msgstr "Beim Scrollen oben bleiben"
 
-#: src/admin/screens/header-settings.js:438
+#: src/admin/screens/header-settings.js:444
 msgid "As in the layout"
 msgstr "Wie im Aufbau"
 
-#: src/admin/screens/header-settings.js:460
+#: src/admin/screens/header-settings.js:469
 msgid "all pages, top right; on smartphones in the menu"
 msgstr "allen Seiten, oben rechts; auf dem Smartphone im Menü"
 
-#: src/admin/screens/header-settings.js:472
+#: src/admin/screens/header-settings.js:481
 msgid "Reset header and footer to the design default"
 msgstr "Kopf- und Fußbereich auf den Standard des Designs zurücksetzen"
 
-#: src/admin/screens/header-settings.js:480
+#: src/admin/screens/header-settings.js:489
 msgid "Preview of the header"
 msgstr "Vorschau des Kopfbereichs"
 
-#: src/admin/screens/header-settings.js:489
+#: src/admin/screens/header-settings.js:501
 msgid "Schematic view. “Preview” shows your real website with the draft."
 msgstr "Schematische Ansicht. „Vorschau“ zeigt deine echte Webseite mit dem Entwurf."
 
@@ -3596,146 +3621,146 @@ msgstr "Klicke auf „Veröffentlichen“."
 msgid "Switch the design without losing content"
 msgstr "Design wechseln, ohne Inhalte zu verlieren"
 
-#: src/admin/screens/help.js:38
+#: src/admin/screens/help.js:41
 msgid "Open “Design the website” › “Designs”."
 msgstr "Öffne „Webseite gestalten“ › „Designs“."
 
-#: src/admin/screens/help.js:39
+#: src/admin/screens/help.js:42
 msgid "Look at the design in the preview – with your own content."
 msgstr "Sieh dir das Design in der Vorschau an – mit deinen eigenen Inhalten."
 
-#: src/admin/screens/help.js:43
+#: src/admin/screens/help.js:46
 msgid "Click “Use” and confirm the overview."
 msgstr "Klicke auf „Verwenden“ und bestätige die Übersicht."
 
-#: src/admin/screens/help.js:44
+#: src/admin/screens/help.js:47
 msgid "Don’t like it? Choose “Undo” right afterwards."
 msgstr "Gefällt es nicht? Direkt danach „Rückgängig“ wählen."
 
-#: src/admin/screens/help.js:48
+#: src/admin/screens/help.js:51
 msgid "Note: the designs are only switched here, not under “Browse styles” in the Site Editor."
 msgstr "Hinweis: Designs wechselst du nur hier, nicht unter „Stile durchsuchen“ im Website-Editor."
 
-#: src/admin/screens/help.js:59
+#: src/admin/screens/help.js:62
 msgid "Change colours safely"
 msgstr "Farben sicher ändern"
 
-#: src/admin/screens/help.js:61
+#: src/admin/screens/help.js:64
 msgid "Open “Design the website” › “Colours and fonts”."
 msgstr "Öffne „Webseite gestalten“ › „Farben und Schriften“."
 
-#: src/admin/screens/help.js:65
+#: src/admin/screens/help.js:68
 msgid "Choose a colour set. The sets are checked for good readability."
 msgstr "Wähle ein Farbset. Die Sets sind auf gute Lesbarkeit geprüft."
 
-#: src/admin/screens/help.js:69
+#: src/admin/screens/help.js:72
 msgid "Your choice is saved as a draft. Look at it with “Preview”."
 msgstr "Deine Wahl wird als Entwurf gespeichert. Sieh sie dir mit „Vorschau“ an."
 
-#: src/admin/screens/help.js:73
+#: src/admin/screens/help.js:76
 msgid "Click “Publish” – or “Discard changes” if you prefer the old colours."
 msgstr "Klicke auf „Veröffentlichen“ – oder auf „Änderungen verwerfen“, wenn dir die alten Farben lieber sind."
 
-#: src/admin/screens/help.js:84
+#: src/admin/screens/help.js:87
 msgid "Change the menu"
 msgstr "Menü ändern"
 
-#: src/admin/screens/help.js:86
+#: src/admin/screens/help.js:89
 msgid "Open “Design the website” › “Navigation”."
 msgstr "Öffne „Webseite gestalten“ › „Navigation“."
 
-#: src/admin/screens/help.js:87
+#: src/admin/screens/help.js:90
 msgid "Add pages, change the order with the arrows or move an item into a submenu."
 msgstr "Füge Seiten hinzu, ändere die Reihenfolge mit den Pfeilen oder verschiebe einen Punkt ins Untermenü."
 
-#: src/admin/screens/help.js:91
+#: src/admin/screens/help.js:94
 msgid "Click “Save menu”. Right afterwards you can still choose “Undo”."
 msgstr "Klicke auf „Menü speichern“. Direkt danach kannst du noch „Rückgängig“ wählen."
 
-#: src/admin/screens/help.js:101
-#: src/admin/screens/help.js:122
+#: src/admin/screens/help.js:104
+#: src/admin/screens/help.js:125
 msgid "Safety"
 msgstr "Sicherheit"
 
-#: src/admin/screens/help.js:102
-#: src/editor/page-structure.js:586
+#: src/admin/screens/help.js:105
+#: src/editor/page-structure.js:596
 msgid "Restore an earlier version"
 msgstr "Eine frühere Version wiederherstellen"
 
-#: src/admin/screens/help.js:104
+#: src/admin/screens/help.js:107
 msgid "Pages and posts: in the editor open “Revisions” in the sidebar."
 msgstr "Seiten und Beiträge: im Editor in der Seitenleiste „Revisionen“ öffnen."
 
-#: src/admin/screens/help.js:108
+#: src/admin/screens/help.js:111
 msgid "Colours and fonts: “Design versions” › “Restore”."
 msgstr "Farben und Schriften: „Gestaltungsversionen“ › „Wiederherstellen“."
 
-#: src/admin/screens/help.js:112
+#: src/admin/screens/help.js:115
 msgid "Header, footer and organisation details: “Manage the website” › “Tools”. The backup is loaded as a draft; only “Publish” applies it."
 msgstr "Kopf-, Fußbereich und Vereinsdaten: „Webseite verwalten“ › „Werkzeuge“. Die Sicherung wird als Entwurf geladen; erst „Veröffentlichen“ übernimmt sie."
 
-#: src/admin/screens/help.js:123
+#: src/admin/screens/help.js:126
 msgid "Draft, preview and publish"
 msgstr "Entwurf, Vorschau und Veröffentlichen"
 
-#: src/admin/screens/help.js:125
+#: src/admin/screens/help.js:128
 msgid "Every change in “Design the website” and “Manage the website” is saved as a draft automatically after two seconds."
 msgstr "Jede Änderung unter „Webseite gestalten“ und „Webseite verwalten“ wird nach zwei Sekunden automatisch als Entwurf gespeichert."
 
-#: src/admin/screens/help.js:129
+#: src/admin/screens/help.js:132
 msgid "Nobody else sees the draft. The bar at the top shows how many changes are unpublished."
 msgstr "Niemand sonst sieht den Entwurf. Die Leiste oben zeigt, wie viele Änderungen unveröffentlicht sind."
 
-#: src/admin/screens/help.js:133
+#: src/admin/screens/help.js:136
 msgid "“Preview” shows your website with the draft, without changing anything."
 msgstr "„Vorschau“ zeigt deine Webseite mit dem Entwurf, ohne etwas zu verändern."
 
-#: src/admin/screens/help.js:137
+#: src/admin/screens/help.js:140
 msgid "Only “Publish” makes the changes visible. Nothing is ever published automatically."
 msgstr "Erst „Veröffentlichen“ macht die Änderungen sichtbar. Nichts wird jemals automatisch veröffentlicht."
 
-#: src/admin/screens/help.js:166
+#: src/admin/screens/help.js:169
 msgid "How can we help?"
 msgstr "Wie können wir helfen?"
 
-#: src/admin/screens/help.js:167
+#: src/admin/screens/help.js:170
 msgid "Short instructions for the most common tasks. Every settings page also has “Help for this page”."
 msgstr "Kurze Anleitungen zu den häufigsten Aufgaben. Auf jeder Einstellungsseite gibt es zusätzlich „Hilfe zu dieser Seite“."
 
-#: src/admin/screens/help.js:186
+#: src/admin/screens/help.js:192
 msgid "Search the help"
 msgstr "Hilfe durchsuchen"
 
-#: src/admin/screens/help.js:193
+#: src/admin/screens/help.js:199
 msgid "Instructions"
 msgstr "Anleitungen"
 
-#: src/admin/screens/help.js:212
+#: src/admin/screens/help.js:218
 msgid "No instructions found."
 msgstr "Keine Anleitung gefunden."
 
-#: src/admin/screens/help.js:231
+#: src/admin/screens/help.js:237
 msgid "Go there"
 msgstr "Direkt dorthin"
 
-#: src/admin/screens/help.js:242
+#: src/admin/screens/help.js:248
 #: src/admin/screens/index-entries.js:240
 msgid "Beginner and expert mode"
 msgstr "Einsteiger- und Expertenmodus"
 
-#: src/admin/screens/help.js:245
+#: src/admin/screens/help.js:251
 msgid "In beginner mode you only see the most important settings, each with a recommended default. Expert mode shows all options, for example single colours and additional links."
 msgstr "Im Einsteigermodus siehst du nur die wichtigsten Einstellungen, jeweils mit empfohlenem Standard. Der Expertenmodus zeigt alle Möglichkeiten, zum Beispiel einzelne Farben und zusätzliche Links."
 
-#: src/admin/screens/help.js:252
+#: src/admin/screens/help.js:258
 msgid "You are using expert mode."
 msgstr "Du nutzt den Expertenmodus."
 
-#: src/admin/screens/help.js:253
+#: src/admin/screens/help.js:259
 msgid "You are using beginner mode."
 msgstr "Du nutzt den Einsteigermodus."
 
-#: src/admin/screens/help.js:257
+#: src/admin/screens/help.js:263
 msgid "Switching only shows or hides settings – your values are never deleted."
 msgstr "Ein Wechsel blendet Einstellungen nur ein oder aus – deine Werte werden nie gelöscht."
 
@@ -3771,94 +3796,94 @@ msgstr "Projekte, Veranstaltungen, Team und Partner ergänzt das Begleitplugin �
 msgid "How should your website look?"
 msgstr "Wie soll deine Webseite aussehen?"
 
-#: src/admin/screens/hubs.js:117
+#: src/admin/screens/hubs.js:120
 msgid "Everything you change here is first saved as a draft. You decide when it becomes visible."
 msgstr "Alles, was du hier änderst, wird zuerst als Entwurf gespeichert. Du entscheidest, wann es sichtbar wird."
 
-#: src/admin/screens/hubs.js:129
+#: src/admin/screens/hubs.js:132
 msgid "Choose the design of your website"
 msgstr "Wähle das Design deiner Webseite"
 
-#: src/admin/screens/hubs.js:138
+#: src/admin/screens/hubs.js:141
 msgid "Colour sets, font pairs, readability"
 msgstr "Farbsets, Schriftpaare, Lesbarkeit"
 
-#: src/admin/screens/hubs.js:147
+#: src/admin/screens/hubs.js:150
 msgid "Logo, layout and highlighted button"
 msgstr "Logo, Aufbau und hervorgehobener Button"
 
-#: src/admin/screens/hubs.js:156
+#: src/admin/screens/hubs.js:159
 msgid "Layout and “Back to top”"
 msgstr "Aufbau und „Nach oben“"
 
-#: src/admin/screens/hubs.js:162
+#: src/admin/screens/hubs.js:168
 msgid "Menu items and their order"
 msgstr "Menüpunkte und ihre Reihenfolge"
 
-#: src/admin/screens/hubs.js:168
+#: src/admin/screens/hubs.js:177
 msgid "Look of all cards and boxes"
 msgstr "Aussehen aller Karten und Kästen"
 
-#: src/admin/screens/hubs.js:177
+#: src/admin/screens/hubs.js:186
 msgid "Sections of the home page in the page structure"
 msgstr "Abschnitte der Startseite im Seitenaufbau"
 
-#: src/admin/screens/hubs.js:185
+#: src/admin/screens/hubs.js:194
 #: src/admin/screens/index-entries.js:52
 #: src/admin/screens/index-entries.js:104
 #: src/admin/screens/page-layouts.js:146
 msgid "Page layouts"
 msgstr "Seitenlayouts"
 
-#: src/admin/screens/hubs.js:186
+#: src/admin/screens/hubs.js:195
 msgid "Ready-made sections and home pages"
 msgstr "Fertige Abschnitte und Startseiten"
 
-#: src/admin/screens/hubs.js:196
+#: src/admin/screens/hubs.js:205
 msgid "Site Editor (WordPress)"
 msgstr "Website-Editor (WordPress)"
 
-#: src/admin/screens/hubs.js:200
+#: src/admin/screens/hubs.js:209
 msgid "Templates and template parts in detail"
 msgstr "Templates und Template-Teile im Detail"
 
-#: src/admin/screens/hubs.js:220
+#: src/admin/screens/hubs.js:229
 msgid "Settings of your website"
 msgstr "Einstellungen deiner Webseite"
 
-#: src/admin/screens/hubs.js:221
+#: src/admin/screens/hubs.js:230
 msgid "Organisation details, functions and backups. Privacy, forms and search engines follow with the modules."
 msgstr "Vereinsdaten, Funktionen und Sicherungen. Datenschutz, Formulare und Suchmaschinen folgen mit den Modulen."
 
-#: src/admin/screens/hubs.js:231
+#: src/admin/screens/hubs.js:240
 msgid "Name, address, contact and bank details"
 msgstr "Name, Adresse, Kontakt und Bankverbindung"
 
-#: src/admin/screens/hubs.js:242
+#: src/admin/screens/hubs.js:251
 msgid "Switch functions on or off without losing content"
 msgstr "Funktionen ein- und ausschalten, ohne Inhalte zu verlieren"
 
-#: src/admin/screens/hubs.js:253
+#: src/admin/screens/hubs.js:262
 msgid "Operating mode for the roles of your team"
 msgstr "Bedienmodus für die Rollen deines Teams"
 
-#: src/admin/screens/hubs.js:261
+#: src/admin/screens/hubs.js:270
 #: src/admin/screens/index-entries.js:76
 #: src/admin/screens/index-entries.js:230
 #: src/admin/screens/tools.js:217
 msgid "Tools"
 msgstr "Werkzeuge"
 
-#: src/admin/screens/hubs.js:262
+#: src/admin/screens/hubs.js:271
 #: src/admin/screens/index-entries.js:229
 msgid "Backups and earlier versions"
 msgstr "Sicherungen und frühere Stände"
 
-#: src/admin/screens/hubs.js:270
+#: src/admin/screens/hubs.js:279
 msgid "Privacy (WordPress)"
 msgstr "Datenschutz (WordPress)"
 
-#: src/admin/screens/hubs.js:271
+#: src/admin/screens/hubs.js:280
 msgid "Page with your privacy policy"
 msgstr "Seite mit deiner Datenschutzerklärung"
 
@@ -3926,23 +3951,23 @@ msgstr "mehr einstellungen, alle optionen, einfache ansicht"
 msgid "Modules are provided by the companion plugin “Wir-mittendrin Core”. Activate it to use projects, events, team and more."
 msgstr "Module stellt das Begleitplugin „Wir-mittendrin Core“ bereit. Aktiviere es, um Projekte, Veranstaltungen, Team und mehr zu nutzen."
 
-#: src/admin/screens/modules.js:46
+#: src/admin/screens/modules.js:47
 msgid "Which functions your website offers."
 msgstr "Welche Funktionen deine Webseite bietet."
 
-#: src/admin/screens/modules.js:50
+#: src/admin/screens/modules.js:51
 msgid "Switched-off functions disappear from the administration and the website. Content remains saved."
 msgstr "Ausgeschaltete Funktionen verschwinden aus der Verwaltung und von der Webseite. Inhalte bleiben gespeichert."
 
-#: src/admin/screens/modules.js:54
+#: src/admin/screens/modules.js:55
 msgid "Only switch on what you really use. That keeps the administration clear."
 msgstr "Schalte nur ein, was du wirklich nutzt. Das hält die Verwaltung übersichtlich."
 
-#: src/admin/screens/modules.js:58
+#: src/admin/screens/modules.js:59
 msgid "In the administration menu and on the pages that use the function."
 msgstr "Im Menü der Verwaltung und auf den Seiten, die die Funktion nutzen."
 
-#: src/admin/screens/modules.js:62
+#: src/admin/screens/modules.js:63
 msgid "Simply switch the module on again; nothing is lost."
 msgstr "Schalte das Modul einfach wieder ein; nichts geht verloren."
 
@@ -4015,59 +4040,59 @@ msgid "Move %s up"
 msgstr "%s nach oben verschieben"
 
 #. translators: %s: menu item.
-#: src/admin/screens/navigation.js:283
+#: src/admin/screens/navigation.js:286
 #, js-format
 msgid "Move %s down"
 msgstr "%s nach unten verschieben"
 
 #. translators: %s: menu item.
-#: src/admin/screens/navigation.js:297
+#: src/admin/screens/navigation.js:303
 #, js-format
 msgid "Remove %s"
 msgstr "%s entfernen"
 
-#: src/admin/screens/navigation.js:310
+#: src/admin/screens/navigation.js:316
 msgid "Add page"
 msgstr "Seite hinzufügen"
 
-#: src/admin/screens/navigation.js:315
+#: src/admin/screens/navigation.js:321
 msgid "Choose a page …"
 msgstr "Seite wählen …"
 
-#: src/admin/screens/navigation.js:339
+#: src/admin/screens/navigation.js:345
 msgid "Add"
 msgstr "Hinzufügen"
 
-#: src/admin/screens/navigation.js:347
+#: src/admin/screens/navigation.js:353
 msgid "Link text"
 msgstr "Linktext"
 
-#: src/admin/screens/navigation.js:356
+#: src/admin/screens/navigation.js:362
 msgid "Address (URL)"
 msgstr "Adresse (URL)"
 
-#: src/admin/screens/navigation.js:383
+#: src/admin/screens/navigation.js:392
 msgid "Add link"
 msgstr "Link hinzufügen"
 
-#: src/admin/screens/navigation.js:388
+#: src/admin/screens/navigation.js:397
 msgid "the header of all pages"
 msgstr "dem Kopfbereich aller Seiten"
 
-#: src/admin/screens/navigation.js:392
+#: src/admin/screens/navigation.js:404
 #: src/admin/screens/quick-start.js:187
 msgid "Save menu"
 msgstr "Menü speichern"
 
-#: src/admin/screens/navigation.js:397
+#: src/admin/screens/navigation.js:409
 msgid "The menu was saved and is visible on your website."
 msgstr "Das Menü wurde gespeichert und ist auf deiner Webseite sichtbar."
 
-#: src/admin/screens/navigation.js:408
+#: src/admin/screens/navigation.js:420
 msgid "Open the full menu editor"
 msgstr "Vollständigen Menü-Editor öffnen"
 
-#: src/admin/screens/navigation.js:429
+#: src/admin/screens/navigation.js:441
 msgid "The menu stays as it is on your website."
 msgstr "Das Menü bleibt so, wie es auf deiner Webseite ist."
 
@@ -4268,68 +4293,68 @@ msgstr "Worum geht es im Beitrag?"
 msgid "Title of the post"
 msgstr "Titel des Beitrags"
 
-#: src/admin/screens/quick-start.js:401
+#: src/admin/screens/quick-start.js:404
 msgid "Short and concrete, for example “Summer festival on 12 July”."
 msgstr "Kurz und konkret, zum Beispiel „Sommerfest am 12. Juli“."
 
-#: src/admin/screens/quick-start.js:411
+#: src/admin/screens/quick-start.js:414
 msgid "Add a picture"
 msgstr "Bild hinzufügen"
 
-#: src/admin/screens/quick-start.js:415
+#: src/admin/screens/quick-start.js:418
 msgid "Choose picture"
 msgstr "Bild auswählen"
 
-#: src/admin/screens/quick-start.js:417
+#: src/admin/screens/quick-start.js:423
 msgid "Selected picture"
 msgstr "Ausgewähltes Bild"
 
-#: src/admin/screens/quick-start.js:424
+#: src/admin/screens/quick-start.js:433
 msgid "Optional. The picture appears in the news overview and at the top of the post."
 msgstr "Freiwillig. Das Bild erscheint in der Übersicht der Neuigkeiten und oben im Beitrag."
 
-#: src/admin/screens/quick-start.js:433
+#: src/admin/screens/quick-start.js:442
 msgid "Choose a category"
 msgstr "Kategorie wählen"
 
-#: src/admin/screens/quick-start.js:437
+#: src/admin/screens/quick-start.js:446
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/admin/screens/quick-start.js:443
+#: src/admin/screens/quick-start.js:452
 msgid "No category"
 msgstr "Keine Kategorie"
 
-#: src/admin/screens/quick-start.js:500
+#: src/admin/screens/quick-start.js:512
 msgid "Which pages should be added?"
 msgstr "Welche Seiten sollen dazukommen?"
 
-#: src/admin/screens/quick-start.js:505
+#: src/admin/screens/quick-start.js:520
 msgid "All pages are already in the menu."
 msgstr "Alle Seiten sind schon im Menü."
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:523
+#: src/admin/screens/quick-start.js:538
 #, js-format
 msgid "%s (draft – appears after publishing)"
 msgstr "%s (Entwurf – erscheint nach dem Veröffentlichen)"
 
-#: src/admin/screens/quick-start.js:548
+#: src/admin/screens/quick-start.js:563
 msgid "Put them in order"
 msgstr "Reihenfolge festlegen"
 
-#: src/admin/screens/quick-start.js:552
+#: src/admin/screens/quick-start.js:567
 msgid "The new entries are added at the end of the menu in this order."
 msgstr "Die neuen Einträge kommen in dieser Reihenfolge ans Ende des Menüs."
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:565
+#: src/admin/screens/quick-start.js:580
 #, js-format
 msgid "Move “%s” up"
 msgstr "„%s“ nach oben verschieben"
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:582
+#: src/admin/screens/quick-start.js:597
 #, js-format
 msgid "Move “%s” down"
 msgstr "„%s“ nach unten verschieben"
@@ -4400,15 +4425,15 @@ msgstr "Vor dem Wiederherstellen wird auch der aktuelle Stand gesichert."
 msgid "Design backups"
 msgstr "Design-Sicherungen"
 
-#: src/admin/screens/tools.js:272
+#: src/admin/screens/tools.js:273
 msgid "Nothing to restore"
 msgstr "Nichts wiederherzustellen"
 
-#: src/admin/screens/tools.js:273
+#: src/admin/screens/tools.js:275
 msgid "There are no backups you may restore."
 msgstr "Es gibt keine Sicherungen, die du wiederherstellen darfst."
 
-#: src/admin/screens/tools.js:280
+#: src/admin/screens/tools.js:282
 msgid "Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar."
 msgstr "Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder her: Öffne die Seite und wähle in der Seitenleiste „Revisionen“."
 
@@ -4416,117 +4441,181 @@ msgstr "Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder
 msgid "Please confirm"
 msgstr "Bitte bestätigen"
 
-#: src/editor/index.js:57
+#: src/editor/effects.js:53
+msgid "No animation"
+msgstr "Keine Animation"
+
+#: src/editor/effects.js:54
+msgid "Fade in gently"
+msgstr "Sanft einblenden"
+
+#: src/editor/effects.js:61
+msgid "Slide in gently"
+msgstr "Sanft einschieben"
+
+#: src/editor/effects.js:66
+msgid "Lift slightly on hover (cards)"
+msgstr "Bei Mausberührung leicht anheben (Karten)"
+
+#: src/editor/effects.js:72
+msgid "Zoom image slightly on hover"
+msgstr "Bild bei Mausberührung leicht vergrößern"
+
+#: src/editor/effects.js:118
+msgid "Effect chosen in expert mode"
+msgstr "Im Expertenmodus gewählter Effekt"
+
+#: src/editor/effects.js:129
+msgid "Animation"
+msgstr "Animation"
+
+#: src/editor/effects.js:130
+msgid "Gentle and optional. Visitors who reduce motion in their system settings see the content without animation. The website can switch all animations off (Design › Motion)."
+msgstr "Dezent und freiwillig. Wer in den Systemeinstellungen Bewegung reduziert, sieht den Inhalt ohne Animation. Alle Animationen lassen sich für die ganze Webseite abschalten (Gestalten › Bewegung)."
+
+#: src/editor/effects.js:153
+msgid "Image on smartphones"
+msgstr "Bild auf Smartphones"
+
+#: src/editor/effects.js:157
+msgid "Choose which part of the image stays visible on small screens, or use a different image there."
+msgstr "Wähle, welcher Teil des Bildes auf kleinen Bildschirmen sichtbar bleibt, oder nimm dort ein anderes Bild."
+
+#: src/editor/effects.js:165
+msgid "Focus point on smartphones"
+msgstr "Bildfokus auf Smartphones"
+
+#: src/editor/effects.js:176
+msgid "Choose an image first."
+msgstr "Wähle zuerst ein Bild."
+
+#: src/editor/effects.js:185
+msgid "Use the same focus as on large screens"
+msgstr "Denselben Fokus wie auf großen Bildschirmen verwenden"
+
+#: src/editor/effects.js:207
+msgid "Replace smartphone image"
+msgstr "Smartphone-Bild ersetzen"
+
+#: src/editor/effects.js:211
+msgid "Use a different image on smartphones"
+msgstr "Auf Smartphones ein anderes Bild zeigen"
+
+#: src/editor/effects.js:226
+msgid "Remove smartphone image"
+msgstr "Smartphone-Bild entfernen"
+
 #: src/editor/index.js:61
-#: src/editor/index.js:373
+#: src/editor/index.js:65
+#: src/editor/index.js:386
 msgid "Page structure"
 msgstr "Seitenaufbau"
 
-#: src/editor/index.js:151
+#: src/editor/index.js:155
 msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
 msgstr "Bitte speichere zuerst deine Änderungen. Danach kannst du den Modus wechseln – es geht nichts verloren."
 
-#: src/editor/index.js:171
+#: src/editor/index.js:177
 msgid "Switch to beginner mode"
 msgstr "Zum Einsteigermodus wechseln"
 
-#: src/editor/index.js:172
+#: src/editor/index.js:178
 msgid "Switch to expert mode"
 msgstr "Zum Expertenmodus wechseln"
 
-#: src/editor/index.js:180
+#: src/editor/index.js:186
 msgid "Background colour"
 msgstr "Hintergrundfarbe"
 
-#: src/editor/index.js:181
+#: src/editor/index.js:187
 msgid "Text colour"
 msgstr "Textfarbe"
 
-#: src/editor/index.js:182
+#: src/editor/index.js:188
 msgid "Font size"
 msgstr "Schriftgröße"
 
-#: src/editor/index.js:184
+#: src/editor/index.js:190
 msgid "Outer spacing"
 msgstr "Außenabstand"
 
-#: src/editor/index.js:186
+#: src/editor/index.js:192
 msgid "Border"
 msgstr "Rahmen"
 
-#: src/editor/index.js:187
+#: src/editor/index.js:193
 msgid "Shadow"
 msgstr "Schatten"
 
-#: src/editor/index.js:188
+#: src/editor/index.js:194
 msgid "Image proportions"
 msgstr "Bildformat"
 
 #. translators: 1: number of elements, 2: number of pages.
-#: src/editor/index.js:207
+#: src/editor/index.js:213
 #, js-format
 msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
 msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
 msgstr[0] "Elemente mit diesem Stil: %1$d (auf %2$d Seite). Globale Änderungen wirken auf alle."
 msgstr[1] "Elemente mit diesem Stil: %1$d (auf %2$d Seiten). Globale Änderungen wirken auf alle."
 
-#: src/editor/index.js:218
+#: src/editor/index.js:224
 msgid "Change globally"
 msgstr "Global ändern"
 
-#: src/editor/index.js:237
+#: src/editor/index.js:243
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:249
+#: src/editor/index.js:255
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
 
-#: src/editor/index.js:257
+#: src/editor/index.js:263
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
 
-#: src/editor/index.js:302
+#: src/editor/index.js:308
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
 
-#: src/editor/index.js:351
+#: src/editor/index.js:357
 msgid "Introduction to the editor"
 msgstr "Einführung in den Editor"
 
-#: src/editor/index.js:352
+#: src/editor/index.js:361
 msgid "Get started"
 msgstr "Los geht’s"
 
-#: src/editor/index.js:359
+#: src/editor/index.js:368
 msgid "Your draft is ready"
 msgstr "Dein Entwurf ist bereit"
 
-#: src/editor/index.js:362
+#: src/editor/index.js:374
 msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
 msgstr "Klicke auf einen Text oder ein Bild auf der Seite, um es zu ändern. Beispieltexte und Platzhalterbilder sind zum Ersetzen da."
 
-#: src/editor/index.js:375
+#: src/editor/index.js:389
 msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
 msgstr "Rechts siehst du alle Abschnitte der Seite. Dort verschiebst, versteckst oder löschst du sie oder fügst neue aus der Vorlagenbibliothek hinzu."
 
-#: src/editor/index.js:387
+#: src/editor/index.js:401
 msgid "Publish when you are ready"
 msgstr "Veröffentlichen, wenn alles passt"
 
-#: src/editor/index.js:393
+#: src/editor/index.js:407
 msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Wir-mittendrin checks for missing image descriptions and other small issues."
 msgstr "Auf deiner Webseite ist nichts zu sehen, bis du auf „Veröffentlichen“ klickst. Vorher prüft Wir-mittendrin fehlende Bildbeschreibungen und andere Kleinigkeiten."
 
-#: src/editor/index.js:430
+#: src/editor/index.js:444
 msgid "Show introduction"
 msgstr "Einführung anzeigen"
 
-#: src/editor/index.js:452
+#: src/editor/index.js:466
 msgid "There are unpublished changes in Wir-mittendrin. Changes made here and the Wir-mittendrin draft can affect the same properties – publish or discard the draft in Wir-mittendrin first."
 msgstr "In Wir-mittendrin gibt es unveröffentlichte Änderungen. Änderungen hier und der Wir-mittendrin-Entwurf können dieselben Eigenschaften betreffen – veröffentliche oder verwirf den Entwurf in Wir-mittendrin zuerst."
 
-#: src/editor/index.js:464
+#: src/editor/index.js:478
 msgid "Open Wir-mittendrin"
 msgstr "Wir-mittendrin öffnen"
 
@@ -4587,7 +4676,7 @@ msgid "My templates"
 msgstr "Meine Vorlagen"
 
 #: src/editor/library.js:288
-#: src/editor/page-structure.js:548
+#: src/editor/page-structure.js:558
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
@@ -4616,17 +4705,17 @@ msgid "No template matches. Try a different word or choose “All”."
 msgstr "Keine Vorlage passt. Versuche ein anderes Wort oder wähle „Alle“."
 
 #. translators: %s: template name.
-#: src/editor/library.js:410
+#: src/editor/library.js:413
 #, js-format
 msgid "Insert “%s”"
 msgstr "„%s“ einfügen"
 
-#: src/editor/library.js:417
+#: src/editor/library.js:420
 msgid "Insert"
 msgstr "Einfügen"
 
 #. translators: %s: template name.
-#: src/editor/library.js:434
+#: src/editor/library.js:437
 #, js-format
 msgid "Favourite: %s"
 msgstr "Favorit: %s"
@@ -4713,85 +4802,85 @@ msgstr "Duplizieren"
 msgid "Show on the website"
 msgstr "Auf der Webseite zeigen"
 
-#: src/editor/page-structure.js:312
+#: src/editor/page-structure.js:315
 msgid "Hide on the website"
 msgstr "Auf der Webseite ausblenden"
 
-#: src/editor/page-structure.js:323
+#: src/editor/page-structure.js:329
 msgid "Section is visible again."
 msgstr "Der Abschnitt ist wieder sichtbar."
 
-#: src/editor/page-structure.js:327
+#: src/editor/page-structure.js:333
 msgid "Section is hidden on the website. It is kept on this page."
 msgstr "Der Abschnitt ist auf der Webseite ausgeblendet. Er bleibt auf dieser Seite erhalten."
 
-#: src/editor/page-structure.js:339
+#: src/editor/page-structure.js:345
 msgid "Save as template"
 msgstr "Als Vorlage speichern"
 
-#: src/editor/page-structure.js:348
+#: src/editor/page-structure.js:354
 msgid "Delete"
 msgstr "Löschen"
 
-#: src/editor/page-structure.js:364
+#: src/editor/page-structure.js:370
 msgid "Delete section?"
 msgstr "Abschnitt löschen?"
 
-#: src/editor/page-structure.js:365
+#: src/editor/page-structure.js:371
 msgid "Delete section"
 msgstr "Abschnitt löschen"
 
-#: src/editor/page-structure.js:366
+#: src/editor/page-structure.js:372
 msgid "Keep section"
 msgstr "Abschnitt behalten"
 
-#: src/editor/page-structure.js:371
+#: src/editor/page-structure.js:377
 msgid "Section deleted. You can undo this with “Undo” (Ctrl+Z)."
 msgstr "Abschnitt gelöscht. Du kannst das mit „Rückgängig“ (Strg+Z) zurücknehmen."
 
 #. translators: %s: section name
-#: src/editor/page-structure.js:381
+#: src/editor/page-structure.js:387
 #, js-format
 msgid "Delete the section “%s”? You can undo this afterwards or restore an earlier version of the page."
 msgstr "Den Abschnitt „%s“ löschen? Du kannst das danach rückgängig machen oder eine frühere Fassung der Seite wiederherstellen."
 
 #. translators: %d: position
-#: src/editor/page-structure.js:467
+#: src/editor/page-structure.js:474
 #, js-format
 msgid "Section moved to position %d."
 msgstr "Abschnitt an Position %d verschoben."
 
 #. translators: 1: template name, 2: position.
-#: src/editor/page-structure.js:500
+#: src/editor/page-structure.js:507
 #, js-format
 msgid "“%1$s” was inserted as section %2$d. Existing sections stay unchanged."
 msgstr "„%1$s“ wurde als Abschnitt %2$d eingefügt. Bestehende Abschnitte bleiben unverändert."
 
-#: src/editor/page-structure.js:513
+#: src/editor/page-structure.js:520
 msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
 msgstr "Hier siehst du alle Abschnitte dieser Seite von oben nach unten. Du kannst sie verschieben, duplizieren, ausblenden oder löschen – die Inhalte selbst bearbeitest du direkt auf der Seite."
 
-#: src/editor/page-structure.js:520
+#: src/editor/page-structure.js:527
 msgid "This page has no sections yet. Add the first one with the button below."
 msgstr "Diese Seite hat noch keine Abschnitte. Füge mit der Schaltfläche unten den ersten hinzu."
 
-#: src/editor/page-structure.js:528
+#: src/editor/page-structure.js:535
 msgid "Sections of this page"
 msgstr "Abschnitte dieser Seite"
 
-#: src/editor/page-structure.js:552
+#: src/editor/page-structure.js:562
 msgid "New sections are inserted below the selected section."
 msgstr "Neue Abschnitte kommen unter den ausgewählten Abschnitt."
 
-#: src/editor/page-structure.js:556
+#: src/editor/page-structure.js:566
 msgid "New sections are inserted at the end of the page."
 msgstr "Neue Abschnitte kommen ans Ende der Seite."
 
-#: src/editor/page-structure.js:565
+#: src/editor/page-structure.js:575
 msgid "Protect the layout of sections"
 msgstr "Aufbau der Abschnitte schützen"
 
-#: src/editor/page-structure.js:569
+#: src/editor/page-structure.js:579
 msgid "Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident."
 msgstr "Texte und Bilder bleiben bearbeitbar; Spalten, Abstände und die Anordnung innerhalb eines Abschnitts lassen sich nicht versehentlich ändern."
 
