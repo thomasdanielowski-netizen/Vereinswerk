@@ -37,6 +37,11 @@ export function issueText( issue ) {
 				'A placeholder image from a template has not been replaced yet.',
 				'wir-mittendrin'
 			);
+		case 'placeholder-text':
+			return __(
+				'A text placeholder from a template has not been completed yet (text in square brackets). Replace it with your own information or delete the paragraph.',
+				'wir-mittendrin'
+			);
 		case 'heading-empty':
 			return __( 'A heading is empty.', 'wir-mittendrin' );
 		case 'heading-h1':

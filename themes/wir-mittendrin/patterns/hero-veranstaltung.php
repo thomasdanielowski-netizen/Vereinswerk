@@ -25,8 +25,8 @@ defined( 'ABSPATH' ) || exit;
 <p class="wm-box__date has-large-font-size"><?php echo esc_html__( 'Saturday, 24 August', 'wir-mittendrin' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Music, games and good food', 'wir-mittendrin' ); ?></h3>
+<!-- wp:heading {"className":"wm-heading-small"} -->
+<h2 class="wp-block-heading wm-heading-small"><?php echo esc_html__( 'Music, games and good food', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph {"className":"wm-box__meta"} -->

@@ -307,15 +307,18 @@ function PageFlow( { preset } ) {
 			value: '',
 			label: __( 'Empty page', 'wir-mittendrin' ),
 			description: __(
-				'Start with a blank page and add sections yourself.',
+				'Start with a blank page and add sections yourself from the template library.',
 				'wir-mittendrin'
 			),
 		},
+		// Ganze Seitenvorlagen (Phase 5b); einzelne Abschnitte gibt es im Editor über die
+		// Bibliothek – außer der unter „Seitenlayouts“ gewählte Abschnitt.
 		...layoutOptions( library ).filter(
 			( o ) =>
-				! library.items
+				o.value === preset ||
+				library.items
 					.find( ( i ) => i.name === o.value )
-					?.categories.includes( 'wir-mittendrin-startseiten' )
+					?.categories.includes( 'wir-mittendrin-seiten' )
 		),
 	];
 	const steps = [
@@ -336,10 +339,10 @@ function PageFlow( { preset } ) {
 			),
 		},
 		{
-			title: __( 'How should the page start?', 'wir-mittendrin' ),
+			title: __( 'Choose a page template', 'wir-mittendrin' ),
 			body: (
 				<ChoiceTiles
-					label={ __( 'First section', 'wir-mittendrin' ) }
+					label={ __( 'Page template', 'wir-mittendrin' ) }
 					columns={ 3 }
 					size="small"
 					value={ layout }

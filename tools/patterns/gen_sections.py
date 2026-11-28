@@ -132,7 +132,7 @@ write('infokarten', 'Hero: with information cards', 'Hero: mit Informationskarte
       ['hero', 'information', 'cards', 'opening hours'], ['Hero', 'Informationen', 'Karten', 'Öffnungszeiten'],
       'Show opening hours, place and contact right at the start.', 'Öffnungszeiten, Ort und Kontakt gleich zu Beginn zeigen.',
       cover([h1(t('Welcome to the neighbourhood centre', 'Willkommen im Nachbarschaftszentrum'), center=True),
-             grid([card([icon(i), h(t(a, b)), p(t(c, d))], 'karte', ['wm-box--icon-side']) for i, a, b, c, d in INFO])],
+             grid([card([icon(i), h(t(a, b), 2, cls='wm-heading-small'), p(t(c, d))], 'karte', ['wm-box--icon-side']) for i, a, b, c, d in INFO])],
             IMG.format(f='banner.jpg'), 'Hero: with information cards', 'Hero: mit Informationskarten', dim=50, minh=80), **HERO)
 
 # H8 Hero mit Spendenaufruf (Bankverbindung aus den Vereinsdaten)
@@ -141,7 +141,7 @@ write('spenden', 'Hero: with donation appeal', 'Hero: mit Spendenaufruf', 'A pho
       ['hero', 'donation', 'bank details', 'appeal'], ['Hero', 'Spende', 'Bankverbindung', 'Aufruf'],
       'For donation campaigns or a donation page.', 'Für Spendenaktionen oder eine Spendenseite.',
       cover([columns([[h1(t('Your donation makes a difference', 'Deine Spende macht den Unterschied')), p(t('With your help we can open the community garden to everyone.', 'Mit deiner Hilfe können wir den Gemeinschaftsgarten für alle öffnen.'), size='large'), buttons(button(t('Donate now', 'Jetzt spenden')))],
-                      [card([h(t('Donation account', 'Spendenkonto')), bound('account_holder'), bound('iban_line'), bound('bic_line')], 'karte-flaeche')]])],
+                      [card([h(t('Donation account', 'Spendenkonto'), 2, cls='wm-heading-small'), bound('account_holder'), bound('iban_line'), bound('bic_line')], 'karte-flaeche')]])],
             IMG.format(f='garten.jpg'), 'Hero: with donation appeal', 'Hero: mit Spendenaufruf', dim=60, minh=75), bound=True, **HERO)
 
 # H9 Hero mit Veranstaltungshinweis
@@ -151,7 +151,7 @@ write('veranstaltung', 'Hero: with event notice', 'Hero: mit Veranstaltungshinwe
       'Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically.',
       'Auf ein Fest oder die Mitgliederversammlung hinweisen. Mit dem Modul „Veranstaltungen“ (später) lässt sich die Box automatisch füllen.',
       cover([h1(t('Summer festival for the whole district', 'Sommerfest für das ganze Viertel')),
-             group([card([p(t('Saturday, 24 August', 'Samstag, 24. August'), 'wm-box__date', 'large'), h(t('Music, games and good food', 'Musik, Spiele und gutes Essen')), p(t('2 pm · Market square · Free entry', '14 Uhr · Marktplatz · Eintritt frei'), 'wm-box__meta'), buttons(button(t('All details', 'Alle Einzelheiten')))], 'karte')],
+             group([card([p(t('Saturday, 24 August', 'Samstag, 24. August'), 'wm-box__date', 'large'), h(t('Music, games and good food', 'Musik, Spiele und gutes Essen'), 2, cls='wm-heading-small'), p(t('2 pm · Market square · Free entry', '14 Uhr · Marktplatz · Eintritt frei'), 'wm-box__meta'), buttons(button(t('All details', 'Alle Einzelheiten')))], 'karte')],
                    layout='{"type":"constrained","contentSize":"480px","justifyContent":"left"}')],
             IMG.format(f='fest.jpg'), 'Hero: with event notice', 'Hero: mit Veranstaltungshinweis', dim=50, minh=80, pos='center left'), **HERO)
 

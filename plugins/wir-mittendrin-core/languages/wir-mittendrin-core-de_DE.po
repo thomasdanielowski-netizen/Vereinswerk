@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T16:29:52+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:39:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -144,78 +144,78 @@ msgstr "Slideshow"
 msgid "Slides"
 msgstr "Slides"
 
-#: src/Blocks/Blocks.php:334
+#: src/Blocks/Blocks.php:338
 msgid "slide"
 msgstr "Folie"
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:336
+#: src/Blocks/Blocks.php:340
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/Blocks/Blocks.php:359
+#: src/Blocks/Blocks.php:363
 msgid "Pause"
 msgstr "Pause"
 
-#: src/Blocks/Blocks.php:360
+#: src/Blocks/Blocks.php:364
 msgid "Play"
 msgstr "Abspielen"
 
-#: src/Blocks/Blocks.php:364
+#: src/Blocks/Blocks.php:368
 msgid "Previous slide"
 msgstr "Vorherige Folie"
 
-#: src/Blocks/Blocks.php:367
+#: src/Blocks/Blocks.php:371
 msgid "Choose a slide"
 msgstr "Folie wählen"
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:370
+#: src/Blocks/Blocks.php:374
 #, php-format
 msgid "Show slide %d"
 msgstr "Folie %d zeigen"
 
-#: src/Blocks/Blocks.php:375
+#: src/Blocks/Blocks.php:379
 msgid "Next slide"
 msgstr "Nächste Folie"
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:379
+#: src/Blocks/Blocks.php:383
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Folie %1$d von %2$d"
 
-#: src/Blocks/Blocks.php:390
+#: src/Blocks/Blocks.php:394
 #: src-js/blocks/before-after/index.js:60
 msgid "Before"
 msgstr "Vorher"
 
-#: src/Blocks/Blocks.php:390
+#: src/Blocks/Blocks.php:394
 #: src-js/blocks/before-after/index.js:61
 msgid "After"
 msgstr "Nachher"
 
-#: src/Blocks/Blocks.php:412
+#: src/Blocks/Blocks.php:416
 msgid "Comparison: move to show more of the first or the second image"
 msgstr "Vergleich: verschieben, um mehr vom ersten oder vom zweiten Bild zu zeigen"
 
 #. translators: %s: Anteil des ersten Bildes in Prozent.
-#: src/Blocks/Blocks.php:414
+#: src/Blocks/Blocks.php:418
 #, php-format
 msgid "%s % of the first image"
 msgstr "%s % vom ersten Bild"
 
-#: src/Blocks/Blocks.php:456
+#: src/Blocks/Blocks.php:460
 msgid "Filter images"
 msgstr "Bilder filtern"
 
-#: src/Blocks/Blocks.php:457
+#: src/Blocks/Blocks.php:461
 msgid "All"
 msgstr "Alle"
 
 #. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:463
+#: src/Blocks/Blocks.php:467
 #, php-format
 msgid "%d images shown"
 msgstr "%d Bilder angezeigt"

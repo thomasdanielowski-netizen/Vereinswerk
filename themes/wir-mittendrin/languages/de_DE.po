@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T16:29:50+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:39:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -112,7 +112,7 @@ msgid "Visible on:"
 msgstr "Sichtbar auf:"
 
 #: packages/admin-ui/src/components/small.js:97
-#: src/editor/prepublish.js:143
+#: src/editor/prepublish.js:148
 msgid "Show"
 msgstr "Zeigen"
 
@@ -357,7 +357,8 @@ msgid "Donate"
 msgstr "Spenden"
 
 #: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:812
+#: inc/Admin/Assistant.php:825
+#: patterns/abschnitt-impressum.php:49
 #: patterns/abschnitt-kontakt.php:23
 #: patterns/abschnitt-schaltflaechen.php:28
 #: patterns/box-info.php:51
@@ -371,12 +372,14 @@ msgid "Contact"
 msgstr "Kontakt"
 
 #: inc/Admin/Assistant.php:240
+#: patterns/abschnitt-impressum.php:19
 msgid "Legal notice"
 msgstr "Impressum"
 
 #: inc/Admin/Assistant.php:245
 #: inc/Admin/Cockpit.php:276
 #: inc/kernel/Organization/Organization.php:281
+#: patterns/abschnitt-datenschutz.php:19
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
@@ -440,7 +443,7 @@ msgid "The new pages were added to your menu. They appear there as soon as they 
 msgstr "Die neuen Seiten wurden deinem Menü hinzugefügt. Sie erscheinen dort, sobald sie veröffentlicht sind."
 
 #: inc/Admin/Assistant.php:713
-#: inc/Admin/QuickStart.php:258
+#: inc/Admin/QuickStart.php:271
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr "Hauptmenü"
@@ -449,35 +452,36 @@ msgstr "Hauptmenü"
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr "Ein Menü wurde angelegt. Seiten erscheinen darin, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:797
+#: inc/Admin/Assistant.php:812
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr "Stellt euren Verein hier vor: wer ihr seid, was ihr tut und für wen ihr da seid."
 
-#: inc/Admin/Assistant.php:799
+#: inc/Admin/Assistant.php:814
 msgid "Here you will find news from our club."
 msgstr "Hier findest du Neuigkeiten aus unserem Verein."
 
-#: inc/Admin/Assistant.php:804
+#: inc/Admin/Assistant.php:817
 msgid "Explain here how people can support your club."
 msgstr "Erklärt hier, wie man euren Verein unterstützen kann."
 
-#: inc/Admin/Assistant.php:806
+#: inc/Admin/Assistant.php:819
 msgid "We look forward to hearing from you."
 msgstr "Wir freuen uns auf deine Nachricht."
 
-#: inc/Admin/Assistant.php:808
+#: inc/Admin/Assistant.php:821
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr "Bitte prüft diese Angaben sorgfältig und ergänzt, was fehlt. Diese Vorlage ist keine Rechtsberatung."
 
-#: inc/Admin/Assistant.php:809
+#: inc/Admin/Assistant.php:822
+#: patterns/abschnitt-impressum.php:25
 msgid "Information according to § 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: inc/Admin/Assistant.php:810
+#: inc/Admin/Assistant.php:823
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr "Vertreten durch: [Namen der vertretungsberechtigten Vorstandsmitglieder]"
 
-#: inc/Admin/Assistant.php:811
+#: inc/Admin/Assistant.php:824
 msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 
@@ -646,16 +650,16 @@ msgid "Please choose a layout."
 msgstr "Bitte wähle einen Aufbau."
 
 #: inc/Admin/QuickStart.php:92
-#: inc/Admin/QuickStart.php:115
-#: inc/Admin/QuickStart.php:151
+#: inc/Admin/QuickStart.php:128
+#: inc/Admin/QuickStart.php:164
 msgid "Please enter a title."
 msgstr "Bitte gib einen Titel ein."
 
-#: inc/Admin/QuickStart.php:155
+#: inc/Admin/QuickStart.php:168
 msgid "Please choose at least one image."
 msgstr "Bitte wähle mindestens ein Bild."
 
-#: inc/Admin/QuickStart.php:219
+#: inc/Admin/QuickStart.php:232
 msgid "Please choose at least one page."
 msgstr "Bitte wähle mindestens eine Seite."
 
@@ -706,22 +710,22 @@ msgid "Wave at the bottom"
 msgstr "Welle unten"
 
 #: inc/Design/BlockStyles.php:130
-#: src/admin/screens/quick-start.js:648
+#: src/admin/screens/quick-start.js:651
 msgid "Uniform tiles"
 msgstr "Einheitliche Kacheln"
 
 #: inc/Design/BlockStyles.php:134
-#: src/admin/screens/quick-start.js:653
+#: src/admin/screens/quick-start.js:656
 msgid "Masonry"
 msgstr "Masonry"
 
 #: inc/Design/BlockStyles.php:138
-#: src/admin/screens/quick-start.js:661
+#: src/admin/screens/quick-start.js:664
 msgid "Collage"
 msgstr "Collage"
 
 #: inc/Design/BlockStyles.php:142
-#: src/admin/screens/quick-start.js:669
+#: src/admin/screens/quick-start.js:672
 msgid "Horizontal row"
 msgstr "Waagerechte Reihe"
 
@@ -1084,6 +1088,7 @@ msgstr "Jetzt spenden"
 
 #: inc/Design/Layout.php:652
 #: inc/Design/Layout.php:654
+#: patterns/abschnitt-suche-hilfe.php:18
 #: patterns/hidden-404.php:19
 #: patterns/hidden-search-form.php:11
 msgid "Search"
@@ -1372,7 +1377,11 @@ msgstr "Originalfarben"
 msgid "The original colours of the design"
 msgstr "Die Originalfarben des Designs"
 
-#: inc/Design/Media.php:42
+#: inc/Design/Media.php:38
+msgid "Table – scroll sideways on small screens"
+msgstr "Tabelle – auf kleinen Bildschirmen seitlich scrollen"
+
+#: inc/Design/Media.php:59
 msgid "Image gallery – scroll sideways for more images"
 msgstr "Bildergalerie – seitlich scrollen für weitere Bilder"
 
@@ -1569,103 +1578,239 @@ msgid "Show results in a lively way, e.g. on the home page."
 msgstr "Ergebnisse lebendig zeigen, zum Beispiel auf der Startseite."
 
 #: inc/Editor/pattern-meta.php:61
+msgid "Start a sub-page such as “About us” or “Become a member” with a few welcoming sentences."
+msgstr "Eine Unterseite wie „Über uns“ oder „Mitglied werden“ mit ein paar einladenden Sätzen beginnen."
+
+#: inc/Editor/pattern-meta.php:62
+msgid "Show what members get – or what a project offers."
+msgstr "Zeigen, was Mitglieder bekommen – oder was ein Projekt bietet."
+
+#: inc/Editor/pattern-meta.php:63
+msgid "Present the different types of membership side by side."
+msgstr "Die verschiedenen Mitgliedschaftsarten nebeneinander vorstellen."
+
+#: inc/Editor/pattern-meta.php:64
+msgid "Show fees or prices in a table that can also be read on smartphones."
+msgstr "Beiträge oder Preise in einer Tabelle zeigen, die auch auf Smartphones lesbar ist."
+
+#: inc/Editor/pattern-meta.php:65
+msgid "Show bank details for donations or fees. Changes in “Manage website › Club data” appear here automatically."
+msgstr "Die Bankverbindung für Spenden oder Beiträge zeigen. Änderungen unter „Webseite verwalten › Vereinsdaten“ erscheinen hier automatisch."
+
+#: inc/Editor/pattern-meta.php:66
+msgid "The legal notice of your website. Name, address and contact come from the club data; everything highlighted must be completed."
+msgstr "Das Impressum eurer Webseite. Name, Adresse und Kontakt kommen aus den Vereinsdaten; alles Markierte musst du ergänzen."
+
+#: inc/Editor/pattern-meta.php:67
+msgid "Basis for the privacy policy. WordPress also offers text suggestions under Settings › Privacy."
+msgstr "Grundlage für die Datenschutzerklärung. WordPress bietet zusätzlich Textvorschläge unter Einstellungen › Datenschutz."
+
+#: inc/Editor/pattern-meta.php:68
+msgid "Explain the most important things about your club in easy-to-read language."
+msgstr "Das Wichtigste über euren Verein in Leichter Sprache erklären."
+
+#: inc/Editor/pattern-meta.php:69
+msgid "For a news page where texts matter more than pictures."
+msgstr "Für eine Neuigkeiten-Seite, auf der Texte wichtiger sind als Bilder."
+
+#: inc/Editor/pattern-meta.php:70
+msgid "Highlight the most important news, for example on the home page."
+msgstr "Die wichtigste Neuigkeit hervorheben, zum Beispiel auf der Startseite."
+
+#: inc/Editor/pattern-meta.php:71
+msgid "Above a list of posts so that visitors can choose a topic."
+msgstr "Über einer Beitragsliste, damit Besucher ein Thema wählen können."
+
+#: inc/Editor/pattern-meta.php:72
+msgid "On the error page and the search results: help visitors find their way."
+msgstr "Auf der Fehlerseite und bei den Suchergebnissen: Besuchern weiterhelfen."
+
+#: inc/Editor/pattern-meta.php:73
+msgid "Introduce your club as a whole."
+msgstr "Euren Verein als Ganzes vorstellen."
+
+#: inc/Editor/pattern-meta.php:74
+msgid "Tell how your club came about."
+msgstr "Erzählen, wie euer Verein entstanden ist."
+
+#: inc/Editor/pattern-meta.php:75
+msgid "Explain what your club wants to achieve."
+msgstr "Erklären, was euer Verein erreichen will."
+
+#: inc/Editor/pattern-meta.php:76
+msgid "A page with all news from the club."
+msgstr "Eine Seite mit allen Neuigkeiten aus dem Verein."
+
+#: inc/Editor/pattern-meta.php:77
+msgid "For clubs that write regularly."
+msgstr "Für Vereine, die regelmäßig schreiben."
+
+#: inc/Editor/pattern-meta.php:78
+msgid "Everything people need to know before joining."
+msgstr "Alles, was Menschen vor dem Beitritt wissen müssen."
+
+#: inc/Editor/pattern-meta.php:79
+msgid "Ask for donations and show what they make possible."
+msgstr "Um Spenden bitten und zeigen, was sie möglich machen."
+
+#: inc/Editor/pattern-meta.php:80
+msgid "Thank the people and companies who support you."
+msgstr "Den Menschen und Firmen danken, die euch unterstützen."
+
+#: inc/Editor/pattern-meta.php:81
+msgid "Show how people can reach you. A contact form follows with the forms module."
+msgstr "Zeigen, wie man euch erreicht. Ein Kontaktformular folgt mit dem Formular-Modul."
+
+#: inc/Editor/pattern-meta.php:82
+msgid "Show photos of festivals, projects or the club rooms."
+msgstr "Fotos von Festen, Projekten oder den Vereinsräumen zeigen."
+
+#: inc/Editor/pattern-meta.php:83
+msgid "Answer the questions you are asked again and again."
+msgstr "Die Fragen beantworten, die euch immer wieder gestellt werden."
+
+#: inc/Editor/pattern-meta.php:84
+msgid "Offer forms and documents in one place."
+msgstr "Formulare und Dokumente an einer Stelle anbieten."
+
+#: inc/Editor/pattern-meta.php:85
+msgid "Report transparently on your work."
+msgstr "Transparent über eure Arbeit berichten."
+
+#: inc/Editor/pattern-meta.php:86
+msgid "The mandatory legal notice of your website."
+msgstr "Das vorgeschriebene Impressum eurer Webseite."
+
+#: inc/Editor/pattern-meta.php:87
+msgid "The privacy policy of your website."
+msgstr "Die Datenschutzerklärung eurer Webseite."
+
+#: inc/Editor/pattern-meta.php:88
+msgid "Make your club understandable for everyone."
+msgstr "Euren Verein für alle verständlich machen."
+
+#: inc/Editor/pattern-meta.php:89
+msgid "For a campaign, an event or an appeal. The page uses the template without page title."
+msgstr "Für eine Aktion, eine Veranstaltung oder einen Aufruf. Die Seite nutzt das Template ohne Seitentitel."
+
+#: inc/Editor/pattern-meta.php:90
+msgid "When you have strong photos and stories."
+msgstr "Wenn ihr starke Fotos und Geschichten habt."
+
+#: inc/Editor/pattern-meta.php:91
+msgid "When your work consists of several projects."
+msgstr "Wenn eure Arbeit aus mehreren Projekten besteht."
+
+#: inc/Editor/pattern-meta.php:92
+msgid "When donations are the most important goal of the website."
+msgstr "Wenn Spenden das wichtigste Ziel der Webseite sind."
+
+#: inc/Editor/pattern-meta.php:93
+msgid "For counselling services and clubs that mainly inform."
+msgstr "Für Beratungsangebote und Vereine, die vor allem informieren."
+
+#: inc/Editor/pattern-meta.php:94
+msgid "For clubs with many meetings and events."
+msgstr "Für Vereine mit vielen Treffen und Veranstaltungen."
+
+#: inc/Editor/pattern-meta.php:95
 msgid "Greet visitors on the home page with a strong photo."
 msgstr "Besucher auf der Startseite mit einem starken Foto begrüßen."
 
-#: inc/Editor/pattern-meta.php:62
+#: inc/Editor/pattern-meta.php:96
 msgid "Introduce a page with a photo that tells a story."
 msgstr "Eine Seite mit einem Foto einleiten, das eine Geschichte erzählt."
 
-#: inc/Editor/pattern-meta.php:63
-#: inc/Editor/pattern-meta.php:64
+#: inc/Editor/pattern-meta.php:97
+#: inc/Editor/pattern-meta.php:98
 msgid "A calm start for pages such as “About us”."
 msgstr "Ein ruhiger Einstieg für Seiten wie „Über uns“."
 
-#: inc/Editor/pattern-meta.php:65
+#: inc/Editor/pattern-meta.php:99
 msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr "Wenn noch kein passendes Foto da ist, oder für ruhige Unterseiten."
 
-#: inc/Editor/pattern-meta.php:66
+#: inc/Editor/pattern-meta.php:100
 msgid "Show opening hours, place and contact right at the start."
 msgstr "Öffnungszeiten, Ort und Kontakt gleich zu Beginn zeigen."
 
-#: inc/Editor/pattern-meta.php:67
+#: inc/Editor/pattern-meta.php:101
 msgid "For donation campaigns or a donation page."
 msgstr "Für Spendenaktionen oder eine Spendenseite."
 
-#: inc/Editor/pattern-meta.php:68
+#: inc/Editor/pattern-meta.php:102
 msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
 msgstr "Auf ein Fest oder die Mitgliederversammlung hinweisen. Mit dem Modul „Veranstaltungen“ (später) lässt sich die Box automatisch füllen."
 
-#: inc/Editor/pattern-meta.php:69
+#: inc/Editor/pattern-meta.php:103
 msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Nimm ein kurzes, ruhiges Video ohne Ton. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:70
+#: inc/Editor/pattern-meta.php:104
 msgid "Create a pause between two text sections with a strong photo."
 msgstr "Mit einem starken Foto eine Pause zwischen zwei Textabschnitten schaffen."
 
-#: inc/Editor/pattern-meta.php:71
+#: inc/Editor/pattern-meta.php:105
 msgid "For longer texts that read better in two columns on large screens."
 msgstr "Für längere Texte, die sich auf großen Bildschirmen in zwei Spalten besser lesen."
 
-#: inc/Editor/pattern-meta.php:72
+#: inc/Editor/pattern-meta.php:106
 msgid "Explain three steps or three topics side by side."
 msgstr "Drei Schritte oder drei Themen nebeneinander erklären."
 
-#: inc/Editor/pattern-meta.php:73
+#: inc/Editor/pattern-meta.php:107
 msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr "Mitglieder, Ehrenamtliche oder Partner erzählen lassen, was ihnen der Verein bedeutet."
 
-#: inc/Editor/pattern-meta.php:74
+#: inc/Editor/pattern-meta.php:108
 msgid "Tell the history of the club or the progress of a project."
 msgstr "Die Geschichte des Vereins oder den Verlauf eines Projekts erzählen."
 
-#: inc/Editor/pattern-meta.php:75
+#: inc/Editor/pattern-meta.php:109
 msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr "Besucher zur Mitgliedschaft einladen, zum Beispiel am Ende von „Über uns“."
 
-#: inc/Editor/pattern-meta.php:76
+#: inc/Editor/pattern-meta.php:110
 msgid "Answer frequent questions about membership, donations or events."
 msgstr "Häufige Fragen zu Mitgliedschaft, Spenden oder Veranstaltungen beantworten."
 
-#: inc/Editor/pattern-meta.php:77
+#: inc/Editor/pattern-meta.php:111
 msgid "Show offers for different groups without making the page long."
 msgstr "Angebote für verschiedene Gruppen zeigen, ohne die Seite lang zu machen."
 
-#: inc/Editor/pattern-meta.php:78
+#: inc/Editor/pattern-meta.php:112
 msgid "For the contact page or the end of any page. The data update automatically."
 msgstr "Für die Kontaktseite oder das Ende jeder Seite. Die Angaben aktualisieren sich automatisch."
 
-#: inc/Editor/pattern-meta.php:79
+#: inc/Editor/pattern-meta.php:113
 msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
 msgstr "Den Weg zeigen, ohne vorab etwas von Google Maps oder OpenStreetMap zu laden."
 
-#: inc/Editor/pattern-meta.php:80
+#: inc/Editor/pattern-meta.php:114
 msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Einen kurzen Film über den Verein zeigen. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:81
+#: inc/Editor/pattern-meta.php:115
 msgid "Separate two topics on a long page."
 msgstr "Zwei Themen auf einer langen Seite voneinander trennen."
 
-#: inc/Editor/pattern-meta.php:82
+#: inc/Editor/pattern-meta.php:116
 msgid "Lead to important pages at the end of a section."
 msgstr "Am Ende eines Abschnitts zu wichtigen Seiten führen."
 
-#: inc/Editor/pattern-meta.php:83
+#: inc/Editor/pattern-meta.php:117
 msgid "Show current news on the home page."
 msgstr "Aktuelle Neuigkeiten auf der Startseite zeigen."
 
-#: inc/Editor/pattern-meta.php:85
+#: inc/Editor/pattern-meta.php:119
 msgid "A clear home page for most clubs."
 msgstr "Eine übersichtliche Startseite für die meisten Vereine."
 
-#: inc/Editor/pattern-meta.php:86
+#: inc/Editor/pattern-meta.php:120
 msgid "When there are few photos yet: a calm home page that is quickly filled."
 msgstr "Wenn es noch wenige Fotos gibt: eine ruhige Startseite, die schnell gefüllt ist."
 
-#: inc/Editor/pattern-meta.php:87
+#: inc/Editor/pattern-meta.php:121
 msgid "For clubs with a lot to tell and photos to show."
 msgstr "Für Vereine mit viel zu erzählen und Fotos zum Zeigen."
 
@@ -1718,6 +1863,13 @@ msgstr "Kleine Elemente"
 #: inc/Editor/PatternLibrary.php:64
 msgid "Home pages"
 msgstr "Startseiten"
+
+#: inc/Editor/PatternLibrary.php:65
+#: src/admin/screens/assistant.js:30
+#: src/admin/screens/hubs.js:71
+#: src/admin/screens/quick-start.js:539
+msgid "Pages"
+msgstr "Seiten"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: inc/kernel/Compat/Requirements.php:39
@@ -1893,6 +2045,139 @@ msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert 
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
 
+#: patterns/abschnitt-bankverbindung.php
+msgctxt "Pattern title"
+msgid "Bank details"
+msgstr "Bankverbindung"
+
+#: patterns/abschnitt-bankverbindung.php
+msgctxt "Pattern description"
+msgid "Account holder, IBAN and BIC from the club data with a note on the purpose of payment."
+msgstr "Kontoinhaber, IBAN und BIC aus den Vereinsdaten mit einem Hinweis zum Verwendungszweck."
+
+#: patterns/abschnitt-bankverbindung.php:19
+#: patterns/footer-4sp.php:41
+#: patterns/footer-umfangreich.php:42
+msgid "Bank details"
+msgstr "Bankverbindung"
+
+#: patterns/abschnitt-bankverbindung.php:23
+msgid "Donate by bank transfer"
+msgstr "Per Überweisung spenden"
+
+#: patterns/abschnitt-bankverbindung.php:27
+msgid "Please state “Donation” and your address as the purpose of payment so that we can send you a donation receipt."
+msgstr "Gib als Verwendungszweck bitte „Spende“ und deine Adresse an, damit wir dir eine Spendenbestätigung schicken können."
+
+#: patterns/abschnitt-beitraege-liste.php
+msgctxt "Pattern title"
+msgid "Posts as a list"
+msgstr "Beiträge als Liste"
+
+#: patterns/abschnitt-beitraege-liste.php
+msgctxt "Pattern description"
+msgid "The latest posts one below the other with image, date, title and short description."
+msgstr "Die neuesten Beiträge untereinander mit Bild, Datum, Titel und Kurzbeschreibung."
+
+#: patterns/abschnitt-beitraege-liste.php:17
+msgid "Posts as a list"
+msgstr "Beiträge als Liste"
+
+#: patterns/abschnitt-beitraege-liste.php:45
+#: patterns/abschnitt-beitraege-magazin.php:49
+#: patterns/abschnitt-beitraege.php:37
+#: patterns/slider-beitraege.php:33
+msgid "No posts yet. As soon as you publish a post, it appears here."
+msgstr "Noch keine Beiträge. Sobald du einen Beitrag veröffentlichst, erscheint er hier."
+
+#: patterns/abschnitt-beitraege-magazin.php
+msgctxt "Pattern title"
+msgid "Posts as a magazine"
+msgstr "Beiträge als Magazin"
+
+#: patterns/abschnitt-beitraege-magazin.php
+msgctxt "Pattern description"
+msgid "The latest post large, the next three smaller below."
+msgstr "Der neueste Beitrag groß, die drei nächsten kleiner darunter."
+
+#: patterns/abschnitt-beitraege-magazin.php:17
+msgid "Posts as a magazine"
+msgstr "Beiträge als Magazin"
+
+#: patterns/abschnitt-beitraege-magazin.php:19
+msgid "News from the club"
+msgstr "Neues aus dem Verein"
+
+#: patterns/abschnitt-beitraege-tabelle.php
+msgctxt "Pattern title"
+msgid "Membership fees"
+msgstr "Mitgliedsbeiträge"
+
+#: patterns/abschnitt-beitraege-tabelle.php
+msgctxt "Pattern description"
+msgid "A clear table of fees with a note on payment."
+msgstr "Eine übersichtliche Tabelle der Beiträge mit einem Hinweis zur Zahlung."
+
+#: patterns/abschnitt-beitraege-tabelle.php:17
+#: patterns/abschnitt-beitraege-tabelle.php:19
+msgid "Membership fees"
+msgstr "Mitgliedsbeiträge"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "Type of membership"
+msgstr "Mitgliedschaft"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "Per year"
+msgstr "Im Jahr"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "Note"
+msgstr "Hinweis"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+#: patterns/abschnitt-mitgliedsarten.php:25
+msgid "Member"
+msgstr "Mitglied"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "with voting rights"
+msgstr "mit Stimmrecht"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+#: patterns/abschnitt-mitgliedsarten.php:45
+msgid "Reduced"
+msgstr "Ermäßigt"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "on request, without proof"
+msgstr "auf Wunsch, ohne Nachweis"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "Family"
+msgstr "Familie"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "all people in one household"
+msgstr "alle Personen eines Haushalts"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+#: patterns/abschnitt-mitgliedsarten.php:65
+msgid "Supporting member"
+msgstr "Fördermitglied"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "from 60 €"
+msgstr "ab 60 €"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "without voting rights"
+msgstr "ohne Stimmrecht"
+
+#: patterns/abschnitt-beitraege-tabelle.php:23
+msgid "Fees are due once a year. The board can reduce or waive them in individual cases."
+msgstr "Die Beiträge sind einmal im Jahr fällig. Der Vorstand kann sie im Einzelfall senken oder erlassen."
+
 #: patterns/abschnitt-beitraege.php
 msgctxt "Pattern title"
 msgid "Latest posts"
@@ -1908,10 +2193,56 @@ msgstr "Die drei neuesten Beiträge als Karten mit Bild, Datum, Titel und Auszug
 msgid "Latest posts"
 msgstr "Neueste Beiträge"
 
-#: patterns/abschnitt-beitraege.php:37
-#: patterns/slider-beitraege.php:33
-msgid "No posts yet. As soon as you publish a post, it appears here."
-msgstr "Noch keine Beiträge. Sobald du einen Beitrag veröffentlichst, erscheint er hier."
+#: patterns/abschnitt-datenschutz.php
+msgctxt "Pattern title"
+msgid "Privacy policy (template)"
+msgstr "Datenschutzerklärung (Vorlage)"
+
+#: patterns/abschnitt-datenschutz.php
+msgctxt "Pattern description"
+msgid "Structure of a privacy policy with marked placeholders. It does not replace a legal review."
+msgstr "Aufbau einer Datenschutzerklärung mit markierten Platzhaltern. Sie ersetzt keine rechtliche Prüfung."
+
+#: patterns/abschnitt-datenschutz.php:21
+#: patterns/abschnitt-impressum.php:21
+msgid "Template – not legal advice. Replace all highlighted placeholders and have the text checked if you are unsure."
+msgstr "Vorlage – keine Rechtsberatung. Ersetze alle markierten Platzhalter und lass den Text prüfen, wenn du unsicher bist."
+
+#: patterns/abschnitt-datenschutz.php:25
+msgid "Who is responsible?"
+msgstr "Wer ist verantwortlich?"
+
+#: patterns/abschnitt-datenschutz.php:35
+msgid "What data we process"
+msgstr "Welche Daten wir verarbeiten"
+
+#: patterns/abschnitt-datenschutz.php:39
+msgid "This website is designed to collect as little personal data as possible. It loads no fonts, maps or videos from other providers."
+msgstr "Diese Webseite ist so gebaut, dass sie möglichst wenige personenbezogene Daten erhebt. Sie lädt keine Schriften, Karten oder Videos von anderen Anbietern."
+
+#: patterns/abschnitt-datenschutz.php:43
+msgid "[Hosting provider: name, address, contract for order processing]"
+msgstr "[Hosting-Anbieter: Name, Anschrift, Vertrag zur Auftragsverarbeitung]"
+
+#: patterns/abschnitt-datenschutz.php:47
+msgid "[Contact by e-mail or form: purpose, legal basis, storage period]"
+msgstr "[Kontakt per E-Mail oder Formular: Zweck, Rechtsgrundlage, Speicherdauer]"
+
+#: patterns/abschnitt-datenschutz.php:51
+msgid "[Other services used, if any]"
+msgstr "[Weitere eingesetzte Dienste, falls vorhanden]"
+
+#: patterns/abschnitt-datenschutz.php:55
+msgid "Your rights"
+msgstr "Deine Rechte"
+
+#: patterns/abschnitt-datenschutz.php:59
+msgid "You have the right to information, correction, deletion and restriction of processing, the right to object and to data portability, and the right to complain to a supervisory authority."
+msgstr "Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung, das Recht auf Widerspruch und Datenübertragbarkeit sowie das Recht, dich bei einer Aufsichtsbehörde zu beschweren."
+
+#: patterns/abschnitt-datenschutz.php:63
+msgid "[Responsible supervisory authority of your federal state]"
+msgstr "[Zuständige Aufsichtsbehörde eures Bundeslandes]"
 
 #: patterns/abschnitt-drei-spalten.php
 msgctxt "Pattern title"
@@ -1956,29 +2287,35 @@ msgstr "3. Dabeibleiben"
 msgid "Become a member or volunteer regularly."
 msgstr "Werde Mitglied oder engagiere dich regelmäßig."
 
-#: patterns/abschnitt-erfahrungsberichte.php
+#: patterns/abschnitt-einstieg-bild.php
 msgctxt "Pattern title"
-msgid "Testimonials"
-msgstr "Erfahrungsberichte"
+msgid "Page introduction with image"
+msgstr "Seiteneinstieg mit Bild"
 
-#: patterns/abschnitt-erfahrungsberichte.php
+#: patterns/abschnitt-einstieg-bild.php
 msgctxt "Pattern description"
-msgid "Three short testimonials with photo, quote, name and role."
-msgstr "Drei kurze Erfahrungsberichte mit Foto, Zitat, Name und Rolle."
+msgid "A larger introductory text next to a photo – the start of a page below the page title."
+msgstr "Ein größerer Einleitungstext neben einem Foto – der Anfang einer Seite unter dem Seitentitel."
 
-#: patterns/abschnitt-erfahrungsberichte.php:17
-#: patterns/slider-erfahrungsberichte.php:17
-msgid "Testimonials"
-msgstr "Erfahrungsberichte"
+#: patterns/abschnitt-einstieg-bild.php:17
+msgid "Page introduction"
+msgstr "Seiteneinstieg"
 
-#: patterns/abschnitt-erfahrungsberichte.php:19
-#: patterns/slider-zitate.php:17
-msgid "Voices from the club"
-msgstr "Stimmen aus dem Verein"
+#: patterns/abschnitt-einstieg-bild.php:21
+msgid "Describe in two or three sentences what this page is about and what visitors can expect here."
+msgstr "Beschreibe in zwei, drei Sätzen, worum es auf dieser Seite geht und was Besucherinnen und Besucher hier erwartet."
 
+#: patterns/abschnitt-einstieg-bild.php:25
+msgid "Write in your own words, as you would talk to someone at the door of your club."
+msgstr "Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eures Vereins sprechen würdest."
+
+#: patterns/abschnitt-einstieg-bild.php:31
 #: patterns/abschnitt-erfahrungsberichte.php:25
 #: patterns/abschnitt-erfahrungsberichte.php:37
 #: patterns/abschnitt-erfahrungsberichte.php:49
+#: patterns/abschnitt-leichte-sprache.php:25
+#: patterns/abschnitt-leichte-sprache.php:43
+#: patterns/abschnitt-leichte-sprache.php:61
 #: patterns/abschnitt-vollbild.php:18
 #: patterns/bild-text.php:37
 #: patterns/box-bild-text.php:25
@@ -2049,6 +2386,26 @@ msgstr "Stimmen aus dem Verein"
 #: patterns/text-bild.php:21
 msgid "Placeholder image: replace with your own photo"
 msgstr "Platzhalterbild: bitte durch ein eigenes Foto ersetzen"
+
+#: patterns/abschnitt-erfahrungsberichte.php
+msgctxt "Pattern title"
+msgid "Testimonials"
+msgstr "Erfahrungsberichte"
+
+#: patterns/abschnitt-erfahrungsberichte.php
+msgctxt "Pattern description"
+msgid "Three short testimonials with photo, quote, name and role."
+msgstr "Drei kurze Erfahrungsberichte mit Foto, Zitat, Name und Rolle."
+
+#: patterns/abschnitt-erfahrungsberichte.php:17
+#: patterns/slider-erfahrungsberichte.php:17
+msgid "Testimonials"
+msgstr "Erfahrungsberichte"
+
+#: patterns/abschnitt-erfahrungsberichte.php:19
+#: patterns/slider-zitate.php:17
+msgid "Voices from the club"
+msgstr "Stimmen aus dem Verein"
 
 #: patterns/abschnitt-erfahrungsberichte.php:30
 msgid "“On Thursdays I cook for everyone – and have found many friends.”"
@@ -2121,6 +2478,48 @@ msgstr "Bekomme ich eine Spendenquittung?"
 msgid "Yes, for donations and fees we issue a receipt at the beginning of the year."
 msgstr "Ja, für Spenden und Beiträge stellen wir Anfang des Jahres eine Bestätigung aus."
 
+#: patterns/abschnitt-impressum.php
+msgctxt "Pattern title"
+msgid "Legal notice (template)"
+msgstr "Impressum (Vorlage)"
+
+#: patterns/abschnitt-impressum.php
+msgctxt "Pattern description"
+msgid "Structure of a legal notice for a registered club with marked placeholders and the data from the club data."
+msgstr "Aufbau eines Impressums für einen eingetragenen Verein mit markierten Platzhaltern und den Angaben aus den Vereinsdaten."
+
+#: patterns/abschnitt-impressum.php:33
+msgid "Represented by"
+msgstr "Vertreten durch"
+
+#: patterns/abschnitt-impressum.php:37
+msgid "[Names of the board members entitled to represent the club according to the statutes]"
+msgstr "[Namen der vertretungsberechtigten Vorstandsmitglieder laut Satzung]"
+
+#: patterns/abschnitt-impressum.php:41
+msgid "Register entry"
+msgstr "Registereintrag"
+
+#: patterns/abschnitt-impressum.php:45
+msgid "[Register of associations: district court, register number]"
+msgstr "[Vereinsregister: Amtsgericht, Registernummer]"
+
+#: patterns/abschnitt-impressum.php:57
+msgid "Responsible for the content"
+msgstr "Verantwortlich für den Inhalt"
+
+#: patterns/abschnitt-impressum.php:61
+msgid "[Name and address of the responsible person]"
+msgstr "[Name und Anschrift der verantwortlichen Person]"
+
+#: patterns/abschnitt-impressum.php:65
+msgid "Tax-privileged purposes"
+msgstr "Steuerbegünstigte Zwecke"
+
+#: patterns/abschnitt-impressum.php:69
+msgid "[Optional: tax office, tax number, date of the last exemption notice]"
+msgstr "[Optional: Finanzamt, Steuernummer, Datum des letzten Freistellungsbescheids]"
+
 #: patterns/abschnitt-kartenlink.php
 msgctxt "Pattern title"
 msgid "Map link"
@@ -2151,6 +2550,24 @@ msgstr "Buslinie 12, Haltestelle „Marktplatz“. Barrierefreier Eingang an der
 msgid "Open in a map service"
 msgstr "In einem Kartendienst öffnen"
 
+#: patterns/abschnitt-kategorien.php
+msgctxt "Pattern title"
+msgid "Categories as filter"
+msgstr "Kategorien als Filter"
+
+#: patterns/abschnitt-kategorien.php
+msgctxt "Pattern description"
+msgid "All post categories as a row of links – a filter that works without JavaScript."
+msgstr "Alle Beitragskategorien als Reihe von Links – ein Filter, der ohne JavaScript funktioniert."
+
+#: patterns/abschnitt-kategorien.php:17
+msgid "Categories as filter"
+msgstr "Kategorien als Filter"
+
+#: patterns/abschnitt-kategorien.php:19
+msgid "Topics:"
+msgstr "Themen:"
+
 #: patterns/abschnitt-kontakt.php
 msgctxt "Pattern title"
 msgid "Contact information"
@@ -2172,6 +2589,50 @@ msgstr "Sprechzeiten"
 #: patterns/abschnitt-kontakt.php:39
 msgid "Tuesday and Thursday from 3 to 6 pm and by appointment."
 msgstr "Dienstag und Donnerstag von 15 bis 18 Uhr und nach Vereinbarung."
+
+#: patterns/abschnitt-leichte-sprache.php
+msgctxt "Pattern title"
+msgid "Easy-to-read text"
+msgstr "Text in Leichter Sprache"
+
+#: patterns/abschnitt-leichte-sprache.php
+msgctxt "Pattern description"
+msgid "Short sentences in large print, each paragraph with a picture."
+msgstr "Kurze Sätze in großer Schrift, jeder Absatz mit einem Bild."
+
+#: patterns/abschnitt-leichte-sprache.php:17
+msgid "Easy-to-read text"
+msgstr "Text in Leichter Sprache"
+
+#: patterns/abschnitt-leichte-sprache.php:19
+msgid "Tip: one statement per sentence, no foreign words, numbers as digits. Have the text checked by people who need Easy Language."
+msgstr "Tipp: eine Aussage pro Satz, keine Fremdwörter, Zahlen als Ziffern. Lass den Text von Menschen prüfen, die Leichte Sprache brauchen."
+
+#: patterns/abschnitt-leichte-sprache.php:31
+#: patterns/box-text.php:25
+msgid "Who we are"
+msgstr "Wer wir sind"
+
+#: patterns/abschnitt-leichte-sprache.php:35
+msgid "We are a club. Many people are members. We help each other."
+msgstr "Wir sind ein Verein. Viele Menschen sind Mitglied. Wir helfen uns gegenseitig."
+
+#: patterns/abschnitt-leichte-sprache.php:49
+#: patterns/box-text.php:35
+msgid "What we do"
+msgstr "Was wir machen"
+
+#: patterns/abschnitt-leichte-sprache.php:53
+msgid "We meet every week. We cook together. We celebrate festivals."
+msgstr "Wir treffen uns jede Woche. Wir kochen zusammen. Wir feiern Feste."
+
+#: patterns/abschnitt-leichte-sprache.php:67
+msgid "How you can join"
+msgstr "So kannst du mitmachen"
+
+#: patterns/abschnitt-leichte-sprache.php:71
+msgid "Come to our meeting. You do not need to register. Everyone is welcome."
+msgstr "Komm zu unserem Treffen. Du musst dich nicht anmelden. Alle sind willkommen."
 
 #: patterns/abschnitt-mitglied.php
 msgctxt "Pattern title"
@@ -2204,6 +2665,7 @@ msgid "From 2 euros a month"
 msgstr "Ab 2 Euro im Monat"
 
 #: patterns/abschnitt-mitglied.php:34
+#: patterns/abschnitt-vorteile.php:32
 msgid "Vote at the members’ meeting"
 msgstr "Stimmrecht in der Mitgliederversammlung"
 
@@ -2215,6 +2677,51 @@ msgstr "Freier Eintritt zu allen Veranstaltungen"
 #: patterns/box-aufruf.php:30
 msgid "Become a member now"
 msgstr "Jetzt Mitglied werden"
+
+#: patterns/abschnitt-mitgliedsarten.php
+msgctxt "Pattern title"
+msgid "Types of membership"
+msgstr "Mitgliedschaftsarten"
+
+#: patterns/abschnitt-mitgliedsarten.php
+msgctxt "Pattern description"
+msgid "Three boxes with the types of membership, fee and a button."
+msgstr "Drei Boxen mit den Mitgliedschaftsarten, Beitrag und einer Schaltfläche."
+
+#: patterns/abschnitt-mitgliedsarten.php:17
+#: patterns/abschnitt-mitgliedsarten.php:19
+msgid "Types of membership"
+msgstr "Mitgliedschaftsarten"
+
+#: patterns/abschnitt-mitgliedsarten.php:29
+msgid "24 € per year"
+msgstr "24 € im Jahr"
+
+#: patterns/abschnitt-mitgliedsarten.php:33
+msgid "With voting rights. For everyone who wants to take part."
+msgstr "Mit Stimmrecht. Für alle, die mitmachen möchten."
+
+#: patterns/abschnitt-mitgliedsarten.php:38
+#: patterns/abschnitt-mitgliedsarten.php:58
+#: patterns/abschnitt-mitgliedsarten.php:78
+msgid "Apply now"
+msgstr "Jetzt beantragen"
+
+#: patterns/abschnitt-mitgliedsarten.php:49
+msgid "12 € per year"
+msgstr "12 € im Jahr"
+
+#: patterns/abschnitt-mitgliedsarten.php:53
+msgid "For pupils, students and people with a low income."
+msgstr "Für Schülerinnen, Studierende und Menschen mit wenig Einkommen."
+
+#: patterns/abschnitt-mitgliedsarten.php:69
+msgid "from 5 € per month"
+msgstr "ab 5 € im Monat"
+
+#: patterns/abschnitt-mitgliedsarten.php:73
+msgid "You support our work regularly, without obligations."
+msgstr "Du unterstützt unsere Arbeit regelmäßig, ohne Verpflichtungen."
 
 #: patterns/abschnitt-registerkarten.php
 msgctxt "Pattern title"
@@ -2276,6 +2783,24 @@ msgstr "Eine mittige Reihe von Schaltflächen für die wichtigsten nächsten Sch
 msgid "Buttons"
 msgstr "Buttons"
 
+#: patterns/abschnitt-suche-hilfe.php
+msgctxt "Pattern title"
+msgid "Search and help"
+msgstr "Suche und Hilfe"
+
+#: patterns/abschnitt-suche-hilfe.php
+msgctxt "Pattern description"
+msgid "Search field with links to the most important pages."
+msgstr "Suchfeld mit Links zu den wichtigsten Seiten."
+
+#: patterns/abschnitt-suche-hilfe.php:17
+msgid "Search and help"
+msgstr "Suche und Hilfe"
+
+#: patterns/abschnitt-suche-hilfe.php:21
+msgid "Or continue here:"
+msgstr "Oder hier weiter:"
+
 #: patterns/abschnitt-trenner.php
 msgctxt "Pattern title"
 msgid "Divider"
@@ -2333,6 +2858,44 @@ msgstr "Vollflächiges Bild"
 #: patterns/abschnitt-vollbild.php:18
 msgid "Summer festival 2025 – photo: name of the photographer"
 msgstr "Sommerfest 2025 – Foto: Name der Fotografin oder des Fotografen"
+
+#: patterns/abschnitt-vorteile.php
+msgctxt "Pattern title"
+msgid "Benefits"
+msgstr "Vorteile"
+
+#: patterns/abschnitt-vorteile.php
+msgctxt "Pattern description"
+msgid "A list of benefits with check marks next to a short explanation."
+msgstr "Eine Liste mit Vorteilen und Häkchen neben einer kurzen Erklärung."
+
+#: patterns/abschnitt-vorteile.php:17
+msgid "Benefits of membership"
+msgstr "Vorteile der Mitgliedschaft"
+
+#: patterns/abschnitt-vorteile.php:21
+msgid "Why become a member?"
+msgstr "Warum Mitglied werden?"
+
+#: patterns/abschnitt-vorteile.php:25
+msgid "Members make our work possible – and they have a say in what happens in the club."
+msgstr "Mitglieder machen unsere Arbeit möglich – und sie bestimmen mit, was im Verein passiert."
+
+#: patterns/abschnitt-vorteile.php:34
+msgid "Free or reduced entry to our events"
+msgstr "Freier oder ermäßigter Eintritt zu unseren Veranstaltungen"
+
+#: patterns/abschnitt-vorteile.php:36
+msgid "Information about everything that is planned"
+msgstr "Informationen über alles, was geplant ist"
+
+#: patterns/abschnitt-vorteile.php:38
+msgid "Insurance during voluntary work for the club"
+msgstr "Versicherungsschutz bei ehrenamtlicher Mitarbeit"
+
+#: patterns/abschnitt-vorteile.php:40
+msgid "A community that looks out for each other"
+msgstr "Eine Gemeinschaft, die aufeinander achtet"
 
 #: patterns/abschnitt-zeitleiste.php
 msgctxt "Pattern title"
@@ -3131,17 +3694,9 @@ msgstr "Textboxen"
 msgid "In brief"
 msgstr "Kurz erklärt"
 
-#: patterns/box-text.php:25
-msgid "Who we are"
-msgstr "Wer wir sind"
-
 #: patterns/box-text.php:29
 msgid "A club of neighbours, families and friends who want to shape life in our district together."
 msgstr "Ein Verein aus Nachbarn, Familien und Freunden, die das Leben in unserem Viertel gemeinsam gestalten wollen."
-
-#: patterns/box-text.php:35
-msgid "What we do"
-msgstr "Was wir tun"
 
 #: patterns/box-text.php:39
 msgid "We organise meetings, courses and festivals and support people who need help."
@@ -3317,11 +3872,6 @@ msgstr "Navigation"
 msgctxt "Pattern title"
 msgid "Footer: four columns"
 msgstr "Fußbereich: vier Spalten"
-
-#: patterns/footer-4sp.php:41
-#: patterns/footer-umfangreich.php:42
-msgid "Bank details"
-msgstr "Bankverbindung"
 
 #: patterns/footer-auto.php
 msgctxt "Pattern title"
@@ -3973,6 +4523,176 @@ msgstr "Mitgliedsantrag"
 msgid "Every donation helps – once or regularly. You will receive a donation receipt."
 msgstr "Jede Spende hilft – einmalig oder regelmäßig. Du bekommst eine Spendenbescheinigung."
 
+#: patterns/seite-aktuelles.php
+msgctxt "Pattern title"
+msgid "Page: News"
+msgstr "Seite: Aktuelles"
+
+#: patterns/seite-aktuelles.php
+msgctxt "Pattern description"
+msgid "All posts as a list with picture and short description, with topics as a filter."
+msgstr "Alle Beiträge als Liste mit Bild und Kurzbeschreibung, mit Themen als Filter."
+
+#: patterns/seite-berichte.php
+msgctxt "Pattern title"
+msgid "Page: Activity reports"
+msgstr "Seite: Tätigkeitsberichte"
+
+#: patterns/seite-berichte.php
+msgctxt "Pattern description"
+msgid "Figures of the year, reports for download and the most important stages."
+msgstr "Zahlen des Jahres, Berichte zum Herunterladen und die wichtigsten Stationen."
+
+#: patterns/seite-bildergalerie.php
+msgctxt "Pattern title"
+msgid "Page: Photo gallery"
+msgstr "Seite: Bildergalerie"
+
+#: patterns/seite-bildergalerie.php
+msgctxt "Pattern description"
+msgid "Introduction and photo galleries in several layouts."
+msgstr "Einstieg und Bildergalerien in mehreren Darstellungen."
+
+#: patterns/seite-blog.php
+msgctxt "Pattern title"
+msgid "Page: Blog"
+msgstr "Seite: Blog"
+
+#: patterns/seite-blog.php
+msgctxt "Pattern description"
+msgid "All posts as cards with topics as a filter."
+msgstr "Alle Beiträge als Karten mit Themen als Filter."
+
+#: patterns/seite-datenschutz.php
+msgctxt "Pattern title"
+msgid "Page: Privacy policy"
+msgstr "Seite: Datenschutz"
+
+#: patterns/seite-datenschutz.php
+msgctxt "Pattern description"
+msgid "Privacy policy with marked placeholders. Not legal advice."
+msgstr "Datenschutzerklärung mit markierten Platzhaltern. Keine Rechtsberatung."
+
+#: patterns/seite-downloads.php
+msgctxt "Pattern title"
+msgid "Page: Downloads"
+msgstr "Seite: Downloads"
+
+#: patterns/seite-downloads.php
+msgctxt "Pattern description"
+msgid "Documents for download such as statutes, application form and reports."
+msgstr "Dokumente zum Herunterladen wie Satzung, Antrag und Berichte."
+
+#: patterns/seite-faq.php
+msgctxt "Pattern title"
+msgid "Page: Questions and answers"
+msgstr "Seite: Fragen und Antworten"
+
+#: patterns/seite-faq.php
+msgctxt "Pattern description"
+msgid "Frequently asked questions in an accordion and a contact option."
+msgstr "Häufige Fragen im Akkordeon und eine Kontaktmöglichkeit."
+
+#: patterns/seite-foerderer.php
+msgctxt "Pattern title"
+msgid "Page: Friends and supporters"
+msgstr "Seite: Freunde und Förderer"
+
+#: patterns/seite-foerderer.php
+msgctxt "Pattern description"
+msgid "Thanks to supporters with logos, a quote and an invitation."
+msgstr "Dank an Unterstützer mit Logos, einem Zitat und einer Einladung."
+
+#: patterns/seite-impressum.php
+msgctxt "Pattern title"
+msgid "Page: Legal notice"
+msgstr "Seite: Impressum"
+
+#: patterns/seite-impressum.php
+msgctxt "Pattern description"
+msgid "Legal notice with marked placeholders and the club data. Not legal advice."
+msgstr "Impressum mit markierten Platzhaltern und den Vereinsdaten. Keine Rechtsberatung."
+
+#: patterns/seite-kontakt.php
+msgctxt "Pattern title"
+msgid "Page: Contact"
+msgstr "Seite: Kontakt"
+
+#: patterns/seite-kontakt.php
+msgctxt "Pattern description"
+msgid "Contact details, contact persons and the way to you."
+msgstr "Kontaktdaten, Ansprechpersonen und der Weg zu euch."
+
+#: patterns/seite-landingpage.php
+msgctxt "Pattern title"
+msgid "Page: Landing page"
+msgstr "Seite: Landingpage"
+
+#: patterns/seite-landingpage.php
+msgctxt "Pattern description"
+msgid "A page for one campaign: large header image, benefits, voices, figures and one clear call."
+msgstr "Eine Seite für eine Aktion: großes Kopfbild, Vorteile, Stimmen, Zahlen und ein klarer Aufruf."
+
+#: patterns/seite-leichte-sprache.php
+msgctxt "Pattern title"
+msgid "Page: Easy-to-read page"
+msgstr "Seite: Seite in Leichter Sprache"
+
+#: patterns/seite-leichte-sprache.php
+msgctxt "Pattern description"
+msgid "The most important things about your club in Easy Language."
+msgstr "Das Wichtigste über euren Verein in Leichter Sprache."
+
+#: patterns/seite-mitglied-werden.php
+msgctxt "Pattern title"
+msgid "Page: Become a member"
+msgstr "Seite: Mitglied werden"
+
+#: patterns/seite-mitglied-werden.php
+msgctxt "Pattern description"
+msgid "Benefits, types of membership, fees, documents, questions and contact."
+msgstr "Vorteile, Mitgliedschaftsarten, Beiträge, Unterlagen, Fragen und Kontakt."
+
+#: patterns/seite-spenden.php
+msgctxt "Pattern title"
+msgid "Page: Donate"
+msgstr "Seite: Spenden"
+
+#: patterns/seite-spenden.php
+msgctxt "Pattern description"
+msgid "What donations achieve, call for donations, bank details and voices."
+msgstr "Was Spenden bewirken, Spendenaufruf, Bankverbindung und Stimmen."
+
+#: patterns/seite-ueber-uns.php
+msgctxt "Pattern title"
+msgid "Page: About us"
+msgstr "Seite: Über uns"
+
+#: patterns/seite-ueber-uns.php
+msgctxt "Pattern description"
+msgid "Introduction, values, figures, voices and an invitation to join."
+msgstr "Einstieg, Werte, Zahlen, Stimmen und eine Einladung zum Mitmachen."
+
+#: patterns/seite-vereinsgeschichte.php
+msgctxt "Pattern title"
+msgid "Page: History of the club"
+msgstr "Seite: Vereinsgeschichte"
+
+#: patterns/seite-vereinsgeschichte.php
+msgctxt "Pattern description"
+msgid "Introduction, timeline, longer text and a quote."
+msgstr "Einstieg, Zeitleiste, längerer Text und ein Zitat."
+
+#: patterns/seite-ziele.php
+msgctxt "Pattern title"
+msgid "Page: Our aims"
+msgstr "Seite: Unsere Ziele"
+
+#: patterns/seite-ziele.php
+msgctxt "Pattern description"
+msgid "Introduction, aims as boxes, three steps and an invitation."
+msgstr "Einstieg, Ziele als Boxen, drei Schritte und eine Einladung."
+
 #: patterns/slider-beitraege.php
 msgctxt "Pattern title"
 msgid "Post carousel"
@@ -4097,6 +4817,36 @@ msgctxt "Pattern description"
 msgid "Banner with wave, image and text, key figures, cards, quote and donation call."
 msgstr "Banner mit Welle, Bild und Text, Kennzahlen, Karten, Zitat und Spendenaufruf."
 
+#: patterns/startseite-emotional.php
+msgctxt "Pattern title"
+msgid "Home page: emotional"
+msgstr "Startseite: emotional"
+
+#: patterns/startseite-emotional.php
+msgctxt "Pattern description"
+msgid "Large header image, voices, photos and an invitation – for clubs that want to touch people."
+msgstr "Großes Kopfbild, Stimmen, Fotos und eine Einladung – für Vereine, die berühren wollen."
+
+#: patterns/startseite-gemeinschaft.php
+msgctxt "Pattern title"
+msgid "Home page: community"
+msgstr "Startseite: Gemeinschaft"
+
+#: patterns/startseite-gemeinschaft.php
+msgctxt "Pattern description"
+msgid "Event header, upcoming events, photos, timeline and an invitation to join."
+msgstr "Veranstaltungs-Kopfbereich, nächste Termine, Fotos, Zeitleiste und eine Einladung zum Mitmachen."
+
+#: patterns/startseite-information.php
+msgctxt "Pattern title"
+msgid "Home page: information"
+msgstr "Startseite: Information"
+
+#: patterns/startseite-information.php
+msgctxt "Pattern description"
+msgid "Calm header without image, information boxes, questions, news and contact."
+msgstr "Ruhiger Kopfbereich ohne Bild, Infoboxen, Fragen, Neuigkeiten und Kontakt."
+
 #: patterns/startseite-klassisch.php
 msgctxt "Pattern title"
 msgid "Home page: classic"
@@ -4116,6 +4866,26 @@ msgstr "Startseite: kompakt"
 msgctxt "Pattern description"
 msgid "Introduction without image, three cards without image, key figures, call to take part."
 msgstr "Einleitung ohne Bild, drei Karten ohne Bild, Kennzahlen, Aufruf zum Mitmachen."
+
+#: patterns/startseite-projekte.php
+msgctxt "Pattern title"
+msgid "Home page: projects"
+msgstr "Startseite: Projekte"
+
+#: patterns/startseite-projekte.php
+msgctxt "Pattern description"
+msgid "Header with info cards, current projects, figures and a call to support."
+msgstr "Kopfbereich mit Infokarten, aktuelle Projekte, Zahlen und ein Aufruf zur Unterstützung."
+
+#: patterns/startseite-spenden.php
+msgctxt "Pattern title"
+msgid "Home page: donations"
+msgstr "Startseite: Spenden"
+
+#: patterns/startseite-spenden.php
+msgctxt "Pattern description"
+msgid "Donation header, what donations achieve, donation box, voices and bank details."
+msgstr "Spenden-Kopfbereich, was Spenden bewirken, Spendenbox, Stimmen und Bankverbindung."
 
 #: patterns/text-bild.php
 msgctxt "Pattern title"
@@ -4617,12 +5387,6 @@ msgstr "Euer Verein"
 #: src/admin/screens/assistant.js:28
 msgid "Colours and font"
 msgstr "Farben und Schrift"
-
-#: src/admin/screens/assistant.js:30
-#: src/admin/screens/hubs.js:71
-#: src/admin/screens/quick-start.js:536
-msgid "Pages"
-msgstr "Seiten"
 
 #: src/admin/screens/assistant.js:32
 #: src/admin/screens/hubs.js:221
@@ -5880,7 +6644,7 @@ msgstr "Spalte %d"
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
 #: src/admin/screens/footer-settings.js:97
-#: src/admin/screens/quick-start.js:588
+#: src/admin/screens/quick-start.js:591
 #, js-format
 msgid "Move “%s” up"
 msgstr "„%s“ nach oben verschieben"
@@ -5892,7 +6656,7 @@ msgstr "Nach oben"
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
 #: src/admin/screens/footer-settings.js:111
-#: src/admin/screens/quick-start.js:605
+#: src/admin/screens/quick-start.js:608
 #, js-format
 msgid "Move “%s” down"
 msgstr "„%s“ nach unten verschieben"
@@ -5934,7 +6698,7 @@ msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
 #: src/admin/screens/footer-settings.js:188
 #: src/admin/screens/header-settings.js:321
-#: src/admin/screens/quick-start.js:773
+#: src/admin/screens/quick-start.js:776
 msgid "Layout"
 msgstr "Aufbau"
 
@@ -6772,168 +7536,168 @@ msgid "Empty page"
 msgstr "Leere Seite"
 
 #: src/admin/screens/quick-start.js:309
-msgid "Start with a blank page and add sections yourself."
-msgstr "Mit einer leeren Seite beginnen und Abschnitte selbst hinzufügen."
+msgid "Start with a blank page and add sections yourself from the template library."
+msgstr "Mit einer leeren Seite beginnen und Abschnitte selbst aus der Vorlagenbibliothek hinzufügen."
 
-#: src/admin/screens/quick-start.js:323
+#: src/admin/screens/quick-start.js:326
 msgid "What is the page called?"
 msgstr "Wie heißt die Seite?"
 
-#: src/admin/screens/quick-start.js:328
-#: src/admin/screens/quick-start.js:699
+#: src/admin/screens/quick-start.js:331
+#: src/admin/screens/quick-start.js:702
 msgid "Title of the page"
 msgstr "Titel der Seite"
 
-#: src/admin/screens/quick-start.js:329
+#: src/admin/screens/quick-start.js:332
 msgid "For example “Our projects” or “Opening hours”."
 msgstr "Zum Beispiel „Unsere Projekte“ oder „Öffnungszeiten“."
 
-#: src/admin/screens/quick-start.js:339
-msgid "How should the page start?"
-msgstr "Womit soll die Seite beginnen?"
-
 #: src/admin/screens/quick-start.js:342
-msgid "First section"
-msgstr "Erster Abschnitt"
+msgid "Choose a page template"
+msgstr "Seitenvorlage wählen"
 
-#: src/admin/screens/quick-start.js:354
+#: src/admin/screens/quick-start.js:345
+msgid "Page template"
+msgstr "Seitenvorlage"
+
+#: src/admin/screens/quick-start.js:357
 msgid "Show it in the menu?"
 msgstr "Im Menü zeigen?"
 
-#: src/admin/screens/quick-start.js:359
+#: src/admin/screens/quick-start.js:362
 msgid "Add the page to the menu"
 msgstr "Die Seite ins Menü aufnehmen"
 
-#: src/admin/screens/quick-start.js:363
+#: src/admin/screens/quick-start.js:366
 msgid "The menu entry appears as soon as the page is published."
 msgstr "Der Menüpunkt erscheint, sobald die Seite veröffentlicht ist."
 
-#: src/admin/screens/quick-start.js:403
+#: src/admin/screens/quick-start.js:406
 msgid "What is the post about?"
 msgstr "Worum geht es im Beitrag?"
 
-#: src/admin/screens/quick-start.js:408
+#: src/admin/screens/quick-start.js:411
 msgid "Title of the post"
 msgstr "Titel des Beitrags"
 
-#: src/admin/screens/quick-start.js:412
+#: src/admin/screens/quick-start.js:415
 msgid "Short and concrete, for example “Summer festival on 12 July”."
 msgstr "Kurz und konkret, zum Beispiel „Sommerfest am 12. Juli“."
 
-#: src/admin/screens/quick-start.js:422
+#: src/admin/screens/quick-start.js:425
 msgid "Add a picture"
 msgstr "Bild hinzufügen"
 
-#: src/admin/screens/quick-start.js:426
+#: src/admin/screens/quick-start.js:429
 msgid "Choose picture"
 msgstr "Bild auswählen"
 
-#: src/admin/screens/quick-start.js:431
+#: src/admin/screens/quick-start.js:434
 msgid "Selected picture"
 msgstr "Ausgewähltes Bild"
 
-#: src/admin/screens/quick-start.js:441
+#: src/admin/screens/quick-start.js:444
 msgid "Optional. The picture appears in the news overview and at the top of the post."
 msgstr "Freiwillig. Das Bild erscheint in der Übersicht der Neuigkeiten und oben im Beitrag."
 
-#: src/admin/screens/quick-start.js:450
+#: src/admin/screens/quick-start.js:453
 msgid "Choose a category"
 msgstr "Kategorie wählen"
 
-#: src/admin/screens/quick-start.js:454
+#: src/admin/screens/quick-start.js:457
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/admin/screens/quick-start.js:460
+#: src/admin/screens/quick-start.js:463
 msgid "No category"
 msgstr "Keine Kategorie"
 
-#: src/admin/screens/quick-start.js:520
+#: src/admin/screens/quick-start.js:523
 msgid "Which pages should be added?"
 msgstr "Welche Seiten sollen dazukommen?"
 
-#: src/admin/screens/quick-start.js:528
+#: src/admin/screens/quick-start.js:531
 msgid "All pages are already in the menu."
 msgstr "Alle Seiten sind schon im Menü."
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:546
+#: src/admin/screens/quick-start.js:549
 #, js-format
 msgid "%s (draft – appears after publishing)"
 msgstr "%s (Entwurf – erscheint nach dem Veröffentlichen)"
 
-#: src/admin/screens/quick-start.js:571
+#: src/admin/screens/quick-start.js:574
 msgid "Put them in order"
 msgstr "Reihenfolge festlegen"
 
-#: src/admin/screens/quick-start.js:575
+#: src/admin/screens/quick-start.js:578
 msgid "The new entries are added at the end of the menu in this order."
 msgstr "Die neuen Einträge kommen in dieser Reihenfolge ans Ende des Menüs."
 
-#: src/admin/screens/quick-start.js:640
+#: src/admin/screens/quick-start.js:643
 msgid "Grid"
 msgstr "Raster"
 
-#: src/admin/screens/quick-start.js:641
+#: src/admin/screens/quick-start.js:644
 msgid "Photos in even rows; a click opens the large view."
 msgstr "Fotos in gleichmäßigen Reihen; ein Klick öffnet die große Ansicht."
 
-#: src/admin/screens/quick-start.js:649
+#: src/admin/screens/quick-start.js:652
 msgid "Square tiles, calm and tidy."
 msgstr "Quadratische Kacheln, ruhig und aufgeräumt."
 
-#: src/admin/screens/quick-start.js:654
+#: src/admin/screens/quick-start.js:657
 msgid "Each photo in its own format, without cropping."
 msgstr "Jedes Foto im eigenen Format, ohne Zuschnitt."
 
-#: src/admin/screens/quick-start.js:662
+#: src/admin/screens/quick-start.js:665
 msgid "One large photo with smaller ones around it."
 msgstr "Ein großes Foto mit kleineren darum herum."
 
-#: src/admin/screens/quick-start.js:670
+#: src/admin/screens/quick-start.js:673
 msgid "Photos side by side, to swipe through."
 msgstr "Fotos nebeneinander zum Durchwischen."
 
-#: src/admin/screens/quick-start.js:677
+#: src/admin/screens/quick-start.js:680
 msgid "Slideshow"
 msgstr "Slideshow"
 
-#: src/admin/screens/quick-start.js:678
+#: src/admin/screens/quick-start.js:681
 msgid "One photo at a time with arrows and dots."
 msgstr "Ein Foto nach dem anderen, mit Pfeilen und Punkten."
 
-#: src/admin/screens/quick-start.js:694
+#: src/admin/screens/quick-start.js:697
 msgid "What is the gallery about?"
 msgstr "Worum geht es in der Galerie?"
 
-#: src/admin/screens/quick-start.js:703
+#: src/admin/screens/quick-start.js:706
 msgid "For example “Summer festival 2026” or “Our garden”."
 msgstr "Zum Beispiel „Sommerfest 2026“ oder „Unser Garten“."
 
-#: src/admin/screens/quick-start.js:713
-#: src/admin/screens/quick-start.js:721
+#: src/admin/screens/quick-start.js:716
+#: src/admin/screens/quick-start.js:724
 msgid "Choose photos"
 msgstr "Fotos wählen"
 
-#: src/admin/screens/quick-start.js:727
+#: src/admin/screens/quick-start.js:730
 msgid "Change selection"
 msgstr "Auswahl ändern"
 
-#: src/admin/screens/quick-start.js:728
+#: src/admin/screens/quick-start.js:731
 msgid "Choose photos from the media library"
 msgstr "Fotos aus der Mediathek wählen"
 
 #. translators: %d: Anzahl der gewählten Fotos.
-#: src/admin/screens/quick-start.js:738
+#: src/admin/screens/quick-start.js:741
 #, js-format
 msgid "%d photos chosen."
 msgstr "%d Fotos gewählt."
 
-#: src/admin/screens/quick-start.js:758
+#: src/admin/screens/quick-start.js:761
 msgid "Tip: give each photo a short alternative text in the media library, and the name of the photographer under “Photo credit”."
 msgstr "Tipp: Gib jedem Foto in der Mediathek einen kurzen Alternativtext und unter „Urheber“ den Namen der Fotografin oder des Fotografen."
 
-#: src/admin/screens/quick-start.js:767
+#: src/admin/screens/quick-start.js:770
 msgid "How should the photos be shown?"
 msgstr "Wie sollen die Fotos gezeigt werden?"
 
@@ -7529,66 +8293,70 @@ msgid "A placeholder image from a template has not been replaced yet."
 msgstr "Ein Platzhalterbild aus einer Vorlage wurde noch nicht ersetzt."
 
 #: src/editor/prepublish.js:41
+msgid "A text placeholder from a template has not been completed yet (text in square brackets). Replace it with your own information or delete the paragraph."
+msgstr "Ein Textplatzhalter aus einer Vorlage ist noch nicht ausgefüllt (Text in eckigen Klammern). Ersetze ihn durch eure Angaben oder lösche den Absatz."
+
+#: src/editor/prepublish.js:46
 msgid "A heading is empty."
 msgstr "Eine Überschrift ist leer."
 
-#: src/editor/prepublish.js:43
+#: src/editor/prepublish.js:48
 msgid "There is more than one main heading (H1). The page title is already the main heading – use “Heading 2” for sections."
 msgstr "Es gibt mehr als eine Hauptüberschrift (H1). Der Seitentitel ist schon die Hauptüberschrift – nimm für Abschnitte „Überschrift 2“."
 
 #. translators: 1: previous heading level, 2: new heading level.
-#: src/editor/prepublish.js:50
+#: src/editor/prepublish.js:55
 #, js-format
 msgid "A heading level is skipped (from H%1$d to H%2$d). Screen readers use headings like a table of contents – go down one level at a time."
 msgstr "Eine Überschriftenebene wird übersprungen (von H%1$d auf H%2$d). Screenreader nutzen Überschriften wie ein Inhaltsverzeichnis – gehe immer nur eine Ebene tiefer."
 
-#: src/editor/prepublish.js:58
+#: src/editor/prepublish.js:63
 msgid "A link or button does not lead anywhere yet. Add the target address or remove the button."
 msgstr "Ein Link oder Button führt noch nirgendwohin. Trage das Ziel ein oder entferne den Button."
 
-#: src/editor/prepublish.js:63
+#: src/editor/prepublish.js:68
 msgid "A link leads to a PDF file. PDFs are often hard to read on smartphones and with screen readers – if possible, also put the most important content on the page itself."
 msgstr "Ein Link führt zu einer PDF-Datei. PDFs sind auf dem Smartphone und mit Screenreadern oft schwer lesbar – stelle das Wichtigste möglichst auch direkt auf die Seite."
 
 #. translators: %s: contrast ratio.
-#: src/editor/prepublish.js:70
+#: src/editor/prepublish.js:75
 #, js-format
 msgid "Text and background colour of an element have too little contrast (%s : 1). Many people find this hard to read – choose a darker or lighter colour."
 msgstr "Text- und Hintergrundfarbe eines Elements haben zu wenig Kontrast (%s : 1). Viele Menschen können das schlecht lesen – wähle eine dunklere oder hellere Farbe."
 
-#: src/editor/prepublish.js:77
+#: src/editor/prepublish.js:82
 msgid "A paragraph is very long. Short paragraphs with one idea each are easier to read."
 msgstr "Ein Absatz ist sehr lang. Kurze Absätze mit je einem Gedanken sind leichter zu lesen."
 
-#: src/editor/prepublish.js:82
+#: src/editor/prepublish.js:87
 msgid "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page."
 msgstr "Dieser Text ist deutlich länger als in den anderen Karten der Reihe. Abgeschnitten wird nichts, aber die Karten wirken ungleich – kürze ihn oder stelle die Einzelheiten auf eine eigene Seite."
 
-#: src/editor/prepublish.js:112
+#: src/editor/prepublish.js:117
 msgid "Before publishing"
 msgstr "Vor dem Veröffentlichen"
 
-#: src/editor/prepublish.js:118
+#: src/editor/prepublish.js:123
 msgid "Everything looks good: images have descriptions, headings are in order and links lead somewhere."
 msgstr "Alles in Ordnung: Bilder haben Beschreibungen, Überschriften sind in Ordnung und Links führen ans Ziel."
 
-#: src/editor/prepublish.js:126
+#: src/editor/prepublish.js:131
 msgid "A few hints – you can publish anyway and fix them later."
 msgstr "Ein paar Hinweise – du kannst trotzdem veröffentlichen und sie später beheben."
 
-#: src/editor/prepublish.js:160
+#: src/editor/prepublish.js:165
 msgid "This image file is large and makes the page load slowly, especially on smartphones. Recommended: a JPG or WebP file under 500 KB."
 msgstr "Diese Bilddatei ist groß und lässt die Seite langsam laden, vor allem auf dem Smartphone. Empfohlen: eine JPG- oder WebP-Datei unter 500 KB."
 
-#: src/editor/prepublish.js:164
+#: src/editor/prepublish.js:169
 msgid "This image is small for this width and may look blurry. Recommended: at least 1600 pixels wide for full width, 1200 pixels for wide."
 msgstr "Dieses Bild ist für diese Breite klein und kann unscharf wirken. Empfohlen: mindestens 1600 Pixel breit für volle Breite, 1200 Pixel für breit."
 
-#: src/editor/prepublish.js:168
+#: src/editor/prepublish.js:173
 msgid "Photos are usually much smaller as JPG or WebP than as PNG."
 msgstr "Fotos sind als JPG oder WebP meist deutlich kleiner als als PNG."
 
-#: src/editor/prepublish.js:203
+#: src/editor/prepublish.js:208
 msgid "Image hints"
 msgstr "Hinweise zum Bild"
 
@@ -7979,6 +8747,21 @@ msgstr "2XL"
 msgctxt "Space size name"
 msgid "3XL"
 msgstr "3XL"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Page without title"
+msgstr "Seite ohne Titel"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Wide page"
+msgstr "Breite Seite"
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Narrow page"
+msgstr "Schmale Seite"
 
 #: theme.json
 msgctxt "Template part name"

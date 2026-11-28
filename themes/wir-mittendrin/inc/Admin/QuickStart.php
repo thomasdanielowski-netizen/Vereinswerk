@@ -91,8 +91,10 @@ final class QuickStart {
 		if ( '' === $title ) {
 			return new WP_Error( 'wir_mittendrin_missing_title', __( 'Please enter a title.', 'wir-mittendrin' ), array( 'status' => 400 ) );
 		}
-		$content = '' !== $layout && self::known_pattern( $layout ) ? Assistant::in_site_locale( static fn() => PatternLibrary::content( $layout ) ) : '';
-		$id      = Assistant::create_page( $title, $content );
+		$known    = '' !== $layout && self::known_pattern( $layout );
+		$content  = $known ? Assistant::in_site_locale( static fn() => PatternLibrary::content( $layout ) ) : '';
+		$template = $known ? self::page_template( $layout ) : '';
+		$id       = Assistant::create_page( $title, $content, '', $template );
 		if ( is_wp_error( $id ) ) {
 			return $id;
 		}
@@ -101,6 +103,17 @@ final class QuickStart {
 			$menu = self::add_to_menu( array( $id ) );
 		}
 		return array_merge( self::result( $id ), array( 'addedToMenu' => $menu ) );
+	}
+
+	/**
+	 * Seiten-Template, das eine Vorlage mitbringt (z. B. „Seite ohne Titel“ für die Landingpage),
+	 * falls das aktive Theme es kennt.
+	 *
+	 * @param string $layout Vorlagenname.
+	 */
+	public static function page_template( string $layout ): string {
+		$template = (string) ( PatternLibrary::meta()[ $layout ]['template'] ?? '' );
+		return '' !== $template && isset( wp_get_theme()->get_page_templates( null, 'page' )[ $template ] ) ? $template : '';
 	}
 
 	/**

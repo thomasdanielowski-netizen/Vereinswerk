@@ -92,6 +92,24 @@ export function placeholderImages( blocks ) {
 }
 
 /**
+ * Gekennzeichnete Textplatzhalter aus Vorlagen (A09.30, Klasse `wm-placeholder`), die noch
+ * Text in eckigen Klammern enthalten – z. B. im Impressum „[Registernummer]“.
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function placeholderTexts( blocks ) {
+	return flatten( blocks )
+		.filter(
+			( b ) =>
+				String( b.attributes?.className ?? '' )
+					.split( /\s+/ )
+					.includes( 'wm-placeholder' ) &&
+				/\[[^\]]+\]/.test( plainText( b.attributes?.content ) )
+		)
+		.map( ( b ) => ( { type: 'placeholder-text', clientId: b.clientId } ) );
+}
+
+/**
  * Überschriftenhierarchie (A29.25): übersprungene Ebenen, weitere Hauptüberschriften,
  * leere Überschriften.
  *
@@ -306,6 +324,7 @@ export function runChecks( blocks, options = {} ) {
 	return [
 		...missingAlt( blocks ),
 		...placeholderImages( blocks ),
+		...placeholderTexts( blocks ),
 		...headingIssues( blocks, options.titleIsH1 ?? true ),
 		...linkIssues( blocks ),
 		...contrastIssues( blocks, options.palette ?? {} ),

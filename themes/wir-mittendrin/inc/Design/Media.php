@@ -10,8 +10,8 @@ namespace WirMittendrin\Theme\Design;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Die waagerechte Galerie ist ein scrollbarer Bereich: per Tastatur erreichbar und benannt
- * (WCAG 2.1.1; axe „scrollable-region-focusable“).
+ * Die waagerechte Galerie und Tabellen (auf schmalen Bildschirmen, A28.07) sind scrollbare
+ * Bereiche: per Tastatur erreichbar und benannt (WCAG 2.1.1; axe „scrollable-region-focusable“).
  */
 final class Media {
 
@@ -20,6 +20,23 @@ final class Media {
 	 */
 	public static function register(): void {
 		add_filter( 'render_block_core/gallery', array( self::class, 'gallery' ), 10, 2 );
+		add_filter( 'render_block_core/table', array( self::class, 'table' ) );
+	}
+
+	/**
+	 * Tabelle: der äußere Container scrollt bei Bedarf und ist dann per Tastatur erreichbar.
+	 *
+	 * @param string $content HTML.
+	 */
+	public static function table( string $content ): string {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag( array( 'tag_name' => 'figure' ) ) || null !== $tags->get_attribute( 'tabindex' ) ) {
+			return $content;
+		}
+		$tags->set_attribute( 'tabindex', '0' );
+		$tags->set_attribute( 'role', 'region' );
+		$tags->set_attribute( 'aria-label', __( 'Table – scroll sideways on small screens', 'wir-mittendrin' ) );
+		return $tags->get_updated_html();
 	}
 
 	/**

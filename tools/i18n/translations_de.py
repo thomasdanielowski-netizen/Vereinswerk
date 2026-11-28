@@ -231,6 +231,10 @@ from translations_de_5a import PHASE5A  # noqa: E402
 
 DE.update(PHASE5A)
 
+from translations_de_5b import PHASE5B  # noqa: E402
+
+DE.update(PHASE5B)
+
 from translations_de_5a_muster import MUSTER  # noqa: E402
 
 DE.update(MUSTER)

@@ -135,9 +135,16 @@ def bound(key, cls=None):
 META = []
 
 
-def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_de, body, bound=False, category='wir-mittendrin-boxen', prefix='box-', note='Boxentyp der Vorlagenbibliothek (Phase 5a, A13).'):
+def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_de, body, bound=False, category='wir-mittendrin-boxen', prefix='box-', note='Boxentyp der Vorlagenbibliothek (Phase 5a, A13).', post_types=None, template_types=None, inserter=True, phase='5a', template=None):
     DE[title] = title_de
     DE[desc] = desc_de
+    extra = ''
+    if post_types:
+        extra += f' * Post Types: {", ".join(post_types)}\n'
+    if template_types:
+        extra += f' * Template Types: {", ".join(template_types)}\n'
+    if not inserter:
+        extra += ' * Inserter: no\n'
     for k, kd in zip(keywords, keywords_de):
         DE[k] = kd
     head = f"""<?php
@@ -148,8 +155,8 @@ def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_
  * Keywords: {', '.join(keywords)}
  * Description: {desc}
  * Viewport Width: 1280
- *
- * {note} Erzeugt mit tools/patterns (Phase 5a).
+{extra} *
+ * {note} Erzeugt mit tools/patterns (Phase {phase}).
  *
  * @package WirMittendrin
  */
@@ -159,7 +166,7 @@ def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_
     head += "\ndefined( 'ABSPATH' ) || exit;\n?>\n"
     with open(f'{PAT}/{prefix}{slug}.php', 'w') as f:
         f.write(head + body + '\n')
-    META.append((f'wir-mittendrin/{prefix}{slug}', use))
+    META.append((f'wir-mittendrin/{prefix}{slug}', use, {'template': template} if template else {}))
     DE[use] = use_de
 
 

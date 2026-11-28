@@ -670,6 +670,23 @@
 			}
 		}
 	},
+	"customTemplates": [
+		{
+			"name": "page-ohne-titel",
+			"title": "Page without title",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-breit",
+			"title": "Wide page",
+			"postTypes": [ "page" ]
+		},
+		{
+			"name": "page-schmal",
+			"title": "Narrow page",
+			"postTypes": [ "page" ]
+		}
+	],
 	"templateParts": [
 		{
 			"name": "header",

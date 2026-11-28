@@ -10,3 +10,33 @@
 .wp-block-list.is-style-punkte-marke ul > li::marker {
 	color: var(--wp--custom--decor--soft);
 }
+
+/*
+ * Häkchenliste (Vorteile, Phase 5b): Häkchen in der Markenfarbe,
+ * der Text bleibt eine Liste.
+ */
+.wp-block-list.wm-checklist {
+	list-style: none;
+	padding-inline-start: 0;
+}
+
+.wp-block-list.wm-checklist > li {
+	padding-inline-start: 2em;
+	position: relative;
+}
+
+.wp-block-list.wm-checklist > li + li {
+	margin-block-start: 0.5em;
+}
+
+.wp-block-list.wm-checklist > li::before {
+	border-block-end: 0.18em solid var(--wp--custom--list--marker);
+	border-inline-end: 0.18em solid var(--wp--custom--list--marker);
+	content: "";
+	height: 0.85em;
+	inset-block-start: 0.15em;
+	inset-inline-start: 0.4em;
+	position: absolute;
+	transform: rotate(45deg);
+	width: 0.45em;
+}

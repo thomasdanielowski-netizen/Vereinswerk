@@ -36,8 +36,8 @@ defined( 'ABSPATH' ) || exit;
 
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
-<div class="wp-block-group is-style-karte-flaeche"><!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Donation account', 'wir-mittendrin' ); ?></h3>
+<div class="wp-block-group is-style-karte-flaeche"><!-- wp:heading {"className":"wm-heading-small"} -->
+<h2 class="wp-block-heading wm-heading-small"><?php echo esc_html__( 'Donation account', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
 <?php echo Layout::bound( 'account_holder' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Blockmarkup. ?>

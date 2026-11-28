@@ -766,15 +766,16 @@ final class Assistant {
 	 * @param string $slug    Wunsch-Slug.
 	 * @return int|WP_Error
 	 */
-	public static function create_page( string $title, string $content, string $slug = '' ) {
+	public static function create_page( string $title, string $content, string $slug = '', string $template = '' ) {
 		return wp_insert_post(
 			array(
-				'post_type'    => 'page',
-				'post_status'  => 'draft',
-				'post_title'   => $title,
-				'post_name'    => $slug,
-				'post_content' => wp_slash( $content ),
-				'meta_input'   => array( self::PAGE_META => 1 ),
+				'post_type'     => 'page',
+				'post_status'   => 'draft',
+				'post_title'    => $title,
+				'post_name'     => $slug,
+				'post_content'  => wp_slash( $content ),
+				'page_template' => $template,
+				'meta_input'    => array( self::PAGE_META => 1 ),
 			),
 			true
 		);
@@ -790,18 +791,30 @@ final class Assistant {
 		$p = static fn( string $text ): string => "<!-- wp:paragraph -->\n<p>" . esc_html( $text ) . "</p>\n<!-- /wp:paragraph -->\n\n";
 		$h = static fn( string $text ): string => "<!-- wp:heading -->\n<h2 class=\"wp-block-heading\">" . esc_html( $text ) . "</h2>\n<!-- /wp:heading -->\n\n";
 		$b = static fn( string $key ): string => \WirMittendrin\Theme\Design\Layout::bound( $key ) . "\n\n";
+		// Mit Beispieltexten: die Seitenvorlagen aus Phase 5b. Rechtstexte immer als Vorlage mit
+		// markierten Platzhaltern (A09.30), die die Prüfung vor dem Veröffentlichen erkennt.
+		$template = array(
+			'ueber-uns'   => 'seite-ueber-uns',
+			'aktuelles'   => 'seite-aktuelles',
+			'spenden'     => 'seite-spenden',
+			'kontakt'     => 'seite-kontakt',
+			'impressum'   => 'seite-impressum',
+			'datenschutz' => 'seite-datenschutz',
+		)[ $key ] ?? '';
+		if ( '' !== $template && ( $sample || in_array( $key, array( 'impressum', 'datenschutz', 'aktuelles' ), true ) ) ) {
+			$content = PatternLibrary::content( 'wir-mittendrin/' . $template );
+			if ( '' !== $content ) {
+				return $content;
+			}
+		}
 		switch ( $key ) {
 			case 'ueber-uns':
-				return $sample
-					? PatternLibrary::content( 'wir-mittendrin/text-einleitung' ) . "\n\n" . PatternLibrary::content( 'wir-mittendrin/bild-text' ) . "\n\n" . PatternLibrary::content( 'wir-mittendrin/zahlen-hell' )
-					: $p( __( 'Introduce your club here: who you are, what you do and who you are there for.', 'wir-mittendrin' ) );
+				return $p( __( 'Introduce your club here: who you are, what you do and who you are there for.', 'wir-mittendrin' ) );
 			case 'aktuelles':
 				return $p( __( 'Here you will find news from our club.', 'wir-mittendrin' ) )
 					. "<!-- wp:latest-posts {\"displayPostContent\":true,\"excerptLength\":30,\"displayPostDate\":true,\"displayFeaturedImage\":true,\"featuredImageSizeSlug\":\"medium\",\"postsToShow\":10} /-->\n";
 			case 'spenden':
-				return $sample
-					? PatternLibrary::content( 'wir-mittendrin/aufruf-spenden' ) . "\n\n" . PatternLibrary::content( 'wir-mittendrin/karten-zwei' )
-					: $p( __( 'Explain here how people can support your club.', 'wir-mittendrin' ) ) . $b( 'account_holder' ) . $b( 'iban_line' ) . $b( 'bic_line' );
+				return $p( __( 'Explain here how people can support your club.', 'wir-mittendrin' ) ) . $b( 'account_holder' ) . $b( 'iban_line' ) . $b( 'bic_line' );
 			case 'kontakt':
 				return $p( __( 'We look forward to hearing from you.', 'wir-mittendrin' ) ) . $b( 'name' ) . $b( 'address' ) . $b( 'email_link' ) . $b( 'phone_link' );
 			case 'impressum':

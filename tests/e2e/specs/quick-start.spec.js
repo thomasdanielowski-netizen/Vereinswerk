@@ -29,9 +29,12 @@ test.describe( 'Schnellstart', () => {
 		await expect(
 			page.getByRole( 'button', { name: 'Next' } )
 		).toBeDisabled();
-		await page.getByLabel( 'Title of the page' ).fill( 'Unsere Projekte' );
+		await page.getByLabel( 'Title of the page' ).fill( 'Mitglied werden' );
 		await page.getByRole( 'button', { name: 'Next' } ).click();
-		await page.getByText( 'Three cards with image' ).click();
+		await expect( page.getByText( 'Three cards with image' ) ).toHaveCount(
+			0
+		);
+		await page.getByText( 'Page: Become a member' ).click();
 		await page.getByRole( 'button', { name: 'Next' } ).click();
 		await page.getByLabel( 'Add the page to the menu' ).uncheck();
 		await page
@@ -44,11 +47,41 @@ test.describe( 'Schnellstart', () => {
 			params: { context: 'edit' },
 		} );
 		expect( created.status ).toBe( 'draft' );
-		expect( created.content.raw ).toContain( 'is-style-karte' );
+		// Verweise sind aufgelöst: die Seite enthält die Abschnitte selbst.
+		expect( created.content.raw ).toContain( 'wm-checklist' );
+		expect( created.content.raw ).not.toContain( 'wp:pattern ' );
+		expect( created.template ).toBe( '' );
 		await expect( page.locator( '.vw-structure' ) ).toBeVisible();
 		await expect(
 			page.locator( '.vw-structure__label' ).first()
-		).toHaveText( /Three cards with image|Drei Karten mit Bild/ );
+		).toHaveText( /Page introduction|Seiteneinstieg/ );
+	} );
+
+	test( 'Landingpage bringt das Template „Seite ohne Titel“ mit (A09.27)', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await page.goto(
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart/seite/seite-landingpage'
+		);
+		await page.getByLabel( 'Title of the page' ).fill( 'Sommeraktion' );
+		await page.getByRole( 'button', { name: 'Next' } ).click();
+		await expect(
+			page.getByRole( 'radio', { name: /Page: Landing page/ } )
+		).toBeChecked();
+		await page.getByRole( 'button', { name: 'Next' } ).click();
+		await page.getByLabel( 'Add the page to the menu' ).uncheck();
+		await page
+			.getByRole( 'button', { name: 'Create draft and open' } )
+			.click();
+		await page.waitForURL( /post\.php\?post=\d+/ );
+		const id = Number( new URL( page.url() ).searchParams.get( 'post' ) );
+		const created = await requestUtils.rest( {
+			path: `/wp/v2/pages/${ id }`,
+			params: { context: 'edit' },
+		} );
+		expect( created.template ).toBe( 'page-ohne-titel' );
+		expect( created.content.raw ).toMatch( /<h1[ >]/ );
 	} );
 
 	test( 'Beitrag mit Kategorie in drei Schritten', async ( {

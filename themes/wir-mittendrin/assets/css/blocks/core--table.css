@@ -1,0 +1,19 @@
+/*
+ * Tabellen (A28.07): auf schmalen Bildschirmen waagerecht scrollbar
+ * statt zu überlaufen; der Container ist per Tastatur erreichbar
+ * (tabindex im Render-Filter, axe „scrollable-region-focusable“).
+ */
+.wp-block-table {
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.wp-block-table table {
+	min-width: 28rem;
+}
+
+.wp-block-table :is(th, td) {
+	padding: 0.6em 0.8em;
+	text-align: start;
+	vertical-align: top;
+}

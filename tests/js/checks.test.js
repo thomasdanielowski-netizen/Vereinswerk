@@ -13,6 +13,7 @@ import {
 	longParagraphs,
 	missingAlt,
 	placeholderImages,
+	placeholderTexts,
 	runChecks,
 } from '../../themes/wir-mittendrin/src/editor/checks';
 
@@ -77,6 +78,37 @@ describe( 'placeholderImages', () => {
 		expect(
 			placeholderImages( blocks ).map( ( i ) => i.clientId )
 		).toEqual( [ 'cover', 'img' ] );
+	} );
+} );
+
+describe( 'placeholderTexts', () => {
+	it( 'erkennt nicht ersetzte Textplatzhalter (A09.30)', () => {
+		const blocks = [
+			block(
+				'core/paragraph',
+				{ className: 'wm-placeholder', content: '[Registernummer]' },
+				[],
+				'open'
+			),
+			block(
+				'core/paragraph',
+				{
+					className: 'wm-placeholder',
+					content: 'VR 1234, Amtsgericht Kiel',
+				},
+				[],
+				'done'
+			),
+			block(
+				'core/paragraph',
+				{ content: '[kein Platzhalter]' },
+				[],
+				'free'
+			),
+		];
+		expect( placeholderTexts( blocks ).map( ( i ) => i.clientId ) ).toEqual(
+			[ 'open' ]
+		);
 	} );
 } );
 

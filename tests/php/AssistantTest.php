@@ -170,6 +170,12 @@ class AssistantTest extends WP_Test_REST_TestCase {
 		}
 		$slugs = array_map( static fn( WP_Post $p ) => $p->post_name, $created );
 		$this->assertContains( 'impressum', $slugs );
+		// Rechtstexte als Vorlage mit markierten Platzhaltern (A09.30), ohne offene Verweise.
+		$imprint = get_page_by_path( 'impressum' );
+		$this->assertInstanceOf( WP_Post::class, $imprint );
+		$this->assertStringContainsString( 'wm-placeholder', $imprint->post_content );
+		$this->assertStringContainsString( 'wm-legal-note', $imprint->post_content );
+		$this->assertStringNotContainsString( 'wp:pattern', $imprint->post_content );
 		$this->assertNotSame( 0, (int) get_option( 'wp_page_for_privacy_policy' ) );
 		$this->assertSame( 'info@example.org', Kernel::instance()->store->get( 'organization', 'email' ), (string) wp_json_encode( $data['report'] ) );
 

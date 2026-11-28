@@ -7,3 +7,11 @@
 	color: var(--wp--custom--brandword--heading);
 	font-weight: var(--wp--custom--brandword--weight);
 }
+
+/*
+ * Kleine Überschrift für Karten direkt unter einer H1
+ * (richtige Ebene, ruhige Größe; A29.25).
+ */
+.wp-block-heading.wm-heading-small {
+	font-size: var(--wp--custom--heading--level-3);
+}

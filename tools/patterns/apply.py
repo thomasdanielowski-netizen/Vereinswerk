@@ -19,7 +19,7 @@ END = '\t// Ende generiert.\n'
 meta, de = [], {}
 for f in sorted(glob.glob(f'{ROOT}/.local/patterns-*.json')):
     data = json.load(open(f))
-    meta += [tuple(m) for m in data['meta']]
+    meta += [(m[0], m[1], m[2] if len(m) > 2 else {}) for m in data['meta']]
     de.update(data['de'])
 
 
@@ -27,8 +27,20 @@ def q(s):
     return s.replace('\\', '\\\\').replace("'", "\\'")
 
 
-width = max(len(n) for n, _ in meta) + 2
-block = BEGIN + ''.join(f"\t{('%s' % repr(n).replace(chr(34), chr(39))).ljust(width)} => array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) ),\n" for n, u in meta) + END
+width = max(len(n) for n, _, _ in meta) + 2
+
+
+def entry(u, extra):
+    if not extra:
+        return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) )"
+    keys = ['use', *extra]
+    w = max(len(k) for k in keys) + 2
+    lines = [f"\t\t{repr('use').ljust(w)} => __( '{q(u)}', 'wir-mittendrin' ),"]
+    lines += [f"\t\t{repr(k).ljust(w)} => '{q(v)}'," for k, v in extra.items()]
+    return "array(\n" + "\n".join(lines) + "\n\t)"
+
+
+block = BEGIN + ''.join(f"\t{('%s' % repr(n).replace(chr(34), chr(39))).ljust(width)} => {entry(u, x)},\n" for n, u, x in meta) + END
 src = open(META_FILE).read()
 if BEGIN in src:
     start = src.index(BEGIN)
@@ -36,7 +48,7 @@ if BEGIN in src:
     src = src[:start] + block + src[end:]
 else:
     # Erste Übernahme: bisher von Hand eingefügte Box-Einträge ersetzen.
-    lines = [l for l in src.split('\n') if not any(f"'{n}'" in l for n, _ in meta)]
+    lines = [l for l in src.split('\n') if not any(f"'{n}'" in l for n, _, _ in meta)]
     src = '\n'.join(lines)
     anchor = "\t'wir-mittendrin/startseite-klassisch'"
     src = src.replace(anchor, block + anchor, 1)

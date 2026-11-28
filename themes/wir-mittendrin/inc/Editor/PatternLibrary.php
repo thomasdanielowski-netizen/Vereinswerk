@@ -62,6 +62,7 @@ final class PatternLibrary {
 			'wir-mittendrin-beitraege'     => __( 'Posts', 'wir-mittendrin' ),
 			'wir-mittendrin-elemente'      => __( 'Small elements', 'wir-mittendrin' ),
 			'wir-mittendrin-startseiten'   => __( 'Home pages', 'wir-mittendrin' ),
+			'wir-mittendrin-seiten'        => __( 'Pages', 'wir-mittendrin' ),
 		);
 	}
 
@@ -137,7 +138,7 @@ final class PatternLibrary {
 	/**
 	 * Alle Einträge der Bibliothek (ohne Inhalt).
 	 *
-	 * @return list<array{name: string, title: string, description: string, categories: list<string>, keywords: list<string>, use: string, module: string, available: bool, reason: string, postTypes: list<string>}>
+	 * @return list<array{name: string, title: string, description: string, categories: list<string>, keywords: list<string>, use: string, module: string, available: bool, reason: string, postTypes: list<string>, template: string}>
 	 */
 	public static function items(): array {
 		$meta  = self::meta();
@@ -151,7 +152,8 @@ final class PatternLibrary {
 			$extra  = $meta[ $name ] ?? array();
 			$module = (string) ( $extra['module'] ?? '' );
 			$reason = self::unavailable_reason( $module );
-			if ( '' === $reason && array() !== self::missing_blocks( (string) ( $pattern['content'] ?? '' ) ) ) {
+			// Ganze Seiten bestehen aus Verweisen: Plugin-Blöcke darin zählen mit.
+			if ( '' === $reason && array() !== self::missing_blocks( self::expand( (string) ( $pattern['content'] ?? '' ) ) ) ) {
 				$reason = 'plugin';
 			}
 			$items[] = array(
@@ -165,6 +167,7 @@ final class PatternLibrary {
 				'available'   => '' === $reason,
 				'reason'      => $reason,
 				'postTypes'   => array_values( array_map( 'strval', (array) ( $pattern['postTypes'] ?? array() ) ) ),
+				'template'    => (string) ( $extra['template'] ?? '' ),
 			);
 		}//end foreach
 		// Reihenfolge: Kategorien wie in categories(), innerhalb davon wie im Metadaten-Register.
@@ -187,7 +190,7 @@ final class PatternLibrary {
 	/**
 	 * Metadaten der mitgelieferten Vorlagen (Einsatzbeispiel, Modul).
 	 *
-	 * @return array<string,array{use?: string, module?: string}>
+	 * @return array<string,array{use?: string, module?: string, template?: string}>
 	 */
 	public static function meta(): array {
 		$file = __DIR__ . '/pattern-meta.php';

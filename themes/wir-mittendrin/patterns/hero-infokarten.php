@@ -23,8 +23,8 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-group alignwide wm-cards"><!-- wp:group {"className":"is-style-karte wm-box--icon-side","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte wm-box--icon-side"><!-- wp:icon {"icon":"core/scheduled"} /-->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Opening hours', 'wir-mittendrin' ); ?></h3>
+<!-- wp:heading {"className":"wm-heading-small"} -->
+<h2 class="wp-block-heading wm-heading-small"><?php echo esc_html__( 'Opening hours', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -35,8 +35,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"is-style-karte wm-box--icon-side","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte wm-box--icon-side"><!-- wp:icon {"icon":"core/map-marker"} /-->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Meeting place', 'wir-mittendrin' ); ?></h3>
+<!-- wp:heading {"className":"wm-heading-small"} -->
+<h2 class="wp-block-heading wm-heading-small"><?php echo esc_html__( 'Meeting place', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
@@ -47,8 +47,8 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"is-style-karte wm-box--icon-side","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte wm-box--icon-side"><!-- wp:icon {"icon":"core/people"} /-->
 
-<!-- wp:heading {"level":3} -->
-<h3 class="wp-block-heading"><?php echo esc_html__( 'Join in', 'wir-mittendrin' ); ?></h3>
+<!-- wp:heading {"className":"wm-heading-small"} -->
+<h2 class="wp-block-heading wm-heading-small"><?php echo esc_html__( 'Join in', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
 <!-- wp:paragraph -->
