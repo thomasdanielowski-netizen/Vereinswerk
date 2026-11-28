@@ -89,8 +89,9 @@ final class Cockpit {
 			'recent'      => self::recent( array( 'publish', 'future', 'private' ) ),
 			'drafts'      => self::recent( array( 'draft', 'pending' ) ),
 			'setup'       => array(
-				'done'  => $done,
-				'total' => count( $setup ),
+				'done'      => $done,
+				'total'     => count( $setup ),
+				'assistant' => Capabilities::can( 'manage' ) ? Assistant::progress() : null,
 			),
 			'checks'      => array_values(
 				array_filter(

@@ -84,6 +84,39 @@ function ItemList( { items, empty } ) {
 	);
 }
 
+/**
+ * Einstieg in den Einrichtungsassistenten (A07.01/02): angeboten, nie erzwungen.
+ *
+ * @param {Object} props
+ * @param {Object} props.assistant Fortschritt { status, step, total }.
+ */
+function SetupAction( { assistant } ) {
+	if ( assistant.status === 'done' ) {
+		return (
+			<Button variant="tertiary" href="#/assistent">
+				{ __( 'Run the setup assistant again', 'vereinswerk' ) }
+			</Button>
+		);
+	}
+	if ( assistant.status === 'in_progress' ) {
+		return (
+			<Button variant="primary" href="#/assistent">
+				{ sprintf(
+					/* translators: 1: current step, 2: number of steps. */
+					__( 'Continue setup (step %1$d of %2$d)', 'vereinswerk' ),
+					assistant.step + 1,
+					assistant.total
+				) }
+			</Button>
+		);
+	}
+	return (
+		<Button variant="primary" href="#/assistent">
+			{ __( 'Start setup', 'vereinswerk' ) }
+		</Button>
+	);
+}
+
 export default function Cockpit() {
 	const { config, can, notify } = useApp();
 	const [ data, setData ] = useState( null );
@@ -205,6 +238,9 @@ export default function Cockpit() {
 					onHide={ ( id ) => hide( 'hiddenSections', id ) }
 				>
 					<div className="vw-quick">
+						<Button variant="primary" href="#/schnellstart">
+							{ __( 'Quick start', 'vereinswerk' ) }
+						</Button>
 						<Button variant="secondary" href={ data.links.newPost }>
 							{ __( 'New post', 'vereinswerk' ) }
 						</Button>
@@ -271,6 +307,9 @@ export default function Cockpit() {
 								} }
 							/>
 						</div>
+						{ data.setup.assistant && (
+							<SetupAction assistant={ data.setup.assistant } />
+						) }
 					</Section>
 				) }
 

@@ -1,0 +1,305 @@
+<?php
+/**
+ * Vorlagenbibliothek: Kategorien und Metadaten-Register (Phase 4b-2, Plan §9.2, ADR-029).
+ *
+ * @package Vereinswerk
+ */
+
+namespace Vereinswerk\Theme\Editor;
+
+use Vereinswerk\Kernel\V1\Kernel;
+use WP_Block_Patterns_Registry;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Liefert die Vorlagen der Bibliothek mit Kategorie, Beschreibung, Einsatzbeispiel,
+ * Suchbegriffen und benötigtem Modul. Der Inhalt der Vorlagen bleibt im Core-Register
+ * (`register_block_pattern`); die Bibliothek ergänzt nur Metadaten. Andere Komponenten
+ * (Plugin, Module) ergänzen Einträge über den Filter `vereinswerk_pattern_library`.
+ */
+final class PatternLibrary {
+
+	/**
+	 * Präfix der Kategorien.
+	 */
+	public const PREFIX = 'vereinswerk-';
+
+	/**
+	 * Benutzer-Meta für Favoriten und „Zuletzt verwendet“.
+	 */
+	public const USER_META = 'vereinswerk_library';
+
+	/**
+	 * Höchstzahl „Zuletzt verwendet“.
+	 */
+	public const MAX_RECENT = 8;
+
+	/**
+	 * Hooks.
+	 */
+	public static function register(): void {
+		add_action( 'init', array( self::class, 'register_categories' ), 9 );
+		add_action( 'init', array( self::class, 'register_meta' ) );
+	}
+
+	/**
+	 * Kategorien der Bibliothek in fester Reihenfolge.
+	 *
+	 * @return array<string,string> Slug => Bezeichnung.
+	 */
+	public static function categories(): array {
+		return array(
+			'vereinswerk-startseiten' => __( 'Home pages', 'vereinswerk' ),
+			'vereinswerk-banner'      => __( 'Banners', 'vereinswerk' ),
+			'vereinswerk-text-bild'   => __( 'Text and image', 'vereinswerk' ),
+			'vereinswerk-karten'      => __( 'Cards', 'vereinswerk' ),
+			'vereinswerk-zahlen'      => __( 'Numbers', 'vereinswerk' ),
+			'vereinswerk-hinweise'    => __( 'Quotes and notices', 'vereinswerk' ),
+			'vereinswerk-aufrufe'     => __( 'Calls to action', 'vereinswerk' ),
+		);
+	}
+
+	/**
+	 * Kategorien im Core-Register anmelden (auch der Core-Inserter zeigt sie).
+	 */
+	public static function register_categories(): void {
+		foreach ( self::categories() as $slug => $label ) {
+			register_block_pattern_category( $slug, array( 'label' => $label ) );
+		}
+	}
+
+	/**
+	 * Benutzer-Meta für Favoriten und zuletzt verwendete Vorlagen (über /wp/v2/users/me).
+	 */
+	public static function register_meta(): void {
+		register_meta(
+			'user',
+			self::USER_META,
+			array(
+				'type'              => 'object',
+				'single'            => true,
+				'default'           => array(
+					'favorites' => array(),
+					'recent'    => array(),
+				),
+				'sanitize_callback' => array( self::class, 'sanitize_user_meta' ),
+				'auth_callback'     => static fn(): bool => current_user_can( 'edit_posts' ),
+				'show_in_rest'      => array(
+					'schema' => array(
+						'type'                 => 'object',
+						'additionalProperties' => false,
+						'properties'           => array(
+							'favorites' => array(
+								'type'  => 'array',
+								'items' => array( 'type' => 'string' ),
+							),
+							'recent'    => array(
+								'type'  => 'array',
+								'items' => array( 'type' => 'string' ),
+							),
+						),
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Favoriten und Verlauf bereinigen (nur Vorlagennamen, ohne Doppelte, begrenzt).
+	 *
+	 * @param mixed $value Rohwert.
+	 * @return array{favorites: list<string>, recent: list<string>}
+	 */
+	public static function sanitize_user_meta( $value ): array {
+		$value = is_array( $value ) ? $value : array();
+		$clean = static function ( $values, int $max ): array {
+			$out = array();
+			foreach ( is_array( $values ) ? $values : array() as $name ) {
+				$name = is_string( $name ) ? sanitize_text_field( $name ) : '';
+				if ( '' !== $name && preg_match( '#^[a-z0-9_/-]+$#', $name ) && ! in_array( $name, $out, true ) ) {
+					$out[] = $name;
+				}
+			}
+			return array_slice( $out, 0, $max );
+		};
+		return array(
+			'favorites' => $clean( $value['favorites'] ?? array(), 100 ),
+			'recent'    => $clean( $value['recent'] ?? array(), self::MAX_RECENT ),
+		);
+	}
+
+	/**
+	 * Alle Einträge der Bibliothek (ohne Inhalt).
+	 *
+	 * @return list<array{name: string, title: string, description: string, categories: list<string>, keywords: list<string>, use: string, module: string, available: bool, reason: string, postTypes: list<string>}>
+	 */
+	public static function items(): array {
+		$meta  = self::meta();
+		$items = array();
+		foreach ( WP_Block_Patterns_Registry::get_instance()->get_all_registered() as $pattern ) {
+			$name = (string) $pattern['name'];
+			$cats = array_values( array_filter( (array) ( $pattern['categories'] ?? array() ), static fn( $c ): bool => isset( self::categories()[ $c ] ) ) );
+			if ( array() === $cats || false === ( $pattern['inserter'] ?? true ) ) {
+				continue;
+			}
+			$extra   = $meta[ $name ] ?? array();
+			$module  = (string) ( $extra['module'] ?? '' );
+			$reason  = self::unavailable_reason( $module );
+			$items[] = array(
+				'name'        => $name,
+				'title'       => (string) $pattern['title'],
+				'description' => (string) ( $pattern['description'] ?? '' ),
+				'categories'  => $cats,
+				'keywords'    => array_values( array_map( 'strval', (array) ( $pattern['keywords'] ?? array() ) ) ),
+				'use'         => (string) ( $extra['use'] ?? '' ),
+				'module'      => $module,
+				'available'   => '' === $reason,
+				'reason'      => $reason,
+				'postTypes'   => array_values( array_map( 'strval', (array) ( $pattern['postTypes'] ?? array() ) ) ),
+			);
+		}//end foreach
+		/**
+		 * Einträge der Vorlagenbibliothek ergänzen oder ändern.
+		 *
+		 * @param array $items Einträge (siehe PatternLibrary::items()).
+		 */
+		$items = (array) apply_filters( 'vereinswerk_pattern_library', $items );
+		return array_values( array_filter( $items, static fn( $i ): bool => is_array( $i ) && isset( $i['name'], $i['title'] ) ) );
+	}
+
+	/**
+	 * Metadaten der mitgelieferten Vorlagen (Einsatzbeispiel, Modul).
+	 *
+	 * @return array<string,array{use?: string, module?: string}>
+	 */
+	public static function meta(): array {
+		$file = __DIR__ . '/pattern-meta.php';
+		$meta = is_readable( $file ) ? include $file : array();
+		return is_array( $meta ) ? $meta : array();
+	}
+
+	/**
+	 * Warum eine Vorlage nicht nutzbar ist ('' = nutzbar).
+	 *
+	 * @param string $module Benötigtes Modul ('' = keines).
+	 */
+	public static function unavailable_reason( string $module ): string {
+		if ( '' === $module ) {
+			return '';
+		}
+		if ( ! defined( 'VEREINSWERK_CORE_VERSION' ) ) {
+			return 'plugin';
+		}
+		return self::module_enabled( $module ) ? '' : 'module';
+	}
+
+	/**
+	 * Ist ein Modul des Begleitplugins eingeschaltet?
+	 *
+	 * @param string $module Modul-ID (z. B. `events`).
+	 */
+	public static function module_enabled( string $module ): bool {
+		try {
+			$store = Kernel::instance()->store;
+			return true === $store->get( 'modules', $module );
+		} catch ( \Throwable $e ) {
+			return false;
+		}
+	}
+
+	/**
+	 * Inhalt einer Vorlage mit aufgelösten Verweisen auf andere Vorlagen
+	 * (`<!-- wp:pattern {"slug":…} /-->`), z. B. für Seiten aus Assistent und Schnellstart.
+	 *
+	 * @param string $name  Vorlagenname.
+	 * @param int    $depth Schutz vor Schleifen.
+	 */
+	public static function content( string $name, int $depth = 0 ): string {
+		if ( $depth > 3 ) {
+			return '';
+		}
+		// Theme-Vorlagen frisch aus der Datei, damit Texte in der aktuell gesetzten Sprache
+		// erscheinen (das Core-Register hält den Inhalt in der Sprache der ersten Abfrage vor).
+		$file = str_starts_with( $name, 'vereinswerk/' ) ? \Vereinswerk\Theme\Theme::path( 'patterns/' . substr( $name, 12 ) . '.php' ) : '';
+		if ( '' !== $file && preg_match( '#^[a-z0-9-]+$#', substr( $name, 12 ) ) && is_readable( $file ) ) {
+			ob_start();
+			include $file;
+			$content = (string) ob_get_clean();
+			if ( ! str_contains( $content, '<!-- wp:pattern ' ) ) {
+				$header  = get_file_data( $file, array( 'title' => 'Title' ) );
+				$content = self::name_section( $content, translate_with_gettext_context( (string) $header['title'], 'Pattern title', 'vereinswerk' ) );
+			}
+			return self::expand( $content, $depth );
+		}
+		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $name );
+		return null === $pattern ? '' : self::expand( (string) $pattern['content'], $depth );
+	}
+
+	/**
+	 * Dem ersten Block eines Abschnitts einen Namen geben (`metadata.name`), damit der
+	 * Seitenaufbau „Drei Karten mit Bild“ statt „Gruppe“ zeigt.
+	 *
+	 * @param string $content Blockinhalt.
+	 * @param string $title   Name.
+	 */
+	public static function name_section( string $content, string $title ): string {
+		if ( '' === $title ) {
+			return $content;
+		}
+		return (string) preg_replace_callback(
+			'#<!-- wp:([a-z0-9/-]+)( (\{.*?\}))? (/?)-->#s',
+			static function ( array $m ) use ( $title ): string {
+				$attrs = isset( $m[3] ) && '' !== $m[3] ? json_decode( $m[3], true ) : array();
+				$attrs = is_array( $attrs ) ? $attrs : array();
+				if ( isset( $attrs['metadata']['name'] ) ) {
+					return $m[0];
+				}
+				$attrs['metadata']         = isset( $attrs['metadata'] ) && is_array( $attrs['metadata'] ) ? $attrs['metadata'] : array();
+				$attrs['metadata']['name'] = $title;
+				return '<!-- wp:' . $m[1] . ' ' . serialize_block_attributes( $attrs ) . ' ' . $m[4] . '-->';
+			},
+			$content,
+			1
+		);
+	}
+
+	/**
+	 * Verweise auf Vorlagen in einem Inhalt auflösen.
+	 *
+	 * @param string $content Blockinhalt.
+	 * @param int    $depth   Tiefe.
+	 */
+	public static function expand( string $content, int $depth = 0 ): string {
+		return (string) preg_replace_callback(
+			'#<!-- wp:pattern (\{[^}]*\}) /-->#',
+			static function ( array $m ) use ( $depth ): string {
+				$attrs = json_decode( $m[1], true );
+				$slug  = is_array( $attrs ) && isset( $attrs['slug'] ) ? (string) $attrs['slug'] : '';
+				return '' === $slug ? '' : self::content( $slug, $depth + 1 );
+			},
+			$content
+		);
+	}
+
+	/**
+	 * Daten für den Editor (inline, ohne zusätzliche Anfrage).
+	 *
+	 * @return array{categories: list<array{slug: string, label: string}>, items: list<array<string,mixed>>, canManageModules: bool, modulesUrl: string}
+	 */
+	public static function editor_data(): array {
+		$cats = array();
+		foreach ( self::categories() as $slug => $label ) {
+			$cats[] = array(
+				'slug'  => $slug,
+				'label' => $label,
+			);
+		}
+		return array(
+			'categories'       => $cats,
+			'items'            => self::items(),
+			'canManageModules' => current_user_can( 'manage_options' ),
+			'modulesUrl'       => admin_url( 'admin.php?page=vereinswerk#/verwalten/module' ),
+		);
+	}
+}

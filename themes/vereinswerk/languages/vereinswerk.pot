@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:50:36+00:00\n"
+"POT-Creation-Date: 2026-11-28T12:45:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -20,8 +20,8 @@ msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:117
-#: src/admin/app.js:122
+#: src/admin/app.js:128
+#: src/admin/app.js:133
 msgid "Publish"
 msgstr ""
 
@@ -30,7 +30,7 @@ msgid "Save draft"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:244
+#: src/admin/app.js:255
 #: src/admin/screens/colors-fonts.js:526
 #: src/admin/screens/designs.js:275
 msgid "Preview"
@@ -57,6 +57,7 @@ msgid "Change"
 msgstr ""
 
 #: packages/admin-ui/src/components/confirm-dialog.js:27
+#: src/admin/screens/quick-start.js:75
 #: src/common/confirm-dialog.js:30
 msgid "Cancel"
 msgstr ""
@@ -192,8 +193,8 @@ msgstr[1] ""
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/app.js:67
-#: src/admin/app.js:268
+#: src/admin/app.js:78
+#: src/admin/app.js:279
 msgid "Vereinswerk"
 msgstr ""
 
@@ -253,13 +254,13 @@ msgid "Empty: everybody chooses for themselves. Otherwise the mode is fixed for 
 msgstr ""
 
 #: inc/Admin/AdminShell.php:63
-#: src/admin/screens/cockpit.js:175
+#: src/admin/screens/cockpit.js:208
 #: src/admin/screens/index-entries.js:11
 msgid "Overview"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:67
-#: src/admin/screens/cockpit.js:148
+#: src/admin/screens/cockpit.js:181
 #: src/admin/screens/hubs.js:60
 #: src/admin/screens/index-entries.js:14
 msgid "Manage content"
@@ -267,7 +268,7 @@ msgstr ""
 
 #: inc/Admin/AdminShell.php:71
 #: src/admin/screens/boxes.js:171
-#: src/admin/screens/cockpit.js:155
+#: src/admin/screens/cockpit.js:188
 #: src/admin/screens/colors-fonts.js:342
 #: src/admin/screens/designs.js:193
 #: src/admin/screens/footer-settings.js:55
@@ -285,7 +286,7 @@ msgstr ""
 
 #: inc/Admin/AdminShell.php:75
 #: src/admin/screens/admin-settings.js:30
-#: src/admin/screens/cockpit.js:165
+#: src/admin/screens/cockpit.js:198
 #: src/admin/screens/hubs.js:201
 #: src/admin/screens/index-entries.js:50
 #: src/admin/screens/index-entries.js:160
@@ -310,159 +311,302 @@ msgstr ""
 msgid "The Vereinswerk administration needs JavaScript."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:161
-msgid "(no title)"
+#: inc/Admin/Assistant.php:72
+msgid "Vereinswerk is active. A short assistant helps you set up your website step by step – you can skip it at any time."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:253
-msgid "Legal notice (imprint)"
+#: inc/Admin/Assistant.php:74
+#: src/admin/screens/cockpit.js:115
+msgid "Start setup"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:254
-msgid "Your website has a published legal notice page."
+#: inc/Admin/Assistant.php:220
+#: patterns/banner-bild.php:29
+#: patterns/text-einleitung.php:19
+msgid "About us"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:254
-msgid "Websites of clubs in Germany usually need a legal notice. Create a page called “Impressum”."
+#: inc/Admin/Assistant.php:225
+#: patterns/hidden-home-title.php:16
+msgid "News"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:256
-msgid "Create page"
+#: inc/Admin/Assistant.php:230
+#: patterns/karten-zwei.php:44
+msgid "Donate"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:275
+#: inc/Admin/Assistant.php:235
+#: inc/Admin/Assistant.php:809
+#: patterns/footer-2sp.php:26
+#: patterns/footer-3sp.php:26
+#: patterns/footer-4sp.php:26
+#: patterns/footer-umfangreich.php:27
+#: src/admin/screens/assistant.js:29
+#: src/admin/screens/organization.js:26
+msgid "Contact"
+msgstr ""
+
+#: inc/Admin/Assistant.php:240
+msgid "Legal notice"
+msgstr ""
+
+#: inc/Admin/Assistant.php:245
+#: inc/Admin/Cockpit.php:276
 #: inc/kernel/Organization/Organization.php:237
 msgid "Privacy policy"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:276
+#: inc/Admin/Assistant.php:444
+msgid "The previous design was backed up. You can restore it under “Manage website › Tools”."
+msgstr ""
+
+#: inc/Admin/Assistant.php:456
+msgid "The website title was updated."
+msgstr ""
+
+#: inc/Admin/Assistant.php:462
+msgid "The logo was set. The previous logo remains in the media library."
+msgstr ""
+
+#. translators: %d: number of pages.
+#: inc/Admin/Assistant.php:491
+#, php-format
+msgid "%d page was created as a draft."
+msgid_plural "%d pages were created as drafts."
+msgstr[0] ""
+msgstr[1] ""
+
+#: inc/Admin/Assistant.php:510
+#: inc/Admin/QuickStart.php:74
+msgid "Home"
+msgstr ""
+
+#: inc/Admin/Assistant.php:515
+msgid "A new home page was created as a draft. As soon as you publish it, it becomes the home page of your website."
+msgstr ""
+
+#: inc/Admin/Assistant.php:590
+msgid "The club data were added to the existing draft, because someone had already started changes there. Publish them under “Manage website › Club data”."
+msgstr ""
+
+#: inc/Admin/Assistant.php:594
+msgid "The club data could not be saved. Please enter them under “Manage website › Club data”."
+msgstr ""
+
+#: inc/Admin/Assistant.php:596
+msgid "Name, description and contact details were saved in the club data."
+msgstr ""
+
+#: inc/Admin/Assistant.php:616
+msgid "The design was not changed, because there is an unpublished design draft. Publish or discard it under “Design the website › Colours and fonts” first."
+msgstr ""
+
+#. translators: %s: design name.
+#: inc/Admin/Assistant.php:629
+#, php-format
+msgid "The design “%s” is now active. You can switch back at any time under “Design the website › Designs”."
+msgstr ""
+
+#: inc/Admin/Assistant.php:661
+msgid "Colours and fonts were applied. Earlier versions are available under “Design the website › Colours and fonts”."
+msgstr ""
+
+#: inc/Admin/Assistant.php:707
+msgid "The new pages were added to your menu. They appear there as soon as they are published."
+msgstr ""
+
+#: inc/Admin/Assistant.php:713
+#: inc/Admin/QuickStart.php:187
+#: src/admin/screens/navigation.js:194
+msgid "Main menu"
+msgstr ""
+
+#: inc/Admin/Assistant.php:717
+msgid "A menu was created. Pages appear in it as soon as they are published."
+msgstr ""
+
+#: inc/Admin/Assistant.php:794
+msgid "Introduce your club here: who you are, what you do and who you are there for."
+msgstr ""
+
+#: inc/Admin/Assistant.php:796
+msgid "Here you will find news from our club."
+msgstr ""
+
+#: inc/Admin/Assistant.php:801
+msgid "Explain here how people can support your club."
+msgstr ""
+
+#: inc/Admin/Assistant.php:803
+msgid "We look forward to hearing from you."
+msgstr ""
+
+#: inc/Admin/Assistant.php:805
+msgid "Please check these details carefully and add what is missing. This template is not legal advice."
+msgstr ""
+
+#: inc/Admin/Assistant.php:806
+msgid "Information according to § 5 DDG"
+msgstr ""
+
+#: inc/Admin/Assistant.php:807
+msgid "Represented by: [names of the board members entitled to represent the club]"
+msgstr ""
+
+#: inc/Admin/Assistant.php:808
+msgid "Register of associations: [district court and register number]"
+msgstr ""
+
+#: inc/Admin/Cockpit.php:162
+msgid "(no title)"
+msgstr ""
+
+#: inc/Admin/Cockpit.php:254
+msgid "Legal notice (imprint)"
+msgstr ""
+
+#: inc/Admin/Cockpit.php:255
+msgid "Your website has a published legal notice page."
+msgstr ""
+
+#: inc/Admin/Cockpit.php:255
+msgid "Websites of clubs in Germany usually need a legal notice. Create a page called “Impressum”."
+msgstr ""
+
+#: inc/Admin/Cockpit.php:257
+msgid "Create page"
+msgstr ""
+
+#: inc/Admin/Cockpit.php:277
 msgid "A privacy policy page is published."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:276
+#: inc/Admin/Cockpit.php:277
 msgid "Choose or publish the page with your privacy policy. WordPress links to it in forms and comments."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:278
+#: inc/Admin/Cockpit.php:279
 msgid "Open privacy settings"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:295
+#: inc/Admin/Cockpit.php:296
+#: src/admin/screens/assistant.js:26
 #: src/admin/screens/header-settings.js:222
 msgid "Logo"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:296
+#: inc/Admin/Cockpit.php:297
 msgid "Your logo is shown in the header."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:296
+#: inc/Admin/Cockpit.php:297
 msgid "Add your club’s logo. Until then, the name of the club is shown in the header."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:298
+#: inc/Admin/Cockpit.php:299
 msgid "Add logo"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:320
+#: inc/Admin/Cockpit.php:321
 msgid "Contact details"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:321
+#: inc/Admin/Cockpit.php:322
 msgid "Visitors can see how to reach you."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:321
+#: inc/Admin/Cockpit.php:322
 msgid "Enter an email address or phone number so visitors can reach you."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:323
+#: inc/Admin/Cockpit.php:324
 msgid "Enter contact details"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:340
+#: inc/Admin/Cockpit.php:341
 msgid "Image descriptions"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:342
+#: inc/Admin/Cockpit.php:343
 msgid "All images have a description for people who cannot see them."
 msgstr ""
 
 #. translators: %d: number of images.
-#: inc/Admin/Cockpit.php:344
+#: inc/Admin/Cockpit.php:345
 #, php-format
 msgid "%d image has no description yet. Descriptions help people who cannot see the image."
 msgid_plural "%d images have no description yet. Descriptions help people who cannot see the images."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Admin/Cockpit.php:346
+#: inc/Admin/Cockpit.php:347
 msgid "Show images"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:367
+#: inc/Admin/Cockpit.php:368
 msgid "Readability of colours"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:369
+#: inc/Admin/Cockpit.php:370
 msgid "All colours of the design are easy to read."
 msgstr ""
 
 #. translators: %s: name of the design option, e.g. "Original colour".
-#: inc/Admin/Cockpit.php:371
+#: inc/Admin/Cockpit.php:372
 #, php-format
 msgid "The option “%s” is switched on. Some text on it is harder to read."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:373
+#: inc/Admin/Cockpit.php:374
 msgid "Check design"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:391
+#: inc/Admin/Cockpit.php:392
 msgid "PHP version"
 msgstr ""
 
 #. translators: %s: PHP version.
-#: inc/Admin/Cockpit.php:394
+#: inc/Admin/Cockpit.php:395
 #, php-format
 msgid "Your server uses PHP %s."
 msgstr ""
 
 #. translators: 1: installed PHP version, 2: recommended version.
-#: inc/Admin/Cockpit.php:396
+#: inc/Admin/Cockpit.php:397
 #, php-format
 msgid "Your server uses PHP %1$s. PHP %2$s or newer is recommended; your hosting provider can usually change this in the customer area."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:421
+#: inc/Admin/Cockpit.php:422
 msgid "Sending emails"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:422
+#: inc/Admin/Cockpit.php:423
 msgid "Emails are sent through a configured mail service."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:422
+#: inc/Admin/Cockpit.php:423
 msgid "No mail service (SMTP) is set up. Messages from contact forms may end up in spam. An SMTP plugin helps."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:424
+#: inc/Admin/Cockpit.php:425
 msgid "Find SMTP plugins"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:442
+#: inc/Admin/Cockpit.php:443
 msgid "Visible to search engines"
 msgstr ""
 
-#: inc/Admin/Cockpit.php:443
+#: inc/Admin/Cockpit.php:444
 msgid "Search engines may show your website."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:443
+#: inc/Admin/Cockpit.php:444
 msgid "Search engines are asked not to show your website. Switch this off when the website is ready."
 msgstr ""
 
-#: inc/Admin/Cockpit.php:445
+#: inc/Admin/Cockpit.php:446
 msgid "Open reading settings"
 msgstr ""
 
@@ -472,6 +616,19 @@ msgstr ""
 
 #: inc/Admin/MediaFilter.php:103
 msgid "Show all images"
+msgstr ""
+
+#: inc/Admin/QuickStart.php:72
+msgid "Please choose a layout."
+msgstr ""
+
+#: inc/Admin/QuickStart.php:92
+#: inc/Admin/QuickStart.php:115
+msgid "Please enter a title."
+msgstr ""
+
+#: inc/Admin/QuickStart.php:148
+msgid "Please choose at least one page."
 msgstr ""
 
 #: inc/Design/BlockStyles.php:39
@@ -551,7 +708,7 @@ msgid "Forms and module settings"
 msgstr ""
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:141
+#: src/admin/app.js:152
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:137
 #: src/admin/screens/index-entries.js:28
@@ -700,6 +857,8 @@ msgid "Vereinswerk: header and footer"
 msgstr ""
 
 #: inc/Design/Layout.php:421
+#: patterns/banner-bild.php:33
+#: patterns/karten-zwei.php:53
 msgid "Donate now"
 msgstr ""
 
@@ -976,6 +1135,106 @@ msgstr ""
 msgid "The original colours of the design"
 msgstr ""
 
+#: inc/Editor/pattern-meta.php:12
+msgid "Greet visitors on the home page and lead them to the most important pages."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:13
+msgid "A warm start into the home page with a soft transition to the next section."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:14
+msgid "Introduce a page or a topic when no suitable photo is available."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:15
+msgid "Present a place, a project or a story."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:16
+msgid "Alternate with “Image and text” so that longer pages stay lively."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:17
+msgid "For longer texts such as “About us” or the history of the club."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:18
+msgid "Show offers, projects or areas side by side as equals."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:19
+msgid "Short pieces of information in three boxes, for example opening hours, contact persons or downloads."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:20
+msgid "Compare two options, for example membership and donation."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:21
+msgid "Members, volunteers or donations at a glance."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:22
+msgid "Show results, for example of a project or a fundraising campaign."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:23
+msgid "Let members, guests or partners have their say."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:24
+msgid "Important announcements such as closing times, changes or good news."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:25
+msgid "Invite visitors to donate, take part or get in touch."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:26
+msgid "Ask for donations. The bank details are taken from “Manage website › Club data” and update automatically."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:27
+msgid "A clear home page for most clubs."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:28
+msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:29
+msgid "For clubs with a lot to tell and photos to show."
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:53
+msgid "Home pages"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:54
+msgid "Banners"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:55
+msgid "Text and image"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:56
+msgid "Cards"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:57
+msgid "Numbers"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:58
+msgid "Quotes and notices"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:59
+msgid "Calls to action"
+msgstr ""
+
 #. translators: 1: installed WordPress version, 2: required version.
 #: inc/kernel/Compat/Requirements.php:39
 #, php-format
@@ -990,7 +1249,7 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:43
 #: inc/kernel/Organization/Organization.php:178
-#: src/admin/app.js:154
+#: src/admin/app.js:165
 #: src/admin/screens/hubs.js:212
 #: src/admin/screens/index-entries.js:55
 #: src/admin/screens/index-entries.js:159
@@ -1127,6 +1386,146 @@ msgstr ""
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr ""
 
+#: patterns/aufruf-spenden.php
+msgctxt "Pattern title"
+msgid "Donation call with bank details"
+msgstr ""
+
+#: patterns/aufruf-spenden.php
+msgctxt "Pattern description"
+msgid "Donation call with the bank details from the club data."
+msgstr ""
+
+#: patterns/aufruf-spenden.php:23
+msgid "Your donation helps"
+msgstr ""
+
+#: patterns/aufruf-spenden.php:27
+msgid "With your donation you make our offers possible. Every amount counts – thank you very much!"
+msgstr ""
+
+#: patterns/aufruf-spenden.php:34
+msgid "Donation account"
+msgstr ""
+
+#: patterns/aufruf.php
+msgctxt "Pattern title"
+msgid "Call to take part"
+msgstr ""
+
+#: patterns/aufruf.php
+msgctxt "Pattern description"
+msgid "Heading, short text and a button on an accent-coloured background."
+msgstr ""
+
+#: patterns/aufruf.php:19
+msgid "Become part of our community"
+msgstr ""
+
+#: patterns/aufruf.php:23
+msgid "Whether as a member, as a volunteer or with a donation: every kind of support makes a difference."
+msgstr ""
+
+#: patterns/aufruf.php:28
+msgid "Support us now"
+msgstr ""
+
+#: patterns/banner-bild.php
+msgctxt "Pattern title"
+msgid "Banner with image"
+msgstr ""
+
+#: patterns/banner-bild.php
+msgctxt "Pattern description"
+msgid "Large image with a clear message and two buttons. For the top of the home page."
+msgstr ""
+
+#: patterns/banner-bild.php:20
+msgid "Together <strong>in the middle</strong> of life"
+msgstr ""
+
+#: patterns/banner-bild.php:24
+msgid "Our club brings people together – describe here in one or two sentences what you do and who you are there for."
+msgstr ""
+
+#: patterns/banner-schlicht.php
+msgctxt "Pattern title"
+msgid "Introduction without image"
+msgstr ""
+
+#: patterns/banner-schlicht.php
+msgctxt "Pattern description"
+msgid "Heading, short text and buttons on a calm background. Works on every page."
+msgstr ""
+
+#: patterns/banner-schlicht.php:19
+msgid "What we stand for"
+msgstr ""
+
+#: patterns/banner-schlicht.php:23
+msgid "Describe in a few sentences what this page is about. Short sentences and familiar words are easy for everyone to read."
+msgstr ""
+
+#: patterns/banner-schlicht.php:28
+msgid "Contact us"
+msgstr ""
+
+#: patterns/banner-schlicht.php:32
+msgid "Learn more"
+msgstr ""
+
+#: patterns/banner-welle.php
+msgctxt "Pattern title"
+msgid "Banner with wave"
+msgstr ""
+
+#: patterns/banner-welle.php
+msgctxt "Pattern description"
+msgid "Image banner with a wave at the bottom edge. Matches the Tradition design particularly well."
+msgstr ""
+
+#: patterns/banner-welle.php:20
+msgid "Welcome to our club"
+msgstr ""
+
+#: patterns/banner-welle.php:24
+msgid "Here you can find out who we are, what we do and how you can take part."
+msgstr ""
+
+#: patterns/banner-welle.php:29
+msgid "Get to know us"
+msgstr ""
+
+#: patterns/bild-text.php
+msgctxt "Pattern title"
+msgid "Text and image"
+msgstr ""
+
+#: patterns/bild-text.php
+msgctxt "Pattern description"
+msgid "Text on the left, image on the right – the mirror image of “Image and text”."
+msgstr ""
+
+#: patterns/bild-text.php:21
+msgid "Our story"
+msgstr ""
+
+#: patterns/bild-text.php:25
+msgid "Tell how your club came into being, who founded it and what has happened since. A personal story creates trust."
+msgstr ""
+
+#: patterns/bild-text.php:30
+msgid "Read more"
+msgstr ""
+
+#: patterns/bild-text.php:37
+#: patterns/karten-bild.php:30
+#: patterns/karten-bild.php:52
+#: patterns/karten-bild.php:74
+#: patterns/text-bild.php:21
+msgid "Placeholder image: replace with your own photo"
+msgstr ""
+
 #: patterns/footer-1sp.php
 msgctxt "Pattern title"
 msgid "Footer: one column, centred"
@@ -1137,14 +1536,6 @@ msgctxt "Pattern title"
 msgid "Footer: two columns"
 msgstr ""
 
-#: patterns/footer-2sp.php:26
-#: patterns/footer-3sp.php:26
-#: patterns/footer-4sp.php:26
-#: patterns/footer-umfangreich.php:27
-#: src/admin/screens/organization.js:26
-msgid "Contact"
-msgstr ""
-
 #: patterns/footer-3sp.php
 msgctxt "Pattern title"
 msgid "Footer: three columns"
@@ -1153,6 +1544,7 @@ msgstr ""
 #: patterns/footer-3sp.php:35
 #: patterns/footer-4sp.php:35
 #: patterns/footer-umfangreich.php:36
+#: src/admin/screens/assistant.js:31
 #: src/admin/screens/hubs.js:161
 #: src/admin/screens/index-entries.js:40
 #: src/admin/screens/index-entries.js:136
@@ -1253,10 +1645,6 @@ msgctxt "Pattern title"
 msgid "Posts page title"
 msgstr ""
 
-#: patterns/hidden-home-title.php:16
-msgid "News"
-msgstr ""
-
 #: patterns/hidden-no-results.php
 msgctxt "Pattern title"
 msgid "No results"
@@ -1271,30 +1659,339 @@ msgctxt "Pattern title"
 msgid "Search form"
 msgstr ""
 
-#: src/admin/app.js:93
+#: patterns/hinweise.php
+msgctxt "Pattern title"
+msgid "Notices"
+msgstr ""
+
+#: patterns/hinweise.php
+msgctxt "Pattern description"
+msgid "Three notice boxes: information, warning and success."
+msgstr ""
+
+#: patterns/hinweise.php:20
+msgid "<strong>Note:</strong> The office is closed between Christmas and New Year."
+msgstr ""
+
+#: patterns/hinweise.php:26
+msgid "<strong>Attention:</strong> Due to construction work, the side entrance is closed until the end of March."
+msgstr ""
+
+#: patterns/hinweise.php:32
+msgid "<strong>Done:</strong> Thanks to many donations, our new project is fully funded. Thank you!"
+msgstr ""
+
+#: patterns/karten-bild.php
+msgctxt "Pattern title"
+msgid "Three cards with image"
+msgstr ""
+
+#: patterns/karten-bild.php
+msgctxt "Pattern description"
+msgid "Three cards side by side, each with image, heading, text and link."
+msgstr ""
+
+#: patterns/karten-bild.php:19
+msgid "What we do <strong>together</strong>"
+msgstr ""
+
+#: patterns/karten-bild.php:23
+msgid "Three focal points shape our work. All offers are open to members, relatives and neighbours."
+msgstr ""
+
+#: patterns/karten-bild.php:34
+msgid "Living"
+msgstr ""
+
+#: patterns/karten-bild.php:38
+msgid "Describe your first offer in one or two sentences."
+msgstr ""
+
+#: patterns/karten-bild.php:43
+msgid "More about living"
+msgstr ""
+
+#: patterns/karten-bild.php:56
+msgid "Leisure"
+msgstr ""
+
+#: patterns/karten-bild.php:60
+msgid "Describe your second offer in one or two sentences."
+msgstr ""
+
+#: patterns/karten-bild.php:65
+msgid "To the offers"
+msgstr ""
+
+#: patterns/karten-bild.php:78
+msgid "Festivals"
+msgstr ""
+
+#: patterns/karten-bild.php:82
+msgid "Describe your third offer in one or two sentences."
+msgstr ""
+
+#: patterns/karten-bild.php:87
+msgid "See dates"
+msgstr ""
+
+#: patterns/karten-text.php
+msgctxt "Pattern title"
+msgid "Three cards without image"
+msgstr ""
+
+#: patterns/karten-text.php
+msgctxt "Pattern description"
+msgid "Three cards with heading and text, without images."
+msgstr ""
+
+#: patterns/karten-text.php:19
+msgid "Good to know"
+msgstr ""
+
+#: patterns/karten-text.php:26
+msgid "Opening hours"
+msgstr ""
+
+#: patterns/karten-text.php:30
+msgid "Monday to Friday from 9 am to 1 pm and by appointment."
+msgstr ""
+
+#: patterns/karten-text.php:38
+msgid "Contact persons"
+msgstr ""
+
+#: patterns/karten-text.php:42
+msgid "Name the people visitors can turn to with questions."
+msgstr ""
+
+#: patterns/karten-text.php:50
+msgid "Downloads"
+msgstr ""
+
+#: patterns/karten-text.php:54
+msgid "Membership application, statutes and flyer to download."
+msgstr ""
+
+#: patterns/karten-text.php:59
+msgid "To the downloads"
+msgstr ""
+
+#: patterns/karten-zwei.php
+msgctxt "Pattern title"
+msgid "Two cards with outline"
+msgstr ""
+
+#: patterns/karten-zwei.php
+msgctxt "Pattern description"
+msgid "Two outlined cards side by side, each with a button."
+msgstr ""
+
+#: patterns/karten-zwei.php:19
+msgid "How you can help"
+msgstr ""
+
+#: patterns/karten-zwei.php:26
+#: patterns/zahlen-dunkel.php:56
+msgid "Become a member"
+msgstr ""
+
+#: patterns/karten-zwei.php:30
+msgid "As a member you support the club permanently and have a say in decisions."
+msgstr ""
+
+#: patterns/karten-zwei.php:35
+msgid "Membership application"
+msgstr ""
+
+#: patterns/karten-zwei.php:48
+msgid "Every donation helps – once or regularly. You will receive a donation receipt."
+msgstr ""
+
+#: patterns/startseite-ausfuehrlich.php
+msgctxt "Pattern title"
+msgid "Home page: detailed"
+msgstr ""
+
+#: patterns/startseite-ausfuehrlich.php
+msgctxt "Pattern description"
+msgid "Banner with wave, image and text, key figures, cards, quote and donation call."
+msgstr ""
+
+#: patterns/startseite-klassisch.php
+msgctxt "Pattern title"
+msgid "Home page: classic"
+msgstr ""
+
+#: patterns/startseite-klassisch.php
+msgctxt "Pattern description"
+msgid "Banner with image, three cards, image and text, call to take part."
+msgstr ""
+
+#: patterns/startseite-kompakt.php
+msgctxt "Pattern title"
+msgid "Home page: compact"
+msgstr ""
+
+#: patterns/startseite-kompakt.php
+msgctxt "Pattern description"
+msgid "Introduction without image, three cards without image, key figures, call to take part."
+msgstr ""
+
+#: patterns/text-bild.php
+msgctxt "Pattern title"
+msgid "Image and text"
+msgstr ""
+
+#: patterns/text-bild.php
+msgctxt "Pattern description"
+msgid "Image on the left, text with list and button on the right."
+msgstr ""
+
+#: patterns/text-bild.php:27
+msgid "One house, many possibilities"
+msgstr ""
+
+#: patterns/text-bild.php:31
+msgid "Our house is in the middle of town. Groups meet here, people cook, laugh and celebrate together. The rooms are accessible and can also be used by other initiatives."
+msgstr ""
+
+#: patterns/text-bild.php:36
+msgid "Community room for up to 40 people"
+msgstr ""
+
+#: patterns/text-bild.php:40
+msgid "Quiet room for relaxing"
+msgstr ""
+
+#: patterns/text-bild.php:44
+msgid "Garden with raised beds"
+msgstr ""
+
+#: patterns/text-bild.php:50
+msgid "Visit the house"
+msgstr ""
+
+#: patterns/text-einleitung.php
+msgctxt "Pattern title"
+msgid "Introduction text in two columns"
+msgstr ""
+
+#: patterns/text-einleitung.php
+msgctxt "Pattern description"
+msgid "Large lead text followed by body text in two columns."
+msgstr ""
+
+#: patterns/text-einleitung.php:23
+msgid "A short, larger lead sentence says in one breath what the most important thing is."
+msgstr ""
+
+#: patterns/text-einleitung.php:27
+msgid "Here there is room for more detail: what your club offers, how it is organised and who is involved. The text is automatically split into two columns on large screens and shown in one column on smartphones."
+msgstr ""
+
+#: patterns/zahlen-dunkel.php
+msgctxt "Pattern title"
+msgid "Key figures on a dark background"
+msgstr ""
+
+#: patterns/zahlen-dunkel.php
+msgctxt "Pattern description"
+msgid "Three large numbers with labels and two buttons on a dark background."
+msgstr ""
+
+#: patterns/zahlen-dunkel.php:19
+msgid "Our club in numbers"
+msgstr ""
+
+#: patterns/zahlen-dunkel.php:29
+msgid "members"
+msgstr ""
+
+#: patterns/zahlen-dunkel.php:39
+msgid "volunteers"
+msgstr ""
+
+#: patterns/zahlen-dunkel.php:49
+msgid "founded"
+msgstr ""
+
+#: patterns/zahlen-dunkel.php:60
+msgid "Read our statutes"
+msgstr ""
+
+#: patterns/zahlen-hell.php
+msgctxt "Pattern title"
+msgid "Four key figures"
+msgstr ""
+
+#: patterns/zahlen-hell.php
+msgctxt "Pattern description"
+msgid "Four numbers with labels on a light background."
+msgstr ""
+
+#: patterns/zahlen-hell.php:19
+msgid "What we have achieved"
+msgstr ""
+
+#: patterns/zahlen-hell.php:29
+msgid "projects"
+msgstr ""
+
+#: patterns/zahlen-hell.php:39
+msgid "donations"
+msgstr ""
+
+#: patterns/zahlen-hell.php:49
+msgid "events a year"
+msgstr ""
+
+#: patterns/zahlen-hell.php:59
+msgid "locations"
+msgstr ""
+
+#: patterns/zitat.php
+msgctxt "Pattern title"
+msgid "Quote"
+msgstr ""
+
+#: patterns/zitat.php
+msgctxt "Pattern description"
+msgid "A quote with the name of the person who said it."
+msgstr ""
+
+#: patterns/zitat.php:20
+msgid "“I can be myself here. And on Thursdays I cook for everyone.”"
+msgstr ""
+
+#: patterns/zitat.php:21
+msgid "Member of the club"
+msgstr ""
+
+#: src/admin/app.js:104
 #: src/admin/hooks/use-designs.js:214
 #: src/admin/hooks/use-section.js:149
 msgid "Published. The changes are now visible on your website."
 msgstr ""
 
-#: src/admin/app.js:121
+#: src/admin/app.js:132
 msgid "Publish all changes?"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:129
+#: src/admin/app.js:140
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/app.js:146
+#: src/admin/app.js:157
 #: src/admin/screens/tools.js:25
 msgid "Header, footer and boxes"
 msgstr ""
 
-#: src/admin/app.js:158
+#: src/admin/app.js:169
 #: src/admin/screens/hubs.js:223
 #: src/admin/screens/index-entries.js:59
 #: src/admin/screens/modules.js:41
@@ -1302,7 +1999,7 @@ msgstr ""
 msgid "Modules"
 msgstr ""
 
-#: src/admin/app.js:161
+#: src/admin/app.js:172
 #: src/admin/screens/admin-settings.js:31
 #: src/admin/screens/hubs.js:234
 #: src/admin/screens/index-entries.js:64
@@ -1310,11 +2007,12 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: src/admin/app.js:165
+#: src/admin/app.js:176
 msgid "Earlier versions remain available under “Tools”."
 msgstr ""
 
-#: src/admin/app.js:185
+#: src/admin/app.js:196
+#: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:166
 #: src/admin/screens/header-settings.js:246
 #: src/admin/screens/help.js:16
@@ -1325,57 +2023,58 @@ msgid "Design"
 msgstr ""
 
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:199
+#: src/admin/app.js:210
 #, js-format
 msgid "Draft: %d"
 msgstr ""
 
-#: src/admin/app.js:202
+#: src/admin/app.js:213
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr ""
 
-#: src/admin/app.js:211
+#: src/admin/app.js:222
 msgid "Expert mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:215
+#: src/admin/app.js:226
 msgid "Beginner mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:222
+#: src/admin/app.js:233
 msgid "Operating mode"
 msgstr ""
 
-#: src/admin/app.js:226
+#: src/admin/app.js:237
 msgid "Beginner"
 msgstr ""
 
-#: src/admin/app.js:230
+#: src/admin/app.js:241
 msgid "Expert"
 msgstr ""
 
-#: src/admin/app.js:254
+#: src/admin/app.js:265
+#: src/admin/screens/assistant.js:140
 msgid "View website"
 msgstr ""
 
-#: src/admin/app.js:391
+#: src/admin/app.js:418
 msgid "Skip to content"
 msgstr ""
 
-#: src/admin/app.js:406
+#: src/admin/app.js:433
 msgid "Leave without saving?"
 msgstr ""
 
-#: src/admin/app.js:407
+#: src/admin/app.js:434
 msgid "Leave page"
 msgstr ""
 
-#: src/admin/app.js:408
+#: src/admin/app.js:435
 msgid "Stay here"
 msgstr ""
 
-#: src/admin/app.js:414
+#: src/admin/app.js:441
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr ""
 
@@ -1531,7 +2230,7 @@ msgid "Done: “%s” is active. Your content, menus and images were not changed
 msgstr ""
 
 #: src/admin/hooks/use-designs.js:91
-#: src/admin/screens/cockpit.js:131
+#: src/admin/screens/cockpit.js:164
 #: src/admin/screens/header-settings.js:79
 #: src/admin/screens/navigation.js:101
 #: src/admin/screens/navigation.js:140
@@ -1600,6 +2299,341 @@ msgstr ""
 
 #: src/admin/screens/admin-settings.js:51
 msgid "Set the choice back to “Everybody chooses”. Values are never deleted by a mode."
+msgstr ""
+
+#: src/admin/screens/assistant.js:25
+msgid "Your club"
+msgstr ""
+
+#: src/admin/screens/assistant.js:28
+msgid "Colours and font"
+msgstr ""
+
+#: src/admin/screens/assistant.js:30
+#: src/admin/screens/hubs.js:71
+#: src/admin/screens/quick-start.js:508
+msgid "Pages"
+msgstr ""
+
+#: src/admin/screens/assistant.js:32
+msgid "Home page"
+msgstr ""
+
+#: src/admin/screens/assistant.js:33
+msgid "Summary"
+msgstr ""
+
+#: src/admin/screens/assistant.js:100
+msgid "Done! Your website is set up."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/assistant.js:113
+#, js-format
+msgid "Edit “%s”"
+msgstr ""
+
+#: src/admin/screens/assistant.js:128
+msgid "New pages are drafts. Check them, replace the placeholder texts and images, and then publish them."
+msgstr ""
+
+#: src/admin/screens/assistant.js:143
+msgid "Go to overview"
+msgstr ""
+
+#: src/admin/screens/assistant.js:242
+msgid "Saved. You can continue the setup at any time from the overview."
+msgstr ""
+
+#: src/admin/screens/assistant.js:274
+msgid "Name of your club"
+msgstr ""
+
+#: src/admin/screens/assistant.js:280
+msgid "What does your club do? (one or two sentences)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:284
+msgid "Appears on the website and in search engines. You can change it later."
+msgstr ""
+
+#: src/admin/screens/assistant.js:293
+msgid "Also use the name as the title of the website"
+msgstr ""
+
+#. translators: %s: current website title.
+#: src/admin/screens/assistant.js:299
+#, js-format
+msgid "Current title: %s"
+msgstr ""
+
+#: src/admin/screens/assistant.js:307
+msgid "Someone has already started changing the club data. Your entries will be added to that draft and not published automatically."
+msgstr ""
+
+#: src/admin/screens/assistant.js:318
+#: src/admin/screens/header-settings.js:99
+msgid "Choose logo"
+msgstr ""
+
+#: src/admin/screens/assistant.js:323
+msgid "Selected logo"
+msgstr ""
+
+#: src/admin/screens/assistant.js:329
+msgid "No logo yet? Skip this step – the name of your club will then be shown in text."
+msgstr ""
+
+#: src/admin/screens/assistant.js:339
+msgid "Which design do you like?"
+msgstr ""
+
+#: src/admin/screens/assistant.js:355
+msgid "Current"
+msgstr ""
+
+#: src/admin/screens/assistant.js:357
+#: src/admin/screens/designs.js:240
+#: src/admin/screens/footer-settings.js:112
+msgid "Recommended"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/assistant.js:371
+#, js-format
+msgid "Preview “%s”"
+msgstr ""
+
+#: src/admin/screens/assistant.js:379
+msgid "There is an unpublished design draft. The design and colours will only be changed after it has been published or discarded."
+msgstr ""
+
+#: src/admin/screens/assistant.js:390
+#: src/admin/screens/colors-fonts.js:376
+msgid "Colours"
+msgstr ""
+
+#: src/admin/screens/assistant.js:401
+msgid "Matches the design"
+msgstr ""
+
+#: src/admin/screens/assistant.js:416
+msgid "Font"
+msgstr ""
+
+#: src/admin/screens/assistant.js:431
+#: src/admin/screens/colors-fonts.js:126
+#: src/admin/screens/colors-fonts.js:498
+msgid "Together"
+msgstr ""
+
+#: src/admin/screens/assistant.js:450
+msgid "Street and house number"
+msgstr ""
+
+#: src/admin/screens/assistant.js:454
+msgid "Postcode"
+msgstr ""
+
+#: src/admin/screens/assistant.js:455
+msgid "Town"
+msgstr ""
+
+#: src/admin/screens/assistant.js:456
+msgid "Email address for enquiries"
+msgstr ""
+
+#: src/admin/screens/assistant.js:460
+msgid "Phone (optional)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:465
+msgid "Preferably a general address, not a private one."
+msgstr ""
+
+#: src/admin/screens/assistant.js:484
+msgid "Which pages should we create?"
+msgstr ""
+
+#: src/admin/screens/assistant.js:487
+msgid "New pages are created as drafts. Existing pages are never changed."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/assistant.js:498
+#, js-format
+msgid "“%s” already exists."
+msgstr ""
+
+#: src/admin/screens/assistant.js:512
+msgid "Use the existing page (recommended)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:527
+msgid "Also create a new page as a draft"
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/assistant.js:541
+#, js-format
+msgid "%s (required)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:561
+msgid "Fill new pages with sample texts"
+msgstr ""
+
+#: src/admin/screens/assistant.js:565
+msgid "Sample texts and placeholder images show what a page could look like. You replace them later."
+msgstr ""
+
+#. translators: 1: menu name, 2: number of entries.
+#: src/admin/screens/assistant.js:581
+#, js-format
+msgid "Your menu “%1$s” has %2$d entry."
+msgid_plural "Your menu “%1$s” has %2$d entries."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/screens/assistant.js:597
+msgid "Add the new pages to the menu (recommended)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:608
+msgid "Leave the menu unchanged"
+msgstr ""
+
+#: src/admin/screens/assistant.js:613
+msgid "We create a menu with these pages. You can change the order later under “Navigation”."
+msgstr ""
+
+#: src/admin/screens/assistant.js:633
+msgid "Pages appear in the menu as soon as they are published. Legal notice and privacy policy are linked in the footer."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/assistant.js:647
+#, js-format
+msgid "Your home page is “%s”."
+msgstr ""
+
+#: src/admin/screens/assistant.js:653
+msgid "Your website does not have its own home page yet."
+msgstr ""
+
+#: src/admin/screens/assistant.js:665
+msgid "Keep the existing home page (recommended)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:678
+msgid "Create a new home page as a draft – the old one stays"
+msgstr ""
+
+#: src/admin/screens/assistant.js:682
+msgid "Create a home page as a draft (recommended)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:694
+msgid "Not now"
+msgstr ""
+
+#: src/admin/screens/assistant.js:700
+msgid "Layout of the new home page"
+msgstr ""
+
+#: src/admin/screens/assistant.js:717
+msgid "As soon as you publish the new page, it becomes the home page of your website."
+msgstr ""
+
+#: src/admin/screens/assistant.js:728
+msgid "This is what we set up now"
+msgstr ""
+
+#: src/admin/screens/assistant.js:733
+msgid "Club:"
+msgstr ""
+
+#: src/admin/screens/assistant.js:739
+msgid "Design:"
+msgstr ""
+
+#: src/admin/screens/assistant.js:756
+msgid "Contact:"
+msgstr ""
+
+#: src/admin/screens/assistant.js:766
+msgid "New pages (draft):"
+msgstr ""
+
+#: src/admin/screens/assistant.js:776
+msgid "Home page:"
+msgstr ""
+
+#: src/admin/screens/assistant.js:779
+msgid "new home page as a draft"
+msgstr ""
+
+#: src/admin/screens/assistant.js:780
+msgid "stays unchanged"
+msgstr ""
+
+#: src/admin/screens/assistant.js:792
+msgid "Preview the design"
+msgstr ""
+
+#: src/admin/screens/assistant.js:797
+msgid "Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later."
+msgstr ""
+
+#: src/admin/screens/assistant.js:814
+#: src/admin/screens/cockpit.js:281
+msgid "Setup"
+msgstr ""
+
+#: src/admin/screens/assistant.js:817
+msgid "Continue later"
+msgstr ""
+
+#: src/admin/screens/assistant.js:823
+msgid "Setup steps"
+msgstr ""
+
+#: src/admin/screens/assistant.js:851
+msgid "(done)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:856
+msgid "(skipped)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:874
+#: src/admin/screens/cockpit.js:302
+msgid "Setup progress"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: src/admin/screens/assistant.js:885
+#: src/admin/screens/quick-start.js:86
+#, js-format
+msgid "Step %1$d of %2$d"
+msgstr ""
+
+#: src/admin/screens/assistant.js:905
+#: src/admin/screens/quick-start.js:104
+msgid "Back"
+msgstr ""
+
+#: src/admin/screens/assistant.js:914
+msgid "Skip"
+msgstr ""
+
+#: src/admin/screens/assistant.js:922
+#: src/admin/screens/quick-start.js:196
+msgid "Next"
+msgstr ""
+
+#: src/admin/screens/assistant.js:931
+msgid "Finish setup"
 msgstr ""
 
 #: src/admin/screens/boxes.js:29
@@ -1816,128 +2850,137 @@ msgstr ""
 msgid "Hide area “%s”"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:128
+#: src/admin/screens/cockpit.js:97
+#: src/admin/screens/help.js:175
+msgid "Run the setup assistant again"
+msgstr ""
+
+#. translators: 1: current step, 2: number of steps.
+#: src/admin/screens/cockpit.js:106
+#, js-format
+msgid "Continue setup (step %1$d of %2$d)"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:161
 msgid "Hidden. You can show it again at any time."
 msgstr ""
 
-#: src/admin/screens/cockpit.js:149
+#: src/admin/screens/cockpit.js:182
 msgid "Pages, posts and images"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:156
+#: src/admin/screens/cockpit.js:189
 msgid "Design, colours, fonts, header and footer"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:166
+#: src/admin/screens/cockpit.js:199
 msgid "Organisation details, modules, backups"
 msgstr ""
 
 #. translators: %s: first name or display name.
-#: src/admin/screens/cockpit.js:178
+#: src/admin/screens/cockpit.js:211
 #, js-format
 msgid "Hello, %s!"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:181
+#: src/admin/screens/cockpit.js:214
 msgid "What would you like to do today?"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:203
+#: src/admin/screens/cockpit.js:236
 msgid "Quick actions"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:209
-msgid "New post"
-msgstr ""
-
-#: src/admin/screens/cockpit.js:212
-msgid "New page"
-msgstr ""
-
-#: src/admin/screens/cockpit.js:219
-msgid "Upload images"
-msgstr ""
-
-#: src/admin/screens/cockpit.js:227
-msgid "Edit home page"
-msgstr ""
-
-#: src/admin/screens/cockpit.js:235
-#: src/admin/screens/cockpit.js:399
-msgid "Change design"
+#: src/admin/screens/cockpit.js:242
+#: src/admin/screens/help.js:180
+#: src/admin/screens/quick-start.js:72
+msgid "Quick start"
 msgstr ""
 
 #: src/admin/screens/cockpit.js:245
-msgid "Setup"
+msgid "New post"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:248
+msgid "New page"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:255
+msgid "Upload images"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:263
+msgid "Edit home page"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:271
+#: src/admin/screens/cockpit.js:438
+msgid "Change design"
 msgstr ""
 
 #. translators: 1: completed steps, 2: total steps.
-#: src/admin/screens/cockpit.js:252
+#: src/admin/screens/cockpit.js:288
 #, js-format
 msgid "%1$d of %2$d steps completed"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:266
-msgid "Setup progress"
-msgstr ""
-
-#: src/admin/screens/cockpit.js:279
+#: src/admin/screens/cockpit.js:318
 msgid "Still missing"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:286
+#: src/admin/screens/cockpit.js:325
 msgid "Everything important is done"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:291
+#: src/admin/screens/cockpit.js:330
 msgid "There is nothing missing at the moment. New hints appear here automatically."
 msgstr ""
 
 #. translators: %s: hint title.
-#: src/admin/screens/cockpit.js:329
+#: src/admin/screens/cockpit.js:368
 #, js-format
 msgid "Hide hint “%s”"
 msgstr ""
 
 #. translators: %d: number of completed items.
-#: src/admin/screens/cockpit.js:348
+#: src/admin/screens/cockpit.js:387
 #, js-format
 msgid "Done (%d)"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:378
+#: src/admin/screens/cockpit.js:417
 msgid "Active design"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/cockpit.js:387
+#: src/admin/screens/cockpit.js:426
 #, js-format
 msgid "Home page in the design %s"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:406
+#: src/admin/screens/cockpit.js:445
 msgid "Recently edited"
 msgstr ""
 
 #. translators: 1: pages, 2: posts, 3: images.
-#: src/admin/screens/cockpit.js:413
+#: src/admin/screens/cockpit.js:452
 #, js-format
 msgid "%1$d pages · %2$d posts · %3$d images"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:424
+#: src/admin/screens/cockpit.js:463
 msgid "Nothing has been published yet."
 msgstr ""
 
-#: src/admin/screens/cockpit.js:433
+#: src/admin/screens/cockpit.js:472
 msgid "Drafts"
 msgstr ""
 
-#: src/admin/screens/cockpit.js:439
+#: src/admin/screens/cockpit.js:478
 msgid "There are no drafts at the moment."
 msgstr ""
 
-#: src/admin/screens/cockpit.js:459
+#: src/admin/screens/cockpit.js:498
 msgid "Show hidden hints and areas again"
 msgstr ""
 
@@ -1991,11 +3034,6 @@ msgstr ""
 
 #: src/admin/screens/colors-fonts.js:121
 msgid "About us · News · Contact"
-msgstr ""
-
-#: src/admin/screens/colors-fonts.js:126
-#: src/admin/screens/colors-fonts.js:498
-msgid "Together"
 msgstr ""
 
 #: src/admin/screens/colors-fonts.js:127
@@ -2057,10 +3095,6 @@ msgstr ""
 
 #: src/admin/screens/colors-fonts.js:367
 msgid "“Discard changes” before publishing; afterwards via the design versions on this page."
-msgstr ""
-
-#: src/admin/screens/colors-fonts.js:376
-msgid "Colours"
 msgstr ""
 
 #: src/admin/screens/colors-fonts.js:380
@@ -2211,11 +3245,6 @@ msgstr ""
 msgid "Active"
 msgstr ""
 
-#: src/admin/screens/designs.js:240
-#: src/admin/screens/footer-settings.js:112
-msgid "Recommended"
-msgstr ""
-
 #: src/admin/screens/designs.js:248
 msgid "Suitable for:"
 msgstr ""
@@ -2332,10 +3361,6 @@ msgstr ""
 
 #: src/admin/screens/header-settings.js:72
 msgid "The logo was removed from the header. The image remains in the media library."
-msgstr ""
-
-#: src/admin/screens/header-settings.js:99
-msgid "Choose logo"
 msgstr ""
 
 #: src/admin/screens/header-settings.js:101
@@ -2600,40 +3625,40 @@ msgstr ""
 msgid "Short instructions for the most common tasks. Every settings page also has “Help for this page”."
 msgstr ""
 
-#: src/admin/screens/help.js:174
+#: src/admin/screens/help.js:186
 msgid "Search the help"
 msgstr ""
 
-#: src/admin/screens/help.js:181
+#: src/admin/screens/help.js:193
 msgid "Instructions"
 msgstr ""
 
-#: src/admin/screens/help.js:200
+#: src/admin/screens/help.js:212
 msgid "No instructions found."
 msgstr ""
 
-#: src/admin/screens/help.js:219
+#: src/admin/screens/help.js:231
 msgid "Go there"
 msgstr ""
 
-#: src/admin/screens/help.js:230
+#: src/admin/screens/help.js:242
 #: src/admin/screens/index-entries.js:183
 msgid "Beginner and expert mode"
 msgstr ""
 
-#: src/admin/screens/help.js:233
+#: src/admin/screens/help.js:245
 msgid "In beginner mode you only see the most important settings, each with a recommended default. Expert mode shows all options, for example single colours and additional links."
 msgstr ""
 
-#: src/admin/screens/help.js:240
+#: src/admin/screens/help.js:252
 msgid "You are using expert mode."
 msgstr ""
 
-#: src/admin/screens/help.js:241
+#: src/admin/screens/help.js:253
 msgid "You are using beginner mode."
 msgstr ""
 
-#: src/admin/screens/help.js:245
+#: src/admin/screens/help.js:257
 msgid "Switching only shows or hides settings – your values are never deleted."
 msgstr ""
 
@@ -2643,10 +3668,6 @@ msgstr ""
 
 #: src/admin/screens/hubs.js:62
 msgid "All content of your organisation in one place. Pages and posts are also available in the usual WordPress menu."
-msgstr ""
-
-#: src/admin/screens/hubs.js:71
-msgid "Pages"
 msgstr ""
 
 #: src/admin/screens/hubs.js:73
@@ -2855,10 +3876,6 @@ msgstr ""
 msgid "Open in the Site Editor"
 msgstr ""
 
-#: src/admin/screens/navigation.js:194
-msgid "Main menu"
-msgstr ""
-
 #: src/admin/screens/navigation.js:199
 msgid "At the moment the menu automatically shows all published pages."
 msgstr ""
@@ -2926,6 +3943,7 @@ msgid "the header of all pages"
 msgstr ""
 
 #: src/admin/screens/navigation.js:392
+#: src/admin/screens/quick-start.js:187
 msgid "Save menu"
 msgstr ""
 
@@ -2971,6 +3989,184 @@ msgstr ""
 
 #: src/admin/screens/organization.js:71
 msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:31
+msgid "Create a home page"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:32
+msgid "Choose a layout – we create a draft with sample content."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:39
+msgid "Create a page"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:40
+msgid "Title, layout, menu – and you can start writing."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:47
+msgid "Write a post"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:48
+msgid "For news, reports and announcements."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:55
+msgid "Add pages to the menu"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:56
+msgid "Choose pages and put them in order."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:118
+msgid "What would you like to do?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:159
+msgid "The menu was saved."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:188
+msgid "Create draft and open"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:246
+msgid "Choose a layout"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:249
+msgid "Layout of the home page"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:262
+msgid "Ready to go"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:266
+msgid "We now create the home page as a draft and open it in the editor. Replace the sample texts and images with your own."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:272
+msgid "As soon as you publish the page, it becomes the home page of your website. Your current home page stays and can be chosen again at any time."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:300
+msgid "Empty page"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:301
+msgid "Start with a blank page and add sections yourself."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:315
+msgid "What is the page called?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:320
+msgid "Title of the page"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:321
+msgid "For example “Our projects” or “Opening hours”."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:331
+msgid "How should the page start?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:334
+msgid "First section"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:346
+msgid "Show it in the menu?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:351
+msgid "Add the page to the menu"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:352
+msgid "The menu entry appears as soon as the page is published."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:392
+msgid "What is the post about?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:397
+msgid "Title of the post"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:398
+msgid "Short and concrete, for example “Summer festival on 12 July”."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:408
+msgid "Add a picture"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:412
+msgid "Choose picture"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:414
+msgid "Selected picture"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:419
+msgid "Optional. The picture appears in the news overview and at the top of the post."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:428
+msgid "Choose a category"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:432
+msgid "Category"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:438
+msgid "No category"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:495
+msgid "Which pages should be added?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:500
+msgid "All pages are already in the menu."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/quick-start.js:518
+#, js-format
+msgid "%s (draft – appears after publishing)"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:542
+msgid "Put them in order"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:546
+msgid "The new entries are added at the end of the menu in this order."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/quick-start.js:559
+#, js-format
+msgid "Move “%s” up"
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/quick-start.js:571
+#, js-format
+msgid "Move “%s” down"
 msgstr ""
 
 #: src/admin/screens/tools.js:62

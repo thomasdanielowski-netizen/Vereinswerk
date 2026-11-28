@@ -223,6 +223,7 @@ final class AdminShell {
 				'modeFixed'   => '' !== AdminSettings::fixed_mode( (int) $user->ID ),
 			),
 			'drafts'          => AdminRestController::drafts(),
+			'setup'           => $can['manage'] ? Assistant::progress() : null,
 			'can'             => $can,
 			'version'         => VEREINSWERK_THEME_VERSION,
 		);

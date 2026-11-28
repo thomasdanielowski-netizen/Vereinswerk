@@ -19,6 +19,22 @@ final class Setup {
 	 */
 	public static function register(): void {
 		add_action( 'after_setup_theme', array( self::class, 'setup' ) );
+		add_action( 'change_locale', array( self::class, 'reload_textdomain' ) );
+	}
+
+	/**
+	 * Nach `switch_to_locale()` die Theme-Übersetzung der neuen Sprache laden. WordPress lädt
+	 * Theme-Dateien (`languages/de_DE.mo`) dabei nicht von selbst nach; gebraucht wird das z. B.,
+	 * wenn der Assistent Seiten in der Sprache der Webseite anlegt (Phase 4b-2).
+	 *
+	 * @param string $locale Neue Sprache.
+	 */
+	public static function reload_textdomain( string $locale ): void {
+		unload_textdomain( 'vereinswerk', true );
+		$file = Theme::path( 'languages/' . $locale . '.mo' );
+		if ( is_readable( $file ) ) {
+			load_textdomain( 'vereinswerk', $file, $locale );
+		}
 	}
 
 	/**

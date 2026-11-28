@@ -25,8 +25,11 @@ export function areaOf( route ) {
 	if ( route.startsWith( '/gestalten' ) ) {
 		return 'design';
 	}
-	if ( route.startsWith( '/verwalten' ) ) {
+	if ( route.startsWith( '/verwalten' ) || route === '/assistent' ) {
 		return 'manage';
+	}
+	if ( route.startsWith( '/schnellstart' ) ) {
+		return 'content';
 	}
 	if ( route.startsWith( '/inhalte' ) ) {
 		return 'content';

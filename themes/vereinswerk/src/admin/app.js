@@ -32,6 +32,8 @@ import Modules from './screens/modules';
 import AdminSettingsScreen from './screens/admin-settings';
 import Tools from './screens/tools';
 import Help from './screens/help';
+import Assistant from './screens/assistant';
+import QuickStart from './screens/quick-start';
 
 const SCREENS = {
 	'/': Cockpit,
@@ -49,7 +51,16 @@ const SCREENS = {
 	'/verwalten/einstellungen': AdminSettingsScreen,
 	'/verwalten/werkzeuge': Tools,
 	'/hilfe': Help,
+	'/assistent': Assistant,
 };
+
+/**
+ * Vollbild-Routen ohne Kopfzeile und Seitennavigation (ADR-020): Assistent und Schnellstart.
+ *
+ * @param {string} route Route.
+ */
+export const isFullscreen = ( route ) =>
+	route === '/assistent' || route.startsWith( '/schnellstart' );
 
 function Brand() {
 	const { config } = useApp();
@@ -375,8 +386,28 @@ export default function App() {
 	const { config, can, notices, dismiss } = useApp();
 	const route = useRoute( config.area );
 	const guard = useRouteGuard( route );
-	const Screen = SCREENS[ route ] ?? NotFound;
+	const Screen =
+		SCREENS[ route ] ??
+		( route.startsWith( '/schnellstart' ) ? QuickStart : NotFound );
 	const allowed = can[ areaOf( route ) ];
+
+	if ( isFullscreen( route ) ) {
+		return (
+			<div className="vwa-app vw-app vw-app--fullscreen">
+				<main id="vw-main" tabIndex="-1" className="vw-fullscreen">
+					<ForeignNotices />
+					{ allowed ? (
+						<Screen key={ route } route={ route } />
+					) : (
+						<NoAccess />
+					) }
+				</main>
+				<div className="vw-snackbars">
+					<Notices notices={ notices } onRemove={ dismiss } />
+				</div>
+			</div>
+		);
+	}
 
 	return (
 		<div className="vwa-app vw-app">

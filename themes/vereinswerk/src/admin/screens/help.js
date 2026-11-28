@@ -1,7 +1,7 @@
 /**
  * Hilfe (A39): durchsuchbare Anleitungen zu den häufigsten Aufgaben, Erklärung der Modi und
  * des Designwechsels. Jede Einstellungsseite hat zusätzlich „Hilfe zu dieser Seite“ mit den
- * fünf Fragen. Der Einrichtungsassistent folgt mit Phase 4b-2.
+ * fünf Fragen. Einstieg in den Einrichtungsassistenten (A07.02) und den Schnellstart.
  */
 import { Button, SearchControl } from '@wordpress/components';
 import { useMemo, useState } from '@wordpress/element';
@@ -169,6 +169,18 @@ export default function Help() {
 					'vereinswerk'
 				) }
 			/>
+			<div className="vw-quick">
+				{ can.manage && (
+					<Button variant="secondary" href="#/assistent">
+						{ __( 'Run the setup assistant again', 'vereinswerk' ) }
+					</Button>
+				) }
+				{ can.content && (
+					<Button variant="secondary" href="#/schnellstart">
+						{ __( 'Quick start', 'vereinswerk' ) }
+					</Button>
+				) }
+			</div>
 			<SearchControl
 				__nextHasNoMarginBottom
 				label={ __( 'Search the help', 'vereinswerk' ) }

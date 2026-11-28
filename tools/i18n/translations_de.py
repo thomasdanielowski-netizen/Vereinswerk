@@ -222,3 +222,7 @@ DE = {
 from translations_de_admin import ADMIN  # noqa: E402
 
 DE.update(ADMIN)
+
+from translations_de_editor import EDITOR  # noqa: E402
+
+DE.update(EDITOR)

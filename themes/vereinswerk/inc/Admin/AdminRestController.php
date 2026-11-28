@@ -94,7 +94,7 @@ final class AdminRestController {
 	 *
 	 * @param mixed $data Daten.
 	 */
-	private static function no_store( $data ): WP_REST_Response {
+	public static function no_store( $data ): WP_REST_Response {
 		$response = new WP_REST_Response( $data );
 		$response->header( 'Cache-Control', 'private, no-store' );
 		return $response;
