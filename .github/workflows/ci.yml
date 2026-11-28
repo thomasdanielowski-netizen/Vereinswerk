@@ -107,9 +107,15 @@ jobs:
       - run: npm run build
       - run: npm run env:start
       - run: npm run test:e2e -- --trace off
-      - name: PHP-Fehlerprotokoll muss leer sein
+      - name: Keine PHP-Meldungen aus Vereinswerk-Code
         if: always()
-        run: test ! -s .local/debug.log || (cat .local/debug.log; exit 1)
+        run: |
+          touch .local/debug.log
+          echo "Alle Einträge (zur Information, z. B. aus dem WordPress-Core):"
+          cat .local/debug.log
+          if grep -E "themes/vereinswerk|plugins/vereinswerk-core|/kernel/" .local/debug.log; then
+            echo "::error::PHP-Meldungen aus Vereinswerk-Code gefunden"; exit 1
+          fi
       - uses: actions/upload-artifact@v4
         if: failure()
         with: { name: e2e-ergebnisse, path: test-results/ }

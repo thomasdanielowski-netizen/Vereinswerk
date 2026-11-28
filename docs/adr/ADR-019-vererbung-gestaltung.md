@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Spike S4, 28.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (Tokens, Registry, Editor-Erweiterung), Plugin-Blöcke (Box, Slider, Karten) |
@@ -44,6 +44,24 @@
 
 - **Spike Phase 2:** Vererbungsanzeige (Plan 22, Phase 2).
 - Nutzertests `T-USER-16` (Box individuell gestalten), `T-USER-17` (globale Einstellungen einer Box wiederherstellen).
+
+## Ergebnis des Spikes S4 (Phase 2, 28.11.2026)
+
+**Umsetzung:**
+- Editor-Panel „Gestaltung dieses Elements“ (`src/editor/index.js`, `inheritance.js`) mit den Kennzeichen „Global“ und „Individuell“ und der Aktion „Globale Einstellung verwenden“ je Eigenschaft. Erfasst werden Hintergrund, Text, Schriftgröße, Innen- und Außenabstand, Ecken, Rahmen, Schatten und Bildformat.
+- Verwendungsindex `_vereinswerk_usage` (Kern `Editor/UsageIndex.php`) mit Zusammenfassung über alle Inhalte (zwischengespeichert).
+
+**Ergebnis:**
+- **Ein Ort pro Eigenschaft:** Die nativen Regler bleiben der einzige Ort, an dem Werte gesetzt werden. Das Panel zeigt nur an und setzt zurück.
+- **Nachweise:**
+  - E2E: Zurücksetzen entfernt nur die gewählte Eigenschaft (Hintergrund), das Padding bleibt.
+  - Vitest: Erkennung und Zurücksetzen, inklusive Entfernen leerer Elternobjekte.
+  - PHPUnit: Index über verschachtelte Blöcke, Block-Styles und Überschreibungen, Zusammenfassung über mehrere Beiträge.
+- **Konsistenz:** Die Pfadlisten in JS und PHP (`OVERRIDE_PATHS` / `UsageIndex::OVERRIDES`) sind abgeglichen.
+
+**Offene Punkte:**
+- Anzeige „betrifft N Elemente auf M Seiten“ auf den globalen Einstellungsseiten: Phase 4b.
+- Eigenschaften eigener Vereinswerk-Komponenten (Slider, Karten): Phase 5/6.
 
 ## Verweise
 

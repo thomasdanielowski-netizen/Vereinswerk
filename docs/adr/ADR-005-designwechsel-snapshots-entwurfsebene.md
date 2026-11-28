@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **Spike in Phase 2 ausstehend** |
+| Status | **entschieden** (Spike S2, 28.11.2026; Bestätigung durch Auftraggeber mit Phasenbericht 2) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (Design-Manager, Einstellungs-Registry), Admin „Designs“ |
@@ -68,6 +68,30 @@
 - **Vorschau-Test:** anonyme Anfrage mit Vorschauparametern liefert die veröffentlichte Seite; ein Seiten-Cache-Plugin speichert keine Vorschauvariante.
 - **Q1:** Phase 4b E2E `T-E2E-DRAFT-CONFLICT`.
 - Nutzertest-Szenarien 10 (Designwechsel) und 21 (Änderung zunächst nur in der Vorschau ansehen): `T-USER-10`, `T-USER-21`.
+
+## Ergebnis des Spikes S2 (Phase 2, 28.11.2026)
+
+**Umsetzung:**
+- `themes/vereinswerk/inc/Design/DesignManager.php`: Snapshots, Wechsel, Zurücksetzen, Entwurf, Vorschau
+- `DesignRestController.php`: REST `vereinswerk/v1/designs`
+- Prototyp-Oberfläche in `src/admin/designs.js`
+
+**Ergebnis: Der Ansatz trägt.**
+- **Wechsel mit Snapshot:** Ein Wechsel sichert den Inhalt des Beitrags `wp_global_styles` als Snapshot des bisherigen Designs und spielt den Snapshot bzw. die Werkseinstellung des Zieldesigns ein. Jeder Wechsel erzeugt eine native Global-Styles-Revision.
+  - PHPUnit: Wechsel 1→2→1→2 stellt die designspezifischen Anpassungen beider Designs wieder her.
+  - PHPUnit: Seiteninhalte bleiben unverändert, und Revisionen sind vorhanden.
+- **Entwurf (Q1):** Der Entwurf speichert nur geänderte Pfade samt Basis-Hash und Basis-Kopie.
+  - PHPUnit: Ändert jemand im Site Editor **dieselbe** Eigenschaft, wird ein Konflikt (409) gemeldet. Nichts wird überschrieben, und der Entwurf bleibt erhalten.
+  - PHPUnit: **Unabhängige** Änderungen werden zusammengeführt.
+- **Vorschau:** nur mit `edit_theme_options` und Nonce.
+  - PHPUnit: Prüfsummen über Beiträge und Optionen sind vor und nach der Vorschau gleich, es entsteht also kein Schreibzugriff.
+  - E2E: `Cache-Control: no-store` und `X-Robots-Tag: noindex` werden gesendet. Anonyme Besucher und Redakteure erhalten keine Vorschau.
+- **Im Spike gefundener und behobener Fehler:** Fehlte im Ausgangsstand ein ganzer Teilbaum (z. B. `styles`), meldete der Pfadvergleich den Teilbaum pauschal als geändert. Das löste falsche Konflikte aus. Jetzt wird blattgenau verglichen; ein Regressionstest ist vorhanden.
+
+**Grenzen und offene Punkte:**
+- Template Parts (Header/Footer), die im Site Editor frei bearbeitet wurden, sind noch **nicht** Teil der Snapshots. Das folgt mit den Header-/Footer-Varianten in Phase 3/4b, mit eigenem Test.
+- Die Stub-Variationen „Gemeinschaft“ und „Klarheit“ dienen nur dem Spike. Die vollständigen Designs folgen in Phase 3.
+- Zusammenführungsoberfläche bei Konflikten: Phase 4b (UX-Entwurf in 4a).
 
 ## Verweise
 

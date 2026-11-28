@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **Spike in Phase 2 ausstehend** (technischer Prototyp, Varianten A/B) |
+| Status | **entschieden: Variante A (Seitenleiste im Block-Editor) mit Direkteinstieg B**; Speicherung des Ausblendens in `metadata.vereinswerk.hidden` (Spike S1, 28.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme/Plugin-Editor-Erweiterung, Cockpit |
@@ -49,6 +49,36 @@
 - **Prototyp Phase 2:** Varianten A/B nach den Bewertungskriterien; Entscheidung als Aktualisierung dieser ADR (Abnahmekriterium Phase 2).
 - Phase 1b: Core-Blocksichtbarkeit verifizieren (ADR-002).
 - Nutzertests: `T-USER-13` (Startseitenabschnitt hinzufügen), `T-USER-14` (Reihenfolge ändern), `T-USER-15` (Abschnitt ausblenden), `T-USER-19` (versehentliche Layoutänderung korrigieren); Runde 1 nach Phase 4b.
+
+## Ergebnis des Spikes S1 (Phase 2, 28.11.2026)
+
+**Umsetzung:**
+- `themes/vereinswerk/src/editor/page-structure.js` und `summary.js`
+- Kern-Filter `Render/HiddenSections.php`
+
+**Funktionen, alle über die offiziellen Aktionen von `core/block-editor`:**
+- Liste der obersten Blöcke mit Name (`metadata.name`), Mini-Vorschau (`BlockPreview`) und Zusammenfassung (Überschrift, Textanfang, Anzahl Bilder/Buttons)
+- Hoch/Runter (mit Ansage über `speak()`), natives Drag-and-drop
+- Duplizieren, Ausblenden, Löschen mit Bestätigungsdialog
+- „Abschnitt hinzufügen“ öffnet den Inserter (Reiter Vorlagen)
+
+**Variantenentscheidung:**
+- **Variante A** (Seitenleiste) ist die Hauptlösung. Sie öffnet sich im Einsteigermodus bei Seiten automatisch.
+- **Variante B** wird als Direkteinstieg genutzt (`post.php?…&vw_panel=seitenaufbau`) und verwendet dieselbe Editor-Instanz. Es gibt keine zweite Speicherlogik.
+
+**Ausblenden: Speicherort `metadata.vereinswerk.hidden` (Variante b) statt eines eigenen Attributs.**
+- **Begründung:** `metadata` ist ein Core-Attribut aller Blöcke. Ein eigenes Attribut müsste für jeden Blocktyp registriert werden; ohne aktiven Code würde der Block dann als ungültig markiert. Zusätzliche Schlüssel in `metadata` bleiben beim Bearbeiten, Kopieren und Undo erhalten (E2E).
+- **Ausgabe:** Ausgeblendete Abschnitte werden serverseitig **nicht ausgegeben** (`render_block`). Die CSS-basierte Core-Sichtbarkeit aus 7.0 würde dagegen das Markup im DOM belassen.
+- **Einschränkung:** Ohne Vereinswerk-Theme **und** ohne Plugin sind ausgeblendete Abschnitte wieder sichtbar, weil der Filter im Kern liegt. Das ist dokumentiert.
+
+**Nachweise:**
+- E2E `T-E2E-PAGE-STRUCTURE`: Verschieben, Duplizieren, Ausblenden, Löschen (Abbrechen und Bestätigen), Undo und Speichern. Das gespeicherte `post_content` ist reines Core-Block-Markup ohne `wp:vereinswerk/`-Blöcke, und der ausgeblendete Abschnitt fehlt im gerenderten Inhalt.
+- Vitest: Zusammenfassung, Kürzung und Ausblende-Status.
+- Core-Zoom-out-Modus: Er wird als zusätzliche Ansicht nicht ersetzt. Eine Kombination (z. B. „Seitenaufbau“-Kacheln im Zoom-out) wird in Phase 4a/4b bewertet.
+
+**Offene Punkte:**
+- Die Miniatur-Vorschauen sind im Prototyp zu klein und teils leer (Skalierung von `BlockPreview`). Gestaltung und Performance (Lazy Rendering) folgen in Phase 4b.
+- Bezeichnungen der Abschnitte aus der Vorlagenbibliothek (Phase 5).
 
 ## Verweise
 

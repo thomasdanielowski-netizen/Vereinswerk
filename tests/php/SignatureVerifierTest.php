@@ -130,7 +130,6 @@ class SignatureVerifierTest extends WP_UnitTestCase {
 	public function test_incompatible_combination_is_blocked_before_install(): void {
 		$manifest = $this->manifest( array( 'requires' => array( 'vereinswerk-core' => '99.0.0' ) ) );
 		$verified = new ReflectionProperty( SignatureVerifier::class, 'verified' );
-		$verified->setAccessible( true );
 		$verified->setValue( null, array( 'vereinswerk' => json_decode( $manifest, true ) ) );
 		$this->assertTrue( SignatureVerifier::pre_install( true, array( 'theme' => 'twentytwentyfive' ) ), 'Fremde Pakete bleiben unberührt.' );
 		$result = SignatureVerifier::pre_install( true, array( 'theme' => 'vereinswerk' ) );

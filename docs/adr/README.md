@@ -1,16 +1,16 @@
 # Architekturentscheidungen (ADRs)
 
-Stand: 27.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bis ADR-020) und Abschnitt 28 (Qualitätspunkte Q1–Q6 aus Freigabe 2, aufgenommen in ADR-005, ADR-020 sowie ADR-021 bis ADR-023).
+Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bis ADR-020) und Abschnitt 28 (Qualitätspunkte Q1–Q6 aus Freigabe 2, aufgenommen in ADR-005, ADR-020 sowie ADR-021 bis ADR-023).
 
 ## Index
 
 | Nr. | Titel | Status | Datei |
 |---|---|---|---|
 | ADR-001 | Trennung von Theme und Plugin | bestätigt | [ADR-001-trennung-theme-plugin.md](ADR-001-trennung-theme-plugin.md) |
-| ADR-002 | Kompatibilität (WordPress-, PHP- und Browser-Mindestversionen) | vorgeschlagen – Verifikation Phase 1b läuft | [ADR-002-kompatibilitaet.md](ADR-002-kompatibilitaet.md) |
+| ADR-002 | Kompatibilität (WordPress-, PHP- und Browser-Mindestversionen) | entschieden (28.11.2026) | [ADR-002-kompatibilitaet.md](ADR-002-kompatibilitaet.md) |
 | ADR-003 | Repository-Struktur als Monorepo | vorgeschlagen | [ADR-003-repo-struktur-monorepo.md](ADR-003-repo-struktur-monorepo.md) |
 | ADR-004 | Vertrieb über GitHub Releases mit eigenem Update-Kanal | entschieden | [ADR-004-vertrieb-github-releases.md](ADR-004-vertrieb-github-releases.md) |
-| ADR-005 | Designwechsel mit Snapshots, Global-Styles-Revisionen, Entwurfsebene und sicherer Vorschau (inkl. Q1) | Spike in Phase 2 ausstehend | [ADR-005-designwechsel-snapshots-entwurfsebene.md](ADR-005-designwechsel-snapshots-entwurfsebene.md) |
+| ADR-005 | Designwechsel mit Snapshots, Global-Styles-Revisionen, Entwurfsebene und sicherer Vorschau (inkl. Q1) | entschieden (Spike S2) | [ADR-005-designwechsel-snapshots-entwurfsebene.md](ADR-005-designwechsel-snapshots-entwurfsebene.md) |
 | ADR-006 | Eigene Formularlösung im Plugin, keine Datei-Uploads in 1.0 | entschieden | [ADR-006-formulare-eigene-loesung.md](ADR-006-formulare-eigene-loesung.md) |
 | ADR-007 | Veranstaltungen als Inhaltstyp mit eigener Termin-Tabelle | vorgeschlagen | [ADR-007-termine-termin-tabelle.md](ADR-007-termine-termin-tabelle.md) |
 | ADR-008 | Frontend-JavaScript auf Basis der Interactivity API | vorgeschlagen | [ADR-008-frontend-js-interactivity-api.md](ADR-008-frontend-js-interactivity-api.md) |
@@ -18,17 +18,18 @@ Stand: 27.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-010 | Schriften lokal eingebunden, OFL-lizenziert | vorgeschlagen | [ADR-010-schriften-lokal-ofl.md](ADR-010-schriften-lokal-ofl.md) |
 | ADR-011 | Demomedien nur CC0 oder selbst erstellt | vorgeschlagen | [ADR-011-demomedien-cc0.md](ADR-011-demomedien-cc0.md) |
 | ADR-012 | Lizenzierung (GPL-2.0-or-later) und Lizenzregister | bestätigt (vorläufig) | [ADR-012-lizenz.md](ADR-012-lizenz.md) |
-| ADR-013 | Mechanik des Einsteigermodus | Spike in Phase 2 ausstehend | [ADR-013-einsteigermodus-mechanik.md](ADR-013-einsteigermodus-mechanik.md) |
+| ADR-013 | Mechanik des Einsteigermodus | entschieden (Spike S3) | [ADR-013-einsteigermodus-mechanik.md](ADR-013-einsteigermodus-mechanik.md) |
 | ADR-014 | SEO-Basis nur ohne erkanntes SEO-Plugin | vorgeschlagen | [ADR-014-seo-basis.md](ADR-014-seo-basis.md) |
 | ADR-015 | Unterstützte Integrationen mit anderen Plugins | vorgeschlagen | [ADR-015-unterstuetzte-integrationen.md](ADR-015-unterstuetzte-integrationen.md) |
-| ADR-016 | Vereinfachte Seitenabschnittsverwaltung „Seitenaufbau“ | Spike in Phase 2 ausstehend (Prototyp A/B) | [ADR-016-seitenaufbau-panel.md](ADR-016-seitenaufbau-panel.md) |
+| ADR-016 | Vereinfachte Seitenabschnittsverwaltung „Seitenaufbau“ | entschieden (Spike S1: Variante A + B, metadata) | [ADR-016-seitenaufbau-panel.md](ADR-016-seitenaufbau-panel.md) |
 | ADR-017 | Schlüsselverwaltung für Formulardaten (Umschlagverschlüsselung, `wp_salt` verworfen) | vorgeschlagen | [ADR-017-schluesselverwaltung-formulardaten.md](ADR-017-schluesselverwaltung-formulardaten.md) |
-| ADR-018 | Updates mit Ed25519-signierten Manifesten und Paketen | vorgeschlagen; Spike in Phase 2 ausstehend (Signaturprüfung) | [ADR-018-updates-signierte-manifeste.md](ADR-018-updates-signierte-manifeste.md) |
-| ADR-019 | Vererbung globaler und individueller Gestaltung | vorgeschlagen | [ADR-019-vererbung-gestaltung.md](ADR-019-vererbung-gestaltung.md) |
+| ADR-018 | Updates mit Ed25519-signierten Manifesten und Paketen | entschieden für die Prüfung (Spike S5); Signierung Phase 9 | [ADR-018-updates-signierte-manifeste.md](ADR-018-updates-signierte-manifeste.md) |
+| ADR-019 | Vererbung globaler und individueller Gestaltung | entschieden (Spike S4) | [ADR-019-vererbung-gestaltung.md](ADR-019-vererbung-gestaltung.md) |
 | ADR-020 | Informationsarchitektur der Administrationsoberfläche (inkl. Q4, Q5) | bestätigt; Q4/Q5-Ergänzungen vorgeschlagen | [ADR-020-admin-informationsarchitektur.md](ADR-020-admin-informationsarchitektur.md) |
 | ADR-021 | Sicheres Entfernen von Demoinhalten (Q2) | vorgeschlagen | [ADR-021-demo-entfernung-fingerabdruck.md](ADR-021-demo-entfernung-fingerabdruck.md) |
-| ADR-022 | Gleichzeitige Bearbeitung, optimistisches Sperren (Q3) | vorgeschlagen | [ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md](ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md) |
+| ADR-022 | Gleichzeitige Bearbeitung, optimistisches Sperren (Q3) | entschieden für Einstellungen (Spike S6) | [ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md](ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md) |
 | ADR-023 | Designabnahme an vollständigen Webseiten (Q6) | vorgeschlagen | [ADR-023-designabnahme-vollstaendige-webseiten.md](ADR-023-designabnahme-vollstaendige-webseiten.md) |
+| ADR-024 | Test- und Entwicklungsumgebung (lokal SQLite, CI-Matrix, wp-env/MariaDB als Vorschau) | entschieden (Phase 2) | [ADR-024-test-und-entwicklungsumgebung.md](ADR-024-test-und-entwicklungsumgebung.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

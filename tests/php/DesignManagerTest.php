@@ -47,7 +47,12 @@ class DesignManagerTest extends WP_UnitTestCase {
 	}
 
 	public function test_switching_back_and_forth_restores_customizations_and_keeps_content(): void {
-		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->' ) );
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->',
+			)
+		);
 		$this->customize( 'styles.color.text', '#111111' );
 
 		$this->assertTrue( DesignManager::switch_to( 'klarheit' ) );
@@ -129,10 +134,37 @@ class DesignManagerTest extends WP_UnitTestCase {
 	}
 
 	public function test_diff_paths_and_hash(): void {
-		$a = array( 'styles' => array( 'color' => array( 'text' => '#000', 'background' => '#fff' ) ) );
-		$b = array( 'styles' => array( 'color' => array( 'text' => '#111', 'background' => '#fff' ) ) );
+		$a = array(
+			'styles' => array(
+				'color' => array(
+					'text'       => '#000',
+					'background' => '#fff',
+				),
+			),
+		);
+		$b = array(
+			'styles' => array(
+				'color' => array(
+					'text'       => '#111',
+					'background' => '#fff',
+				),
+			),
+		);
 		$this->assertSame( array( 'styles.color.text' ), DesignManager::diff_paths( $a, $b ) );
 		$this->assertSame( array( 'styles.color.text', 'styles.color.background' ), DesignManager::diff_paths( array( 'version' => 3 ), $a ), 'Fehlende Teilbäume werden blattgenau verglichen.' );
-		$this->assertSame( DesignManager::hash( array( 'b' => 1, 'a' => 2 ) ), DesignManager::hash( array( 'a' => 2, 'b' => 1 ) ) );
+		$this->assertSame(
+			DesignManager::hash(
+				array(
+					'b' => 1,
+					'a' => 2,
+				)
+			),
+			DesignManager::hash(
+				array(
+					'a' => 2,
+					'b' => 1,
+				)
+			)
+		);
 	}
 }

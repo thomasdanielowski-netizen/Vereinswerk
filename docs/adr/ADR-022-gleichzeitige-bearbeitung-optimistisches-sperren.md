@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** für Einstellungen (Spike S6, 28.11.2026); weiche Sperre per Heartbeat folgt in Phase 4b |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Einstellungs-Registry und REST-API `vereinswerk/v1`, Design-Manager, Assistenten |
@@ -40,6 +40,22 @@
 - Phase 1b: Echtzeit-Zusammenarbeit in WP 7.0 an Primärquellen verifizieren (`docs/projekt/core-funktionen.md`, ADR-002).
 - Phase 2: Registry-API mit Revisionsprüfung.
 - Phase 4b: E2E mit 2 Browser-Kontexten `T-E2E-CONCURRENCY`.
+
+## Ergebnis des Spikes S6 (Phase 2, 28.11.2026)
+
+**Umsetzung:** Kern `Settings/Store.php` und `RestController.php`
+- ETag `p{Revision}-d{Revision}`
+- Schreiben nur mit `If-Match`, sonst 428
+- veralteter Stand → **409** mit Name der ändernden Person, Zeitpunkt und deren Änderungen
+- keine stille Überschreibung
+
+Veröffentlichen legt eine Sicherung des bisherigen Stands an (letzte 10).
+
+**Nachweise:**
+- PHPUnit (Store und REST): Konflikt bei veraltetem Stand, auch nach fremder Veröffentlichung.
+- E2E mit zwei Browserseiten: Die zweite Speicherung erhält die verständliche Meldung und „Aktuellen Stand laden“, der erste Entwurf bleibt erhalten.
+
+**Nicht im Core:** Echtzeit-Zusammenarbeit von WordPress steht nicht zur Verfügung (Phase 1b). Inhalte nutzen weiter die native Beitragssperre.
 
 ## Verweise
 

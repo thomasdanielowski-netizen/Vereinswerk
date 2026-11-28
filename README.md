@@ -2,7 +2,12 @@
 
 Premium-WordPress-Block-Theme mit Begleitplugin „Vereinswerk Core“ für Vereine, Fördervereine, gemeinnützige Organisationen, soziale Einrichtungen, Stiftungen und Initiativen.
 
-> **Status (27.11.2026): Phase 1b – Analyse.** Der Entwicklungsplan ist freigegeben (Freigabe 1 mit Ergänzungen E1–E12, Freigabe 2 mit Qualitätspunkten Q1–Q6). Es gibt **noch keinen Programmcode**; das Repository enthält ausschließlich Dokumentation. Phase 2 (Fundament) beginnt erst nach Vorlage und Freigabe der Ergebnisse von Phase 1b.
+> **Status (28.11.2026): Phase 2 – Technisches Fundament abgeschlossen, Freigabe für Phase 3 ausstehend.** Version 0.1.0 (Entwicklungsstand, **nicht für den Produktivbetrieb**). Vorhanden sind:
+> - Monorepo, Build, Tests und CI
+> - Grundgerüste von Theme und Plugin, gemeinsamer Kern mit Einstellungs-Registry
+> - Prototypen für Seitenaufbau, Designwechsel, Einsteigermodus, Vererbungsanzeige, Update-Signaturprüfung und Sperrschutz
+>
+> Die vier Designs folgen in Phase 3. Bericht: [`docs/berichte/phase-2.md`](docs/berichte/phase-2.md).
 
 ## Was ist Vereinswerk?
 
@@ -12,21 +17,33 @@ Erster Anwendungsfall ist die Webseite von „Wir mittendrin e. V.“ (Migration
 
 **Leitgedanke:** So viele Gestaltungsmöglichkeiten wie sinnvoll, so wenig Komplexität für den Anwender wie möglich.
 
-## Bestandteile (geplant)
+## Bestandteile
 
 | Bestandteil | Aufgabe |
 |---|---|
 | **Theme `vereinswerk`** (Darstellung) | theme.json mit semantischen Tokens, vier Designs als Style Variations (Gemeinschaft, Lebensfreude, Klarheit, Tradition – Wir mittendrin), Templates, Template Parts, Patterns, Block- und Section Styles, lokale Schriften und Icons, Admin-Oberfläche „Vereinswerk“ mit Design-Manager und Einstellungs-Registry |
-| **Plugin `vereinswerk-core`** (Funktion/Inhalte) | Inhaltstypen Projekte, Veranstaltungen, Personen, Partner, Formulare; eigene Blöcke (u. a. Slider, Formular, Spendenbox, Termine, Galerie-Lightbox); Cockpit-Widgets, Assistenten, Demo-Import, SEO-/Datenschutz-Basis. Module einzeln aktivierbar |
+| **Plugin `vereinswerk-core`** (Funktion/Inhalte) | Inhaltstypen Projekte, Veranstaltungen, Personen, Partner, Formulare; eigene Blöcke (u. a. Slider, Formular, Spendenbox, Termine; Galerie-Lightbox, Tabs und Breadcrumbs liefert inzwischen der WordPress-Core); Cockpit-Widgets, Assistenten, Demo-Import, SEO-/Datenschutz-Basis. Module einzeln aktivierbar |
 
 Das Theme funktioniert ohne Plugin, das Plugin mit jedem Block-Theme; Inhalte bleiben bei einem Theme-Wechsel erhalten (ADR-001).
 
-## Geplante Repository-Struktur (Kurzfassung)
+## Schnellstart für die Entwicklung
+
+```bash
+npm ci
+composer install
+npm run build
+npm run env:start   # http://localhost:8889 (admin / password, nur lokal)
+composer test && npm run test:js && npm run test:e2e -- --trace off
+```
+
+Details: [`docs/entwickler/entwicklung.md`](docs/entwickler/entwicklung.md).
+
+## Repository-Struktur (Kurzfassung)
 
 ```
 themes/vereinswerk/        Theme
 plugins/vereinswerk-core/  Plugin
-packages/                  interne npm-Workspaces (admin-ui, tokens, contrast, icons)
+packages/kernel-php/       gemeinsamer Kern (wird in Theme und Plugin synchronisiert)
 docs/                      Projektdokumentation
 tests/                     PHPUnit, Playwright (E2E, visuell, a11y), Performance
 demo/                      Demo-Inhalte (CC0-Medien mit Lizenznachweis)
@@ -34,7 +51,7 @@ tools/                     Build, Kontrast-Validator, Pattern-Lint, i18n
 .github/workflows/         CI
 ```
 
-Details: Entwicklungsplan Abschnitt 5 und ADR-003. Aktuell existiert nur `docs/`.
+Details: Entwicklungsplan Abschnitt 5, ADR-003 und [`docs/entwickler/architektur.md`](docs/entwickler/architektur.md). `demo/` folgt in Phase 7.
 
 ## Dokumentation
 

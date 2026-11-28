@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **Spike in Phase 2 ausstehend** |
+| Status | **entschieden** (Spike S3, 28.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (Editor-Einstellungen, Admin), Benutzer-Meta `vereinswerk_mode` |
@@ -43,6 +43,25 @@
 
 - **Spike Phase 2:** Ausblenden der Einsteiger-Regler; bestehende Abstandswerte werden weiter korrekt gerendert (Plan 9). Ergebnis als Aktualisierung dieser ADR.
 - Q5: Prüfung über „Einsteiger-Checkliste“ pro Bildschirm (Phase 4a) und Nutzertest-Messwerte (Runden 1–3).
+
+## Ergebnis des Spikes S3 (Phase 2, 28.11.2026)
+
+**Umsetzung:**
+- `packages/kernel-php/src/Editor/UserMode.php`: Benutzer-Meta `vereinswerk_mode`, Standard „beginner“, änderbar über `/wp/v2/users/me`
+- Umschalter im Editor-Menü (`src/editor/index.js`)
+
+**Ergebnis: Der Ansatz trägt.**
+- **Einschränkung nur im Editor:** Die Einschränkung wirkt **nur im Editor-Kontext** (`is_admin()` bzw. REST-Anfragen angemeldeter Nutzer) über den Filter `wp_theme_json_data_theme`: keine freien Farben, Schriftgrößen, Abstände oder Mindesthöhen. Block-Supports werden **nicht** entfernt.
+  - PHPUnit: Das Frontend gibt gespeicherte Werte (z. B. `padding-top:77px`) unverändert aus.
+- **Kein Datenverlust:**
+  - E2E: Im Einsteigermodus fehlt der Padding-Regler, das gespeicherte Padding bleibt nach dem Speichern aber erhalten.
+  - E2E: Im Expertenmodus ist der Regler wieder da.
+- **Kuratierter Inserter:** Im Einsteigermodus über `allowed_block_types_all` (nur `core/edit-post`), mit Filter `vereinswerk_beginner_blocks`.
+- **Moduswechsel:** Er erfolgt nur bei gespeichertem Beitrag (sonst Hinweis) und löscht nichts.
+
+**Offene Punkte:**
+- Feste Vorgaben je Rolle (Filter `vereinswerk_user_mode` ist vorbereitet) und Auswahl in der Verwaltung: Phase 4b.
+- Die Liste der erlaubten Blöcke wird mit den Nutzertests geschärft (Q5).
 
 ## Verweise
 

@@ -11,7 +11,7 @@
 $vereinswerk_root = dirname( __DIR__, 2 );
 
 if ( ! getenv( 'WP_PHPUNIT__TESTS_CONFIG' ) ) {
-	putenv( 'WP_PHPUNIT__TESTS_CONFIG=' . __DIR__ . '/wp-tests-config.php' );
+	putenv( 'WP_PHPUNIT__TESTS_CONFIG=' . __DIR__ . '/wp-tests-config.php' ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions.runtime_configuration_putenv -- wp-phpunit liest die Konfiguration aus der Umgebung.
 }
 
 require_once $vereinswerk_root . '/vendor/yoast/phpunit-polyfills/phpunitpolyfills-autoload.php';

@@ -25,10 +25,9 @@ defined( 'ABSPATH' ) || exit;
  *
  * Theme und Plugin greifen über `Kernel::instance()` bzw. die Action
  * `vereinswerk_kernel_loaded` auf die Dienste zu.
- */
-/*
- * Hinweis Text-Domain: Im Quellcode steht 'vereinswerk'. tools/sync-kernel.mjs ersetzt sie
- * je Kopie durch 'vereinswerk' (Theme) bzw. 'vereinswerk-core' (Plugin), damit jedes Paket die
+ *
+ * Text-Domain: Im Quellcode steht 'vereinswerk'. tools/sync-kernel.mjs ersetzt sie je
+ * Kopie durch 'vereinswerk' (Theme) bzw. 'vereinswerk-core' (Plugin), damit jedes Paket die
  * Kern-Texte über seine eigenen Sprachdateien übersetzt.
  */
 final class Kernel {
