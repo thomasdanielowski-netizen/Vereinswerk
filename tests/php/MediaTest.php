@@ -100,4 +100,14 @@ class MediaTest extends WP_UnitTestCase {
 		$request->set_header( 'content-type', 'application/json' );
 		$this->assertSame( 403, rest_get_server()->dispatch( $request )->get_status() );
 	}
+
+	public function test_plugin_texts_are_translated(): void {
+		$locale = static fn(): string => 'de_DE';
+		add_filter( 'locale', $locale );
+		\WirMittendrin\Core\Plugin::load_textdomain();
+		$this->assertSame( 'Vorher', __( 'Before', 'wir-mittendrin-core' ), 'Plugin-Texte erscheinen in der Sprache der Webseite.' );
+		$this->assertSame( 'Bildkategorien', __( 'Image categories', 'wir-mittendrin-core' ) );
+		remove_filter( 'locale', $locale );
+		unload_textdomain( 'wir-mittendrin-core' );
+	}
 }

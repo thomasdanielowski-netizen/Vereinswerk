@@ -28,7 +28,7 @@
 		"sync:kernel": "node tools/sync-kernel.mjs",
 		"check:kernel": "node tools/sync-kernel.mjs --check",
 		"check:requirements": "node tools/check-requirements.mjs",
-		"check:backlog": "WIR_MITTENDRIN_PHASE=4b python3 tools/projekt/check-backlog.py",
+		"check:backlog": "WIR_MITTENDRIN_PHASE=5 python3 tools/projekt/check-backlog.py",
 		"check:theme-json": "node tools/check-theme-json.mjs",
 		"check:contrast": "node tools/check-contrast.mjs",
 		"check:manifest-strings": "node tools/gen-manifest-strings.mjs --check",

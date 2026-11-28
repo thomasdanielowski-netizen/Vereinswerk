@@ -827,3 +827,12 @@ body.vw-links-underlined :where(p, li, td, figcaption) a:not(.wp-element-button)
 	margin-inline: auto;
 	max-width: var(--wp--style--global--wide-size);
 }
+
+/*
+ * Lange Wörter in Überschriften (z. B. „Nachbarschaftszentrum“) trennen
+ * bzw. umbrechen statt abschneiden (A28.08; Titelbilder: overflow hidden).
+ */
+:where(h1, h2, h3, h4, h5, h6, .wp-block-site-title, .vw-brand__title) {
+	hyphens: auto;
+	overflow-wrap: break-word;
+}

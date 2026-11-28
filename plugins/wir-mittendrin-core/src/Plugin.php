@@ -24,7 +24,9 @@ final class Plugin {
 	 * Start.
 	 */
 	public static function boot(): void {
-		add_action( 'init', array( self::class, 'load_textdomain' ), 0 );
+		// Vor dem Kern (after_setup_theme, Priorität 1): Die Einstellungen registrieren ihre
+		// Beschriftungen dort bereits übersetzt.
+		add_action( 'after_setup_theme', array( self::class, 'load_textdomain' ), 0 );
 		add_action(
 			'wir_mittendrin_kernel_loaded',
 			static function ( Kernel $kernel ): void {
@@ -40,6 +42,8 @@ final class Plugin {
 	 * Übersetzungen laden.
 	 */
 	public static function load_textdomain(): void {
-		load_plugin_textdomain( 'wir-mittendrin-core', false, dirname( plugin_basename( WIR_MITTENDRIN_CORE_FILE ) ) . '/languages' );
+		// Direkt aus dem Plugin laden: Das Nachladen „just in time“ fand die Datei nicht, sobald
+		// für die Text-Domain bereits ein anderer Pfad (Plugin-Wurzel) registriert war.
+		load_textdomain( 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . determine_locale() . '.mo' );
 	}
 }

@@ -1,8 +1,8 @@
-# Testinstallation (Phase 4b-2)
+# Testinstallation (Phase 5a)
 
 Mit dieser Anleitung probierst du Wir-mittendrin auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.4.1). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.5.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 94 Vorlagen, Slider, Galerien, Boxen und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
 
 ## 1. Voraussetzungen
 
@@ -20,9 +20,9 @@ Eine Testseite bekommst du zum Beispiel so:
 
 | Datei | Inhalt |
 |---|---|
-| `wir-mittendrin-0.4.1.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
-| `wir-mittendrin-core-0.4.1.zip` | Begleitplugin „Wir-mittendrin Core“ (Module; in dieser Phase nur der Schalter „Module“) |
-| `wir-mittendrin-beispielinhalte-0.4.1.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
+| `wir-mittendrin-0.5.0.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
+| `wir-mittendrin-core-0.5.0.zip` | Begleitplugin „Wir-mittendrin Core“ (Slider, Vorher-Nachher, Galerie mit Filter, Kennzahl, Bildkategorien und Urheberangabe; Module folgen in Phase 6) |
+| `wir-mittendrin-beispielinhalte-0.5.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
@@ -30,8 +30,8 @@ So kommst du an die Dateien:
 
 ## 3. Installieren
 
-1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.4.1.zip` › Jetzt installieren › **Aktivieren**. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
-2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.4.1.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
+1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.5.0.zip` › Jetzt installieren › **Aktivieren**. **Aktualisieren von 0.4.1:** Theme und Plugin hochladen und „Aktuelle Version durch hochgeladene Version ersetzen“ wählen; Einstellungen bleiben erhalten. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
+2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.5.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
 3. **Sprache:** Einstellungen › Allgemein › Sprache der Website: **Deutsch** (die Verwaltung spricht dich mit „du“ an). Unter Benutzer › Profil sollte die Sprache „Website-Sprache“ oder „Deutsch“ sein.
 
 Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
@@ -40,7 +40,7 @@ Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
 
 Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.4.1.zip` › Jetzt installieren › **Aktivieren**.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.5.0.zip` › Jetzt installieren › **Aktivieren**.
 2. Einmal auf „Wir-mittendrin“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
 3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Wir-mittendrin-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
 
@@ -63,6 +63,12 @@ Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beis
 | Einen Abschnitt aus der Vorlagenbibliothek einfügen, verschieben, ausblenden | Übersicht › „Startseite bearbeiten“ › Seitenaufbau rechts |
 | Hinweise vor dem Veröffentlichen ansehen (z. B. Bild ohne Beschreibung) | im Editor › „Veröffentlichen“ |
 | Eine frühere Version einer Seite zurückholen | Seitenaufbau › „Eine frühere Version wiederherstellen“ |
+| Hero, Boxen, Galerien und Slider aus der Bibliothek einfügen (Kategorien „Hero und Banner“, „Boxen“, „Medien“) | im Editor › „Abschnitt hinzufügen“ |
+| Slides sortieren, duplizieren, ausblenden | Slider auswählen › rechts „Slides“ |
+| Bildausschnitt für Smartphones wählen | Bild oder Titelbild auswählen › rechts „Bild auf Smartphones“ |
+| Eine Bildergalerie in drei Schritten anlegen | Übersicht › „Schnellstart“ › „Meine erste Bildergalerie“ |
+| Name, Infoleiste, Suche und Brotkrumen im Kopfbereich | Webseite gestalten › Kopfbereich |
+| Schriftgröße, Breiten, Buttons, Bewegung (Expertenmodus für Details) | Webseite gestalten › Schrift und Layout, Bewegung und Slider, Mobile Darstellung, Barrierefreiheit |
 
 Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden der Nutzertest-Runde 1](../ux/testleitfaden.md) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
 

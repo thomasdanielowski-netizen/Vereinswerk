@@ -1,6 +1,6 @@
 # Testkatalog Wir-mittendrin
 
-Stand: 28.11.2026 · Projektphase: 4b-2 (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“, „Ergebnisse Phase 4a“ und „Ergebnisse Phase 4b“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
+Stand: 28.11.2026 · Projektphase: 5a (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“, „Ergebnisse Phase 4a“ und „Ergebnisse Phase 5a“; Ergebnisse 4b stehen in den Phasenberichten 4b-1 und 4b-2) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
 Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](../projekt/anforderungsmatrix.md) · [Entwicklungsplan](../entwicklungsplan.md) · Protokolle: `docs/tests/manuell.md`, `docs/tests/nutzertests/`, `docs/tests/performance.md` (entstehen ab Phase 2)
 
@@ -149,7 +149,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-EXPERT-CSS | Individuelles CSS nur für edit_css; Speicherung über Global Styles | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A06.19 |
 | T-E2E-WIZARD | Einrichtungsassistent: 9 Bildschirme mit allen 13 Punkten aus A07.03–15 (Freigabe 8), Fortschritt, Überspringen, Fortsetzen, Ergebnis gespeichert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.36, A04.88, A07.01–A07.15, A07.17–A07.18, A37.20, A41.18, A43.04, A44.24, E05.08 |
 | T-E2E-WIZARD-NO-OVERWRITE | Assistent mit vorhandenen Seiten/Menüs/Startseite: Rückfrage, nichts überschrieben, Seiten als Entwurf | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A07.10–A07.11, A07.19, E01.16 |
-| T-E2E-QUICKSTART | Schnellstart-Abläufe führen in 2–4 Schritten zu einem Entwurf im Editor; Phase 4b: Startseite, Unterseite, Beitrag, Navigation; Galerie folgt in Phase 5, Projekt, Veranstaltung, Vorstand, Spende und Kontakt in Phase 6 | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 5, 6 | geplant | A07.20–A07.30, A44.23 |
+| T-E2E-QUICKSTART | Schnellstart-Abläufe führen in 2–4 Schritten zu einem Entwurf im Editor; Phase 4b: Startseite, Unterseite, Beitrag, Navigation; Phase 5a: Galerie; Projekt, Veranstaltung, Vorstand, Spende und Kontakt in Phase 6 | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 5, 6 | geplant | A07.20–A07.30, A44.23 |
 | T-E2E-COCKPIT | Cockpit: Kacheln, Zähler, Listen, „Fehlt noch“, Systemhinweise, Schnellaktionen, abschaltbar, Hinweise ausblendbar | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A08.01–A08.23, A44.22, E02.27 |
 | T-E2E-LIBRARY | Vorlagenbibliothek: Kategorien, Suche, Favoriten, Zuletzt verwendet, Meine Vorlagen, Detailvorschau, Einfügen, fehlendes Modul | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A03.39, A06.07, A06.09, A09.01–A09.02, E03.01–E03.14 |
 | T-E2E-PAGE-STRUCTURE | Seitenaufbau: Liste, Vorschau, Zusammenfassung, Bearbeiten, Verschieben (Maus/Tastatur), Duplizieren, Ausblenden, Löschen, Als Vorlage, Hinzufügen; Undo/Revision | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A10.01–A10.02, A10.42–A10.45, E01.01–E01.14 |
@@ -719,3 +719,34 @@ Geprüft wurde der klickbare Entwurf (`docs/ux/entwurf/`, Beispieldaten), nicht 
 | Überlauf und Konsolenfehler Entwurf | kein horizontaler Überlauf und keine Konsolenfehler in allen 112 Kombinationen aus Bildschirm, Modus und Breite |
 | Logik der Bedienbausteine | Vitest tests/js/admin-ui.test.js (Kontrastampel, Suche mit Synonymen und Umlauten, Entwurfstext) |
 | Informeller Nutzertest | **nicht durchgeführt** – Entscheidung des Auftraggebers am 28.11.2026: erst am Produkt in 4b. Testleitfaden und Protokollvorlage liegen in docs/ux/ bereit; Protokolle gehören nach docs/tests/nutzertests/ |
+
+## Ergebnisse Phase 5a (28.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Lauf {RUN}). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-VIS-PATTERNS`, `T-A11Y-PATTERNS`, `T-VIS-HERO`, `T-VIS-BOX`, `T-VIS-GALLERY`, `T-VIS-SLIDER` | alle 91 Abschnittsvorlagen (94 Vorlagen ohne die 3 Startseiten) in 4 Designs × 1440/390 px: kein Überlauf, axe ohne „serious“/„critical“, keine fremden Hosts, reduzierte Bewegung; Pixelvergleich 390 px, Sichtprüfung 1440 px (tests/visual/patterns.visual.js) |
+| `T-E2E-SLIDER-KEYBOARD`, `T-A11Y-SLIDER` | Pfeiltasten, Ansage „2 von 3“, Punkte mit `aria-current`, sichtbare Pause nur mit Autoplay, Live-Region still während Autoplay |
+| `T-E2E-SLIDER-NOJS` | ohne JavaScript: Bedienelemente verborgen, Spur per Tastatur erreichbar und waagerecht scrollbar, alle Slides im Markup |
+| `T-E2E-SLIDER-CREATE` | Slide-Verwaltung im Editor nur mit Schaltflächen: später/früher, duplizieren, ausblenden (Ziehen nicht automatisiert geprüft) |
+| `T-E2E-SLIDER-CONFIG` | geerbte globale Standards (2 je Ansicht, ohne Punkte), Abweichungen je Block (3 je Ansicht, Abstand 2 rem, 16:9, ohne Pfeile), 1 je Ansicht auf Smartphones |
+| `T-E2E-SLIDER-QUERY` | Beitragskarussell aus einer Abfrage, drei Slides, Weiterblättern |
+| `T-UNIT-SLIDER-ATTR` | PHPUnit SliderTest: Vererbung, Begrenzung, Autoplay aus ohne ausdrückliche Wahl, Bewegung global aus |
+| `T-A11Y-REDUCED-MOTION` | bei `prefers-reduced-motion` kein Autoplay, kein Einblenden; Animationen immer sichtbar |
+| `T-E2E-LIGHTBOX`, `T-A11Y-LIGHTBOX` | Core-Lightbox: Öffnen per Tastatur, Fokus im Dialog, Escape schließt, Fokus zurück auf das Bild (Wischen nicht geprüft) |
+| `T-E2E-BEFORE-AFTER` | Range-Regler per Tastatur (Ende → 100 %), Ansagetext; ohne JavaScript beide Bilder |
+| `T-E2E-GALLERY-FILTER` | mit JavaScript: Filter blendet aus, „Alle“ zeigt alles; ohne JavaScript alle Bilder sichtbar, keine Filterleiste |
+| `T-E2E-GALLERY`, `T-PERF-IMAGES` | Stile Kacheln, Masonry, Collage, waagerecht bei 1440/390 px ohne Überlauf; Bildunterschrift, Urheberangabe, Seitenverhältnis 4:3; `srcset`, `sizes`, `loading="lazy"` |
+| `T-E2E-HERO` | Mindesthöhe 75 vh, Bildfokus 20 %/30 % (Desktop) und 80 %/60 % (Smartphone), Überlagerung 60 %, Textposition unten links, drei Schaltflächen |
+| `T-E2E-SECTION-SUPPORTS` | Core-Unterstützungen der Gruppe (Hintergrund, Bild, Abstände, Layout, Ecken, Sichtbarkeit) und Animationsattribut; Sichtbarkeit pro Gerät im Frontend |
+| `T-E2E-ANIMATION` | Einblenden erst beim Scrollen, aus bei reduzierter Bewegung, auf Smartphones aus, global abschaltbar |
+| `T-E2E-BOX` | Panel „Box-Darstellung“: Ecken, Bild neben dem Text, gleich hohe Boxen; Kartenstile vorhanden |
+| `T-VIS-CARDS-EXTREME` | sehr lange Titel, sehr langes Wort, dreifacher Text in Spaltenkarten (4b-2) und Kartenraster mit Subgrid bei 1440/390/320 px (400 % Zoom **emuliert**): nichts abgeschnitten, kein Überlauf |
+| `T-PERF-CONDITIONAL-ASSETS` | Slider-Skript nur auf Seiten mit Slider; keine Block-Skripte auf Seiten ohne Block; keine fremden Hosts. Größe (gemessen): Slider 1,6 KB JS + 1,1 KB CSS gzip |
+| `T-E2E-THEME-NO-PLUGIN` | Plugin aus: Slider-Inhalte sichtbar, keine Fehler; Slider-Vorlagen gesperrt mit Grund „plugin“ |
+| `T-E2E-GLOBAL-STYLES`, `T-E2E-MODE-SWITCH` | Schrift und Layout: Expertenfelder nur im Expertenmodus, Entwurf ist nicht öffentlich, nach „Veröffentlichen“ wirken Klassen im Frontend; PHPUnit LayoutExtrasTest |
+| `T-E2E-HEADER`, `T-E2E-FOOTER` | Suche (auf Smartphones eigene Zeile) und Brotkrumen im Frontend; Infoleiste und Name per PHPUnit; Fußbereich-Reihenfolge per Schaltflächen als Entwurf |
+| `T-E2E-QUICKSTART` | fünfter Ablauf „Meine erste Bildergalerie“: Titel, Mehrfachauswahl aus der Mediathek, Darstellung, Entwurf im Editor |
+| `T-A11Y-ADMIN`, `T-VIS-ADMIN` | vier neue Bildschirme (Schrift und Layout, Bewegung und Slider, Mobile Darstellung, Barrierefreiheit) in beiden Modi und vier Breiten |
+| `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** |

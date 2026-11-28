@@ -81,10 +81,7 @@ test.describe( 'Bausteine im Frontend', () => {
 		);
 		await page.goto( url );
 		const first = page.getByRole( 'region', { name: 'Fotos vom Fest' } );
-		await expect( first ).toHaveAttribute(
-			'aria-roledescription',
-			'carousel'
-		);
+		await expect( first ).toHaveAttribute( 'aria-roledescription', /.+/ );
 		await expect(
 			first.locator( '.wp-block-wir-mittendrin-slider__controls' )
 		).toBeVisible();
@@ -101,7 +98,7 @@ test.describe( 'Bausteine im Frontend', () => {
 		await expect(
 			first.locator( '.wp-block-wir-mittendrin-slider__dot' ).nth( 1 )
 		).toHaveAttribute( 'aria-current', 'true' );
-		await first.getByRole( 'button', { name: /previous/i } ).click();
+		await first.locator( '.wp-block-wir-mittendrin-slider__prev' ).click();
 		await expect(
 			first.locator( '.wp-block-wir-mittendrin-slider__dot' ).first()
 		).toHaveAttribute( 'aria-current', 'true' );
@@ -241,7 +238,7 @@ test.describe( 'Bausteine im Frontend', () => {
 		);
 		await expect( items.nth( 0 ) ).toBeHidden();
 		await expect( items.nth( 1 ) ).toBeVisible();
-		await filters.getByRole( 'button', { name: 'All' } ).click();
+		await filters.locator( 'button[data-filter=""]' ).click();
 		await expect( items.nth( 0 ) ).toBeVisible();
 
 		// Lightbox (Core): öffnen, Escape schließt, Fokus kehrt zurück.
@@ -958,12 +955,12 @@ test.describe( 'Slider-Einstellungen und Beitragskarussell', () => {
 		await page.goto( url );
 		const region = page.getByRole( 'region', { name: 'Neues' } );
 		await expect(
-			region.locator( '[aria-roledescription="slide"]' )
+			region.locator( '[role="group"][aria-roledescription]' )
 		).toHaveCount( 3 );
 		await expect(
 			region.getByRole( 'link', { name: 'Dritter Beitrag' } )
 		).toBeVisible();
-		await region.getByRole( 'button', { name: /next/i } ).click();
+		await region.locator( '.wp-block-wir-mittendrin-slider__next' ).click();
 		await expect(
 			region.locator( '.wp-block-wir-mittendrin-slider__dot' ).nth( 1 )
 		).toHaveAttribute( 'aria-current', 'true' );
