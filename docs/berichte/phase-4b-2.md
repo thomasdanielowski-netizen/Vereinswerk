@@ -137,7 +137,7 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | Inhalte in der Sprache der Webseite | Seiten einer deutschen Webseite sollen deutsch sein, auch wenn die Verwaltung englisch eingestellt ist | ADR-028 Nr. 3, PHPUnit |
 | Vorlagen als Core-Muster, Metadaten daneben | keine doppelte Datenhaltung; funktioniert auch im Website-Editor und ohne Vereinswerk-Code | ADR-029 Nr. 1 |
 | Eigenes Bibliotheksfenster statt Core-Inserter | Favoriten, Einsatzbeispiele, Modulsperre, laienverständlich (E03) | ADR-029 Nr. 2 |
-| Layoutschutz über den Bearbeitungsmodus des Editors | keine Änderung am gespeicherten Inhalt, für Experten abschaltbar | ADR-029 Nr. 5, E2E |
+| Layoutschutz über den Bearbeitungsmodus des Editors | keine Änderung am gespeicherten Inhalt; nur im Einsteigermodus, dort abschaltbar; im Expertenmodus nie | ADR-029 Nr. 5, E2E |
 | Hinweise vor dem Veröffentlichen blockieren nie | Vereinsalltag darf nicht blockiert werden (Q5) | ADR-029 Nr. 7 |
 | Verwendungszahlen als Startdaten des Editors statt eigener Route `/usage/style` (**Abweichung vom Plan**) | eine Anfrage weniger; Stand beim Öffnen des Editors genügt | ADR-029 Nr. 6 |
 | Pixelvergleich der Vorlagen bei 390 px, bei 1440 px Sichtprüfung über Ganzseiten-Aufnahmen (**Abweichung**) | Baseline bleibt klein (60 Bilder, 2,9 MB statt rund 12 MB) | `tests/visual/patterns.visual.js` |
@@ -171,7 +171,8 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | axe/Überlauf Verwaltung | **184 / 184** ohne schwere Verstöße und ohne Überlauf (lokal) |
 | T-VIS-PATTERNS lokal | Überlauf, axe, fremde Hosts in 4 Designs × 2 Breiten **ohne Befund** |
 | CI Baseline | Lauf **46150813882** (Commit `ff5d46b`, `[visual-baseline]`): **alle 17 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, visuelle Prüfung (Baseline neu: 76 neue Aufnahmen, 36 geänderte Verwaltungsaufnahmen wegen neuer Navigationseinträge und Schaltflächen; Aufnahmen der Webseiten unverändert), UX-Entwurf, MariaDB-Vorschau |
-| CI Prüflauf | Lauf gegen die übernommene Baseline: Ergebnis im Nachtrag |
+| CI Prüflauf 1 | Lauf **46151699311** (Commit `022c528`): **14 von 17 Jobs grün, E2E in allen drei Engines rot.** Ursache war ein **Produktfehler**, den der neue Layoutschutz-Test aufgedeckt hat: Wer den Schalter „Abschnitte vor Layoutänderungen schützen“ einmal umgelegt hatte, behielt den Schutz auch nach dem Wechsel in den Expertenmodus. Der folgende Test `editor-modes` fand deshalb dort keinen Abstandsregler. Behoben: Der Schutz gilt nur im Einsteigermodus, der Schalter erscheint nur dort. Der Layoutschutz-Test prüft jetzt den Wechsel in den Expertenmodus mit (ohne die Korrektur nachweislich rot). Außerdem lief `admin.spec.js` „Suche findet Einstellungen“ in Firefox erst im zweiten Versuch grün (instabil, beobachten). |
+| CI Prüflauf 2 | Lauf nach der Korrektur: Ergebnis im Nachtrag |
 
 **Abgleich mit den freigegebenen Entwürfen (Seite an Seite):**
 
@@ -270,4 +271,5 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | `f25ef7a` | E2E-Tests, Fehler aus den Tests behoben |
 | `3eb2c78` | Nutzertest-Runde 1 vorbereitet, Seitenaufbau öffnet sich zuverlässig |
 | `ff5d46b` | Version 0.4.0, visuelle Prüfung der Vorlagen, neue Bildschirme in T-VIS-ADMIN |
-| (dieser) | Baseline, Layoutschutz-Test, Doku, ADR-028/029, Backlog, Bericht 4b-2 |
+| `022c528` | Baseline, Layoutschutz-Test, Doku, ADR-028/029, Backlog, Bericht 4b-2 |
+| (dieser) | Layoutschutz wirkt nur im Einsteigermodus (Fehler aus CI-Prüflauf 1), Test erweitert, ZIPs neu gebaut |

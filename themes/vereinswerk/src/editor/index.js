@@ -30,7 +30,10 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { layout } from '@wordpress/icons';
 import { registerPlugin } from '@wordpress/plugins';
 import { detectOverrides, resetOverride, styleOf } from './inheritance';
-import PageStructure, { useLayoutProtection } from './page-structure';
+import PageStructure, {
+	isLayoutProtected,
+	useLayoutProtection,
+} from './page-structure';
 import './prepublish';
 import { isHidden } from './summary';
 import './editor.scss';
@@ -476,11 +479,7 @@ registerPlugin( 'vereinswerk-layout-protection', {
 					.getBlockOrder()
 					.map( ( id ) => store.getBlock( id ) )
 					.filter( Boolean ),
-				protect:
-					s( preferencesStore ).get(
-						'vereinswerk',
-						'protectLayout'
-					) ?? config.mode === 'beginner',
+				protect: isLayoutProtected( s ),
 				postType: s( editorStore ).getCurrentPostType(),
 			};
 		}, [] );

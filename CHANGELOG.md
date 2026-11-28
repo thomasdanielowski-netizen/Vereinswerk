@@ -20,6 +20,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - REST: `/setup`, `/setup/restart`, `/setup/finish`, `/quickstart/*`, `/library`; Filter `vereinswerk_pattern_library`; Aktion `vereinswerk_setup_finished`
 
 ### Fixed
+- Layoutschutz wirkte nach einmaligem Umschalten auch im Expertenmodus weiter
 - Seitenaufbau öffnete sich im Einsteigermodus nicht zuverlässig
 - Der Link aus „Boxen“ zu einer Seite mit eigener Gestaltung wählte das Element nicht aus
 - Seitenlayouts: sichtbarer Text ist Teil des zugänglichen Namens

@@ -196,5 +196,34 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 			window.wp.data.select( 'core/editor' ).getEditedPostContent()
 		);
 		expect( content ).not.toContain( 'templateLock' );
+
+		// Die gemerkte Einstellung gilt nur im Einsteigermodus: im Expertenmodus kein Schutz.
+		await requestUtils.rest( {
+			path: '/wp/v2/users/me',
+			method: 'POST',
+			data: { meta: { vereinswerk_mode: 'expert' } },
+		} );
+		await admin.visitAdminPage(
+			'post.php',
+			`post=${ created.id }&action=edit&vw_panel=seitenaufbau`
+		);
+		await expect
+			.poll( () =>
+				page.evaluate( () =>
+					window.wp.data
+						.select( 'core/block-editor' )
+						.getBlockOrder().length
+				)
+			)
+			.toBe( 1 );
+		expect( await mode() ).toBe( 'default' );
+		await expect(
+			page.getByLabel( 'Protect the layout of sections' )
+		).toHaveCount( 0 );
+		await requestUtils.rest( {
+			path: '/wp/v2/users/me',
+			method: 'POST',
+			data: { meta: { vereinswerk_mode: 'beginner' } },
+		} );
 	} );
 } );

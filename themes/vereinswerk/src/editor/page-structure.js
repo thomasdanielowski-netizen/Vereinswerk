@@ -390,6 +390,22 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
 }
 
 /**
+ * Layoutschutz aktiv? Nur im Einsteigermodus; dort standardmäßig an und im Seitenaufbau
+ * abschaltbar (Editor-Einstellung `vereinswerk/protectLayout`). Im Expertenmodus nie.
+ *
+ * @param {Function} select `select` aus `useSelect`.
+ * @return {boolean} Schutz an.
+ */
+export function isLayoutProtected( select ) {
+	if ( config.mode !== 'beginner' ) {
+		return false;
+	}
+	return (
+		select( preferencesStore ).get( 'vereinswerk', 'protectLayout' ) ?? true
+	);
+}
+
+/**
  * Layoutschutz im Einsteigermodus (A06.10): Abschnitte nur inhaltlich bearbeitbar. Nutzt den
  * Bearbeitungsmodus des Block-Editors – am gespeicherten Inhalt ändert sich nichts.
  *
@@ -434,12 +450,7 @@ export default function PageStructure() {
 	const { moveBlockToPosition, insertBlocks } =
 		useDispatch( blockEditorStore );
 	const { set: setPreference } = useDispatch( preferencesStore );
-	const protect = useSelect(
-		( select ) =>
-			select( preferencesStore ).get( 'vereinswerk', 'protectLayout' ) ??
-			config.mode === 'beginner',
-		[]
-	);
+	const protect = useSelect( isLayoutProtected, [] );
 	const [ libraryOpen, setLibraryOpen ] = useState( false );
 
 	const onDragStart = ( event, clientId ) => {
@@ -547,19 +558,24 @@ export default function PageStructure() {
 							'vereinswerk'
 						) }
 			</p>
-			<CheckboxControl
-				__nextHasNoMarginBottom
-				className="vw-structure__protect"
-				label={ __( 'Protect the layout of sections', 'vereinswerk' ) }
-				help={ __(
-					'Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident.',
-					'vereinswerk'
-				) }
-				checked={ !! protect }
-				onChange={ ( on ) =>
-					setPreference( 'vereinswerk', 'protectLayout', on )
-				}
-			/>
+			{ config.mode === 'beginner' && (
+				<CheckboxControl
+					__nextHasNoMarginBottom
+					className="vw-structure__protect"
+					label={ __(
+						'Protect the layout of sections',
+						'vereinswerk'
+					) }
+					help={ __(
+						'Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident.',
+						'vereinswerk'
+					) }
+					checked={ !! protect }
+					onChange={ ( on ) =>
+						setPreference( 'vereinswerk', 'protectLayout', on )
+					}
+				/>
+			) }
 			{ revisionsCount > 0 && lastRevisionId && (
 				<Button
 					variant="link"

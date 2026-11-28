@@ -35,6 +35,7 @@
 5. **Layoutschutz im Einsteigermodus (A06.10)** über den Bearbeitungsmodus des Block-Editors (`setBlockEditingMode( id, 'contentOnly' )`) für die Abschnitte der obersten Ebene:
    - **ohne Änderung am gespeicherten Inhalt**
    - abschaltbar im Seitenaufbau, gemerkt in den Editor-Einstellungen
+   - gilt **nur im Einsteigermodus**; im Expertenmodus wirkt er nie, auch wenn die gemerkte Einstellung „an“ ist, und der Schalter erscheint dort nicht
    - Verschieben, Duplizieren, Ausblenden und Löschen laufen weiter über den Seitenaufbau.
 6. **Vererbung im Editor:**
    - Das Panel „Gestaltung dieses Elements“ zeigt bei Stil-Elementen „Elemente mit diesem Stil: N (auf M Seiten)“ aus dem Verwendungsindex und verlinkt zur globalen Einstellung.
