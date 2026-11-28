@@ -41,7 +41,7 @@ Regeln:
 | T-PERF-\* | automatisiert | Lighthouse CI gegen wp-env mit festen Demoinhalten, Asset-Inventar | Core Web Vitals, Budgets, bedarfsabhängiges Laden |
 | T-SEC-\* | automatisiert | PHPUnit-/Playwright-Negativtests, PHPCS-Security, PHPStan, composer/npm audit, Secret-Scan | Sicherheit und Nicht-Öffentlichkeit |
 | T-MAN-\* | manuell | Checklisten (docs/tests/manuell.md), echte Browser/Geräte/Hilfstechnik, Reviews | Was nicht (vollständig) automatisierbar ist |
-| T-USER-01 … T-USER-21 | Nutzertest | Protokolle in docs/tests/nutzertests/ mit 3–5 realen Testpersonen ohne Technikkenntnisse | Benutzerfreundlichkeit (12 Szenarien PA 43 + 9 Szenarien E11) |
+| T-USER-01 … T-USER-22 | Nutzertest | Protokolle in docs/tests/nutzertests/ mit 3–5 realen Testpersonen ohne Technikkenntnisse | Benutzerfreundlichkeit (12 Szenarien PA 43 + 9 Szenarien E11 + T-USER-22 „Galerie erstellen“) |
 
 Wildcard-Verweise in anderen Dokumenten (z. B. ADRs) bedeuten: `T-VIS-SITE-*` = T-VIS-SITE-GEMEINSCHAFT, T-VIS-SITE-LEBENSFREUDE, T-VIS-SITE-KLARHEIT, T-VIS-SITE-TRADITION; `T-UNIT-DEMO-*` = T-UNIT-DEMO-FINGERPRINT, T-UNIT-DEMO-USAGE.
 
@@ -345,8 +345,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-USER-19 | Nutzertest-Szenario 19: Versehentliche Layoutänderung korrigieren | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 4b | geplant | A06.11, A34.21, A35.01, A46.28, E11.08 |
 | T-USER-20 | Nutzertest-Szenario 20: Slideshow ohne technische Vorkenntnisse erstellen | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 6 | geplant | A46.21, E11.09, Q5.08 |
 | T-USER-21 | Nutzertest-Szenario 21: Änderung zunächst nur in der Vorschau ansehen | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 4b | geplant | E05.11, E11.10 |
+| T-USER-22 | Nutzertest-Szenario 22: Galerie erstellen (ergänzt 28.11.2026, OE-05) | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 6 | geplant | A46.22 |
 
-## 5. Nutzerszenarien T-USER-01 … T-USER-21 (ausformuliert)
+## 5. Nutzerszenarien T-USER-01 … T-USER-22 (ausformuliert)
 
 Gemeinsame Rahmenbedingungen für alle Szenarien:
 
@@ -663,8 +664,23 @@ Gemeinsame Rahmenbedingungen für alle Szenarien:
 | Backlog-Bezug | E05.11, E11.10 |
 | Status | geplant |
 
+### T-USER-22 – Galerie erstellen
+
+| Feld | Inhalt |
+|---|---|
+| Quelle | PA 46 (Benutzerfreundlichkeit: „Eine Galerie erstellen“), ergänzt mit Zustimmung des Auftraggebers am 28.11.2026 (OE-05) |
+| Aufgabe (an die Testperson) | Lege auf der Seite „Über uns“ eine Bildergalerie mit sechs Fotos vom Sommerfest an, ergänze bei jedem Foto eine kurze Beschreibung für blinde Menschen und prüfe die Galerie auf dem Smartphone. |
+| Startzustand | Eingerichtete Webseite (Demo Design 1); sechs Fotos liegen auf dem Testrechner, noch nicht in der Mediathek. |
+| Erwartetes Ergebnis | Galerie mit sechs Bildern veröffentlicht, Alternativtexte vorhanden, Vollbildansicht mit Blättern funktioniert, Darstellung auf dem Smartphone ohne Überlauf. |
+| Messgrößen | Schritte, Zeit (Abbruch nach 15 min), Fehler, Hilfebedarf (0–3), SEQ 1–7, Ergebnisqualität |
+| Beobachtungsschwerpunkt | Hochladen mehrerer Bilder, Galerie-Variante wählen, Verständnis „Alternativtext“, Hinweis auf fehlende Alternativtexte |
+| Runden | 2, 3 |
+| Backlog-Bezug | A46.22, A14.01–A14.30 (Auswahl) |
+| Status | geplant |
+
 ## 6. Änderungsprotokoll
 
 | Datum | Änderung |
 |---|---|
 | 27.11.2026 | Erstanlage: alle im Backlog und in der Anforderungsmatrix verwendeten Test-IDs, Nutzerszenarien T-USER-01 … T-USER-21 ausformuliert; Status aller Tests „geplant“ |
+| 28.11.2026 | T-USER-22 „Galerie erstellen“ ergänzt (Zustimmung Auftraggeber 28.11.2026, schließt OE-05) |

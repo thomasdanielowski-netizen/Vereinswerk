@@ -18,6 +18,7 @@ TEST_RE = r"T-(?:UNIT|E2E|A11Y|VIS|PERF|SEC|MAN|USER)-[A-Z0-9-]*[A-Z0-9]"
 STATUS = {"offen", "in Arbeit", "umgesetzt", "abgenommen", "zurückgestellt (mit Abstimmung)"}
 TSTATUS = {"geplant", "automatisiert – bestanden", "automatisiert – fehlgeschlagen", "manuell – bestanden",
            "manuell – fehlgeschlagen", "nicht durchgeführt", "–"}
+USER_SCENARIOS = 22  # Anzahl Nutzerszenarien (Plan §20; T-USER-22 seit 28.11.2026)
 PHASES = {"1", "1b", "2", "3", "4a", "4b", "5", "6", "7", "8", "9"}
 CATS = ("Theme+Plugin", "Theme", "Plugin", "Doku", "Build/CI", "Prozess")
 err, warn = [], []
@@ -118,7 +119,7 @@ for line in TK.splitlines():
         if c[2] not in ("automatisiert", "manuell", "Nutzertest"):
             err.append(f"Katalog: {m.group(1)} Art {c[2]!r}")
 user_sections = re.findall(r"^### (T-USER-\d\d) – ", TK, re.M)
-if user_sections != [f"T-USER-{i:02d}" for i in range(1, 22)]:
+if user_sections != [f"T-USER-{i:02d}" for i in range(1, USER_SCENARIOS + 1)]:
     err.append(f"Katalog: Nutzerszenarien unvollständig: {user_sections}")
 for us in user_sections:
     block = TK.split(f"### {us} – ", 1)[1].split("\n### ", 1)[0]
@@ -167,7 +168,7 @@ for m in re.finditer(TEST_RE, MX):
         pass
 mx_tests = set(m.group(0) for m in re.finditer(TEST_RE, MX) if MX[m.end():m.end()+2] != "-*" and MX[m.end():m.end()+3] != "-\\*")  # Wildcards wie T-VIS-SITE-* ausgenommen
 for t in sorted(mx_tests - set(cat_tests)):
-    if t not in ("T-USER-01", "T-USER-21"):
+    if t not in ("T-USER-01", f"T-USER-{USER_SCENARIOS:02d}"):
         err.append(f"Matrix: Test-ID {t} fehlt im Katalog")
 
 # ---------------------------------------------------------------- inhaltliche Stichproben

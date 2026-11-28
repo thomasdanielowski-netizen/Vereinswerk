@@ -774,7 +774,7 @@ Phase 1b (Inventar) und Phase 7 (Umsetzung):
 
 **Manuell** gemäß Checkliste in `docs/tests/manuell.md`: alle unter Abschnitt 43 der Anforderungen genannten Fälle, darunter Browser und Geräte, Screenreader-Stichproben, Extremdaten (lange Texte und Menüs, fehlende Bilder, viele Projekte und Beiträge), Updates, Import und Export.
 
-**Nutzertests:** die 12 Szenarien des Projektauftrags **plus 9 ergänzte Szenarien (Ergänzung 11)**, insgesamt 21, mit 3–5 Vereinsmitgliedern ohne Technikkenntnisse:
+**Nutzertests:** die 12 Szenarien des Projektauftrags **plus 9 ergänzte Szenarien (Ergänzung 11) plus T-USER-22 „Galerie erstellen“ (Entscheidung 28.11.2026)**, insgesamt 22, mit 3–5 Vereinsmitgliedern ohne Technikkenntnisse:
 - 13 Startseitenabschnitt hinzufügen
 - 14 Reihenfolge von Abschnitten ändern
 - 15 Abschnitt vorübergehend ausblenden
@@ -838,7 +838,7 @@ Nach jeder Phase gibt es einen **strukturierten Phasenbericht** (Abschnitt 27.3)
 ## 23. Verbindliche Abnahmekriterien (Gesamtprojekt)
 
 Übernommen aus Abschnitt 46 der Anforderungen, ergänzt um messbare Ziele:
-- **Nutzertests:** Jedes der **21** Szenarien schaffen mindestens 80 % der Testpersonen ohne Hilfe; durchschnittliche SEQ ≥ 5,5; kein Szenario mit Datenverlust. Nachweis nur durch ausgefüllte Protokolle realer Tests.
+- **Nutzertests:** Jedes der **22** Szenarien schaffen mindestens 80 % der Testpersonen ohne Hilfe; durchschnittliche SEQ ≥ 5,5; kein Szenario mit Datenverlust. Nachweis nur durch ausgefüllte Protokolle realer Tests.
 - **Technik:**
   - 0 PHP-Notices oder -Warnings bei `WP_DEBUG`, 0 JS-Konsolenfehler auf den Demoseiten
   - 0 fremde Hosts bei Standardkonfiguration
@@ -854,7 +854,7 @@ Nach jeder Phase gibt es einen **strukturierten Phasenbericht** (Abschnitt 27.3)
 | Nr. | Entscheidung | Vorschlag | Status |
 |---|---|---|---|
 | ADR-001 | Trennung Theme/Plugin | wie Abschnitt 4 | **bestätigt** |
-| ADR-002 | Kompatibilität | **WP ≥ 7.1** (nach Verifikation), PHP ≥ 8.3, eine Quelle (`requirements.json`) | angepasst in Phase 1b, Bestätigung ausstehend |
+| ADR-002 | Kompatibilität | **WP ≥ 7.1**, PHP ≥ 8.3, eine Quelle (`requirements.json`) | **entschieden 28.11.2026** |
 | ADR-003 | Repo-Struktur | Monorepo mit npm-Workspaces + Composer | vorgeschlagen |
 | ADR-004 | Vertrieb | eigener Vertrieb, GitHub Releases | **entschieden** |
 | ADR-005 | Designwechsel | Snapshots pro Design + Global-Styles-Revisionen + Entwurfsebene, sichere Vorschau | Spike in Phase 2 |
@@ -916,7 +916,7 @@ Nach jeder Phase gibt es einen **strukturierten Phasenbericht** (Abschnitt 27.3)
 
 ### 27.2 Anforderungsmatrix `docs/projekt/anforderungsmatrix.md`
 - Kompakte Zuordnung **Anforderung → Komponente (Theme/Plugin/Modul/Block/Pattern/Template) → Phase → Abnahmetest(s) → Teststatus**, gruppiert nach Auftragsabschnitt.
-- Abnahmetests haben IDs (`T-E2E-…`, `T-UNIT-…`, `T-A11Y-…`, `T-VIS-…`, `T-PERF-…`, `T-MAN-…`, `T-USER-01…21`) und sind in `docs/tests/testkatalog.md` beschrieben.
+- Abnahmetests haben IDs (`T-E2E-…`, `T-UNIT-…`, `T-A11Y-…`, `T-VIS-…`, `T-PERF-…`, `T-MAN-…`, `T-USER-01…22`) und sind in `docs/tests/testkatalog.md` beschrieben.
 - Ein Konsistenz-Skript (`tools/check-backlog`, ab Phase 2) prüft, dass jede Backlog-ID in der Matrix vorkommt und jede Test-ID existiert.
 
 ### 27.3 Phasenbericht (Vorlage `docs/berichte/vorlage-phasenbericht.md`)

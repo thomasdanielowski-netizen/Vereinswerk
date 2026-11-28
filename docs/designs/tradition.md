@@ -175,7 +175,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 |---|---|---|---|
 | A1 | sichtbarer Fokusindikator: 3 px `#110A35` mit 2 px Abstand + Pfirsich-Halo | WCAG 2.4.7 / 2.4.11 / 1.4.11; das Original hat keinen sichtbaren Fokus (B1) | nur bei Tastaturbedienung |
 | A2 | Button-Beschriftung fett (700) statt 400; Hover dunkler (`#B9520A`) statt heller (`#F58334`) | Weiß auf `#EA670C` (3,26 : 1) ist nur für große bzw. fette Schrift ausreichend; Hover `#F58334` hätte 2,57 : 1 | gering |
-| A3 | Fußbereich und orange Boxen standardmäßig `#B9520A` statt `#EA670C`; Option „Originalfarbe“ mit Kontrastwarnung im Admin | Weißer Fließtext 20 px auf `#EA670C` = 3,26 : 1 < 4,5 : 1 | **deutlich** (dunkleres Orange) – Entscheidung des Vereins nötig |
+| A3 | Fußbereich und orange Boxen standardmäßig `#B9520A` statt `#EA670C`; Option „Originalfarbe“ mit Kontrastwarnung im Admin | Weißer Fließtext 20 px auf `#EA670C` = 3,26 : 1 < 4,5 : 1 | **deutlich** (dunkleres Orange) – **entschieden 28.11.2026** (Option „Originalfarbe“ bleibt) |
 | A4 | aktiver Menüpunkt zusätzlich unterstrichen | Information nicht nur über Farbe (WCAG 1.4.1) | gering |
 | A5 | Downloads als Download-Liste (mit Dateityp und -größe) statt als H1-Überschrift | Überschriftenhierarchie (B5), bessere Information | mittel |
 | A6 | Zeilenhöhe Fließtext 1,5 statt 1,35 | Lesbarkeit und WCAG 1.4.12 | gering |
@@ -209,4 +209,4 @@ Bis diese Ressourcen vorliegen, verwendet die Demo **deutlich gekennzeichnete Pl
 - **Visueller Vergleich (T-VIS-SITE-TRADITION):** Für jede der 10 Referenzseiten wird die Tradition-Demo bei 1440, 1024, 768 und 390 px aufgenommen und neben bzw. über die Referenz-Screenshots (`docs/analyse/.../screenshots/`) gelegt. Bewertet werden Gesamteindruck, Header, Banner, Typografie, Farben, Abstände, Bilder, Boxen und Fußbereich nach dem Bogen aus ADR-023.
 - **Messbarer Abgleich:** Die Abweichung der gemessenen Werte (Schriftgrößen, Breiten, Radien, Farben) bleibt innerhalb von ±2 px bzw. identischen Farbwerten, außer bei den Abweichungen A1–A15.
 - **Bewertung an vollständig gerenderten Seiten** (Q6), nicht an Einzelkomponenten.
-- **Offen bis zur Entscheidung des Vereins:** A3 (Standard dunkleres Orange gegenüber Originalorange mit Warnhinweis).
+- **A3 entschieden (28.11.2026, Auftraggeber):** Standard `#B9520A` für Flächen mit weißem Fließtext; Originalorange `#EA670C` als wählbare Option mit Kontrastwarnung im Admin. Abstimmung mit dem Verein bleibt empfohlen.

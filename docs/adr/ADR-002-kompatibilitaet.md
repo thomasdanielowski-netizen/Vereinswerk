@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen (nach Verifikation Phase 1b angepasst) – Bestätigung durch den Auftraggeber ausstehend** |
+| Status | **entschieden** (28.11.2026, Zustimmung Auftraggeber): Minimum WordPress 7.1, PHP 8.3; Matrix gemäß `docs/projekt/kompatibilitaet.md`, Abschnitt 4 |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme, Plugin, CI, Dokumentation, Installationspakete |
