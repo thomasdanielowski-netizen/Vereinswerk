@@ -78,6 +78,11 @@ export function issueText( issue ) {
 				'A paragraph is very long. Short paragraphs with one idea each are easier to read.',
 				'wir-mittendrin'
 			);
+		case 'card-long':
+			return __(
+				'This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page.',
+				'wir-mittendrin'
+			);
 	}
 	return '';
 }

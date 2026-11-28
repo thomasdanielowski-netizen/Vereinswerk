@@ -4,6 +4,7 @@
  */
 import { describe, expect, it } from 'vitest';
 import {
+	cardLengthIssues,
 	contrastIssues,
 	headingIssues,
 	imageHints,
@@ -224,5 +225,78 @@ describe( 'imageHints', () => {
 			} )
 		).toEqual( [] );
 		expect( imageHints( null ) ).toEqual( [] );
+	} );
+} );
+
+describe( 'cardLengthIssues (A13.46, E06.10)', () => {
+	const para = ( text, id ) => ( {
+		name: 'core/paragraph',
+		clientId: id,
+		attributes: { content: text },
+		innerBlocks: [],
+	} );
+	const card = ( id, text ) => ( {
+		name: 'core/group',
+		clientId: id,
+		attributes: { className: 'is-style-karte-rahmen wm-box--square' },
+		innerBlocks: [ para( text, id + '-p' ) ],
+	} );
+	const grid = ( cards ) => [
+		{
+			name: 'core/group',
+			clientId: 'grid',
+			attributes: { className: 'wm-cards' },
+			innerBlocks: cards,
+		},
+	];
+	const short = 'Kurzer Text über ein Angebot des Vereins.';
+
+	it( 'markiert nur die deutlich längere Karte einer Reihe', () => {
+		const long = short.repeat( 8 );
+		const issues = cardLengthIssues(
+			grid( [
+				card( 'a', short ),
+				card( 'b', long ),
+				card( 'c', short ),
+			] )
+		);
+		expect( issues ).toEqual( [ { type: 'card-long', clientId: 'b' } ] );
+	} );
+
+	it( 'schweigt bei ähnlich langen oder insgesamt kurzen Texten', () => {
+		expect(
+			cardLengthIssues(
+				grid( [ card( 'a', short ), card( 'b', short + short ) ] )
+			)
+		).toEqual( [] );
+		expect(
+			cardLengthIssues(
+				grid( [ card( 'a', 'Hi' ), card( 'b', short ) ] )
+			)
+		).toEqual( [] );
+	} );
+
+	it( 'erkennt Karten in Spalten', () => {
+		const column = ( id, text ) => ( {
+			name: 'core/column',
+			clientId: 'col-' + id,
+			attributes: {},
+			innerBlocks: [ card( id, text ) ],
+		} );
+		const columns = [
+			{
+				name: 'core/columns',
+				clientId: 'cols',
+				attributes: {},
+				innerBlocks: [
+					column( 'a', short ),
+					column( 'b', short.repeat( 10 ) ),
+					column( 'c', short ),
+				],
+			},
+		];
+		expect( cardLengthIssues( columns ) ).toEqual( [
+			{ type: 'card-long', clientId: 'b' },
+		] );
 	} );
 } );

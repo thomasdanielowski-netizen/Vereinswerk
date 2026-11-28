@@ -53,6 +53,7 @@ final class PatternLibrary {
 			'wir-mittendrin-banner'      => __( 'Banners', 'wir-mittendrin' ),
 			'wir-mittendrin-text-bild'   => __( 'Text and image', 'wir-mittendrin' ),
 			'wir-mittendrin-karten'      => __( 'Cards', 'wir-mittendrin' ),
+			'wir-mittendrin-boxen'       => __( 'Boxes', 'wir-mittendrin' ),
 			'wir-mittendrin-zahlen'      => __( 'Numbers', 'wir-mittendrin' ),
 			'wir-mittendrin-hinweise'    => __( 'Quotes and notices', 'wir-mittendrin' ),
 			'wir-mittendrin-aufrufe'     => __( 'Calls to action', 'wir-mittendrin' ),

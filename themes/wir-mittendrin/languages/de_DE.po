@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:09:34+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:25:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -112,22 +112,22 @@ msgid "Visible on:"
 msgstr "Sichtbar auf:"
 
 #: packages/admin-ui/src/components/small.js:97
-#: src/editor/prepublish.js:138
+#: src/editor/prepublish.js:143
 msgid "Show"
 msgstr "Zeigen"
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:253
+#: src/editor/index.js:254
 msgid "Global"
 msgstr "Global"
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:273
+#: src/editor/index.js:274
 msgid "Individual"
 msgstr "Individuell"
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:291
+#: src/editor/index.js:292
 msgid "Use global setting"
 msgstr "Globale Einstellung verwenden"
 
@@ -347,6 +347,7 @@ msgstr "Spenden"
 
 #: inc/Admin/Assistant.php:235
 #: inc/Admin/Assistant.php:812
+#: patterns/box-info.php:52
 #: patterns/footer-2sp.php:26
 #: patterns/footer-3sp.php:26
 #: patterns/footer-4sp.php:26
@@ -646,7 +647,7 @@ msgid "Text"
 msgstr "Text"
 
 #: inc/Design/BlockStyles.php:59
-#: src/editor/index.js:191
+#: src/editor/index.js:192
 msgid "Rounded corners"
 msgstr "Abgerundete Ecken"
 
@@ -1230,14 +1231,86 @@ msgid "Ask for donations. The bank details are taken from “Manage website › 
 msgstr "Um Spenden bitten. Die Bankverbindung kommt aus „Webseite verwalten › Vereinsdaten“ und bleibt automatisch aktuell."
 
 #: inc/Editor/pattern-meta.php:27
+msgid "Short, equally important pieces of information, for example what we offer, who we are and how to join."
+msgstr "Kurze, gleich wichtige Informationen, zum Beispiel was wir anbieten, wer wir sind und wie man mitmacht."
+
+#: inc/Editor/pattern-meta.php:28
+msgid "Opening hours, meeting place and contact at a glance."
+msgstr "Öffnungszeiten, Treffpunkt und Kontakt auf einen Blick."
+
+#: inc/Editor/pattern-meta.php:29
+msgid "Draw attention to a change or a piece of information."
+msgstr "Auf eine Änderung oder eine Information aufmerksam machen."
+
+#: inc/Editor/pattern-meta.php:30
+msgid "Warn about closures, deadlines or risks."
+msgstr "Vor Schließungen, Fristen oder Risiken warnen."
+
+#: inc/Editor/pattern-meta.php:31
+msgid "Share good news or confirm that something worked."
+msgstr "Gute Nachrichten teilen oder bestätigen, dass etwas geklappt hat."
+
+#: inc/Editor/pattern-meta.php:32
+msgid "Lead into areas or offers with strong photos."
+msgstr "Mit starken Fotos in Bereiche oder Angebote einführen."
+
+#: inc/Editor/pattern-meta.php:33
+msgid "Present services or values clearly, even without photos."
+msgstr "Leistungen oder Werte übersichtlich zeigen, auch ohne Fotos."
+
+#: inc/Editor/pattern-meta.php:34
+msgid "Present two offers in a little more detail."
+msgstr "Zwei Angebote etwas ausführlicher vorstellen."
+
+#: inc/Editor/pattern-meta.php:35
+msgid "Present current projects. With the projects module (later) they can be filled automatically."
+msgstr "Aktuelle Projekte vorstellen. Mit dem Modul „Projekte“ (später) lassen sie sich automatisch füllen."
+
+#: inc/Editor/pattern-meta.php:36
+msgid "Announce upcoming events. With the events module (later) they can be filled automatically."
+msgstr "Kommende Termine ankündigen. Mit dem Modul „Veranstaltungen“ (später) lassen sie sich automatisch füllen."
+
+#: inc/Editor/pattern-meta.php:37
+msgid "Introduce contact persons or the board. With the team module (later) they can be filled automatically."
+msgstr "Ansprechpersonen oder den Vorstand vorstellen. Mit dem Modul „Team“ (später) lassen sie sich automatisch füllen."
+
+#: inc/Editor/pattern-meta.php:38
+msgid "Show address, e-mail and phone. Changes in “Manage website › Club data” appear here automatically."
+msgstr "Adresse, E-Mail und Telefon zeigen. Änderungen unter „Webseite verwalten › Vereinsdaten“ erscheinen hier automatisch."
+
+#: inc/Editor/pattern-meta.php:39
+msgid "Ask for donations in the side column or at the end of a page."
+msgstr "In der Seitenspalte oder am Ende einer Seite um Spenden bitten."
+
+#: inc/Editor/pattern-meta.php:40
+msgid "Offer statutes, membership forms or reports for download. Link the button to the file."
+msgstr "Satzung, Mitgliedsantrag oder Berichte zum Herunterladen anbieten. Verknüpfe die Schaltfläche mit der Datei."
+
+#: inc/Editor/pattern-meta.php:41
+msgid "Let people have their say, for example on the home page or a project page."
+msgstr "Menschen zu Wort kommen lassen, zum Beispiel auf der Startseite oder einer Projektseite."
+
+#: inc/Editor/pattern-meta.php:42
+msgid "Show what your club has achieved in numbers."
+msgstr "In Zahlen zeigen, was euer Verein erreicht hat."
+
+#: inc/Editor/pattern-meta.php:43
+msgid "Thank partners and sponsors. With the partners module (later) they can be filled automatically."
+msgstr "Partnern und Sponsoren danken. Mit dem Modul „Partner“ (später) lassen sie sich automatisch füllen."
+
+#: inc/Editor/pattern-meta.php:44
+msgid "Invite visitors to become a member or to help, side by side."
+msgstr "Besucher nebeneinander einladen, Mitglied zu werden oder mitzuhelfen."
+
+#: inc/Editor/pattern-meta.php:45
 msgid "A clear home page for most clubs."
 msgstr "Eine übersichtliche Startseite für die meisten Vereine."
 
-#: inc/Editor/pattern-meta.php:28
+#: inc/Editor/pattern-meta.php:46
 msgid "When there are few photos yet: a calm home page that is quickly filled."
 msgstr "Wenn es noch wenige Fotos gibt: eine ruhige Startseite, die schnell gefüllt ist."
 
-#: inc/Editor/pattern-meta.php:29
+#: inc/Editor/pattern-meta.php:47
 msgid "For clubs with a lot to tell and photos to show."
 msgstr "Für Vereine mit viel zu erzählen und Fotos zum Zeigen."
 
@@ -1255,18 +1328,22 @@ msgid "Cards"
 msgstr "Karten"
 
 #: inc/Editor/PatternLibrary.php:56
+msgid "Boxes"
+msgstr "Boxen"
+
+#: inc/Editor/PatternLibrary.php:57
 msgid "Numbers"
 msgstr "Zahlen"
 
-#: inc/Editor/PatternLibrary.php:57
+#: inc/Editor/PatternLibrary.php:58
 msgid "Quotes and notices"
 msgstr "Zitate und Hinweise"
 
-#: inc/Editor/PatternLibrary.php:58
+#: inc/Editor/PatternLibrary.php:59
 msgid "Calls to action"
 msgstr "Aufrufe"
 
-#: inc/Editor/PatternLibrary.php:59
+#: inc/Editor/PatternLibrary.php:60
 msgid "Home pages"
 msgstr "Startseiten"
 
@@ -1510,6 +1587,7 @@ msgid "Introduction without image"
 msgstr "Einleitung ohne Bild"
 
 #: patterns/banner-schlicht.php:19
+#: patterns/box-icon.php:20
 msgid "What we stand for"
 msgstr "Wofür wir stehen"
 
@@ -1518,6 +1596,7 @@ msgid "Describe in a few sentences what this page is about. Short sentences and 
 msgstr "Beschreibe in wenigen Sätzen, worum es auf dieser Seite geht. Kurze Sätze und bekannte Wörter sind für alle gut zu lesen."
 
 #: patterns/banner-schlicht.php:28
+#: patterns/box-kontakt.php:26
 msgid "Contact us"
 msgstr "Schreib uns"
 
@@ -1574,12 +1653,713 @@ msgid "Read more"
 msgstr "Weiterlesen"
 
 #: patterns/bild-text.php:37
+#: patterns/box-bild-text.php:26
+#: patterns/box-bild-text.php:46
+#: patterns/box-bild.php:26
+#: patterns/box-bild.php:42
+#: patterns/box-bild.php:58
+#: patterns/box-person.php:26
+#: patterns/box-person.php:46
+#: patterns/box-person.php:66
+#: patterns/box-projekt.php:26
+#: patterns/box-projekt.php:50
+#: patterns/box-projekt.php:74
 #: patterns/karten-bild.php:30
 #: patterns/karten-bild.php:52
 #: patterns/karten-bild.php:74
 #: patterns/text-bild.php:21
 msgid "Placeholder image: replace with your own photo"
 msgstr "Platzhalterbild: bitte durch ein eigenes Foto ersetzen"
+
+#: patterns/box-aufruf.php
+msgctxt "Pattern title"
+msgid "Call-to-action boxes"
+msgstr "Aufruf-Boxen"
+
+#: patterns/box-aufruf.php
+msgctxt "Pattern description"
+msgid "Two highlighted boxes, each with an invitation and buttons."
+msgstr "Zwei hervorgehobene Boxen mit je einer Einladung und Schaltflächen."
+
+#: patterns/box-aufruf.php:18
+msgid "Call-to-action boxes"
+msgstr "Aufruf-Boxen"
+
+#: patterns/box-aufruf.php:22
+#: patterns/karten-zwei.php:26
+#: patterns/zahlen-dunkel.php:56
+msgid "Become a member"
+msgstr "Mitglied werden"
+
+#: patterns/box-aufruf.php:26
+msgid "From 2 euros a month you support our work and have a say."
+msgstr "Ab 2 Euro im Monat unterstützt du unsere Arbeit und redest mit."
+
+#: patterns/box-aufruf.php:31
+msgid "Become a member now"
+msgstr "Jetzt Mitglied werden"
+
+#: patterns/box-aufruf.php:38
+msgid "Help as a volunteer"
+msgstr "Hilf ehrenamtlich mit"
+
+#: patterns/box-aufruf.php:42
+msgid "Whether once or regularly: we look forward to every helping hand."
+msgstr "Ob einmal oder regelmäßig: Wir freuen uns über jede helfende Hand."
+
+#: patterns/box-aufruf.php:47
+msgid "Ask how to help"
+msgstr "Nach Mithilfe fragen"
+
+#: patterns/box-bild-text.php
+msgctxt "Pattern title"
+msgid "Image and text boxes"
+msgstr "Bild-Text-Boxen"
+
+#: patterns/box-bild-text.php
+msgctxt "Pattern description"
+msgid "Two boxes with the image beside the text."
+msgstr "Zwei Boxen mit dem Bild neben dem Text."
+
+#: patterns/box-bild-text.php:18
+msgid "Image and text boxes"
+msgstr "Bild-Text-Boxen"
+
+#: patterns/box-bild-text.php:20
+msgid "Two offers"
+msgstr "Zwei Angebote"
+
+#: patterns/box-bild-text.php:30
+msgid "Café for everyone"
+msgstr "Café für alle"
+
+#: patterns/box-bild-text.php:34
+msgid "Every Sunday afternoon with cake, coffee and good conversations."
+msgstr "Jeden Sonntagnachmittag mit Kuchen, Kaffee und guten Gesprächen."
+
+#: patterns/box-bild-text.php:39
+msgid "More about the café"
+msgstr "Mehr zum Café"
+
+#: patterns/box-bild-text.php:50
+msgid "Community garden"
+msgstr "Gemeinschaftsgarten"
+
+#: patterns/box-bild-text.php:54
+msgid "Grow vegetables together and learn from each other."
+msgstr "Gemeinsam Gemüse anbauen und voneinander lernen."
+
+#: patterns/box-bild-text.php:59
+msgid "More about the garden"
+msgstr "Mehr zum Garten"
+
+#: patterns/box-bild.php
+msgctxt "Pattern title"
+msgid "Image boxes"
+msgstr "Bildboxen"
+
+#: patterns/box-bild.php
+msgctxt "Pattern description"
+msgid "Three image boxes with the title on the image."
+msgstr "Drei Bildboxen mit dem Titel auf dem Bild."
+
+#: patterns/box-bild.php:18
+msgid "Image boxes"
+msgstr "Bildboxen"
+
+#: patterns/box-bild.php:20
+msgid "Our areas"
+msgstr "Unsere Bereiche"
+
+#: patterns/box-bild.php:30
+msgid "Community"
+msgstr "Gemeinschaft"
+
+#: patterns/box-bild.php:35
+msgid "Discover community"
+msgstr "Gemeinschaft entdecken"
+
+#: patterns/box-bild.php:46
+msgid "Garden"
+msgstr "Garten"
+
+#: patterns/box-bild.php:51
+msgid "Discover the garden"
+msgstr "Garten entdecken"
+
+#: patterns/box-bild.php:62
+#: patterns/karten-bild.php:78
+msgid "Festivals"
+msgstr "Feste"
+
+#: patterns/box-bild.php:67
+msgid "Discover festivals"
+msgstr "Feste entdecken"
+
+#: patterns/box-download.php
+msgctxt "Pattern title"
+msgid "Download boxes"
+msgstr "Downloadboxen"
+
+#: patterns/box-download.php
+msgctxt "Pattern description"
+msgid "Three boxes for documents with icon, title, file details and download button."
+msgstr "Drei Boxen für Dokumente mit Icon, Titel, Dateiangaben und Download-Schaltfläche."
+
+#: patterns/box-download.php:18
+msgid "Download boxes"
+msgstr "Downloadboxen"
+
+#: patterns/box-download.php:20
+msgid "Documents"
+msgstr "Dokumente"
+
+#: patterns/box-download.php:28
+msgid "Statutes"
+msgstr "Satzung"
+
+#: patterns/box-download.php:32
+msgid "PDF · 240 KB"
+msgstr "PDF · 240 KB"
+
+#: patterns/box-download.php:37
+#: patterns/box-download.php:55
+#: patterns/box-download.php:73
+msgid "Download"
+msgstr "Herunterladen"
+
+#: patterns/box-download.php:46
+msgid "Membership form"
+msgstr "Mitgliedsantrag"
+
+#: patterns/box-download.php:50
+msgid "PDF · 120 KB"
+msgstr "PDF · 120 KB"
+
+#: patterns/box-download.php:64
+msgid "Annual report"
+msgstr "Jahresbericht"
+
+#: patterns/box-download.php:68
+msgid "PDF · 1.2 MB"
+msgstr "PDF · 1,2 MB"
+
+#: patterns/box-erfolg.php
+msgctxt "Pattern title"
+msgid "Success box"
+msgstr "Erfolgsbox"
+
+#: patterns/box-erfolg.php
+msgctxt "Pattern description"
+msgid "A single success message with icon, heading and text."
+msgstr "Eine einzelne Erfolgsmeldung mit Icon, Überschrift und Text."
+
+#: patterns/box-erfolg.php:18
+msgid "Success box"
+msgstr "Erfolgsbox"
+
+#: patterns/box-erfolg.php:23
+msgid "Thank you!"
+msgstr "Danke!"
+
+#: patterns/box-erfolg.php:27
+msgid "Thanks to your support, the new garden is fully funded."
+msgstr "Dank eurer Unterstützung ist der neue Garten vollständig finanziert."
+
+#: patterns/box-hinweis.php
+msgctxt "Pattern title"
+msgid "Notice box"
+msgstr "Hinweisbox"
+
+#: patterns/box-hinweis.php
+msgctxt "Pattern description"
+msgid "A single notice with icon, heading and text."
+msgstr "Ein einzelner Hinweis mit Icon, Überschrift und Text."
+
+#: patterns/box-hinweis.php:18
+msgid "Notice box"
+msgstr "Hinweisbox"
+
+#: patterns/box-hinweis.php:23
+msgid "Please note"
+msgstr "Bitte beachten"
+
+#: patterns/box-hinweis.php:27
+msgid "From next month, our meetings will take place in the large hall."
+msgstr "Ab dem nächsten Monat finden unsere Treffen im großen Saal statt."
+
+#: patterns/box-icon.php
+msgctxt "Pattern title"
+msgid "Icon boxes"
+msgstr "Icon-Boxen"
+
+#: patterns/box-icon.php
+msgctxt "Pattern description"
+msgid "Three boxes with a large icon above heading and text."
+msgstr "Drei Boxen mit großem Icon über Überschrift und Text."
+
+#: patterns/box-icon.php:18
+msgid "Icon boxes"
+msgstr "Icon-Boxen"
+
+#: patterns/box-icon.php:28
+msgid "Togetherness"
+msgstr "Miteinander"
+
+#: patterns/box-icon.php:32
+msgid "Everyone is welcome, regardless of age or background."
+msgstr "Alle sind willkommen, unabhängig von Alter oder Herkunft."
+
+#: patterns/box-icon.php:40
+msgid "Reliability"
+msgstr "Verlässlichkeit"
+
+#: patterns/box-icon.php:44
+msgid "We keep our promises and handle donations transparently."
+msgstr "Wir halten, was wir versprechen, und gehen offen mit Spenden um."
+
+#: patterns/box-icon.php:52
+msgid "Joy"
+msgstr "Freude"
+
+#: patterns/box-icon.php:56
+msgid "Our work should be fun, for helpers and guests alike."
+msgstr "Unsere Arbeit soll Freude machen, für Helfende wie für Gäste."
+
+#: patterns/box-info.php
+msgctxt "Pattern title"
+msgid "Info boxes with icon"
+msgstr "Infoboxen mit Icon"
+
+#: patterns/box-info.php
+msgctxt "Pattern description"
+msgid "Three tinted boxes with icon beside the text, for practical information."
+msgstr "Drei farbig hinterlegte Boxen mit Icon neben dem Text, für praktische Informationen."
+
+#: patterns/box-info.php:18
+msgid "Info boxes"
+msgstr "Infoboxen"
+
+#: patterns/box-info.php:20
+#: patterns/karten-text.php:19
+msgid "Good to know"
+msgstr "Gut zu wissen"
+
+#: patterns/box-info.php:28
+#: patterns/karten-text.php:26
+msgid "Opening hours"
+msgstr "Öffnungszeiten"
+
+#: patterns/box-info.php:32
+msgid "Tuesday and Thursday from 3 to 6 pm, and by appointment."
+msgstr "Dienstag und Donnerstag von 15 bis 18 Uhr und nach Vereinbarung."
+
+#: patterns/box-info.php:40
+msgid "Meeting place"
+msgstr "Treffpunkt"
+
+#: patterns/box-info.php:44
+msgid "Community centre, Main Street 12, ground floor, step-free access."
+msgstr "Gemeindezentrum, Hauptstraße 12, Erdgeschoss, barrierefrei erreichbar."
+
+#: patterns/box-info.php:56
+msgid "Write to us at any time. We usually reply within two days."
+msgstr "Schreib uns jederzeit. Wir antworten meist innerhalb von zwei Tagen."
+
+#: patterns/box-kontakt.php
+msgctxt "Pattern title"
+msgid "Contact box"
+msgstr "Kontaktbox"
+
+#: patterns/box-kontakt.php
+msgctxt "Pattern description"
+msgid "A box with the contact details of the club, taken from the club data."
+msgstr "Eine Box mit den Kontaktdaten des Vereins, übernommen aus den Vereinsdaten."
+
+#: patterns/box-kontakt.php:20
+msgid "Contact box"
+msgstr "Kontaktbox"
+
+#: patterns/box-partner.php
+msgctxt "Pattern title"
+msgid "Partner boxes"
+msgstr "Partnerboxen"
+
+#: patterns/box-partner.php
+msgctxt "Pattern description"
+msgid "Three partner boxes with logo, name, short text and link."
+msgstr "Drei Partnerboxen mit Logo, Name, kurzem Text und Link."
+
+#: patterns/box-partner.php:18
+msgid "Partner boxes"
+msgstr "Partnerboxen"
+
+#: patterns/box-partner.php:20
+msgid "Our partners"
+msgstr "Unsere Partner"
+
+#: patterns/box-partner.php:26
+#: patterns/box-partner.php:46
+#: patterns/box-partner.php:66
+msgid "Placeholder logo: replace with the logo of your partner"
+msgstr "Platzhalter-Logo: durch das Logo eures Partners ersetzen"
+
+#: patterns/box-partner.php:30
+msgid "Partner organisation"
+msgstr "Partnerorganisation"
+
+#: patterns/box-partner.php:34
+msgid "Supports our youth work since 2019."
+msgstr "Unterstützt unsere Jugendarbeit seit 2019."
+
+#: patterns/box-partner.php:39
+#: patterns/box-partner.php:59
+#: patterns/box-partner.php:79
+msgid "Visit website"
+msgstr "Zur Website"
+
+#: patterns/box-partner.php:50
+msgid "Local company"
+msgstr "Firma aus dem Ort"
+
+#: patterns/box-partner.php:54
+msgid "Sponsors the summer festival every year."
+msgstr "Sponsert jedes Jahr das Sommerfest."
+
+#: patterns/box-partner.php:70
+msgid "Foundation"
+msgstr "Stiftung"
+
+#: patterns/box-partner.php:74
+msgid "Funds the community garden."
+msgstr "Fördert den Gemeinschaftsgarten."
+
+#: patterns/box-person.php
+msgctxt "Pattern title"
+msgid "Person boxes"
+msgstr "Personenboxen"
+
+#: patterns/box-person.php
+msgctxt "Pattern description"
+msgid "Three person boxes with photo, name, role and contact."
+msgstr "Drei Personenboxen mit Foto, Name, Aufgabe und Kontakt."
+
+#: patterns/box-person.php:18
+msgid "Person boxes"
+msgstr "Personenboxen"
+
+#: patterns/box-person.php:20
+msgid "Your contact persons"
+msgstr "Deine Ansprechpersonen"
+
+#: patterns/box-person.php:30
+#: patterns/box-person.php:50
+#: patterns/box-person.php:70
+msgid "Name Surname"
+msgstr "Vorname Nachname"
+
+#: patterns/box-person.php:34
+msgid "Chair"
+msgstr "Vorsitz"
+
+#: patterns/box-person.php:39
+#: patterns/box-person.php:59
+#: patterns/box-person.php:79
+msgid "Write an e-mail"
+msgstr "E-Mail schreiben"
+
+#: patterns/box-person.php:54
+msgid "Treasurer"
+msgstr "Kasse"
+
+#: patterns/box-person.php:74
+msgid "Volunteers"
+msgstr "Ehrenamt"
+
+#: patterns/box-projekt.php
+msgctxt "Pattern title"
+msgid "Project boxes"
+msgstr "Projektboxen"
+
+#: patterns/box-projekt.php
+msgctxt "Pattern description"
+msgid "Three project boxes with image, status, text and link."
+msgstr "Drei Projektboxen mit Bild, Stand, Text und Link."
+
+#: patterns/box-projekt.php:18
+msgid "Project boxes"
+msgstr "Projektboxen"
+
+#: patterns/box-projekt.php:20
+msgid "Current projects"
+msgstr "Aktuelle Projekte"
+
+#: patterns/box-projekt.php:30
+msgid "Running · Environment"
+msgstr "Läuft · Umwelt"
+
+#: patterns/box-projekt.php:34
+msgid "School garden"
+msgstr "Schulgarten"
+
+#: patterns/box-projekt.php:38
+msgid "Pupils plant a garden and learn where food comes from."
+msgstr "Schülerinnen und Schüler legen einen Garten an und lernen, woher Essen kommt."
+
+#: patterns/box-projekt.php:43
+#: patterns/box-projekt.php:67
+#: patterns/box-projekt.php:91
+msgid "To the project"
+msgstr "Zum Projekt"
+
+#: patterns/box-projekt.php:54
+msgid "Running · Social"
+msgstr "Läuft · Soziales"
+
+#: patterns/box-projekt.php:58
+msgid "Neighbourhood help"
+msgstr "Nachbarschaftshilfe"
+
+#: patterns/box-projekt.php:62
+msgid "Volunteers help with shopping, paperwork and small repairs."
+msgstr "Ehrenamtliche helfen beim Einkaufen, bei Formularen und kleinen Reparaturen."
+
+#: patterns/box-projekt.php:78
+msgid "Planned · Culture"
+msgstr "Geplant · Kultur"
+
+#: patterns/box-projekt.php:82
+#: patterns/box-veranstaltung.php:70
+msgid "Summer festival"
+msgstr "Sommerfest"
+
+#: patterns/box-projekt.php:86
+msgid "A festival for the whole district with music and games."
+msgstr "Ein Fest für das ganze Viertel mit Musik und Spielen."
+
+#: patterns/box-spende.php
+msgctxt "Pattern title"
+msgid "Donation box"
+msgstr "Spendenbox"
+
+#: patterns/box-spende.php
+msgctxt "Pattern description"
+msgid "A box with a donation appeal and the bank details from the club data."
+msgstr "Eine Box mit Spendenaufruf und der Bankverbindung aus den Vereinsdaten."
+
+#: patterns/box-spende.php:20
+msgid "Donation box"
+msgstr "Spendenbox"
+
+#: patterns/box-spende.php:26
+msgid "Support our work"
+msgstr "Unterstütze unsere Arbeit"
+
+#: patterns/box-spende.php:30
+msgid "Every donation helps. You will receive a receipt for amounts over 300 euros."
+msgstr "Jede Spende hilft. Ab 300 Euro bekommst du eine Zuwendungsbestätigung."
+
+#: patterns/box-statistik.php
+msgctxt "Pattern title"
+msgid "Statistics boxes"
+msgstr "Statistikboxen"
+
+#: patterns/box-statistik.php
+msgctxt "Pattern description"
+msgid "Four boxes with a large number and a short label."
+msgstr "Vier Boxen mit großer Zahl und kurzer Beschriftung."
+
+#: patterns/box-statistik.php:18
+msgid "Statistics boxes"
+msgstr "Statistikboxen"
+
+#: patterns/box-statistik.php:20
+msgid "Our year in numbers"
+msgstr "Unser Jahr in Zahlen"
+
+#: patterns/box-statistik.php:32
+#: patterns/zahlen-dunkel.php:29
+msgid "members"
+msgstr "Mitglieder"
+
+#: patterns/box-statistik.php:44
+msgid "events"
+msgstr "Veranstaltungen"
+
+#: patterns/box-statistik.php:52
+msgid "3,100"
+msgstr "3.100"
+
+#: patterns/box-statistik.php:56
+msgid "hours of volunteering"
+msgstr "Stunden Ehrenamt"
+
+#: patterns/box-statistik.php:68
+#: patterns/zahlen-hell.php:29
+msgid "projects"
+msgstr "Projekte"
+
+#: patterns/box-text.php
+msgctxt "Pattern title"
+msgid "Text boxes"
+msgstr "Textboxen"
+
+#: patterns/box-text.php
+msgctxt "Pattern description"
+msgid "Three simple boxes with heading and text."
+msgstr "Drei schlichte Boxen mit Überschrift und Text."
+
+#: patterns/box-text.php:18
+msgid "Text boxes"
+msgstr "Textboxen"
+
+#: patterns/box-text.php:20
+msgid "In brief"
+msgstr "Kurz erklärt"
+
+#: patterns/box-text.php:26
+msgid "Who we are"
+msgstr "Wer wir sind"
+
+#: patterns/box-text.php:30
+msgid "A club of neighbours, families and friends who want to shape life in our district together."
+msgstr "Ein Verein aus Nachbarn, Familien und Freunden, die das Leben in unserem Viertel gemeinsam gestalten wollen."
+
+#: patterns/box-text.php:36
+msgid "What we do"
+msgstr "Was wir tun"
+
+#: patterns/box-text.php:40
+msgid "We organise meetings, courses and festivals and support people who need help."
+msgstr "Wir organisieren Treffen, Kurse und Feste und unterstützen Menschen, die Hilfe brauchen."
+
+#: patterns/box-text.php:46
+msgid "How to join"
+msgstr "Wie du mitmachst"
+
+#: patterns/box-text.php:50
+msgid "Simply drop by, write to us or become a member. Every helping hand is welcome."
+msgstr "Komm einfach vorbei, schreib uns oder werde Mitglied. Jede helfende Hand ist willkommen."
+
+#: patterns/box-veranstaltung.php
+msgctxt "Pattern title"
+msgid "Event boxes"
+msgstr "Veranstaltungsboxen"
+
+#: patterns/box-veranstaltung.php
+msgctxt "Pattern description"
+msgid "Three event boxes with date, title, place and link."
+msgstr "Drei Veranstaltungsboxen mit Datum, Titel, Ort und Link."
+
+#: patterns/box-veranstaltung.php:18
+msgid "Event boxes"
+msgstr "Veranstaltungsboxen"
+
+#: patterns/box-veranstaltung.php:20
+msgid "Upcoming events"
+msgstr "Nächste Termine"
+
+#: patterns/box-veranstaltung.php:26
+msgid "12 June"
+msgstr "12. Juni"
+
+#: patterns/box-veranstaltung.php:30
+msgid "Garden day"
+msgstr "Gartentag"
+
+#: patterns/box-veranstaltung.php:34
+msgid "10 am · Community garden"
+msgstr "10 Uhr · Gemeinschaftsgarten"
+
+#: patterns/box-veranstaltung.php:39
+#: patterns/box-veranstaltung.php:59
+#: patterns/box-veranstaltung.php:79
+msgid "Details"
+msgstr "Details"
+
+#: patterns/box-veranstaltung.php:46
+msgid "3 July"
+msgstr "3. Juli"
+
+#: patterns/box-veranstaltung.php:50
+msgid "Members’ meeting"
+msgstr "Mitgliederversammlung"
+
+#: patterns/box-veranstaltung.php:54
+msgid "7 pm · Community centre"
+msgstr "19 Uhr · Gemeindezentrum"
+
+#: patterns/box-veranstaltung.php:66
+msgid "24 August"
+msgstr "24. August"
+
+#: patterns/box-veranstaltung.php:74
+msgid "2 pm · Market square"
+msgstr "14 Uhr · Marktplatz"
+
+#: patterns/box-warnung.php
+msgctxt "Pattern title"
+msgid "Warning box"
+msgstr "Warnhinweis"
+
+#: patterns/box-warnung.php
+msgctxt "Pattern description"
+msgid "A single warning with icon, heading and text."
+msgstr "Ein einzelner Warnhinweis mit Icon, Überschrift und Text."
+
+#: patterns/box-warnung.php:18
+msgid "Warning box"
+msgstr "Warnhinweis"
+
+#: patterns/box-warnung.php:23
+msgid "Important"
+msgstr "Wichtig"
+
+#: patterns/box-warnung.php:27
+msgid "The playground is closed for repairs until further notice."
+msgstr "Der Spielplatz ist bis auf Weiteres wegen Reparaturen gesperrt."
+
+#: patterns/box-zitat.php
+msgctxt "Pattern title"
+msgid "Quote boxes"
+msgstr "Zitatboxen"
+
+#: patterns/box-zitat.php
+msgctxt "Pattern description"
+msgid "Three boxes with short quotes from members or guests."
+msgstr "Drei Boxen mit kurzen Zitaten von Mitgliedern oder Gästen."
+
+#: patterns/box-zitat.php:18
+msgid "Quote boxes"
+msgstr "Zitatboxen"
+
+#: patterns/box-zitat.php:20
+msgid "What others say"
+msgstr "Was andere sagen"
+
+#: patterns/box-zitat.php:29
+msgid "“Here I found friends after moving.”"
+msgstr "„Hier habe ich nach dem Umzug Freunde gefunden.“"
+
+#: patterns/box-zitat.php:30
+msgid "Member since 2021"
+msgstr "Mitglied seit 2021"
+
+#: patterns/box-zitat.php:39
+msgid "“The garden is my favourite place in the city.”"
+msgstr "„Der Garten ist mein Lieblingsort in der Stadt.“"
+
+#: patterns/box-zitat.php:40
+msgid "Volunteer"
+msgstr "Ehrenamtliche"
+
+#: patterns/box-zitat.php:49
+msgid "“Uncomplicated help when we needed it.”"
+msgstr "„Unkomplizierte Hilfe, als wir sie brauchten.“"
+
+#: patterns/box-zitat.php:50
+msgid "Family from the district"
+msgstr "Familie aus dem Viertel"
 
 #: patterns/footer-1sp.php
 msgctxt "Pattern title"
@@ -1786,10 +2566,6 @@ msgstr "Beschreibe euer zweites Angebot in ein, zwei Sätzen."
 msgid "To the offers"
 msgstr "Zu den Angeboten"
 
-#: patterns/karten-bild.php:78
-msgid "Festivals"
-msgstr "Feste"
-
 #: patterns/karten-bild.php:82
 msgid "Describe your third offer in one or two sentences."
 msgstr "Beschreibe euer drittes Angebot in ein, zwei Sätzen."
@@ -1811,14 +2587,6 @@ msgstr "Drei Karten mit Überschrift und Text, ohne Bilder."
 #: patterns/karten-text.php:17
 msgid "Three cards without image"
 msgstr "Drei Karten ohne Bild"
-
-#: patterns/karten-text.php:19
-msgid "Good to know"
-msgstr "Gut zu wissen"
-
-#: patterns/karten-text.php:26
-msgid "Opening hours"
-msgstr "Öffnungszeiten"
 
 #: patterns/karten-text.php:30
 msgid "Monday to Friday from 9 am to 1 pm and by appointment."
@@ -1861,11 +2629,6 @@ msgstr "Zwei Karten mit Rahmen"
 #: patterns/karten-zwei.php:19
 msgid "How you can help"
 msgstr "So kannst du helfen"
-
-#: patterns/karten-zwei.php:26
-#: patterns/zahlen-dunkel.php:56
-msgid "Become a member"
-msgstr "Mitglied werden"
 
 #: patterns/karten-zwei.php:30
 msgid "As a member you support the club permanently and have a say in decisions."
@@ -1987,10 +2750,6 @@ msgstr "Kennzahlen auf dunklem Hintergrund"
 msgid "Our club in numbers"
 msgstr "Unser Verein in Zahlen"
 
-#: patterns/zahlen-dunkel.php:29
-msgid "members"
-msgstr "Mitglieder"
-
 #: patterns/zahlen-dunkel.php:39
 msgid "volunteers"
 msgstr "Ehrenamtliche"
@@ -2020,10 +2779,6 @@ msgstr "Vier Kennzahlen"
 #: patterns/zahlen-hell.php:19
 msgid "What we have achieved"
 msgstr "Was wir erreicht haben"
-
-#: patterns/zahlen-hell.php:29
-msgid "projects"
-msgstr "Projekte"
 
 #: patterns/zahlen-hell.php:39
 msgid "donations"
@@ -2885,10 +3640,12 @@ msgid "corners of the design"
 msgstr "Ecken des Designs"
 
 #: src/admin/screens/boxes.js:291
+#: src/editor/box-panel.js:37
 msgid "Corners"
 msgstr "Ecken"
 
 #: src/admin/screens/boxes.js:307
+#: src/editor/box-panel.js:50
 msgid "Square"
 msgstr "Eckig"
 
@@ -2905,7 +3662,7 @@ msgid "spacing of the design"
 msgstr "Abstand des Designs"
 
 #: src/admin/screens/boxes.js:336
-#: src/editor/index.js:189
+#: src/editor/index.js:190
 msgid "Inner spacing"
 msgstr "Innenabstand"
 
@@ -4441,6 +5198,68 @@ msgstr "Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder
 msgid "Please confirm"
 msgstr "Bitte bestätigen"
 
+#: src/editor/box-panel.js:25
+msgid "Box layout"
+msgstr "Box-Darstellung"
+
+#: src/editor/box-panel.js:29
+msgid "Frame, tinted surface or shadow: choose under “Styles”. Here you decide on corners and the position of image and icon."
+msgstr "Rahmen, Fläche oder Schatten wählst du unter „Stile“. Hier legst du Ecken und die Lage von Bild und Icon fest."
+
+#: src/editor/box-panel.js:42
+msgid "As in the design"
+msgstr "Wie im Design"
+
+#: src/editor/box-panel.js:46
+msgid "Rounded"
+msgstr "Abgerundet"
+
+#: src/editor/box-panel.js:58
+msgid "Image"
+msgstr "Bild"
+
+#: src/editor/box-panel.js:59
+msgid "Applies to an image placed first in the box."
+msgstr "Gilt für ein Bild, das als Erstes in der Box steht."
+
+#: src/editor/box-panel.js:67
+#: src/editor/box-panel.js:96
+msgid "Above the text"
+msgstr "Über dem Text"
+
+#: src/editor/box-panel.js:71
+#: src/editor/box-panel.js:100
+msgid "Beside the text"
+msgstr "Neben dem Text"
+
+#: src/editor/box-panel.js:75
+msgid "Text on the image"
+msgstr "Text auf dem Bild"
+
+#: src/editor/box-panel.js:79
+msgid "Round photo (people)"
+msgstr "Rundes Foto (Personen)"
+
+#: src/editor/box-panel.js:87
+msgid "Icon"
+msgstr "Icon"
+
+#: src/editor/box-panel.js:88
+msgid "Applies to an icon placed first in the box."
+msgstr "Gilt für ein Icon, das als Erstes in der Box steht."
+
+#: src/editor/box-panel.js:115
+msgid "Boxes in this grid"
+msgstr "Boxen in diesem Raster"
+
+#: src/editor/box-panel.js:120
+msgid "Same height for all boxes"
+msgstr "Alle Boxen gleich hoch"
+
+#: src/editor/box-panel.js:121
+msgid "Headings, texts and buttons line up, even with texts of different length. Nothing is cut off."
+msgstr "Überschriften, Texte und Schaltflächen stehen auf einer Linie, auch bei unterschiedlich langen Texten. Abgeschnitten wird nichts."
+
 #: src/editor/effects.js:53
 msgid "No animation"
 msgstr "Keine Animation"
@@ -4505,117 +5324,117 @@ msgstr "Auf Smartphones ein anderes Bild zeigen"
 msgid "Remove smartphone image"
 msgstr "Smartphone-Bild entfernen"
 
-#: src/editor/index.js:61
-#: src/editor/index.js:65
-#: src/editor/index.js:386
+#: src/editor/index.js:62
+#: src/editor/index.js:66
+#: src/editor/index.js:387
 msgid "Page structure"
 msgstr "Seitenaufbau"
 
-#: src/editor/index.js:155
+#: src/editor/index.js:156
 msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
 msgstr "Bitte speichere zuerst deine Änderungen. Danach kannst du den Modus wechseln – es geht nichts verloren."
 
-#: src/editor/index.js:177
+#: src/editor/index.js:178
 msgid "Switch to beginner mode"
 msgstr "Zum Einsteigermodus wechseln"
 
-#: src/editor/index.js:178
+#: src/editor/index.js:179
 msgid "Switch to expert mode"
 msgstr "Zum Expertenmodus wechseln"
 
-#: src/editor/index.js:186
+#: src/editor/index.js:187
 msgid "Background colour"
 msgstr "Hintergrundfarbe"
 
-#: src/editor/index.js:187
+#: src/editor/index.js:188
 msgid "Text colour"
 msgstr "Textfarbe"
 
-#: src/editor/index.js:188
+#: src/editor/index.js:189
 msgid "Font size"
 msgstr "Schriftgröße"
 
-#: src/editor/index.js:190
+#: src/editor/index.js:191
 msgid "Outer spacing"
 msgstr "Außenabstand"
 
-#: src/editor/index.js:192
+#: src/editor/index.js:193
 msgid "Border"
 msgstr "Rahmen"
 
-#: src/editor/index.js:193
+#: src/editor/index.js:194
 msgid "Shadow"
 msgstr "Schatten"
 
-#: src/editor/index.js:194
+#: src/editor/index.js:195
 msgid "Image proportions"
 msgstr "Bildformat"
 
 #. translators: 1: number of elements, 2: number of pages.
-#: src/editor/index.js:213
+#: src/editor/index.js:214
 #, js-format
 msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
 msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
 msgstr[0] "Elemente mit diesem Stil: %1$d (auf %2$d Seite). Globale Änderungen wirken auf alle."
 msgstr[1] "Elemente mit diesem Stil: %1$d (auf %2$d Seiten). Globale Änderungen wirken auf alle."
 
-#: src/editor/index.js:224
+#: src/editor/index.js:225
 msgid "Change globally"
 msgstr "Global ändern"
 
-#: src/editor/index.js:243
+#: src/editor/index.js:244
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:255
+#: src/editor/index.js:256
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
 
-#: src/editor/index.js:263
+#: src/editor/index.js:264
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
 
-#: src/editor/index.js:308
+#: src/editor/index.js:309
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
 
-#: src/editor/index.js:357
+#: src/editor/index.js:358
 msgid "Introduction to the editor"
 msgstr "Einführung in den Editor"
 
-#: src/editor/index.js:361
+#: src/editor/index.js:362
 msgid "Get started"
 msgstr "Los geht’s"
 
-#: src/editor/index.js:368
+#: src/editor/index.js:369
 msgid "Your draft is ready"
 msgstr "Dein Entwurf ist bereit"
 
-#: src/editor/index.js:374
+#: src/editor/index.js:375
 msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
 msgstr "Klicke auf einen Text oder ein Bild auf der Seite, um es zu ändern. Beispieltexte und Platzhalterbilder sind zum Ersetzen da."
 
-#: src/editor/index.js:389
+#: src/editor/index.js:390
 msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
 msgstr "Rechts siehst du alle Abschnitte der Seite. Dort verschiebst, versteckst oder löschst du sie oder fügst neue aus der Vorlagenbibliothek hinzu."
 
-#: src/editor/index.js:401
+#: src/editor/index.js:402
 msgid "Publish when you are ready"
 msgstr "Veröffentlichen, wenn alles passt"
 
-#: src/editor/index.js:407
+#: src/editor/index.js:408
 msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Wir-mittendrin checks for missing image descriptions and other small issues."
 msgstr "Auf deiner Webseite ist nichts zu sehen, bis du auf „Veröffentlichen“ klickst. Vorher prüft Wir-mittendrin fehlende Bildbeschreibungen und andere Kleinigkeiten."
 
-#: src/editor/index.js:444
+#: src/editor/index.js:445
 msgid "Show introduction"
 msgstr "Einführung anzeigen"
 
-#: src/editor/index.js:466
+#: src/editor/index.js:467
 msgid "There are unpublished changes in Wir-mittendrin. Changes made here and the Wir-mittendrin draft can affect the same properties – publish or discard the draft in Wir-mittendrin first."
 msgstr "In Wir-mittendrin gibt es unveröffentlichte Änderungen. Änderungen hier und der Wir-mittendrin-Entwurf können dieselben Eigenschaften betreffen – veröffentliche oder verwirf den Entwurf in Wir-mittendrin zuerst."
 
-#: src/editor/index.js:478
+#: src/editor/index.js:479
 msgid "Open Wir-mittendrin"
 msgstr "Wir-mittendrin öffnen"
 
@@ -4924,31 +5743,35 @@ msgstr "Text- und Hintergrundfarbe eines Elements haben zu wenig Kontrast (%s : 
 msgid "A paragraph is very long. Short paragraphs with one idea each are easier to read."
 msgstr "Ein Absatz ist sehr lang. Kurze Absätze mit je einem Gedanken sind leichter zu lesen."
 
-#: src/editor/prepublish.js:107
+#: src/editor/prepublish.js:82
+msgid "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page."
+msgstr "Dieser Text ist deutlich länger als in den anderen Karten der Reihe. Abgeschnitten wird nichts, aber die Karten wirken ungleich – kürze ihn oder stelle die Einzelheiten auf eine eigene Seite."
+
+#: src/editor/prepublish.js:112
 msgid "Before publishing"
 msgstr "Vor dem Veröffentlichen"
 
-#: src/editor/prepublish.js:113
+#: src/editor/prepublish.js:118
 msgid "Everything looks good: images have descriptions, headings are in order and links lead somewhere."
 msgstr "Alles in Ordnung: Bilder haben Beschreibungen, Überschriften sind in Ordnung und Links führen ans Ziel."
 
-#: src/editor/prepublish.js:121
+#: src/editor/prepublish.js:126
 msgid "A few hints – you can publish anyway and fix them later."
 msgstr "Ein paar Hinweise – du kannst trotzdem veröffentlichen und sie später beheben."
 
-#: src/editor/prepublish.js:155
+#: src/editor/prepublish.js:160
 msgid "This image file is large and makes the page load slowly, especially on smartphones. Recommended: a JPG or WebP file under 500 KB."
 msgstr "Diese Bilddatei ist groß und lässt die Seite langsam laden, vor allem auf dem Smartphone. Empfohlen: eine JPG- oder WebP-Datei unter 500 KB."
 
-#: src/editor/prepublish.js:159
+#: src/editor/prepublish.js:164
 msgid "This image is small for this width and may look blurry. Recommended: at least 1600 pixels wide for full width, 1200 pixels for wide."
 msgstr "Dieses Bild ist für diese Breite klein und kann unscharf wirken. Empfohlen: mindestens 1600 Pixel breit für volle Breite, 1200 Pixel für breit."
 
-#: src/editor/prepublish.js:163
+#: src/editor/prepublish.js:168
 msgid "Photos are usually much smaller as JPG or WebP than as PNG."
 msgstr "Fotos sind als JPG oder WebP meist deutlich kleiner als als PNG."
 
-#: src/editor/prepublish.js:198
+#: src/editor/prepublish.js:203
 msgid "Image hints"
 msgstr "Hinweise zum Bild"
 
@@ -5399,6 +6222,11 @@ msgstr "Karte: Rahmen"
 msgctxt "Style variation name"
 msgid "Card: elevated"
 msgstr "Karte: Schatten"
+
+#: styles/sections/karte-schlicht.json
+msgctxt "Style variation name"
+msgid "Card: plain"
+msgstr "Karte: schlicht"
 
 #: styles/sections/karte.json
 msgctxt "Style variation name"

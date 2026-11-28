@@ -36,6 +36,7 @@ import PageStructure, {
 } from './page-structure';
 import './prepublish';
 import './effects';
+import './box-panel';
 import { isHidden } from './summary';
 import './editor.scss';
 

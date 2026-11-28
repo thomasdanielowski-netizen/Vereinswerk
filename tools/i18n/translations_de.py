@@ -230,3 +230,7 @@ DE.update(EDITOR)
 from translations_de_5a import PHASE5A  # noqa: E402
 
 DE.update(PHASE5A)
+
+from translations_de_5a_muster import MUSTER  # noqa: E402
+
+DE.update(MUSTER)

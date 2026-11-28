@@ -50,4 +50,27 @@ PHASE5A = {
     "This entry is not a whole number, so it is shown without counting.":
         "Diese Angabe ist keine ganze Zahl und wird deshalb ohne Hochzählen angezeigt.",
     "What is counted, e.g. members": "Was wird gezählt, z. B. Mitglieder",
+    # Boxen (src/editor/box-panel.js, styles/sections/karte-schlicht.json, PatternLibrary)
+    "Boxes": "Boxen",
+    "Card: plain": "Karte: schlicht",
+    "Box layout": "Box-Darstellung",
+    "Frame, tinted surface or shadow: choose under “Styles”. Here you decide on corners and the position of image and icon.":
+        "Rahmen, Fläche oder Schatten wählst du unter „Stile“. Hier legst du Ecken und die Lage von Bild und Icon fest.",
+    "Corners": "Ecken",
+    "As in the design": "Wie im Design",
+    "Rounded": "Abgerundet",
+    "Image": "Bild",
+    "Applies to an image placed first in the box.": "Gilt für ein Bild, das als Erstes in der Box steht.",
+    "Above the text": "Über dem Text",
+    "Beside the text": "Neben dem Text",
+    "Text on the image": "Text auf dem Bild",
+    "Round photo (people)": "Rundes Foto (Personen)",
+    "Icon": "Icon",
+    "Applies to an icon placed first in the box.": "Gilt für ein Icon, das als Erstes in der Box steht.",
+    "Boxes in this grid": "Boxen in diesem Raster",
+    "Same height for all boxes": "Alle Boxen gleich hoch",
+    "Headings, texts and buttons line up, even with texts of different length. Nothing is cut off.":
+        "Überschriften, Texte und Schaltflächen stehen auf einer Linie, auch bei unterschiedlich langen Texten. Abgeschnitten wird nichts.",
+    "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page.":
+        "Dieser Text ist deutlich länger als in den anderen Karten der Reihe. Abgeschnitten wird nichts, aber die Karten wirken ungleich – kürze ihn oder stelle die Einzelheiten auf eine eigene Seite.",
 }

@@ -251,6 +251,52 @@ export function longParagraphs( blocks, words = LONG_PARAGRAPH_WORDS ) {
 }
 
 /**
+ * Karten derselben Reihe mit deutlich mehr Text als die anderen (Plan §12, A13.46, E06.10):
+ * abgeschnitten wird nie etwas, aber das Raster wirkt unruhig.
+ *
+ * @param {Array}  blocks Blöcke.
+ * @param {number} factor Ab welchem Vielfachen des Medians gewarnt wird.
+ * @param {number} min    Mindestlänge (Zeichen), darunter nie.
+ * @return {Array} Hinweise { type: 'card-long', clientId }.
+ */
+export function cardLengthIssues( blocks, factor = 2, min = 160 ) {
+	const issues = [];
+	const isCard = ( b ) =>
+		[ 'core/group', 'core/column' ].includes( b.name ) &&
+		/\bis-style-karte/.test( b.attributes?.className || '' );
+	const cardText = ( card ) =>
+		flatten( card.innerBlocks )
+			.filter( ( b ) => b.name === 'core/paragraph' )
+			.map( ( b ) => plainText( b.attributes.content ) )
+			.join( ' ' ).length;
+	for ( const container of flatten( blocks ) ) {
+		const cards = ( container.innerBlocks || [] )
+			.map( ( child ) =>
+				// In Spalten steckt die Karte in der Spalte.
+				child.name === 'core/column' &&
+				! isCard( child ) &&
+				child.innerBlocks?.length === 1 &&
+				isCard( child.innerBlocks[ 0 ] )
+					? child.innerBlocks[ 0 ]
+					: child
+			)
+			.filter( isCard );
+		if ( cards.length < 2 ) {
+			continue;
+		}
+		const lengths = cards.map( cardText );
+		const sorted = [ ...lengths ].sort( ( a, b ) => a - b );
+		const median = sorted[ Math.floor( ( sorted.length - 1 ) / 2 ) ];
+		cards.forEach( ( card, i ) => {
+			if ( lengths[ i ] >= min && lengths[ i ] > median * factor ) {
+				issues.push( { type: 'card-long', clientId: card.clientId } );
+			}
+		} );
+	}
+	return issues;
+}
+
+/**
  * Alle Prüfungen.
  *
  * @param {Array}  blocks  Blöcke.
@@ -264,6 +310,7 @@ export function runChecks( blocks, options = {} ) {
 		...linkIssues( blocks ),
 		...contrastIssues( blocks, options.palette ?? {} ),
 		...longParagraphs( blocks ),
+		...cardLengthIssues( blocks ),
 	];
 }
 
