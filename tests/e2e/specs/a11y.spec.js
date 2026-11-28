@@ -35,7 +35,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 		await context.close();
 	} );
 
-	test( 'Vereinswerk-Verwaltung: alle Bildschirme, beide Modi, vier Breiten ohne schwere Verstöße und ohne Überlauf (T-A11Y-ADMIN)', async ( {
+	test( 'Wir-mittendrin-Verwaltung: alle Bildschirme, beide Modi, vier Breiten ohne schwere Verstöße und ohne Überlauf (T-A11Y-ADMIN)', async ( {
 		page,
 		requestUtils,
 		browserName,
@@ -76,13 +76,13 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 			await requestUtils.rest( {
 				path: '/wp/v2/users/me',
 				method: 'POST',
-				data: { meta: { vereinswerk_mode: mode } },
+				data: { meta: { wir_mittendrin_mode: mode } },
 			} );
 			for ( const width of [ 1440, 1024, 768, 390 ] ) {
 				await page.setViewportSize( { width, height: 900 } );
 				for ( const route of routes ) {
 					await page.goto(
-						`/wp-admin/admin.php?page=vereinswerk#${ route }`
+						`/wp-admin/admin.php?page=wir-mittendrin#${ route }`
 					);
 					await page
 						.locator( '.vw-app #vw-main h1' )
@@ -90,7 +90,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 						.waitFor();
 					await page.waitForLoadState( 'networkidle' );
 					const result = await new AxeBuilder( { page } )
-						.include( '#vereinswerk-admin' )
+						.include( '#wir-mittendrin-admin' )
 						.withTags( TAGS )
 						.analyze();
 					const severe = result.violations.filter( ( v ) =>
@@ -117,7 +117,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { meta: { vereinswerk_mode: 'beginner' } },
+			data: { meta: { wir_mittendrin_mode: 'beginner' } },
 		} );
 		expect( problems ).toEqual( [] );
 	} );
@@ -126,7 +126,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 		page,
 	} ) => {
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/gestalten/designs'
+			'/wp-admin/admin.php?page=wir-mittendrin#/gestalten/designs'
 		);
 		const trigger = page.getByRole( 'button', { name: 'Reset design' } );
 		await trigger.click();

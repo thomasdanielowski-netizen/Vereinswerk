@@ -1,6 +1,6 @@
 """Konsistenzprüfung (Plan §27.2, E12.12): Backlog ↔ Anforderungsmatrix ↔ Testkatalog.
 
-Aufruf: python3 tools/projekt/check-backlog.py  (optional VEREINSWERK_PHASE=<phase>)
+Aufruf: python3 tools/projekt/check-backlog.py  (optional WIR_MITTENDRIN_PHASE=<phase>)
 Unabhängige Konsistenzprüfung Backlog ↔ Anforderungsmatrix ↔ Testkatalog (liest nur die Markdown-Dateien)."""
 import glob
 import os
@@ -184,7 +184,7 @@ for k in must_p2:
 # - Status „umgesetzt“/„abgenommen“ nur, wenn die erste Phase bereits begonnen hat (Phase-Reihenfolge).
 # - Teststatus „bestanden“ ist nur zulässig, wenn ein Nachweis in der Bemerkungsspalte steht (CI-Lauf/Protokoll).
 PHASE_ORDER = ["1", "1b", "2", "3", "4a", "4b", "5", "6", "7", "8", "9"]
-CURRENT_PHASE = os.environ.get("VEREINSWERK_PHASE", "1b")
+CURRENT_PHASE = os.environ.get("WIR_MITTENDRIN_PHASE", "1b")
 for rid, r in rows.items():
     first = re.split(r",\s*|–", r["phase"])[0].strip()
     if first in PHASE_ORDER and PHASE_ORDER.index(first) > PHASE_ORDER.index(CURRENT_PHASE) and r["st"] not in ("offen", "zurückgestellt (mit Abstimmung)") and not r["st"].startswith("verschoben"):

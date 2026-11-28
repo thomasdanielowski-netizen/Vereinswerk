@@ -1,36 +1,36 @@
 <?php
 /**
- * Lader des gemeinsamen Vereinswerk-Kerns (ADR-001, Plan Schritt 4).
+ * Lader des gemeinsamen Wir-mittendrin-Kerns (ADR-001, Plan Schritt 4).
  *
  * Theme und Plugin enthalten je eine Kopie dieses Kerns (synchronisiert aus
  * packages/kernel-php). Jede Kopie meldet sich als Kandidat an; bei
  * `after_setup_theme` (Priorität 1) wird genau einmal die höchste Version geladen.
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! defined( 'VEREINSWERK_KERNEL_CANDIDATE_REGISTERED_' . md5( __DIR__ ) ) ) {
-	define( 'VEREINSWERK_KERNEL_CANDIDATE_REGISTERED_' . md5( __DIR__ ), true );
+if ( ! defined( 'WIR_MITTENDRIN_KERNEL_CANDIDATE_REGISTERED_' . md5( __DIR__ ) ) ) {
+	define( 'WIR_MITTENDRIN_KERNEL_CANDIDATE_REGISTERED_' . md5( __DIR__ ), true );
 
-	$vereinswerk_kernel_dir = __DIR__;
+	$wir_mittendrin_kernel_dir = __DIR__;
 	add_filter(
-		'vereinswerk_kernel_candidates',
-		static function ( array $candidates ) use ( $vereinswerk_kernel_dir ): array {
-			$candidates[ $vereinswerk_kernel_dir ] = require $vereinswerk_kernel_dir . '/version.php';
+		'wir_mittendrin_kernel_candidates',
+		static function ( array $candidates ) use ( $wir_mittendrin_kernel_dir ): array {
+			$candidates[ $wir_mittendrin_kernel_dir ] = require $wir_mittendrin_kernel_dir . '/version.php';
 			return $candidates;
 		}
 	);
-	unset( $vereinswerk_kernel_dir );
+	unset( $wir_mittendrin_kernel_dir );
 }
 
-if ( ! function_exists( 'vereinswerk_kernel_boot' ) ) {
+if ( ! function_exists( 'wir_mittendrin_kernel_boot' ) ) {
 	/**
 	 * Lädt die höchste angemeldete Kernversion (einmalig).
 	 */
-	function vereinswerk_kernel_boot(): void {
-		if ( did_action( 'vereinswerk_kernel_loaded' ) ) {
+	function wir_mittendrin_kernel_boot(): void {
+		if ( did_action( 'wir_mittendrin_kernel_loaded' ) ) {
 			return;
 		}
 		/**
@@ -38,7 +38,7 @@ if ( ! function_exists( 'vereinswerk_kernel_boot' ) ) {
 		 *
 		 * @param array<string,string> $candidates Kandidaten.
 		 */
-		$candidates = (array) apply_filters( 'vereinswerk_kernel_candidates', array() );
+		$candidates = (array) apply_filters( 'wir_mittendrin_kernel_candidates', array() );
 		if ( array() === $candidates ) {
 			return;
 		}
@@ -51,7 +51,7 @@ if ( ! function_exists( 'vereinswerk_kernel_boot' ) ) {
 		);
 		$dir = (string) array_key_first( $candidates );
 		require_once $dir . '/autoload.php';
-		\Vereinswerk\Kernel\V1\Kernel::boot( $dir, (string) $candidates[ $dir ] );
+		\WirMittendrin\Kernel\V1\Kernel::boot( $dir, (string) $candidates[ $dir ] );
 	}
-	add_action( 'after_setup_theme', 'vereinswerk_kernel_boot', 1 );
+	add_action( 'after_setup_theme', 'wir_mittendrin_kernel_boot', 1 );
 }//end if

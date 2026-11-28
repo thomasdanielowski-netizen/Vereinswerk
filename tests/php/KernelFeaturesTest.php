@@ -3,25 +3,25 @@
  * Kern: Versionsauswahl, Vereinsdaten-Bindung, ausgeblendete Abschnitte, Einsteigermodus,
  * Verwendungsindex, Datenschutz-Standards.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-use Vereinswerk\Kernel\V1\Editor\UsageIndex;
-use Vereinswerk\Kernel\V1\Editor\UserMode;
-use Vereinswerk\Kernel\V1\Kernel;
-use Vereinswerk\Kernel\V1\Organization\Organization;
-use Vereinswerk\Kernel\V1\Render\HiddenSections;
+use WirMittendrin\Kernel\V1\Editor\UsageIndex;
+use WirMittendrin\Kernel\V1\Editor\UserMode;
+use WirMittendrin\Kernel\V1\Kernel;
+use WirMittendrin\Kernel\V1\Organization\Organization;
+use WirMittendrin\Kernel\V1\Render\HiddenSections;
 
 /**
- * @covers \Vereinswerk\Kernel\V1\Kernel
+ * @covers \WirMittendrin\Kernel\V1\Kernel
  */
 class KernelFeaturesTest extends WP_UnitTestCase {
 
 	public function test_both_kernel_copies_are_candidates_and_one_is_loaded(): void {
-		$candidates = apply_filters( 'vereinswerk_kernel_candidates', array() );
+		$candidates = apply_filters( 'wir_mittendrin_kernel_candidates', array() );
 		$this->assertCount( 2, $candidates, 'Theme und Plugin melden je eine Kernkopie an.' );
 		$this->assertContains( Kernel::instance()->dir, array_keys( $candidates ) );
-		$this->assertSame( 1, did_action( 'vereinswerk_kernel_loaded' ) );
+		$this->assertSame( 1, did_action( 'wir_mittendrin_kernel_loaded' ) );
 	}
 
 	public function test_iban_check_digits(): void {
@@ -38,15 +38,15 @@ class KernelFeaturesTest extends WP_UnitTestCase {
 		$store->publish( 'organization', $etag );
 		$this->assertSame( 'info@example.org', Organization::binding_value( array( 'key' => 'email' ) ) );
 		$this->assertNull( Organization::binding_value( array( 'key' => 'unbekannt' ) ) );
-		$this->assertNotNull( get_block_bindings_source( 'vereinswerk/organization' ) );
+		$this->assertNotNull( get_block_bindings_source( 'wir-mittendrin/organization' ) );
 
-		$html = do_blocks( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"vereinswerk/organization","args":{"key":"email"}}}}} --><p></p><!-- /wp:paragraph -->' );
+		$html = do_blocks( '<!-- wp:paragraph {"metadata":{"bindings":{"content":{"source":"wir-mittendrin/organization","args":{"key":"email"}}}}} --><p></p><!-- /wp:paragraph -->' );
 		$this->assertStringContainsString( 'info@example.org', $html );
 	}
 
 	public function test_hidden_sections_are_not_rendered_but_kept_in_content(): void {
 		$content = '<!-- wp:paragraph --><p>Sichtbar</p><!-- /wp:paragraph -->'
-			. '<!-- wp:group {"metadata":{"name":"Alt","vereinswerk":{"hidden":true}}} --><div class="wp-block-group"><!-- wp:paragraph --><p>Versteckt</p><!-- /wp:paragraph --></div><!-- /wp:group -->';
+			. '<!-- wp:group {"metadata":{"name":"Alt","wir-mittendrin":{"hidden":true}}} --><div class="wp-block-group"><!-- wp:paragraph --><p>Versteckt</p><!-- /wp:paragraph --></div><!-- /wp:group -->';
 		$html    = do_blocks( $content );
 		$this->assertStringContainsString( 'Sichtbar', $html );
 		$this->assertStringNotContainsString( 'Versteckt', $html, 'Ausgeblendete Abschnitte dürfen nicht im HTML landen.' );

@@ -1,0 +1,26 @@
+=== Wir-mittendrin ===
+Contributors: wir-mittendrin
+Requires at least: 7.1
+Tested up to: 7.1
+Requires PHP: 8.3
+Stable tag: 0.4.1
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+
+Block theme for clubs, associations and non-profit organisations.
+
+== Description ==
+
+Wir-mittendrin is a block theme with four complete designs, a simple guided administration and a strong focus on accessibility and privacy. It works on its own; the companion plugin "Wir-mittendrin Core" adds structured content such as projects, events, team, partners and forms.
+
+Development status: 0.1.0 (Phase 2 – technical foundation). Not intended for production use yet.
+
+== Copyright ==
+
+Wir-mittendrin, (C) 2026 Wir-mittendrin-Projekt.
+Wir-mittendrin is distributed under the terms of the GNU GPL v2 or later.
+
+== Changelog ==
+
+= 0.1.0 =
+* Technical foundation: theme.json design tokens, templates, administration shell, design manager prototype.

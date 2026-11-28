@@ -3,13 +3,13 @@
  * Design-Manager (Spike S2, ADR-005, Q1, E9): Wechsel ohne Datenverlust, Wiederherstellung
  * designspezifischer Anpassungen, Entwurf ohne Kollision mit dem Site Editor, folgenlose Vorschau.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-use Vereinswerk\Theme\Design\DesignManager;
+use WirMittendrin\Theme\Design\DesignManager;
 
 /**
- * @covers \Vereinswerk\Theme\Design\DesignManager
+ * @covers \WirMittendrin\Theme\Design\DesignManager
  */
 class DesignManagerTest extends WP_UnitTestCase {
 
@@ -145,7 +145,7 @@ class DesignManagerTest extends WP_UnitTestCase {
 
 		$result = DesignManager::publish_draft();
 		$this->assertWPError( $result );
-		$this->assertSame( 'vereinswerk_design_conflict', $result->get_error_code() );
+		$this->assertSame( 'wir_mittendrin_design_conflict', $result->get_error_code() );
 		$this->assertSame( '#00aa00', DesignManager::current_user_data()['styles']['color']['text'], 'Nichts wurde überschrieben.' );
 		$this->assertNotEmpty( DesignManager::state()['draft']['changes'], 'Der Entwurf bleibt erhalten.' );
 	}

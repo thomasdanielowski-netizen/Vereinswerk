@@ -15,7 +15,7 @@
 
 ## Entscheidung (Vorschlag)
 
-- Schriften werden **lokal** ausgeliefert (`themes/vereinswerk/assets/fonts/{familie}/` mit woff2 + LICENSE), Lizenz **OFL**.
+- Schriften werden **lokal** ausgeliefert (`themes/wir-mittendrin/assets/fonts/{familie}/` mit woff2 + LICENSE), Lizenz **OFL**.
 - Paare je Design (Plan 8.3):
   - Design 1 Gemeinschaft: Figtree (Überschriften) + **Nunito Sans** (Text; ersetzt Source Sans 3, siehe „Entscheidung Phase 3“)
   - Design 2 Lebensfreude: Fraunces (Überschriften) + Inter (Text)

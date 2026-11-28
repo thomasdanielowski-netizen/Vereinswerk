@@ -7,7 +7,7 @@
 | Branch | `claude/phase-3-design-system` (von `claude/phase-2-fundament`) |
 | Stand | Commit `04254dc` (Code und Baseline) + Abschlusscommit dieses Berichts; CI grün (Lauf 46128105098, 15/15 Jobs) |
 | Verfasst von | Claude (Projektteam) |
-| Freigabe für Phase 4 | **erteilt am 28.11.2026** (Designs anhand der Bildschirmfotos; A16 angenommen; Designwechsel nur über Vereinswerk; siehe `docs/projekt/ergaenzungen-freigaben.md`, Freigabe 5) |
+| Freigabe für Phase 4 | **erteilt am 28.11.2026** (Designs anhand der Bildschirmfotos; A16 angenommen; Designwechsel nur über Wir-mittendrin; siehe `docs/projekt/ergaenzungen-freigaben.md`, Freigabe 5) |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und/oder in der CI, mit Nachweis).
 > - **Emuliert:** alle Bildschirmbreiten und die Browser-Engines Firefox/WebKit in Playwright.
@@ -44,7 +44,7 @@
 
 | Backlog-ID(s) | Ergebnis | Ablage |
 |---|---|---|
-| A04.01–A04.18, A03.19, E09 | Vier Designs als Ordner mit `theme.json` (Werkswerte), Manifest `design.json` und `design.css` (je < 3,2 kB). Wechsel über den Design-Manager | `themes/vereinswerk/designs/` |
+| A04.01–A04.18, A03.19, E09 | Vier Designs als Ordner mit `theme.json` (Werkswerte), Manifest `design.json` und `design.css` (je < 3,2 kB). Wechsel über den Design-Manager | `themes/wir-mittendrin/designs/` |
 | A04.20–A04.36 | **Gemeinschaft:** Creme, Dunkelblau, Orange nur als Fläche (Textvariante `#A0560F`), Figtree + Nunito Sans, Karten mit sanftem Schatten, Kopf „links“, Fuß „4 Spalten“ | `designs/gemeinschaft/`, `docs/designs/gemeinschaft.md` |
 | A04.37–A04.47 | **Lebensfreude:** Off-White/Sand/Anthrazit, Koralle, Fraunces + Inter, großes Banner mit dunklem Schleier, randlose Bildkarten mit Zoom, Kopf „transparent“, Fuß „3 Spalten“ | `designs/lebensfreude/`, `docs/designs/lebensfreude.md` |
 | A04.48–A04.56 | **Klarheit:** Weiß/Hellgrau, kräftiges Blau, gelber Fokushof, 1-px-Rahmen, keine Schatten und Animationen, Atkinson Hyperlegible Next, Kopf „zweizeilig“ mit Infoleiste, Fuß „kompakt“ | `designs/klarheit/`, `docs/designs/klarheit.md` |
@@ -84,7 +84,7 @@ npm run env:start
 npm run seed:review
 ```
 
-Danach http://localhost:8889 aufrufen. Das Design wechselst du unter Vereinswerk → Webseite gestalten.
+Danach http://localhost:8889 aufrufen. Das Design wechselst du unter Wir-mittendrin → Webseite gestalten.
 
 ## 2. Technische Entscheidungen
 
@@ -192,7 +192,7 @@ Die Bewertung beruht auf Bildschirmfotos in **emulierten** Breiten. Sie ersetzt 
 - **Banner-Patterns und Animationen:**
   - Die Banner-Patterns je Design („Tradition groß/Seite“, zweispaltiger Hero) und Einblende-Animationen folgen in Phase 5/6.
   - Die Editor-Warnung bei zu schwachem Bildschleier folgt in Phase 5.
-- **Site Editor:** Die Designs erscheinen dort nicht mehr unter „Stile durchsuchen“. Der Wechsel erfolgt nur über Vereinswerk → Webseite gestalten (ADR-025); die Hilfe erklärt das ab Phase 4.
+- **Site Editor:** Die Designs erscheinen dort nicht mehr unter „Stile durchsuchen“. Der Wechsel erfolgt nur über Wir-mittendrin → Webseite gestalten (ADR-025); die Hilfe erklärt das ab Phase 4.
 - **Manifest-Texte** (Beschreibung, Eignung, Optionsname) sind noch englisch und nicht übersetzbar → mit der Design-Oberfläche in Phase 4b.
 - **Baseline:** Sie ist an die Schriftglättung der CI gebunden. Lokale Läufe vergleichen mit `--update-snapshots`; maßgeblich ist die CI.
 - **Schriftgröße bei Buttons:** Wählt jemand für einen Button die Größe „Klein“, gilt bei Tradition die Kontrastregel „große Schrift“ nicht mehr. Ein Hinweis im Editor folgt mit der Kontrastanzeige (Phase 4b).
@@ -232,7 +232,7 @@ Teststatus „automatisiert – bestanden“: 82 Einträge.
 **Bitte prüfen und entscheiden:**
 1. **Designabnahme:** Gefallen dir die vier Designwelten in dieser Richtung? Was soll geändert werden (Bildschirmfotos in Abschnitt 1 bzw. lokal)?
 2. **Tradition A16:** Bist du einverstanden mit dem etwas dunkleren Orange `#A34709` für Texte und Links, damit sie auch auf grauen Boxen AA erreichen?
-3. **Designs nicht mehr im Site Editor unter „Stile durchsuchen“:** Der Wechsel läuft nur über Vereinswerk. Einverstanden?
+3. **Designs nicht mehr im Site Editor unter „Stile durchsuchen“:** Der Wechsel läuft nur über Wir-mittendrin. Einverstanden?
 4. **Freigabe für Phase 4a.**
 
 ## 9. Git-Commits (Branch `claude/phase-3-design-system`)

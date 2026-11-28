@@ -13,7 +13,7 @@ import {
 	ResetToDefault,
 	ToggleText,
 	WhereVisible,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { ORG } from '../data';
 import { useStore } from '../store';
 import { HeaderScheme } from '../illustrations';

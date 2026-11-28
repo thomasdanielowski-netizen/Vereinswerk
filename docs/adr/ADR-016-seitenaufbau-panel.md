@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden: Variante A (Seitenleiste im Block-Editor) mit Direkteinstieg B**; Speicherung des Ausblendens in `metadata.vereinswerk.hidden` (Spike S1, 28.11.2026) |
+| Status | **entschieden: Variante A (Seitenleiste im Block-Editor) mit Direkteinstieg B**; Speicherung des Ausblendens in `metadata.wir-mittendrin.hidden` (Spike S1, 28.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme/Plugin-Editor-Erweiterung, Cockpit |
@@ -18,7 +18,7 @@
 - **Abschnitte = Blöcke der obersten Ebene** in `post_content` (i. d. R. Group/Cover mit Section Style oder eingefügte Patterns).
 - Alle Aktionen über die offiziellen Aktionen des Stores `core/block-editor` (`moveBlocksUp/Down`, `moveBlockToPosition`, `duplicateBlocks`, `removeBlocks`, `insertBlocks`, `updateBlockAttributes`); damit greifen Undo/Redo, Autosave, Revisionen und Sperren nativ.
 - **Startseite als normale statische Seite**; `front-page.html` rendert deren Inhalt. Der Assistent richtet das ein, ohne Bestehendes zu überschreiben.
-- Funktionen je Abschnitt (Plan 9.1): Bezeichnung über `metadata.name`; Vorschau per `BlockPreview` im aktiven Design; abgeleitete Inhaltszusammenfassung; Bearbeiten per `selectBlock` + Scroll; Verschieben per Drag-and-drop und Buttons („Nach oben“, „Nach unten“, „An Position …“) mit `speak()`-Ansage; Duplizieren/Löschen nach Bestätigung; Ein-/Ausblenden bevorzugt über Core-Blocksichtbarkeit, sonst Attribut `vereinswerk.hidden` + Filter auf `render_block`; Speichern als Vorlage über `wp_block`.
+- Funktionen je Abschnitt (Plan 9.1): Bezeichnung über `metadata.name`; Vorschau per `BlockPreview` im aktiven Design; abgeleitete Inhaltszusammenfassung; Bearbeiten per `selectBlock` + Scroll; Verschieben per Drag-and-drop und Buttons („Nach oben“, „Nach unten“, „An Position …“) mit `speak()`-Ansage; Duplizieren/Löschen nach Bestätigung; Ein-/Ausblenden bevorzugt über Core-Blocksichtbarkeit, sonst Attribut `wir-mittendrin.hidden` + Filter auf `render_block`; Speichern als Vorlage über `wp_block`.
 - **Integrationsvarianten:**
   - **A (bevorzugt):** Panel „Seitenaufbau“ im Block-Editor (`PluginSidebar`/Seitenbereich, im Einsteigermodus standardmäßig geöffnet), direkt auf dem Editor-Store, Live-Vorschau daneben.
   - **B (ergänzend):** Einstieg aus Cockpit bzw. Seitenliste, öffnet den Editor im fokussierten Modus mit diesem Panel; dieselbe Editor-Instanz, keine eigene Speicherlogik.
@@ -53,7 +53,7 @@
 ## Ergebnis des Spikes S1 (Phase 2, 28.11.2026)
 
 **Umsetzung:**
-- `themes/vereinswerk/src/editor/page-structure.js` und `summary.js`
+- `themes/wir-mittendrin/src/editor/page-structure.js` und `summary.js`
 - Kern-Filter `Render/HiddenSections.php`
 
 **Funktionen, alle über die offiziellen Aktionen von `core/block-editor`:**
@@ -66,13 +66,13 @@
 - **Variante A** (Seitenleiste) ist die Hauptlösung. Sie öffnet sich im Einsteigermodus bei Seiten automatisch.
 - **Variante B** wird als Direkteinstieg genutzt (`post.php?…&vw_panel=seitenaufbau`) und verwendet dieselbe Editor-Instanz. Es gibt keine zweite Speicherlogik.
 
-**Ausblenden: Speicherort `metadata.vereinswerk.hidden` (Variante b) statt eines eigenen Attributs.**
+**Ausblenden: Speicherort `metadata.wir-mittendrin.hidden` (Variante b) statt eines eigenen Attributs.**
 - **Begründung:** `metadata` ist ein Core-Attribut aller Blöcke. Ein eigenes Attribut müsste für jeden Blocktyp registriert werden; ohne aktiven Code würde der Block dann als ungültig markiert. Zusätzliche Schlüssel in `metadata` bleiben beim Bearbeiten, Kopieren und Undo erhalten (E2E).
 - **Ausgabe:** Ausgeblendete Abschnitte werden serverseitig **nicht ausgegeben** (`render_block`). Die CSS-basierte Core-Sichtbarkeit aus 7.0 würde dagegen das Markup im DOM belassen.
-- **Einschränkung:** Ohne Vereinswerk-Theme **und** ohne Plugin sind ausgeblendete Abschnitte wieder sichtbar, weil der Filter im Kern liegt. Das ist dokumentiert.
+- **Einschränkung:** Ohne Wir-mittendrin-Theme **und** ohne Plugin sind ausgeblendete Abschnitte wieder sichtbar, weil der Filter im Kern liegt. Das ist dokumentiert.
 
 **Nachweise:**
-- E2E `T-E2E-PAGE-STRUCTURE`: Verschieben, Duplizieren, Ausblenden, Löschen (Abbrechen und Bestätigen), Undo und Speichern. Das gespeicherte `post_content` ist reines Core-Block-Markup ohne `wp:vereinswerk/`-Blöcke, und der ausgeblendete Abschnitt fehlt im gerenderten Inhalt.
+- E2E `T-E2E-PAGE-STRUCTURE`: Verschieben, Duplizieren, Ausblenden, Löschen (Abbrechen und Bestätigen), Undo und Speichern. Das gespeicherte `post_content` ist reines Core-Block-Markup ohne `wp:wir-mittendrin/`-Blöcke, und der ausgeblendete Abschnitt fehlt im gerenderten Inhalt.
 - Vitest: Zusammenfassung, Kürzung und Ausblende-Status.
 - Core-Zoom-out-Modus: Er wird als zusätzliche Ansicht nicht ersetzt. Eine Kombination (z. B. „Seitenaufbau“-Kacheln im Zoom-out) wird in Phase 4a/4b bewertet.
 

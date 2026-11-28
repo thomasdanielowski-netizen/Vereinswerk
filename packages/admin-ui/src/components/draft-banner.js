@@ -23,17 +23,17 @@ export default function DraftBanner( {
 			<span className="vwa-draft-banner__actions">
 				{ onPreview && (
 					<Button variant="link" onClick={ onPreview }>
-						{ __( 'View preview', 'vereinswerk' ) }
+						{ __( 'View preview', 'wir-mittendrin' ) }
 					</Button>
 				) }
 				{ onPublish && (
 					<Button variant="link" onClick={ onPublish }>
-						{ __( 'Publish', 'vereinswerk' ) }
+						{ __( 'Publish', 'wir-mittendrin' ) }
 					</Button>
 				) }
 				{ onDiscard && (
 					<Button variant="link" onClick={ onDiscard }>
-						{ __( 'Discard', 'vereinswerk' ) }
+						{ __( 'Discard', 'wir-mittendrin' ) }
 					</Button>
 				) }
 			</span>

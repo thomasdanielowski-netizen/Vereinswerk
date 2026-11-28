@@ -25,7 +25,7 @@ for i,b in enumerate(blocks):
         else:
             missing.append(key); lines+=['msgstr[0] ""','msgstr[1] ""']
     else:
-        if tr is None and not key.startswith('http') and key!='Vereinswerk-Projekt': missing.append(key)
+        if tr is None and not key.startswith('http') and key!='Wir-mittendrin-Projekt': missing.append(key)
         lines.append(f'msgstr "{tr or ""}"')
     res.append('\n'.join(lines))
 open(out,'w').write('\n\n'.join(res))

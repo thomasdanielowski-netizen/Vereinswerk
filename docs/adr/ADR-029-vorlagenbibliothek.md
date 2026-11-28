@@ -5,7 +5,7 @@
 | Status | **vorgeschlagen** (Phase 4b-2, 28.11.2026); Bestätigung mit der Freigabe von 4b-2 |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
-| Betrifft | `themes/vereinswerk/inc/Editor/PatternLibrary.php`, `inc/Editor/pattern-meta.php`, `patterns/`, `src/editor/library*.js`, `src/editor/page-structure.js`, `src/editor/checks.js`, `src/editor/prepublish.js` |
+| Betrifft | `themes/wir-mittendrin/inc/Editor/PatternLibrary.php`, `inc/Editor/pattern-meta.php`, `patterns/`, `src/editor/library*.js`, `src/editor/page-structure.js`, `src/editor/checks.js`, `src/editor/prepublish.js` |
 
 ## Kontext
 
@@ -19,17 +19,17 @@
 
 1. **Inhalt im Core-Register, Metadaten daneben.**
    - Vorlagen sind gewöhnliche Theme-Muster (`patterns/*.php`, englische Quelltexte, übersetzt).
-   - `PatternLibrary` ergänzt Kategorie-Reihenfolge, Einsatzbeispiel und benötigtes Modul (`pattern-meta.php`) und ist über `vereinswerk_pattern_library` erweiterbar.
+   - `PatternLibrary` ergänzt Kategorie-Reihenfolge, Einsatzbeispiel und benötigtes Modul (`pattern-meta.php`) und ist über `wir_mittendrin_pattern_library` erweiterbar.
    - Jeder Abschnitt trägt seinen Namen (`metadata.name`), damit der Seitenaufbau „Drei Karten mit Bild“ statt „Gruppe“ zeigt.
    - Startseiten-Aufbauten verweisen auf Abschnitte (`core/pattern`) und werden für Inhalte serverseitig aufgelöst.
 2. **Eigenes Modal statt Core-Inserter** für „Abschnitt hinzufügen“:
    - Kategorien, Suche über Titel, Beschreibung, Einsatz und Suchbegriffe (Umlaute vereinheitlicht)
-   - Favoriten und Verlauf im Benutzer-Meta `vereinswerk_library`
+   - Favoriten und Verlauf im Benutzer-Meta `wir_mittendrin_library`
    - „Meine Vorlagen“ = eigene `wp_block` (unsynchronisiert, „Als Vorlage speichern“ im Seitenaufbau)
    - Vorschau mit `BlockPreview` im aktiven Design, erst gerendert, wenn die Kachel sichtbar wird
    - große Vorschau für 1280, 768 und 390 px
    - Einfügen unter dem gewählten Abschnitt; Blöcke werden vorher geklont (eigene `clientId`s)
-   - Der Core-Inserter bleibt erreichbar; die Vereinswerk-Kategorien erscheinen auch dort.
+   - Der Core-Inserter bleibt erreichbar; die Wir-mittendrin-Kategorien erscheinen auch dort.
 3. **Statische Vorschaubilder je Design** (A09.02, E03.02) folgen mit dem vollen Mustersatz in Phase 5; bis dahin ist die Live-Vorschau maßgeblich.
 4. **Modulsperre:** Ein Eintrag mit `module` ist ohne Begleitplugin oder bei ausgeschaltetem Modul gesperrt, mit Erklärung und (für Administratoren) Link zu „Modul einschalten“.
 5. **Layoutschutz im Einsteigermodus (A06.10)** über den Bearbeitungsmodus des Block-Editors (`setBlockEditingMode( id, 'contentOnly' )`) für die Abschnitte der obersten Ebene:
@@ -47,14 +47,14 @@
    - Kontrast eigener Farben, sehr lange Absätze
    - Sie **blockieren nie**; „Zeigen“ wählt den Block aus.
    - Bildhinweise (Dateigröße, Breite, Format) erscheinen direkt am Bild-Block.
-8. **Hinweis im Website-Editor** (Q1.05): Liegt ein Vereinswerk-Entwurf vor, erscheint eine dauerhafte Meldung mit Link zur Verwaltung.
+8. **Hinweis im Website-Editor** (Q1.05): Liegt ein Wir-mittendrin-Entwurf vor, erscheint eine dauerhafte Meldung mit Link zur Verwaltung.
 
 ## Betrachtete Alternativen
 
 | Alternative | Bewertung |
 |---|---|
 | Core-Inserter (Tab „Muster“) weiter nutzen | verworfen: keine Favoriten, keine Einsatzbeispiele, keine Modulsperre, für Laien zu dicht (E03) |
-| Eigenes Muster-Register mit eigenem Inhalt | verworfen: doppelte Datenhaltung; Core-Muster funktionieren auch im Site Editor und ohne Vereinswerk-Code |
+| Eigenes Muster-Register mit eigenem Inhalt | verworfen: doppelte Datenhaltung; Core-Muster funktionieren auch im Site Editor und ohne Wir-mittendrin-Code |
 | Layoutschutz über `templateLock: contentOnly` im Inhalt | verworfen: ändert gespeicherte Daten und gilt dann auch für Experten |
 | Prüfungen als Sperre vor dem Veröffentlichen | verworfen: Vereinsalltag darf nicht blockiert werden; Hinweise genügen (Q5) |
 

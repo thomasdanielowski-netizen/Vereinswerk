@@ -5,7 +5,7 @@
 | Status | **vorgeschlagen** (Phase 4b-2, 28.11.2026); Bestätigung mit der Freigabe von 4b-2 |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
-| Betrifft | `themes/vereinswerk/inc/Admin/Assistant.php`, `inc/Admin/QuickStart.php`, `src/admin/screens/assistant.js`, `src/admin/screens/quick-start.js` |
+| Betrifft | `themes/wir-mittendrin/inc/Admin/Assistant.php`, `inc/Admin/QuickStart.php`, `src/admin/screens/assistant.js`, `src/admin/screens/quick-start.js` |
 
 ## Kontext
 
@@ -17,7 +17,7 @@
 ## Entscheidung
 
 1. **Zustand statt sofortiger Änderung.**
-   - Die Auswahl des Assistenten liegt bis zum Abschluss im Option-Wert `vereinswerk_setup` (Status `new`, `in_progress`, `done`, `dismissed`; Schritt; erledigte und übersprungene Schritte; Auswahl).
+   - Die Auswahl des Assistenten liegt bis zum Abschluss im Option-Wert `wir_mittendrin_setup` (Status `new`, `in_progress`, `done`, `dismissed`; Schritt; erledigte und übersprungene Schritte; Auswahl).
    - „Weiter“, „Überspringen“ und „Später fortsetzen“ speichern nur diesen Zustand; an der Webseite ändert sich nichts.
    - Die Zusammenfassung zeigt, was geschehen wird, und bietet die Vorschau des gewählten Designs.
 2. **Abschluss als ausdrückliche Handlung.** „Einrichtung abschließen“ ist die Zustimmung; der Server führt die Schritte in fester Reihenfolge aus:
@@ -28,7 +28,7 @@
    - Design, Farbset und Schriftpaar; bei offenem Gestaltungsentwurf unterbleibt das mit Hinweis
    - Seiten als **Entwurf**; vorhandene Seiten werden erkannt (Slug, Titel, Datenschutzseite) und nie verändert – Wahl „Vorhandene verwenden“ oder „Zusätzlich neu anlegen“
    - Menü: vorhandenes Menü wird ergänzt oder in Ruhe gelassen, nie ersetzt; ohne Menü wird eines angelegt. Links auf Entwürfe zeigt WordPress erst nach dem Veröffentlichen.
-   - neue Startseite als Entwurf; sie wird erst **beim Veröffentlichen** zur Startseite (`_vereinswerk_front_candidate`, `transition_post_status`)
+   - neue Startseite als Entwurf; sie wird erst **beim Veröffentlichen** zur Startseite (`_wir_mittendrin_front_candidate`, `transition_post_status`)
    - Das Ergebnis jedes Schritts kommt als Liste zurück (ok / Entwurf / Fehler) und wird angezeigt.
 3. **Inhalte in der Sprache der Webseite.**
    - Seitentitel und Vorlagentexte entstehen mit `switch_to_locale( WPLANG )`, nicht in der Sprache der angemeldeten Person.
@@ -42,7 +42,7 @@
    - Jeder Ablauf endet in einem Entwurf und öffnet den Editor mit Seitenaufbau und einer einmaligen Einführung (`vw_tour`).
    - Die Navigation hängt Seiten an das vorhandene Menü an.
    - Rechte: Startseite = Verwaltung; Seite und Beitrag = Inhalte (`edit_pages` bzw. `edit_posts`); Navigation = Gestaltung.
-6. **Markierung** aller vom Assistenten und Schnellstart angelegten Inhalte (`_vereinswerk_setup_page`), damit Testwerkzeuge (Startzustand „Leer“) gezielt nur diese entfernen können.
+6. **Markierung** aller vom Assistenten und Schnellstart angelegten Inhalte (`_wir_mittendrin_setup_page`), damit Testwerkzeuge (Startzustand „Leer“) gezielt nur diese entfernen können.
 
 ## Betrachtete Alternativen
 

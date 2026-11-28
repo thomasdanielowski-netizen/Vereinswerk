@@ -4,7 +4,7 @@
 |---|---|
 | Charakter | Standarddesign. Warm, menschlich, einladend |
 | Geeignet für | Vereine mit vielen Ehrenamtlichen, soziale und nachbarschaftliche Initiativen, Sportvereine |
-| Dateien | `themes/vereinswerk/designs/gemeinschaft/` (`theme.json`, `design.json`, `design.css`) |
+| Dateien | `themes/wir-mittendrin/designs/gemeinschaft/` (`theme.json`, `design.json`, `design.css`) |
 | Schriften | Nunito Sans, Figtree (lokal, OFL-1.1, ADR-010) |
 | Inhaltsbreite / weite Breite | 720px / 1200px |
 | Kontrast | alle Paare WCAG 2.2 AA (`docs/designs/kontrast.md`) |

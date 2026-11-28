@@ -40,16 +40,16 @@ async function setLayout( values ) {
 	await utils.setupRest();
 	if ( values.design ) {
 		await utils.rest( {
-			path: '/vereinswerk/v1/designs/switch',
+			path: '/wir-mittendrin/v1/designs/switch',
 			method: 'POST',
 			data: { design: values.design },
 		} );
 	}
 	const current = await utils.rest( {
-		path: '/vereinswerk/v1/settings/layout',
+		path: '/wir-mittendrin/v1/settings/layout',
 	} );
 	const draft = await utils.rest( {
-		path: '/vereinswerk/v1/settings/layout',
+		path: '/wir-mittendrin/v1/settings/layout',
 		method: 'PATCH',
 		headers: { 'If-Match': `"${ current.etag }"` },
 		data: {
@@ -60,7 +60,7 @@ async function setLayout( values ) {
 		},
 	} );
 	await utils.rest( {
-		path: '/vereinswerk/v1/settings/layout/publish',
+		path: '/wir-mittendrin/v1/settings/layout/publish',
 		method: 'POST',
 		headers: { 'If-Match': `"${ draft.etag }"` },
 	} );

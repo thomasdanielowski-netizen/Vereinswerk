@@ -5,7 +5,7 @@ import { describe, expect, it } from 'vitest';
 import {
 	detectOverrides,
 	resetOverride,
-} from '../../themes/vereinswerk/src/editor/inheritance';
+} from '../../themes/wir-mittendrin/src/editor/inheritance';
 
 describe( 'detectOverrides', () => {
 	it( 'meldet keine Überschreibungen bei globalen Werten', () => {

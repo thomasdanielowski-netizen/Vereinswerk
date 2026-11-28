@@ -11,7 +11,7 @@
 	failOnWarning="true"
 >
 	<testsuites>
-		<testsuite name="vereinswerk">
+		<testsuite name="wir-mittendrin">
 			<directory suffix="Test.php">tests/php</directory>
 		</testsuite>
 	</testsuites>

@@ -3,12 +3,12 @@
  * REST-Schnittstelle der Einstellungen: Rechte, If-Match, Konflikte, Validierung
  * (T-SEC-REST-PERMISSIONS, T-E2E-CONCURRENCY-Grundlage, E7).
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
 /**
- * @covers \Vereinswerk\Kernel\V1\Settings\RestController
- * @covers \Vereinswerk\Kernel\V1\Organization\Organization
+ * @covers \WirMittendrin\Kernel\V1\Settings\RestController
+ * @covers \WirMittendrin\Kernel\V1\Organization\Organization
  */
 class SettingsRestTest extends WP_Test_REST_TestCase {
 
@@ -23,7 +23,7 @@ class SettingsRestTest extends WP_Test_REST_TestCase {
 	}
 
 	private function request( string $method, string $path, array $body = array(), string $etag = '' ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/vereinswerk/v1/settings' . $path );
+		$request = new WP_REST_Request( $method, '/wir-mittendrin/v1/settings' . $path );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( (string) wp_json_encode( $body ) );
@@ -74,7 +74,7 @@ class SettingsRestTest extends WP_Test_REST_TestCase {
 
 		$second = $this->request( 'PATCH', '/organization', array( 'values' => array( 'city' => 'Bonn' ) ), $etag );
 		$this->assertSame( 409, $second->get_status() );
-		$this->assertSame( 'vereinswerk_conflict', $second->get_data()['code'] );
+		$this->assertSame( 'wir_mittendrin_conflict', $second->get_data()['code'] );
 		$this->assertSame( array( 'city' => 'Köln' ), $second->get_data()['data']['changes'] );
 		$this->assertStringContainsString( 'nothing is overwritten', $second->get_data()['message'] );
 	}
@@ -86,7 +86,7 @@ class SettingsRestTest extends WP_Test_REST_TestCase {
 		$this->assertSame( 400, $this->request( 'PATCH', '/organization', array( 'values' => array( 'email' => 'keine-adresse' ) ), $etag )->get_status() );
 		$iban = $this->request( 'PATCH', '/organization', array( 'values' => array( 'iban' => 'DE92 3705 0198 1005 1827 94' ) ), $etag );
 		$this->assertSame( 400, $iban->get_status() );
-		$this->assertSame( 'vereinswerk_invalid_iban', $iban->get_data()['code'] );
+		$this->assertSame( 'wir_mittendrin_invalid_iban', $iban->get_data()['code'] );
 	}
 
 	public function test_valid_iban_is_normalized_and_text_is_sanitized(): void {
@@ -113,7 +113,7 @@ class SettingsRestTest extends WP_Test_REST_TestCase {
 
 	public function test_settings_index_requires_login(): void {
 		wp_set_current_user( 0 );
-		$request = new WP_REST_Request( 'GET', '/vereinswerk/v1/settings-index' );
+		$request = new WP_REST_Request( 'GET', '/wir-mittendrin/v1/settings-index' );
 		$this->assertSame( 401, rest_get_server()->dispatch( $request )->get_status() );
 	}
 }

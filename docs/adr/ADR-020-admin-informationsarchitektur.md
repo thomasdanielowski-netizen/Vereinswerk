@@ -28,9 +28,9 @@
 | Hilfe | durchsuchbares Handbuch, Kontexthilfe, Assistent erneut starten | alle |
 
 - **Jede Einstellung hat genau einen Ort**; andere Stellen verlinken nur dorthin. Das Register markiert pro Einstellung ihren Eigentümer; ein CI-Test prüft, dass kein Schlüssel doppelt registriert ist. Farben und Schriften schreiben direkt in die Global Styles.
-- CPTs hängen per `show_in_menu => 'vereinswerk'` nur unter „Inhalte pflegen“; Seiten und Beiträge bleiben zusätzlich im WP-Standardmenü.
+- CPTs hängen per `show_in_menu => 'wir-mittendrin'` nur unter „Inhalte pflegen“; Seiten und Beiträge bleiben zusätzlich im WP-Standardmenü.
 - **Berechtigungen serverseitig:** Menüeinträge, REST-Routen und Seiten prüfen Capabilities einzeln; Ausblenden ist nur Komfort.
-- Technik: React-App unter `admin.php?page=vereinswerk` mit Hash-Routen, Daten über `vereinswerk/v1` und Registry; einheitliche Aktionslogik (Veröffentlichen, Speichern, Vorschau, Abbrechen, Löschen) als Komponente in `packages/admin-ui` (Plan 10.1).
+- Technik: React-App unter `admin.php?page=wir-mittendrin` mit Hash-Routen, Daten über `wir-mittendrin/v1` und Registry; einheitliche Aktionslogik (Veröffentlichen, Speichern, Vorschau, Abbrechen, Löschen) als Komponente in `packages/admin-ui` (Plan 10.1).
 - Suche über einen clientseitigen Index aus der Registry (inkl. Synonyme).
 
 **Q4 – eigenständige Premium-Anwendung (vorgeschlagen, Plan 28):**

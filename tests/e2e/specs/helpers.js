@@ -44,7 +44,7 @@ async function setMode( requestUtils, mode ) {
 	await requestUtils.rest( {
 		path: '/wp/v2/users/me',
 		method: 'POST',
-		data: { meta: { vereinswerk_mode: mode } },
+		data: { meta: { wir_mittendrin_mode: mode } },
 	} );
 }
 

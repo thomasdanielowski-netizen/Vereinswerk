@@ -5,15 +5,15 @@
  * Aufruf: node tools/local-env/seed-review-site.mjs
  * (führt `wp eval-file` mit diesem Skript in der lokalen Umgebung aus)
  *
- * Idempotent: Frühere Demo-Inhalte (Meta `_vereinswerk_fixture`) werden vorher entfernt.
+ * Idempotent: Frühere Demo-Inhalte (Meta `_wir_mittendrin_fixture`) werden vorher entfernt.
  * Nur für Test- und Entwicklungsumgebungen gedacht.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
 // phpcs:disable WordPress.WP.AlternativeFunctions -- Entwicklungswerkzeug.
 
-use Vereinswerk\Kernel\V1\Kernel;
+use WirMittendrin\Kernel\V1\Kernel;
 
 if ( ! defined( 'ABSPATH' ) ) {
 	exit( 1 );
@@ -45,7 +45,7 @@ $vw_old = get_posts(
 		'post_type'      => array( 'page', 'post', 'attachment', 'wp_navigation' ),
 		'post_status'    => 'any',
 		'posts_per_page' => -1,
-		'meta_key'       => '_vereinswerk_fixture', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_key'       => '_wir_mittendrin_fixture', // phpcs:ignore WordPress.DB.SlowDBQuery
 		'fields'         => 'ids',
 	)
 );
@@ -77,7 +77,7 @@ foreach ( array_merge( array_keys( $vw_site['media'] ), array( 'logo' ) ) as $vw
 	if ( is_wp_error( $vw_id ) ) {
 		$vw_fail( $vw_key . ': ' . $vw_id->get_error_message() );
 	}
-	update_post_meta( $vw_id, '_vereinswerk_fixture', 1 );
+	update_post_meta( $vw_id, '_wir_mittendrin_fixture', 1 );
 	update_post_meta( $vw_id, '_wp_attachment_image_alt', 'logo' === $vw_key ? '' : $vw_site['media'][ $vw_key ] );
 	$vw_media[ $vw_key ] = array(
 		'id'  => $vw_id,
@@ -106,7 +106,7 @@ foreach ( $vw_site['pages'] as $vw_page ) {
 			'post_name'    => $vw_page['slug'],
 			'post_title'   => $vw_page['title'],
 			'post_content' => wp_slash( $vw_render( $vw_page['file'] ) ),
-			'meta_input'   => array( '_vereinswerk_fixture' => 1 ),
+			'meta_input'   => array( '_wir_mittendrin_fixture' => 1 ),
 		),
 		true
 	);
@@ -138,7 +138,7 @@ foreach ( $vw_site['posts'] as $vw_post ) {
 			'post_date'     => $vw_post['date'],
 			'post_date_gmt' => get_gmt_from_date( $vw_post['date'] ),
 			'post_content'  => wp_slash( $vw_render( $vw_post['file'] ) ),
-			'meta_input'    => array( '_vereinswerk_fixture' => 1 ),
+			'meta_input'    => array( '_wir_mittendrin_fixture' => 1 ),
 		),
 		true
 	);
@@ -164,7 +164,7 @@ wp_insert_post(
 		'post_status'  => 'publish',
 		'post_title'   => 'Hauptmenü (Demo)',
 		'post_content' => wp_slash( implode( "\n", $vw_links ) ),
-		'meta_input'   => array( '_vereinswerk_fixture' => 1 ),
+		'meta_input'   => array( '_wir_mittendrin_fixture' => 1 ),
 	)
 );
 

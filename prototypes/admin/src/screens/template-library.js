@@ -4,7 +4,7 @@
  */
 import { Button, SearchControl } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { PageHeader } from '@vereinswerk/admin-ui';
+import { PageHeader } from '@wir-mittendrin/admin-ui';
 import { TEMPLATES } from '../data';
 import { useStore } from '../store';
 

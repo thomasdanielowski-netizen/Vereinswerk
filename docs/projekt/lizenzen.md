@@ -15,8 +15,8 @@ Stand: 28.11.2026 · Status: **in Pflege** (Phase 3: Schriften, Wellenform, Plat
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Theme `vereinswerk` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
-| Plugin `vereinswerk-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
+| Theme `wir-mittendrin` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
+| Plugin `wir-mittendrin-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
 | Interne Pakete `packages/*` (admin-ui, tokens, contrast, icons) | – | GPL-2.0-or-later (vorgesehen) | ja | Plan Abschnitt 5, ADR-012 | geplant |
 | Dokumentation `docs/` | – | offen (eigene Lizenz für Doku nicht festgelegt) | – | – | offen |
 
@@ -58,7 +58,7 @@ Hinweis: Die Versionsangaben aus den Registry-Abfragen sind nicht mit der Kompat
 
 ## 4. Schriften
 
-Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit `5026800714d07231937d92eb4cceabf06e05d74e` (`tools/fonts/fonts.json`). **Verarbeitung:** `tools/fonts/build-fonts.py` (fonttools 4.60.1, brotli 1.1.0): Achsen außer `wght` fixiert, Teilmenge Latin + Latin-Ext (Unicode-Bereiche in `fonts.json`), WOFF2 ohne Hinting. Nach OFL-1.1 ist das Ergebnis eine „Modified Version“; keine der gebündelten Familien führt einen Reserved Font Name (geprüft in `OFL.txt`), die Namen dürfen also bleiben. Ausgeliefert wird je Familie `OFL.txt` mit Copyright-Zeile in `themes/vereinswerk/assets/fonts/<familie>/`. Die Schriften werden **nicht** über Google Fonts geladen (keine externen Anfragen, geprüft in `tests/visual/`).
+Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit `5026800714d07231937d92eb4cceabf06e05d74e` (`tools/fonts/fonts.json`). **Verarbeitung:** `tools/fonts/build-fonts.py` (fonttools 4.60.1, brotli 1.1.0): Achsen außer `wght` fixiert, Teilmenge Latin + Latin-Ext (Unicode-Bereiche in `fonts.json`), WOFF2 ohne Hinting. Nach OFL-1.1 ist das Ergebnis eine „Modified Version“; keine der gebündelten Familien führt einen Reserved Font Name (geprüft in `OFL.txt`), die Namen dürfen also bleiben. Ausgeliefert wird je Familie `OFL.txt` mit Copyright-Zeile in `themes/wir-mittendrin/assets/fonts/<familie>/`. Die Schriften werden **nicht** über Google Fonts geladen (keine externen Anfragen, geprüft in `tests/visual/`).
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
@@ -74,8 +74,8 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Eigenes lokales Icon-Set (`themes/vereinswerk/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen; **in Phase 3 werden keine Icons ausgeliefert** (die Designs nutzen keine Symbole). Festlegung mit den Modulen in Phase 5 |
-| Icons der WordPress-Oberfläche (`@wordpress/icons`, Menü-Button, Editor) | mit WordPress 7.1 | GPL-2.0-or-later | ja | Teil von WordPress, nicht von Vereinswerk ausgeliefert | genutzt |
+| Eigenes lokales Icon-Set (`themes/wir-mittendrin/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen; **in Phase 3 werden keine Icons ausgeliefert** (die Designs nutzen keine Symbole). Festlegung mit den Modulen in Phase 5 |
+| Icons der WordPress-Oberfläche (`@wordpress/icons`, Menü-Button, Editor) | mit WordPress 7.1 | GPL-2.0-or-later | ja | Teil von WordPress, nicht von Wir-mittendrin ausgeliefert | genutzt |
 
 ## 6. Demomedien
 
@@ -83,7 +83,7 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 |---|---|---|---|---|---|
 | Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden (Phase 7) |
 | Platzhalterbilder der Bewertungsseite (`tests/fixtures/review-site/media/*.jpg`, `logo.png`) | Phase 3 | CC0 (selbst erstellt, abstrakte Formen, sichtbarer Platzhalterhinweis) | ja | erzeugt mit `tools/fixtures/make-placeholders.py` (reproduzierbar); nur Testdaten, nicht im Produkt | **vorhanden** |
-| Wellenform `themes/vereinswerk/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
+| Wellenform `themes/wir-mittendrin/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

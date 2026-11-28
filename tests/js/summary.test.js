@@ -6,7 +6,7 @@ import {
 	isHidden,
 	summarizeBlock,
 	withHidden,
-} from '../../themes/vereinswerk/src/editor/summary';
+} from '../../themes/wir-mittendrin/src/editor/summary';
 
 const section = {
 	name: 'core/group',
@@ -67,18 +67,18 @@ describe( 'summarizeBlock', () => {
 } );
 
 describe( 'Ausblenden', () => {
-	it( 'speichert den Status in metadata.vereinswerk.hidden', () => {
+	it( 'speichert den Status in metadata.wir-mittendrin.hidden', () => {
 		const metadata = withHidden( { name: 'Abschnitt' }, true );
 		expect( metadata ).toEqual( {
 			name: 'Abschnitt',
-			vereinswerk: { hidden: true },
+			'wir-mittendrin': { hidden: true },
 		} );
 		expect( isHidden( { attributes: { metadata } } ) ).toBe( true );
 	} );
 
 	it( 'entfernt den Schlüssel beim Einblenden wieder vollständig', () => {
 		const metadata = withHidden(
-			{ name: 'Abschnitt', vereinswerk: { hidden: true } },
+			{ name: 'Abschnitt', 'wir-mittendrin': { hidden: true } },
 			false
 		);
 		expect( metadata ).toEqual( { name: 'Abschnitt' } );

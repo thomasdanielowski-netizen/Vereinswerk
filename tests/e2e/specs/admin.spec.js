@@ -11,7 +11,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 		page,
 	} ) => {
 		await openApp( page, '/' );
-		const nav = page.getByRole( 'navigation', { name: 'Vereinswerk' } );
+		const nav = page.getByRole( 'navigation', { name: 'Wir-mittendrin' } );
 		for ( const label of [
 			'Overview',
 			'Manage content',
@@ -43,23 +43,23 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 		};
 		for ( const [ route, heading ] of Object.entries( routes ) ) {
 			await page.goto(
-				`/wp-admin/admin.php?page=vereinswerk#${ route }`
+				`/wp-admin/admin.php?page=wir-mittendrin#${ route }`
 			);
 			await expect(
 				page.getByRole( 'heading', { level: 1, name: heading } )
 			).toBeVisible();
 		}
 		// Assistent (setzt am gespeicherten Schritt fort).
-		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/assistent' );
+		await page.goto( '/wp-admin/admin.php?page=wir-mittendrin#/assistent' );
 		await expect(
 			page.getByRole( 'navigation', { name: 'Setup steps' } )
 		).toBeVisible();
 		// Unterpunkte der Gestaltung (Phase 4b-2).
-		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/gestalten' );
+		await page.goto( '/wp-admin/admin.php?page=wir-mittendrin#/gestalten' );
 		for ( const label of [ 'Home page', 'Page layouts' ] ) {
 			await expect(
 				page
-					.getByRole( 'navigation', { name: 'Vereinswerk' } )
+					.getByRole( 'navigation', { name: 'Wir-mittendrin' } )
 					.getByRole( 'link', { name: label, exact: true } )
 			).toHaveCount( 1 );
 		}
@@ -76,8 +76,10 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 			const username = `vw-${ role }-e2e`;
 			await ensureUser( requestUtils, username, role );
 			const { context, page } = await loginAs( browser, username );
-			await page.goto( '/wp-admin/admin.php?page=vereinswerk' );
-			const nav = page.getByRole( 'navigation', { name: 'Vereinswerk' } );
+			await page.goto( '/wp-admin/admin.php?page=wir-mittendrin' );
+			const nav = page.getByRole( 'navigation', {
+				name: 'Wir-mittendrin',
+			} );
 			await expect(
 				nav.getByRole( 'link', { name: 'Overview' } )
 			).toBeVisible();
@@ -90,7 +92,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 
 			// Direkter Aufruf per Route zeigt den Hinweis, die Seite selbst ist gesperrt.
 			await page.goto(
-				'/wp-admin/admin.php?page=vereinswerk#/gestalten/designs'
+				'/wp-admin/admin.php?page=wir-mittendrin#/gestalten/designs'
 			);
 			await expect(
 				page.getByRole( 'heading', {
@@ -108,7 +110,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 				'settings/organization',
 			] ) {
 				const response = await page.request.get(
-					`/wp-json/vereinswerk/v1/${ path }`,
+					`/wp-json/wir-mittendrin/v1/${ path }`,
 					{
 						headers: { 'X-WP-Nonce': nonce },
 					}
@@ -116,14 +118,14 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 				expect( response.status(), `${ role }: ${ path }` ).toBe( 403 );
 			}
 			const cockpit = await page.request.get(
-				'/wp-json/vereinswerk/v1/cockpit',
+				'/wp-json/wir-mittendrin/v1/cockpit',
 				{
 					headers: { 'X-WP-Nonce': nonce },
 				}
 			);
 			expect( cockpit.status() ).toBe( 200 );
 			const denied = await page.goto(
-				'/wp-admin/admin.php?page=vereinswerk-design'
+				'/wp-admin/admin.php?page=wir-mittendrin-design'
 			);
 			expect( denied.status() ).toBe( 403 );
 			await context.close();
@@ -135,7 +137,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 		requestUtils,
 	} ) => {
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/cockpit/preferences',
+			path: '/wir-mittendrin/v1/cockpit/preferences',
 			method: 'POST',
 			data: { hiddenChecks: [], hiddenSections: [] },
 		} );
@@ -242,7 +244,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 			path: '/wp/v2/users/me',
 			params: { context: 'edit' },
 		} );
-		expect( me.meta.vereinswerk_mode ).toBe( 'expert' );
+		expect( me.meta.wir_mittendrin_mode ).toBe( 'expert' );
 		await group.getByText( 'Beginner', { exact: true } ).click();
 		await expect( page.getByTestId( 'notice' ).last() ).toContainText(
 			'Beginner mode'
@@ -254,7 +256,7 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 	} ) => {
 		// Test-Plugin gibt einen Hinweis aus (tests/e2e/fixtures/vw-e2e-notice.php).
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk&vw_e2e_notice=1#/'
+			'/wp-admin/admin.php?page=wir-mittendrin&vw_e2e_notice=1#/'
 		);
 		const area = page.getByRole( 'region', {
 			name: 'Notices from WordPress and plugins',

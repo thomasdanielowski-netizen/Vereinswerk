@@ -27,8 +27,8 @@ const wp = ( args, cwd = ROOT ) =>
 
 const PACKAGES = [
 	{
-		dir: 'themes/vereinswerk',
-		domain: 'vereinswerk',
+		dir: 'themes/wir-mittendrin',
+		domain: 'wir-mittendrin',
 		po: 'languages/de_DE.po',
 		// Bedienbausteine aus packages/admin-ui werden in beide Bundles gebündelt (ADR-026).
 		extra: 'packages/admin-ui',
@@ -40,9 +40,9 @@ const PACKAGES = [
 		},
 	},
 	{
-		dir: 'plugins/vereinswerk-core',
-		domain: 'vereinswerk-core',
-		po: 'languages/vereinswerk-core-de_DE.po',
+		dir: 'plugins/wir-mittendrin-core',
+		domain: 'wir-mittendrin-core',
+		po: 'languages/wir-mittendrin-core-de_DE.po',
 		entries: {},
 	},
 ];

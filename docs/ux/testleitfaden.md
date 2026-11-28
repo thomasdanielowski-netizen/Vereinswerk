@@ -1,6 +1,6 @@
 # Testleitfaden Nutzertest-Runde 1 (Produkt, Version 0.4.0)
 
-**Ziel:** prüfen, ob Vereinsmitglieder ohne Technik- und WordPress-Kenntnisse die wichtigsten Aufgaben mit Vereinswerk ohne Hilfe lösen. Grundlage sind Plan §20 und die Szenarien im [Testkatalog](../tests/testkatalog.md#5-nutzerszenarien-t-user-01--t-user-22-ausformuliert).
+**Ziel:** prüfen, ob Vereinsmitglieder ohne Technik- und WordPress-Kenntnisse die wichtigsten Aufgaben mit Wir-mittendrin ohne Hilfe lösen. Grundlage sind Plan §20 und die Szenarien im [Testkatalog](../tests/testkatalog.md#5-nutzerszenarien-t-user-01--t-user-22-ausformuliert).
 
 **Ziele der Runde (Plan §23):**
 - mindestens 80 % der Testpersonen lösen jede Aufgabe ohne Hilfe
@@ -14,9 +14,9 @@
 ## 1. Vorbereitung (einmalig, etwa 30 Minuten)
 
 - **Testseite:** eigene Test-WordPress-Seite nach [Testinstallation](../testinstallation/README.md), **nicht** die Live-Webseite. Sprache der Webseite: Deutsch.
-- **Plugins:** Theme „Vereinswerk“, Plugin „Vereinswerk Core“ und das Hilfs-Plugin „Vereinswerk – Beispielinhalte und Startzustand“.
+- **Plugins:** Theme „Wir-mittendrin“, Plugin „Wir-mittendrin Core“ und das Hilfs-Plugin „Wir-mittendrin – Beispielinhalte und Startzustand“.
 - **Benutzerkonto für die Testpersonen:** eigenes Konto mit der Rolle **Administrator**, Sprache „Deutsch“, Modus **Einsteiger** (Standard).
-- **Startzustand** (vor jeder Testperson, Werkzeuge › Vereinswerk-Startzustand):
+- **Startzustand** (vor jeder Testperson, Werkzeuge › Wir-mittendrin-Startzustand):
   - vor Aufgabe 1 den Zustand **„Leer“**
   - vor Aufgabe 2 den Zustand **„Beispielverein“** (dauert etwa eine Minute; die Testperson macht in der Zeit eine kurze Pause)
 - **Geräte:** Computer mit Maus und einem Bildschirm von mindestens 1280 px Breite. Für Aufgabe 10 ein echtes Tablet; ohne Tablet entfällt Aufgabe 10 und wird als „nicht durchgeführt“ vermerkt.
@@ -36,7 +36,7 @@
 
 ### Einwilligung (unterschreiben lassen)
 
-> „Ich bin einverstanden, dass meine Beobachtungen in anonymisierter Form (P1, P2 …) für die Verbesserung von Vereinswerk ausgewertet werden. [ ] Ich bin außerdem mit einer Bildschirmaufnahme ohne Ton einverstanden. Ich kann meine Einwilligung jederzeit zurückziehen.“
+> „Ich bin einverstanden, dass meine Beobachtungen in anonymisierter Form (P1, P2 …) für die Verbesserung von Wir-mittendrin ausgewertet werden. [ ] Ich bin außerdem mit einer Bildschirmaufnahme ohne Ton einverstanden. Ich kann meine Einwilligung jederzeit zurückziehen.“
 
 ## 3. Aufgaben
 

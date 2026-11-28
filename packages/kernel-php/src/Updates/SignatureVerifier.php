@@ -2,10 +2,10 @@
 /**
  * Herkunftsprüfung von Updates (Spike S5, ADR-018).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Updates;
+namespace WirMittendrin\Kernel\V1\Updates;
 
 use WP_Error;
 
@@ -16,10 +16,10 @@ defined( 'ABSPATH' ) || exit;
  *
  * Hintergrund (Phase 1b): Die Signaturprüfung von `download_url()` greift bei
  * Theme- und Plugin-Updates nicht, weil `WP_Upgrader::run()` sie immer mit
- * `$check_signatures = false` aufruft. Deshalb prüft Vereinswerk selbst im Filter
+ * `$check_signatures = false` aufruft. Deshalb prüft Wir-mittendrin selbst im Filter
  * `upgrader_pre_download`:
  *
- * 1. Zum Paket `…/vereinswerk-x.y.z.zip` gehört ein Manifest `…zip.json`
+ * 1. Zum Paket `…/wir-mittendrin-x.y.z.zip` gehört ein Manifest `…zip.json`
  *    (slug, version, sha256, requires) und dessen Ed25519-Signatur `…zip.json.sig` (Base64).
  * 2. Die Signatur muss mit einem der eingebetteten öffentlichen Schlüssel gültig sein.
  * 3. Slug und SHA-256 des heruntergeladenen ZIP müssen zum Manifest passen.
@@ -44,8 +44,8 @@ final class SignatureVerifier {
 	 * @var array<string,string>
 	 */
 	private const PACKAGES = array(
-		'theme:vereinswerk'                            => 'vereinswerk',
-		'plugin:vereinswerk-core/vereinswerk-core.php' => 'vereinswerk-core',
+		'theme:wir-mittendrin' => 'wir-mittendrin',
+		'plugin:wir-mittendrin-core/wir-mittendrin-core.php' => 'wir-mittendrin-core',
 	);
 
 	/**
@@ -74,7 +74,7 @@ final class SignatureVerifier {
 		 *
 		 * @param array<string,string> $keys Schlüssel-ID => Base64.
 		 */
-		return (array) apply_filters( 'vereinswerk_update_trusted_keys', self::TRUSTED_KEYS );
+		return (array) apply_filters( 'wir_mittendrin_update_trusted_keys', self::TRUSTED_KEYS );
 	}
 
 	/**
@@ -112,13 +112,13 @@ final class SignatureVerifier {
 			return $reply;
 		}
 		if ( is_object( $upgrader ) && isset( $upgrader->skin ) && is_object( $upgrader->skin ) && method_exists( $upgrader->skin, 'feedback' ) ) {
-			$upgrader->skin->feedback( __( 'Checking the origin of the Vereinswerk update …', 'vereinswerk-kernel' ) );
+			$upgrader->skin->feedback( __( 'Checking the origin of the Wir-mittendrin update …', 'wir-mittendrin-kernel' ) );
 		}
 
 		$manifest  = self::fetch( $package . '.json', 65536 );
 		$signature = self::fetch( $package . '.json.sig', 1024 );
 		if ( is_wp_error( $manifest ) || is_wp_error( $signature ) ) {
-			return self::error( 'vereinswerk_update_unverifiable', __( 'The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_unverifiable', __( 'The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later.', 'wir-mittendrin-kernel' ) );
 		}
 
 		if ( ! function_exists( 'download_url' ) ) {
@@ -149,11 +149,11 @@ final class SignatureVerifier {
 	public static function verify( string $file, string $manifest_json, string $signature_b64, string $slug ) {
 		$keys = self::trusted_keys();
 		if ( array() === $keys ) {
-			return self::error( 'vereinswerk_update_no_keys', __( 'This installation has no trusted key for Vereinswerk updates yet, so the update was not installed. Please install updates manually from the official release page.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_no_keys', __( 'This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page.', 'wir-mittendrin-kernel' ) );
 		}
 		$signature = self::decode( $signature_b64 );
 		if ( null === $signature || SODIUM_CRYPTO_SIGN_BYTES !== strlen( $signature ) ) {
-			return self::error( 'vereinswerk_update_bad_signature', __( 'The update signature is invalid. The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_bad_signature', __( 'The update signature is invalid. The update was not installed.', 'wir-mittendrin-kernel' ) );
 		}
 		$valid = false;
 		foreach ( $keys as $key_b64 ) {
@@ -167,15 +167,15 @@ final class SignatureVerifier {
 			}
 		}
 		if ( ! $valid ) {
-			return self::error( 'vereinswerk_update_bad_signature', __( 'The update could not be confirmed as an official Vereinswerk release (signature check failed). The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_bad_signature', __( 'The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed.', 'wir-mittendrin-kernel' ) );
 		}
 		$manifest = json_decode( $manifest_json, true );
 		if ( ! is_array( $manifest ) || ( $manifest['slug'] ?? '' ) !== $slug || empty( $manifest['sha256'] ) || empty( $manifest['version'] ) ) {
-			return self::error( 'vereinswerk_update_manifest_mismatch', __( 'The update information does not belong to this package. The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_manifest_mismatch', __( 'The update information does not belong to this package. The update was not installed.', 'wir-mittendrin-kernel' ) );
 		}
 		$hash = hash_file( 'sha256', $file );
 		if ( false === $hash || ! hash_equals( strtolower( (string) $manifest['sha256'] ), $hash ) ) {
-			return self::error( 'vereinswerk_update_hash_mismatch', __( 'The downloaded update file is damaged or was modified (checksum does not match). The update was not installed.', 'vereinswerk-kernel' ) );
+			return self::error( 'wir_mittendrin_update_hash_mismatch', __( 'The downloaded update file is damaged or was modified (checksum does not match). The update was not installed.', 'wir-mittendrin-kernel' ) );
 		}
 		return $manifest;
 	}
@@ -183,7 +183,7 @@ final class SignatureVerifier {
 	/**
 	 * Filter `upgrader_pre_install`: Schutz vor inkompatiblen Kombinationen (Stub, Phase 9 vollständig).
 	 *
-	 * Manifest-Feld `requires`: z. B. `{"vereinswerk-core": "0.2.0"}` (Mindestversion der Gegenseite).
+	 * Manifest-Feld `requires`: z. B. `{"wir-mittendrin-core": "0.2.0"}` (Mindestversion der Gegenseite).
 	 *
 	 * @param bool|WP_Error       $response   Bisherige Antwort.
 	 * @param array<string,mixed> $hook_extra Kontext.
@@ -201,11 +201,11 @@ final class SignatureVerifier {
 			$installed = self::installed_version( (string) $other );
 			if ( null !== $installed && version_compare( $installed, (string) $min_version, '<' ) ) {
 				return self::error(
-					'vereinswerk_update_incompatible',
+					'wir_mittendrin_update_incompatible',
 					sprintf(
 						/* translators: 1: package name, 2: required version. */
-						__( 'This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed.', 'vereinswerk-kernel' ),
-						'vereinswerk' === $other ? 'Vereinswerk (Theme)' : 'Vereinswerk Core',
+						__( 'This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed.', 'wir-mittendrin-kernel' ),
+						'wir-mittendrin' === $other ? 'Wir-mittendrin (Theme)' : 'Wir-mittendrin Core',
 						(string) $min_version
 					)
 				);
@@ -217,19 +217,19 @@ final class SignatureVerifier {
 	/**
 	 * Installierte Version der Gegenseite.
 	 *
-	 * @param string $slug vereinswerk|vereinswerk-core.
+	 * @param string $slug wir-mittendrin|wir-mittendrin-core.
 	 */
 	private static function installed_version( string $slug ): ?string {
-		if ( 'vereinswerk' === $slug ) {
-			$theme = wp_get_theme( 'vereinswerk' );
+		if ( 'wir-mittendrin' === $slug ) {
+			$theme = wp_get_theme( 'wir-mittendrin' );
 			return $theme->exists() ? (string) $theme->get( 'Version' ) : null;
 		}
-		if ( 'vereinswerk-core' === $slug ) {
+		if ( 'wir-mittendrin-core' === $slug ) {
 			if ( ! function_exists( 'get_plugins' ) ) {
 				require_once ABSPATH . 'wp-admin/includes/plugin.php';
 			}
 			$plugins = get_plugins();
-			return isset( $plugins['vereinswerk-core/vereinswerk-core.php'] ) ? (string) $plugins['vereinswerk-core/vereinswerk-core.php']['Version'] : null;
+			return isset( $plugins['wir-mittendrin-core/wir-mittendrin-core.php'] ) ? (string) $plugins['wir-mittendrin-core/wir-mittendrin-core.php']['Version'] : null;
 		}
 		return null;
 	}
@@ -253,7 +253,7 @@ final class SignatureVerifier {
 			return $response;
 		}
 		if ( 200 !== (int) wp_remote_retrieve_response_code( $response ) ) {
-			return new WP_Error( 'vereinswerk_http', 'HTTP ' . (int) wp_remote_retrieve_response_code( $response ) );
+			return new WP_Error( 'wir_mittendrin_http', 'HTTP ' . (int) wp_remote_retrieve_response_code( $response ) );
 		}
 		return (string) wp_remote_retrieve_body( $response );
 	}

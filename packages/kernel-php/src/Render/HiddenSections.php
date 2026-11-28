@@ -2,10 +2,10 @@
 /**
  * Ausgeblendete Abschnitte (Seitenaufbau, ADR-016).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Render;
+namespace WirMittendrin\Kernel\V1\Render;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
  * funktionieren), werden im Frontend aber nicht ausgegeben – auch nicht als verstecktes
  * Markup (Unterschied zur CSS-basierten Core-Blocksichtbarkeit, siehe Phase 1b).
  *
- * Speicherort (Spike S1, Variante b): `metadata.vereinswerk.hidden = true`.
+ * Speicherort (Spike S1, Variante b): `metadata.wir-mittendrin.hidden = true`.
  * `metadata` ist ein Core-Attribut aller Blöcke; zusätzliche Schlüssel darin werden
  * vom Editor beibehalten, ohne dass ein eigenes Attribut registriert werden muss.
  */
@@ -43,6 +43,6 @@ final class HiddenSections {
 	 * @param array<string,mixed> $block Geparster Block.
 	 */
 	public static function is_hidden( array $block ): bool {
-		return ! empty( $block['attrs']['metadata']['vereinswerk']['hidden'] );
+		return ! empty( $block['attrs']['metadata']['wir-mittendrin']['hidden'] );
 	}
 }

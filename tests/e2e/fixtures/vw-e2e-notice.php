@@ -3,7 +3,7 @@
  * Nur Testumgebung: ein Hinweis wie von einem fremden Plugin, um den Hinweisbereich der
  * Verwaltung zu prüfen (Q4.05). Erscheint nur mit dem Parameter `vw_e2e_notice=1`.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
 add_action(

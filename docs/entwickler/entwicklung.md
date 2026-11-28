@@ -39,7 +39,7 @@ npm run env:start     # WordPress 7.1.5 + SQLite unter http://localhost:8889 (ad
 
 ## Gemeinsamer Kern
 
-Code, den Theme **und** Plugin brauchen, wird nur in `packages/kernel-php/src/` bearbeitet. `npm run sync:kernel` kopiert ihn nach `themes/vereinswerk/inc/kernel/` und `plugins/vereinswerk-core/src/kernel/` und setzt dabei die Text-Domain der jeweiligen Kopie (`vereinswerk` bzw. `vereinswerk-core`). Zur Laufzeit wird die höchste Kernversion genau einmal geladen. Die CI schlägt bei Abweichungen fehl (`npm run check:kernel`).
+Code, den Theme **und** Plugin brauchen, wird nur in `packages/kernel-php/src/` bearbeitet. `npm run sync:kernel` kopiert ihn nach `themes/wir-mittendrin/inc/kernel/` und `plugins/wir-mittendrin-core/src/kernel/` und setzt dabei die Text-Domain der jeweiligen Kopie (`wir-mittendrin` bzw. `wir-mittendrin-core`). Zur Laufzeit wird die höchste Kernversion genau einmal geladen. Die CI schlägt bei Abweichungen fehl (`npm run check:kernel`).
 
 ## Systemvoraussetzungen ändern
 
@@ -53,7 +53,7 @@ Die Werte stehen genau einmal in `tools/requirements.json` (ADR-002). Danach `no
 
 ## Coding-Standards
 
-- PHP: WordPress Coding Standards 3 (`phpcs.xml.dist`), PHPCompatibilityWP (PHP 8.3+, WP 7.1+), PHPStan Level 6; Präfixe `vereinswerk`/`Vereinswerk`.
+- PHP: WordPress Coding Standards 3 (`phpcs.xml.dist`), PHPCompatibilityWP (PHP 8.3+, WP 7.1+), PHPStan Level 6; Präfixe `wir-mittendrin`/`Wir-mittendrin`.
 - JS/CSS: `@wordpress/scripts` (ESLint 9, Stylelint, Prettier).
 - Für die Admin-Oberfläche gibt es keine experimentellen `@wordpress/components`-APIs; Bestätigungen laufen über `src/common/confirm-dialog.js`.
 - Teststatus ehrlich kennzeichnen: Nur tatsächlich gelaufene Tests gelten als bestanden (Plan §20).

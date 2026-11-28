@@ -361,7 +361,7 @@ Auswahl des Auftraggebers auf die Fragen zum Phasenbericht 3:
 |---|---|
 | Designabnahme | Die vier Designs werden anhand der Bildschirmfotos freigegeben; eine Ansicht in der laufenden Umgebung ist nicht nötig („Erst Phase-4a-Plan“). Ein ausgefüllter Bewertungsbogen (T-MAN-DESIGN-REVIEW) liegt nicht vor. |
 | Tradition A16 | angenommen: `#A34709` für orange Texte, Links und das Markenwort im Fließtext |
-| Designwechsel | nur über Vereinswerk → Webseite gestalten; keine Auswahl unter „Stile durchsuchen“ im Website-Editor (ADR-025) |
+| Designwechsel | nur über Wir-mittendrin → Webseite gestalten; keine Auswahl unter „Stile durchsuchen“ im Website-Editor (ADR-025) |
 | Phase 4a | Plan freigegeben. UX-Entwürfe mit `@wordpress/components` und Beispieldaten; Ablage als privates Artifact auf claude.ai und im Repository; Testleitfaden für 2–3 Personen wird mitgeliefert |
 
 ## Freigabe 6 – UX-Entwürfe und Beginn Phase 4b (28.11.2026)

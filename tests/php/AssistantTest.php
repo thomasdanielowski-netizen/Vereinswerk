@@ -4,19 +4,19 @@
  * T-E2E-WIZARD-NO-OVERWRITE (Serverteil), T-E2E-QUICKSTART (Serverteil), T-UNIT-PATTERN-META,
  * T-SEC-CAPS (neue Routen).
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-use Vereinswerk\Kernel\V1\Kernel;
-use Vereinswerk\Theme\Admin\Assistant;
-use Vereinswerk\Theme\Admin\QuickStart;
-use Vereinswerk\Theme\Design\DesignManager;
-use Vereinswerk\Theme\Editor\PatternLibrary;
+use WirMittendrin\Kernel\V1\Kernel;
+use WirMittendrin\Theme\Admin\Assistant;
+use WirMittendrin\Theme\Admin\QuickStart;
+use WirMittendrin\Theme\Design\DesignManager;
+use WirMittendrin\Theme\Editor\PatternLibrary;
 
 /**
- * @covers \Vereinswerk\Theme\Admin\Assistant
- * @covers \Vereinswerk\Theme\Admin\QuickStart
- * @covers \Vereinswerk\Theme\Editor\PatternLibrary
+ * @covers \WirMittendrin\Theme\Admin\Assistant
+ * @covers \WirMittendrin\Theme\Admin\QuickStart
+ * @covers \WirMittendrin\Theme\Editor\PatternLibrary
  */
 class AssistantTest extends WP_Test_REST_TestCase {
 
@@ -43,12 +43,12 @@ class AssistantTest extends WP_Test_REST_TestCase {
 	}
 
 	public function tear_down(): void {
-		remove_all_filters( 'vereinswerk_pattern_library' );
+		remove_all_filters( 'wir_mittendrin_pattern_library' );
 		parent::tear_down();
 	}
 
 	private function request( string $method, string $path, array $body = array() ): WP_REST_Response {
-		$request = new WP_REST_Request( $method, '/vereinswerk/v1' . $path );
+		$request = new WP_REST_Request( $method, '/wir-mittendrin/v1' . $path );
 		if ( $body ) {
 			$request->set_header( 'Content-Type', 'application/json' );
 			$request->set_body( (string) wp_json_encode( $body ) );
@@ -80,7 +80,7 @@ class AssistantTest extends WP_Test_REST_TestCase {
 			wp_set_current_user( $this->users[ $role ] );
 			$this->assertSame( $setup, $this->request( 'GET', '/setup' )->get_status(), "$role /setup" );
 			$this->assertSame( $page, $this->request( 'POST', '/quickstart/seite', array( 'title' => 'Test ' . $role ) )->get_status(), "$role /quickstart/seite" );
-			$this->assertSame( $front, $this->request( 'POST', '/quickstart/startseite', array( 'layout' => 'vereinswerk/startseite-klassisch' ) )->get_status(), "$role /quickstart/startseite" );
+			$this->assertSame( $front, $this->request( 'POST', '/quickstart/startseite', array( 'layout' => 'wir-mittendrin/startseite-klassisch' ) )->get_status(), "$role /quickstart/startseite" );
 		}
 	}
 
@@ -139,7 +139,7 @@ class AssistantTest extends WP_Test_REST_TestCase {
 					'name'        => 'Beispielverein',
 					'contact'     => array( 'email' => 'info@example.org' ),
 					'front'       => 'new',
-					'frontLayout' => 'vereinswerk/startseite-kompakt',
+					'frontLayout' => 'wir-mittendrin/startseite-kompakt',
 					'menu'        => 'create',
 				),
 			)
@@ -243,9 +243,9 @@ class AssistantTest extends WP_Test_REST_TestCase {
 		$user = $this->users['administrator'];
 		update_user_meta( $user, 'locale', 'en_US' );
 		wp_set_current_user( $user );
-		$title = Assistant::in_site_locale( static fn() => __( 'Legal notice', 'vereinswerk' ) );
+		$title = Assistant::in_site_locale( static fn() => __( 'Legal notice', 'wir-mittendrin' ) );
 		$this->assertSame( 'Impressum', $title );
-		$this->assertSame( 'Legal notice', __( 'Legal notice', 'vereinswerk' ), 'danach wieder Benutzersprache' );
+		$this->assertSame( 'Legal notice', __( 'Legal notice', 'wir-mittendrin' ), 'danach wieder Benutzersprache' );
 		delete_option( 'WPLANG' );
 	}
 
@@ -259,7 +259,7 @@ class AssistantTest extends WP_Test_REST_TestCase {
 			'/quickstart/seite',
 			array(
 				'title'     => 'Unsere Projekte',
-				'layout'    => 'vereinswerk/karten-bild',
+				'layout'    => 'wir-mittendrin/karten-bild',
 				'addToMenu' => true,
 			)
 		)->get_data();
@@ -290,9 +290,9 @@ class AssistantTest extends WP_Test_REST_TestCase {
 	public function test_library_items_meta_order_and_module_lock(): void {
 		$items = PatternLibrary::items();
 		$names = array_column( $items, 'name' );
-		$this->assertContains( 'vereinswerk/banner-bild', $names );
-		$this->assertNotContains( 'vereinswerk/footer-2sp', $names, 'versteckte Muster gehören nicht in die Bibliothek' );
-		$this->assertSame( 'vereinswerk/banner-bild', $names[0], 'Reihenfolge nach Kategorien' );
+		$this->assertContains( 'wir-mittendrin/banner-bild', $names );
+		$this->assertNotContains( 'wir-mittendrin/footer-2sp', $names, 'versteckte Muster gehören nicht in die Bibliothek' );
+		$this->assertSame( 'wir-mittendrin/banner-bild', $names[0], 'Reihenfolge nach Kategorien' );
 		foreach ( $items as $item ) {
 			$this->assertNotSame( '', $item['title'] );
 			$this->assertNotSame( '', $item['description'], $item['name'] . ' hat eine Beschreibung' );
@@ -301,13 +301,13 @@ class AssistantTest extends WP_Test_REST_TestCase {
 		}
 
 		add_filter(
-			'vereinswerk_pattern_library',
+			'wir_mittendrin_pattern_library',
 			static function ( array $entries ): array {
 				$entries[] = array(
-					'name'        => 'vereinswerk/test-termine',
+					'name'        => 'wir-mittendrin/test-termine',
 					'title'       => 'Termine',
 					'description' => '',
-					'categories'  => array( 'vereinswerk-karten' ),
+					'categories'  => array( 'wir-mittendrin-karten' ),
 					'keywords'    => array(),
 					'use'         => '',
 					'module'      => 'events',
@@ -318,8 +318,8 @@ class AssistantTest extends WP_Test_REST_TestCase {
 				return $entries;
 			}
 		);
-		$test = array_values( array_filter( PatternLibrary::items(), static fn( $i ) => 'vereinswerk/test-termine' === $i['name'] ) )[0];
-		if ( defined( 'VEREINSWERK_CORE_VERSION' ) ) {
+		$test = array_values( array_filter( PatternLibrary::items(), static fn( $i ) => 'wir-mittendrin/test-termine' === $i['name'] ) )[0];
+		if ( defined( 'WIR_MITTENDRIN_CORE_VERSION' ) ) {
 			$this->assertTrue( $test['available'] );
 			Kernel::instance()->store->publish(
 				'modules',
@@ -337,12 +337,12 @@ class AssistantTest extends WP_Test_REST_TestCase {
 	public function test_library_user_meta_is_sanitized(): void {
 		$clean = PatternLibrary::sanitize_user_meta(
 			array(
-				'favorites' => array( 'vereinswerk/zitat', 'vereinswerk/zitat', '<script>', 42 ),
-				'recent'    => array_map( static fn( $i ) => 'vereinswerk/v' . $i, range( 1, 20 ) ),
+				'favorites' => array( 'wir-mittendrin/zitat', 'wir-mittendrin/zitat', '<script>', 42 ),
+				'recent'    => array_map( static fn( $i ) => 'wir-mittendrin/v' . $i, range( 1, 20 ) ),
 				'other'     => 'x',
 			)
 		);
-		$this->assertSame( array( 'vereinswerk/zitat' ), $clean['favorites'] );
+		$this->assertSame( array( 'wir-mittendrin/zitat' ), $clean['favorites'] );
 		$this->assertCount( PatternLibrary::MAX_RECENT, $clean['recent'] );
 		$this->assertArrayNotHasKey( 'other', $clean );
 	}
@@ -351,10 +351,10 @@ class AssistantTest extends WP_Test_REST_TestCase {
 	 * Vorlagenverweise werden aufgelöst; jeder Abschnitt trägt seinen Namen.
 	 */
 	public function test_pattern_content_expands_references(): void {
-		$content = PatternLibrary::content( 'vereinswerk/startseite-ausfuehrlich' );
+		$content = PatternLibrary::content( 'wir-mittendrin/startseite-ausfuehrlich' );
 		$this->assertStringNotContainsString( 'wp:pattern', $content );
 		$this->assertSame( 6, substr_count( $content, '"metadata":{"name":' ) );
-		$this->assertSame( '', PatternLibrary::content( 'vereinswerk/../../wp-config' ) );
+		$this->assertSame( '', PatternLibrary::content( 'wir-mittendrin/../../wp-config' ) );
 		$this->assertSame( '', PatternLibrary::content( 'gibt/es-nicht' ) );
 	}
 

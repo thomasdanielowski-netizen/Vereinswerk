@@ -1,4 +1,4 @@
-# Entwicklungsplan Vereinswerk – Premium-Block-Theme + Begleitplugin „Vereinswerk Core“
+# Entwicklungsplan Wir-mittendrin – Premium-Block-Theme + Begleitplugin „Wir-mittendrin Core“
 
 Stand: 27.11.2026 · Status: **Freigegeben (Freigabe 1 mit Ergänzungen E1–E12, Freigabe 2 mit Qualitätspunkten Q1–Q6)**. Phase 2 beginnt erst nach Vorlage und Freigabe der Ergebnisse von Phase 1b. Wörtliche Freigaben: `docs/projekt/ergaenzungen-freigaben.md`.
 
@@ -6,11 +6,11 @@ Stand: 27.11.2026 · Status: **Freigegeben (Freigabe 1 mit Ergänzungen E1–E12
 
 ## 0. Kontext und Ziel
 
-Vereine und gemeinnützige Organisationen brauchen eine professionelle Webseite, die Laien ohne Technikkenntnisse selbst einrichten und dauerhaft pflegen können. Vereinswerk wird ein natives WordPress-Block-Theme mit Begleitplugin. Gestaltung, Bedienkomfort und Qualität sollen sich mit kommerziellen Premium-Themes messen können, die Bedienung muss deutlich einfacher sein. Erster Anwendungsfall ist „Wir mittendrin e. V.“ (Migration von TYPO3). Das Produkt bleibt aber universell, und keine Vereinsdaten werden fest einprogrammiert.
+Vereine und gemeinnützige Organisationen brauchen eine professionelle Webseite, die Laien ohne Technikkenntnisse selbst einrichten und dauerhaft pflegen können. Wir-mittendrin wird ein natives WordPress-Block-Theme mit Begleitplugin. Gestaltung, Bedienkomfort und Qualität sollen sich mit kommerziellen Premium-Themes messen können, die Bedienung muss deutlich einfacher sein. Erster Anwendungsfall ist „Wir mittendrin e. V.“ (Migration von TYPO3). Das Produkt bleibt aber universell, und keine Vereinsdaten werden fest einprogrammiert.
 
 **Bereits getroffene Entscheidungen:**
 - **Referenzseite:** Nach der Freigabe werden `www.wir-mittendrin.de` und die WordPress-Hosts für die Testumgebung in der Netzwerkfreigabe ergänzt. Die Analyse der Referenzseite ist dann der erste Arbeitsschritt (Phase 1b).
-- **Vertrieb:** eigener Vertrieb (ZIP über GitHub Releases, eigener Update-Kanal). Ein schlanker Vereinswerk-Verwaltungsbereich liegt deshalb im Theme, das Plugin ergänzt die Inhaltsmodule.
+- **Vertrieb:** eigener Vertrieb (ZIP über GitHub Releases, eigener Update-Kanal). Ein schlanker Wir-mittendrin-Verwaltungsbereich liegt deshalb im Theme, das Plugin ergänzt die Inhaltsmodule.
 - **Formulare:** eigene Formularlösung im Plugin, **keine Datei-Uploads in 1.0** (bestätigt).
 - **Sprache:** englische Quellstrings + vollständige deutsche Übersetzung in Du-Form (bestätigt).
 - **Lizenz:** GPL-2.0-or-later für den Code, vorläufig (bestätigt). Für alle Abhängigkeiten, Schriften, Icons und Demomedien wird ein Lizenzregister geführt.
@@ -56,7 +56,7 @@ Vereine und gemeinnützige Organisationen brauchen eine professionelle Webseite,
 > **Ergebnis Phase 1b (27.11.2026):** Verifiziert an Primärquellen in `docs/projekt/kompatibilitaet.md` und `docs/projekt/core-funktionen.md`.
 > - **Aktueller Stand:** WordPress 7.1.5 aktuell (7.1 seit 19.08.2026; 7.2 RC3 am 24.11.2026, Release geplant 08.12.2026); PHP 8.6.0 erschienen am 19.11.2026; theme.json Version 3.
 > - **Minimum:** wird auf **WordPress 7.1** angehoben (Tabs-Block und Icon-API erst ab 7.1); PHP 8.3 bestätigt.
-> - **Core statt Eigenentwicklung:** Accordion (6.9), Breadcrumbs (7.0), Icon (7.0) und Tabs (7.1) sind Core-Blöcke. Die Core-Lightbox hat seit 7.0 Galerie-Navigation. Damit entfallen `vereinswerk/tabs`, `vereinswerk/breadcrumbs` und `vereinswerk/gallery-lightbox` (Abschnitte 3 und 12 sind entsprechend zu lesen).
+> - **Core statt Eigenentwicklung:** Accordion (6.9), Breadcrumbs (7.0), Icon (7.0) und Tabs (7.1) sind Core-Blöcke. Die Core-Lightbox hat seit 7.0 Galerie-Navigation. Damit entfallen `wir-mittendrin/tabs`, `wir-mittendrin/breadcrumbs` und `wir-mittendrin/gallery-lightbox` (Abschnitte 3 und 12 sind entsprechend zu lesen).
 > - **Echtzeit-Zusammenarbeit** ist nicht im Core (Q3 bleibt eigenständig zu lösen).
 
 **Verifikation in Phase 1b (Ergänzung 10):**
@@ -77,7 +77,7 @@ Vereine und gemeinnützige Organisationen brauchen eine professionelle Webseite,
 
 Grundsatz: **Erst Core, dann Erweiterung, zuletzt Eigenentwicklung.** Jede Eigenentwicklung braucht einen nachvollziehbaren Nutzen.
 
-| Anforderung | Nativ in WordPress | Vereinswerk ergänzt |
+| Anforderung | Nativ in WordPress | Wir-mittendrin ergänzt |
 |---|---|---|
 | Design-Presets | Style Variations (theme.json), Global Styles, Revisionen der Global Styles | Design-Manager: Vorschau, Speicherung pro Design, Reset, Übersicht der Änderungen beim Wechsel |
 | Farben/Schriften | Palette, Font Library, lokale `fontFace`, flüssige Typografie | Semantische Tokens, kuratierte Schriftkombinationen, **Kontrastprüfung** |
@@ -108,15 +108,15 @@ Grundsatz: **Erst Core, dann Erweiterung, zuletzt Eigenentwicklung.** Jede Eigen
 ## 4. Technische Architektur (Überblick)
 
 ```
-┌──────────────────────── Theme „vereinswerk“ (Darstellung) ────────────────────────┐
+┌──────────────────────── Theme „wir-mittendrin“ (Darstellung) ────────────────────────┐
 │ theme.json + 4 Style Variations · Templates · Template Parts · Patterns           │
 │ Block-Styles + Section Styles · Schriften/Icons lokal · Design-CSS je Preset      │
-│ Admin-Shell „Vereinswerk“ (React): Übersicht, Designs, Farben & Schriften,        │
+│ Admin-Shell „Wir-mittendrin“ (React): Übersicht, Designs, Farben & Schriften,        │
 │   Kopf/Fuß, Mobile, Barrierefreiheit, Assistent, Hilfe, Werkzeuge (Design-Export) │
 │ Design-Manager (PHP): Snapshots, Vorschau, Reset · Einstellungs-Registry          │
 └──────────────▲──────────────────────────────────────────────▲─────────────────────┘
                │ Hooks/Filter + JS-Slot-Registry               │ semantische Tokens/Klassen
-┌──────────────┴──────── Plugin „vereinswerk-core“ (Funktion/Inhalte) ──────────────┐
+┌──────────────┴──────── Plugin „wir-mittendrin-core“ (Funktion/Inhalte) ──────────────┐
 │ Inhaltstypen: Projekte, Veranstaltungen (+ Termin-Tabelle), Personen, Partner,    │
 │   Formulare, Einsendungen · Taxonomien · Meta (REST, typisiert)                    │
 │ Blöcke: Slider/Karussell, Formular + Felder, Spendenbox, Fortschritt, Events,      │
@@ -130,21 +130,21 @@ Grundsatz: **Erst Core, dann Erweiterung, zuletzt Eigenentwicklung.** Jede Eigen
 
 **Kernprinzipien (ADR-001):**
 1. **Trennung von Darstellung und Funktion:** Alles, was Inhalte speichert oder bei einem Theme-Wechsel erhalten bleiben muss, liegt im Plugin. Das Theme gestaltet ausschließlich über Core-Blöcke, Block-Styles und Section Styles.
-2. **Graceful Degradation:** Ohne Plugin funktionieren alle Templates und Core-Patterns vollständig. Patterns, die Plugin-Blöcke brauchen, werden nur registriert, wenn das Plugin aktiv ist. Im Admin erscheinen sie als „Benötigt Vereinswerk Core“ mit Erklärung. Ohne Theme bleiben die Plugin-Blöcke voll funktionsfähig und bringen ein neutrales Basis-Styling mit.
+2. **Graceful Degradation:** Ohne Plugin funktionieren alle Templates und Core-Patterns vollständig. Patterns, die Plugin-Blöcke brauchen, werden nur registriert, wenn das Plugin aktiv ist. Im Admin erscheinen sie als „Benötigt Wir-mittendrin Core“ mit Erklärung. Ohne Theme bleiben die Plugin-Blöcke voll funktionsfähig und bringen ein neutrales Basis-Styling mit.
 3. **Eine Komponentenbibliothek für alle Designs:** Designs unterscheiden sich nur über Tokens, Style Variations, Section- und Block-Styles, Template-Part-Varianten und ein kleines, über Design-Klassen abgegrenztes CSS. Es gibt keine getrennten Templates pro Design (Voraussetzung für Design 4).
 4. **Einstellungs-Registry als einzige Quelle:** Jede Einstellung wird einmal in PHP deklariert (Schlüssel, Typ/JSON-Schema, Standardwert, Bereich, Einsteiger/Experte, Label, Hilfetext, Suchbegriffe, Capability). Daraus entstehen REST-Schema, Validierung, Admin-Oberfläche, Suche, Reset, Import/Export und Hilfe-Index.
 5. **Frontend:** Interactivity API, natives `<dialog>`, CSS Scroll Snap, IntersectionObserver. Skripte und Styles werden pro Block nur bei Verwendung geladen (`viewScriptModule`, `wp_enqueue_block_style`).
 6. **Admin:** React mit `@wordpress/components`, `@wordpress/data` und `@wordpress/dataviews` (Listen). Es entsteht kein eigenes UI-Framework.
-7. **Namespaces:** PHP `Vereinswerk\Theme\…` / `Vereinswerk\Core\…` (PSR-4), Blöcke `vereinswerk/…`, Optionen, Meta und Hooks mit Präfix `vereinswerk_`, Inhaltstypen `vw_…`.
-8. **Gemeinsamer Kern:** Die Vereinsdaten (Name, Adresse, Kontakt, Bank, Social Media) liegen in einer gemeinsamen Option `vereinswerk_organization`. Theme und Plugin registrieren sie über dieselbe versionsgeführte Klasse (die neuere Version gewinnt). Die Daten bleiben bei einem Theme-Wechsel erhalten und sind über eine Block-Bindings-Quelle `vereinswerk/organization` in Templates und Patterns nutzbar.
+7. **Namespaces:** PHP `WirMittendrin\Theme\…` / `WirMittendrin\Core\…` (PSR-4), Blöcke `wir-mittendrin/…`, Optionen, Meta und Hooks mit Präfix `wir_mittendrin_`, Inhaltstypen `vw_…`.
+8. **Gemeinsamer Kern:** Die Vereinsdaten (Name, Adresse, Kontakt, Bank, Social Media) liegen in einer gemeinsamen Option `wir_mittendrin_organization`. Theme und Plugin registrieren sie über dieselbe versionsgeführte Klasse (die neuere Version gewinnt). Die Daten bleiben bei einem Theme-Wechsel erhalten und sind über eine Block-Bindings-Quelle `wir-mittendrin/organization` in Templates und Patterns nutzbar.
 
 ---
 
 ## 5. Verzeichnisstruktur (Monorepo, ADR-003)
 
 ```
-vereinswerk/
-├─ themes/vereinswerk/
+wir-mittendrin/
+├─ themes/wir-mittendrin/
 │  ├─ style.css · theme.json · functions.php · readme.txt · screenshot.png
 │  ├─ styles/                 # Style Variations: gemeinschaft.json, lebensfreude.json, klarheit.json, tradition.json
 │  │  ├─ colors/ typography/  # optionale Teil-Variationen (Farbsets, Schriftpaare) je Design
@@ -159,8 +159,8 @@ vereinswerk/
 │  ├─ inc/                    # PHP: Setup, Assets, DesignManager, SettingsRegistry, Admin, Rest, Organization, Compat
 │  ├─ src/admin/ src/editor/  # React-Quellen → build/
 │  └─ languages/
-├─ plugins/vereinswerk-core/
-│  ├─ vereinswerk-core.php · readme.txt · uninstall.php
+├─ plugins/wir-mittendrin-core/
+│  ├─ wir-mittendrin-core.php · readme.txt · uninstall.php
 │  ├─ src/                    # PHP PSR-4: Modules/{Projects,Events,People,Partners,Forms,Donations,Membership,Downloads}, Seo, Privacy, ImportExport, Cockpit, Help, Rest, Migrations
 │  ├─ blocks/{name}/          # block.json, edit.js, render.php, view.js (Interactivity), style.css
 │  ├─ src-js/                 # Editor-Erweiterungen, Assistenten, Cockpit
@@ -201,15 +201,15 @@ vereinswerk/
   - `footer-1sp` bis `footer-4sp`, `footer-kompakt`, `footer-umfangreich`, `footer-klassisch`
   - `top-bar`
 - Die Templates verweisen immer auf die Parts `header` und `footer`. Diese enthalten das Pattern der gewählten Variante, das der Design-Manager je nach Einstellung setzt (Abschnitt 8).
-- **Admin-Shell „Vereinswerk“** (Abschnitt 10): als einziges Top-Level-Menü; das Plugin hängt seine Bereiche per Filter `vereinswerk_admin_sections` und über eine JS-Slot-Registry ein.
+- **Admin-Shell „Wir-mittendrin“** (Abschnitt 10): als einziges Top-Level-Menü; das Plugin hängt seine Bereiche per Filter `wir_mittendrin_admin_sections` und über eine JS-Slot-Registry ein.
 - **Design-CSS** `designs/{slug}/design.css`, abgegrenzt über `body.vw-design-{slug}`, Ziel unter 8 kB pro Design. Nur für das, was theme.json nicht abbildet (z. B. dekorative Formen, Tradition-spezifische Rahmen).
 
-### 6.2 Plugin „Vereinswerk Core“
+### 6.2 Plugin „Wir-mittendrin Core“
 - **Modulsystem:** Jedes Modul (Projekte, Veranstaltungen, Personen, Partner, Formulare, Spenden, Mitgliedschaft, Downloads, SEO-Basis, Datenschutz-Einbettung, Demo) ist einzeln aktivierbar. Deaktivierte Module laden keinen Code und keine Assets und erzeugen keine Menüeinträge. Ihre Daten bleiben erhalten.
 - **Blöcke:** dynamisch (`render.php`), wo Daten aktuell sein müssen (Listen, Fortschritt, Termine), sonst statisch.
 - **Block-Erweiterungen** für Core-Blöcke (zusätzliche Attribute, über Klassen und CSS-Variablen gerendert): Animation, Geräte-Sichtbarkeit und responsive Werte, jeweils **nur, falls Core das nicht schon leistet**.
-- **Erweiterungspunkte:** dokumentierte Actions und Filter (z. B. `vereinswerk_event_registration_providers`, `vereinswerk_donation_providers`, `vereinswerk_membership_providers`, `vereinswerk_designs`, `vereinswerk_form_spam_checks`), REST-Namespace `vereinswerk/v1`.
-- **Unabhängigkeit:** Ohne Theme funktioniert das Plugin mit jedem Block-Theme. Dann registriert es ein eigenes Top-Level-Menü „Vereinswerk“ nur für seine Module.
+- **Erweiterungspunkte:** dokumentierte Actions und Filter (z. B. `wir_mittendrin_event_registration_providers`, `wir_mittendrin_donation_providers`, `wir_mittendrin_membership_providers`, `wir_mittendrin_designs`, `wir_mittendrin_form_spam_checks`), REST-Namespace `wir-mittendrin/v1`.
+- **Unabhängigkeit:** Ohne Theme funktioniert das Plugin mit jedem Block-Theme. Dann registriert es ein eigenes Top-Level-Menü „Wir-mittendrin“ nur für seine Module.
 
 ---
 
@@ -231,12 +231,12 @@ vereinswerk/
   - Einzeltermine einer Serie können „abgelöst“ werden: Dann entsteht ein eigener Beitrag mit Verweis auf die Serie, und ein Ausnahmedatum wird gesetzt. Das ist nachvollziehbar und bearbeitbar.
   - Zeitzonen und Sommerzeit: Gespeichert werden lokale Zeit und Zeitzone, berechnet wird über `DateTimeImmutable` + `wp_timezone()`. Die ICS-Datei enthält `VTIMEZONE` bzw. TZID.
 - **Optionen (versioniert, `schema_version` + Migrationsroutinen):**
-  - `vereinswerk_settings` (Theme): Kopf- und Fußbereich, Mobile, Barrierefreiheit, Animationen, Cockpit an/aus
-  - `vereinswerk_design_state` (Theme): aktives Design + Snapshots pro Design
-  - `vereinswerk_organization` (gemeinsam)
-  - `vereinswerk_core_settings` (Plugin): Module, Formular-Standards, Löschfristen, Einbettungsmodus, SEO-Basis, Spendendaten
-- **Benutzer-Meta:** `vereinswerk_mode` (Einsteiger/Experte), `vereinswerk_dismissed_hints`
-- **Demo-Kennzeichnung:** Meta `_vereinswerk_demo = {set-id}` an allen importierten Beiträgen, Begriffen und Medien. Damit lassen sie sich gezielt entfernen.
+  - `wir_mittendrin_settings` (Theme): Kopf- und Fußbereich, Mobile, Barrierefreiheit, Animationen, Cockpit an/aus
+  - `wir_mittendrin_design_state` (Theme): aktives Design + Snapshots pro Design
+  - `wir_mittendrin_organization` (gemeinsam)
+  - `wir_mittendrin_core_settings` (Plugin): Module, Formular-Standards, Löschfristen, Einbettungsmodus, SEO-Basis, Spendendaten
+- **Benutzer-Meta:** `wir_mittendrin_mode` (Einsteiger/Experte), `wir_mittendrin_dismissed_hints`
+- **Demo-Kennzeichnung:** Meta `_wir_mittendrin_demo = {set-id}` an allen importierten Beiträgen, Begriffen und Medien. Damit lassen sie sich gezielt entfernen.
 - **Uninstall:** Daten werden **nur** gelöscht, wenn der Administrator das ausdrücklich wählt (Standard: behalten).
 
 ---
@@ -252,13 +252,13 @@ vereinswerk/
 3. `design.css` (klein, abgegrenzt)
 4. Demo-Set
 
-**Erweiterbar:** Ein fünftes Design entsteht aus einem neuen Ordner plus Registrierung über den Filter `vereinswerk_designs`. Ein Umbau des Systems ist dafür nicht nötig.
+**Erweiterbar:** Ein fünftes Design entsteht aus einem neuen Ordner plus Registrierung über den Filter `wir_mittendrin_designs`. Ein Umbau des Systems ist dafür nicht nötig.
 
 ### 8.2 Designwechsel (Design-Manager, ADR-005)
 - **Was erhalten bleibt (designunabhängig):** alle Inhalte, Medien, Menüs (Navigation-Posts), Projekte, Vereinsdaten, Logo, Formulare, Modul-Einstellungen
 - **Was designspezifisch angewendet wird:** Global Styles (Farben, Schriften, Abstände), Header- und Footer-Variante, Kartenstil, Hero-Standard, Animationsstufe, ggf. individuell angepasste Header- und Footer-Template-Parts
 - **Ablauf beim Wechsel:**
-  1. Den aktuellen Zustand speichern: die Benutzeranpassungen der Global Styles (Inhalt des `wp_global_styles`-Beitrags), die IDs und den Inhalt angepasster `header`/`footer`-Template-Parts und die designspezifischen Vereinswerk-Einstellungen. Ziel ist `vereinswerk_design_state[alt]`.
+  1. Den aktuellen Zustand speichern: die Benutzeranpassungen der Global Styles (Inhalt des `wp_global_styles`-Beitrags), die IDs und den Inhalt angepasster `header`/`footer`-Template-Parts und die designspezifischen Wir-mittendrin-Einstellungen. Ziel ist `wir_mittendrin_design_state[alt]`.
   2. Für das Zieldesign einen vorhandenen Snapshot laden, sonst die Werkseinstellungen.
   3. Den Wechsel als Global-Styles-Revision speichern, damit er über die WordPress-Bordmittel rückgängig gemacht werden kann.
 - **Vorschau:** Ein Live-iframe der eigenen Seite mit `?vw_preview_design={slug}&_wpnonce=…`, nur für Nutzer mit `edit_theme_options`. Das Design wird nur für diese Anfrage über die Filter `wp_theme_json_data_theme`/`_user` eingeblendet, ohne Datenbankänderung. Zur Wahl stehen die Ansichten Desktop, Tablet und Smartphone.
@@ -293,7 +293,7 @@ Prüfkriterium ist jeweils der Vergleich von Inhalten, Menüs, Meta, Optionen un
 ### 8.3 Die vier Designs (gestalterische Spezifikation, Werte werden in Phase 3 finalisiert)
 
 > **Stand 28.11.2026 (Phase 3 umgesetzt):**
-> - Die finalen Werte stehen in `themes/vereinswerk/designs/<slug>/theme.json` und in den Steckbriefen `docs/designs/`.
+> - Die finalen Werte stehen in `themes/wir-mittendrin/designs/<slug>/theme.json` und in den Steckbriefen `docs/designs/`.
 > - Abweichungen von dieser Tabelle:
 >   - Gemeinschaft nutzt **Nunito Sans** statt Source Sans 3 (ADR-010).
 >   - Die Designs liegen in `designs/` statt als Style Variations in `styles/` (ADR-025).
@@ -352,7 +352,7 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 - **Seitenvorlagen-Auswahl beim Anlegen einer neuen Seite:** Das native Modal für Start-Patterns (`blockTypes: core/post-content`) zeigt die ganzen Seiten.
 - **Schutz:** Seitenvorlagen setzen Abschnitte als `contentOnly`. Redakteure ändern dann Texte und Bilder, nicht die Struktur. Im Expertenmodus lassen sich Abschnitte per Klick entsperren.
 - **CPT-Editoren** mit `template` + `templateLock: 'insert'`. Felder werden über Block Bindings direkt im Inhalt bearbeitet, dazu kommt eine Seitenleiste „Projektdaten“ bzw. „Veranstaltungsdaten“ mit verständlichen Feldern.
-- **Editor-Plugin „Vereinswerk-Hilfe“:**
+- **Editor-Plugin „Wir-mittendrin-Hilfe“:**
   - Seitenleiste mit Kontexthilfe zum gewählten Block
   - Umschalter für den Modus
   - Hinweise vor dem Veröffentlichen: fehlende Alternativtexte, Überschriftenhierarchie, Kontrast, leere Links, PDF-Hinweise (über die Pre-Publish-Checks)
@@ -380,7 +380,7 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 | Bearbeiten | springt im Editor zum Block (`selectBlock` + Scroll) bzw. öffnet die Seite im Editor an dieser Stelle |
 | Verschieben | Drag-and-drop **und** Buttons „Nach oben“/„Nach unten“, „An Position …“, tastaturbedienbar, Ansage über `speak()` (aria-live) |
 | Duplizieren / Löschen | `duplicateBlocks` / `removeBlocks` nach Bestätigungsdialog (Rückgängig über Undo, zusätzlich ist der Stand in den Revisionen) |
-| Ein- und Ausblenden | Phase 1b: Core-Blocksichtbarkeit gibt es ab 7.0, aber nur per CSS (Markup bleibt im DOM) und mit festen Breakpoints. Zum vollständigen Ausblenden ist deshalb vorgesehen: das Attribut `vereinswerk.hidden` über einen Filter auf `render_block`. Ausgeblendete Abschnitte werden im Frontend nicht ausgegeben, bleiben im Inhalt und sind im Editor als „ausgeblendet“ markiert. |
+| Ein- und Ausblenden | Phase 1b: Core-Blocksichtbarkeit gibt es ab 7.0, aber nur per CSS (Markup bleibt im DOM) und mit festen Breakpoints. Zum vollständigen Ausblenden ist deshalb vorgesehen: das Attribut `wir-mittendrin.hidden` über einen Filter auf `render_block`. Ausgeblendete Abschnitte werden im Frontend nicht ausgegeben, bleiben im Inhalt und sind im Editor als „ausgeblendet“ markiert. |
 | Als Vorlage speichern | nativer **Pattern-Mechanismus** (`wp_block`, wahlweise synchronisiert oder nicht); erscheint unter „Meine Vorlagen“ in der Bibliothek |
 | „Abschnitt hinzufügen“ | großer, gut sichtbarer Button zwischen und unter den Abschnitten, öffnet die Vorlagenbibliothek (9.2) |
 
@@ -392,8 +392,8 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 
 ### 9.2 Visuelle Vorlagenbibliothek (Ergänzung 3)
 
-- **Eigenes Modal** im Editor und im Seitenaufbau. Als Datenquelle dienen die **registrierten Block-Patterns** (Core-Store) + eigene Muster des Nutzers (`wp_block`) + ein Metadaten-Register von Vereinswerk.
-- **Metadaten-Register:** pro Pattern-Slug verständlicher Name, Kurzbeschreibung, Anwendungsbeispiel („Ideal für: Einladung zum Sommerfest“), Kategorie, Suchbegriffe, benötigte Module, empfohlene Designs. Es wird über den Filter `vereinswerk_pattern_library` erweitert.
+- **Eigenes Modal** im Editor und im Seitenaufbau. Als Datenquelle dienen die **registrierten Block-Patterns** (Core-Store) + eigene Muster des Nutzers (`wp_block`) + ein Metadaten-Register von Wir-mittendrin.
+- **Metadaten-Register:** pro Pattern-Slug verständlicher Name, Kurzbeschreibung, Anwendungsbeispiel („Ideal für: Einladung zum Sommerfest“), Kategorie, Suchbegriffe, benötigte Module, empfohlene Designs. Es wird über den Filter `wir_mittendrin_pattern_library` erweitert.
 - **Vorschauen:**
   - live per `BlockPreview` mit den **Global Styles des aktiven Designs**, also immer in Farben, Schriften und Formen des gewählten Designs
   - virtualisierte Liste + Lazy Rendering für Performance
@@ -403,7 +403,7 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
   - **Favoriten** und **zuletzt verwendet** (Benutzer-Meta), Bereich **„Meine Vorlagen“**
   - Detailansicht mit großer Vorschau (Desktop/Tablet/Smartphone) vor dem Einfügen
   - Einfügen mit **einem Klick** aus der Kachel bzw. mit einem zweiten Klick aus der Detailansicht, an der gewählten Position
-- **Fehlendes Modul:** Die Vorlage bleibt sichtbar (Metadaten liegen auch ohne Plugin im Theme-Manifest) und trägt das Schloss-Symbol. Der Text dazu erklärt, was fehlt: „Diese Vorlage zeigt automatisch deine Veranstaltungen. Dafür wird das Modul ‚Veranstaltungen‘ aus Vereinswerk Core benötigt.“ Administratoren erhalten den Button „Modul aktivieren“ bzw. „Plugin aktivieren“, alle anderen den Hinweis „Bitte wende dich an die Administration“.
+- **Fehlendes Modul:** Die Vorlage bleibt sichtbar (Metadaten liegen auch ohne Plugin im Theme-Manifest) und trägt das Schloss-Symbol. Der Text dazu erklärt, was fehlt: „Diese Vorlage zeigt automatisch deine Veranstaltungen. Dafür wird das Modul ‚Veranstaltungen‘ aus Wir-mittendrin Core benötigt.“ Administratoren erhalten den Button „Modul aktivieren“ bzw. „Plugin aktivieren“, alle anderen den Hinweis „Bitte wende dich an die Administration“.
 
 ### 9.3 Vererbung globaler und individueller Gestaltung (Ergänzung 4)
 
@@ -415,20 +415,20 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 - **Regel:** Ein Wert wird **nur gespeichert, wenn er überschrieben ist**. Fehlt er, gilt die Ebene darüber.
 - **Technik:**
   - Das Frontend rendert über CSS-Variablen mit Fallback auf die globalen Tokens (z. B. `border-radius: var(--vw-card-radius, var(--wp--custom--card--radius))`).
-  - Core-Blöcke nutzen ihre nativen Style-Attribute, Vereinswerk-Komponenten (Box, Slider, Karten) dasselbe Prinzip.
+  - Core-Blöcke nutzen ihre nativen Style-Attribute, Wir-mittendrin-Komponenten (Box, Slider, Karten) dasselbe Prinzip.
 - **Anzeige im Editor:** An jeder unterstützten Eigenschaft steht ein Kennzeichen „Global“ (neutral) oder „Individuell“ (farbig markiert, mit Punkt) und die Aktion **„Globale Einstellung verwenden“**, die das Attribut entfernt.
   - Für Core-Blöcke wird das über `editor.BlockEdit` als Zusatzpanel „Gestaltung dieses Elements“ ergänzt, das die gesetzten Überschreibungen aus `style`, `backgroundColor`, `className` usw. ausliest und einzeln zurücksetzt.
   - Die nativen Regler bleiben der **einzige** Ort, an dem Werte gesetzt werden; die Markierung zeigt nur an, sie speichert nichts doppelt.
 - **Betroffene Elemente sichtbar machen:**
-  - Ein **Verwendungsindex** (Post-Meta `_vereinswerk_usage`, aktualisiert bei `save_post` durch Block-Parsing) zählt, welche Komponenten und Stile wo verwendet werden.
+  - Ein **Verwendungsindex** (Post-Meta `_wir_mittendrin_usage`, aktualisiert bei `save_post` durch Block-Parsing) zählt, welche Komponenten und Stile wo verwendet werden.
   - Globale Einstellungsseiten zeigen damit zum Beispiel „Diese Änderung betrifft alle Karten (34 auf 9 Seiten) – Ausnahmen: 3 Karten mit individueller Farbe“, mit Links.
   - Die Vorschau zeigt vorher und nachher.
 - **Abgedeckte Eigenschaften:** Hintergrundfarbe, Schriftgröße, Abstände, Eckenradius, Rahmen, Schatten, Button-Stil, Bildseitenverhältnis, Slideshow-Einstellungen (Autoplay, Geschwindigkeit, Effekt, Indikatoren …).
 - **Globale Standards für Slider und Karten** liegen in der Einstellungs-Registry, da theme.json dafür keine Struktur bietet. Jeder Slider erbt diese Standards und kann sie überschreiben.
 
-## 10. Administrationsoberfläche „Vereinswerk“
+## 10. Administrationsoberfläche „Wir-mittendrin“
 
-**Technik:** React-App unter `admin.php?page=vereinswerk` mit Hash-Routen, Daten über `vereinswerk/v1` und Einstellungs-Registry, Speichern mit Bestätigung (Snackbar), Warnung bei ungespeicherten Änderungen (`beforeunload` + Routenwechsel), Sicherheitsabfragen über `ConfirmDialog`.
+**Technik:** React-App unter `admin.php?page=wir-mittendrin` mit Hash-Routen, Daten über `wir-mittendrin/v1` und Einstellungs-Registry, Speichern mit Bestätigung (Snackbar), Warnung bei ungespeicherten Änderungen (`beforeunload` + Routenwechsel), Sicherheitsabfragen über `ConfirmDialog`.
 
 **Bedienelemente (gemeinsames Paket `packages/admin-ui`):**
 - Farbfeld mit Kontrastampel
@@ -444,7 +444,7 @@ Die Referenzseite war in dieser Umgebung bisher nicht erreichbar. Nach der Netzw
 | WP-Untermenü | Inhalt (Unterseiten in der App) | Liegt in | Sichtbar für |
 |---|---|---|---|
 | **Übersicht** | Cockpit mit drei großen Einstiegskacheln „Inhalte pflegen“, „Webseite gestalten“, „Webseite verwalten“ + Schnellaktionen + „Fehlt noch“-Liste + Schnellstart-Assistenten | Theme (Widgets aus dem Plugin) | alle Redaktionsrollen (inhaltlich gefiltert) |
-| **Inhalte pflegen** | Seiten (mit „Seitenaufbau“) · Beiträge · Projekte · Veranstaltungen · Bilder und Galerien · Team und Vorstand · Partner und Sponsoren | Hub im Theme; Listen nativ (Seiten und Beiträge bleiben zusätzlich im WP-Standardmenü, die CPTs hängen per `show_in_menu => 'vereinswerk'` **nur** hier) | Redaktion, Administrator |
+| **Inhalte pflegen** | Seiten (mit „Seitenaufbau“) · Beiträge · Projekte · Veranstaltungen · Bilder und Galerien · Team und Vorstand · Partner und Sponsoren | Hub im Theme; Listen nativ (Seiten und Beiträge bleiben zusätzlich im WP-Standardmenü, die CPTs hängen per `show_in_menu => 'wir-mittendrin'` **nur** hier) | Redaktion, Administrator |
 | **Webseite gestalten** | Designs · Farben und Schriften · Startseite · Seitenlayouts · Kopfbereich · Navigation · Fußbereich · Boxen und Inhaltsabschnitte · Mobile Darstellung | Theme | nur `edit_theme_options` |
 | **Webseite verwalten** | Module · Datenschutz (inkl. Barrierefreiheits-Hinweise) · Formulare (inkl. Einsendungen, Spenden- und Mitgliedschaftsdaten) · Suchmaschinen · Einstellungen (Modus, Cockpit) · Import und Export · Updates · Werkzeuge · Barrierefreiheit | Theme + Plugin | nur `manage_options` (Einsendungen zusätzlich mit eigener Capability) |
 | **Hilfe** | durchsuchbares Handbuch, Kontexthilfe, Einrichtungsassistent erneut starten | Theme + Plugin | alle |
@@ -485,7 +485,7 @@ Anmerkungen:
   Sie wird als Komponente in `packages/admin-ui` umgesetzt, die Admin-App nutzt keine Einzelbuttons.
 - **Entwurf und Veröffentlichung getrennt:**
   - Inhalte nutzen die nativen Status Entwurf/Veröffentlicht + Autosave + Revisionen.
-  - Gestaltungs- und globale Einstellungen erhalten eine **Entwurfsebene** (`vereinswerk_settings_draft`, Design-Entwurf im Design-Manager). Änderungen landen zuerst im Entwurf, sind in der Vorschau sichtbar und werden mit „Veröffentlichen“ übernommen. Beim Veröffentlichen entsteht eine Revision bzw. ein Einstellungs-Backup.
+  - Gestaltungs- und globale Einstellungen erhalten eine **Entwurfsebene** (`wir_mittendrin_settings_draft`, Design-Entwurf im Design-Manager). Änderungen landen zuerst im Entwurf, sind in der Vorschau sichtbar und werden mit „Veröffentlichen“ übernommen. Beim Veröffentlichen entsteht eine Revision bzw. ein Einstellungs-Backup.
   - Ein Statusband zeigt: „Du siehst einen unveröffentlichten Entwurf (3 Änderungen)“.
 - **Automatische Zwischenspeicherung:** Inhalte über den nativen Autosave; Einstellungsentwürfe werden nach 2 s Inaktivität automatisch als Entwurf gespeichert, **nie automatisch veröffentlicht**.
 - **Wiederherstellen:**
@@ -494,7 +494,7 @@ Anmerkungen:
 - **Wirkungsort-Hinweis** an jeder Einstellung: „Sichtbar auf: allen Seiten im Kopfbereich“ mit Link „Zeigen“, der die Vorschau an diese Stelle scrollt und den Bereich hervorhebt.
 - **Leere Zustände:** jeweils Erklärung, Illustration und genau eine nächste Aktion (z. B. „Noch keine Projekte. Projekte zeigen, wofür euer Verein Spenden sammelt. → Erstes Projekt anlegen“).
 - **Ersteinrichtung ohne Technikentscheidungen:** Der Assistent fragt nur nach Inhalten und Geschmack. Technische Werte (Breiten, Permalinks, Bildgrößen) setzt er mit sinnvollen Standards und erklärt sie nur auf Nachfrage.
-- **Ein Ort pro Eigenschaft:** Das Register markiert pro Einstellung ihren **Eigentümer**. Farben und Schriften schreibt die Vereinswerk-Seite direkt in die Global Styles (derselbe Speicher wie im Site Editor, keine Kopie). Ein CI-Test prüft, dass kein Schlüssel zweimal registriert ist.
+- **Ein Ort pro Eigenschaft:** Das Register markiert pro Einstellung ihren **Eigentümer**. Farben und Schriften schreibt die Wir-mittendrin-Seite direkt in die Global Styles (derselbe Speicher wie im Site Editor, keine Kopie). Ein CI-Test prüft, dass kein Schlüssel zweimal registriert ist.
 - **Premium-Optik und UX-Entwürfe vor der Umsetzung:** Phase 4 beginnt mit **4a UX-Entwürfe**, und es gibt eine Freigabe, bevor die Admin-Oberfläche final implementiert wird.
   - Klickbare HTML-Entwürfe der Bereiche Cockpit, Designs (Auswahl, Vorschau, Wechsel), Farben und Schriften, Seitenaufbau, Vorlagenbibliothek, Einrichtungsassistent, Slideshow-Bearbeitung und Einstellungsseite mit Vererbungsanzeige.
   - Dazu dokumentierte Benutzerflüsse (`docs/ux/`), Gestaltungsrichtlinien der Admin-Oberfläche (Typografie, Abstände, Farben, Zustände, Tonalität) und ein Abgleich mit den Nutzerszenarien.
@@ -519,22 +519,22 @@ Anmerkungen:
 
 | Block | Zweck | Ohne JS |
 |---|---|---|
-| `vereinswerk/slider` + `slide` | Slideshow/Karussell für Bilder, Bild-Text, Hero, Karten, Zitate; Quelle manuell oder aus einer Abfrage (Projekte, Beiträge, Termine, Personen, Partner) | horizontale Scroll-Snap-Liste, alle Inhalte erreichbar |
-| `vereinswerk/query-filter` | Filter (Kategorie, Status) für Query Loops | Formular mit GET-Parametern |
-| `vereinswerk/event-list`, `event-calendar`, `event-ics` | Termine aus der Termin-Tabelle, Kalender, ICS-Download | serverseitig gerendert |
-| `vereinswerk/progress` | Fortschritt nur aus echten Projektdaten; ohne Daten wird nichts ausgegeben | ja |
-| `vereinswerk/donation` | Bankverbindung, IBAN kopieren, Verwendungszweck, EPC-QR-Code (GiroCode), Beispielbeträge **als Links/Hinweise**, PayPal und externe Plattformen als Links | Kopieren ist optional |
-| `vereinswerk/membership-tiers` | Mitgliedschaftsarten/Beiträge | ja |
-| `vereinswerk/downloads` | Dateiliste mit Format, Größe, Datum aus der Mediathek | ja |
-| `vereinswerk/form` + `field-*` | Formularbaukasten (Text, Mehrzeilig, E-Mail, Telefon, Auswahl, Mehrfachauswahl, Checkbox, Datum, Überschrift, Info) | normaler POST, serverseitige Validierung |
-| ~~`vereinswerk/gallery-lightbox`~~ | **entfällt (Phase 1b):** Core-Lightbox kann seit 7.0 Galerie-Navigation | – |
-| `vereinswerk/gallery-filter` | Galerie mit Kategorien/Filter | alle Bilder sichtbar |
-| `vereinswerk/before-after` | Vorher-Nachher (Range-Input, tastaturbedienbar) | beide Bilder untereinander |
-| `vereinswerk/privacy-embed` + Filter auf `core/embed` | Zwei-Klick-Lösung für YouTube/Vimeo/Karten, Consent-Plugin-Hooks | Link zum Dienst |
-| `vereinswerk/map-link` | Kartenlink mit lokalem Platzhalterbild | ja |
-| `vereinswerk/counter` | Kennzahl, optional animiert hochzählend | Zahl statisch |
-| ~~`vereinswerk/tabs`~~ | **entfällt (Phase 1b):** Core-Tabs seit 7.1 | – |
-| ~~`vereinswerk/breadcrumbs`~~ | **entfällt (Phase 1b):** Core-Breadcrumbs seit 7.0; JSON-LD ergänzt das SEO-Modul | – |
+| `wir-mittendrin/slider` + `slide` | Slideshow/Karussell für Bilder, Bild-Text, Hero, Karten, Zitate; Quelle manuell oder aus einer Abfrage (Projekte, Beiträge, Termine, Personen, Partner) | horizontale Scroll-Snap-Liste, alle Inhalte erreichbar |
+| `wir-mittendrin/query-filter` | Filter (Kategorie, Status) für Query Loops | Formular mit GET-Parametern |
+| `wir-mittendrin/event-list`, `event-calendar`, `event-ics` | Termine aus der Termin-Tabelle, Kalender, ICS-Download | serverseitig gerendert |
+| `wir-mittendrin/progress` | Fortschritt nur aus echten Projektdaten; ohne Daten wird nichts ausgegeben | ja |
+| `wir-mittendrin/donation` | Bankverbindung, IBAN kopieren, Verwendungszweck, EPC-QR-Code (GiroCode), Beispielbeträge **als Links/Hinweise**, PayPal und externe Plattformen als Links | Kopieren ist optional |
+| `wir-mittendrin/membership-tiers` | Mitgliedschaftsarten/Beiträge | ja |
+| `wir-mittendrin/downloads` | Dateiliste mit Format, Größe, Datum aus der Mediathek | ja |
+| `wir-mittendrin/form` + `field-*` | Formularbaukasten (Text, Mehrzeilig, E-Mail, Telefon, Auswahl, Mehrfachauswahl, Checkbox, Datum, Überschrift, Info) | normaler POST, serverseitige Validierung |
+| ~~`wir-mittendrin/gallery-lightbox`~~ | **entfällt (Phase 1b):** Core-Lightbox kann seit 7.0 Galerie-Navigation | – |
+| `wir-mittendrin/gallery-filter` | Galerie mit Kategorien/Filter | alle Bilder sichtbar |
+| `wir-mittendrin/before-after` | Vorher-Nachher (Range-Input, tastaturbedienbar) | beide Bilder untereinander |
+| `wir-mittendrin/privacy-embed` + Filter auf `core/embed` | Zwei-Klick-Lösung für YouTube/Vimeo/Karten, Consent-Plugin-Hooks | Link zum Dienst |
+| `wir-mittendrin/map-link` | Kartenlink mit lokalem Platzhalterbild | ja |
+| `wir-mittendrin/counter` | Kennzahl, optional animiert hochzählend | Zahl statisch |
+| ~~`wir-mittendrin/tabs`~~ | **entfällt (Phase 1b):** Core-Tabs seit 7.1 | – |
+| ~~`wir-mittendrin/breadcrumbs`~~ | **entfällt (Phase 1b):** Core-Breadcrumbs seit 7.0; JSON-LD ergänzt das SEO-Modul | – |
 
 **Patterns (Theme, Core-Blöcke; plugin-abhängige werden nur mit Plugin registriert):**
 - **Abschnitte:**
@@ -598,8 +598,8 @@ Anmerkungen:
 
 **Neues Konzept: Umschlagverschlüsselung**
 - **Datenschlüssel (DEK):** zufällige 256-Bit-Schlüssel (`random_bytes`), versioniert (`key_id`). Jede Einsendung wird mit XChaCha20-Poly1305 (`sodium_crypto_aead_xchacha20poly1305_ietf_*`, Zusatzdaten = Formular-ID und Einsendungs-ID) mit dem aktiven DEK verschlüsselt.
-- **Hauptschlüssel (KEK):** schützt die DEKs, die nur „eingepackt“ in der Option `vereinswerk_keyring` liegen. Mögliche Quellen in absteigender Priorität:
-  1. **Konstante `VEREINSWERK_ENCRYPTION_KEY` in `wp-config.php`** (empfohlen, liegt außerhalb der Datenbank; ein Datenbank-Leak allein reicht dann nicht zum Entschlüsseln)
+- **Hauptschlüssel (KEK):** schützt die DEKs, die nur „eingepackt“ in der Option `wir_mittendrin_keyring` liegen. Mögliche Quellen in absteigender Priorität:
+  1. **Konstante `WIR_MITTENDRIN_ENCRYPTION_KEY` in `wp-config.php`** (empfohlen, liegt außerhalb der Datenbank; ein Datenbank-Leak allein reicht dann nicht zum Entschlüsseln)
   2. Ersatzweise ein bei der Einrichtung zufällig erzeugter KEK in einer eigenen Option. Das Cockpit warnt dann verständlich, dass ein Datenbank-Backup die Daten nicht schützt, mit Schritt-für-Schritt-Anleitung zum Umzug in die Konstante.
 - **Rotation:**
   - *KEK-Rotation:* DEKs werden neu eingepackt; das geht schnell, die Einsendungen bleiben unverändert.
@@ -622,10 +622,10 @@ Anmerkungen:
 - **Automatisierte Negativtests** (anonym, als Mitarbeiter, Autor und Redakteur):
   - `/wp-json/wp/v2/*` inklusive `?rest_route=`-Variante, `_embed`, `_fields`, Suche (`/wp/v2/search`)
   - `?p=ID`, `?post_type=vw_submission`, Feeds, Sitemap, Export, Privacy-Exporter (nur verifizierte Anfragen)
-  - Vereinswerk-Routen, Admin-AJAX
+  - Wir-mittendrin-Routen, Admin-AJAX
   - **Erwartung überall:** kein Zugriff und keine Metadaten in der Antwort.
 - **Weitere öffentliche Daten:** Dasselbe Testmuster gilt für Personen-Kontaktdaten (nur bei Freigabe), Entwürfe und die Design-Vorschau.
-- **Grundsatz:** Jede schreibende oder vertrauliche Aktion prüft die Capability serverseitig; ausgeblendete Bedienelemente gelten nie als Schutz. Ein CI-Test prüft, dass jede registrierte Vereinswerk-REST-Route einen `permission_callback` außer `__return_true` hat (Ausnahme: ausdrücklich öffentliche Lese-Routen auf einer Positivliste).
+- **Grundsatz:** Jede schreibende oder vertrauliche Aktion prüft die Capability serverseitig; ausgeblendete Bedienelemente gelten nie als Schutz. Ein CI-Test prüft, dass jede registrierte Wir-mittendrin-REST-Route einen `permission_callback` außer `__return_true` hat (Ausnahme: ausdrücklich öffentliche Lese-Routen auf einer Positivliste).
 
 ### 13.3 Öffentliche Formulare mit Seiten-Cache, mit und ohne JavaScript
 
@@ -647,7 +647,7 @@ Anmerkungen:
 - **Einbettungen:**
   - Standardmodus „Zwei-Klick“ für `core/embed`, `core/video` mit externer Quelle und Karten
   - Platzhalter lokal mit Dienstnamen und Datenschutzhinweis
-  - Wird eines der unterstützten Consent-Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie; Liste wird in Phase 6 verifiziert), delegiert Vereinswerk an dieses Plugin.
+  - Wird eines der unterstützten Consent-Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie; Liste wird in Phase 6 verifiziert), delegiert Wir-mittendrin an dieses Plugin.
   - **Kein eigenes Cookie-Banner.**
 - **Formulare:**
   - Datenminimierung (Standardfelder sparsam), Datenschutzhinweis-Feld
@@ -707,16 +707,16 @@ Anmerkungen:
 | Formulareinsendungen lesen | ✔ | optional (Einstellung) | – |
 | Medien hochladen | ✔ | ✔ | Autor ✔ / Mitarbeiter – (WordPress-Standard) |
 
-Es entstehen keine neuen Rollen. Eine Capability-Matrix und der Filter `vereinswerk_capability_map` erlauben Anpassungen. Rollen-Plugins wie „Members“ sind kompatibel.
+Es entstehen keine neuen Rollen. Eine Capability-Matrix und der Filter `wir_mittendrin_capability_map` erlauben Anpassungen. Rollen-Plugins wie „Members“ sind kompatibel.
 
 ---
 
 ## 18. Import, Export, Demoinhalte, Updates
 
 - **Formate:**
-  - `vereinswerk-settings` v1 (JSON): Bereiche wählbar (Design X, Kopfbereich, Farben …)
-  - `vereinswerk-design` v1
-  - `vereinswerk-patterns` v1
+  - `wir-mittendrin-settings` v1 (JSON): Bereiche wählbar (Design X, Kopfbereich, Farben …)
+  - `wir-mittendrin-design` v1
+  - `wir-mittendrin-patterns` v1
   - jeweils mit `schema_version`, `generator`, `exported_at` und Prüfsumme
 - **Import mit Vorschau:** eine Diff-Ansicht zeigt pro Bereich, was sich ändert. Zur Wahl stehen „Übernehmen“, „Überspringen“ und „Zusammenführen“; vor dem Import wird automatisch ein Backup der Einstellungen angelegt (die letzten 10 werden behalten).
 - **Demoinhalte:**
@@ -732,12 +732,12 @@ Es entstehen keine neuen Rollen. Eine Capability-Matrix und der Filter `vereinsw
 - **Herkunftsprüfung:**
   - Das Release-Manifest (`release.json`: Version, Paket-URL, SHA-256, Mindestvoraussetzungen, Kompatibilitätsbereich, Hinweise) ist mit **Ed25519** signiert (`release.json.sig`).
   - Theme und Plugin enthalten die **fest eingebetteten öffentlichen Schlüssel** (Liste für die Schlüsselrotation).
-  - Das ZIP selbst wird ebenfalls signiert. Bevorzugt wird die Core-Signaturprüfung von `download_url()` über die Filter `wp_signature_hosts` / `wp_trusted_keys` genutzt (Spike: ob sie für Theme- und Plugin-Upgrades greift). Sonst prüft Vereinswerk im Hook `upgrader_pre_download` selbst, mit `sodium_crypto_sign_verify_detached` und SHA-256-Abgleich.
+  - Das ZIP selbst wird ebenfalls signiert. Bevorzugt wird die Core-Signaturprüfung von `download_url()` über die Filter `wp_signature_hosts` / `wp_trusted_keys` genutzt (Spike: ob sie für Theme- und Plugin-Upgrades greift). Sonst prüft Wir-mittendrin im Hook `upgrader_pre_download` selbst, mit `sodium_crypto_sign_verify_detached` und SHA-256-Abgleich.
   - Bei fehlender oder ungültiger Signatur wird das Update **abgebrochen**, mit verständlicher Meldung.
   - Der Signierschlüssel liegt nur offline bzw. als geschütztes CI-Secret. Ablauf für Schlüsselrotation und Kompromittierung ist in `docs/entwickler/release.md` dokumentiert.
 - **Kompatibilität Theme ↔ Plugin:**
   - Beide deklarieren eine **Integrations-API-Version** und einen kompatiblen Versionsbereich der Gegenseite (im Manifest und im Code).
-  - Vor dem Update prüft `upgrader_pre_install`: Würde die Kombination inkompatibel, wird das Update gestoppt mit Hinweis wie „Bitte zuerst Vereinswerk Core auf 1.3 aktualisieren“.
+  - Vor dem Update prüft `upgrader_pre_install`: Würde die Kombination inkompatibel, wird das Update gestoppt mit Hinweis wie „Bitte zuerst Wir-mittendrin Core auf 1.3 aktualisieren“.
   - Zur Laufzeit wird bei Inkompatibilität nur die Integration deaktiviert (beide bleiben einzeln funktionsfähig), mit Hinweis im Cockpit.
 - **Hinweise und Änderungen:**
   - deutsche Kurzinfo zu den wichtigsten Änderungen (aus dem Manifest) im Update-Dialog („Details ansehen“) und im Cockpit
@@ -946,9 +946,9 @@ Ablage als `docs/berichte/phase-<n>.md`, zusätzlich eine Zusammenfassung im Cha
 
 | ID | Qualitätspunkt | Konzept | Phase / Test |
 |---|---|---|---|
-| Q1 | **Die Entwurfsebene kollidiert nicht mit dem Site Editor** | Der Entwurf speichert die **Basis-Revision** der Global Styles (ID + `post_modified` + Hash des `wp_global_styles`-Inhalts). Beim Veröffentlichen wird verglichen: Hat sich die Basis im Site Editor geändert, wird nichts überschrieben. Stattdessen öffnet sich eine verständliche Zusammenführung pro Eigenschaft („Im Site Editor geändert: Linkfarbe. Dein Entwurf: Buttonfarbe. Beides übernehmen?“). Der Entwurf enthält nur **Differenzen** (geänderte Pfade), kein vollständiges Abbild. Der Site Editor zeigt einen Hinweis, wenn ein Vereinswerk-Entwurf existiert. | Phase 2 Spike (ADR-005), Phase 4b E2E `T-E2E-DRAFT-CONFLICT` |
-| Q2 | **Demo entfernen löscht nichts Produktives** | Beim Import werden pro Objekt `_vereinswerk_demo` + **Fingerabdruck** gespeichert (Hash von Inhalt bzw. Datei, `post_modified`). Entfernt wird nur, was unverändert ist **und** nirgends außerhalb von Demo-Inhalten verwendet wird. Die Verwendungsprüfung umfasst Block-Referenzen, Beitragsbilder, Galerien, Menüs, Template Parts, Optionen, Patterns und Meta. Alles Veränderte oder Verwendete wird **behalten und aufgelistet**, mit Option „Demo-Kennzeichnung entfernen (als eigenen Inhalt übernehmen)“. Vor dem Löschen gibt es eine Vorschau mit der Liste; Inhalte wandern in den Papierkorb, Medien werden erst nach erneuter Bestätigung gelöscht. | Phase 7, PHPUnit `T-UNIT-DEMO-*`, E2E `T-E2E-DEMO-REMOVE` |
-| Q3 | **Gleichzeitige Bearbeitung ohne stilles Überschreiben** | Inhalte: native Beitragssperre („wird gerade von … bearbeitet“). Echtzeit-Zusammenarbeit ist laut Phase 1b **nicht** im Core (aus 7.0 entfernt, in 7.1 nicht aktiv, nicht auf der 7.2-Roadmap). Vereinswerk-Einstellungen, Designs und Assistenten: **optimistisches Sperren**. Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`); bei Abweichung antwortet sie mit HTTP 409 und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“). Zusätzlich gibt es eine weiche Sperre per Heartbeat-API mit Anzeige, wer einen Bereich gerade geöffnet hat. Formular-, Projekt- und Termin-Meta laufen über den Beitrags-Lock. | Phase 2 (Registry-API), Phase 4b E2E mit 2 Browser-Kontexten `T-E2E-CONCURRENCY` |
+| Q1 | **Die Entwurfsebene kollidiert nicht mit dem Site Editor** | Der Entwurf speichert die **Basis-Revision** der Global Styles (ID + `post_modified` + Hash des `wp_global_styles`-Inhalts). Beim Veröffentlichen wird verglichen: Hat sich die Basis im Site Editor geändert, wird nichts überschrieben. Stattdessen öffnet sich eine verständliche Zusammenführung pro Eigenschaft („Im Site Editor geändert: Linkfarbe. Dein Entwurf: Buttonfarbe. Beides übernehmen?“). Der Entwurf enthält nur **Differenzen** (geänderte Pfade), kein vollständiges Abbild. Der Site Editor zeigt einen Hinweis, wenn ein Wir-mittendrin-Entwurf existiert. | Phase 2 Spike (ADR-005), Phase 4b E2E `T-E2E-DRAFT-CONFLICT` |
+| Q2 | **Demo entfernen löscht nichts Produktives** | Beim Import werden pro Objekt `_wir_mittendrin_demo` + **Fingerabdruck** gespeichert (Hash von Inhalt bzw. Datei, `post_modified`). Entfernt wird nur, was unverändert ist **und** nirgends außerhalb von Demo-Inhalten verwendet wird. Die Verwendungsprüfung umfasst Block-Referenzen, Beitragsbilder, Galerien, Menüs, Template Parts, Optionen, Patterns und Meta. Alles Veränderte oder Verwendete wird **behalten und aufgelistet**, mit Option „Demo-Kennzeichnung entfernen (als eigenen Inhalt übernehmen)“. Vor dem Löschen gibt es eine Vorschau mit der Liste; Inhalte wandern in den Papierkorb, Medien werden erst nach erneuter Bestätigung gelöscht. | Phase 7, PHPUnit `T-UNIT-DEMO-*`, E2E `T-E2E-DEMO-REMOVE` |
+| Q3 | **Gleichzeitige Bearbeitung ohne stilles Überschreiben** | Inhalte: native Beitragssperre („wird gerade von … bearbeitet“). Echtzeit-Zusammenarbeit ist laut Phase 1b **nicht** im Core (aus 7.0 entfernt, in 7.1 nicht aktiv, nicht auf der 7.2-Roadmap). Wir-mittendrin-Einstellungen, Designs und Assistenten: **optimistisches Sperren**. Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`); bei Abweichung antwortet sie mit HTTP 409 und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“). Zusätzlich gibt es eine weiche Sperre per Heartbeat-API mit Anzeige, wer einen Bereich gerade geöffnet hat. Formular-, Projekt- und Termin-Meta laufen über den Beitrags-Lock. | Phase 2 (Registry-API), Phase 4b E2E mit 2 Browser-Kontexten `T-E2E-CONCURRENCY` |
 | Q4 | **Admin wirkt wie eine eigenständige Premium-Anwendung** | eigene App-Hülle innerhalb von wp-admin: Vollflächen-Layout mit eigener Navigation (drei Aufgabenbereiche), eigener Kopfzeile (Vereinslogo, Design-Status, Vorschau-/Veröffentlichen-Leiste) und eigenem Admin-Designsystem (Typografie, Abstände, Farben, Zustände, Mikro-Animationen mit Reduced Motion, Illustrationen für leere Zustände). Es basiert auf `@wordpress/components`, damit Barrierefreiheit und Updates von Core profitieren. Die WP-Admin-Menüleiste bleibt erreichbar, Core-Hinweise anderer Plugins werden in einen eigenen Hinweisbereich verschoben statt die App zu zerstören. Die Qualität wird in Phase 4a anhand der Entwürfe abgenommen. | Phase 4a/4b, visuelle Regression der Admin-App |
 | Q5 | **Einsteigermodus konsequent für Laien** | Er wird **aus den Nutzertests abgeleitet**, nicht aus der Technik: Jede Option im Einsteigermodus braucht eine Begründung aus einem Nutzerszenario. Grundsätze: Standard zuerst, maximal 5–7 sichtbare Optionen pro Bereich, Auswahl über Bilder statt Zahlen, keine Einheiten (px/rem) und keine Fachbegriffe, jede Aktion umkehrbar. Prüfung über eine „Einsteiger-Checkliste“ pro Bildschirm im UX-Review und die Messwerte der Nutzertests (Fehlklicks, Hilfebedarf). | Phase 4a Review, Nutzertest-Runden 1–3 |
 | Q6 | **Designbewertung an vollständigen Webseiten** | Die Abnahme jedes Designs erfolgt an einer **vollständig gerenderten Demowebsite**: alle Seitentypen (Start, Über uns, Projekte-Übersicht und -Detail, Aktuelles und Beitrag, Termine und Termin, Team, Partner, Spenden, Mitgliedschaft, Kontakt, Galerie, FAQ, Downloads, Suche, 404) in 1440/1024/768/390 px als Ganzseiten-Screenshots und als begehbare Instanz. Bewertungsbogen: Gesamteindruck, Konsistenz, Typografie, Farben, Abstände, Bilder, Mobile. Einzelkomponenten-Tests ergänzen das nur. | Phase 3 (Baseline), Phase 7/8 Abnahme `T-VIS-SITE-*`, `T-MAN-DESIGN-REVIEW` |
@@ -968,4 +968,4 @@ Ablage als `docs/berichte/phase-<n>.md`, zusätzlich eine Zusammenfassung im Cha
   - Plugin deaktivieren und wieder aktivieren
   - Theme-Wechsel auf Twenty Twenty-Five und zurück
   - Prüfung, dass alle Inhalte, Meta und Optionen erhalten bleiben (automatisiert als E2E-Test)
-- **Release:** `npm run build:zip` erzeugt `vereinswerk-x.y.z.zip` und `vereinswerk-core-x.y.z.zip`, die in einer frischen wp-env-Instanz installiert und geprüft werden.
+- **Release:** `npm run build:zip` erzeugt `wir-mittendrin-x.y.z.zip` und `wir-mittendrin-core-x.y.z.zip`, die in einer frischen wp-env-Instanz installiert und geprüft werden.

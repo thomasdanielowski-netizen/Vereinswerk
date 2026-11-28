@@ -11,7 +11,9 @@ test.describe( 'Schnellstart', () => {
 	} );
 
 	test( 'Auswahl zeigt vier Abläufe', async ( { page } ) => {
-		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/schnellstart' );
+		await page.goto(
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart'
+		);
 		await expect( page.locator( '.vw-quickstart li' ) ).toHaveCount( 4 );
 		await expect( page.locator( '.vw-layout' ) ).toHaveCount( 0 );
 	} );
@@ -21,7 +23,7 @@ test.describe( 'Schnellstart', () => {
 		requestUtils,
 	} ) => {
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/schnellstart/seite'
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart/seite'
 		);
 		await expect( page.getByText( 'Step 1 of 3' ) ).toBeVisible();
 		await expect(
@@ -61,7 +63,7 @@ test.describe( 'Schnellstart', () => {
 			} )
 			.catch( () => {} );
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/schnellstart/beitrag'
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart/beitrag'
 		);
 		await page.getByLabel( 'Title of the post' ).fill( 'Sommerfest' );
 		await page.getByRole( 'button', { name: 'Next' } ).click();
@@ -88,7 +90,7 @@ test.describe( 'Schnellstart', () => {
 	} ) => {
 		const before = await requestUtils.rest( { path: '/wp/v2/settings' } );
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/schnellstart/startseite'
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart/startseite'
 		);
 		await page.getByText( 'Home page: compact' ).click();
 		await page.getByRole( 'button', { name: 'Next' } ).click();
@@ -148,7 +150,7 @@ test.describe( 'Schnellstart', () => {
 			data: { title: 'Zweite Testseite', status: 'publish' },
 		} );
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/schnellstart/navigation'
+			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart/navigation'
 		);
 		await page.getByLabel( 'Erste Testseite' ).check();
 		await page.getByLabel( 'Zweite Testseite' ).check();

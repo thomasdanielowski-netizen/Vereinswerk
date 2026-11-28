@@ -5,7 +5,7 @@
  */
 const { defineConfig, devices } = require( '@playwright/test' );
 
-const PORT = Number( process.env.VEREINSWERK_UX_PORT || 8891 );
+const PORT = Number( process.env.WIR_MITTENDRIN_UX_PORT || 8891 );
 
 module.exports = defineConfig( {
 	testDir: '.',

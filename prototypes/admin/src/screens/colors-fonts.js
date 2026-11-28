@@ -16,7 +16,7 @@ import {
 	PageHeader,
 	ResetToDefault,
 	WhereVisible,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { COLOR_SETS, FONT_PAIRS, VERSIONS } from '../data';
 import { useStore } from '../store';
 

@@ -5,7 +5,7 @@
 import { Button } from '@wordpress/components';
 import { useState } from '@wordpress/element';
 import { close } from '@wordpress/icons';
-import { PageHeader } from '@vereinswerk/admin-ui';
+import { PageHeader } from '@wir-mittendrin/admin-ui';
 import { DESIGNS, EVENTS, IMG, ORG, PAGES, POSTS } from '../data';
 import { go, useStore } from '../store';
 import { ContentArt, DesignArt, ManageArt } from '../illustrations';

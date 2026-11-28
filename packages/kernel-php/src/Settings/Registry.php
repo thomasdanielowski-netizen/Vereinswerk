@@ -1,11 +1,11 @@
 <?php
 /**
- * Einstellungs-Registry: einzige Quelle für alle Vereinswerk-Einstellungen (Plan §4 Nr. 4).
+ * Einstellungs-Registry: einzige Quelle für alle Wir-mittendrin-Einstellungen (Plan §4 Nr. 4).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Settings;
+namespace WirMittendrin\Kernel\V1\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -192,7 +192,7 @@ final class Registry {
 		}
 		return array(
 			'$schema'              => 'http://json-schema.org/draft-04/schema#',
-			'title'                => 'vereinswerk-settings-' . $section,
+			'title'                => 'wir-mittendrin-settings-' . $section,
 			'type'                 => 'object',
 			'properties'           => $properties,
 			'additionalProperties' => false,

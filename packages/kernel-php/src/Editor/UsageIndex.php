@@ -2,23 +2,23 @@
 /**
  * Verwendungsindex für die Vererbungsanzeige (Spike S4, ADR-019).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Editor;
+namespace WirMittendrin\Kernel\V1\Editor;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Zählt beim Speichern, welche Blöcke, Block-Styles und individuellen
- * Überschreibungen ein Inhalt verwendet (Post-Meta `_vereinswerk_usage`).
+ * Überschreibungen ein Inhalt verwendet (Post-Meta `_wir_mittendrin_usage`).
  * Globale Einstellungsseiten können damit anzeigen, welche Elemente von einer
  * Änderung betroffen sind („betrifft 34 Karten auf 9 Seiten, 3 Ausnahmen“).
  */
 final class UsageIndex {
 
-	public const META      = '_vereinswerk_usage';
-	public const TRANSIENT = 'vereinswerk_usage_summary';
+	public const META      = '_wir_mittendrin_usage';
+	public const TRANSIENT = 'wir_mittendrin_usage_summary';
 
 	/**
 	 * Überschreibbare Eigenschaften: Pfad im Block-Attribut => Kennung.

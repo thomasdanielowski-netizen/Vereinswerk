@@ -245,7 +245,7 @@ test.describe( 'Abläufe mit der Tastatur', () => {
 	} ) => {
 		await open( page, '/' );
 		await page.getByText( 'Redaktion', { exact: true } ).click();
-		const nav = page.getByRole( 'navigation', { name: 'Vereinswerk' } );
+		const nav = page.getByRole( 'navigation', { name: 'Wir-mittendrin' } );
 		await expect(
 			nav.getByRole( 'link', { name: 'Webseite gestalten' } )
 		).toHaveCount( 0 );

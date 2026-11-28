@@ -2,20 +2,20 @@
 /**
  * Vereinsdaten (gemeinsam für Theme und Plugin, Plan §4 Nr. 8).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Organization;
+namespace WirMittendrin\Kernel\V1\Organization;
 
-use Vereinswerk\Kernel\V1\Settings\Registry;
-use Vereinswerk\Kernel\V1\Settings\Store;
+use WirMittendrin\Kernel\V1\Settings\Registry;
+use WirMittendrin\Kernel\V1\Settings\Store;
 use WP_Error;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Registriert den Einstellungsbereich „organization“ und die Block-Bindings-Quelle
- * `vereinswerk/organization`. Die Daten bleiben bei einem Theme-Wechsel erhalten,
+ * `wir-mittendrin/organization`. Die Daten bleiben bei einem Theme-Wechsel erhalten,
  * weil sie in einer eigenen Option liegen und von Theme und Plugin gelesen werden.
  */
 final class Organization {
@@ -40,8 +40,8 @@ final class Organization {
 		$registry->register_section(
 			self::SECTION,
 			array(
-				'label'       => __( 'Organisation details', 'vereinswerk-kernel' ),
-				'description' => __( 'Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections.', 'vereinswerk-kernel' ),
+				'label'       => __( 'Organisation details', 'wir-mittendrin-kernel' ),
+				'description' => __( 'Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections.', 'wir-mittendrin-kernel' ),
 				'capability'  => 'manage_options',
 				'owner'       => 'kernel',
 				'area'        => 'manage',
@@ -59,14 +59,14 @@ final class Organization {
 			$extra
 		);
 		$fields = array(
-			'name'           => $text( __( 'Name of the organisation', 'vereinswerk-kernel' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'vereinswerk-kernel' ), 120 ),
-			'description'    => $text( __( 'Short description', 'vereinswerk-kernel' ), __( 'One or two sentences about what your organisation does.', 'vereinswerk-kernel' ), 300 ),
-			'street'         => $text( __( 'Street and number', 'vereinswerk-kernel' ), '', 120 ),
-			'postal_code'    => $text( __( 'Postal code', 'vereinswerk-kernel' ), '', 12 ),
-			'city'           => $text( __( 'City', 'vereinswerk-kernel' ), '', 80 ),
+			'name'           => $text( __( 'Name of the organisation', 'wir-mittendrin-kernel' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin-kernel' ), 120 ),
+			'description'    => $text( __( 'Short description', 'wir-mittendrin-kernel' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin-kernel' ), 300 ),
+			'street'         => $text( __( 'Street and number', 'wir-mittendrin-kernel' ), '', 120 ),
+			'postal_code'    => $text( __( 'Postal code', 'wir-mittendrin-kernel' ), '', 12 ),
+			'city'           => $text( __( 'City', 'wir-mittendrin-kernel' ), '', 80 ),
 			'email'          => $text(
-				__( 'Email address', 'vereinswerk-kernel' ),
-				__( 'Public contact address. Use a general address rather than a personal one.', 'vereinswerk-kernel' ),
+				__( 'Email address', 'wir-mittendrin-kernel' ),
+				__( 'Public contact address. Use a general address rather than a personal one.', 'wir-mittendrin-kernel' ),
 				120,
 				array(
 					'schema' => array(
@@ -84,17 +84,17 @@ final class Organization {
 					),
 				)
 			),
-			'phone'          => $text( __( 'Phone number', 'vereinswerk-kernel' ), '', 40 ),
-			'account_holder' => $text( __( 'Account holder', 'vereinswerk-kernel' ), __( 'Exactly as registered with the bank.', 'vereinswerk-kernel' ), 120 ),
-			'bank_name'      => $text( __( 'Bank', 'vereinswerk-kernel' ), '', 120 ),
-			'iban'           => $text( __( 'IBAN', 'vereinswerk-kernel' ), __( 'International bank account number. It is checked for typing errors when you save.', 'vereinswerk-kernel' ), 42 ),
-			'bic'            => $text( __( 'BIC', 'vereinswerk-kernel' ), '', 11 ),
+			'phone'          => $text( __( 'Phone number', 'wir-mittendrin-kernel' ), '', 40 ),
+			'account_holder' => $text( __( 'Account holder', 'wir-mittendrin-kernel' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin-kernel' ), 120 ),
+			'bank_name'      => $text( __( 'Bank', 'wir-mittendrin-kernel' ), '', 120 ),
+			'iban'           => $text( __( 'IBAN', 'wir-mittendrin-kernel' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin-kernel' ), 42 ),
+			'bic'            => $text( __( 'BIC', 'wir-mittendrin-kernel' ), '', 11 ),
 		);
 		foreach ( $fields as $key => $args ) {
 			$registry->register( self::SECTION, $key, $args );
 		}
 
-		add_filter( 'vereinswerk_settings_sanitize', array( self::class, 'sanitize' ), 10, 2 );
+		add_filter( 'wir_mittendrin_settings_sanitize', array( self::class, 'sanitize' ), 10, 2 );
 		add_action( 'init', array( self::class, 'register_binding_source' ) );
 		add_filter( 'render_block', array( self::class, 'hide_empty_bindings' ), 20, 2 );
 	}
@@ -117,8 +117,8 @@ final class Organization {
 			$iban = strtoupper( (string) preg_replace( '/\s+/', '', $values['iban'] ) );
 			if ( ! self::is_valid_iban( $iban ) ) {
 				return new WP_Error(
-					'vereinswerk_invalid_iban',
-					__( 'The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement.', 'vereinswerk-kernel' ),
+					'wir_mittendrin_invalid_iban',
+					__( 'The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement.', 'wir-mittendrin-kernel' ),
 					array(
 						'status' => 400,
 						'field'  => 'iban',
@@ -131,8 +131,8 @@ final class Organization {
 			$bic = strtoupper( str_replace( ' ', '', $values['bic'] ) );
 			if ( ! preg_match( '/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic ) ) {
 				return new WP_Error(
-					'vereinswerk_invalid_bic',
-					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'vereinswerk-kernel' ),
+					'wir_mittendrin_invalid_bic',
+					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'wir-mittendrin-kernel' ),
 					array(
 						'status' => 400,
 						'field'  => 'bic',
@@ -166,16 +166,16 @@ final class Organization {
 	}
 
 	/**
-	 * Block-Bindings-Quelle: `{"source":"vereinswerk/organization","args":{"key":"email"}}`.
+	 * Block-Bindings-Quelle: `{"source":"wir-mittendrin/organization","args":{"key":"email"}}`.
 	 */
 	public static function register_binding_source(): void {
-		if ( ! function_exists( 'register_block_bindings_source' ) || null !== get_block_bindings_source( 'vereinswerk/organization' ) ) {
+		if ( ! function_exists( 'register_block_bindings_source' ) || null !== get_block_bindings_source( 'wir-mittendrin/organization' ) ) {
 			return;
 		}
 		register_block_bindings_source(
-			'vereinswerk/organization',
+			'wir-mittendrin/organization',
 			array(
-				'label'              => __( 'Organisation details', 'vereinswerk-kernel' ),
+				'label'              => __( 'Organisation details', 'wir-mittendrin-kernel' ),
 				'get_value_callback' => array( self::class, 'binding_value' ),
 			)
 		);
@@ -234,7 +234,7 @@ final class Organization {
 				return '' === $get( 'bic' ) ? null : esc_html( 'BIC ' . strtoupper( $get( 'bic' ) ) );
 			case 'privacy_link':
 				$url = get_privacy_policy_url();
-				return '' === $url ? null : sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Privacy policy', 'vereinswerk-kernel' ) );
+				return '' === $url ? null : sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Privacy policy', 'wir-mittendrin-kernel' ) );
 		}//end switch
 		$value = $get( $key );
 		return $html( esc_html( $value ) );
@@ -252,7 +252,7 @@ final class Organization {
 		if ( ! is_array( $bindings ) || ! isset( $bindings['content'] ) || ! is_array( $bindings['content'] ) ) {
 			return $content;
 		}
-		if ( 'vereinswerk/organization' !== ( $bindings['content']['source'] ?? '' ) ) {
+		if ( 'wir-mittendrin/organization' !== ( $bindings['content']['source'] ?? '' ) ) {
 			return $content;
 		}
 		$args = is_array( $bindings['content']['args'] ?? null ) ? $bindings['content']['args'] : array();

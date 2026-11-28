@@ -8,19 +8,19 @@ const { resetDesign } = require( './admin-helpers' );
 
 const switchTo = ( requestUtils, design ) =>
 	requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/switch',
+		path: '/wir-mittendrin/v1/designs/switch',
 		method: 'POST',
 		data: { design },
 	} );
 
 const customize = async ( requestUtils, color ) => {
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/draft',
+		path: '/wir-mittendrin/v1/designs/draft',
 		method: 'PATCH',
 		data: { changes: { 'styles.color.text': color } },
 	} );
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/draft/publish',
+		path: '/wir-mittendrin/v1/designs/draft/publish',
 		method: 'POST',
 	} );
 };
@@ -31,7 +31,7 @@ const snapshot = async ( requestUtils, pageId ) => {
 		params: { context: 'edit' },
 	} );
 	const organization = await requestUtils.rest( {
-		path: '/vereinswerk/v1/settings/organization',
+		path: '/wir-mittendrin/v1/settings/organization',
 	} );
 	const menus = await requestUtils.rest( {
 		path: '/wp/v2/navigation',
@@ -63,8 +63,8 @@ test.describe( 'Designwechsel-Rundreise (Plan §8.2)', () => {
 	} );
 
 	test.afterAll( async ( { requestUtils } ) => {
-		await requestUtils.activateTheme( 'vereinswerk' );
-		await requestUtils.activatePlugin( 'vereinswerk-core' );
+		await requestUtils.activateTheme( 'wir-mittendrin' );
+		await requestUtils.activatePlugin( 'wir-mittendrin-core' );
 		await resetDesign( requestUtils, 'gemeinschaft' );
 		await requestUtils.rest( {
 			path: `/wp/v2/pages/${ pageId }`,
@@ -100,7 +100,7 @@ test.describe( 'Designwechsel-Rundreise (Plan §8.2)', () => {
 		] ) {
 			await switchTo( requestUtils, design );
 			const state = await requestUtils.rest( {
-				path: '/vereinswerk/v1/designs',
+				path: '/wir-mittendrin/v1/designs',
 			} );
 			expect( state.active ).toBe( design );
 		}
@@ -117,7 +117,7 @@ test.describe( 'Designwechsel-Rundreise (Plan §8.2)', () => {
 		await customize( requestUtils, '#252525' );
 		const before = await snapshot( requestUtils, pageId );
 
-		await requestUtils.deactivatePlugin( 'vereinswerk-core' );
+		await requestUtils.deactivatePlugin( 'wir-mittendrin-core' );
 		const without = await requestUtils.request.get(
 			`/?page_id=${ pageId }`
 		);
@@ -126,9 +126,9 @@ test.describe( 'Designwechsel-Rundreise (Plan §8.2)', () => {
 		expect( body ).toContain( 'Inhalt bleibt' );
 		expect( body ).toContain( 'vw-design-lebensfreude' );
 
-		await requestUtils.activatePlugin( 'vereinswerk-core' );
+		await requestUtils.activatePlugin( 'wir-mittendrin-core' );
 		const state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
+			path: '/wir-mittendrin/v1/designs',
 		} );
 		expect( state.active ).toBe( 'lebensfreude' );
 		expect( await snapshot( requestUtils, pageId ) ).toEqual( before );
@@ -147,9 +147,9 @@ test.describe( 'Designwechsel-Rundreise (Plan §8.2)', () => {
 		const other = await requestUtils.request.get( `/?page_id=${ pageId }` );
 		expect( await other.text() ).toContain( 'Inhalt bleibt' );
 
-		await requestUtils.activateTheme( 'vereinswerk' );
+		await requestUtils.activateTheme( 'wir-mittendrin' );
 		const state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
+			path: '/wir-mittendrin/v1/designs',
 		} );
 		expect( state.active ).toBe( 'tradition' );
 		const html = await ( await requestUtils.request.get( '/' ) ).text();

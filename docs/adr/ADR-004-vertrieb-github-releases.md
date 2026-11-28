@@ -15,7 +15,7 @@
 ## Entscheidung
 
 - **Eigener Vertrieb:** ZIP-Pakete über GitHub Releases, eigener Update-Kanal.
-- Ein schlanker Vereinswerk-Verwaltungsbereich liegt deshalb im Theme, das Plugin ergänzt die Inhaltsmodule (Plan 0, ADR-001).
+- Ein schlanker Wir-mittendrin-Verwaltungsbereich liegt deshalb im Theme, das Plugin ergänzt die Inhaltsmodule (Plan 0, ADR-001).
 - Updates laufen über `Update URI` im Theme- und Plugin-Header und die Filter `update_themes_{hostname}` / `update_plugins_{hostname}`; die Umsetzung der Herkunftsprüfung regelt ADR-018.
 
 ## Betrachtete Alternativen

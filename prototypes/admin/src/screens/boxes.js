@@ -13,7 +13,7 @@ import {
 	PageHeader,
 	ResetToDefault,
 	WhereVisible,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { OVERRIDES } from '../data';
 import { useStore } from '../store';
 

@@ -24,7 +24,7 @@ export default function ConfirmDialog( {
 			<div className="vwa-confirm__body">{ children }</div>
 			<div className="vwa-confirm__actions">
 				<Button variant="tertiary" onClick={ onCancel }>
-					{ cancelLabel ?? __( 'Cancel', 'vereinswerk' ) }
+					{ cancelLabel ?? __( 'Cancel', 'wir-mittendrin' ) }
 				</Button>
 				<Button
 					variant="primary"

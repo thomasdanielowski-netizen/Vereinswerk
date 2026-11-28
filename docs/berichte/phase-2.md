@@ -41,10 +41,10 @@
 
 | Backlog-ID(s) | Ergebnis | Ablage |
 |---|---|---|
-| A44.07, A03.01, A03.38 | Theme-Grundgerüst: `theme.json` v3 mit allen semantischen Tokens (20 Farben, flüssige Schriftgrößen, Abstände 20–80, Schatten, Radien, Fokus), Templates (index, front-page, home, page, single, archive, search, 404), Kopf-/Fußbereich mit Landmarks, übersetzbare Textbausteine, Bildschirmgrafik | `themes/vereinswerk/` |
-| A44.08, A03.28 | Plugin-Grundgerüst: Bootstrap, Modul-Registry (8 abschaltbare Modul-Stubs), Einbindung in die Verwaltung, eigenes Menü bei fremdem Theme, Deinstallation ohne Datenlöschung | `plugins/vereinswerk-core/` |
+| A44.07, A03.01, A03.38 | Theme-Grundgerüst: `theme.json` v3 mit allen semantischen Tokens (20 Farben, flüssige Schriftgrößen, Abstände 20–80, Schatten, Radien, Fokus), Templates (index, front-page, home, page, single, archive, search, 404), Kopf-/Fußbereich mit Landmarks, übersetzbare Textbausteine, Bildschirmgrafik | `themes/wir-mittendrin/` |
+| A44.08, A03.28 | Plugin-Grundgerüst: Bootstrap, Modul-Registry (8 abschaltbare Modul-Stubs), Einbindung in die Verwaltung, eigenes Menü bei fremdem Theme, Deinstallation ohne Datenlöschung | `plugins/wir-mittendrin-core/` |
 | A41.02, A41.03, E05 | Gemeinsamer Kern: Versionsauswahl, Einstellungs-Registry (ein Ort pro Eigenschaft), Speicher mit Entwurfsebene, REST mit If-Match/409/428, Sicherungen vor dem Veröffentlichen | `packages/kernel-php/` |
-| A41.18 | Vereinsdaten (Name, Adresse, Kontakt, Bank) mit IBAN-Prüfziffer, BIC-Format, Bereinigung; Block-Bindings-Quelle `vereinswerk/organization` (im Fußbereich genutzt) | Kern `Organization` |
+| A41.18 | Vereinsdaten (Name, Adresse, Kontakt, Bank) mit IBAN-Prüfziffer, BIC-Format, Bereinigung; Block-Bindings-Quelle `wir-mittendrin/organization` (im Fußbereich genutzt) | Kern `Organization` |
 | A30.02–A30.07 | Datenschutz: keine externen Anfragen auf der Startseite (E2E), Emoji-Lader entfernt | Kern `Privacy\Defaults` |
 | A06.01 | Einsteiger-/Expertenmodus je Benutzer (Spike S3) | Kern `UserMode`, Editor-Menü |
 | E01, ADR-016 | Seitenaufbau-Panel (Spike S1) | `src/editor/page-structure.js` |
@@ -69,7 +69,7 @@ Bildschirmfotos der Prototypen (lokal, deutsche Oberfläche): [`phase-2/seitenau
 | ADR-002 | entschieden (28.11.2026): WordPress ≥ 7.1, PHP ≥ 8.3 |
 | ADR-005 | Designwechsel über Snapshots von `wp_global_styles` je Design + native Revisionen; Entwurf als Differenz mit Basis-Hash; Konflikt bei gleicher Eigenschaft, Zusammenführung bei unabhängigen Änderungen; Vorschau nur für diese Anfrage |
 | ADR-013 | Einsteigermodus schränkt nur Editor-Bedienelemente ein (theme.json-Settings im Admin-/REST-Kontext); Block-Supports bleiben, gespeicherte Werte bleiben wirksam |
-| ADR-016 | Variante A (Seitenleiste) + B (Direkteinstieg `?vw_panel=seitenaufbau`); Ausblenden in `metadata.vereinswerk.hidden`, serverseitig nicht ausgegeben |
+| ADR-016 | Variante A (Seitenleiste) + B (Direkteinstieg `?vw_panel=seitenaufbau`); Ausblenden in `metadata.wir-mittendrin.hidden`, serverseitig nicht ausgegeben |
 | ADR-018 | Eigene Prüfung in `upgrader_pre_download` entschieden; ohne eingebettete Schlüssel werden eigene Updates sicher abgelehnt |
 | ADR-019 | Nur Überschreibungen werden gespeichert; Panel zeigt und setzt zurück, Werte werden nur über die nativen Regler gesetzt |
 | ADR-022 | ETag/If-Match, 409 mit Name, Zeit und Änderungen der Gegenseite |
@@ -109,7 +109,7 @@ Bildschirmfotos der Prototypen (lokal, deutsche Oberfläche): [`phase-2/seitenau
   - PHPCS (Testdatei-Formatierung)
   - PHPUnit unter PHP 8.5 (`setAccessible()` veraltet)
   - E2E-Protokollprüfung: 13/13 E2E bestanden, aber eine PHP-Meldung **aus dem WordPress-Core** (Dashboard-RSS-Widget) ließ die Prüfung scheitern
-  - Alle drei behoben, die Protokollprüfung wertet jetzt nur Meldungen aus Vereinswerk-Code.
+  - Alle drei behoben, die Protokollprüfung wertet jetzt nur Meldungen aus Wir-mittendrin-Code.
 - **Lauf 46119010716** für `a75de9e` (Code-Stand identisch mit `0014f79` plus Doku): **alle 12 Jobs grün.** [Lauf ansehen](https://github.com/thomasdanielowski-netizen/Vereinswerk/actions/runs/46119010716)
   - Projektprüfungen: Kern-Synchronität, Voraussetzungen, theme.json-Schema, Backlog, reproduzierbarer ZIP-Build
   - PHP 8.3, 8.4, 8.5 und 8.6 (Vorschau): Syntax; PHPCS und PHPStan unter 8.3

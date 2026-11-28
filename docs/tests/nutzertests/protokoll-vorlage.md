@@ -9,7 +9,7 @@
 | Vorkenntnisse (WordPress, Webseiten) | keine / wenig / einige |
 | Alter (Spanne) | unter 30 / 30–49 / 50–69 / 70+ |
 | Einwilligung unterschrieben | ja / nein · Aufnahme: ja / nein |
-| Vereinswerk-Version | 0.4.0 |
+| Wir-mittendrin-Version | 0.4.0 |
 
 ## Aufgaben
 

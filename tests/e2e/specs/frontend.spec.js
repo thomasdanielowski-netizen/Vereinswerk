@@ -66,8 +66,8 @@ test.describe( 'Frontend', () => {
 
 test.describe( 'Theme- und Plugin-Wechsel ohne Datenverlust', () => {
 	test.afterEach( async ( { requestUtils } ) => {
-		await requestUtils.activateTheme( 'vereinswerk' );
-		await requestUtils.activatePlugin( 'vereinswerk-core' );
+		await requestUtils.activateTheme( 'wir-mittendrin' );
+		await requestUtils.activatePlugin( 'wir-mittendrin-core' );
 		await requestUtils.deleteAllPages();
 	} );
 
@@ -83,38 +83,41 @@ test.describe( 'Theme- und Plugin-Wechsel ohne Datenverlust', () => {
 			'publish'
 		);
 		const before = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 
 		// Plugin deaktivieren: Theme läuft weiter, Verwaltung bleibt erreichbar.
-		await requestUtils.deactivatePlugin( 'vereinswerk-core' );
+		await requestUtils.deactivatePlugin( 'wir-mittendrin-core' );
 		const withoutPlugin = await inspect( page, created.link );
 		expect( withoutPlugin.response.status() ).toBe( 200 );
 		expect( withoutPlugin.errors ).toEqual( [] );
 		await expect( page.getByText( 'Text Bleibt' ) ).toBeVisible();
-		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk' );
+		await admin.visitAdminPage( 'admin.php', 'page=wir-mittendrin' );
 		await expect(
-			page.getByRole( 'navigation', { name: 'Vereinswerk', exact: true } )
+			page.getByRole( 'navigation', {
+				name: 'Wir-mittendrin',
+				exact: true,
+			} )
 		).toBeVisible();
-		await requestUtils.activatePlugin( 'vereinswerk-core' );
+		await requestUtils.activatePlugin( 'wir-mittendrin-core' );
 
 		// Fremdes Theme: Inhalte sichtbar; Plugin zeigt sein eigenes, schlankes Menü (keine Dopplung).
 		await requestUtils.activateTheme( 'twentytwentyfive' );
 		const foreign = await inspect( page, created.link );
 		expect( foreign.response.status() ).toBe( 200 );
 		await expect( page.getByText( 'Text Bleibt' ) ).toBeVisible();
-		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk-core' );
+		await admin.visitAdminPage( 'admin.php', 'page=wir-mittendrin-core' );
 		await expect(
-			page.getByRole( 'heading', { name: 'Vereinswerk Core' } )
+			page.getByRole( 'heading', { name: 'Wir-mittendrin Core' } )
 		).toBeVisible();
 		await expect(
-			page.locator( '#adminmenu a[href="admin.php?page=vereinswerk"]' )
+			page.locator( '#adminmenu a[href="admin.php?page=wir-mittendrin"]' )
 		).toHaveCount( 0 );
 
 		// Zurück: Vereinsdaten unverändert.
-		await requestUtils.activateTheme( 'vereinswerk' );
+		await requestUtils.activateTheme( 'wir-mittendrin' );
 		const after = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( after.published ).toEqual( before.published );
 		const page2 = await requestUtils.rest( {

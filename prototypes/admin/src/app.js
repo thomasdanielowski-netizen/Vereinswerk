@@ -1,5 +1,5 @@
 /**
- * App-Hülle der Vereinswerk-Verwaltung (Entwurf Phase 4a, Q4).
+ * App-Hülle der Wir-mittendrin-Verwaltung (Entwurf Phase 4a, Q4).
  */
 import { Button, SearchControl } from '@wordpress/components';
 import { useMemo, useState } from '@wordpress/element';
@@ -8,7 +8,7 @@ import {
 	Notices,
 	SegmentedControl,
 	searchSettings,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { DESIGNS, ORG, SEARCH_INDEX } from './data';
 import { go, useRoute, useStore } from './store';
 import Cockpit from './screens/cockpit';
@@ -169,7 +169,7 @@ function AppHeader() {
 			<a className="vw-header__brand" href="#/">
 				<img src={ ORG.logo } alt="" width="36" height="36" />
 				<span>
-					<span className="vw-header__product">Vereinswerk</span>
+					<span className="vw-header__product">Wir-mittendrin</span>
 					<span className="vw-header__org">{ ORG.short }</span>
 				</span>
 			</a>
@@ -252,7 +252,7 @@ function SideNav( { route } ) {
 	const isCurrent = ( path ) => route === path;
 	const inSection = ( path ) => path !== '/' && route.startsWith( path );
 	return (
-		<nav className="vw-nav" aria-label="Vereinswerk">
+		<nav className="vw-nav" aria-label="Wir-mittendrin">
 			<ul>
 				{ NAV.filter( ( item ) => item.roles.includes( role ) ).map(
 					( item ) => (

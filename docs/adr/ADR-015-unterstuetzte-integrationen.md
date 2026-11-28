@@ -20,10 +20,10 @@
 | **grundsätzlich möglich** | WPML, Borlabs Cookie (kostenpflichtig, nicht in CI), GiveWP, The Events Calendar (als Alternative), WooCommerce (nur Basis-Styling, nach 1.0) |
 
 Ergänzende Festlegungen aus dem Plan:
-- Consent-Plugins: Wird eines der unterstützten Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie), delegiert Vereinswerk die Einbettungs-Einwilligung an dieses; **kein eigenes Cookie-Banner** (Plan 14).
+- Consent-Plugins: Wird eines der unterstützten Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie), delegiert Wir-mittendrin die Einbettungs-Einwilligung an dieses; **kein eigenes Cookie-Banner** (Plan 14).
 - Backups: kein eigenes Backup-System; Dokumentation von UpdraftPlus, BackWPup und hosterseitigen Backups (Plan 18, 18.1).
 - Weiterleitungen: Empfehlung „Redirection“ oder Serverregel (Plan 19).
-- Erweiterungspunkte für Spenden, Mitgliedschaft und Veranstaltungsanmeldung über Filter (`vereinswerk_donation_providers`, `vereinswerk_membership_providers`, `vereinswerk_event_registration_providers`).
+- Erweiterungspunkte für Spenden, Mitgliedschaft und Veranstaltungsanmeldung über Filter (`wir_mittendrin_donation_providers`, `wir_mittendrin_membership_providers`, `wir_mittendrin_event_registration_providers`).
 
 ## Betrachtete Alternativen
 

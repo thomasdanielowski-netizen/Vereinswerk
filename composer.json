@@ -1,6 +1,6 @@
 {
-	"name": "vereinswerk/monorepo",
-	"description": "Vereinswerk \u2013 Entwicklungswerkzeuge (PHP). Theme und Plugin haben keine Composer-Laufzeitabh\u00e4ngigkeiten.",
+	"name": "wir-mittendrin/monorepo",
+	"description": "Wir-mittendrin \u2013 Entwicklungswerkzeuge (PHP). Theme und Plugin haben keine Composer-Laufzeitabh\u00e4ngigkeiten.",
 	"type": "project",
 	"license": "GPL-2.0-or-later",
 	"require": {

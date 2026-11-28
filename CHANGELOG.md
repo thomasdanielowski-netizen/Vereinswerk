@@ -6,6 +6,15 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.1] – 28.11.2026 (Umbenennung; Funktionsumfang wie 0.4.0; nicht für den Produktivbetrieb)
+
+### Changed
+- Produktname „Wir-mittendrin“ statt „Vereinswerk“ (der alte Name war nicht frei): Theme `wir-mittendrin`, Begleitplugin `wir-mittendrin-core` („Wir-mittendrin Core“), Text-Domains, PHP-Namensraum `WirMittendrin\`, Konstanten `WIR_MITTENDRIN_*`, Optionen, Metafelder, Hooks und REST-Namensraum `wir-mittendrin/v1` (ADR-030)
+- Testinstallationen mit 0.4.0 bitte entfernen und mit 0.4.1 neu aufsetzen; Einstellungen unter den alten Namen werden nicht übernommen
+
+### Added
+- Header `Update URI` in Theme und Plugin: WordPress fragt für diese Pakete nicht bei wordpress.org nach Updates (Schutz vor gleichnamigen fremden Paketen)
+
 ## [0.4.0] – 28.11.2026 (Entwicklungsstand Phase 4b-2, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added
@@ -15,9 +24,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Seitenaufbau: Einfügen unter dem gewählten Abschnitt, „Als Vorlage speichern“, „Eine frühere Version wiederherstellen“, Layoutschutz im Einsteigermodus (ohne Datenänderung)
 - Hinweise vor dem Veröffentlichen (Bildbeschreibungen, Platzhalterbilder, Überschriften, Links ohne Ziel, PDF, Kontrast, lange Absätze) und Bildhinweise am Bild-Block – blockieren nie
 - Vererbung: „Elemente mit diesem Stil: N (auf M Seiten)“ im Editor; der Link aus „Boxen“ wählt das Element aus
-- Webseite gestalten › Startseite und › Seitenlayouts; Hinweis im Website-Editor bei offenem Vereinswerk-Entwurf (Q1.05)
+- Webseite gestalten › Startseite und › Seitenlayouts; Hinweis im Website-Editor bei offenem Wir-mittendrin-Entwurf (Q1.05)
 - Nutzertest-Runde 1 vorbereitet: Leitfaden, Protokollbogen, Referenzpfade für 14 Szenarien (E2E-geprüft), Startzustands-Werkzeug im Hilfs-Plugin
-- REST: `/setup`, `/setup/restart`, `/setup/finish`, `/quickstart/*`, `/library`; Filter `vereinswerk_pattern_library`; Aktion `vereinswerk_setup_finished`
+- REST: `/setup`, `/setup/restart`, `/setup/finish`, `/quickstart/*`, `/library`; Filter `wir_mittendrin_pattern_library`; Aktion `wir_mittendrin_setup_finished`
 
 ### Fixed
 - Layoutschutz wirkte nach einmaligem Umschalten auch im Expertenmodus weiter
@@ -32,13 +41,13 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 ## [0.3.0] – 28.11.2026 (Entwicklungsstand Phase 4b-1, freigegeben am 28.11.2026; nicht für den Produktivbetrieb)
 
 ### Added
-- Verwaltung „Vereinswerk“ in wp-admin nach den freigegebenen Entwürfen (ADR-027): App-Hülle mit Kopfzeile (Logo, Design-Status, Suche mit Synonymen, Einsteiger/Experte, Vorschau, „Alles veröffentlichen“ mit Zusammenfassung), Navigation nach Rechten, Hinweisbereich für WordPress und andere Plugins, Warnung bei ungespeicherten Änderungen
+- Verwaltung „Wir-mittendrin“ in wp-admin nach den freigegebenen Entwürfen (ADR-027): App-Hülle mit Kopfzeile (Logo, Design-Status, Suche mit Synonymen, Einsteiger/Experte, Vorschau, „Alles veröffentlichen“ mit Zusammenfassung), Navigation nach Rechten, Hinweisbereich für WordPress und andere Plugins, Warnung bei ungespeicherten Änderungen
 - Übersicht mit echten Daten: Zähler, letzte Inhalte, Entwürfe, Einrichtungsstand, „Fehlt noch“ (Impressum, Datenschutz, Logo, Kontakt, Bilder ohne Beschreibung, Kontrast, PHP, Maildienst, Suchmaschinen), Schnellaktionen; Hinweise und Bereiche persönlich ausblendbar
 - Designs: echte Vorschau (Computer/Tablet/Smartphone), Wechsel mit Übersicht und Rückgängig, Option mit Kontrastwarnung, Zurücksetzen mit automatischer Sicherung
 - Farben und Schriften: Farbsets und Schriftpaare (Einsteiger), Einzelfarben mit Kontrastampel (Experte), Entwurf mit Autospeichern, Konfliktauflösung mit dem Website-Editor, Gestaltungsversionen
 - Kopfbereich (Logo, Logo-Größe, kompaktes Logo, Aufbau, Button, Fixierung), Fußbereich (Aufbau, „Nach oben“), vereinfachter Menü-Editor, Boxen und Abschnitte mit Vererbungsanzeige
 - Webseite verwalten: Vereinsdaten, Module, Modus-Vorgaben je Rolle, Werkzeuge (Sicherungen von Designs und Einstellungen); Hilfe mit Anleitungen
-- Rechte-Matrix (`vereinswerk_capability_map`), weiche Sperre über Heartbeat, REST-Routen `/cockpit`, `/drafts`, `/usage`, `/designs/{slug}/summary`, `/designs/versions`, `/designs/backups`, `/settings/{bereich}/backups|restore`
+- Rechte-Matrix (`wir_mittendrin_capability_map`), weiche Sperre über Heartbeat, REST-Routen `/cockpit`, `/drafts`, `/usage`, `/designs/{slug}/summary`, `/designs/versions`, `/designs/backups`, `/settings/{bereich}/backups|restore`
 - Farbsets in den Design-Manifesten mit Kontrastprüfung in der CI; übersetzbare Manifest-Texte
 - Vollständige deutsche Übersetzung der Verwaltung (Du-Form); Bedienbausteine übersetzbar
 - Testinstallation: Anleitung und Hilfs-Plugin mit Beispielinhalten (`docs/testinstallation/`)
@@ -71,8 +80,8 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 ## [0.1.0] – 28.11.2026 (Entwicklungsstand Phase 2, nicht für den Produktivbetrieb)
 
 ### Added
-- Theme `vereinswerk` 0.1.0: theme.json v3 mit semantischen Design-Tokens, Grund-Templates, Kopf-/Fußbereich, Verwaltungsbereich „Vereinswerk“ (Übersicht, Inhalte pflegen, Webseite gestalten, Webseite verwalten, Hilfe), Design-Manager (Wechsel mit Snapshots, Entwurf, Vorschau), Editor-Prototypen Seitenaufbau, Einsteigermodus und Vererbungsanzeige
-- Plugin `vereinswerk-core` 0.1.0: Modul-Registry (Stubs), Einbindung in die Verwaltung, eigenes Menü bei fremdem Theme
+- Theme `wir-mittendrin` 0.1.0: theme.json v3 mit semantischen Design-Tokens, Grund-Templates, Kopf-/Fußbereich, Verwaltungsbereich „Wir-mittendrin“ (Übersicht, Inhalte pflegen, Webseite gestalten, Webseite verwalten, Hilfe), Design-Manager (Wechsel mit Snapshots, Entwurf, Vorschau), Editor-Prototypen Seitenaufbau, Einsteigermodus und Vererbungsanzeige
+- Plugin `wir-mittendrin-core` 0.1.0: Modul-Registry (Stubs), Einbindung in die Verwaltung, eigenes Menü bei fremdem Theme
 - Gemeinsamer Kern: Einstellungs-Registry mit Entwurfsebene und optimistischem Sperren, Vereinsdaten mit IBAN-Prüfung und Block-Bindings, ausgeblendete Abschnitte, Update-Signaturprüfung (Ed25519), Datenschutz-Standards
 - Deutsche Übersetzung (Du-Form) für alle Texte
 - Entwicklungswerkzeuge: lokale WordPress-Umgebung (SQLite), PHPUnit (43), Vitest (11), Playwright-E2E (13) mit axe, reproduzierbarer ZIP-Build, Paketprüfung mit Theme Check/Plugin Check, CI (GitHub Actions)

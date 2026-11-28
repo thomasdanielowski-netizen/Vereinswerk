@@ -24,28 +24,28 @@ const PLUGIN_V = REQ.packages.plugin.version;
 
 /** Datei => Liste [regulärer Ausdruck, erwarteter Wert, Beschreibung]. */
 const checks = {
-	'themes/vereinswerk/style.css': [
+	'themes/wir-mittendrin/style.css': [
 		[ /^(Requires at least:\s*)(.+)$/m, WP ],
 		[ /^(Tested up to:\s*)(.+)$/m, TESTED ],
 		[ /^(Requires PHP:\s*)(.+)$/m, PHP ],
 		[ /^(Version:\s*)(.+)$/m, THEME_V ],
 	],
-	'themes/vereinswerk/readme.txt': [
+	'themes/wir-mittendrin/readme.txt': [
 		[ /^(Requires at least:\s*)(.+)$/m, WP ],
 		[ /^(Tested up to:\s*)(.+)$/m, TESTED ],
 		[ /^(Requires PHP:\s*)(.+)$/m, PHP ],
 		[ /^(Stable tag:\s*)(.+)$/m, THEME_V ],
 	],
-	'themes/vereinswerk/functions.php': [
-		[ /(define\( 'VEREINSWERK_THEME_VERSION', ')([^']+)/, THEME_V ],
+	'themes/wir-mittendrin/functions.php': [
+		[ /(define\( 'WIR_MITTENDRIN_THEME_VERSION', ')([^']+)/, THEME_V ],
 	],
-	'plugins/vereinswerk-core/vereinswerk-core.php': [
+	'plugins/wir-mittendrin-core/wir-mittendrin-core.php': [
 		[ /^( \* Requires at least:\s*)(.+)$/m, WP ],
 		[ /^( \* Requires PHP:\s*)(.+)$/m, PHP ],
 		[ /^( \* Version:\s*)(.+)$/m, PLUGIN_V ],
-		[ /(define\( 'VEREINSWERK_CORE_VERSION', ')([^']+)/, PLUGIN_V ],
+		[ /(define\( 'WIR_MITTENDRIN_CORE_VERSION', ')([^']+)/, PLUGIN_V ],
 	],
-	'plugins/vereinswerk-core/readme.txt': [
+	'plugins/wir-mittendrin-core/readme.txt': [
 		[ /^(Requires at least:\s*)(.+)$/m, WP ],
 		[ /^(Tested up to:\s*)(.+)$/m, TESTED ],
 		[ /^(Requires PHP:\s*)(.+)$/m, PHP ],
@@ -55,10 +55,10 @@ const checks = {
 		[ /(MIN_WP\s*=\s*')([^']+)/, WP ],
 		[ /(MIN_PHP\s*=\s*')([^']+)/, PHP ],
 	],
-	'themes/vereinswerk/package.json': [
+	'themes/wir-mittendrin/package.json': [
 		[ /("version":\s*")([^"]+)/, THEME_V ],
 	],
-	'plugins/vereinswerk-core/package.json': [
+	'plugins/wir-mittendrin-core/package.json': [
 		[ /("version":\s*")([^"]+)/, PLUGIN_V ],
 	],
 	'composer.json': [ [ /("php":\s*">=)([^"]+)/, PHP ] ],

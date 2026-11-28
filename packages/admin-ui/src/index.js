@@ -1,5 +1,5 @@
 /**
- * Paket „@vereinswerk/admin-ui“: Bedienbausteine der Vereinswerk-Verwaltung (ADR-026).
+ * Paket „@wir-mittendrin/admin-ui“: Bedienbausteine der Wir-mittendrin-Verwaltung (ADR-026).
  */
 export { default as ActionBar } from './components/action-bar';
 export { default as DraftBanner } from './components/draft-banner';

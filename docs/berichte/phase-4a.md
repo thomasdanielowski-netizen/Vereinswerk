@@ -24,7 +24,7 @@
   - Webseite gestalten: Designs, Farben und Schriften, Kopfbereich, Boxen und Abschnitte (mit Vererbungsanzeige), Navigation
   - Editor (nachgebildet): Seitenaufbau, Vorlagenbibliothek, Slideshow
   - Inhalte pflegen, Webseite verwalten, Hilfe
-- **Gebaut mit `@wordpress/components`** und dem neuen Paket **`@vereinswerk/admin-ui`** (16 Bedienbausteine, Admin-Tokens). Diese Bausteine verwendet 4b weiter.
+- **Gebaut mit `@wordpress/components`** und dem neuen Paket **`@wir-mittendrin/admin-ui`** (16 Bedienbausteine, Admin-Tokens). Diese Bausteine verwendet 4b weiter.
 - **Einheitliche Aktionslogik:** Entwurf → Vorschau → Veröffentlichen. Verwerfen ist ein Textlink, Löschen und Zurücksetzen stehen räumlich getrennt. Jede Änderung lässt sich rückgängig machen.
 - **Prüfung:**
   - 119 automatisierte Prüfungen grün: axe, Überlauf und Konsolenfehler in 112 Kombinationen sowie 7 Tastaturabläufe.
@@ -122,7 +122,7 @@ Alle 56 Aufnahmen liegen in `docs/berichte/phase-4a/`: 14 Bildschirme × Einstei
 
 | Entscheidung | Begründung | Beleg |
 |---|---|---|
-| **ADR-026 (neu, vorgeschlagen):** eigenes Paket `@vereinswerk/admin-ui` mit Admin-Tokens `--vwa-*` | ein Bausteinsatz für Theme-Verwaltung, Editor-Panels und Plugin-Bereiche; einheitliche Aktionslogik | `docs/adr/ADR-026-admin-designsystem-bausteine.md` |
+| **ADR-026 (neu, vorgeschlagen):** eigenes Paket `@wir-mittendrin/admin-ui` mit Admin-Tokens `--vwa-*` | ein Bausteinsatz für Theme-Verwaltung, Editor-Panels und Plugin-Bereiche; einheitliche Aktionslogik | `docs/adr/ADR-026-admin-designsystem-bausteine.md` |
 | Nur stabile Komponenten aus `@wordpress/components` | Experimentelle Komponenten können sich mit jedem Core-Update ändern; eigene schlanke Bausteine nur dort, wo nur Experimentelles existiert | ADR-026 Nr. 3 |
 | Eigener Meldungsbaustein `Notices` | Die Snackbar aus `@wordpress/components` 45 verstößt gegen axe-Regeln (siehe Abschnitt 5) | ADR-026 Nr. 4 |
 | Statischer Entwurf mit gebündelten WordPress-Paketen | läuft ohne WordPress, im Repository und als Artifact; in 4b ersetzen echte Daten die Beispieldaten | `tools/ux/build.mjs` |
@@ -254,7 +254,7 @@ Backlog-Übersicht: 1279 offen · 69 in Arbeit · 3 umgesetzt · 211 abgenommen 
 
 | Commit | Inhalt |
 |---|---|
-| `c789677` | Abschluss Phase 3 dokumentiert (Freigabe 5, A16, Designwechsel nur über Vereinswerk) |
+| `c789677` | Abschluss Phase 3 dokumentiert (Freigabe 5, A16, Designwechsel nur über Wir-mittendrin) |
 | `e587389` | Bedienbausteine `packages/admin-ui` und klickbarer Verwaltungsentwurf |
 | `a046a16` | Prüfung der Entwürfe (axe, Überlauf, Tastaturabläufe), barrierefreie Meldungen, CI-Job „ux“ |
 | `207bd83` | Formatierung Build-Skript |

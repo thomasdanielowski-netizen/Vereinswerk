@@ -1,0 +1,8 @@
+{
+	"name": "@wir-mittendrin/core",
+	"version": "0.4.1",
+	"private": true,
+	"description": "Wir-mittendrin Core \u2013 Begleitplugin",
+	"license": "GPL-2.0-or-later",
+	"scripts": {}
+}

@@ -26,13 +26,13 @@ export function ContrastLight( {
 				{ against
 					? sprintf(
 							/* translators: 1: background name, 2: contrast ratio, e.g. "4,5 : 1". */
-							__( 'on %1$s · contrast %2$s', 'vereinswerk' ),
+							__( 'on %1$s · contrast %2$s', 'wir-mittendrin' ),
 							against,
 							rating.ratio
 						)
 					: sprintf(
 							/* translators: %s: contrast ratio, e.g. "4,5 : 1". */
-							__( '· contrast %s', 'vereinswerk' ),
+							__( '· contrast %s', 'wir-mittendrin' ),
 							rating.ratio
 						) }
 			</span>
@@ -74,7 +74,7 @@ export default function ColorField( {
 						/>
 						<span>{ value.toUpperCase() }</span>
 						<span className="vwa-color-field__change">
-							{ __( 'Change', 'vereinswerk' ) }
+							{ __( 'Change', 'wir-mittendrin' ) }
 						</span>
 					</Button>
 				) }

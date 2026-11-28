@@ -1,11 +1,11 @@
 {
-	"name": "@vereinswerk/admin-prototype",
+	"name": "@wir-mittendrin/admin-prototype",
 	"version": "0.3.0-dev",
 	"private": true,
-	"description": "Klickbarer Entwurf der Vereinswerk-Verwaltung (Phase 4a); Build: npm run build:ux im Wurzelverzeichnis.",
+	"description": "Klickbarer Entwurf der Wir-mittendrin-Verwaltung (Phase 4a); Build: npm run build:ux im Wurzelverzeichnis.",
 	"license": "GPL-2.0-or-later",
 	"dependencies": {
-		"@vereinswerk/admin-ui": "*",
+		"@wir-mittendrin/admin-ui": "*",
 		"@wordpress/components": "45.0.0",
 		"@wordpress/element": "10.2.0",
 		"@wordpress/icons": "21.0.0",

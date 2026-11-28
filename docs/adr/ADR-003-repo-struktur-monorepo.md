@@ -19,8 +19,8 @@
 Ein Monorepo mit npm-Workspaces und Composer, Struktur gemäß Plan Abschnitt 5 (gekürzt):
 
 ```
-themes/vereinswerk/        Theme
-plugins/vereinswerk-core/  Plugin
+themes/wir-mittendrin/        Theme
+plugins/wir-mittendrin-core/  Plugin
 packages/                  interne npm-Workspaces: admin-ui, tokens, contrast, icons
 docs/                      Plan, Projekt, Berichte, Designs, UX, ADRs, Analyse, Migration, Tests, Handbücher
 tests/                     php/ (PHPUnit), e2e/ (Playwright), visual/, a11y/, perf/
@@ -31,7 +31,7 @@ tools/                     build-zip, Kontrast-Validator, Pattern-Lint, i18n
 
 Wurzel: `package.json` (npm workspaces), `composer.json`, `.wp-env.json`, `phpcs.xml.dist`, `phpstan.neon`, `README.md`, `CHANGELOG.md`, `LICENSE`, `CONTRIBUTING.md`, `SECURITY.md`.
 
-Build mit `@wordpress/scripts`; `npm run build:zip` erzeugt `vereinswerk-x.y.z.zip` und `vereinswerk-core-x.y.z.zip` ohne Entwicklungsdateien.
+Build mit `@wordpress/scripts`; `npm run build:zip` erzeugt `wir-mittendrin-x.y.z.zip` und `wir-mittendrin-core-x.y.z.zip` ohne Entwicklungsdateien.
 
 ## Betrachtete Alternativen
 

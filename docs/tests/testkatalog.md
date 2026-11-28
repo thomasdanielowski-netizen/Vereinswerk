@@ -1,4 +1,4 @@
-# Testkatalog Vereinswerk
+# Testkatalog Wir-mittendrin
 
 Stand: 28.11.2026 · Projektphase: 4b-2 (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“, „Ergebnisse Phase 4a“ und „Ergebnisse Phase 4b“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
@@ -69,11 +69,11 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-LICENSE-REGISTER | Jede Abhängigkeit, Schrift, Icon- und Mediendatei ist in docs/projekt/lizenzen.md mit Lizenz eingetragen | automatisiert | CI-Skript (composer/npm licenses, Dateiscan) | 3 | geplant | A04.87, A17.25, A32.15, A37.18, A45.12, A46.33, E10.08 |
 | T-UNIT-CONTRAST | Kontrastberechnung korrekt; alle Token-Kontrastpaare jedes Designs ≥ WCAG AA | automatisiert | Jest (@wordpress/scripts) + Kontrast-Validator (packages/contrast) | 3 | geplant | A04.03, A04.30–A04.35, A04.45, A04.52, A17.16, A29.10, A43.02, A44.19 |
 | T-UNIT-TOKENS | Alle Style Variations definieren denselben semantischen Token-Satz mit gültigen Werten | automatisiert | PHPUnit/JSON-Prüfskript | 3 | geplant | A04.30–A04.34, A04.92, A17.02–A17.14, A44.09 |
-| T-UNIT-DESIGN-MANIFEST | design.json gegen Schema gültig; Testdesign per Filter vereinswerk_designs registrierbar | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 3 | geplant | A41.08, A41.16 |
+| T-UNIT-DESIGN-MANIFEST | design.json gegen Schema gültig; Testdesign per Filter wir_mittendrin_designs registrierbar | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 3 | geplant | A41.08, A41.16 |
 | T-UNIT-DESIGN-SNAPSHOT | Design-Manager: Snapshot und Wiederherstellung von Global Styles, Template Parts und Designeinstellungen | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A04.95–A04.96, A43.03, E09.02–E09.04, E09.06–E09.08 |
 | T-UNIT-DESIGN-RESET | Design-Reset löscht nur Snapshot/Global-Styles-Anpassungen dieses Designs und legt Backup an | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A04.99 |
 | T-UNIT-MODE | Moduswechsel Einsteiger/Experte ändert keine gespeicherten Werte; Standard ist Einsteiger | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A06.01–A06.02, A06.22 |
-| T-UNIT-ORG | Organisationskern vereinswerk_organization: versionsgeführte Registrierung, neuere Version gewinnt, Block-Bindings-Quelle | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.18 |
+| T-UNIT-ORG | Organisationskern wir_mittendrin_organization: versionsgeführte Registrierung, neuere Version gewinnt, Block-Bindings-Quelle | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.18 |
 | T-UNIT-CPT-PROJECT | vw_project: Registrierung, Meta-Schema, Sanitizing, Capabilities, feste Statusbegriffe | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A03.30, A18.01–A18.22, A43.03 |
 | T-UNIT-CPT-EVENT | vw_event: Registrierung, Meta-Schema, Termin-Tabelle (dbDelta, Indizes) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A03.31, A20.01–A20.18 |
 | T-UNIT-EVENT-RECURRENCE | Wiederholungsregeln inkl. Ausnahmen, Ablösung und Sommerzeit-Grenzfällen | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A20.18, A20.28–A20.29 |
@@ -89,9 +89,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-CRYPTO-KEYRING | Umschlagverschlüsselung: Ver-/Entschlüsselung, KEK-/DEK-Rotation, Wiederherstellungsschlüssel, Prüfwert, Salt-Änderung | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A25.33, E07.02–E07.06 |
 | T-UNIT-MAIL-HEADER | Schutz vor Header-Injection bei Bestätigungs- und Benachrichtigungs-E-Mails | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A25.29 |
 | T-UNIT-IMPORT-VALIDATION | Importdateien gegen versioniertes Schema; ungültige/fremde Formate abgelehnt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.03, A36.05, A36.07, A36.10 |
-| T-UNIT-EXPORT-FORMAT | Exportformate vereinswerk-settings/-design/-patterns v1 mit schema_version, generator, Prüfsumme | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.02–A36.07 |
+| T-UNIT-EXPORT-FORMAT | Exportformate wir-mittendrin-settings/-design/-patterns v1 mit schema_version, generator, Prüfsumme | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.02–A36.07 |
 | T-UNIT-BACKUP-SETTINGS | Automatisches Einstellungs-Backup vor Import/Veröffentlichen; Aufbewahrung der letzten 10 | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A35.08, A36.09 |
-| T-UNIT-DEMO-FINGERPRINT | Demo-Import speichert _vereinswerk_demo und Fingerabdruck je Objekt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A37.21, Q2.01 |
+| T-UNIT-DEMO-FINGERPRINT | Demo-Import speichert _wir_mittendrin_demo und Fingerabdruck je Objekt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A37.21, Q2.01 |
 | T-UNIT-DEMO-USAGE | Verwendungsprüfung erkennt Nutzung von Demo-Objekten außerhalb der Demo (Blöcke, Bilder, Menüs, Parts, Optionen, Meta) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | Q2.02–Q2.03 |
 | T-UNIT-MIGRATION-SCHEMA | Datenmigrationen idempotent, schrittweise, fortsetzbar; Backup und Rollback je Schritt; Fixtures je Schema-Version | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.03, A41.05, E07.05, E08.07, E08.12 |
 | T-UNIT-UPDATE-SIGNATURE | Ed25519-Signatur von Manifest und Paket sowie SHA-256 werden geprüft; ungültig = Abbruch | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | E08.01–E08.02 |
@@ -102,7 +102,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-SCHEMA-JSONLD | JSON-LD für Organisation, Beitrag, Veranstaltung, Breadcrumbs valide | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Schema-Validator | 6 | geplant | A31.10, A31.14 |
 | T-UNIT-CAPABILITIES | Capability-Matrix: keine neuen Rollen, eigene Caps je Inhaltstyp korrekt vergeben | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A03.12, A34.03 |
 | T-UNIT-ESCAPING | Ausgaben aller Blöcke/Templates kontextbezogen escaped (Payload-Fixtures) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 5 | geplant | A33.04 |
-| T-UNIT-USAGE-INDEX | Verwendungsindex _vereinswerk_usage zählt Komponenten/Stile korrekt bei save_post | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | E04.15 |
+| T-UNIT-USAGE-INDEX | Verwendungsindex _wir_mittendrin_usage zählt Komponenten/Stile korrekt bei save_post | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | E04.15 |
 | T-UNIT-INHERITANCE | Vererbung: nur Überschreibungen gespeichert; CSS-Variablen mit globalem Fallback | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Jest (@wordpress/scripts) | 4b | geplant | E04.01–E04.02 |
 | T-UNIT-HELP-INDEX | Jede registrierte Einstellung hat Label, Hilfetext und help_anchor; Hilfe-Index baut fehlerfrei | automatisiert | PHPUnit + Build-Prüfskript | 4b | geplant | A05.33, A05.50, A06.06, A39.02–A39.06, A46.06, E05.03 |
 | T-UNIT-SEARCH-SETTINGS | Einstellungssuche findet Labels, Hilfetexte und Synonyme (z. B. „Logo größer“) | automatisiert | Jest (@wordpress/scripts) | 4b | geplant | A05.46 |
@@ -135,7 +135,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-DESIGN-SUMMARY | Übersicht „Bleibt gleich / Ändert sich / wird wiederhergestellt“ vor Aktivierung korrekt | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.97 |
 | T-E2E-DESIGN-RESET | Design zurücksetzen nach Sicherheitsabfrage; Inhalte unverändert, Backup unter Werkzeuge | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.99 |
 | T-E2E-DESIGN-CUSTOM-PARTS | Im Site Editor angepasste Header/Footer bleiben pro Design erhalten und werden wiederhergestellt | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | E09.05 |
-| T-E2E-DRAFT-CONFLICT | Q1: Änderung im Site Editor während eines Vereinswerk-Entwurfs wird nicht überschrieben; Zusammenführung angeboten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | Q1.01–Q1.03, Q1.05 |
+| T-E2E-DRAFT-CONFLICT | Q1: Änderung im Site Editor während eines Wir-mittendrin-Entwurfs wird nicht überschrieben; Zusammenführung angeboten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | Q1.01–Q1.03, Q1.05 |
 | T-E2E-DRAFT-PUBLISH | Entwurfsebene: Autosave nach 2 s, Statusband, Veröffentlichen nur auf Klick, Revision/Backup entsteht | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A35.11, E05.05, E05.10 |
 | T-E2E-CONCURRENCY | Q3: Zwei Browser-Kontexte bearbeiten dieselben Einstellungen/Inhalte; 409-Meldung, weiche Sperre, kein stilles Überschreiben | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) (2 Kontexte) | 4b | geplant | A33.12, A34.01, Q3.01, Q3.03–Q3.06 |
 | T-E2E-ADMIN-NAV | Admin-Shell: drei Aufgabenbereiche, alle Unterseiten erreichbar, keine Dubletten, Plugin-Bereiche integriert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.01–A05.29, A30.17, A44.21, E02.01–E02.26, E02.28, Q4.05 |
@@ -272,7 +272,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 |---|---|---|---|---|---|---|
 | T-SEC-STATIC | Statische Sicherheitsanalyse: PHPCS-Security-Sniffs, PHPStan (Level 6+, phpstan-wordpress) | automatisiert | PHPCS + PHPStan | 2 | geplant | A33.01, A33.03, A43.09 |
 | T-SEC-DEPS | Abhängigkeiten ohne bekannte Schwachstellen | automatisiert | composer audit + npm audit | 2 | geplant | A43.09, A46.29 |
-| T-SEC-REST-PERMISSIONS | Jede Vereinswerk-REST-Route hat permission_callback ≠ __return_true (außer Positivliste) und args-Schema | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Routen-Inventar) | 2 | geplant | A03.10, A33.07, A41.15, E07.09, E07.14 |
+| T-SEC-REST-PERMISSIONS | Jede Wir-mittendrin-REST-Route hat permission_callback ≠ __return_true (außer Positivliste) und args-Schema | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Routen-Inventar) | 2 | geplant | A03.10, A33.07, A41.15, E07.09, E07.14 |
 | T-SEC-SUBMISSIONS-PRIVATE | Negativtests Einsendungen: REST inkl. ?rest_route, _embed, _fields, Suche, ?p=, post_type, Feeds, Sitemap, Export, Privacy-Exporter, Admin-AJAX | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A31.09, A33.13, E07.08–E07.12 |
 | T-SEC-PERSON-DATA | Personen-E-Mail/-Telefon ohne Freigabe weder im HTML noch in REST/_embed | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A13.12, A21.07–A21.08, A21.21, A33.13 |
 | T-SEC-PREVIEW | Anonyme Anfrage mit Vorschauparametern liefert veröffentlichte Seite; Vorschau nicht gecacht, noindex | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) + Cache-Plugin | 4b | geplant | A04.98, A35.02, E05.11, E09.11–E09.12 |

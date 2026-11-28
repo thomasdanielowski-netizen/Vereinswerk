@@ -4,7 +4,7 @@
 |---|---|
 | Charakter | Emotional, bildstark, kontrastreich |
 | Geeignet für | Kultur- und Karnevalsvereine, Jugendarbeit, Vereine mit vielen Fotos |
-| Dateien | `themes/vereinswerk/designs/lebensfreude/` (`theme.json`, `design.json`, `design.css`) |
+| Dateien | `themes/wir-mittendrin/designs/lebensfreude/` (`theme.json`, `design.json`, `design.css`) |
 | Schriften | Inter, Fraunces (lokal, OFL-1.1, ADR-010) |
 | Inhaltsbreite / weite Breite | 760px / 1320px |
 | Kontrast | alle Paare WCAG 2.2 AA (`docs/designs/kontrast.md`) |

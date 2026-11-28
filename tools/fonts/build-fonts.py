@@ -23,7 +23,7 @@ from fontTools.varLib import instancer
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CONFIG = json.loads((ROOT / "tools/fonts/fonts.json").read_text())
 CACHE = ROOT / ".local/cache/fonts" / CONFIG["commit"]
-OUT = ROOT / "themes/vereinswerk/assets/fonts"
+OUT = ROOT / "themes/wir-mittendrin/assets/fonts"
 
 
 def fetch(path: str) -> pathlib.Path:

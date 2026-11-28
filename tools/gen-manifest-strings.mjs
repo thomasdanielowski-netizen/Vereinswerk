@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Erzeugt themes/vereinswerk/inc/Design/manifest-strings.php aus den Design-Manifesten
+ * Erzeugt themes/wir-mittendrin/inc/Design/manifest-strings.php aus den Design-Manifesten
  * (designs/<slug>/design.json), damit deren englische Texte in die Übersetzungsvorlage gelangen
  * (ADR-009). Zur Laufzeit übersetzt `Manifest::t()` dieselben Texte.
  *
@@ -15,7 +15,7 @@ const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const THEME = path.join( ROOT, 'themes/vereinswerk' );
+const THEME = path.join( ROOT, 'themes/wir-mittendrin' );
 const OUT = path.join( THEME, 'inc/Design/manifest-strings.php' );
 
 const strings = new Map();
@@ -58,14 +58,14 @@ for ( const slug of designs ) {
 const php = ( text ) => text.replace( /\\/g, '\\\\' ).replace( /'/g, "\\'" );
 const lines = [ ...strings ].map(
 	( [ text, context ] ) =>
-		`\t\t/* translators: Design manifest (${ context.replace( /\*\//g, '' ) }). */\n\t\t__( '${ php( text ) }', 'vereinswerk' ),`
+		`\t\t/* translators: Design manifest (${ context.replace( /\*\//g, '' ) }). */\n\t\t__( '${ php( text ) }', 'wir-mittendrin' ),`
 );
 const content = `<?php
 /**
  * Texte der Design-Manifeste für die Übersetzungsvorlage.
  * Automatisch erzeugt von tools/gen-manifest-strings.mjs – nicht von Hand bearbeiten.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
 defined( 'ABSPATH' ) || exit;

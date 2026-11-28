@@ -2,10 +2,10 @@
 /**
  * Datenschutzfreundliche Standards (Plan §14: keine ungefragten externen Anfragen).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Privacy;
+namespace WirMittendrin\Kernel\V1\Privacy;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
  * Entfernt den Emoji-Lader von WordPress, der bei fehlender Emoji-Unterstützung
  * Grafiken vom WordPress-CDN nachlädt. (Einen DNS-Prefetch dafür fügt WordPress 7.1
  * selbst nicht mehr hinzu.)
- * Abschaltbar über den Filter `vereinswerk_disable_emoji_loader`.
+ * Abschaltbar über den Filter `wir_mittendrin_disable_emoji_loader`.
  */
 final class Defaults {
 
@@ -33,7 +33,7 @@ final class Defaults {
 		 *
 		 * @param bool $disable Deaktivieren.
 		 */
-		if ( ! apply_filters( 'vereinswerk_disable_emoji_loader', true ) ) {
+		if ( ! apply_filters( 'wir_mittendrin_disable_emoji_loader', true ) ) {
 			return;
 		}
 		remove_action( 'wp_head', 'print_emoji_detection_script', 7 );

@@ -1,6 +1,6 @@
 /**
  * T-E2E-PRE-PUBLISH-CHECKS (Logik) und T-E2E-MEDIA-HINTS (Logik): Prüfungen vor dem Veröffentlichen
- * (themes/vereinswerk/src/editor/checks.js). Die Bedienung im Editor prüft die E2E-Spec.
+ * (themes/wir-mittendrin/src/editor/checks.js). Die Bedienung im Editor prüft die E2E-Spec.
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -13,7 +13,7 @@ import {
 	missingAlt,
 	placeholderImages,
 	runChecks,
-} from '../../themes/vereinswerk/src/editor/checks';
+} from '../../themes/wir-mittendrin/src/editor/checks';
 
 const block = (
 	name,
@@ -62,7 +62,7 @@ describe( 'missingAlt', () => {
 describe( 'placeholderImages', () => {
 	it( 'erkennt Platzhalter aus Vorlagen in Bild und Cover', () => {
 		const url =
-			'http://x/wp-content/themes/vereinswerk/assets/images/vorlagen/banner.jpg';
+			'http://x/wp-content/themes/wir-mittendrin/assets/images/vorlagen/banner.jpg';
 		const blocks = [
 			block( 'core/cover', { url }, [], 'cover' ),
 			block( 'core/image', { url, alt: 'x' }, [], 'img' ),

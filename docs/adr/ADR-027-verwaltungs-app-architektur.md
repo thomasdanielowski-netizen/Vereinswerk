@@ -5,11 +5,11 @@
 | Status | **entschieden** (Freigabe 8, 28.11.2026; vorgeschlagen in Phase 4b-1) |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
-| Betrifft | `themes/vereinswerk/src/admin/`, `themes/vereinswerk/inc/Admin/`, `inc/Design/DesignRestController.php`, `packages/kernel-php/src/Settings/` |
+| Betrifft | `themes/wir-mittendrin/src/admin/`, `themes/wir-mittendrin/inc/Admin/`, `inc/Design/DesignRestController.php`, `packages/kernel-php/src/Settings/` |
 
 ## Kontext
 
-- Plan §10/§10.1: React-App unter `admin.php?page=vereinswerk` mit Hash-Routen und Daten über `vereinswerk/v1`.
+- Plan §10/§10.1: React-App unter `admin.php?page=wir-mittendrin` mit Hash-Routen und Daten über `wir-mittendrin/v1`.
 - Weitere Vorgaben:
   - Entwurf, Vorschau und Veröffentlichen getrennt
   - Autospeichern von Entwürfen nach 2 s
@@ -22,11 +22,11 @@
 ## Entscheidung
 
 1. **Eine App, fünf WordPress-Unterseiten.**
-   - Die Unterseiten (`vereinswerk`, `-content`, `-design`, `-manage`, `-help`) laden dieselbe App; die Startroute folgt der Unterseite.
+   - Die Unterseiten (`wir-mittendrin`, `-content`, `-design`, `-manage`, `-help`) laden dieselbe App; die Startroute folgt der Unterseite.
    - Navigation in der App über Hash-Routen (`#/gestalten/farben`).
    - Auf diesen Seiten ist das WordPress-Menü eingeklappt (weiter erreichbar), die Admin-Leiste bleibt (Auslegung von ADR-020 „Menüleiste bleibt erreichbar“).
 2. **Rechte aus einer Quelle (`Admin\Capabilities`).**
-   - Aufgabe → Capability, Filter `vereinswerk_capability_map` (Plan §17).
+   - Aufgabe → Capability, Filter `wir_mittendrin_capability_map` (Plan §17).
    - Menü, Seiten, REST-Routen und Startdaten fragen dort nach.
    - Die App blendet nur aus; geschützt wird serverseitig: WordPress-Seite mit 403, REST mit 401/403.
 3. **Datenschicht ohne zentralen `@wordpress/data`-Store.**
@@ -52,11 +52,11 @@
    - Die App hängt diesen Container unverändert in ihren Hinweisbereich ein (ausklappbar, gezählt).
 8. **Übersicht (`Admin\Cockpit`):**
    - Prüfungen „Fehlt noch“ liefern `id`, `group` (setup/content/system), `status`, Text und Aktion.
-   - Erweiterbar über `vereinswerk_cockpit_checks`.
+   - Erweiterbar über `wir_mittendrin_cockpit_checks`.
    - Abweichung vom Plan („eine Klasse je Prüfung“): eine Methode je Prüfung in einer Klasse, weil die Prüfungen klein sind; Erweiterungen kommen über den Filter.
-   - Persönliche Einstellungen im Benutzer-Meta `vereinswerk_cockpit`.
+   - Persönliche Einstellungen im Benutzer-Meta `wir_mittendrin_cockpit`.
 9. **Sicherungen und Versionen:**
-   - **Design-Sicherungen** (`vereinswerk_design_backups`, 10) vor dem Zurücksetzen und vor jeder Wiederherstellung.
+   - **Design-Sicherungen** (`wir_mittendrin_design_backups`, 10) vor dem Zurücksetzen und vor jeder Wiederherstellung.
    - **Einstellungs-Sicherungen** (Store, 10) werden beim Wiederherstellen in den Entwurf geladen, nicht sofort veröffentlicht.
    - **Gestaltungsversionen** sind die nativen Revisionen der Global Styles.
 10. **Übersetzung:**

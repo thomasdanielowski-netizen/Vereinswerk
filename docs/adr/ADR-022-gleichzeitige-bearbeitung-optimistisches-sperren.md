@@ -5,7 +5,7 @@
 | Status | **entschieden** für Einstellungen (Spike S6, 28.11.2026); weiche Sperre per Heartbeat folgt in Phase 4b |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
-| Betrifft | Einstellungs-Registry und REST-API `vereinswerk/v1`, Design-Manager, Assistenten |
+| Betrifft | Einstellungs-Registry und REST-API `wir-mittendrin/v1`, Design-Manager, Assistenten |
 
 ## Kontext
 
@@ -15,7 +15,7 @@
 ## Entscheidung (Vorschlag)
 
 - **Inhalte:** native Beitragssperre („wird gerade von … bearbeitet“) und gegebenenfalls die Echtzeit-Zusammenarbeit aus WP 7.0 (in Phase 1b zu verifizieren). Formular-, Projekt- und Termin-Meta laufen über den Beitrags-Lock.
-- **Vereinswerk-Einstellungen, Designs und Assistenten: optimistisches Sperren.** Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`). Bei Abweichung antwortet sie mit **HTTP 409** und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“).
+- **Wir-mittendrin-Einstellungen, Designs und Assistenten: optimistisches Sperren.** Jede Schreib-API verlangt die gelesene `revision`/ETag (`If-Match`). Bei Abweichung antwortet sie mit **HTTP 409** und einer verständlichen Meldung („Anna hat diese Einstellungen vor 2 Minuten geändert – Änderungen ansehen / zusammenführen“).
 - Zusätzlich **weiche Sperre** per Heartbeat-API mit Anzeige, wer einen Bereich gerade geöffnet hat.
 
 ## Betrachtete Alternativen

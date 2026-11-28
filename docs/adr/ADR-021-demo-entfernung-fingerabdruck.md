@@ -11,11 +11,11 @@
 
 - PA 37 (Demoinhalte): Import optional, Entfernen per Werkzeug.
 - **Q2 (Freigabe 2):** Beim Entfernen von Demoinhalten dürfen keine Medien oder Inhalte gelöscht werden, die inzwischen Bestandteil der produktiven Webseite geworden sind.
-- Bisheriger Stand (Plan 7): Meta `_vereinswerk_demo = {set-id}` an allen importierten Beiträgen, Begriffen und Medien.
+- Bisheriger Stand (Plan 7): Meta `_wir_mittendrin_demo = {set-id}` an allen importierten Beiträgen, Begriffen und Medien.
 
 ## Entscheidung (Vorschlag)
 
-- Beim Import werden pro Objekt `_vereinswerk_demo` und ein **Fingerabdruck** gespeichert (Hash von Inhalt bzw. Datei, `post_modified`).
+- Beim Import werden pro Objekt `_wir_mittendrin_demo` und ein **Fingerabdruck** gespeichert (Hash von Inhalt bzw. Datei, `post_modified`).
 - Entfernt wird nur, was **unverändert** ist **und** nirgends außerhalb von Demo-Inhalten verwendet wird.
 - Die Verwendungsprüfung umfasst Block-Referenzen, Beitragsbilder, Galerien, Menüs, Template Parts, Optionen, Patterns und Meta.
 - Alles Veränderte oder Verwendete wird **behalten und aufgelistet**, mit der Option „Demo-Kennzeichnung entfernen (als eigenen Inhalt übernehmen)“.
@@ -40,7 +40,7 @@
 
 - Phase 7: PHPUnit `T-UNIT-DEMO-*`, E2E `T-E2E-DEMO-REMOVE`.
 - Abnahme Phase 7: Demo-Import und -Entfernung rückstandsfrei (im Sinne dieser ADR).
-- Ob der Verwendungsindex aus ADR-019 (`_vereinswerk_usage`) für die Prüfung mitgenutzt wird: offen.
+- Ob der Verwendungsindex aus ADR-019 (`_wir_mittendrin_usage`) für die Prüfung mitgenutzt wird: offen.
 
 ## Verweise
 

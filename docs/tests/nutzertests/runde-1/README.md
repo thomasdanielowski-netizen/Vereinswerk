@@ -5,7 +5,7 @@
 - **Leitfaden:** [docs/ux/testleitfaden.md](../../../ux/testleitfaden.md)
 - **Protokollbogen:** [protokoll-vorlage.md](../protokoll-vorlage.md)
 - **Soll-Schritte:** [referenzpfade.md](../referenzpfade.md)
-- **Startzustand:** Hilfs-Plugin „Vereinswerk – Beispielinhalte und Startzustand“ (Werkzeuge › Vereinswerk-Startzustand)
+- **Startzustand:** Hilfs-Plugin „Wir-mittendrin – Beispielinhalte und Startzustand“ (Werkzeuge › Wir-mittendrin-Startzustand)
 
 ## Szenarien der Runde 1
 

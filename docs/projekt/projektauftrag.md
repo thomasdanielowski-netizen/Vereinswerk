@@ -8,6 +8,8 @@ Projektauftrag: Vereinswerk – Premium WordPress Theme
 1. Projektbeschreibung und Zielsetzung
 Entwickle ein hochwertiges, modernes, zukunftsorientiertes und modular aufgebautes Premium-WordPress-Theme für Vereine, Fördervereine, gemeinnützige Organisationen, soziale Einrichtungen, Stiftungen und Initiativen.
 Der vorläufige Projektname lautet Vereinswerk.
+
+> **Nachtrag 28.11.2026 (nicht Teil des Originals):** Der Name „Vereinswerk“ war nicht frei (es gibt bereits ein gleichnamiges WordPress-Plugin). Das Produkt heißt seitdem **Wir-mittendrin** (Theme `wir-mittendrin`, Plugin `wir-mittendrin-core`); wo dieser Auftrag „Vereinswerk“ sagt, ist „Wir-mittendrin“ gemeint. Siehe ADR-030.
 Als erster konkreter Anwendungsfall dient die Webseite des Vereins „Wir mittendrin e. V.“:
 https://www.wir-mittendrin.de
 Das Theme soll jedoch ausdrücklich nicht ausschließlich für diesen Verein entwickelt werden, sondern universell einsetzbar sein.

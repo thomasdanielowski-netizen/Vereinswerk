@@ -33,7 +33,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 			page.getByText( 'Draft saved automatically.' )
 		).toBeVisible( { timeout: 10_000 } );
 		let state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( state.draft.name ).toBe( 'Testverein e. V.' );
 		expect( state.published.name ).toBe( '' );
@@ -51,7 +51,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 			page.getByTestId( 'notice' ).filter( { hasText: 'Published.' } )
 		).toBeVisible();
 		state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( state.published.name ).toBe( 'Testverein e. V.' );
 
@@ -80,7 +80,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 			.selectOption( { label: created.title.raw } );
 		await page.getByRole( 'button', { name: 'Add', exact: true } ).click();
 		await page
-			.getByRole( 'navigation', { name: 'Vereinswerk' } )
+			.getByRole( 'navigation', { name: 'Wir-mittendrin' } )
 			.getByRole( 'link', { name: 'Overview' } )
 			.click();
 		const dialog = page.getByRole( 'dialog', {
@@ -95,7 +95,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 
 		// Verlassen verwirft bewusst.
 		await page
-			.getByRole( 'navigation', { name: 'Vereinswerk' } )
+			.getByRole( 'navigation', { name: 'Wir-mittendrin' } )
 			.getByRole( 'link', { name: 'Overview' } )
 			.click();
 		await page
@@ -141,7 +141,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 			} )
 		).toBeVisible( { timeout: 10_000 } );
 		let state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( state.draft.city ).toBe( 'Köln' );
 
@@ -152,7 +152,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 			other.page.getByText( 'Draft saved automatically.' )
 		).toBeVisible( { timeout: 10_000 } );
 		state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( state.draft.city ).toBe( 'Bonn' );
 		await other.context.close();
@@ -164,16 +164,16 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 	} ) => {
 		const publish = async ( name ) => {
 			const s = await requestUtils.rest( {
-				path: '/vereinswerk/v1/settings/organization',
+				path: '/wir-mittendrin/v1/settings/organization',
 			} );
 			const d = await requestUtils.rest( {
-				path: '/vereinswerk/v1/settings/organization',
+				path: '/wir-mittendrin/v1/settings/organization',
 				method: 'PATCH',
 				headers: { 'If-Match': `"${ s.etag }"` },
 				data: { values: { name } },
 			} );
 			await requestUtils.rest( {
-				path: '/vereinswerk/v1/settings/organization/publish',
+				path: '/wir-mittendrin/v1/settings/organization/publish',
 				method: 'POST',
 				headers: { 'If-Match': `"${ d.etag }"` },
 			} );
@@ -196,7 +196,7 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 				.filter( { hasText: 'The backup was loaded as a draft.' } )
 		).toBeVisible();
 		const state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
+			path: '/wir-mittendrin/v1/settings/organization',
 		} );
 		expect( state.published.name ).toBe( 'Neuer Name' );
 		expect( state.effective.name ).toBe( 'Alter Name' );

@@ -3,10 +3,10 @@
 	"core": "https://wordpress.org/wordpress-7.1.5.zip",
 	"phpVersion": "8.3",
 	"themes": [
-		"./themes/vereinswerk"
+		"./themes/wir-mittendrin"
 	],
 	"plugins": [
-		"./plugins/vereinswerk-core"
+		"./plugins/wir-mittendrin-core"
 	],
 	"config": {
 		"WP_DEBUG": true,

@@ -5,7 +5,7 @@
 | Status | **entschieden** (vorgeschlagen in Phase 4a; mit der Freigabe der UX-Entwürfe am 28.11.2026 bestätigt, Freigabe 6) |
 | Datum | 28.11.2026 |
 | Entscheider | Auftraggeber (Freigabe der Entwürfe) / Projektteam |
-| Betrifft | `packages/admin-ui/`, Theme-Verwaltung (`themes/vereinswerk/src/admin/`, Phase 4b), Plugin-Bereiche |
+| Betrifft | `packages/admin-ui/`, Theme-Verwaltung (`themes/wir-mittendrin/src/admin/`, Phase 4b), Plugin-Bereiche |
 
 ## Kontext
 
@@ -18,7 +18,7 @@
 
 ## Entscheidung
 
-1. **Eigenes Paket `@vereinswerk/admin-ui`** (npm-Workspace `packages/admin-ui`). Theme-Verwaltung, Editor-Panels und Plugin-Bereiche nutzen dieselben Bausteine:
+1. **Eigenes Paket `@wir-mittendrin/admin-ui`** (npm-Workspace `packages/admin-ui`). Theme-Verwaltung, Editor-Panels und Plugin-Bereiche nutzen dieselben Bausteine:
    - `ActionBar`, `DraftBanner`, `ColorField`/`ContrastLight`, `ChoiceTiles`, `SegmentedControl`, `ToggleText`
    - `ResetToDefault`, `Advanced`, `WhereVisible`, `InheritanceBadge`, `HelpBlock` (fünf Fragen aus A39), `EmptyState`, `ConfirmDialog`, `PageHeader`, `Notices`
    - Logik ohne React (`logic.js`): Kontrastbewertung über `packages/contrast`, Suche mit Synonymen, Entwurfstexte; per Vitest getestet.

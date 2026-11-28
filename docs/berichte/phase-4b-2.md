@@ -9,6 +9,7 @@
 | Verfasst von | Claude (Projektteam) |
 | Referenz | freigegebene UX-Entwürfe aus Phase 4a (Freigabe 6), Plan 4b-2 (Freigabe 8) |
 | Freigabe von 4b-2 | **ausstehend** |
+| Nachtrag | Seit 0.4.1 heißt das Produkt **„Wir-mittendrin“** (ADR-030, Bericht `umbenennung-wir-mittendrin.md`). Namen, Pfade und Paketnamen in diesem Bericht sind entsprechend angepasst; ausgeliefert wurden die 0.4.0-Pakete noch als `vereinswerk-*.zip`. |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und in der CI).
 > - **Emuliert:** Bildschirmbreiten und Geräte in Playwright (Chromium, Firefox, WebKit), Tastaturbedienung per Skript.
@@ -67,7 +68,7 @@
 | Vererbung (E04) | Verwendungszahl je Stil im Panel, Link „Global ändern“; Sprung aus „Boxen“ wählt das Element aus |
 | Vor dem Veröffentlichen (A29.25–27, A14.32) | eigenes Feld im Veröffentlichen-Dialog, je Hinweis „Zeigen“ |
 | Bildhinweise (A14.31) | am Bild-Block: große Datei, zu klein für volle Breite, PNG-Foto |
-| Website-Editor (Q1.05) | Meldung bei offenem Vereinswerk-Entwurf mit Link zur Verwaltung |
+| Website-Editor (Q1.05) | Meldung bei offenem Wir-mittendrin-Entwurf mit Link zur Verwaltung |
 | Einsteigermodus | Seitenaufbau öffnet sich bei Seiten von selbst; keine allgemeine WordPress-Begrüßung |
 
 ### 1.3 Bildschirmfotos (Produkt, deutsch, Beispielverein, emuliert in Chromium)
@@ -93,11 +94,11 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
   - `Admin\QuickStart`
   - `Editor\PatternLibrary`: Kategorien, Metadaten, Modulsperre, Favoriten-Meta, Auflösen von Vorlagenverweisen
 - **Neue Erweiterungspunkte:**
-  - Filter `vereinswerk_pattern_library`
-  - Aktion `vereinswerk_setup_finished`
-  - Option `vereinswerk_setup`
-  - Benutzer-Meta `vereinswerk_library`
-  - Post-Meta `_vereinswerk_setup_page`, `_vereinswerk_front_candidate`
+  - Filter `wir_mittendrin_pattern_library`
+  - Aktion `wir_mittendrin_setup_finished`
+  - Option `wir_mittendrin_setup`
+  - Benutzer-Meta `wir_mittendrin_library`
+  - Post-Meta `_wir_mittendrin_setup_page`, `_wir_mittendrin_front_candidate`
 - **Sprache:** Inhalte in der Sprache der Webseite (`switch_to_locale`); das Theme lädt dazu seine Übersetzung beim Sprachwechsel nach.
 
 ### 1.5 Nutzertest-Runde 1 (vorbereitet)
@@ -108,7 +109,7 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | Protokollbogen mit Soll-Schritten | `docs/tests/nutzertests/protokoll-vorlage.md` |
 | Ablage und Auswertungstabelle | `docs/tests/nutzertests/runde-1/README.md` |
 | Referenzpfade (OE-08) für alle 14 Szenarien | `docs/tests/nutzertests/referenzpfade.md`, E2E `referenzpfade.spec.js` |
-| Startzustand „Leer“ / „Beispielverein“ | Hilfs-Plugin, Werkzeuge › Vereinswerk-Startzustand (nur außerhalb von `production`, löscht nur markierte Test- und Assistentinhalte) |
+| Startzustand „Leer“ / „Beispielverein“ | Hilfs-Plugin, Werkzeuge › Wir-mittendrin-Startzustand (nur außerhalb von `production`, löscht nur markierte Test- und Assistentinhalte) |
 
 ### 1.6 Dokumentation und Projektpflege
 
@@ -135,7 +136,7 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | Bei offenem Entwurf der Vereinsdaten kommen die Angaben in diesen Entwurf, ohne zu veröffentlichen | fremde Entwurfsänderungen dürfen nicht mitveröffentlicht werden | ADR-028, PHPUnit |
 | Neue Startseite wird erst beim Veröffentlichen zur Startseite | sonst sähen Besucher eine leere Startseite | ADR-028, E2E |
 | Inhalte in der Sprache der Webseite | Seiten einer deutschen Webseite sollen deutsch sein, auch wenn die Verwaltung englisch eingestellt ist | ADR-028 Nr. 3, PHPUnit |
-| Vorlagen als Core-Muster, Metadaten daneben | keine doppelte Datenhaltung; funktioniert auch im Website-Editor und ohne Vereinswerk-Code | ADR-029 Nr. 1 |
+| Vorlagen als Core-Muster, Metadaten daneben | keine doppelte Datenhaltung; funktioniert auch im Website-Editor und ohne Wir-mittendrin-Code | ADR-029 Nr. 1 |
 | Eigenes Bibliotheksfenster statt Core-Inserter | Favoriten, Einsatzbeispiele, Modulsperre, laienverständlich (E03) | ADR-029 Nr. 2 |
 | Layoutschutz über den Bearbeitungsmodus des Editors | keine Änderung am gespeicherten Inhalt; nur im Einsteigermodus, dort abschaltbar; im Expertenmodus nie | ADR-029 Nr. 5, E2E |
 | Hinweise vor dem Veröffentlichen blockieren nie | Vereinsalltag darf nicht blockiert werden (Q5) | ADR-029 Nr. 7 |
@@ -214,7 +215,7 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 - **Abweichend vom Umsetzungsplan noch offen:**
   - Hinweis zu Bildgröße beim Hochladen in der Mediathek (am Bild-Block vorhanden)
   - Links der Kontexthilfe zu Handbuchkapiteln (A39.10)
-  - Vereinswerk-Kategorien im Core-Inserter stehen nicht zuerst (WordPress sortiert sie selbst; die eigene Bibliothek ist der vorgesehene Weg)
+  - Wir-mittendrin-Kategorien im Core-Inserter stehen nicht zuerst (WordPress sortiert sie selbst; die eigene Bibliothek ist der vorgesehene Weg)
   - T-E2E-MEDIA-HINTS nur als Logiktest (Vitest), nicht mit einer echten großen Datei im Browser
 - **Offene 4b-Einträge außerhalb des Plans 4b-2** (Vorschlag: Phase 5, siehe Abschnitt 8):
   - Mobile Navigation A15.23–32 und zweites Logo für dunkle Hintergründe A15.10 (Phase-3-Restpunkte)

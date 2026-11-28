@@ -2,18 +2,18 @@
 /**
  * Einstellungsspeicher mit Entwurfsebene und optimistischem Sperren (E5, Q1, Q3).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Settings;
+namespace WirMittendrin\Kernel\V1\Settings;
 
 defined( 'ABSPATH' ) || exit;
 
 /**
  * Speichert je Bereich eine veröffentlichte Ebene und eine Entwurfsebene.
  *
- * - Veröffentlicht: Option `vereinswerk_settings_{section}` mit `values`, `revision`, `modified`, `modified_by`.
- * - Entwurf: Option `vereinswerk_draft_{section}` mit nur den **geänderten** Werten (`changes`),
+ * - Veröffentlicht: Option `wir_mittendrin_settings_{section}` mit `values`, `revision`, `modified`, `modified_by`.
+ * - Entwurf: Option `wir_mittendrin_draft_{section}` mit nur den **geänderten** Werten (`changes`),
  *   der Basis-Revision der veröffentlichten Ebene und einer eigenen Revision.
  *
  * Jeder Schreibvorgang verlangt den zuletzt gelesenen Stand (ETag `p{rev}-d{rev}`).
@@ -21,8 +21,8 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Store {
 
-	private const PUBLISHED_PREFIX = 'vereinswerk_settings_';
-	private const DRAFT_PREFIX     = 'vereinswerk_draft_';
+	private const PUBLISHED_PREFIX = 'wir_mittendrin_settings_';
+	private const DRAFT_PREFIX     = 'wir_mittendrin_draft_';
 
 	/**
 	 * Konstruktor.
@@ -157,7 +157,7 @@ final class Store {
 		 * @param string              $section Bereich.
 		 * @param array<string,mixed> $changes Übernommene Änderungen.
 		 */
-		do_action( 'vereinswerk_settings_published', $section, $draft['changes'] );
+		do_action( 'wir_mittendrin_settings_published', $section, $draft['changes'] );
 		return $this->etag( $section );
 	}
 
@@ -202,7 +202,7 @@ final class Store {
 	 * @return array<int,array<string,mixed>>
 	 */
 	public function backups( string $section ): array {
-		return (array) get_option( 'vereinswerk_backup_' . $section, array() );
+		return (array) get_option( 'wir_mittendrin_backup_' . $section, array() );
 	}
 
 	/**
@@ -323,6 +323,6 @@ final class Store {
 	private function backup( string $section, array $stored ): void {
 		$backups = $this->backups( $section );
 		array_unshift( $backups, $stored );
-		update_option( 'vereinswerk_backup_' . $section, array_slice( $backups, 0, 10 ), false );
+		update_option( 'wir_mittendrin_backup_' . $section, array_slice( $backups, 0, 10 ), false );
 	}
 }

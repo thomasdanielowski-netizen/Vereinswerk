@@ -5,7 +5,7 @@ Stand: Phase 3 (28.11.2026). Entscheidungen: ADR-025 (Design-System), ADR-005 (D
 ## Überblick
 
 ```
-themes/vereinswerk/
+themes/wir-mittendrin/
 ├── theme.json                 Basis: Token-Modell mit Standardwerten, Elemente, Blöcke
 ├── designs/<slug>/
 │   ├── theme.json             Werkswerte des Designs (alle Tokens belegt)
@@ -50,16 +50,16 @@ themes/vereinswerk/
 - **Section Styles:** `abschnitt-hell`, `abschnitt-alternativ`, `abschnitt-dunkel`, `abschnitt-akzent`, `karte`, `karte-rahmen`, `karte-schatten`, `karte-flaeche`, `hinweis-info`, `hinweis-warnung`, `hinweis-erfolg`
 - **Block-Styles:** Button `text`; Bild `abgerundet`, `versetzter-schatten`, `randlos`; Liste `punkte-marke`; Absatz `zwei-spalten`, `grosser-text`, `markenwort`; Überschrift `markenwort`; Trenner `welle`; Gruppe/Banner `welle-unten`
 - **Banner:** Ein Cover-Block mit der Klasse `vw-hero` nutzt Schleier und Textfarbe aus `custom.on-image`. Beginnt eine Seite mit einem vollbreiten Banner, setzt das Theme die Body-Klasse `vw-has-hero`; transparente Kopfbereiche liegen dann ab 782 px über dem Banner.
-- **Vereinsdaten im Kopf-/Fußbereich:** Absätze mit Bindung `vereinswerk/organization`.
+- **Vereinsdaten im Kopf-/Fußbereich:** Absätze mit Bindung `wir-mittendrin/organization`.
   - Neben den Feldern gibt es die abgeleiteten Schlüssel `postal_city`, `address`, `email_link`, `phone_link`, `copyright`, `privacy_link`, `iban_line` und `bic_line`.
   - Leere Bindungen werden nicht ausgegeben.
   - Hilfsfunktion: `Layout::bound( 'email_link' )`.
 
 ## Ein fünftes Design hinzufügen
 
-1. Einen Ordner `themes/vereinswerk/designs/<slug>/` anlegen, oder in einem Plugin ein Verzeichnis über den Filter `vereinswerk_designs` registrieren:
+1. Einen Ordner `themes/wir-mittendrin/designs/<slug>/` anlegen, oder in einem Plugin ein Verzeichnis über den Filter `wir_mittendrin_designs` registrieren:
    ```php
-   add_filter( 'vereinswerk_designs', function ( $designs ) {
+   add_filter( 'wir_mittendrin_designs', function ( $designs ) {
        $designs['meer'] = array( 'title' => 'Meer', 'file' => __DIR__ . '/meer/theme.json', 'dir' => __DIR__ . '/meer' );
        return $designs;
    } );

@@ -18,7 +18,7 @@
 
 ## Kurzfassung
 
-- **Die Verwaltung „Vereinswerk“ läuft im Produkt** – mit echten Daten, nach den freigegebenen Entwürfen:
+- **Die Verwaltung „Wir-mittendrin“ läuft im Produkt** – mit echten Daten, nach den freigegebenen Entwürfen:
   - Übersicht, Inhalte pflegen
   - Webseite gestalten: Designs, Farben und Schriften, Kopfbereich, Fußbereich, Navigation, Boxen
   - Webseite verwalten: Vereinsdaten, Module, Einstellungen, Werkzeuge
@@ -84,7 +84,7 @@ Alle 22 Aufnahmen: `docs/berichte/phase-4b-1/`.
 - Einstellungen: `/settings/{bereich}/backups`, `/settings/{bereich}/restore`
 
 **Weitere Bausteine:**
-- **Rechte-Matrix** `Admin\Capabilities` mit Filter `vereinswerk_capability_map`; weiche Sperre `Admin\EditingLock` (Heartbeat)
+- **Rechte-Matrix** `Admin\Capabilities` mit Filter `wir_mittendrin_capability_map`; weiche Sperre `Admin\EditingLock` (Heartbeat)
 - **Mediathek-Filter** „Bilder ohne Beschreibung“
 - **Neue Einstellungen:**
   - `layout`: Logo-Größe, Fixierung, „Nach oben“, Kartenaussehen, Ecken, Innenabstand – wirksam über Klassen bzw. Tokens, pro Design gesichert

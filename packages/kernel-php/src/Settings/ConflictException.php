@@ -2,10 +2,10 @@
 /**
  * Konflikt beim optimistischen Sperren (ADR-022).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Settings;
+namespace WirMittendrin\Kernel\V1\Settings;
 
 defined( 'ABSPATH' ) || exit;
 

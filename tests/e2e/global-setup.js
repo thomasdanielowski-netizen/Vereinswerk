@@ -12,12 +12,12 @@ module.exports = async function globalSetup( config ) {
 		storageStatePath: storageState,
 	} );
 	await requestUtils.setupRest();
-	await requestUtils.activateTheme( 'vereinswerk' );
-	await requestUtils.activatePlugin( 'vereinswerk-core' );
+	await requestUtils.activateTheme( 'wir-mittendrin' );
+	await requestUtils.activatePlugin( 'wir-mittendrin-core' );
 	await requestUtils.rest( {
 		path: '/wp/v2/users/me',
 		method: 'POST',
-		data: { locale: 'en_US', meta: { vereinswerk_mode: 'beginner' } },
+		data: { locale: 'en_US', meta: { wir_mittendrin_mode: 'beginner' } },
 	} );
 	await requestUtils.deleteAllPages();
 	await requestContext.dispose();

@@ -26,8 +26,8 @@ export function ToggleText( { label, checked, onChange, on, off, help } ) {
 						}
 					>
 						{ checked
-							? ( on ?? __( 'Visible', 'vereinswerk' ) )
-							: ( off ?? __( 'Hidden', 'vereinswerk' ) ) }
+							? ( on ?? __( 'Visible', 'wir-mittendrin' ) )
+							: ( off ?? __( 'Hidden', 'wir-mittendrin' ) ) }
 					</span>
 				</span>
 			}
@@ -42,7 +42,7 @@ export function ResetToDefault( { defaultLabel, onReset, isDefault } ) {
 	if ( isDefault ) {
 		return (
 			<p className="vwa-reset vwa-reset--default">
-				{ __( 'Default of the design', 'vereinswerk' ) }
+				{ __( 'Default of the design', 'wir-mittendrin' ) }
 			</p>
 		);
 	}
@@ -57,10 +57,10 @@ export function ResetToDefault( { defaultLabel, onReset, isDefault } ) {
 			{ defaultLabel
 				? sprintf(
 						/* translators: %s: default value, e.g. "Medium". */
-						__( 'Restore default: %s', 'vereinswerk' ),
+						__( 'Restore default: %s', 'wir-mittendrin' ),
 						defaultLabel
 					)
-				: __( 'Restore default', 'vereinswerk' ) }
+				: __( 'Restore default', 'wir-mittendrin' ) }
 		</Button>
 	);
 }
@@ -76,7 +76,7 @@ export function Advanced( { children, label, initialOpen = false } ) {
 				aria-expanded={ open }
 				onClick={ () => setOpen( ! open ) }
 			>
-				{ label ?? __( 'Advanced', 'vereinswerk' ) }
+				{ label ?? __( 'Advanced', 'wir-mittendrin' ) }
 			</Button>
 			{ open && (
 				<div className="vwa-advanced__content">{ children }</div>
@@ -89,12 +89,12 @@ export function WhereVisible( { where, onShow } ) {
 	return (
 		<p className="vwa-where">
 			<span className="vwa-where__label">
-				{ __( 'Visible on:', 'vereinswerk' ) }
+				{ __( 'Visible on:', 'wir-mittendrin' ) }
 			</span>{ ' ' }
 			{ where }
 			{ onShow && (
 				<Button variant="link" onClick={ onShow }>
-					{ __( 'Show', 'vereinswerk' ) }
+					{ __( 'Show', 'wir-mittendrin' ) }
 				</Button>
 			) }
 		</p>
@@ -111,12 +111,12 @@ export function InheritanceBadge( { isGlobal, onUseGlobal, globalLabel } ) {
 				}
 			>
 				{ isGlobal
-					? ( globalLabel ?? __( 'Global', 'vereinswerk' ) )
-					: __( 'Individual', 'vereinswerk' ) }
+					? ( globalLabel ?? __( 'Global', 'wir-mittendrin' ) )
+					: __( 'Individual', 'wir-mittendrin' ) }
 			</span>
 			{ ! isGlobal && onUseGlobal && (
 				<Button variant="link" onClick={ onUseGlobal }>
-					{ __( 'Use global setting', 'vereinswerk' ) }
+					{ __( 'Use global setting', 'wir-mittendrin' ) }
 				</Button>
 			) }
 		</span>
@@ -143,16 +143,16 @@ export function HelpBlock( {
 } ) {
 	const [ open, setOpen ] = useState( initialOpen );
 	const rows = [
-		[ __( 'What can I set here?', 'vereinswerk' ), what ],
-		[ __( 'What does a change do?', 'vereinswerk' ), effect ],
-		[ __( 'What is recommended?', 'vereinswerk' ), recommended ],
-		[ __( 'Where do I see the change?', 'vereinswerk' ), where ],
-		[ __( 'How do I undo it?', 'vereinswerk' ), undoText ],
+		[ __( 'What can I set here?', 'wir-mittendrin' ), what ],
+		[ __( 'What does a change do?', 'wir-mittendrin' ), effect ],
+		[ __( 'What is recommended?', 'wir-mittendrin' ), recommended ],
+		[ __( 'Where do I see the change?', 'wir-mittendrin' ), where ],
+		[ __( 'How do I undo it?', 'wir-mittendrin' ), undoText ],
 	].filter( ( [ , text ] ) => text );
 	return (
 		<aside
 			className="vwa-help"
-			aria-label={ __( 'Help for this page', 'vereinswerk' ) }
+			aria-label={ __( 'Help for this page', 'wir-mittendrin' ) }
 		>
 			<Button
 				className="vwa-help__toggle"
@@ -161,8 +161,8 @@ export function HelpBlock( {
 				onClick={ () => setOpen( ! open ) }
 			>
 				{ open
-					? __( 'Hide help', 'vereinswerk' )
-					: __( 'Help for this page', 'vereinswerk' ) }
+					? __( 'Hide help', 'wir-mittendrin' )
+					: __( 'Help for this page', 'wir-mittendrin' ) }
 			</Button>
 			{ open && (
 				<dl className="vwa-help__list">

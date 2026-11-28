@@ -14,10 +14,13 @@ const ROOT = path.resolve(
 const SRC = path.join( ROOT, 'packages/kernel-php/src' );
 // Jede Kopie verwendet die Text-Domain ihres Pakets (Theme Check / Plugin Check, Sprachpakete).
 const TARGETS = [
-	{ dir: 'themes/vereinswerk/inc/kernel', domain: 'vereinswerk' },
-	{ dir: 'plugins/vereinswerk-core/src/kernel', domain: 'vereinswerk-core' },
+	{ dir: 'themes/wir-mittendrin/inc/kernel', domain: 'wir-mittendrin' },
+	{
+		dir: 'plugins/wir-mittendrin-core/src/kernel',
+		domain: 'wir-mittendrin-core',
+	},
 ].map( ( t ) => ( { ...t, dir: path.join( ROOT, t.dir ) } ) );
-const SOURCE_DOMAIN = 'vereinswerk-kernel';
+const SOURCE_DOMAIN = 'wir-mittendrin-kernel';
 const transform = ( buffer, file, domain ) =>
 	file.endsWith( '.php' )
 		? Buffer.from(

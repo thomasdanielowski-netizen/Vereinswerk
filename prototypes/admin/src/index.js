@@ -1,17 +1,17 @@
 /**
- * Klickbarer Entwurf der Vereinswerk-Verwaltung (Phase 4a).
+ * Klickbarer Entwurf der Wir-mittendrin-Verwaltung (Phase 4a).
  */
 import { createRoot } from '@wordpress/element';
 import { setLocaleData } from '@wordpress/i18n';
 import '@wordpress/components/build-style/style.css';
-import '@vereinswerk/admin-ui/src/style.scss';
+import '@wir-mittendrin/admin-ui/src/style.scss';
 import { StoreProvider } from './store';
 import App from './app';
 import './style.scss';
 // Deutsche Übersetzung der Bedienbausteine aus dem Theme (Bundle build/admin.js, ADR-009).
-import adminTranslations from '../../../themes/vereinswerk/languages/vereinswerk-de_DE-aa377c165c6b87664fc2deacf28cbe53.json';
+import adminTranslations from '../../../themes/wir-mittendrin/languages/wir-mittendrin-de_DE-aa377c165c6b87664fc2deacf28cbe53.json';
 
-setLocaleData( adminTranslations.locale_data.messages, 'vereinswerk' );
+setLocaleData( adminTranslations.locale_data.messages, 'wir-mittendrin' );
 
 // Deutsche Texte der genutzten WordPress-Komponenten (im Produkt liefert WordPress sie selbst).
 setLocaleData( {

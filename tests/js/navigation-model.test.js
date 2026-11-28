@@ -1,5 +1,5 @@
 /**
- * Vereinfachter Menü-Editor (themes/vereinswerk/src/admin/navigation-model.js):
+ * Vereinfachter Menü-Editor (themes/wir-mittendrin/src/admin/navigation-model.js):
  * Lesen und Schreiben von wp_navigation-Inhalten ohne Datenverlust.
  */
 import { describe, expect, it } from 'vitest';
@@ -9,7 +9,7 @@ import {
 	serializeAttrs,
 	toggleSub,
 	writeMenu,
-} from '../../themes/vereinswerk/src/admin/navigation-model.js';
+} from '../../themes/wir-mittendrin/src/admin/navigation-model.js';
 
 const link = ( label, id ) =>
 	`<!-- wp:navigation-link {"label":"${ label }","type":"page","id":${ id },"url":"/${ id }/","kind":"post-type"} /-->`;

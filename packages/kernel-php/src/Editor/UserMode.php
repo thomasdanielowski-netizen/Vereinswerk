@@ -2,10 +2,10 @@
 /**
  * Einsteiger- und Expertenmodus (Spike S3, ADR-013).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Editor;
+namespace WirMittendrin\Kernel\V1\Editor;
 
 use WP_Block_Editor_Context;
 use WP_Theme_JSON_Data;
@@ -13,14 +13,14 @@ use WP_Theme_JSON_Data;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Der Modus wird pro Benutzer gespeichert (Benutzer-Meta `vereinswerk_mode`,
+ * Der Modus wird pro Benutzer gespeichert (Benutzer-Meta `wir_mittendrin_mode`,
  * Standard „beginner“). Im Einsteigermodus werden **nur Bedienelemente im Editor**
  * eingeschränkt; gespeicherte Werte und die Ausgabe im Frontend bleiben unverändert.
  * Ein Wechsel des Modus löscht nichts.
  */
 final class UserMode {
 
-	public const META     = 'vereinswerk_mode';
+	public const META     = 'wir_mittendrin_mode';
 	public const BEGINNER = 'beginner';
 	public const EXPERT   = 'expert';
 
@@ -71,7 +71,7 @@ final class UserMode {
 		 * @param string $mode    beginner|expert.
 		 * @param int    $user_id Benutzer-ID.
 		 */
-		return (string) apply_filters( 'vereinswerk_user_mode', self::EXPERT === $mode ? self::EXPERT : self::BEGINNER, $user_id );
+		return (string) apply_filters( 'wir_mittendrin_user_mode', self::EXPERT === $mode ? self::EXPERT : self::BEGINNER, $user_id );
 	}
 
 	/**
@@ -176,7 +176,7 @@ final class UserMode {
 			'core/icon',
 		);
 		$registered = array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() );
-		$own        = array_values( array_filter( $registered, static fn( string $name ) => str_starts_with( $name, 'vereinswerk/' ) ) );
+		$own        = array_values( array_filter( $registered, static fn( string $name ) => str_starts_with( $name, 'wir-mittendrin/' ) ) );
 		$list       = array_values( array_intersect( array_merge( $curated, $own ), $registered ) );
 		/**
 		 * Erlaubte Blöcke im Einsteigermodus.
@@ -184,6 +184,6 @@ final class UserMode {
 		 * @param string[]                $list    Blöcke.
 		 * @param WP_Block_Editor_Context $context Kontext.
 		 */
-		return (array) apply_filters( 'vereinswerk_beginner_blocks', $list, $context );
+		return (array) apply_filters( 'wir_mittendrin_beginner_blocks', $list, $context );
 	}
 }

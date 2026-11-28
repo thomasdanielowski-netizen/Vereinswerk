@@ -24,7 +24,7 @@
 - Fehlende oder ungültige Signatur: Update wird **abgebrochen**, mit verständlicher Meldung.
 - Signierschlüssel nur offline bzw. als geschütztes CI-Secret; Rotation und Kompromittierung in `docs/entwickler/release.md`.
 
-**Kompatibilität Theme ↔ Plugin:** beide deklarieren eine Integrations-API-Version und einen kompatiblen Versionsbereich der Gegenseite. `upgrader_pre_install` stoppt Updates, die zu einer inkompatiblen Kombination führen („Bitte zuerst Vereinswerk Core auf 1.3 aktualisieren“). Zur Laufzeit wird bei Inkompatibilität nur die Integration deaktiviert, mit Cockpit-Hinweis.
+**Kompatibilität Theme ↔ Plugin:** beide deklarieren eine Integrations-API-Version und einen kompatiblen Versionsbereich der Gegenseite. `upgrader_pre_install` stoppt Updates, die zu einer inkompatiblen Kombination führen („Bitte zuerst Wir-mittendrin Core auf 1.3 aktualisieren“). Zur Laufzeit wird bei Inkompatibilität nur die Integration deaktiviert, mit Cockpit-Hinweis.
 
 **Hinweise:** deutsche Kurzinfo zu den wichtigsten Änderungen im Update-Dialog und Cockpit; Kennzeichnung von Sicherheitsupdates; Warnung bei Versionen mit Datenmigration.
 

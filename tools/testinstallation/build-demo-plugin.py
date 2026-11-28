@@ -1,4 +1,4 @@
-"""Baut dist/vereinswerk-beispielinhalte-<version>.zip für Testinstallationen (Phase 4b-1).
+"""Baut dist/wir-mittendrin-beispielinhalte-<version>.zip für Testinstallationen (Phase 4b-1).
 
 Inhalt: Plugin-Datei, Seed-Skript der Review-Site und die Beispielinhalte (tests/fixtures/review-site).
 Aufruf: python3 tools/testinstallation/build-demo-plugin.py
@@ -9,11 +9,11 @@ import zipfile
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 version = json.load(open(os.path.join(ROOT, 'tools/requirements.json')))['packages']['theme']['version']
-slug = 'vereinswerk-beispielinhalte'
+slug = 'wir-mittendrin-beispielinhalte'
 out = os.path.join(ROOT, 'dist', f'{slug}-{version}.zip')
 os.makedirs(os.path.dirname(out), exist_ok=True)
 files = [
-    (os.path.join(ROOT, 'tools/testinstallation/vereinswerk-beispielinhalte.php'), f'{slug}/{slug}.php'),
+    (os.path.join(ROOT, 'tools/testinstallation/wir-mittendrin-beispielinhalte.php'), f'{slug}/{slug}.php'),
     (os.path.join(ROOT, 'tools/local-env/seed-review-site.php'), f'{slug}/seed-review-site.php'),
 ]
 fixtures = os.path.join(ROOT, 'tests/fixtures/review-site')

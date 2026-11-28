@@ -1,6 +1,6 @@
-# Vereinswerk
+# Wir-mittendrin
 
-Premium-WordPress-Block-Theme mit Begleitplugin „Vereinswerk Core“ für Vereine, Fördervereine, gemeinnützige Organisationen, soziale Einrichtungen, Stiftungen und Initiativen.
+Premium-WordPress-Block-Theme mit Begleitplugin „Wir-mittendrin Core“ für Vereine, Fördervereine, gemeinnützige Organisationen, soziale Einrichtungen, Stiftungen und Initiativen.
 
 > **Status (28.11.2026): Phase 2 – Technisches Fundament abgeschlossen, Freigabe für Phase 3 ausstehend.** Version 0.1.0 (Entwicklungsstand, **nicht für den Produktivbetrieb**). Vorhanden sind:
 > - Monorepo, Build, Tests und CI
@@ -9,9 +9,9 @@ Premium-WordPress-Block-Theme mit Begleitplugin „Vereinswerk Core“ für Vere
 >
 > Die vier Designs folgen in Phase 3. Bericht: [`docs/berichte/phase-2.md`](docs/berichte/phase-2.md).
 
-## Was ist Vereinswerk?
+## Was ist Wir-mittendrin?
 
-Vereinswerk wird ein natives WordPress-Block-Theme mit Begleitplugin. Laien ohne Technikkenntnisse sollen damit eine professionelle Vereinswebseite selbst einrichten und dauerhaft pflegen können – ohne Pagebuilder, ohne HTML, CSS oder JavaScript. Gestaltung, Bedienkomfort und Qualität sollen sich mit kommerziellen Premium-Themes messen können, die Bedienung soll deutlich einfacher sein.
+Wir-mittendrin wird ein natives WordPress-Block-Theme mit Begleitplugin. Laien ohne Technikkenntnisse sollen damit eine professionelle Vereinswebseite selbst einrichten und dauerhaft pflegen können – ohne Pagebuilder, ohne HTML, CSS oder JavaScript. Gestaltung, Bedienkomfort und Qualität sollen sich mit kommerziellen Premium-Themes messen können, die Bedienung soll deutlich einfacher sein.
 
 Erster Anwendungsfall ist die Webseite von „Wir mittendrin e. V.“ (Migration von TYPO3). Das Produkt bleibt universell einsetzbar; Vereinsdaten werden nicht fest einprogrammiert.
 
@@ -21,8 +21,8 @@ Erster Anwendungsfall ist die Webseite von „Wir mittendrin e. V.“ (Migration
 
 | Bestandteil | Aufgabe |
 |---|---|
-| **Theme `vereinswerk`** (Darstellung) | theme.json mit semantischen Tokens, vier Designs als Style Variations (Gemeinschaft, Lebensfreude, Klarheit, Tradition – Wir mittendrin), Templates, Template Parts, Patterns, Block- und Section Styles, lokale Schriften und Icons, Admin-Oberfläche „Vereinswerk“ mit Design-Manager und Einstellungs-Registry |
-| **Plugin `vereinswerk-core`** (Funktion/Inhalte) | Inhaltstypen Projekte, Veranstaltungen, Personen, Partner, Formulare; eigene Blöcke (u. a. Slider, Formular, Spendenbox, Termine; Galerie-Lightbox, Tabs und Breadcrumbs liefert inzwischen der WordPress-Core); Cockpit-Widgets, Assistenten, Demo-Import, SEO-/Datenschutz-Basis. Module einzeln aktivierbar |
+| **Theme `wir-mittendrin`** (Darstellung) | theme.json mit semantischen Tokens, vier Designs als Style Variations (Gemeinschaft, Lebensfreude, Klarheit, Tradition – Wir mittendrin), Templates, Template Parts, Patterns, Block- und Section Styles, lokale Schriften und Icons, Admin-Oberfläche „Wir-mittendrin“ mit Design-Manager und Einstellungs-Registry |
+| **Plugin `wir-mittendrin-core`** (Funktion/Inhalte) | Inhaltstypen Projekte, Veranstaltungen, Personen, Partner, Formulare; eigene Blöcke (u. a. Slider, Formular, Spendenbox, Termine; Galerie-Lightbox, Tabs und Breadcrumbs liefert inzwischen der WordPress-Core); Cockpit-Widgets, Assistenten, Demo-Import, SEO-/Datenschutz-Basis. Module einzeln aktivierbar |
 
 Das Theme funktioniert ohne Plugin, das Plugin mit jedem Block-Theme; Inhalte bleiben bei einem Theme-Wechsel erhalten (ADR-001).
 
@@ -41,8 +41,8 @@ Details: [`docs/entwickler/entwicklung.md`](docs/entwickler/entwicklung.md).
 ## Repository-Struktur (Kurzfassung)
 
 ```
-themes/vereinswerk/        Theme
-plugins/vereinswerk-core/  Plugin
+themes/wir-mittendrin/        Theme
+plugins/wir-mittendrin-core/  Plugin
 packages/kernel-php/       gemeinsamer Kern (wird in Theme und Plugin synchronisiert)
 docs/                      Projektdokumentation
 tests/                     PHPUnit, Playwright (E2E, visuell, a11y), Performance
@@ -77,4 +77,4 @@ Code: **GPL-2.0-or-later** (vorläufig, bestätigt mit Freigabe 1; ADR-012). Sch
 
 ## Abgrenzung zur Referenzseite
 
-Vereinswerk ist ein eigenständiges Produkt. Es ist **nicht mit der bestehenden TYPO3-Seite von „Wir mittendrin e. V.“ verbunden und enthält keinen Code von ihr.** Die Referenzseite wird ausschließlich lesend und schonend analysiert (öffentliche Seiten, niedrige Anfragerate, keine Formularabsendungen, keine Logins) und nicht verändert. Logo, Bilder und Schriften des Vereins werden nur mit Rechtenachweis des Vereins verwendet.
+Wir-mittendrin ist ein eigenständiges Produkt. Es ist **nicht mit der bestehenden TYPO3-Seite von „Wir mittendrin e. V.“ verbunden und enthält keinen Code von ihr.** Die Referenzseite wird ausschließlich lesend und schonend analysiert (öffentliche Seiten, niedrige Anfragerate, keine Formularabsendungen, keine Logins) und nicht verändert. Logo, Bilder und Schriften des Vereins werden nur mit Rechtenachweis des Vereins verwendet.

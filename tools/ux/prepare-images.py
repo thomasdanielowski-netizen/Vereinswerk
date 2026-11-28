@@ -58,6 +58,6 @@ import shutil
 FONTS = os.path.join(ROOT, 'prototypes', 'admin', 'fonts')
 os.makedirs(FONTS, exist_ok=True)
 for family in ['figtree', 'nunito-sans', 'fraunces', 'inter', 'atkinson-hyperlegible-next']:
-    shutil.copy(os.path.join(ROOT, 'themes', 'vereinswerk', 'assets', 'fonts', family, f'{family}-normal.woff2'), FONTS)
-shutil.copy(os.path.join(ROOT, 'themes', 'vereinswerk', 'assets', 'fonts', 'figtree', 'OFL.txt'), os.path.join(FONTS, 'OFL.txt'))
+    shutil.copy(os.path.join(ROOT, 'themes', 'wir-mittendrin', 'assets', 'fonts', family, f'{family}-normal.woff2'), FONTS)
+shutil.copy(os.path.join(ROOT, 'themes', 'wir-mittendrin', 'assets', 'fonts', 'figtree', 'OFL.txt'), os.path.join(FONTS, 'OFL.txt'))
 print('ok', len(os.listdir(OUT)), 'Dateien')

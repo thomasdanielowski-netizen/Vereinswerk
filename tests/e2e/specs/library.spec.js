@@ -20,7 +20,7 @@ test.describe( 'Vorlagenbibliothek', () => {
 			path: '/wp/v2/users/me',
 			method: 'POST',
 			data: {
-				meta: { vereinswerk_library: { favorites: [], recent: [] } },
+				meta: { wir_mittendrin_library: { favorites: [], recent: [] } },
 			},
 		} );
 	} );

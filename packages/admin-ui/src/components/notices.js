@@ -41,7 +41,7 @@ function Notice( { notice, onRemove } ) {
 				className="vwa-notice__close"
 				icon={ close }
 				size="small"
-				label={ __( 'Close message', 'vereinswerk' ) }
+				label={ __( 'Close message', 'wir-mittendrin' ) }
 				onClick={ () => onRemove( notice.id ) }
 			/>
 		</div>

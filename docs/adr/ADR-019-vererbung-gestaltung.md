@@ -18,9 +18,9 @@
 
 - **Ebenen:** 1. Design (Werkseinstellung) · 2. Globale Anpassung (Global Styles) · 3. Komponentenstil (Block-Style/Section Style) · 4. individuell am Element (Block-Attribute).
 - **Regel:** Ein Wert wird **nur gespeichert, wenn er überschrieben ist**; sonst gilt die Ebene darüber.
-- **Technik:** CSS-Variablen mit Fallback auf globale Tokens, z. B. `border-radius: var(--vw-card-radius, var(--wp--custom--card--radius))`. Core-Blöcke nutzen ihre nativen Style-Attribute; Vereinswerk-Komponenten folgen demselben Prinzip.
+- **Technik:** CSS-Variablen mit Fallback auf globale Tokens, z. B. `border-radius: var(--vw-card-radius, var(--wp--custom--card--radius))`. Core-Blöcke nutzen ihre nativen Style-Attribute; Wir-mittendrin-Komponenten folgen demselben Prinzip.
 - **Anzeige im Editor:** Kennzeichen „Global“ (neutral) oder „Individuell“ (farbig, mit Punkt) und Aktion „Globale Einstellung verwenden“ (entfernt das Attribut). Für Core-Blöcke als Zusatzpanel „Gestaltung dieses Elements“ über `editor.BlockEdit`, das Überschreibungen aus `style`, `backgroundColor`, `className` usw. ausliest und einzeln zurücksetzt. Die nativen Regler bleiben der **einzige** Ort, an dem Werte gesetzt werden.
-- **Verwendungsindex:** Post-Meta `_vereinswerk_usage`, aktualisiert bei `save_post` durch Block-Parsing; globale Einstellungsseiten zeigen betroffene Elemente und Ausnahmen mit Links; Vorschau vorher/nachher.
+- **Verwendungsindex:** Post-Meta `_wir_mittendrin_usage`, aktualisiert bei `save_post` durch Block-Parsing; globale Einstellungsseiten zeigen betroffene Elemente und Ausnahmen mit Links; Vorschau vorher/nachher.
 - **Globale Standards für Slider und Karten** liegen in der Einstellungs-Registry, da theme.json dafür keine Struktur bietet.
 
 ## Betrachtete Alternativen
@@ -49,7 +49,7 @@
 
 **Umsetzung:**
 - Editor-Panel „Gestaltung dieses Elements“ (`src/editor/index.js`, `inheritance.js`) mit den Kennzeichen „Global“ und „Individuell“ und der Aktion „Globale Einstellung verwenden“ je Eigenschaft. Erfasst werden Hintergrund, Text, Schriftgröße, Innen- und Außenabstand, Ecken, Rahmen, Schatten und Bildformat.
-- Verwendungsindex `_vereinswerk_usage` (Kern `Editor/UsageIndex.php`) mit Zusammenfassung über alle Inhalte (zwischengespeichert).
+- Verwendungsindex `_wir_mittendrin_usage` (Kern `Editor/UsageIndex.php`) mit Zusammenfassung über alle Inhalte (zwischengespeichert).
 
 **Ergebnis:**
 - **Ein Ort pro Eigenschaft:** Die nativen Regler bleiben der einzige Ort, an dem Werte gesetzt werden. Das Panel zeigt nur an und setzt zurück.
@@ -61,7 +61,7 @@
 
 **Offene Punkte:**
 - Anzeige „betrifft N Elemente auf M Seiten“ auf den globalen Einstellungsseiten: Phase 4b.
-- Eigenschaften eigener Vereinswerk-Komponenten (Slider, Karten): Phase 5/6.
+- Eigenschaften eigener Wir-mittendrin-Komponenten (Slider, Karten): Phase 5/6.
 
 ## Fortschreibung Phase 4b-2 (28.11.2026)
 

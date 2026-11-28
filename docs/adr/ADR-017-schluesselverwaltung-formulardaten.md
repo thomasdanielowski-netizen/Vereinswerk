@@ -5,7 +5,7 @@
 | Status | **vorgeschlagen** (ersetzt den verworfenen `wp_salt`-Ansatz) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
-| Betrifft | Plugin (Modul Formulare, `vw_submission`, Option `vereinswerk_keyring`) |
+| Betrifft | Plugin (Modul Formulare, `vw_submission`, Option `wir_mittendrin_keyring`) |
 
 ## Kontext
 
@@ -20,8 +20,8 @@ Ein aus `wp_salt()` abgeleiteter Schlüssel ist **ungeeignet**. Das Ändern der 
 
 **Datenschlüssel (DEK):** zufällige 256-Bit-Schlüssel (`random_bytes`), versioniert (`key_id`). Jede Einsendung wird mit XChaCha20-Poly1305 (`sodium_crypto_aead_xchacha20poly1305_ietf_*`) mit dem aktiven DEK verschlüsselt; Zusatzdaten (AAD) = Formular-ID und Einsendungs-ID.
 
-**Hauptschlüssel (KEK):** schützt die DEKs, die nur eingepackt in der Option `vereinswerk_keyring` liegen. Quellen in absteigender Priorität:
-1. Konstante `VEREINSWERK_ENCRYPTION_KEY` in `wp-config.php` (empfohlen; ein Datenbank-Leak allein reicht dann nicht zum Entschlüsseln).
+**Hauptschlüssel (KEK):** schützt die DEKs, die nur eingepackt in der Option `wir_mittendrin_keyring` liegen. Quellen in absteigender Priorität:
+1. Konstante `WIR_MITTENDRIN_ENCRYPTION_KEY` in `wp-config.php` (empfohlen; ein Datenbank-Leak allein reicht dann nicht zum Entschlüsseln).
 2. Ersatzweise ein bei der Einrichtung zufällig erzeugter KEK in einer eigenen Option. Das Cockpit warnt dann, dass ein Datenbank-Backup die Daten nicht schützt, mit Anleitung zum Umzug in die Konstante.
 
 **Rotation:**
@@ -63,8 +63,8 @@ Ein aus `wp_salt()` abgeleiteter Schlüssel ist **ungeeignet**. Das Ändern der 
 
 ## Offene Punkte und Validierung
 
-- Automatisierte Negativtests (anonym, Mitarbeiter, Autor, Redakteur) gegen `/wp-json/wp/v2/*` inkl. `?rest_route=`, `_embed`, `_fields`, `/wp/v2/search`, `?p=ID`, `?post_type=vw_submission`, Feeds, Sitemap, Export, Privacy-Exporter, Vereinswerk-Routen, Admin-AJAX (Plan 13.2). Erwartung: kein Zugriff, keine Metadaten.
-- CI-Test: jede Vereinswerk-REST-Route hat einen `permission_callback` außer `__return_true` (Positivliste für öffentliche Lese-Routen).
+- Automatisierte Negativtests (anonym, Mitarbeiter, Autor, Redakteur) gegen `/wp-json/wp/v2/*` inkl. `?rest_route=`, `_embed`, `_fields`, `/wp/v2/search`, `?p=ID`, `?post_type=vw_submission`, Feeds, Sitemap, Export, Privacy-Exporter, Wir-mittendrin-Routen, Admin-AJAX (Plan 13.2). Erwartung: kein Zugriff, keine Metadaten.
+- CI-Test: jede Wir-mittendrin-REST-Route hat einen `permission_callback` außer `__return_true` (Positivliste für öffentliche Lese-Routen).
 - PHPUnit für Rotation, Prüfwert, Wiederherstellung und Migration; Test-IDs noch zu vergeben.
 - Administratorhandbuch-Kapitel Backup/Restore: Phase 9.
 - Security-Audit vor 1.0 (`docs/sicherheit/audit-1.0.md`).

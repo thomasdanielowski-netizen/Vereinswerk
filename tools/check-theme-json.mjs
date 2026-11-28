@@ -50,23 +50,23 @@ const ajv = new Ajv( { allErrors: true, strict: false } );
 addFormats( ajv );
 const validate = ajv.compile( schema );
 
-const THEME = path.join( ROOT, 'themes/vereinswerk' );
+const THEME = path.join( ROOT, 'themes/wir-mittendrin' );
 const designSlugs = fs
 	.readdirSync( path.join( THEME, 'designs' ), { withFileTypes: true } )
 	.filter( ( d ) => d.isDirectory() )
 	.map( ( d ) => d.name )
 	.sort();
 const files = [
-	'themes/vereinswerk/theme.json',
+	'themes/wir-mittendrin/theme.json',
 	...designSlugs.map(
-		( slug ) => `themes/vereinswerk/designs/${ slug }/theme.json`
+		( slug ) => `themes/wir-mittendrin/designs/${ slug }/theme.json`
 	),
 	...fs
-		.readdirSync( path.join( ROOT, 'themes/vereinswerk/styles' ), {
+		.readdirSync( path.join( ROOT, 'themes/wir-mittendrin/styles' ), {
 			recursive: true,
 		} )
 		.filter( ( f ) => f.endsWith( '.json' ) )
-		.map( ( f ) => `themes/vereinswerk/styles/${ f }` ),
+		.map( ( f ) => `themes/wir-mittendrin/styles/${ f }` ),
 ];
 
 let failed = 0;

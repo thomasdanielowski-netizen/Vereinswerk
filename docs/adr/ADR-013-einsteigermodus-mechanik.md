@@ -5,7 +5,7 @@
 | Status | **entschieden** (Spike S3, 28.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
-| Betrifft | Theme (Editor-Einstellungen, Admin), Benutzer-Meta `vereinswerk_mode` |
+| Betrifft | Theme (Editor-Einstellungen, Admin), Benutzer-Meta `wir_mittendrin_mode` |
 
 ## Kontext
 
@@ -15,7 +15,7 @@
 
 ## Entscheidung (Vorschlag)
 
-- Modus pro Benutzer (Benutzer-Meta `vereinswerk_mode`), Standard „Einsteiger“; Administratoren können den Modus für Rollen fest vorgeben; ein Wechsel blendet nur ein oder aus und löscht nichts (Plan 11).
+- Modus pro Benutzer (Benutzer-Meta `wir_mittendrin_mode`), Standard „Einsteiger“; Administratoren können den Modus für Rollen fest vorgeben; ein Wechsel blendet nur ein oder aus und löscht nichts (Plan 11).
 - Technik: **theme.json-Settings + Editor-Settings pro Benutzer**, **keine Entfernung von Block-Supports**:
   - eingeschränkte Freiwahl von Farben, Größen und Abständen (nur Palette und Presets) über theme.json-Settings und `block_editor_settings_all`
   - kuratierter Inserter über `allowed_block_types_all`
@@ -47,7 +47,7 @@
 ## Ergebnis des Spikes S3 (Phase 2, 28.11.2026)
 
 **Umsetzung:**
-- `packages/kernel-php/src/Editor/UserMode.php`: Benutzer-Meta `vereinswerk_mode`, Standard „beginner“, änderbar über `/wp/v2/users/me`
+- `packages/kernel-php/src/Editor/UserMode.php`: Benutzer-Meta `wir_mittendrin_mode`, Standard „beginner“, änderbar über `/wp/v2/users/me`
 - Umschalter im Editor-Menü (`src/editor/index.js`)
 
 **Ergebnis: Der Ansatz trägt.**
@@ -56,11 +56,11 @@
 - **Kein Datenverlust:**
   - E2E: Im Einsteigermodus fehlt der Padding-Regler, das gespeicherte Padding bleibt nach dem Speichern aber erhalten.
   - E2E: Im Expertenmodus ist der Regler wieder da.
-- **Kuratierter Inserter:** Im Einsteigermodus über `allowed_block_types_all` (nur `core/edit-post`), mit Filter `vereinswerk_beginner_blocks`.
+- **Kuratierter Inserter:** Im Einsteigermodus über `allowed_block_types_all` (nur `core/edit-post`), mit Filter `wir_mittendrin_beginner_blocks`.
 - **Moduswechsel:** Er erfolgt nur bei gespeichertem Beitrag (sonst Hinweis) und löscht nichts.
 
 **Offene Punkte:**
-- Feste Vorgaben je Rolle (Filter `vereinswerk_user_mode` ist vorbereitet) und Auswahl in der Verwaltung: Phase 4b.
+- Feste Vorgaben je Rolle (Filter `wir_mittendrin_user_mode` ist vorbereitet) und Auswahl in der Verwaltung: Phase 4b.
 - Die Liste der erlaubten Blöcke wird mit den Nutzertests geschärft (Q5).
 
 ## Verweise

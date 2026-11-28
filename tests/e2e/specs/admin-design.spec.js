@@ -51,8 +51,11 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			'Klarheit'
 		);
 		expect(
-			( await requestUtils.rest( { path: '/vereinswerk/v1/designs' } ) )
-				.active
+			(
+				await requestUtils.rest( {
+					path: '/wir-mittendrin/v1/designs',
+				} )
+			).active
 		).toBe( 'klarheit' );
 
 		await notice.getByRole( 'button', { name: 'Undo' } ).click();
@@ -62,8 +65,11 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 				.filter( { hasText: 'is active again' } )
 		).toBeVisible();
 		expect(
-			( await requestUtils.rest( { path: '/vereinswerk/v1/designs' } ) )
-				.active
+			(
+				await requestUtils.rest( {
+					path: '/wir-mittendrin/v1/designs',
+				} )
+			).active
 		).toBe( 'gemeinschaft' );
 	} );
 
@@ -88,8 +94,11 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 		).toBeVisible();
 		await dialog.getByRole( 'button', { name: 'Close' } ).first().click();
 		expect(
-			( await requestUtils.rest( { path: '/vereinswerk/v1/designs' } ) )
-				.active
+			(
+				await requestUtils.rest( {
+					path: '/wir-mittendrin/v1/designs',
+				} )
+			).active
 		).toBe( 'gemeinschaft' );
 	} );
 
@@ -99,12 +108,12 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 	} ) => {
 		// Eine Anpassung veröffentlichen, damit es etwas zurückzusetzen gibt.
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/draft',
+			path: '/wir-mittendrin/v1/designs/draft',
 			method: 'PATCH',
 			data: { changes: { 'styles.color.text': '#123456' } },
 		} );
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/draft/publish',
+			path: '/wir-mittendrin/v1/designs/draft/publish',
 			method: 'POST',
 		} );
 		await openApp( page, '/gestalten/designs' );
@@ -140,7 +149,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 				.filter( { hasText: 'The backup was restored.' } )
 		).toBeVisible();
 		const custom = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/versions',
+			path: '/wir-mittendrin/v1/designs/versions',
 		} );
 		expect( custom.length ).toBeGreaterThan( 0 );
 	} );
@@ -158,7 +167,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			'Draft: 1'
 		);
 		const draft = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
+			path: '/wir-mittendrin/v1/designs',
 		} );
 		expect( Object.keys( draft.draft.changes ) ).toContain(
 			'settings.color.palette.theme'
@@ -180,7 +189,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			page.getByTestId( 'notice' ).filter( { hasText: 'Published.' } )
 		).toBeVisible();
 		const published = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
+			path: '/wir-mittendrin/v1/designs',
 		} );
 		expect(
 			published.custom.palette.find( ( c ) => c.slug === 'primary' ).color
@@ -264,7 +273,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			page.getByTestId( 'notice' ).filter( { hasText: 'Published.' } )
 		).toBeVisible();
 		const after = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
+			path: '/wir-mittendrin/v1/designs',
 		} );
 		expect(
 			after.custom.palette.find( ( c ) => c.slug === 'primary' ).color
@@ -299,7 +308,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			page.getByText( 'Draft saved automatically.' )
 		).toBeVisible( { timeout: 10_000 } );
 		let layout = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/layout',
+			path: '/wir-mittendrin/v1/settings/layout',
 		} );
 		expect( layout.draft.logo_size ).toBe( 'large' );
 		expect( layout.published.logo_size ).toBe( '' );
@@ -319,7 +328,7 @@ test.describe( 'Verwaltung: Designs und Gestaltung', () => {
 			{ timeout: 10_000 }
 		);
 		layout = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/layout',
+			path: '/wir-mittendrin/v1/settings/layout',
 		} );
 		expect( layout.effective.logo_size ).toBe( '' );
 		expect( layout.hasDraft ).toBe( false );

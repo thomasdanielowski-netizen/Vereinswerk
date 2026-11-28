@@ -24,7 +24,7 @@ test.describe( 'Einrichtungsassistent', () => {
 	test.beforeEach( async ( { requestUtils } ) => {
 		await requestUtils.deleteAllPages();
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/setup/restart',
+			path: '/wir-mittendrin/v1/setup/restart',
 			method: 'POST',
 		} );
 		existing = await createPage(
@@ -43,7 +43,7 @@ test.describe( 'Einrichtungsassistent', () => {
 		page,
 		requestUtils,
 	} ) => {
-		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/assistent' );
+		await page.goto( '/wp-admin/admin.php?page=wir-mittendrin#/assistent' );
 		const steps = page.getByRole( 'navigation', { name: 'Setup steps' } );
 		await expect( steps.getByRole( 'button' ) ).toHaveText(
 			STEPS.map( ( s, i ) => `${ i + 1 }${ s }` )
@@ -172,7 +172,7 @@ test.describe( 'Einrichtungsassistent', () => {
 			false
 		);
 		const state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/setup',
+			path: '/wir-mittendrin/v1/setup',
 		} );
 		expect( state.state.status ).toBe( 'done' );
 	} );

@@ -6,7 +6,7 @@ const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const { createPage } = require( './helpers' );
 
 const PLACEHOLDER =
-	'/wp-content/themes/vereinswerk/assets/images/vorlagen/garten.jpg';
+	'/wp-content/themes/wir-mittendrin/assets/images/vorlagen/garten.jpg';
 
 test.describe( 'Editor-Hilfen', () => {
 	test.afterEach( async ( { requestUtils } ) => {
@@ -71,7 +71,7 @@ test.describe( 'Editor-Hilfen', () => {
 			'publish'
 		);
 		await page.goto(
-			'/wp-admin/admin.php?page=vereinswerk#/gestalten/boxen'
+			'/wp-admin/admin.php?page=wir-mittendrin#/gestalten/boxen'
 		);
 		await page
 			.getByRole( 'row' )
@@ -90,12 +90,12 @@ test.describe( 'Editor-Hilfen', () => {
 		);
 	} );
 
-	test( 'Website-Editor weist auf einen offenen Vereinswerk-Entwurf hin (Q1.05)', async ( {
+	test( 'Website-Editor weist auf einen offenen Wir-mittendrin-Entwurf hin (Q1.05)', async ( {
 		page,
 		requestUtils,
 	} ) => {
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/draft',
+			path: '/wir-mittendrin/v1/designs/draft',
 			method: 'PATCH',
 			data: { changes: { 'styles.color.background': '#fefefe' } },
 		} );
@@ -103,12 +103,12 @@ test.describe( 'Editor-Hilfen', () => {
 			await page.goto( '/wp-admin/site-editor.php' );
 			await expect(
 				page.locator( '.components-snackbar' ).filter( {
-					hasText: 'There are unpublished changes in Vereinswerk.',
+					hasText: 'There are unpublished changes in Wir-mittendrin.',
 				} )
 			).toBeVisible( { timeout: 20000 } );
 		} finally {
 			await requestUtils.rest( {
-				path: '/vereinswerk/v1/designs/draft',
+				path: '/wir-mittendrin/v1/designs/draft',
 				method: 'DELETE',
 			} );
 		}
@@ -164,7 +164,7 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { meta: { vereinswerk_mode: 'beginner' } },
+			data: { meta: { wir_mittendrin_mode: 'beginner' } },
 		} );
 		const created = await createPage(
 			requestUtils,
@@ -201,7 +201,7 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { meta: { vereinswerk_mode: 'expert' } },
+			data: { meta: { wir_mittendrin_mode: 'expert' } },
 		} );
 		await admin.visitAdminPage(
 			'post.php',
@@ -209,10 +209,11 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 		);
 		await expect
 			.poll( () =>
-				page.evaluate( () =>
-					window.wp.data
-						.select( 'core/block-editor' )
-						.getBlockOrder().length
+				page.evaluate(
+					() =>
+						window.wp.data
+							.select( 'core/block-editor' )
+							.getBlockOrder().length
 				)
 			)
 			.toBe( 1 );
@@ -223,7 +224,7 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { meta: { vereinswerk_mode: 'beginner' } },
+			data: { meta: { wir_mittendrin_mode: 'beginner' } },
 		} );
 	} );
 } );

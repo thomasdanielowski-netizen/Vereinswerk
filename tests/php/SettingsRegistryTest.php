@@ -2,17 +2,17 @@
 /**
  * Einstellungs-Registry und Speicher (T-UNIT-REGISTRY, T-UNIT-SETTINGS-DRAFT, ADR-022).
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-use Vereinswerk\Kernel\V1\Kernel;
-use Vereinswerk\Kernel\V1\Settings\ConflictException;
-use Vereinswerk\Kernel\V1\Settings\Registry;
-use Vereinswerk\Kernel\V1\Settings\Store;
+use WirMittendrin\Kernel\V1\Kernel;
+use WirMittendrin\Kernel\V1\Settings\ConflictException;
+use WirMittendrin\Kernel\V1\Settings\Registry;
+use WirMittendrin\Kernel\V1\Settings\Store;
 
 /**
- * @covers \Vereinswerk\Kernel\V1\Settings\Registry
- * @covers \Vereinswerk\Kernel\V1\Settings\Store
+ * @covers \WirMittendrin\Kernel\V1\Settings\Registry
+ * @covers \WirMittendrin\Kernel\V1\Settings\Store
  */
 class SettingsRegistryTest extends WP_UnitTestCase {
 
@@ -139,7 +139,7 @@ class SettingsRegistryTest extends WP_UnitTestCase {
 
 	public function test_unknown_stored_keys_are_ignored(): void {
 		update_option(
-			'vereinswerk_settings_demo',
+			'wir_mittendrin_settings_demo',
 			array(
 				'values'   => array(
 					'title'  => 'Ok',

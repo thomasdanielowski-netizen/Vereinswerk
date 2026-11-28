@@ -1,11 +1,11 @@
 <?php
 /**
- * REST-Schnittstelle der Einstellungs-Registry (`vereinswerk/v1`).
+ * REST-Schnittstelle der Einstellungs-Registry (`wir-mittendrin/v1`).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1\Settings;
+namespace WirMittendrin\Kernel\V1\Settings;
 
 use WP_Error;
 use WP_REST_Request;
@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
  */
 final class RestController {
 
-	public const NAMESPACE = 'vereinswerk/v1';
+	public const NAMESPACE = 'wir-mittendrin/v1';
 
 	/**
 	 * Konstruktor.
@@ -139,7 +139,7 @@ final class RestController {
 	public function can_manage( WP_REST_Request $request ) {
 		$section = $this->registry->section( (string) $request['section'] );
 		if ( null === $section ) {
-			return new WP_Error( 'vereinswerk_unknown_section', __( 'This settings area does not exist.', 'vereinswerk-kernel' ), array( 'status' => 404 ) );
+			return new WP_Error( 'wir_mittendrin_unknown_section', __( 'This settings area does not exist.', 'wir-mittendrin-kernel' ), array( 'status' => 404 ) );
 		}
 		return current_user_can( $section['capability'] );
 	}
@@ -233,7 +233,7 @@ final class RestController {
 		$section = (string) $request['section'];
 		$index   = (int) $request['index'];
 		if ( ! isset( $this->store->backups( $section )[ $index ] ) ) {
-			return new WP_Error( 'vereinswerk_unknown_backup', __( 'This backup no longer exists.', 'vereinswerk-kernel' ), array( 'status' => 404 ) );
+			return new WP_Error( 'wir_mittendrin_unknown_backup', __( 'This backup no longer exists.', 'wir-mittendrin-kernel' ), array( 'status' => 404 ) );
 		}
 		return $this->guarded( $request, fn( string $etag ) => $this->store->restore( $section, $index, $etag ) );
 	}
@@ -250,8 +250,8 @@ final class RestController {
 		$etag    = trim( (string) $request->get_header( 'if_match' ), "\" \t" );
 		if ( '' === $etag ) {
 			return new WP_Error(
-				'vereinswerk_precondition_required',
-				__( 'The current state of the settings is missing. Please reload the page and try again.', 'vereinswerk-kernel' ),
+				'wir_mittendrin_precondition_required',
+				__( 'The current state of the settings is missing. Please reload the page and try again.', 'wir-mittendrin-kernel' ),
 				array( 'status' => 428 )
 			);
 		}
@@ -259,12 +259,12 @@ final class RestController {
 			$write( $etag );
 		} catch ( ConflictException $conflict ) {
 			$user = $conflict->changed_by ? get_userdata( $conflict->changed_by ) : false;
-			$name = $user ? $user->display_name : __( 'Someone else', 'vereinswerk-kernel' );
+			$name = $user ? $user->display_name : __( 'Someone else', 'wir-mittendrin-kernel' );
 			return new WP_Error(
-				'vereinswerk_conflict',
+				'wir_mittendrin_conflict',
 				sprintf(
 					/* translators: %s: name of the person who changed the settings. */
-					__( '%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again.', 'vereinswerk-kernel' ),
+					__( '%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again.', 'wir-mittendrin-kernel' ),
 					$name
 				),
 				array(
@@ -303,7 +303,7 @@ final class RestController {
 		 * @param array<string,mixed>|WP_Error $clean   Bereinigte Werte.
 		 * @param string                       $section Bereich.
 		 */
-		return apply_filters( 'vereinswerk_settings_sanitize', $clean, $section );
+		return apply_filters( 'wir_mittendrin_settings_sanitize', $clean, $section );
 	}
 
 	/**

@@ -2,10 +2,10 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden und bestätigt** (Phase 3; Bestätigung durch den Auftraggeber am 28.11.2026, inkl. „Designwechsel nur über Vereinswerk“) |
+| Status | **entschieden und bestätigt** (Phase 3; Bestätigung durch den Auftraggeber am 28.11.2026, inkl. „Designwechsel nur über Wir-mittendrin“) |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
-| Betrifft | `themes/vereinswerk/theme.json`, `designs/`, `styles/sections/`, `patterns/header-*`/`footer-*`, `inc/Design/`, `assets/css/`, `packages/contrast/`, `tools/check-contrast.mjs`, `tools/check-theme-json.mjs` |
+| Betrifft | `themes/wir-mittendrin/theme.json`, `designs/`, `styles/sections/`, `patterns/header-*`/`footer-*`, `inc/Design/`, `assets/css/`, `packages/contrast/`, `tools/check-contrast.mjs`, `tools/check-theme-json.mjs` |
 
 ## Kontext
 
@@ -34,7 +34,7 @@
    - **Block-CSS** liegt in `assets/css/blocks/` und wird nur geladen, wenn der Block vorkommt.
 5. **Kopf- und Fußbereich-Varianten als Patterns:**
    - 7 Kopfbereiche: links, zentriert, geteilt, zweizeilig, kompakt, transparent, klassisch. 7 Fußbereiche: 1–4 Spalten, kompakt, umfangreich, klassisch.
-   - `parts/header.html` und `parts/footer.html` enthalten nur `vereinswerk/header-auto` bzw. `footer-auto`.
+   - `parts/header.html` und `parts/footer.html` enthalten nur `wir-mittendrin/header-auto` bzw. `footer-auto`.
    - Die Auswahl steht im Registry-Bereich `layout` (leer = Standard des Designs) und wird pro Design im Snapshot gesichert.
    - Im Site Editor angepasste Kopf-/Fußbereiche werden pro Design gesichert, beim Wechsel in den Papierkorb verschoben und wiederhergestellt.
 6. **Design-Optionen** sind Teil-theme.json-Daten im Manifest, die nach `slug` über die Werkswerte gelegt werden (Tradition „Originalfarbe“). `contrastWarning: true` kennzeichnet bewusst wählbare Kontrastunterschreitungen.
@@ -60,7 +60,7 @@
 - Inhalte sind designunabhängig: Section-Style-Namen und Block-Styles sind in allen Designs gleich.
 
 **Negativ / Risiken**
-- Im Site Editor gibt es keine Auswahl „Stile durchsuchen“ für die vier Designs (Wechsel nur über Vereinswerk → Design). Das wird in der Hilfe erklärt (Phase 4).
+- Im Site Editor gibt es keine Auswahl „Stile durchsuchen“ für die vier Designs (Wechsel nur über Wir-mittendrin → Design). Das wird in der Hilfe erklärt (Phase 4).
 - Theme-Pattern-Puffer: WordPress liest neue Pattern-Dateien erst mit einer neuen Theme-Version ein. Für die Entwicklung leert `seed-review-site.php` den Puffer.
 - Der Umbruch des mobilen Menüs ist im Core fest (600 px); Tradition wünscht ihn bei 1200 px (Spezifikation §5). Das ist offen und im Backlog vermerkt.
 

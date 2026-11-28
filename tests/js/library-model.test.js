@@ -1,6 +1,6 @@
 /**
  * T-UNIT-PATTERN-META (Bibliothekslogik), T-E2E-LIBRARY (Logik): Suche, Filter, Favoriten,
- * „Zuletzt verwendet“ und Einfügeposition (themes/vereinswerk/src/editor/library-model.js).
+ * „Zuletzt verwendet“ und Einfügeposition (themes/wir-mittendrin/src/editor/library-model.js).
  */
 import { describe, expect, it } from 'vitest';
 import {
@@ -15,32 +15,32 @@ import {
 	ownItems,
 	pushRecent,
 	toggleFavorite,
-} from '../../themes/vereinswerk/src/editor/library-model';
+} from '../../themes/wir-mittendrin/src/editor/library-model';
 
 const items = [
 	{
-		name: 'vereinswerk/banner-bild',
+		name: 'wir-mittendrin/banner-bild',
 		title: 'Banner mit Bild',
 		description: 'Großes Bild',
 		use: 'Startseite',
 		keywords: [ 'Kopfbild' ],
-		categories: [ 'vereinswerk-banner' ],
+		categories: [ 'wir-mittendrin-banner' ],
 	},
 	{
-		name: 'vereinswerk/karten-zwei',
+		name: 'wir-mittendrin/karten-zwei',
 		title: 'Zwei Karten mit Rahmen',
 		description: 'Vergleich',
 		use: 'Mitgliedschaft und Spende',
 		keywords: [ 'Karten' ],
-		categories: [ 'vereinswerk-karten' ],
+		categories: [ 'wir-mittendrin-karten' ],
 	},
 	{
-		name: 'vereinswerk/zitat',
+		name: 'wir-mittendrin/zitat',
 		title: 'Zitat',
 		description: 'Stimme',
 		use: 'Mitglieder zu Wort kommen lassen',
 		keywords: [],
-		categories: [ 'vereinswerk-hinweise' ],
+		categories: [ 'wir-mittendrin-hinweise' ],
 	},
 	{
 		name: 'core/block/7',
@@ -67,28 +67,28 @@ describe( 'filterItems', () => {
 	it( 'filtert nach Kategorie, Favoriten, Verlauf und eigenen Vorlagen', () => {
 		const names = ( list ) => list.map( ( i ) => i.name );
 		expect(
-			names( filterItems( items, { category: 'vereinswerk-karten' } ) )
-		).toEqual( [ 'vereinswerk/karten-zwei' ] );
+			names( filterItems( items, { category: 'wir-mittendrin-karten' } ) )
+		).toEqual( [ 'wir-mittendrin/karten-zwei' ] );
 		expect(
 			names(
 				filterItems( items, {
 					category: FAVORITES,
-					favorites: [ 'vereinswerk/zitat' ],
+					favorites: [ 'wir-mittendrin/zitat' ],
 				} )
 			)
-		).toEqual( [ 'vereinswerk/zitat' ] );
+		).toEqual( [ 'wir-mittendrin/zitat' ] );
 		expect(
 			names(
 				filterItems( items, {
 					category: RECENT,
 					recent: [
-						'vereinswerk/zitat',
-						'vereinswerk/banner-bild',
+						'wir-mittendrin/zitat',
+						'wir-mittendrin/banner-bild',
 						'gibt-es-nicht',
 					],
 				} )
 			)
-		).toEqual( [ 'vereinswerk/zitat', 'vereinswerk/banner-bild' ] );
+		).toEqual( [ 'wir-mittendrin/zitat', 'wir-mittendrin/banner-bild' ] );
 		expect( names( filterItems( items, { category: MINE } ) ) ).toEqual( [
 			'core/block/7',
 		] );

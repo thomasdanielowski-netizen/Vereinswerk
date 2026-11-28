@@ -1,22 +1,22 @@
 <?php
 /**
- * Gemeinsamer Kern von Vereinswerk.
+ * Gemeinsamer Kern von Wir-mittendrin.
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-namespace Vereinswerk\Kernel\V1;
+namespace WirMittendrin\Kernel\V1;
 
-use Vereinswerk\Kernel\V1\Compat\Requirements;
-use Vereinswerk\Kernel\V1\Editor\UsageIndex;
-use Vereinswerk\Kernel\V1\Editor\UserMode;
-use Vereinswerk\Kernel\V1\Organization\Organization;
-use Vereinswerk\Kernel\V1\Privacy\Defaults;
-use Vereinswerk\Kernel\V1\Render\HiddenSections;
-use Vereinswerk\Kernel\V1\Settings\Registry;
-use Vereinswerk\Kernel\V1\Settings\RestController;
-use Vereinswerk\Kernel\V1\Settings\Store;
-use Vereinswerk\Kernel\V1\Updates\SignatureVerifier;
+use WirMittendrin\Kernel\V1\Compat\Requirements;
+use WirMittendrin\Kernel\V1\Editor\UsageIndex;
+use WirMittendrin\Kernel\V1\Editor\UserMode;
+use WirMittendrin\Kernel\V1\Organization\Organization;
+use WirMittendrin\Kernel\V1\Privacy\Defaults;
+use WirMittendrin\Kernel\V1\Render\HiddenSections;
+use WirMittendrin\Kernel\V1\Settings\Registry;
+use WirMittendrin\Kernel\V1\Settings\RestController;
+use WirMittendrin\Kernel\V1\Settings\Store;
+use WirMittendrin\Kernel\V1\Updates\SignatureVerifier;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,10 +24,10 @@ defined( 'ABSPATH' ) || exit;
  * Einstiegspunkt und Dienst-Container des Kerns.
  *
  * Theme und Plugin greifen über `Kernel::instance()` bzw. die Action
- * `vereinswerk_kernel_loaded` auf die Dienste zu.
+ * `wir_mittendrin_kernel_loaded` auf die Dienste zu.
  *
- * Text-Domain: Im Quellcode steht 'vereinswerk-kernel'. tools/sync-kernel.mjs ersetzt sie je
- * Kopie durch 'vereinswerk' (Theme) bzw. 'vereinswerk-core' (Plugin), damit jedes Paket die
+ * Text-Domain: Im Quellcode steht 'wir-mittendrin-kernel'. tools/sync-kernel.mjs ersetzt sie je
+ * Kopie durch 'wir-mittendrin' (Theme) bzw. 'wir-mittendrin-core' (Plugin), damit jedes Paket die
  * Kern-Texte über seine eigenen Sprachdateien übersetzt.
  */
 final class Kernel {
@@ -81,7 +81,7 @@ final class Kernel {
 		 *
 		 * @param Kernel $kernel Kern.
 		 */
-		do_action( 'vereinswerk_kernel_loaded', self::$instance );
+		do_action( 'wir_mittendrin_kernel_loaded', self::$instance );
 	}
 
 	/**
@@ -91,7 +91,7 @@ final class Kernel {
 	 */
 	public static function instance(): Kernel {
 		if ( null === self::$instance ) {
-			throw new \LogicException( 'Vereinswerk kernel is not loaded yet. Use the vereinswerk_kernel_loaded action.' );
+			throw new \LogicException( 'Wir-mittendrin kernel is not loaded yet. Use the wir_mittendrin_kernel_loaded action.' );
 		}
 		return self::$instance;
 	}

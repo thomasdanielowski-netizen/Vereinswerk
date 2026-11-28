@@ -3,14 +3,14 @@ parameters:
 	level: 6
 	paths:
 		- packages/kernel-php/src
-		- themes/vereinswerk/functions.php
-		- themes/vereinswerk/inc
-		- plugins/vereinswerk-core/vereinswerk-core.php
-		- plugins/vereinswerk-core/src
+		- themes/wir-mittendrin/functions.php
+		- themes/wir-mittendrin/inc
+		- plugins/wir-mittendrin-core/wir-mittendrin-core.php
+		- plugins/wir-mittendrin-core/src
 	excludePaths:
-		- themes/vereinswerk/inc/kernel
-		- plugins/vereinswerk-core/src/kernel
-		- themes/vereinswerk/inc/Design/manifest-strings.php
+		- themes/wir-mittendrin/inc/kernel
+		- plugins/wir-mittendrin-core/src/kernel
+		- themes/wir-mittendrin/inc/Design/manifest-strings.php
 	bootstrapFiles:
 		- tools/phpstan/bootstrap.php
 	treatPhpDocTypesAsCertain: false

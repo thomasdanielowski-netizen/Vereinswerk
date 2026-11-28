@@ -2,14 +2,14 @@
 /**
  * PSR-4-Autoloader für den Kern (keine Composer-Laufzeitabhängigkeit).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
 defined( 'ABSPATH' ) || exit;
 
 spl_autoload_register(
 	static function ( string $class_name ): void {
-		$prefix = 'Vereinswerk\\Kernel\\V1\\';
+		$prefix = 'WirMittendrin\\Kernel\\V1\\';
 		if ( 0 !== strpos( $class_name, $prefix ) ) {
 			return;
 		}

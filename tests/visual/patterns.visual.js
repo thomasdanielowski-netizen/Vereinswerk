@@ -37,12 +37,14 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 
 	test.beforeAll( async () => {
 		const { context, utils } = await rest();
-		const library = await utils.rest( { path: '/vereinswerk/v1/library' } );
+		const library = await utils.rest( {
+			path: '/wir-mittendrin/v1/library',
+		} );
 		const patterns = await utils.rest( {
 			path: '/wp/v2/block-patterns/patterns',
 		} );
 		const sections = library.items.filter(
-			( i ) => ! i.categories.includes( 'vereinswerk-startseiten' )
+			( i ) => ! i.categories.includes( 'wir-mittendrin-startseiten' )
 		);
 		slugs = sections.map( ( i ) => i.name.split( '/' )[ 1 ] );
 		// Jeder Abschnitt in einer eigenen Gruppe mit Kennung, damit er einzeln geprüft werden kann.
@@ -81,7 +83,7 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 	test.afterAll( async () => {
 		const { context, utils } = await rest();
 		await utils.rest( {
-			path: '/vereinswerk/v1/designs/switch',
+			path: '/wir-mittendrin/v1/designs/switch',
 			method: 'POST',
 			data: { design: 'gemeinschaft' },
 		} );
@@ -93,7 +95,7 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 			test.setTimeout( 240_000 );
 			const { context: api, utils } = await rest();
 			await utils.rest( {
-				path: '/vereinswerk/v1/designs/switch',
+				path: '/wir-mittendrin/v1/designs/switch',
 				method: 'POST',
 				data: { design },
 			} );

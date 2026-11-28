@@ -3,18 +3,18 @@
  * Design-System (Phase 3, ADR-025): Block-Styles, Section Styles, Kopf-/Fußbereich-Varianten,
  * Design-Optionen, Template Parts in Snapshots, leere Vereinsdaten-Bindungen.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-use Vereinswerk\Kernel\V1\Kernel;
-use Vereinswerk\Theme\Design\BlockStyles;
-use Vereinswerk\Theme\Design\DesignManager;
-use Vereinswerk\Theme\Design\Layout;
+use WirMittendrin\Kernel\V1\Kernel;
+use WirMittendrin\Theme\Design\BlockStyles;
+use WirMittendrin\Theme\Design\DesignManager;
+use WirMittendrin\Theme\Design\Layout;
 
 /**
- * @covers \Vereinswerk\Theme\Design\Layout
- * @covers \Vereinswerk\Theme\Design\BlockStyles
- * @covers \Vereinswerk\Theme\Design\DesignManager
+ * @covers \WirMittendrin\Theme\Design\Layout
+ * @covers \WirMittendrin\Theme\Design\BlockStyles
+ * @covers \WirMittendrin\Theme\Design\DesignManager
  */
 class DesignSystemTest extends WP_UnitTestCase {
 
@@ -22,7 +22,7 @@ class DesignSystemTest extends WP_UnitTestCase {
 		parent::set_up();
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		delete_option( DesignManager::OPTION );
-		delete_option( 'vereinswerk_settings_layout' );
+		delete_option( 'wir_mittendrin_settings_layout' );
 		$this->publish( 'layout', array() );
 		$this->publish( 'organization', array() );
 		DesignManager::reset( DesignManager::DEFAULT );

@@ -3,7 +3,7 @@
  */
 import { Button } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { EmptyState, PageHeader, ToggleText } from '@vereinswerk/admin-ui';
+import { EmptyState, PageHeader, ToggleText } from '@wir-mittendrin/admin-ui';
 import { DESIGNS, IMG } from '../data';
 import { go, useStore } from '../store';
 import { ProjectsArt } from '../illustrations';
@@ -253,7 +253,7 @@ export function ManageHub() {
 						},
 						{
 							title: 'Updates',
-							text: 'Vereinswerk ist aktuell (Version 0.2.0)',
+							text: 'Wir-mittendrin ist aktuell (Version 0.2.0)',
 						},
 						{
 							title: 'Einstellungen',

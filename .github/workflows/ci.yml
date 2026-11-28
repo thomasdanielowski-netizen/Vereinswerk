@@ -1,4 +1,4 @@
-# Vereinswerk – kontinuierliche Integration (Plan §20, ADR-024).
+# Wir-mittendrin – kontinuierliche Integration (Plan §20, ADR-024).
 # PHPUnit und E2E laufen wie lokal gegen WordPress + SQLite (tools/local-env);
 # ein zusätzlicher wp-env-Job mit MariaDB ist vorerst nicht blockierend.
 name: CI
@@ -39,7 +39,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kontrastbericht, path: test-results/contrast/ }
-      - run: VEREINSWERK_PHASE=4b python3 tools/projekt/check-backlog.py
+      - run: WIR_MITTENDRIN_PHASE=4b python3 tools/projekt/check-backlog.py
       - name: Reproduzierbarer ZIP-Build
         run: |
           node tools/build-zip.mjs
@@ -122,14 +122,14 @@ jobs:
       - run: npm run build
       - run: npm run env:start
       - run: npx playwright test --config tests/e2e/playwright.config.js --project ${{ matrix.browser }} --trace off
-      - name: Keine PHP-Meldungen aus Vereinswerk-Code
+      - name: Keine PHP-Meldungen aus Wir-mittendrin-Code
         if: always()
         run: |
           touch .local/debug.log
           echo "Alle Einträge (zur Information, z. B. aus dem WordPress-Core):"
           cat .local/debug.log
-          if grep -E "themes/vereinswerk|plugins/vereinswerk-core|/kernel/" .local/debug.log; then
-            echo "::error::PHP-Meldungen aus Vereinswerk-Code gefunden"; exit 1
+          if grep -E "themes/wir-mittendrin|plugins/wir-mittendrin-core|/kernel/" .local/debug.log; then
+            echo "::error::PHP-Meldungen aus Wir-mittendrin-Code gefunden"; exit 1
           fi
       - uses: actions/upload-artifact@v4
         if: failure()
@@ -209,7 +209,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: npx wp-env start
-      - run: npx wp-env run tests-cli wp theme activate vereinswerk
-      - run: npx wp-env run tests-cli wp plugin activate vereinswerk-core
-      - run: npx wp-env run tests-cli wp eval 'echo \Vereinswerk\Kernel\V1\Kernel::instance()->version;'
+      - run: npx wp-env run tests-cli wp theme activate wir-mittendrin
+      - run: npx wp-env run tests-cli wp plugin activate wir-mittendrin-core
+      - run: npx wp-env run tests-cli wp eval 'echo \WirMittendrin\Kernel\V1\Kernel::instance()->version;'
       - run: npx wp-env run tests-cli wp db query 'SELECT VERSION();'

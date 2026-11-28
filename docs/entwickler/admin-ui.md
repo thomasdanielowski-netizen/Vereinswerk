@@ -5,8 +5,8 @@ Stand Phase 4a (28.11.2026). Entscheidung: ADR-026. Gestaltungsregeln: `docs/ux/
 ## Einbinden
 
 ```js
-import { ActionBar, ChoiceTiles, HelpBlock } from '@vereinswerk/admin-ui';
-import '@vereinswerk/admin-ui/src/style.scss';
+import { ActionBar, ChoiceTiles, HelpBlock } from '@wir-mittendrin/admin-ui';
+import '@wir-mittendrin/admin-ui/src/style.scss';
 ```
 
 - **Paket:** npm-Workspace, Build über `@wordpress/scripts` des jeweiligen Pakets.
@@ -51,13 +51,13 @@ import '@vereinswerk/admin-ui/src/style.scss';
 
 ## Verwaltungs-App (Phase 4b-1, ADR-027)
 
-**Ort:** `themes/vereinswerk/src/admin/` (Bundle `build/admin.js`, `build/admin.css`); Server: `themes/vereinswerk/inc/Admin/`.
+**Ort:** `themes/wir-mittendrin/src/admin/` (Bundle `build/admin.js`, `build/admin.css`); Server: `themes/wir-mittendrin/inc/Admin/`.
 
 | Datei | Aufgabe |
 |---|---|
 | `index.js`, `app.js` | Einstieg, Hülle (Kopfzeile, Navigation, Routen, „Alles veröffentlichen“, Warnung beim Verlassen) |
-| `context.js` | Startdaten (`window.vereinswerkAdmin`), Modus, Meldungen, Entwurfszähler, ungespeicherte Änderungen |
-| `api.js`, `router.js` | REST-Hilfen (`vereinswerk/v1`, ETag), Hash-Routen und Zuordnung Route → Aufgabe |
+| `context.js` | Startdaten (`window.wirMittendrinAdmin`), Modus, Meldungen, Entwurfszähler, ungespeicherte Änderungen |
+| `api.js`, `router.js` | REST-Hilfen (`wir-mittendrin/v1`, ETag), Hash-Routen und Zuordnung Route → Aufgabe |
 | `hooks/use-section.js` | Registry-Bereich mit Entwurf, Autospeichern (2 s), Veröffentlichen, Verwerfen, Zurücksetzen, Konflikt |
 | `hooks/use-designs.js` | Designs, Wechsel mit Rückgängig, Zurücksetzen, Gestaltungs-Entwurf |
 | `components/` | Hinweisbereich, Suche, Konflikt, weiche Sperre, Mediathek, Aktionen einer Einstellungsseite, Registry-Felder |
@@ -71,4 +71,4 @@ import '@vereinswerk/admin-ui/src/style.scss';
 4. Texte englisch mit `__()`, Übersetzung in `tools/i18n/translations_de_admin.py`, dann `npm run i18n`.
 5. Tests: E2E in `tests/e2e/specs/admin*.spec.js`, Route in die axe-Liste von `a11y.spec.js` und in `tests/visual/admin.visual.js`.
 
-**Lokal:** `npm run build`, `npm run env:start`, dann http://localhost:8889/wp-admin/admin.php?page=vereinswerk (admin / password).
+**Lokal:** `npm run build`, `npm run env:start`, dann http://localhost:8889/wp-admin/admin.php?page=wir-mittendrin (admin / password).

@@ -18,7 +18,7 @@ export function contrastRating( foreground, background, large = false ) {
 		return {
 			level: 'unknown',
 			ratio: '–',
-			label: __( 'Cannot be checked', 'vereinswerk' ),
+			label: __( 'Cannot be checked', 'wir-mittendrin' ),
 		};
 	}
 	const text = formatRatio( ratio ).replace( '.', ',' ) + ' : 1';
@@ -26,7 +26,7 @@ export function contrastRating( foreground, background, large = false ) {
 		return {
 			level: 'good',
 			ratio: text,
-			label: __( 'Easy to read', 'vereinswerk' ),
+			label: __( 'Easy to read', 'wir-mittendrin' ),
 		};
 	}
 	if ( ratio >= AA.large ) {
@@ -34,18 +34,21 @@ export function contrastRating( foreground, background, large = false ) {
 			? {
 					level: 'good',
 					ratio: text,
-					label: __( 'Easy to read (large text)', 'vereinswerk' ),
+					label: __( 'Easy to read (large text)', 'wir-mittendrin' ),
 				}
 			: {
 					level: 'large',
 					ratio: text,
-					label: __( 'Only suitable for large text', 'vereinswerk' ),
+					label: __(
+						'Only suitable for large text',
+						'wir-mittendrin'
+					),
 				};
 	}
 	return {
 		level: 'poor',
 		ratio: text,
-		label: __( 'Hard to read', 'vereinswerk' ),
+		label: __( 'Hard to read', 'wir-mittendrin' ),
 	};
 }
 
@@ -95,7 +98,7 @@ export function searchSettings( index, query ) {
  */
 export function draftLabel( count ) {
 	if ( count <= 0 ) {
-		return __( 'All changes are published.', 'vereinswerk' );
+		return __( 'All changes are published.', 'wir-mittendrin' );
 	}
 	return sprintf(
 		/* translators: %d: number of unpublished changes. */
@@ -103,7 +106,7 @@ export function draftLabel( count ) {
 			'You are looking at an unpublished draft (%d change).',
 			'You are looking at an unpublished draft (%d changes).',
 			count,
-			'vereinswerk'
+			'wir-mittendrin'
 		),
 		count
 	);

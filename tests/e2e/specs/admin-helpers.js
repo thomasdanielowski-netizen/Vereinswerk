@@ -10,7 +10,7 @@ const { expect } = require( '@wordpress/e2e-test-utils-playwright' );
  * @param {string} route Hash-Route, z. B. /gestalten/farben.
  */
 async function openApp( page, route = '/' ) {
-	await page.goto( `/wp-admin/admin.php?page=vereinswerk#${ route }` );
+	await page.goto( `/wp-admin/admin.php?page=wir-mittendrin#${ route }` );
 	await expect( page.locator( '.vw-app .vw-main h1' ).first() ).toBeVisible();
 }
 
@@ -70,16 +70,16 @@ async function loginAs( browser, username ) {
  */
 async function resetSection( requestUtils, section ) {
 	const current = await requestUtils.rest( {
-		path: `/vereinswerk/v1/settings/${ section }`,
+		path: `/wir-mittendrin/v1/settings/${ section }`,
 	} );
 	const reset = await requestUtils.rest( {
-		path: `/vereinswerk/v1/settings/${ section }/reset`,
+		path: `/wir-mittendrin/v1/settings/${ section }/reset`,
 		method: 'POST',
 		headers: { 'If-Match': `"${ current.etag }"` },
 		data: { keys: [] },
 	} );
 	await requestUtils.rest( {
-		path: `/vereinswerk/v1/settings/${ section }/publish`,
+		path: `/wir-mittendrin/v1/settings/${ section }/publish`,
 		method: 'POST',
 		headers: { 'If-Match': `"${ reset.etag }"` },
 	} );
@@ -93,17 +93,17 @@ async function resetSection( requestUtils, section ) {
  */
 async function resetDesign( requestUtils, design = 'gemeinschaft' ) {
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/draft',
+		path: '/wir-mittendrin/v1/designs/draft',
 		method: 'DELETE',
 	} );
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/switch',
+		path: '/wir-mittendrin/v1/designs/switch',
 		method: 'POST',
 		data: { design },
 	} );
 	// Eigene Farben und Schriften des Designs entfernen (über Entwurf + Veröffentlichen).
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/draft',
+		path: '/wir-mittendrin/v1/designs/draft',
 		method: 'PATCH',
 		data: {
 			changes: {
@@ -114,7 +114,7 @@ async function resetDesign( requestUtils, design = 'gemeinschaft' ) {
 		},
 	} );
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/draft/publish',
+		path: '/wir-mittendrin/v1/designs/draft/publish',
 		method: 'POST',
 		data: { force: true },
 	} );

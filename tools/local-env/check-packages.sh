@@ -8,9 +8,9 @@ ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 CACHE="$ROOT/.local/cache"
 DIR="$ROOT/.local/package-check"
 REPORT="$ROOT/test-results/package-check"
-WP_VERSION="${VEREINSWERK_WP_VERSION:-7.1.5}"
-THEME_ZIP="$(ls "$ROOT"/dist/vereinswerk-[0-9]*.zip | head -1)"
-PLUGIN_ZIP="$(ls "$ROOT"/dist/vereinswerk-core-[0-9]*.zip | head -1)"
+WP_VERSION="${WIR_MITTENDRIN_WP_VERSION:-7.1.5}"
+THEME_ZIP="$(ls "$ROOT"/dist/wir-mittendrin-[0-9]*.zip | head -1)"
+PLUGIN_ZIP="$(ls "$ROOT"/dist/wir-mittendrin-core-[0-9]*.zip | head -1)"
 ROOTFLAG=""
 [ "$(id -u)" = "0" ] && ROOTFLAG="--allow-root"
 wp() { php "$CACHE/wp-cli.phar" $ROOTFLAG --path="$DIR/wordpress" "$@"; }
@@ -36,9 +36,9 @@ wp plugin install "$PLUGIN_ZIP" --activate
 wp plugin activate theme-check plugin-check > /dev/null
 
 echo "=== Theme Check ($(basename "$THEME_ZIP"))"
-wp theme-check run vereinswerk | tee "$REPORT/theme-check.txt"
+wp theme-check run wir-mittendrin | tee "$REPORT/theme-check.txt"
 echo "=== Plugin Check ($(basename "$PLUGIN_ZIP"))"
-wp plugin check vereinswerk-core --format=csv | tee "$REPORT/plugin-check.csv" || true
+wp plugin check wir-mittendrin-core --format=csv | tee "$REPORT/plugin-check.csv" || true
 
 echo "=== PHP-Fehlerprotokoll"
 if [ -s "$DIR/debug.log" ]; then cat "$DIR/debug.log"; exit 1; else echo "keine Einträge"; fi

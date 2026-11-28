@@ -2,7 +2,7 @@
 /**
  * Version dieser Kernkopie (aus tools/requirements.json synchronisiert).
  *
- * @package Vereinswerk\Kernel
+ * @package WirMittendrin\Kernel
  */
 
-return '0.4.0';
+return '0.4.1';

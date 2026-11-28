@@ -13,7 +13,7 @@ const DESIGNS = {
 
 async function switchTo( requestUtils, design ) {
 	await requestUtils.rest( {
-		path: '/vereinswerk/v1/designs/switch',
+		path: '/wir-mittendrin/v1/designs/switch',
 		method: 'POST',
 		data: { design },
 	} );
@@ -86,7 +86,7 @@ test.describe( 'Design-System', () => {
 	} ) => {
 		await switchTo( requestUtils, 'gemeinschaft' );
 		await requestUtils.rest( {
-			path: '/wp/v2/template-parts/vereinswerk//header',
+			path: '/wp/v2/template-parts/wir-mittendrin//header',
 			method: 'POST',
 			data: {
 				content:
@@ -117,7 +117,7 @@ test.describe( 'Design-System', () => {
 			await requestUtils.rest( {
 				path: '/wp/v2/block-patterns/patterns',
 			} )
-		).filter( ( p ) => p.name.startsWith( 'vereinswerk/' ) );
+		).filter( ( p ) => p.name.startsWith( 'wir-mittendrin/' ) );
 		const templates = await requestUtils.rest( {
 			path: '/wp/v2/templates',
 			params: { context: 'edit' },
@@ -125,7 +125,7 @@ test.describe( 'Design-System', () => {
 		const sources = [
 			...patterns.map( ( p ) => [ p.name, p.content ] ),
 			...templates
-				.filter( ( t ) => t.theme === 'vereinswerk' )
+				.filter( ( t ) => t.theme === 'wir-mittendrin' )
 				.map( ( t ) => [ t.id, t.content.raw ] ),
 		];
 		expect( patterns.length ).toBeGreaterThanOrEqual( 17 );

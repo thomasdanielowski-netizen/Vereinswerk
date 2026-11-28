@@ -4,7 +4,7 @@
 |---|---|
 | Charakter | Ruhig, minimal, maximal lesbar |
 | Geeignet für | Vereine mit viel Information, Selbsthilfe- und Beratungsorganisationen, ältere oder sehbeeinträchtigte Zielgruppen |
-| Dateien | `themes/vereinswerk/designs/klarheit/` (`theme.json`, `design.json`, `design.css`) |
+| Dateien | `themes/wir-mittendrin/designs/klarheit/` (`theme.json`, `design.json`, `design.css`) |
 | Schriften | Atkinson Hyperlegible Next, Atkinson Hyperlegible Next (lokal, OFL-1.1, ADR-010) |
 | Inhaltsbreite / weite Breite | 680px / 1140px |
 | Kontrast | alle Paare WCAG 2.2 AA (`docs/designs/kontrast.md`) |

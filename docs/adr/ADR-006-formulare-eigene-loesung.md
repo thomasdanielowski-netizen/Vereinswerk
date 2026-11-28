@@ -5,7 +5,7 @@
 | Status | **entschieden** |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam (Verzicht auf Datei-Uploads bestätigt in E10) |
-| Betrifft | Plugin (Modul Formulare, Blöcke `vereinswerk/form` + `field-*`) |
+| Betrifft | Plugin (Modul Formulare, Blöcke `wir-mittendrin/form` + `field-*`) |
 
 ## Kontext
 
@@ -21,7 +21,7 @@
 - Schutz: Nonce, Honeypot, Mindestausfüllzeit (signierter Zeitstempel), Rate Limiting pro gehashter IP und Formular, optionale Proof-of-Work-Prüfung ohne externe Dienste, Header-Injection-Schutz bei `wp_mail`; Seiten-Cache-taugliche Tokens (Plan 13, 13.3).
 - Speicherung standardmäßig **aus**; wenn aktiv, verschlüsselt (ADR-017) mit Löschfrist (Standard 90 Tage) per Cron; Anbindung an Privacy-API (Exporter/Eraser), Textvorschlag für die Datenschutzerklärung (Plan 14).
 - Nicht-Öffentlichkeit von `vw_submission` und Negativtests gemäß Plan 13.2.
-- Erweiterungspunkt `vereinswerk_form_spam_checks`.
+- Erweiterungspunkt `wir_mittendrin_form_spam_checks`.
 
 ## Betrachtete Alternativen
 

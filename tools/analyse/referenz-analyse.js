@@ -133,7 +133,7 @@ const PROPS = [
 			deviceScaleFactor: 1,
 			locale: 'de-DE',
 			userAgent:
-				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 (Vereinswerk-Analyse)',
+				'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36 (Wir-mittendrin-Analyse)',
 		} );
 		const page = await ctx.newPage();
 		const external = new Set();

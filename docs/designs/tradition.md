@@ -4,11 +4,11 @@
 |---|---|
 | Stand | 27.11.2026, Phase 1b, Version 1.0 der Spezifikation |
 | Grundlage | `docs/analyse/referenz-wir-mittendrin/analyse.md` + `messwerte.json` (gemessen am 27.11.2026) |
-| Ziel | Besucher der bisherigen TYPO3-Seite finden nach dem Wechsel ein **weitgehend vertrautes Erscheinungsbild**. Die Seite wird mit der gemeinsamen Vereinswerk-Komponentenbibliothek umgesetzt und ist barriereärmer, schneller und sicherer. |
+| Ziel | Besucher der bisherigen TYPO3-Seite finden nach dem Wechsel ein **weitgehend vertrautes Erscheinungsbild**. Die Seite wird mit der gemeinsamen Wir-mittendrin-Komponentenbibliothek umgesetzt und ist barriereärmer, schneller und sicherer. |
 | Gilt für | Style Variation `styles/tradition.json`, `designs/tradition/design.json`, `designs/tradition/design.css`, Template-Part-Varianten `header-klassisch`, `footer-klassisch`, Demo-Set „Tradition“ |
 | Verbindliche Regeln | keine Übernahme von TYPO3-Code, CSS-Dateien oder Originalbildern; keine Ressourcen von der Live-Seite laden; Logo und Fotos lädt der Administrator rechtmäßig hoch; die Schrift wird aus der offiziellen OFL-Quelle neu eingebunden |
 
-Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen Vereinswerk-Tokens** abgebildet (Spalte „Token“). Abweichungen stehen in Abschnitt 11 mit Begründung.
+Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen Wir-mittendrin-Tokens** abgebildet (Spalte „Token“). Abweichungen stehen in Abschnitt 11 mit Begründung.
 
 ---
 
@@ -22,7 +22,7 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 
 ## 2. Farb-Tokens
 
-| Token (Vereinswerk) | Referenz | Tradition-Wert | Verwendung |
+| Token (Wir-mittendrin) | Referenz | Tradition-Wert | Verwendung |
 |---|---|---|---|
 | `primary` | `#EA670C` | `#EA670C` | Markenfarbe: Flächen, Rahmen, Symbole, große Hervorhebungen (≥ 24 px oder ≥ 18,66 px fett) |
 | `primary-strong` (neu, Textvariante) | `#B9520A` (im Referenz-CSS vorhanden) | `#B9520A` | orange Text in Normalgröße, Links auf Grau, Button-Hover, Flächen mit weißem Fließtext (Kontrast 4,91 : 1 zu Weiß) |
@@ -89,7 +89,7 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 | Aktiver Menüpunkt | Farbe `primary` **und** Unterstreichung 2 px (A4); `aria-current="page"` (Core) |
 | Hover Menülink | Farbe `primary-strong` |
 | Spenden-Button | Outline-Pille: Rahmen 2 px `primary`, Text `primary-strong` 700, Padding 9/40/11 px; Hover gefüllt `primary-strong` + Halo `accent`; auf der Spendenseite gefüllt |
-| Untermenüs | Die Referenz hat keine; Vereinswerk zeigt sie im Stil der Referenz-CSS: weiße Fläche, Schatten `shadow.header`, Trennlinien `#F0F0F0`, Links 18 px |
+| Untermenüs | Die Referenz hat keine; Wir-mittendrin zeigt sie im Stil der Referenz-CSS: weiße Fläche, Schatten `shadow.header`, Trennlinien `#F0F0F0`, Links 18 px |
 | ≤ 1200 px | weißer Header 70 px, Bildzeichen-Logo, **Menü-Button** (Core-Overlay-Schalter, Symbol: drei orange Striche/„X“, beschriftet „Menü“ für Screenreader) |
 | Mobiles Menü | Panel unter dem Header in voller Breite, weiß, Einträge 20 px mit 20 px vertikalem Abstand, Trennlinien `#F0F0F0`, Spenden-Button als letzter Eintrag; Schließen mit Escape, Fokusfalle (Core) |
 | Sprungziele | `scroll-padding-top: 90px` (Desktop) / `80px` (mobil), A9 |
@@ -101,24 +101,24 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 | Startseite (`hero-tradition-gross`) | Cover-Block, Mindesthöhe 830 px Desktop / 400 px Tablet / angepasst an den Inhalt mobil; Fokuspunkt einstellbar (Desktop und Smartphone getrennt); Overlay: kein Schleier (das Referenzbild ist hell), optional weißer Schleier 0–60 %; Inhalt linksbündig im Container, Abstand oben 100 px unterhalb des Headers; H1 52 px mit Markenwort; Unterzeile 20 px; 2 Buttons (gefüllt + Outline), mobil untereinander |
 | Unterseiten (`hero-tradition-seite`) | Mindesthöhe 550 px / 400 px / 250 px; **weißer Schleier ca. 60 %** über dem Bild; H1 in `primary` (Seitentitel), optional Einleitungstext |
 | Welle | eigene SVG-Form (neu gezeichnet), Farbe `accent`, Höhe `clamp(90px,10vw,164px)`, ragt 40 % in den nächsten Abschnitt; als Block-Style „Welle unten“ für Cover und Group verfügbar (dekorativ, `aria-hidden`) |
-| Einblenden | Text fährt sanft von links ein (Vereinswerk-Animation „Einschieben links“), nur ohne Reduced Motion |
+| Einblenden | Text fährt sanft von links ein (Wir-mittendrin-Animation „Einschieben links“), nur ohne Reduced Motion |
 | Lesbarkeit | Bei Text auf Bild prüft der Editor den Kontrast gegen den Schleier und warnt, falls der Schleier zu schwach ist |
 
 ## 7. Inhaltsbausteine (Abbildung auf die Komponentenbibliothek)
 
-| Referenzbaustein | Vereinswerk-Umsetzung | Tradition-Ausprägung |
+| Referenzbaustein | Wir-mittendrin-Umsetzung | Tradition-Ausprägung |
 |---|---|---|
 | Text zentriert mit Markenwort | Core Heading/Paragraph, Pattern „Überschrift mit Einleitung“ | H2 zentriert, Markenwort orange fett |
 | 2-spaltiger Text | Core Paragraph mit Block-Style „Zwei Spalten“ (CSS `column-count: 2`, Abstand 40 px, mobil einspaltig) | dto. |
-| Bild-Slider + Text (Raster 2-spaltig, Bild links/rechts) | Pattern „Bild mit Text“ / „Text mit Bild“: Core Columns + `vereinswerk/slider` (Bild-Slideshow) bzw. Core Image | Bild quadratisch 1:1, Radius `radius.image`, **versetzter Pfirsich-Schatten**, Slider-Steuerung: Punkte (aktiv `primary`) + Pfeile, unten im Bild, **beschriftet** („Vorheriges Bild“/„Nächstes Bild“/„Bild 2 von 4“), kein Autoplay, Überblendung |
+| Bild-Slider + Text (Raster 2-spaltig, Bild links/rechts) | Pattern „Bild mit Text“ / „Text mit Bild“: Core Columns + `wir-mittendrin/slider` (Bild-Slideshow) bzw. Core Image | Bild quadratisch 1:1, Radius `radius.image`, **versetzter Pfirsich-Schatten**, Slider-Steuerung: Punkte (aktiv `primary`) + Pfeile, unten im Bild, **beschriftet** („Vorheriges Bild“/„Nächstes Bild“/„Bild 2 von 4“), kein Autoplay, Überblendung |
 | Text-Bild mit Hintergrund | Pattern „Text mit Hochformatbild auf Hintergrund“: Cover (Bild + 90 % Weißschleier) mit Section Style „Linien oben/unten“ (3 px `accent`) | Hochformatbild rechts (1:2), Radius, Pfirsich-Schatten (statisch; Animation optional, A8) |
 | Text auf Bild | Pattern „Text auf Bild“: Cover mit hellem Schleier, Text `text-on-image`, Überschrift fett, großer Text `x-large`, Outline-Button, Welle unten | dto. |
 | Kontaktbox (orange Box überlappt Bild) | Pattern „Box mit Bild (überlappend)“: Group mit Section Style `abschnitt-akzent` + Image, CSS-Grid-Überlappung (Theme-CSS, ohne Positionierungs-Hacks) | Box `primary-strong` (Standard) bzw. `primary` (Option), Radius, Text weiß, Button weiß mit `heading`-Text; mobil: Bild oben, Box darunter |
-| Graue Box | Section Style `karte-flaeche` (`base-alt`, Radius, Innenabstand 80 px / 4 %) | dto.; Downloads als `vereinswerk/downloads` statt H1-Links (A5) |
-| Kartenbox mit Einwilligung | `vereinswerk/map-link` bzw. `vereinswerk/privacy-embed` | lokales Platzhalterbild (vom Verein: eigener Kartenausschnitt mit Lizenz, z. B. OpenStreetMap-Export), weiße Box mit Rahmen, Button `primary` |
+| Graue Box | Section Style `karte-flaeche` (`base-alt`, Radius, Innenabstand 80 px / 4 %) | dto.; Downloads als `wir-mittendrin/downloads` statt H1-Links (A5) |
+| Kartenbox mit Einwilligung | `wir-mittendrin/map-link` bzw. `wir-mittendrin/privacy-embed` | lokales Platzhalterbild (vom Verein: eigener Kartenausschnitt mit Lizenz, z. B. OpenStreetMap-Export), weiße Box mit Rahmen, Button `primary` |
 | Vorstandsliste | Personen-Modul, Darstellung „Kompakte Liste 3-spaltig“ | Funktion `primary-strong` klein (16 px, 600), Name 20 px |
 | Unterstützerliste (orange Box) | Partner-Modul (Darstellung „Namensliste“) oder Pattern „Dankesliste“ | Box `abschnitt-akzent`, zentriert |
-| Spendenbox | `vereinswerk/donation` | Box `abschnitt-akzent`; IBAN mit Kopieren-Button, BIC, Bank, EPC-QR-Code auf weißem Feld, PayPal-Button |
+| Spendenbox | `wir-mittendrin/donation` | Box `abschnitt-akzent`; IBAN mit Kopieren-Button, BIC, Bank, EPC-QR-Code auf weißem Feld, PayPal-Button |
 | Listen | Core List mit Block-Style „Punkte Marke“ | Punkte 14 px `primary`, Einzug 32 px; Unterlisten `primary-soft` |
 | Externe Links | Theme-CSS | Symbol „extern“ + Text „(öffnet externe Seite)“ für Screenreader |
 
@@ -154,7 +154,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 
 | Effekt | Referenz | Tradition |
 |---|---|---|
-| Einblenden beim Scrollen | fadeInLeft/Right/Up | Vereinswerk-Animation „sanft einblenden“ (Standard: an, Desktop); mobil aus; aus bei Reduced Motion |
+| Einblenden beim Scrollen | fadeInLeft/Right/Up | Wir-mittendrin-Animation „sanft einblenden“ (Standard: an, Desktop); mobil aus; aus bei Reduced Motion |
 | Animierter Bildschatten | Endlosschleife 8 s | **standardmäßig aus** (A8), optional „lebendiger Schatten“, nie bei Reduced Motion |
 | Header-Übergang | 0,3 s | dto., nicht bei Reduced Motion |
 | Slider | Überblenden, kein Autoplay | dto.; Autoplay nur optional mit Pause-Schalter |

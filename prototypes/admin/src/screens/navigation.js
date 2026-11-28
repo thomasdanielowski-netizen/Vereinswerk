@@ -9,7 +9,7 @@ import {
 	HelpBlock,
 	PageHeader,
 	WhereVisible,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { PAGES } from '../data';
 import { useStore } from '../store';
 

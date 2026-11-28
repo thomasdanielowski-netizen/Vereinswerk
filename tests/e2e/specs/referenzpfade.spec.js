@@ -28,7 +28,7 @@ test.describe( 'Referenzpfade (Soll-Schritte, Einsteigermodus)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { meta: { vereinswerk_mode: 'beginner' } },
+			data: { meta: { wir_mittendrin_mode: 'beginner' } },
 		} );
 		settings = await requestUtils.rest( { path: '/wp/v2/settings' } );
 		front = await requestUtils.rest( {
@@ -66,10 +66,10 @@ test.describe( 'Referenzpfade (Soll-Schritte, Einsteigermodus)', () => {
 
 	async function openHomePage( page, step ) {
 		await page.goto( '/wp-admin/' );
-		await step( 'Vereinswerk', () =>
+		await step( 'Wir-mittendrin', () =>
 			page
 				.locator( '#adminmenu' )
-				.getByRole( 'link', { name: 'Vereinswerk', exact: true } )
+				.getByRole( 'link', { name: 'Wir-mittendrin', exact: true } )
 				.click()
 		);
 		await step( 'Startseite bearbeiten', () =>
@@ -150,10 +150,10 @@ test.describe( 'Referenzpfade (Soll-Schritte, Einsteigermodus)', () => {
 	} ) => {
 		const { steps, step } = counter();
 		await page.goto( '/wp-admin/' );
-		await step( 'Vereinswerk', () =>
+		await step( 'Wir-mittendrin', () =>
 			page
 				.locator( '#adminmenu' )
-				.getByRole( 'link', { name: 'Vereinswerk', exact: true } )
+				.getByRole( 'link', { name: 'Wir-mittendrin', exact: true } )
 				.click()
 		);
 		await step( 'Schnellstart', () =>
@@ -194,10 +194,10 @@ test.describe( 'Referenzpfade (Soll-Schritte, Einsteigermodus)', () => {
 		} );
 		const { steps, step } = counter();
 		await page.goto( '/wp-admin/' );
-		await step( 'Vereinswerk', () =>
+		await step( 'Wir-mittendrin', () =>
 			page
 				.locator( '#adminmenu' )
-				.getByRole( 'link', { name: 'Vereinswerk', exact: true } )
+				.getByRole( 'link', { name: 'Wir-mittendrin', exact: true } )
 				.click()
 		);
 		await step( 'Inhalte pflegen', () =>

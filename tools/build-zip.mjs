@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Erzeugt reproduzierbare Installationspakete (Plan §18, ADR-018):
- *   dist/vereinswerk-<version>.zip, dist/vereinswerk-core-<version>.zip
+ *   dist/wir-mittendrin-<version>.zip, dist/wir-mittendrin-core-<version>.zip
  * sowie je ein (noch unsigniertes) Release-Manifest `<zip>.json` mit SHA-256.
  *
  * Reproduzierbar: sortierte Einträge, feste Zeitstempel und Rechte, keine
@@ -34,18 +34,18 @@ const EXCLUDE = [
 
 const PACKAGES = [
 	{
-		dir: 'themes/vereinswerk',
+		dir: 'themes/wir-mittendrin',
 		slug: REQ.packages.theme.slug,
 		version: REQ.packages.theme.version,
-		requires: { 'vereinswerk-core': null },
+		requires: { 'wir-mittendrin-core': null },
 		// JavaScript-Quellen (das Theme liefert nur build/ aus).
 		exclude: [ /^src(\/|$)/ ],
 	},
 	{
-		dir: 'plugins/vereinswerk-core',
+		dir: 'plugins/wir-mittendrin-core',
 		slug: REQ.packages.plugin.slug,
 		version: REQ.packages.plugin.version,
-		requires: { vereinswerk: null },
+		requires: { 'wir-mittendrin': null },
 		// PHP liegt im Plugin unter src/ und wird ausgeliefert; JS-Quellen unter src-js/ nicht.
 		exclude: [ /^src-js(\/|$)/ ],
 	},
@@ -141,7 +141,11 @@ for ( const pkg of PACKAGES ) {
 				'functions.php',
 				'inc/kernel/loader.php',
 			]
-		: [ 'vereinswerk-core.php', 'src/Plugin.php', 'src/kernel/loader.php' ];
+		: [
+				'wir-mittendrin-core.php',
+				'src/Plugin.php',
+				'src/kernel/loader.php',
+			];
 	for ( const file of required ) {
 		if ( ! files.includes( file ) ) {
 			throw new Error(
@@ -177,7 +181,7 @@ for ( const pkg of PACKAGES ) {
 		requires: Object.fromEntries(
 			Object.keys( pkg.requires ).map( ( other ) => [
 				other,
-				REQ.packages[ other === 'vereinswerk' ? 'theme' : 'plugin' ]
+				REQ.packages[ other === 'wir-mittendrin' ? 'theme' : 'plugin' ]
 					.version,
 			] )
 		),

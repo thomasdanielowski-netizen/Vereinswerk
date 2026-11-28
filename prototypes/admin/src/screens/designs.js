@@ -11,7 +11,7 @@ import {
 	PageHeader,
 	SegmentedControl,
 	ToggleText,
-} from '@vereinswerk/admin-ui';
+} from '@wir-mittendrin/admin-ui';
 import { DESIGNS, IMG } from '../data';
 import { useStore } from '../store';
 

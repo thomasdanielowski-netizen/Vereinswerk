@@ -20,7 +20,7 @@ export default function ActionBar( {
 		<div
 			className="vwa-action-bar"
 			role="group"
-			aria-label={ label ?? __( 'Actions', 'vereinswerk' ) }
+			aria-label={ label ?? __( 'Actions', 'wir-mittendrin' ) }
 		>
 			<div className="vwa-action-bar__main">
 				{ onPublish && (
@@ -31,7 +31,7 @@ export default function ActionBar( {
 						accessibleWhenDisabled
 						disabled={ ! hasChanges }
 					>
-						{ publishLabel ?? __( 'Publish', 'vereinswerk' ) }
+						{ publishLabel ?? __( 'Publish', 'wir-mittendrin' ) }
 					</Button>
 				) }
 				{ onSaveDraft && (
@@ -41,7 +41,7 @@ export default function ActionBar( {
 						accessibleWhenDisabled
 						disabled={ ! hasChanges }
 					>
-						{ __( 'Save draft', 'vereinswerk' ) }
+						{ __( 'Save draft', 'wir-mittendrin' ) }
 					</Button>
 				) }
 				{ onPreview && (
@@ -50,12 +50,12 @@ export default function ActionBar( {
 						icon={ seen }
 						onClick={ onPreview }
 					>
-						{ __( 'Preview', 'vereinswerk' ) }
+						{ __( 'Preview', 'wir-mittendrin' ) }
 					</Button>
 				) }
 				{ onDiscard && hasChanges && (
 					<Button variant="tertiary" onClick={ onDiscard }>
-						{ __( 'Discard changes', 'vereinswerk' ) }
+						{ __( 'Discard changes', 'wir-mittendrin' ) }
 					</Button>
 				) }
 			</div>

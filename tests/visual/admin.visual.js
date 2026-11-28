@@ -46,12 +46,12 @@ test.describe( 'Verwaltung (T-VIS-ADMIN)', () => {
 			storageStatePath: process.env.STORAGE_STATE_PATH,
 		} );
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/switch',
+			path: '/wir-mittendrin/v1/designs/switch',
 			method: 'POST',
 			data: { design: 'gemeinschaft' },
 		} );
 		await requestUtils.rest( {
-			path: '/vereinswerk/v1/cockpit/preferences',
+			path: '/wir-mittendrin/v1/cockpit/preferences',
 			method: 'POST',
 			data: { hiddenChecks: [], hiddenSections: [] },
 		} );
@@ -66,7 +66,10 @@ test.describe( 'Verwaltung (T-VIS-ADMIN)', () => {
 		await requestUtils.rest( {
 			path: '/wp/v2/users/me',
 			method: 'POST',
-			data: { locale: 'en_US', meta: { vereinswerk_mode: 'beginner' } },
+			data: {
+				locale: 'en_US',
+				meta: { wir_mittendrin_mode: 'beginner' },
+			},
 		} );
 	} );
 
@@ -76,12 +79,12 @@ test.describe( 'Verwaltung (T-VIS-ADMIN)', () => {
 				await requestUtils.rest( {
 					path: '/wp/v2/users/me',
 					method: 'POST',
-					data: { meta: { vereinswerk_mode: mode } },
+					data: { meta: { wir_mittendrin_mode: mode } },
 				} );
 				await page.setViewportSize( { width, height: 900 } );
 				for ( const [ name, route ] of SCREENS ) {
 					await page.goto(
-						`/wp-admin/admin.php?page=vereinswerk#${ route }`
+						`/wp-admin/admin.php?page=wir-mittendrin#${ route }`
 					);
 					await page
 						.locator( '.vw-app #vw-main h1' )

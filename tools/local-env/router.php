@@ -3,23 +3,23 @@
  * Router für den eingebauten PHP-Server (nur lokale Entwicklung, ADR-024).
  * Liefert vorhandene Dateien direkt aus und leitet alles andere an WordPress weiter.
  *
- * @package Vereinswerk
+ * @package WirMittendrin
  */
 
-$vereinswerk_path = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
-$vereinswerk_file = __DIR__ . '/wordpress' . $vereinswerk_path;
+$wir_mittendrin_path = parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH );
+$wir_mittendrin_file = __DIR__ . '/wordpress' . $wir_mittendrin_path;
 
-if ( '/' !== $vereinswerk_path && file_exists( $vereinswerk_file ) && ! is_dir( $vereinswerk_file ) ) {
-	if ( str_ends_with( $vereinswerk_file, '.php' ) ) {
-		chdir( dirname( $vereinswerk_file ) );
-		require $vereinswerk_file;
+if ( '/' !== $wir_mittendrin_path && file_exists( $wir_mittendrin_file ) && ! is_dir( $wir_mittendrin_file ) ) {
+	if ( str_ends_with( $wir_mittendrin_file, '.php' ) ) {
+		chdir( dirname( $wir_mittendrin_file ) );
+		require $wir_mittendrin_file;
 		return true;
 	}
 	return false;
 }
-if ( is_dir( $vereinswerk_file ) && file_exists( $vereinswerk_file . '/index.php' ) ) {
-	chdir( $vereinswerk_file );
-	require $vereinswerk_file . '/index.php';
+if ( is_dir( $wir_mittendrin_file ) && file_exists( $wir_mittendrin_file . '/index.php' ) ) {
+	chdir( $wir_mittendrin_file );
+	require $wir_mittendrin_file . '/index.php';
 	return true;
 }
 chdir( __DIR__ . '/wordpress' );

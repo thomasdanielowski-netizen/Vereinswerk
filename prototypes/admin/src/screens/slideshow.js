@@ -18,7 +18,7 @@ import {
 	chevronRight,
 	trash,
 } from '@wordpress/icons';
-import { Advanced, ChoiceTiles, ToggleText } from '@vereinswerk/admin-ui';
+import { Advanced, ChoiceTiles, ToggleText } from '@wir-mittendrin/admin-ui';
 import { MEDIA } from '../data';
 import { useStore } from '../store';
 import EditorFrame from './editor-frame';

@@ -21,7 +21,7 @@
 **Was designspezifisch angewendet wird:** Global Styles (Farben, Schriften, Abstände), Header- und Footer-Variante, Kartenstil, Hero-Standard, Animationsstufe, ggf. individuell angepasste Header-/Footer-Template-Parts. Zusätzlich (E9) Section Styles, Button-Form, Bildstil, Hero-Darstellung, Archiv- und Übersichtslayouts (designabhängige Patterns), Navigation-Stil und mobiles Menü. Die Struktur einer Seite ist Inhalt und bleibt erhalten.
 
 **Ablauf beim Wechsel:**
-1. Aktuellen Zustand sichern in `vereinswerk_design_state[alt]`: Benutzeranpassungen der Global Styles (Inhalt des `wp_global_styles`-Beitrags), IDs und Inhalt angepasster `header`/`footer`-Template-Parts, designspezifische Vereinswerk-Einstellungen.
+1. Aktuellen Zustand sichern in `wir_mittendrin_design_state[alt]`: Benutzeranpassungen der Global Styles (Inhalt des `wp_global_styles`-Beitrags), IDs und Inhalt angepasster `header`/`footer`-Template-Parts, designspezifische Wir-mittendrin-Einstellungen.
 2. Für das Zieldesign vorhandenen Snapshot laden, sonst Werkseinstellungen.
 3. Wechsel als Global-Styles-Revision speichern (Rückgängig über WordPress-Bordmittel).
 
@@ -31,14 +31,14 @@
 
 **Sichere Vorschau:** Live-iframe mit `?vw_preview_design={slug}&_wpnonce=…`, nur für `edit_theme_options`; Einblendung nur für diese Anfrage über `wp_theme_json_data_theme`/`_user`, ohne Datenbankänderung; Ansichten Desktop/Tablet/Smartphone. Keine Schreibvorgänge, `nocache_headers()`, `DONOTCACHEPAGE`, `Cache-Control: private, no-store`, `X-Robots-Tag: noindex`; Entwurfsdaten nie in öffentlichen REST-Antworten.
 
-**Entwurfsebene (Plan 10.1):** Gestaltungs- und globale Einstellungen landen zuerst im Entwurf (`vereinswerk_settings_draft`, Design-Entwurf im Design-Manager), sind in der Vorschau sichtbar und werden mit „Veröffentlichen“ übernommen (dabei Revision bzw. Einstellungs-Backup). Automatisches Speichern des Entwurfs nach 2 s Inaktivität, nie automatisches Veröffentlichen. Statusband „Du siehst einen unveröffentlichten Entwurf (n Änderungen)“.
+**Entwurfsebene (Plan 10.1):** Gestaltungs- und globale Einstellungen landen zuerst im Entwurf (`wir_mittendrin_settings_draft`, Design-Entwurf im Design-Manager), sind in der Vorschau sichtbar und werden mit „Veröffentlichen“ übernommen (dabei Revision bzw. Einstellungs-Backup). Automatisches Speichern des Entwurfs nach 2 s Inaktivität, nie automatisches Veröffentlichen. Statusband „Du siehst einen unveröffentlichten Entwurf (n Änderungen)“.
 
 **Q1 – keine Kollision mit dem Site Editor:**
 - Der Entwurf speichert die **Basis-Revision** der Global Styles (ID + `post_modified` + Hash des `wp_global_styles`-Inhalts).
 - Der Entwurf enthält nur **Differenzen** (geänderte Pfade), kein vollständiges Abbild.
 - Beim Veröffentlichen wird die Basis verglichen. Hat sie sich im Site Editor geändert, wird nichts überschrieben; es öffnet sich eine verständliche Zusammenführung pro Eigenschaft („Im Site Editor geändert: Linkfarbe. Dein Entwurf: Buttonfarbe. Beides übernehmen?“).
-- Der Site Editor zeigt einen Hinweis, wenn ein Vereinswerk-Entwurf existiert.
-- Farben und Schriften schreibt Vereinswerk direkt in die Global Styles (derselbe Speicher wie der Site Editor, keine Kopie; „ein Ort pro Eigenschaft“, ADR-020).
+- Der Site Editor zeigt einen Hinweis, wenn ein Wir-mittendrin-Entwurf existiert.
+- Farben und Schriften schreibt Wir-mittendrin direkt in die Global Styles (derselbe Speicher wie der Site Editor, keine Kopie; „ein Ort pro Eigenschaft“, ADR-020).
 
 ## Betrachtete Alternativen
 
@@ -72,8 +72,8 @@
 ## Ergebnis des Spikes S2 (Phase 2, 28.11.2026)
 
 **Umsetzung:**
-- `themes/vereinswerk/inc/Design/DesignManager.php`: Snapshots, Wechsel, Zurücksetzen, Entwurf, Vorschau
-- `DesignRestController.php`: REST `vereinswerk/v1/designs`
+- `themes/wir-mittendrin/inc/Design/DesignManager.php`: Snapshots, Wechsel, Zurücksetzen, Entwurf, Vorschau
+- `DesignRestController.php`: REST `wir-mittendrin/v1/designs`
 - Prototyp-Oberfläche in `src/admin/designs.js`
 
 **Ergebnis: Der Ansatz trägt.**

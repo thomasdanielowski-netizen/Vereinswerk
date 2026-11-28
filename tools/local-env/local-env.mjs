@@ -24,9 +24,9 @@ const REQ = JSON.parse(
 const LOCAL = path.join( ROOT, '.local' );
 const CACHE = path.join( LOCAL, 'cache' );
 const WP_DIR = path.join( LOCAL, 'wordpress' );
-const PORT = Number( process.env.VEREINSWERK_PORT || 8889 );
+const PORT = Number( process.env.WIR_MITTENDRIN_PORT || 8889 );
 const URL = `http://localhost:${ PORT }`;
-const WP_VERSION = process.env.VEREINSWERK_WP_VERSION || '7.1.5';
+const WP_VERSION = process.env.WIR_MITTENDRIN_WP_VERSION || '7.1.5';
 const PID_FILE = path.join( LOCAL, 'server.pid' );
 const LOG_FILE = path.join( LOCAL, 'server.log' );
 const WP_CLI = path.join( CACHE, 'wp-cli.phar' );
@@ -105,12 +105,12 @@ function setup() {
 	// Theme und Plugin aus dem Repository einbinden.
 	const links = [
 		[
-			path.join( ROOT, 'themes/vereinswerk' ),
-			path.join( content, 'themes/vereinswerk' ),
+			path.join( ROOT, 'themes/wir-mittendrin' ),
+			path.join( content, 'themes/wir-mittendrin' ),
 		],
 		[
-			path.join( ROOT, 'plugins/vereinswerk-core' ),
-			path.join( content, 'plugins/vereinswerk-core' ),
+			path.join( ROOT, 'plugins/wir-mittendrin-core' ),
+			path.join( content, 'plugins/wir-mittendrin-core' ),
 		],
 	];
 	for ( const [ src, dest ] of links ) {
@@ -180,7 +180,7 @@ require_once ABSPATH . 'wp-settings.php';
 			'core',
 			'install',
 			`--url=${ URL }`,
-			'--title=Vereinswerk Entwicklung',
+			'--title=Wir-mittendrin Entwicklung',
 			'--admin_user=admin',
 			'--admin_password=password',
 			'--admin_email=admin@example.org',
@@ -206,13 +206,16 @@ require_once ABSPATH . 'wp-settings.php';
 			'--user_pass=password',
 		] );
 	}
-	wp( [ 'theme', 'activate', 'vereinswerk' ] );
+	wp( [ 'theme', 'activate', 'wir-mittendrin' ] );
 	if (
 		fs.existsSync(
-			path.join( ROOT, 'plugins/vereinswerk-core/vereinswerk-core.php' )
+			path.join(
+				ROOT,
+				'plugins/wir-mittendrin-core/wir-mittendrin-core.php'
+			)
 		)
 	) {
-		wp( [ 'plugin', 'activate', 'vereinswerk-core' ] );
+		wp( [ 'plugin', 'activate', 'wir-mittendrin-core' ] );
 	}
 	const php = execFileSync( 'php', [ '-r', 'echo PHP_VERSION;' ] ).toString();
 	console.log(

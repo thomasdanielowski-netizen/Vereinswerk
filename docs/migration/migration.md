@@ -1,4 +1,4 @@
-# Migrationskonzept „Wir mittendrin“ – TYPO3 → WordPress/Vereinswerk
+# Migrationskonzept „Wir mittendrin“ – TYPO3 → WordPress/Wir-mittendrin
 
 Stand: 27.11.2026 (Phase 1b: Inventar und Entwurf; die Umsetzung folgt in Phase 7)
 
@@ -59,9 +59,9 @@ Optional in einer späteren Ausbaustufe: Aktuelles (Beiträge) und Veranstaltung
 
 | Alt | Neu |
 |---|---|
-| Powermail | Vereinswerk-Formular (Plugin) |
-| slick-Slider, jQuery, Modernizr | `vereinswerk/slider` (Interactivity API) |
-| Mapbox mit Einwilligungsschalter | `vereinswerk/map-link` bzw. `privacy-embed` (Standard: Link + Platzhalter) |
+| Powermail | Wir-mittendrin-Formular (Plugin) |
+| slick-Slider, jQuery, Modernizr | `wir-mittendrin/slider` (Interactivity API) |
+| Mapbox mit Einwilligungsschalter | `wir-mittendrin/map-link` bzw. `privacy-embed` (Standard: Link + Platzhalter) |
 | Matomo (selbst gehostet) | nicht Teil des Themes. Wenn gewünscht, über ein etabliertes Plugin mit datenschutzkonformer Konfiguration (Entscheidung des Vereins) |
 | TYPO3-Bildverarbeitung | WordPress-Bildgrößen, WebP/AVIF je nach Server |
 | Favicons (TYPO3-Extension) | WordPress „Website-Icon“ (Customizer/Site Editor) |
@@ -79,7 +79,7 @@ Optional in einer späteren Ausbaustufe: Aktuelles (Beiträge) und Veranstaltung
 - **Förderprojekte:** Für jedes Projekt sind Projektstatus (geplant/laufend/abgeschlossen), Datum und Bilder festzulegen.
 - **Mitgliedsantrag:** Das PDF trägt das Datum 03.11.2025, die Aktualität ist zu prüfen.
 
-## 7. Fehlende Informationen (für Vereinswerk-Module)
+## 7. Fehlende Informationen (für Wir-mittendrin-Module)
 
 - Projekte: Status, Start- und Enddatum, ggf. Finanzierungsziel (nur echte Zahlen)
 - Vorstand: Freigabe der Veröffentlichung von Namen und Funktionen; Kontaktdaten nur mit ausdrücklicher Freigabe
@@ -94,7 +94,7 @@ Siehe `docs/designs/tradition.md`, Abschnitt 12 (Logo-Varianten, Fotos in Origin
 
 ## 9. Ablauf der Migration (Phase 7, Entwurf)
 
-1. Staging-Installation mit Vereinswerk + Core, Design „Tradition“.
+1. Staging-Installation mit Wir-mittendrin + Core, Design „Tradition“.
 2. Vereinsdaten, Logo und Menüs per Einrichtungsassistent anlegen.
 3. Seiten mit den Tradition-Patterns aufbauen; Texte aus der Altseite übernehmen (manuell bzw. halbautomatisch aus dem gespeicherten HTML, **nur öffentliche Inhalte**), Bilder aus den vom Verein gelieferten Originalen.
 4. Projekte, Personen und Partner als strukturierte Inhalte anlegen.

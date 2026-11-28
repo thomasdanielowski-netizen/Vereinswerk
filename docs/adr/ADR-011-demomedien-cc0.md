@@ -17,7 +17,7 @@
 
 - Demomedien ausschließlich **CC0** oder selbst erstellt, mit Lizenzliste; Ablage `demo/{design}/` mit Lizenznachweisen (Plan 5, 18).
 - Pro Design ein Demo-Set; Design 4 mit einer Demo nahe der Referenzstruktur, aber mit Platzhaltern.
-- Inhalte als „Beispiel“ gekennzeichnet (Meta `_vereinswerk_demo = {set-id}`), Import optional, Entfernen per Werkzeug (Sicherheitsregeln siehe ADR-021).
+- Inhalte als „Beispiel“ gekennzeichnet (Meta `_wir_mittendrin_demo = {set-id}`), Import optional, Entfernen per Werkzeug (Sicherheitsregeln siehe ADR-021).
 - Medien beim Import nur aus dem mitgelieferten Demo-Paket mit Typ-/Endungsprüfung (`wp_check_filetype_and_ext`, Plan 13).
 
 ## Betrachtete Alternativen

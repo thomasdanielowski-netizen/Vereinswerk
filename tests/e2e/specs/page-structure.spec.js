@@ -95,8 +95,8 @@ test.describe( 'Seitenaufbau', () => {
 			'Dritter',
 		] );
 		// Gespeichert wird reines Core-Block-Markup; der Ausblende-Status liegt in metadata.
-		expect( raw ).toContain( '"vereinswerk":{"hidden":true}' );
-		expect( raw ).not.toMatch( /wp:vereinswerk\// );
+		expect( raw ).toContain( '"wir-mittendrin":{"hidden":true}' );
+		expect( raw ).not.toMatch( /wp:wir-mittendrin\// );
 		// Im Frontend fehlt der ausgeblendete Abschnitt vollständig.
 		expect( rendered ).not.toContain( 'Text Zweiter' );
 		expect( rendered ).toContain( 'Text Erster' );

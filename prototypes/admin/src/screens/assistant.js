@@ -9,7 +9,7 @@ import {
 	TextareaControl,
 } from '@wordpress/components';
 import { useState } from '@wordpress/element';
-import { ChoiceTiles } from '@vereinswerk/admin-ui';
+import { ChoiceTiles } from '@wir-mittendrin/admin-ui';
 import { COLOR_SETS, DESIGNS, FONT_PAIRS, IMG, ORG } from '../data';
 import { go, useStore } from '../store';
 import { DoneArt } from '../illustrations';

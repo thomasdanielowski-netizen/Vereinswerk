@@ -1,8 +1,8 @@
 # Testinstallation (Phase 4b-2)
 
-Mit dieser Anleitung probierst du Vereinswerk auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
+Mit dieser Anleitung probierst du Wir-mittendrin auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Vereinswerk ist noch in Entwicklung (Version 0.4.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.4.1). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
 
 ## 1. Voraussetzungen
 
@@ -20,9 +20,9 @@ Eine Testseite bekommst du zum Beispiel so:
 
 | Datei | Inhalt |
 |---|---|
-| `vereinswerk-0.4.0.zip` | Theme „Vereinswerk“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
-| `vereinswerk-core-0.4.0.zip` | Begleitplugin „Vereinswerk Core“ (Module; in dieser Phase nur der Schalter „Module“) |
-| `vereinswerk-beispielinhalte-0.4.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
+| `wir-mittendrin-0.4.1.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
+| `wir-mittendrin-core-0.4.1.zip` | Begleitplugin „Wir-mittendrin Core“ (Module; in dieser Phase nur der Schalter „Module“) |
+| `wir-mittendrin-beispielinhalte-0.4.1.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
@@ -30,19 +30,19 @@ So kommst du an die Dateien:
 
 ## 3. Installieren
 
-1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `vereinswerk-0.4.0.zip` › Jetzt installieren › **Aktivieren**. Bei einer Aktualisierung von 0.3.0 bietet WordPress „Aktuelle Version durch hochgeladene ersetzen“ an.
-2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-core-0.4.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
+1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.4.1.zip` › Jetzt installieren › **Aktivieren**. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
+2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.4.1.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
 3. **Sprache:** Einstellungen › Allgemein › Sprache der Website: **Deutsch** (die Verwaltung spricht dich mit „du“ an). Unter Benutzer › Profil sollte die Sprache „Website-Sprache“ oder „Deutsch“ sein.
 
-Danach findest du links im WordPress-Menü den Eintrag **„Vereinswerk“**.
+Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
 
 ## 4. Beispielinhalte (optional)
 
 Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-beispielinhalte-0.4.0.zip` › Jetzt installieren › **Aktivieren**.
-2. Einmal auf „Vereinswerk“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
-3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Vereinswerk-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.4.1.zip` › Jetzt installieren › **Aktivieren**.
+2. Einmal auf „Wir-mittendrin“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
+3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Wir-mittendrin-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
 
 > **Achtung:** Das Hilfs-Plugin überschreibt Titel, Untertitel, Logo und Vereinsdaten der Seite und entfernt die WordPress-Beispielseiten („Hallo Welt“, „Beispiel-Seite“). Deshalb nur auf einer Testseite verwenden.
 
@@ -50,7 +50,7 @@ Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beis
 
 | Aufgabe | Wo |
 |---|---|
-| Die Übersicht ansehen, Hinweise ausblenden und wieder zeigen | Vereinswerk › Übersicht |
+| Die Übersicht ansehen, Hinweise ausblenden und wieder zeigen | Wir-mittendrin › Übersicht |
 | Zwischen den vier Designs wechseln und zurück | Webseite gestalten › Designs |
 | Ein Farbset wählen, Vorschau ansehen, veröffentlichen oder verwerfen | Webseite gestalten › Farben und Schriften |
 | Logo und Logo-Größe ändern | Webseite gestalten › Kopfbereich |
@@ -68,8 +68,8 @@ Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden
 
 ## 6. Wieder entfernen
 
-1. Design › Themes: ein anderes Theme aktivieren, dann „Vereinswerk“ löschen.
-2. Plugins: „Vereinswerk Core“ deaktivieren und löschen. Daten bleiben gespeichert, solange unter „Webseite verwalten“ nichts anderes eingestellt ist (Löschfunktion folgt in Phase 6).
+1. Design › Themes: ein anderes Theme aktivieren, dann „Wir-mittendrin“ löschen.
+2. Plugins: „Wir-mittendrin Core“ deaktivieren und löschen. Daten bleiben gespeichert, solange unter „Webseite verwalten“ nichts anderes eingestellt ist (Löschfunktion folgt in Phase 6).
 
 ## 7. Rückmeldung
 

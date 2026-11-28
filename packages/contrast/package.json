@@ -1,5 +1,5 @@
 {
-	"name": "@vereinswerk/contrast",
+	"name": "@wir-mittendrin/contrast",
 	"version": "0.2.0",
 	"private": true,
 	"description": "WCAG-2.2-Kontrastberechnung und Auflösung von Design-Tokens (CI-Prüfung und ab Phase 4b Verwaltung).",

@@ -2,7 +2,7 @@
 /**
  * Kontrastprüfung aller Designs (Plan Phase 3, Schritt 6; CI blockierend).
  *
- * Für jedes Design (`themes/vereinswerk/designs/<slug>/`) wird die wirksame Palette aus Basis,
+ * Für jedes Design (`themes/wir-mittendrin/designs/<slug>/`) wird die wirksame Palette aus Basis,
  * Design und – getrennt ausgewiesen – jeder Design-Option aufgelöst und gegen WCAG 2.2 AA geprüft:
  * Text 4,5 : 1, große Schrift 3 : 1, Bedienelemente und Fokus 3 : 1 (Nicht-Text-Kontrast).
  *
@@ -35,7 +35,7 @@ const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const THEME = path.join( ROOT, 'themes/vereinswerk' );
+const THEME = path.join( ROOT, 'themes/wir-mittendrin' );
 const read = ( file ) => JSON.parse( fs.readFileSync( file, 'utf8' ) );
 const base = read( path.join( THEME, 'theme.json' ) );
 
