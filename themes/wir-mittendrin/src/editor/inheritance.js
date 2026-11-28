@@ -30,9 +30,55 @@ export const OVERRIDE_PATHS = {
 	],
 	shadow: [ 'style.shadow' ],
 	aspectRatio: [ 'aspectRatio', 'style.dimensions.aspectRatio' ],
+	// Phase 5b (E04.10): Button-Stil als Klasse `is-style-…` im Klassennamen.
+	buttonStyle: [ 'className~is-style-' ],
+	// Phase 5b (E04.12): Einstellungen des Sliders (Plugin); ohne Wert gilt die globale
+	// Einstellung unter „Webseite gestalten › Bewegung und Slider“.
+	slider: [
+		'perView',
+		'perViewTablet',
+		'perViewMobile',
+		'gap',
+		'height',
+		'autoplay',
+		'interval',
+		'duration',
+		'effect',
+		'loop',
+		'arrows',
+		'dots',
+	],
 };
 
+/**
+ * Eigenschaften, die nur bei bestimmten Blöcken gelten.
+ *
+ * @type {Object<string, string>}
+ */
+export const OVERRIDE_BLOCKS = {
+	buttonStyle: 'core/button',
+	slider: 'wir-mittendrin/slider',
+};
+
+/**
+ * Pfad `attribut~präfix`: Wörter eines Klassennamens, die mit dem Präfix beginnen.
+ *
+ * @param {string} path Pfad.
+ * @return {Array|null} [ attribut, präfix ] oder null.
+ */
+function tokenPath( path ) {
+	const i = path.indexOf( '~' );
+	return i < 0 ? null : [ path.slice( 0, i ), path.slice( i + 1 ) ];
+}
+
 function getPath( object, path ) {
+	const token = tokenPath( path );
+	if ( token ) {
+		return String( object?.[ token[ 0 ] ] ?? '' )
+			.split( /\s+/ )
+			.filter( ( word ) => word.startsWith( token[ 1 ] ) )
+			.join( ' ' );
+	}
 	return path
 		.split( '.' )
 		.reduce(
@@ -56,19 +102,41 @@ function isSet( value ) {
  * Welche Eigenschaften sind an diesem Block individuell gesetzt?
  *
  * @param {Object} attributes Block-Attribute.
+ * @param {string} blockName  Blockname (für blockbezogene Eigenschaften).
  * @return {string[]} Kennungen, z. B. [ 'background', 'padding' ].
  */
-export function detectOverrides( attributes = {} ) {
-	return Object.keys( OVERRIDE_PATHS ).filter( ( id ) =>
-		OVERRIDE_PATHS[ id ].some( ( path ) =>
-			isSet( getPath( attributes, path ) )
-		)
+export function detectOverrides( attributes = {}, blockName = '' ) {
+	return Object.keys( OVERRIDE_PATHS ).filter(
+		( id ) =>
+			( ! OVERRIDE_BLOCKS[ id ] ||
+				OVERRIDE_BLOCKS[ id ] === blockName ) &&
+			OVERRIDE_PATHS[ id ].some( ( path ) =>
+				isSet( getPath( attributes, path ) )
+			)
 	);
 }
 
 function removePath( object, path ) {
 	if ( ! object || typeof object !== 'object' ) {
 		return object;
+	}
+	const token = tokenPath( path );
+	if ( token ) {
+		const [ key, prefix ] = token;
+		if ( ! ( key in object ) ) {
+			return object;
+		}
+		const rest = String( object[ key ] ?? '' )
+			.split( /\s+/ )
+			.filter( ( word ) => word && ! word.startsWith( prefix ) )
+			.join( ' ' );
+		const copy = { ...object };
+		if ( rest ) {
+			copy[ key ] = rest;
+		} else {
+			delete copy[ key ];
+		}
+		return copy;
 	}
 	const parts = path.split( '.' );
 	const head = parts[ 0 ];

@@ -24,6 +24,24 @@ final class EditorAssets {
 	public static function register(): void {
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue' ) );
 		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_canvas' ) );
+		add_filter( 'map_meta_cap', array( self::class, 'expert_css_only' ), 10, 3 );
+	}
+
+	/**
+	 * Eigenes CSS (Website-Editor „Zusätzliches CSS“, Block-CSS, Customizer) nur im Expertenmodus
+	 * und nur mit dem Recht `edit_css` (A06.19). Im Einsteigermodus fehlt das Recht; vorhandenes
+	 * CSS bleibt gespeichert und wirksam.
+	 *
+	 * @param string[] $caps    Erforderliche Grundrechte.
+	 * @param string   $cap     Geprüftes Recht.
+	 * @param int      $user_id Benutzer.
+	 * @return string[]
+	 */
+	public static function expert_css_only( array $caps, string $cap, int $user_id ): array {
+		if ( 'edit_css' !== $cap || ! $user_id || ! class_exists( UserMode::class ) ) {
+			return $caps;
+		}
+		return 'expert' === UserMode::get( $user_id ) ? $caps : array( 'do_not_allow' );
 	}
 
 	/**
@@ -50,11 +68,18 @@ final class EditorAssets {
 			wp_enqueue_style( 'wir-mittendrin-editor', Theme::url( 'build/editor.css' ), array(), $asset['version'] );
 		}
 		$mode = class_exists( UserMode::class ) ? UserMode::get() : 'beginner';
+		if ( 'beginner' === $mode ) {
+			// Einsteigermodus (A06.17/18, A10.55): Bereich „Erweitert“ (CSS-Klassen, HTML-Anker)
+			// ausblenden. Nur die Anzeige – vorhandene Klassen und Anker bleiben unverändert.
+			wp_add_inline_style( 'wir-mittendrin-editor', '.block-editor-block-inspector__advanced{display:none!important}' );
+		}
 		wp_add_inline_script(
 			'wir-mittendrin-editor',
 			'window.wirMittendrinEditor = ' . wp_json_encode(
 				array(
 					'mode'        => $mode,
+					// Layoutschutz abschalten (A34.20/21): im Einsteigermodus nur mit Gestaltungsrechten.
+					'canUnlock'   => current_user_can( 'edit_theme_options' ),
 					'openPanel'   => isset( $_GET['vw_panel'] ) ? sanitize_key( wp_unslash( $_GET['vw_panel'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
 					'style'       => isset( $_GET['vw_style'] ) ? sanitize_key( wp_unslash( $_GET['vw_style'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
 					'tour'        => isset( $_GET['vw_tour'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.

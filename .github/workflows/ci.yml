@@ -34,6 +34,8 @@ jobs:
       - run: node tools/sync-kernel.mjs --check
       - run: node tools/check-requirements.mjs
       - run: node tools/check-theme-json.mjs
+      - name: Vorschaubilder der Vorlagen (vorhanden, aktuell, ≤ 2 MB)
+        run: node tools/patterns/check-previews.mjs
       - name: Kontrastprüfung aller Designs (WCAG 2.2 AA, blockierend)
         run: node tools/check-contrast.mjs
       - uses: actions/upload-artifact@v4

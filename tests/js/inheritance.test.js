@@ -66,3 +66,40 @@ describe( 'resetOverride', () => {
 		);
 	} );
 } );
+
+describe( 'Button-Stil und Slider (Phase 5b, E04.10/12)', () => {
+	it( 'erkennt den Button-Stil nur am Button', () => {
+		const attributes = { className: 'vw-cta is-style-outline' };
+		expect( detectOverrides( attributes, 'core/button' ) ).toContain(
+			'buttonStyle'
+		);
+		expect( detectOverrides( attributes, 'core/group' ) ).not.toContain(
+			'buttonStyle'
+		);
+	} );
+
+	it( 'setzt nur den Stil zurück und behält eigene Klassen', () => {
+		expect(
+			resetOverride(
+				{ className: 'vw-cta is-style-outline' },
+				'buttonStyle'
+			)
+		).toEqual( { className: 'vw-cta' } );
+		expect(
+			resetOverride( { className: 'is-style-outline' }, 'buttonStyle' )
+		).toEqual( { className: undefined } );
+	} );
+
+	it( 'erkennt individuelle Slider-Einstellungen, auch „aus“', () => {
+		expect(
+			detectOverrides( { autoplay: false }, 'wir-mittendrin/slider' )
+		).toEqual( [ 'slider' ] );
+		expect( detectOverrides( {}, 'wir-mittendrin/slider' ) ).toEqual( [] );
+		expect(
+			resetOverride(
+				{ perView: 3, dots: true, label: 'Projekte' },
+				'slider'
+			)
+		).toEqual( { perView: undefined, dots: undefined } );
+	} );
+} );

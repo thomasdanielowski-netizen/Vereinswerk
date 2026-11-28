@@ -2,6 +2,7 @@
  * Fußbereich (A16): Aufbau als Bildkacheln und Link „Nach oben“. Die Inhalte (Kontakt,
  * Impressum-Links) kommen aus den Vereinsdaten und der Navigation.
  */
+import apiFetch from '@wordpress/api-fetch';
 import { Button } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
@@ -22,6 +23,8 @@ import SectionActions, {
 	openPreview,
 } from '../components/section-actions';
 import EditingNotice from '../components/editing-notice';
+import { SettingFields } from '../components/settings-fields';
+import { openMediaMultiple } from '../components/media-picker';
 
 /** Spaltenzahl der Fußbereich-Varianten (patterns/footer-*.php). */
 const COLUMN_COUNT = {
@@ -41,6 +44,113 @@ const COLUMN_COUNT = {
  * @param {Object} props.layout  useSection( 'layout' ).
  * @param {number} props.columns Spalten der gewählten Variante.
  */
+/**
+ * Partnerlogos für den Fußbereich (A16.19): Bilder aus der Mediathek (statisch bis zum Modul
+ * „Partner“ in Phase 6).
+ *
+ * @param {Object} props        Eigenschaften.
+ * @param {Object} props.layout useSection( 'layout' ).
+ */
+function PartnerLogos( { layout } ) {
+	const ids = layout.values.footer_partner_logos ?? [];
+	const [ thumbs, setThumbs ] = useState( {} );
+	useEffect( () => {
+		const missing = ids.filter( ( id ) => ! thumbs[ id ] );
+		if ( missing.length === 0 ) {
+			return;
+		}
+		apiFetch( {
+			path: `/wp/v2/media?include=${ missing.join(
+				','
+			) }&per_page=12&_fields=id,source_url,alt_text,media_details`,
+		} )
+			.then( ( items ) =>
+				setThumbs( ( prev ) => ( {
+					...prev,
+					...Object.fromEntries(
+						items.map( ( m ) => [
+							m.id,
+							{
+								url:
+									m.media_details?.sizes?.thumbnail
+										?.source_url ?? m.source_url,
+								alt: m.alt_text,
+							},
+						] )
+					),
+				} ) )
+			)
+			.catch( () => {} );
+	}, [ ids.join( ',' ) ] ); // eslint-disable-line react-hooks/exhaustive-deps
+	return (
+		<Field section="layout" name="footer_partner_logos" state={ layout }>
+			<div className="vw-stack">
+				<p className="vw-muted">
+					{ layout.meta.footer_partner_logos?.help }
+				</p>
+				{ ids.length > 0 && (
+					<ul className="vw-partner-logos">
+						{ ids.map( ( id ) => (
+							<li key={ id }>
+								{ thumbs[ id ] && (
+									<img
+										src={ thumbs[ id ].url }
+										alt={ thumbs[ id ].alt }
+										width="64"
+										height="64"
+									/>
+								) }
+								<Button
+									variant="tertiary"
+									isDestructive
+									size="compact"
+									onClick={ () =>
+										layout.change(
+											'footer_partner_logos',
+											ids.filter( ( i ) => i !== id )
+										)
+									}
+								>
+									{ __( 'Remove', 'wir-mittendrin' ) }
+								</Button>
+							</li>
+						) ) }
+					</ul>
+				) }
+				<p>
+					<Button
+						variant="secondary"
+						onClick={ () =>
+							openMediaMultiple(
+								__( 'Choose partner logos', 'wir-mittendrin' ),
+								( items ) => {
+									setThumbs( ( prev ) => ( {
+										...prev,
+										...Object.fromEntries(
+											items.map( ( m ) => [ m.id, m ] )
+										),
+									} ) );
+									layout.change(
+										'footer_partner_logos',
+										[
+											...new Set( [
+												...ids,
+												...items.map( ( m ) => m.id ),
+											] ),
+										].slice( 0, 12 )
+									);
+								}
+							)
+						}
+					>
+						{ __( 'Add partner logos', 'wir-mittendrin' ) }
+					</Button>
+				</p>
+			</div>
+		</Field>
+	);
+}
+
 export function FooterOrder( { layout, columns } ) {
 	if ( columns < 2 ) {
 		return (
@@ -74,6 +184,20 @@ export function FooterOrder( { layout, columns } ) {
 		const next = [ ...order ];
 		const [ item ] = next.splice( index, 1 );
 		next.splice( index + delta, 0, item );
+		save( next );
+	};
+	// Ziehen mit der Maus (A16.23); die Schaltflächen bleiben der Weg per Tastatur.
+	const drop = ( event, target ) => {
+		event.preventDefault();
+		const from = order.indexOf(
+			event.dataTransfer.getData( 'text/plain' )
+		);
+		if ( from < 0 || from === target ) {
+			return;
+		}
+		move( from, target - from );
+	};
+	const save = ( next ) => {
 		const value = next.join( ',' );
 		const natural = Object.keys( labels ).join( ',' );
 		layout.change( 'footer_order', value === natural ? '' : value );
@@ -85,7 +209,23 @@ export function FooterOrder( { layout, columns } ) {
 				<p className="vw-muted">{ layout.meta.footer_order?.help }</p>
 				<ol className="vw-footer-order__list">
 					{ order.map( ( n, i ) => (
-						<li key={ n } className="vw-footer-order__item">
+						<li
+							key={ n }
+							className="vw-footer-order__item"
+							draggable
+							onDragStart={ ( event ) => {
+								event.dataTransfer.setData( 'text/plain', n );
+								event.dataTransfer.effectAllowed = 'move';
+							} }
+							onDragOver={ ( event ) => event.preventDefault() }
+							onDrop={ ( event ) => drop( event, i ) }
+						>
+							<span
+								className="vw-footer-order__handle"
+								aria-hidden="true"
+							>
+								⋮⋮
+							</span>
 							<span>{ labels[ n ] }</span>
 							<Button
 								size="small"
@@ -238,6 +378,53 @@ export default function FooterSettings() {
 					where={ __( 'all pages, at the bottom', 'wir-mittendrin' ) }
 					onShow={ () => openPreview( config.draftPreviewUrl ) }
 				/>
+			</section>
+			<section className="vw-card" aria-labelledby="vw-footer-elements">
+				<h2 id="vw-footer-elements" className="vw-card__title">
+					{ __( 'Elements in the footer', 'wir-mittendrin' ) }
+				</h2>
+				<p className="vw-muted">
+					{ __(
+						'Switch individual elements on or off. Contents such as address, opening hours and social media come from the organisation details.',
+						'wir-mittendrin'
+					) }
+				</p>
+				<SettingFields
+					section="layout"
+					state={ layout }
+					names={ [
+						'footer_show_logo',
+						'footer_show_description',
+						'footer_show_address',
+						'footer_show_contact',
+						'footer_show_hours',
+						'footer_show_nav',
+						'footer_show_social',
+						'footer_show_bank',
+						'footer_show_donation',
+						...( layout.values.footer_show_donation
+							? [ 'footer_donation_text' ]
+							: [] ),
+						'footer_show_newsletter',
+						...( layout.values.footer_show_newsletter
+							? [ 'footer_newsletter_url' ]
+							: [] ),
+						'footer_show_partners',
+						'footer_show_legal',
+						'footer_show_copyright',
+					] }
+					multiline={ [ 'footer_donation_text' ] }
+					options={ {
+						footer_show_logo: {
+							'': __( 'As in the layout', 'wir-mittendrin' ),
+							an: __( 'Show', 'wir-mittendrin' ),
+							aus: __( 'Hide', 'wir-mittendrin' ),
+						},
+					} }
+				/>
+				{ isExpert && layout.values.footer_show_partners && (
+					<PartnerLogos layout={ layout } />
+				) }
 			</section>
 			<SectionActions section={ layout } />
 		</>

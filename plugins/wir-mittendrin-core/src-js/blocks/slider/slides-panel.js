@@ -5,9 +5,77 @@
 import { __, sprintf } from '@wordpress/i18n';
 import { useSelect, useDispatch } from '@wordpress/data';
 import { useState } from '@wordpress/element';
-import { store as blockEditorStore } from '@wordpress/block-editor';
-import { Button, PanelBody } from '@wordpress/components';
-import { arrowDown, arrowUp, copy, seen, unseen } from '@wordpress/icons';
+import {
+	BlockPreview,
+	store as blockEditorStore,
+} from '@wordpress/block-editor';
+import { Button, Modal, PanelBody } from '@wordpress/components';
+import {
+	arrowDown,
+	arrowUp,
+	copy,
+	desktop,
+	mobile,
+	seen,
+	unseen,
+	fullscreen,
+} from '@wordpress/icons';
+
+/**
+ * Große Vorschau einer Slide (E06.05): so breit wie auf einem Computer oder einem Smartphone.
+ *
+ * @param {Object}   props         Eigenschaften.
+ * @param {Object}   props.slide   Slide-Block.
+ * @param {string}   props.name    Name der Slide.
+ * @param {Function} props.onClose Schließen.
+ */
+function SlidePreviewModal( { slide, name, onClose } ) {
+	const [ device, setDevice ] = useState( 'desktop' );
+	const width = device === 'desktop' ? 1200 : 390;
+	return (
+		<Modal
+			title={ sprintf(
+				/* translators: %s: Name der Slide. */
+				__( 'Preview of %s', 'wir-mittendrin-core' ),
+				name
+			) }
+			onRequestClose={ onClose }
+			size="large"
+			className="wm-slide-preview"
+		>
+			<div
+				className="wm-slide-preview__devices"
+				role="group"
+				aria-label={ __( 'Screen size', 'wir-mittendrin-core' ) }
+			>
+				<Button
+					icon={ desktop }
+					isPressed={ device === 'desktop' }
+					onClick={ () => setDevice( 'desktop' ) }
+				>
+					{ __( 'Computer', 'wir-mittendrin-core' ) }
+				</Button>
+				<Button
+					icon={ mobile }
+					isPressed={ device === 'mobile' }
+					onClick={ () => setDevice( 'mobile' ) }
+				>
+					{ __( 'Smartphone', 'wir-mittendrin-core' ) }
+				</Button>
+			</div>
+			<div
+				className={ `wm-slide-preview__frame is-${ device }` }
+				style={ { maxWidth: device === 'desktop' ? '100%' : '390px' } }
+			>
+				<BlockPreview
+					blocks={ [ slide ] }
+					viewportWidth={ width }
+					additionalStyles={ [ { css: 'body{padding:0}' } ] }
+				/>
+			</div>
+		</Modal>
+	);
+}
 
 /**
  * Erstes Bild und erster Text einer Slide für die Miniatur.
@@ -56,6 +124,7 @@ export default function SlidesPanel( { clientId } ) {
 		selectBlock,
 	} = useDispatch( blockEditorStore );
 	const [ dragged, setDragged ] = useState( null );
+	const [ preview, setPreview ] = useState( null );
 	const move = ( id, to ) => {
 		if ( to < 0 || to >= slides.length ) {
 			return;
@@ -124,6 +193,17 @@ export default function SlidesPanel( { clientId } ) {
 							<span className="wm-slides__actions">
 								<Button
 									size="small"
+									icon={ fullscreen }
+									label={ __(
+										'Large preview',
+										'wir-mittendrin-core'
+									) }
+									onClick={ () =>
+										setPreview( { slide, name } )
+									}
+								/>
+								<Button
+									size="small"
 									icon={ arrowUp }
 									label={ __(
 										'Move earlier',
@@ -188,6 +268,13 @@ export default function SlidesPanel( { clientId } ) {
 					);
 				} ) }
 			</ol>
+			{ preview && (
+				<SlidePreviewModal
+					slide={ preview.slide }
+					name={ preview.name }
+					onClose={ () => setPreview( null ) }
+				/>
+			) }
 		</PanelBody>
 	);
 }

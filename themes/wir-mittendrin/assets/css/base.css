@@ -563,6 +563,100 @@ img:not(.vw-logo-compact) {
 	display: block;
 }
 
+/*
+ * Logo für dunkle Hintergründe (A15.10): im Fußbereich und im transparenten
+ * Kopfbereich über dem Banner (nur ab Tablet-Breite, solange nicht gescrollt).
+ */
+.wp-block-site-logo .vw-logo-dark {
+	display: none;
+	height: auto;
+	max-width: 100%;
+}
+
+.vw-site-footer .wp-block-site-logo:has(.vw-logo-dark) img:not(.vw-logo-dark) {
+	display: none;
+}
+
+.vw-site-footer .wp-block-site-logo .vw-logo-dark {
+	display: block;
+}
+
+@media (min-width: 782px) {
+
+	.vw-has-hero :is(.vw-header--transparent, .vw-header--klassisch):not(.vw-is-scrolled)
+	.wp-block-site-logo:has(.vw-logo-dark) img:not(.vw-logo-dark) {
+		display: none;
+	}
+
+	.vw-has-hero :is(.vw-header--transparent, .vw-header--klassisch):not(.vw-is-scrolled)
+	.wp-block-site-logo .vw-logo-dark {
+		display: block;
+	}
+}
+
+/*
+ * Elemente des Fußbereichs (A16.09–22): ausgeblendete feste Elemente
+ * (Klassen am body) und die Zeile mit zusätzlichen Elementen.
+ */
+.vw-fh-description .vw-site-footer .vw-bound-description,
+.vw-fh-address .vw-site-footer :is(.vw-bound-address, .vw-bound-street, .vw-bound-postal_city),
+.vw-fh-contact .vw-site-footer :is(.vw-bound-phone_link, .vw-bound-email_link),
+.vw-fh-nav .vw-site-footer .vw-footer-nav,
+.vw-fh-nav .vw-site-footer .wp-block-column:has(> .vw-footer-nav),
+.vw-fh-bank .vw-site-footer .wp-block-column:has(> .vw-bound-iban_line),
+.vw-fh-legal .vw-site-footer .vw-bound-privacy_link,
+.vw-fh-copyright .vw-site-footer .vw-bound-copyright,
+.vw-fh-logo .vw-site-footer .vw-footer-logo,
+.vw-fh-address.vw-fh-contact .vw-site-footer .wp-block-column:has(> .vw-bound-street) {
+	display: none;
+}
+
+.vw-footer-extras {
+	border-block-start: 1px solid color-mix(in srgb, currentcolor 25%, transparent);
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--wp--preset--spacing--40) var(--wp--preset--spacing--60);
+	margin-block-start: var(--wp--preset--spacing--50);
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.vw-footer-extra {
+	flex: 1 1 12rem;
+	min-width: 0;
+}
+
+.vw-footer-extra > * {
+	margin-block: 0 0.5em;
+}
+
+.vw-footer-social ul {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1rem;
+	list-style: none;
+	padding: 0;
+}
+
+.vw-footer-social a {
+	align-items: center;
+	display: inline-flex;
+	min-height: 2.75rem;
+}
+
+.vw-footer-partners {
+	align-items: center;
+	gap: var(--wp--preset--spacing--40);
+}
+
+.vw-footer-partners img {
+	background: #fff;
+	border-radius: var(--wp--custom--radius--small);
+	height: 3.5rem;
+	object-fit: contain;
+	padding: 0.5rem;
+	width: auto;
+}
+
 /* Kopfbereich beim Scrollen sichtbar halten bzw. bewusst nicht. */
 body.vw-sticky-on header.wp-block-template-part {
 	position: sticky;

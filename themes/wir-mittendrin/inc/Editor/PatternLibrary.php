@@ -139,7 +139,7 @@ final class PatternLibrary {
 	/**
 	 * Alle Einträge der Bibliothek (ohne Inhalt).
 	 *
-	 * @return list<array{name: string, title: string, description: string, categories: list<string>, keywords: list<string>, use: string, module: string, available: bool, reason: string, postTypes: list<string>, template: string}>
+	 * @return list<array{name: string, title: string, description: string, categories: list<string>, keywords: list<string>, use: string, module: string, available: bool, reason: string, postTypes: list<string>, template: string, preview: string}>
 	 */
 	public static function items(): array {
 		$meta  = self::meta();
@@ -169,6 +169,7 @@ final class PatternLibrary {
 				'reason'      => $reason,
 				'postTypes'   => array_values( array_map( 'strval', (array) ( $pattern['postTypes'] ?? array() ) ) ),
 				'template'    => (string) ( $extra['template'] ?? '' ),
+				'preview'     => self::preview_url( $name ),
 			);
 		}//end foreach
 		// Reihenfolge: Kategorien wie in categories(), innerhalb davon wie im Metadaten-Register.
@@ -186,6 +187,22 @@ final class PatternLibrary {
 		 */
 		$items = (array) apply_filters( 'wir_mittendrin_pattern_library', $items );
 		return array_values( array_filter( $items, static fn( $i ): bool => is_array( $i ) && isset( $i['name'], $i['title'] ) ) );
+	}
+
+	/**
+	 * Statisches Vorschaubild einer Theme-Vorlage (WebP, Design „Gemeinschaft“, Phase 5b).
+	 *
+	 * @param string $name Vorlagenname.
+	 */
+	public static function preview_url( string $name ): string {
+		if ( ! str_starts_with( $name, 'wir-mittendrin/' ) ) {
+			return '';
+		}
+		$slug = substr( $name, strlen( 'wir-mittendrin/' ) );
+		if ( ! preg_match( '#^[a-z0-9-]+$#', $slug ) || ! is_readable( \WirMittendrin\Theme\Theme::path( 'assets/previews/' . $slug . '.webp' ) ) ) {
+			return '';
+		}
+		return \WirMittendrin\Theme\Theme::url( 'assets/previews/' . $slug . '.webp' );
 	}
 
 	/**
@@ -268,8 +285,9 @@ final class PatternLibrary {
 		}
 		// Theme-Vorlagen frisch aus der Datei, damit Texte in der aktuell gesetzten Sprache
 		// erscheinen (das Core-Register hält den Inhalt in der Sprache der ersten Abfrage vor).
-		$file = str_starts_with( $name, 'wir-mittendrin/' ) ? \WirMittendrin\Theme\Theme::path( 'patterns/' . substr( $name, 12 ) . '.php' ) : '';
-		if ( '' !== $file && preg_match( '#^[a-z0-9-]+$#', substr( $name, 12 ) ) && is_readable( $file ) ) {
+		$slug = str_starts_with( $name, 'wir-mittendrin/' ) ? substr( $name, strlen( 'wir-mittendrin/' ) ) : '';
+		$file = '' !== $slug ? \WirMittendrin\Theme\Theme::path( 'patterns/' . $slug . '.php' ) : '';
+		if ( '' !== $file && preg_match( '#^[a-z0-9-]+$#', $slug ) && is_readable( $file ) ) {
 			ob_start();
 			include $file;
 			return self::expand( (string) ob_get_clean(), $depth );

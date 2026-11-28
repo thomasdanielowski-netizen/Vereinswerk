@@ -68,6 +68,63 @@ PHASE5B = {
         "Dateien aus der Mediathek zum Herunterladen. Format, Größe, Datum und Beschreibung werden automatisch ergänzt; jede Angabe lässt sich abschalten.",
     "file": "Datei",
     "form": "Formular",
+    # Fußbereich (inc/Design/FooterElements.php, footer-settings.js)
+    "Logo in the footer": "Logo im Fußbereich",
+    "The logo for dark backgrounds is used if you have chosen one.": "Das Logo für dunkle Hintergründe wird genutzt, wenn du eines gewählt hast.",
+    "Donation text in the footer": "Spendentext im Fußbereich",
+    "One or two sentences, for example what donations make possible. The button leads to the target of the header button.":
+        "Ein, zwei Sätze, zum Beispiel was Spenden möglich machen. Die Schaltfläche führt zum Ziel der Schaltfläche im Kopfbereich.",
+    "Address of the newsletter sign-up": "Adresse der Newsletter-Anmeldung",
+    "For example the sign-up page of your newsletter service or /newsletter/.": "Zum Beispiel die Anmeldeseite eures Newsletter-Dienstes oder /newsletter/.",
+    "Partner logos": "Partnerlogos",
+    "Images from the media library. With the module “Partners” (later) the logos can come from the list of partners.":
+        "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können die Logos aus der Partnerliste kommen.",
+    "For example “Tue and Thu 3 to 6 pm”. One line per entry.": "Zum Beispiel „Di und Do 15 bis 18 Uhr“. Eine Zeile pro Eintrag.",
+    "The description from the organisation details.": "Die Beschreibung aus den Vereinsdaten.",
+    "Phone and e-mail": "Telefon und E-Mail",
+    "The menu in the footer.": "Das Menü im Fußbereich.",
+    "Legal links": "Rechtliche Links",
+    "Link to the privacy policy. Hide it only if the links are in the footer menu.":
+        "Link zur Datenschutzerklärung. Blende ihn nur aus, wenn die Links im Menü des Fußbereichs stehen.",
+    "Copyright notice": "Copyright-Hinweis",
+    "Entered under Manage website › Organisation details.": "Einzutragen unter „Webseite verwalten › Vereinsdaten“.",
+    "Social media links": "Social-Media-Links",
+    "Donation information with button": "Spendeninformationen mit Schaltfläche",
+    "Text and button below; the bank details can be shown as well.": "Text und Schaltfläche darunter; die Bankverbindung kann zusätzlich erscheinen.",
+    "Newsletter link": "Newsletter-Link",
+    "Newsletter": "Newsletter",
+    "Subscribe to the newsletter": "Newsletter abonnieren",
+    "Choose partner logos": "Partnerlogos wählen",
+    "Add partner logos": "Partnerlogos hinzufügen",
+    "Elements in the footer": "Elemente im Fußbereich",
+    "Switch individual elements on or off. Contents such as address, opening hours and social media come from the organisation details.":
+        "Schalte einzelne Elemente ein oder aus. Inhalte wie Adresse, Öffnungszeiten und Social Media kommen aus den Vereinsdaten.",
+    "Hide": "Ausblenden",
+    # Logo für dunkle Hintergründe (A15.10)
+    "Logo for dark backgrounds": "Logo für dunkle Hintergründe",
+    "Optional: a light version of your logo. It is shown in the footer and in a transparent header over a banner.":
+        "Optional: eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner.",
+    "Further logos: compact and for dark backgrounds": "Weitere Logos: kompakt und für dunkle Hintergründe",
+    "Optional, a light version of your logo. It is shown in the footer and in a transparent header over a banner.":
+        "Optional eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner.",
+    "Choose logo for dark backgrounds": "Logo für dunkle Hintergründe wählen",
+    # Mobile Navigation (inc/Design/MobileNav.php, header-settings.js)
+    "Menu on smartphones": "Menü auf Smartphones",
+    "How the menu opens after tapping the menu button. The menu on computers stays unchanged.":
+        "Wie sich das Menü nach dem Tippen auf die Menü-Schaltfläche öffnet. Das Menü am Computer bleibt unverändert.",
+    "Fold submenus on smartphones": "Untermenüs auf Smartphones zuklappen",
+    "Submenus open with an arrow button. Switched off, all entries are shown one below the other.":
+        "Untermenüs öffnen sich mit einer Pfeil-Schaltfläche. Ausgeschaltet stehen alle Einträge untereinander.",
+    "Submenu of %s": "Untermenü von %s",
+    "The menu button opens the menu on smartphones. It can be designed independently of the menu on computers and is fully usable with the keyboard.":
+        "Die Menü-Schaltfläche öffnet auf Smartphones das Menü. Es lässt sich unabhängig vom Menü am Computer gestalten und vollständig mit der Tastatur bedienen.",
+    "Full screen (standard)": "Vollflächig (Standard)",
+    "Slides in from the side": "Fährt seitlich herein",
+    # Vererbung im Editor (E04.10/12)
+    "Slider settings": "Slider-Einstellungen",
+    # Große Slide-Vorschau (Plugin, E06.05)
+    "Screen size": "Bildschirmgröße",
+    "Large preview": "Große Vorschau",
     # Tabellen (inc/Design/Media.php)
     "Table – scroll sideways on small screens": "Tabelle – auf kleinen Bildschirmen seitlich scrollen",
 }

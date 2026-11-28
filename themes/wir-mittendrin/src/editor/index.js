@@ -84,7 +84,7 @@ function findStyled( blocks, style ) {
 	for ( const block of blocks ) {
 		if (
 			styleOf( block.attributes ) === style &&
-			detectOverrides( block.attributes ).length > 0
+			detectOverrides( block.attributes, block.name ).length > 0
 		) {
 			return block.clientId;
 		}
@@ -193,6 +193,8 @@ const LABELS = {
 	border: __( 'Border', 'wir-mittendrin' ),
 	shadow: __( 'Shadow', 'wir-mittendrin' ),
 	aspectRatio: __( 'Image proportions', 'wir-mittendrin' ),
+	buttonStyle: __( 'Button style', 'wir-mittendrin' ),
+	slider: __( 'Slider settings', 'wir-mittendrin' ),
 };
 
 /**
@@ -233,7 +235,7 @@ const withInheritancePanel = createHigherOrderComponent(
 	( BlockEdit ) =>
 		function WirMittendrinInheritance( props ) {
 			const overrides = props.isSelected
-				? detectOverrides( props.attributes )
+				? detectOverrides( props.attributes, props.name )
 				: [];
 			return (
 				<>

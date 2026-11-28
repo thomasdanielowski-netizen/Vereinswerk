@@ -470,6 +470,11 @@
 		gap: 8px;
 		margin: 0 0 16px;
 	}
+
+	&__subtitle {
+		font-size: var(--vwa-text-md, 1rem);
+		margin: 24px 0 8px;
+	}
 }
 
 .vw-grid {
@@ -1554,4 +1559,37 @@
 		flex: 1 1 12em;
 		min-width: 0;
 	}
+}
+
+/* Partnerlogos im Fußbereich (A16.19). */
+.vw-partner-logos {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+
+	img {
+		border: 1px solid var(--vwa-border, #ddd);
+		border-radius: 4px;
+		object-fit: contain;
+	}
+}
+
+/* Spalten des Fußbereichs: auch per Ziehen sortierbar (A16.23). */
+.vw-footer-order__item[draggable="true"] {
+	cursor: grab;
+}
+
+.vw-footer-order__handle {
+	color: var(--vwa-border-strong);
+	letter-spacing: -2px;
 }

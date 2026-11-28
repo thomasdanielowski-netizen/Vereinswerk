@@ -19,9 +19,8 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading has-text-align-center"><?php echo esc_html__( 'How you can help', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-rahmen","layout":{"type":"constrained"}} -->
+<!-- wp:group {"align":"wide","className":"wm-cards","layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group alignwide wm-cards"><!-- wp:group {"className":"is-style-karte-rahmen","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte-rahmen"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'Become a member', 'wir-mittendrin' ); ?></h3>
 <!-- /wp:heading -->
@@ -35,11 +34,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wp-block-button is-style-text"><a class="wp-block-button__link wp-element-button" href="#"><?php echo esc_html__( 'Membership application', 'wir-mittendrin' ); ?></a></div>
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
-<!-- /wp:group --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-rahmen","layout":{"type":"constrained"}} -->
+<!-- /wp:group --><!-- wp:group {"className":"is-style-karte-rahmen","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte-rahmen"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'Donate', 'wir-mittendrin' ); ?></h3>
 <!-- /wp:heading -->
@@ -54,6 +49,5 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

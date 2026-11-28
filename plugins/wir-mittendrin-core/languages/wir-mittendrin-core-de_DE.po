@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:54:00+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:08:26+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -140,7 +140,7 @@ msgid "Slideshow"
 msgstr "Slideshow"
 
 #: src/Blocks/Blocks.php:331
-#: src-js/blocks/slider/slides-panel.js:67
+#: src-js/blocks/slider/slides-panel.js:138
 msgid "Slides"
 msgstr "Slides"
 
@@ -810,43 +810,65 @@ msgstr "Erfahrungsberichte"
 msgid "Photo, quote and name of members or partners."
 msgstr "Foto, Zitat und Name von Mitgliedern oder Partnern."
 
-#: src-js/blocks/slider/slides-panel.js:69
+#. translators: %s: Name der Slide.
+#: src-js/blocks/slider/slides-panel.js:39
+#, js-format
+msgid "Preview of %s"
+msgstr "Vorschau von %s"
+
+#: src-js/blocks/slider/slides-panel.js:49
+msgid "Screen size"
+msgstr "Bildschirmgröße"
+
+#: src-js/blocks/slider/slides-panel.js:56
+msgid "Computer"
+msgstr "Computer"
+
+#: src-js/blocks/slider/slides-panel.js:63
+msgid "Smartphone"
+msgstr "Smartphone"
+
+#: src-js/blocks/slider/slides-panel.js:140
 msgid "Drag to sort, or use the arrow buttons. Hidden slides stay saved but are not shown."
 msgstr "Zum Sortieren ziehen oder die Pfeil-Schaltflächen nutzen. Ausgeblendete Slides bleiben gespeichert, werden aber nicht gezeigt."
 
 #. translators: %d: Nummer der Slide.
-#: src-js/blocks/slider/slides-panel.js:80
+#: src-js/blocks/slider/slides-panel.js:151
 #, js-format
 msgid "Slide %d"
 msgstr "Slide %d"
 
 #. translators: %s: Name der Slide.
-#: src-js/blocks/slider/slides-panel.js:103
+#: src-js/blocks/slider/slides-panel.js:174
 #, js-format
 msgid "Show %s in the editor"
 msgstr "%s im Editor zeigen"
 
-#: src-js/blocks/slider/slides-panel.js:119
+#: src-js/blocks/slider/slides-panel.js:190
 msgid "hidden"
 msgstr "ausgeblendet"
 
-#: src-js/blocks/slider/slides-panel.js:128
+#: src-js/blocks/slider/slides-panel.js:199
+msgid "Large preview"
+msgstr "Große Vorschau"
+
+#: src-js/blocks/slider/slides-panel.js:210
 msgid "Move earlier"
 msgstr "Nach vorne"
 
-#: src-js/blocks/slider/slides-panel.js:141
+#: src-js/blocks/slider/slides-panel.js:223
 msgid "Move later"
 msgstr "Nach hinten"
 
-#: src-js/blocks/slider/slides-panel.js:154
+#: src-js/blocks/slider/slides-panel.js:236
 msgid "Duplicate"
 msgstr "Duplizieren"
 
-#: src-js/blocks/slider/slides-panel.js:170
+#: src-js/blocks/slider/slides-panel.js:252
 msgid "Show slide"
 msgstr "Slide zeigen"
 
-#: src-js/blocks/slider/slides-panel.js:174
+#: src-js/blocks/slider/slides-panel.js:256
 msgid "Hide slide"
 msgstr "Slide ausblenden"
 

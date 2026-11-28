@@ -114,13 +114,17 @@ function SiteLogo() {
 }
 
 /**
- * Kompaktes Logo (Vereinsdaten `logo_compact`, Entwurf wie alle Einstellungen).
+ * Weiteres Logo aus den Vereinsdaten (`logo_compact`, `logo_dark`; Entwurf wie alle
+ * Einstellungen).
  *
  * @param {Object} props              Eigenschaften.
  * @param {Object} props.organization useSection( 'organization' ).
+ * @param {string} props.field        Schlüssel in den Vereinsdaten.
+ * @param {string} props.label        Beschriftung der Auswahl.
+ * @param {string} props.alt          Name des Vorschaubilds.
  */
-function CompactLogo( { organization } ) {
-	const id = organization.values.logo_compact;
+function LogoPicker( { organization, field, label, alt } ) {
+	const id = organization.values[ field ];
 	const [ url, setUrl ] = useState( '' );
 	useEffect( () => {
 		if ( ! id ) {
@@ -140,14 +144,14 @@ function CompactLogo( { organization } ) {
 	}, [ id ] );
 	return (
 		<MediaPicker
-			label={ __( 'Choose compact logo', 'wir-mittendrin' ) }
+			label={ label }
 			imageUrl={ url }
-			alt={ __( 'Compact logo', 'wir-mittendrin' ) }
+			alt={ alt }
 			onSelect={ ( item ) => {
 				setUrl( item.url );
-				organization.change( 'logo_compact', item.id );
+				organization.change( field, item.id );
 			} }
-			onRemove={ () => organization.change( 'logo_compact', 0 ) }
+			onRemove={ () => organization.change( field, 0 ) }
 		/>
 	);
 }
@@ -291,7 +295,7 @@ export default function HeaderSettings() {
 						{ isExpert && can.manage && organization.state && (
 							<Advanced
 								label={ __(
-									'Compact logo for smartphones and when scrolling',
+									'Further logos: compact and for dark backgrounds',
 									'wir-mittendrin'
 								) }
 								initialOpen
@@ -303,8 +307,43 @@ export default function HeaderSettings() {
 											'wir-mittendrin'
 										) }
 									</p>
-									<CompactLogo
+									<LogoPicker
 										organization={ organization }
+										field="logo_compact"
+										label={ __(
+											'Choose compact logo',
+											'wir-mittendrin'
+										) }
+										alt={ __(
+											'Compact logo',
+											'wir-mittendrin'
+										) }
+									/>
+								</div>
+								<div id="vw-setting-organization-logo_dark">
+									<h3 className="vw-card__subtitle">
+										{ __(
+											'Logo for dark backgrounds',
+											'wir-mittendrin'
+										) }
+									</h3>
+									<p className="vw-muted">
+										{ __(
+											'Optional, a light version of your logo. It is shown in the footer and in a transparent header over a banner.',
+											'wir-mittendrin'
+										) }
+									</p>
+									<LogoPicker
+										organization={ organization }
+										field="logo_dark"
+										label={ __(
+											'Choose logo for dark backgrounds',
+											'wir-mittendrin'
+										) }
+										alt={ __(
+											'Logo for dark backgrounds',
+											'wir-mittendrin'
+										) }
 									/>
 									{ organization.draftCount > 0 && (
 										<SectionActions
@@ -501,6 +540,38 @@ export default function HeaderSettings() {
 								'header_search',
 								'breadcrumbs',
 							] }
+						/>
+					</section>
+
+					<section
+						className="vw-card"
+						aria-labelledby="vw-mobile-nav"
+					>
+						<h2 id="vw-mobile-nav" className="vw-card__title">
+							{ __( 'Menu on smartphones', 'wir-mittendrin' ) }
+						</h2>
+						<p className="vw-muted">
+							{ __(
+								'The menu button opens the menu on smartphones. It can be designed independently of the menu on computers and is fully usable with the keyboard.',
+								'wir-mittendrin'
+							) }
+						</p>
+						<SettingFields
+							section="layout"
+							state={ layout }
+							names={ [ 'mobile_nav', 'mobile_nav_collapse' ] }
+							options={ {
+								mobile_nav: {
+									'': __(
+										'Full screen (standard)',
+										'wir-mittendrin'
+									),
+									seitlich: __(
+										'Slides in from the side',
+										'wir-mittendrin'
+									),
+								},
+							} }
 						/>
 					</section>
 

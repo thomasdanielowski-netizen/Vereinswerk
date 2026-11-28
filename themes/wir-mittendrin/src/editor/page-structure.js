@@ -406,6 +406,11 @@ export function isLayoutProtected( select ) {
 	if ( config.mode !== 'beginner' ) {
 		return false;
 	}
+	// Redakteure ohne Gestaltungsrechte: Schutz immer an (A34.21); entsperren nur im
+	// Expertenmodus.
+	if ( ! config.canUnlock ) {
+		return true;
+	}
 	return (
 		select( preferencesStore ).get( 'wir-mittendrin', 'protectLayout' ) ??
 		true
@@ -568,7 +573,7 @@ export default function PageStructure() {
 							'wir-mittendrin'
 						) }
 			</p>
-			{ config.mode === 'beginner' && (
+			{ config.mode === 'beginner' && config.canUnlock && (
 				<CheckboxControl
 					__nextHasNoMarginBottom
 					className="vw-structure__protect"

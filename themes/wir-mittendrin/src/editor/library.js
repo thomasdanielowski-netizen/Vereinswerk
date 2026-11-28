@@ -381,9 +381,24 @@ export default function Library( { onClose, onInsert } ) {
 											item.title
 										) }
 									>
-										<LazyPreview
-											blocks={ blocksOf( item ) }
-										/>
+										{ item.preview ? (
+											// Statisches Vorschaubild (Design „Gemeinschaft“); die
+											// große Vorschau zeigt das aktive Design.
+											<span
+												className="vw-library__thumb is-static"
+												aria-hidden="true"
+											>
+												<img
+													src={ item.preview }
+													alt=""
+													loading="lazy"
+												/>
+											</span>
+										) : (
+											<LazyPreview
+												blocks={ blocksOf( item ) }
+											/>
+										) }
 									</button>
 									<span className="vw-library__title">
 										{ item.available === false && (

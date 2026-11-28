@@ -19,9 +19,8 @@ defined( 'ABSPATH' ) || exit;
 <h2 class="wp-block-heading has-text-align-center"><?php echo esc_html__( 'Good to know', 'wir-mittendrin' ); ?></h2>
 <!-- /wp:heading -->
 
-<!-- wp:columns {"align":"wide"} -->
-<div class="wp-block-columns alignwide"><!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
+<!-- wp:group {"align":"wide","className":"wm-cards","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"16rem"}} -->
+<div class="wp-block-group alignwide wm-cards"><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte-flaeche"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'Opening hours', 'wir-mittendrin' ); ?></h3>
 <!-- /wp:heading -->
@@ -29,11 +28,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php echo esc_html__( 'Monday to Friday from 9 am to 1 pm and by appointment.', 'wir-mittendrin' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
+<!-- /wp:group --><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte-flaeche"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'Contact persons', 'wir-mittendrin' ); ?></h3>
 <!-- /wp:heading -->
@@ -41,11 +36,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:paragraph -->
 <p><?php echo esc_html__( 'Name the people visitors can turn to with questions.', 'wir-mittendrin' ); ?></p>
 <!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:column -->
-
-<!-- wp:column -->
-<div class="wp-block-column"><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
+<!-- /wp:group --><!-- wp:group {"className":"is-style-karte-flaeche","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-karte-flaeche"><!-- wp:heading {"level":3} -->
 <h3 class="wp-block-heading"><?php echo esc_html__( 'Downloads', 'wir-mittendrin' ); ?></h3>
 <!-- /wp:heading -->
@@ -60,6 +51,5 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:button --></div>
 <!-- /wp:buttons --></div>
 <!-- /wp:group --></div>
-<!-- /wp:column --></div>
-<!-- /wp:columns --></div>
+<!-- /wp:group --></div>
 <!-- /wp:group -->

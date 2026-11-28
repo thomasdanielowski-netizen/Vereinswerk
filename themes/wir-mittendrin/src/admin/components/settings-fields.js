@@ -3,6 +3,7 @@
  * Auswahlwerte, Modus). Expertenfelder sind im Einsteigermodus ausgeblendet, nie gelöscht.
  */
 import {
+	RangeControl,
 	SelectControl,
 	TextControl,
 	TextareaControl,
@@ -56,6 +57,29 @@ export function SettingField( { section, name, state, options, multiline } ) {
 					label,
 				} ) ) }
 				onChange={ ( v ) => state.change( name, v ) }
+			/>
+		);
+	} else if (
+		meta.type === 'integer' &&
+		Number.isFinite( meta.schema?.minimum ) &&
+		Number.isFinite( meta.schema?.maximum )
+	) {
+		// Schieberegler mit Zahlenfeld (A05.38): beide Eingaben sind gleichwertig.
+		control = (
+			<RangeControl
+				{ ...common }
+				__next40pxDefaultSize
+				min={ meta.schema.minimum }
+				max={ meta.schema.maximum }
+				step={ meta.schema.multipleOf ?? 1 }
+				value={ value ?? meta.default ?? meta.schema.minimum }
+				withInputField
+				onChange={ ( v ) =>
+					state.change(
+						name,
+						Number.isFinite( v ) ? v : ( meta.default ?? null )
+					)
+				}
 			/>
 		);
 	} else if ( multiline ) {

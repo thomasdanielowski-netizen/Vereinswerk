@@ -19,7 +19,9 @@ use WirMittendrin\Theme\Design\Blog;
 use WirMittendrin\Theme\Design\DesignManager;
 use WirMittendrin\Theme\Design\DesignRestController;
 use WirMittendrin\Theme\Design\Effects;
+use WirMittendrin\Theme\Design\FooterElements;
 use WirMittendrin\Theme\Design\Media;
+use WirMittendrin\Theme\Design\MobileNav;
 use WirMittendrin\Theme\Design\Layout;
 use WirMittendrin\Theme\Editor\EditorAssets;
 use WirMittendrin\Theme\Editor\PatternLibrary;
@@ -42,6 +44,8 @@ final class Theme {
 		BlockStyles::register();
 		Layout::register();
 		Blog::register();
+		MobileNav::register();
+		FooterElements::register();
 		Effects::register();
 		Media::register();
 		( new DesignRestController() )->register();

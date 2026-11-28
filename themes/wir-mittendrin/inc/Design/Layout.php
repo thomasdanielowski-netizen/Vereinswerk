@@ -73,37 +73,60 @@ final class Layout {
 	}
 
 	/**
-	 * Zweites, kompaktes Logo (Bildzeichen) für Smartphones und den verkleinerten Kopfbereich
-	 * beim Scrollen (Vereinsdaten „Kompaktes Logo“). Ohne Angabe bleibt das Hauptlogo.
+	 * Weitere Logos aus den Vereinsdaten: kompaktes Logo (Bildzeichen) für Smartphones und den
+	 * verkleinerten Kopfbereich beim Scrollen, Logo für dunkle Hintergründe (Fußbereich,
+	 * transparenter Kopfbereich über dem Banner). Ohne Angabe bleibt das Hauptlogo.
 	 *
 	 * @param string              $content Ausgabe.
 	 * @param array<string,mixed> $block   Block.
 	 */
 	public static function compact_logo( string $content, array $block ): string {
 		unset( $block );
-		try {
-			$id = (int) Kernel::instance()->store->get( 'organization', 'logo_compact' );
-		} catch ( \Throwable $e ) {
-			$id = 0;
-		}
-		if ( $id <= 0 || '' === $content || str_contains( $content, 'vw-logo-compact' ) ) {
+		if ( '' === $content || str_contains( $content, 'vw-logo-compact' ) || str_contains( $content, 'vw-logo-dark' ) ) {
 			return $content;
 		}
-		$image = wp_get_attachment_image(
-			$id,
-			'thumbnail',
-			false,
-			array(
-				'class'   => 'vw-logo-compact',
+		try {
+			$store   = Kernel::instance()->store;
+			$compact = (int) $store->get( 'organization', 'logo_compact' );
+			$dark    = (int) $store->get( 'organization', 'logo_dark' );
+		} catch ( \Throwable $e ) {
+			return $content;
+		}
+		$extra = '';
+		if ( $compact > 0 ) {
+			$extra .= wp_get_attachment_image(
+				$compact,
+				'thumbnail',
+				false,
+				array(
+					'class'   => 'vw-logo-compact',
+					'alt'     => '',
+					'loading' => 'eager',
+				)
+			);
+		}
+		// Logo für dunkle Hintergründe (A15.10): gleiche Breite wie das Hauptlogo.
+		if ( $dark > 0 ) {
+			$width = 0;
+			$tags  = new \WP_HTML_Tag_Processor( $content );
+			if ( $tags->next_tag( array( 'tag_name' => 'img' ) ) ) {
+				$width = (int) $tags->get_attribute( 'width' );
+			}
+			$attrs = array(
+				'class'   => 'vw-logo-dark',
 				'alt'     => '',
 				'loading' => 'eager',
-			)
-		);
-		if ( '' === $image ) {
+			);
+			if ( $width > 0 ) {
+				$attrs['style'] = 'width:' . $width . 'px';
+			}
+			$extra .= wp_get_attachment_image( $dark, 'medium', false, $attrs );
+		}
+		if ( '' === $extra ) {
 			return $content;
 		}
 		$pos = strrpos( $content, '</a>' );
-		return false === $pos ? $content : substr_replace( $content, $image, $pos, 0 );
+		return false === $pos ? $content : substr_replace( $content, $extra, $pos, 0 );
 	}
 
 	/**
@@ -174,6 +197,22 @@ final class Layout {
 				'schema'   => array( 'maxLength' => 300 ),
 			)
 		);
+		if ( $registry->has_section( 'organization' ) && ! array_key_exists( 'logo_dark', $registry->defaults( 'organization' ) ) ) {
+			$registry->register(
+				'organization',
+				'logo_dark',
+				array(
+					'type'     => 'integer',
+					'default'  => 0,
+					'label'    => __( 'Logo for dark backgrounds', 'wir-mittendrin' ),
+					'help'     => __( 'Optional: a light version of your logo. It is shown in the footer and in a transparent header over a banner.', 'wir-mittendrin' ),
+					'keywords' => array( 'logo', 'dark', 'light', 'white', 'footer' ),
+					'owner'    => 'theme',
+					'mode'     => 'expert',
+					'schema'   => array( 'minimum' => 0 ),
+				)
+			);
+		}
 		if ( $registry->has_section( 'organization' ) && ! array_key_exists( 'logo_compact', $registry->defaults( 'organization' ) ) ) {
 			$registry->register(
 				'organization',
@@ -480,14 +519,14 @@ final class Layout {
 				),
 			),
 		);
-		$classes           = array();
+		// Kennzeichen des Werts (z. B. zum Ausblenden einzelner Elemente im Fußbereich, A16).
+		$attrs['className'] = trim( ( $attrs['className'] ?? '' ) . ' vw-bound-' . sanitize_html_class( $key ) );
+		$classes            = array();
 		if ( isset( $attrs['fontSize'] ) ) {
 			$classes[] = 'has-' . $attrs['fontSize'] . '-font-size';
 		}
-		if ( isset( $attrs['className'] ) ) {
-			$classes[] = $attrs['className'];
-		}
-		$class = array() === $classes ? '' : ' class="' . esc_attr( implode( ' ', $classes ) ) . '"';
+		$classes[] = $attrs['className'];
+		$class     = ' class="' . esc_attr( implode( ' ', $classes ) ) . '"';
 		return '<!-- wp:paragraph ' . wp_json_encode( $attrs ) . " -->\n<p{$class}></p>\n<!-- /wp:paragraph -->";
 	}
 

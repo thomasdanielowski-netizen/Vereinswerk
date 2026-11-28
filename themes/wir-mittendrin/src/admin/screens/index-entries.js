@@ -348,6 +348,8 @@ const SETTING_ROUTES = {
 		topbar_social: '/gestalten/kopfbereich',
 		header_search: '/gestalten/kopfbereich',
 		breadcrumbs: '/gestalten/kopfbereich',
+		mobile_nav: '/gestalten/kopfbereich',
+		mobile_nav_collapse: '/gestalten/kopfbereich',
 		footer_order: '/gestalten/fussbereich',
 		links_underlined: '/gestalten/barrierefreiheit',
 		blog_layout: '/gestalten/beitraege',
@@ -361,6 +363,7 @@ const SETTING_ROUTES = {
 	slider: { '*': '/gestalten/bewegung' },
 	organization: {
 		logo_compact: '/gestalten/kopfbereich',
+		logo_dark: '/gestalten/kopfbereich',
 		'*': '/verwalten/vereinsdaten',
 	},
 	modules: { '*': '/verwalten/module' },

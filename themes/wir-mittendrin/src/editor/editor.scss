@@ -313,3 +313,16 @@
 .vw-prepublish__ok {
 	color: #00733a;
 }
+
+/* Statische Vorschaubilder der Bibliothek (Phase 5b, A09.02). */
+.vw-library__thumb.is-static {
+	display: block;
+
+	img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		width: 100%;
+	}
+}

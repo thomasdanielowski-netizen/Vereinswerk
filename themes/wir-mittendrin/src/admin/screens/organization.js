@@ -27,6 +27,11 @@ const GROUPS = () => [
 		names: [ 'email', 'phone' ],
 	},
 	{
+		id: 'hours',
+		title: __( 'Opening hours', 'wir-mittendrin' ),
+		names: [ 'opening_hours' ],
+	},
+	{
 		id: 'social',
 		title: __( 'Social media', 'wir-mittendrin' ),
 		names: [
@@ -99,7 +104,7 @@ export default function Organization() {
 						section="organization"
 						names={ group.names }
 						state={ section }
-						multiline={ [ 'description' ] }
+						multiline={ [ 'description', 'opening_hours' ] }
 					/>
 				</section>
 			) ) }

@@ -233,6 +233,7 @@ const layoutOptions = ( library, category ) =>
 			value: i.name,
 			label: i.title,
 			description: i.description,
+			image: i.preview || undefined,
 		} ) );
 
 function FrontPageFlow( { preset } ) {

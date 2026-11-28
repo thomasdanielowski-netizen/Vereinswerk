@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:53:59+00:00\n"
+"POT-Creation-Date: 2026-11-28T19:08:25+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -79,12 +79,12 @@ msgid "Close message"
 msgstr "Meldung schließen"
 
 #: packages/admin-ui/src/components/small.js:29
-#: src/admin/screens/footer-settings.js:223
+#: src/admin/screens/footer-settings.js:361
 msgid "Visible"
 msgstr "Sichtbar"
 
 #: packages/admin-ui/src/components/small.js:30
-#: src/admin/screens/footer-settings.js:224
+#: src/admin/screens/footer-settings.js:362
 #: src/editor/page-structure.js:270
 msgid "Hidden"
 msgstr "Ausgeblendet"
@@ -112,22 +112,23 @@ msgid "Visible on:"
 msgstr "Sichtbar auf:"
 
 #: packages/admin-ui/src/components/small.js:97
+#: src/admin/screens/footer-settings.js:418
 #: src/editor/prepublish.js:153
 msgid "Show"
 msgstr "Zeigen"
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:254
+#: src/editor/index.js:256
 msgid "Global"
 msgstr "Global"
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:274
+#: src/editor/index.js:276
 msgid "Individual"
 msgstr "Individuell"
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:292
+#: src/editor/index.js:294
 msgid "Use global setting"
 msgstr "Globale Einstellung verwenden"
 
@@ -282,8 +283,8 @@ msgstr "Inhalte pflegen"
 #: src/admin/screens/fine-tuning.js:325
 #: src/admin/screens/fine-tuning.js:364
 #: src/admin/screens/fine-tuning.js:411
-#: src/admin/screens/footer-settings.js:156
-#: src/admin/screens/header-settings.js:189
+#: src/admin/screens/footer-settings.js:294
+#: src/admin/screens/header-settings.js:193
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
 #: src/admin/screens/index-entries.js:112
@@ -311,7 +312,7 @@ msgstr "Webseite gestalten"
 #: src/admin/screens/index-entries.js:78
 #: src/admin/screens/index-entries.js:299
 #: src/admin/screens/modules.js:39
-#: src/admin/screens/organization.js:59
+#: src/admin/screens/organization.js:64
 #: src/admin/screens/tools.js:216
 msgid "Manage the website"
 msgstr "Webseite verwalten"
@@ -354,13 +355,14 @@ msgid "News"
 msgstr "Aktuelles"
 
 #: inc/Admin/Assistant.php:230
+#: inc/Design/FooterElements.php:259
 #: patterns/abschnitt-schaltflaechen.php:24
-#: patterns/karten-zwei.php:44
+#: patterns/karten-zwei.php:39
 msgid "Donate"
 msgstr "Spenden"
 
 #: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:825
+#: inc/Admin/Assistant.php:826
 #: patterns/abschnitt-impressum.php:49
 #: patterns/abschnitt-kontakt.php:23
 #: patterns/abschnitt-schaltflaechen.php:28
@@ -455,36 +457,36 @@ msgstr "Hauptmenü"
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr "Ein Menü wurde angelegt. Seiten erscheinen darin, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:812
+#: inc/Admin/Assistant.php:813
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr "Stellt euren Verein hier vor: wer ihr seid, was ihr tut und für wen ihr da seid."
 
-#: inc/Admin/Assistant.php:814
+#: inc/Admin/Assistant.php:815
 msgid "Here you will find news from our club."
 msgstr "Hier findest du Neuigkeiten aus unserem Verein."
 
-#: inc/Admin/Assistant.php:817
+#: inc/Admin/Assistant.php:818
 msgid "Explain here how people can support your club."
 msgstr "Erklärt hier, wie man euren Verein unterstützen kann."
 
-#: inc/Admin/Assistant.php:819
+#: inc/Admin/Assistant.php:820
 msgid "We look forward to hearing from you."
 msgstr "Wir freuen uns auf deine Nachricht."
 
-#: inc/Admin/Assistant.php:821
+#: inc/Admin/Assistant.php:822
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr "Bitte prüft diese Angaben sorgfältig und ergänzt, was fehlt. Diese Vorlage ist keine Rechtsberatung."
 
-#: inc/Admin/Assistant.php:822
+#: inc/Admin/Assistant.php:823
 #: patterns/abschnitt-impressum.php:25
 msgid "Information according to § 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: inc/Admin/Assistant.php:823
+#: inc/Admin/Assistant.php:824
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr "Vertreten durch: [Namen der vertretungsberechtigten Vorstandsmitglieder]"
 
-#: inc/Admin/Assistant.php:824
+#: inc/Admin/Assistant.php:825
 msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 
@@ -522,7 +524,7 @@ msgstr "Datenschutz-Einstellungen öffnen"
 
 #: inc/Admin/Cockpit.php:296
 #: src/admin/screens/assistant.js:26
-#: src/admin/screens/header-settings.js:223
+#: src/admin/screens/header-settings.js:227
 msgid "Logo"
 msgstr "Logo"
 
@@ -884,275 +886,422 @@ msgstr "Video abspielen"
 msgid "Pause video"
 msgstr "Video anhalten"
 
+#: inc/Design/FooterElements.php:70
+msgid "Logo in the footer"
+msgstr "Logo im Fußbereich"
+
+#: inc/Design/FooterElements.php:71
+msgid "The logo for dark backgrounds is used if you have chosen one."
+msgstr "Das Logo für dunkle Hintergründe wird genutzt, wenn du eines gewählt hast."
+
+#: inc/Design/FooterElements.php:83
+msgid "Donation text in the footer"
+msgstr "Spendentext im Fußbereich"
+
+#: inc/Design/FooterElements.php:84
+msgid "One or two sentences, for example what donations make possible. The button leads to the target of the header button."
+msgstr "Ein, zwei Sätze, zum Beispiel was Spenden möglich machen. Die Schaltfläche führt zum Ziel der Schaltfläche im Kopfbereich."
+
+#: inc/Design/FooterElements.php:96
+msgid "Address of the newsletter sign-up"
+msgstr "Adresse der Newsletter-Anmeldung"
+
+#: inc/Design/FooterElements.php:97
+msgid "For example the sign-up page of your newsletter service or /newsletter/."
+msgstr "Zum Beispiel die Anmeldeseite eures Newsletter-Dienstes oder /newsletter/."
+
+#: inc/Design/FooterElements.php:109
+#: inc/Design/FooterElements.php:157
+msgid "Partner logos"
+msgstr "Partnerlogos"
+
+#: inc/Design/FooterElements.php:110
+msgid "Images from the media library. With the module “Partners” (later) the logos can come from the list of partners."
+msgstr "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können die Logos aus der Partnerliste kommen."
+
+#: inc/Design/FooterElements.php:129
+#: inc/Design/FooterElements.php:153
+#: inc/Design/FooterElements.php:235
+#: patterns/box-info.php:27
+#: patterns/hero-infokarten.php:27
+#: patterns/karten-text.php:25
+#: src/admin/screens/organization.js:31
+msgid "Opening hours"
+msgstr "Öffnungszeiten"
+
+#: inc/Design/FooterElements.php:130
+msgid "For example “Tue and Thu 3 to 6 pm”. One line per entry."
+msgstr "Zum Beispiel „Di und Do 15 bis 18 Uhr“. Eine Zeile pro Eintrag."
+
+#: inc/Design/FooterElements.php:146
+#: inc/kernel/Organization/Organization.php:63
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: inc/Design/FooterElements.php:146
+msgid "The description from the organisation details."
+msgstr "Die Beschreibung aus den Vereinsdaten."
+
+#: inc/Design/FooterElements.php:147
+#: src/admin/screens/organization.js:21
+msgid "Address"
+msgstr "Adresse"
+
+#: inc/Design/FooterElements.php:148
+msgid "Phone and e-mail"
+msgstr "Telefon und E-Mail"
+
+#: inc/Design/FooterElements.php:149
+#: patterns/footer-3sp.php:35
+#: patterns/footer-4sp.php:35
+#: patterns/footer-umfangreich.php:36
+#: src/admin/screens/assistant.js:31
+#: src/admin/screens/hubs.js:167
+#: src/admin/screens/index-entries.js:40
+#: src/admin/screens/index-entries.js:213
+#: src/admin/screens/navigation.js:153
+msgid "Navigation"
+msgstr "Navigation"
+
+#: inc/Design/FooterElements.php:149
+msgid "The menu in the footer."
+msgstr "Das Menü im Fußbereich."
+
+#: inc/Design/FooterElements.php:150
+#: patterns/abschnitt-bankverbindung.php:19
+#: patterns/footer-4sp.php:41
+#: patterns/footer-umfangreich.php:42
+msgid "Bank details"
+msgstr "Bankverbindung"
+
+#: inc/Design/FooterElements.php:151
+msgid "Legal links"
+msgstr "Rechtliche Links"
+
+#: inc/Design/FooterElements.php:151
+msgid "Link to the privacy policy. Hide it only if the links are in the footer menu."
+msgstr "Link zur Datenschutzerklärung. Blende ihn nur aus, wenn die Links im Menü des Fußbereichs stehen."
+
+#: inc/Design/FooterElements.php:152
+msgid "Copyright notice"
+msgstr "Copyright-Hinweis"
+
+#: inc/Design/FooterElements.php:153
+#: inc/Design/FooterElements.php:154
+msgid "Entered under Manage website › Organisation details."
+msgstr "Einzutragen unter „Webseite verwalten › Vereinsdaten“."
+
+#: inc/Design/FooterElements.php:154
+msgid "Social media links"
+msgstr "Social-Media-Links"
+
+#: inc/Design/FooterElements.php:155
+msgid "Donation information with button"
+msgstr "Spendeninformationen mit Schaltfläche"
+
+#: inc/Design/FooterElements.php:155
+msgid "Text and button below; the bank details can be shown as well."
+msgstr "Text und Schaltfläche darunter; die Bankverbindung kann zusätzlich erscheinen."
+
+#: inc/Design/FooterElements.php:156
+msgid "Newsletter link"
+msgstr "Newsletter-Link"
+
+#: inc/Design/FooterElements.php:251
+#: inc/Design/Layout.php:783
+#: src/admin/screens/organization.js:36
+msgid "Social media"
+msgstr "Social Media"
+
+#: inc/Design/FooterElements.php:258
+#: inc/Design/Layout.php:547
+#: patterns/banner-bild.php:33
+#: patterns/hero-spenden.php:32
+#: patterns/karten-zwei.php:48
+msgid "Donate now"
+msgstr "Jetzt spenden"
+
+#: inc/Design/FooterElements.php:270
+msgid "Newsletter"
+msgstr "Newsletter"
+
+#: inc/Design/FooterElements.php:270
+msgid "Subscribe to the newsletter"
+msgstr "Newsletter abonnieren"
+
+#: inc/Design/FooterElements.php:281
+#: patterns/box-partner.php:19
+msgid "Our partners"
+msgstr "Unsere Partner"
+
 #: inc/Design/Layout.php:67
 msgid "Back to top"
 msgstr "Nach oben"
 
-#: inc/Design/Layout.php:122
+#: inc/Design/Layout.php:145
 msgid "Header and footer"
 msgstr "Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:123
+#: inc/Design/Layout.php:146
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
 
-#: inc/Design/Layout.php:135
+#: inc/Design/Layout.php:158
 msgid "Header layout"
 msgstr "Aufbau des Kopfbereichs"
 
-#: inc/Design/Layout.php:136
-#: inc/Design/Layout.php:148
+#: inc/Design/Layout.php:159
+#: inc/Design/Layout.php:171
 msgid "Leave empty to use the layout recommended by the design."
 msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
 
-#: inc/Design/Layout.php:147
+#: inc/Design/Layout.php:170
 msgid "Footer layout"
 msgstr "Aufbau des Fußbereichs"
 
-#: inc/Design/Layout.php:159
+#: inc/Design/Layout.php:182
 msgid "Highlighted button in the header: label"
 msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
 
-#: inc/Design/Layout.php:160
+#: inc/Design/Layout.php:183
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
 
-#: inc/Design/Layout.php:171
+#: inc/Design/Layout.php:194
 msgid "Highlighted button in the header: target"
 msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
 
-#: inc/Design/Layout.php:172
+#: inc/Design/Layout.php:195
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
-#: inc/Design/Layout.php:184
+#: inc/Design/Layout.php:207
+#: src/admin/screens/header-settings.js:325
+#: src/admin/screens/header-settings.js:343
+msgid "Logo for dark backgrounds"
+msgstr "Logo für dunkle Hintergründe"
+
+#: inc/Design/Layout.php:208
+msgid "Optional: a light version of your logo. It is shown in the footer and in a transparent header over a banner."
+msgstr "Optional: eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner."
+
+#: inc/Design/Layout.php:223
 msgid "Compact logo (symbol)"
 msgstr "Kompaktes Logo (Bildzeichen)"
 
-#: inc/Design/Layout.php:185
+#: inc/Design/Layout.php:224
 msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
 msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
 
-#: inc/Design/Layout.php:199
-#: src/admin/screens/header-settings.js:236
+#: inc/Design/Layout.php:238
+#: src/admin/screens/header-settings.js:240
 msgid "Logo size"
 msgstr "Logo-Größe"
 
-#: inc/Design/Layout.php:200
+#: inc/Design/Layout.php:239
 msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
 msgstr "Leer lassen, um die vom Design empfohlene Größe zu nutzen. Auf Smartphones erscheint das Logo etwas kleiner."
 
-#: inc/Design/Layout.php:211
+#: inc/Design/Layout.php:250
 msgid "Keep the header visible when scrolling"
 msgstr "Kopfbereich beim Scrollen sichtbar halten"
 
-#: inc/Design/Layout.php:212
+#: inc/Design/Layout.php:251
 msgid "Leave empty to use the behaviour of the header layout."
 msgstr "Leer lassen, um das Verhalten des gewählten Aufbaus zu nutzen."
 
-#: inc/Design/Layout.php:223
+#: inc/Design/Layout.php:262
 msgid "Link “Back to top” in the footer"
 msgstr "Link „Nach oben“ im Fußbereich"
 
-#: inc/Design/Layout.php:224
+#: inc/Design/Layout.php:263
 msgid "Helps visitors on long pages to get back to the menu quickly."
 msgstr "Hilft Besucherinnen und Besuchern auf langen Seiten, schnell zum Menü zurückzukommen."
 
-#: inc/Design/Layout.php:234
+#: inc/Design/Layout.php:273
 msgid "Appearance of cards"
 msgstr "Aussehen der Karten"
 
-#: inc/Design/Layout.php:235
+#: inc/Design/Layout.php:274
 msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
 msgstr "Gilt für alle Karten im Stil „Karte“. Leer lassen, um das Aussehen des Designs zu nutzen."
 
-#: inc/Design/Layout.php:246
+#: inc/Design/Layout.php:285
 msgid "Corners of cards and boxes"
 msgstr "Ecken von Karten und Kästen"
 
-#: inc/Design/Layout.php:247
+#: inc/Design/Layout.php:286
 msgid "Applies to all card styles. Leave empty to use the corners of the design."
 msgstr "Gilt für alle Kartenstile. Leer lassen, um die Ecken des Designs zu nutzen."
 
-#: inc/Design/Layout.php:258
+#: inc/Design/Layout.php:297
 msgid "Inner spacing of cards"
 msgstr "Innenabstand der Karten"
 
-#: inc/Design/Layout.php:259
+#: inc/Design/Layout.php:298
 msgid "Space between the edge of a card and its content."
 msgstr "Abstand zwischen dem Rand einer Karte und ihrem Inhalt."
 
-#: inc/Design/Layout.php:270
+#: inc/Design/Layout.php:309
 msgid "Design options"
 msgstr "Design-Optionen"
 
-#: inc/Design/Layout.php:271
+#: inc/Design/Layout.php:310
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
 
-#: inc/Design/Layout.php:310
+#: inc/Design/Layout.php:349
 msgid "Show the name of the organisation next to the logo"
 msgstr "Vereinsnamen neben dem Logo zeigen"
 
-#: inc/Design/Layout.php:310
+#: inc/Design/Layout.php:349
 msgid "Useful if the logo does not contain the name."
 msgstr "Sinnvoll, wenn der Name nicht im Logo steht."
 
-#: inc/Design/Layout.php:311
+#: inc/Design/Layout.php:350
 msgid "Show the subtitle below the name"
 msgstr "Untertitel unter dem Namen zeigen"
 
-#: inc/Design/Layout.php:311
+#: inc/Design/Layout.php:350
 msgid "The subtitle is set under Settings › General (“Tagline”)."
 msgstr "Den Untertitel legst du unter Einstellungen › Allgemein fest („Untertitel“)."
 
-#: inc/Design/Layout.php:312
+#: inc/Design/Layout.php:351
 msgid "Information bar above the header"
 msgstr "Infoleiste über dem Kopfbereich"
 
-#: inc/Design/Layout.php:312
+#: inc/Design/Layout.php:351
 msgid "A narrow bar with phone, e-mail and social media from the organisation details."
 msgstr "Eine schmale Leiste mit Telefon, E-Mail und Social Media aus den Vereinsdaten."
 
-#: inc/Design/Layout.php:313
+#: inc/Design/Layout.php:352
 msgid "Phone number in the information bar"
 msgstr "Telefonnummer in der Infoleiste"
 
-#: inc/Design/Layout.php:314
+#: inc/Design/Layout.php:353
 msgid "E-mail address in the information bar"
 msgstr "E-Mail-Adresse in der Infoleiste"
 
-#: inc/Design/Layout.php:315
+#: inc/Design/Layout.php:354
 msgid "Social media links in the information bar"
 msgstr "Social-Media-Links in der Infoleiste"
 
-#: inc/Design/Layout.php:315
+#: inc/Design/Layout.php:354
 msgid "The addresses are entered under Organisation details › Social media."
 msgstr "Die Adressen trägst du unter Vereinsdaten › Social Media ein."
 
-#: inc/Design/Layout.php:316
+#: inc/Design/Layout.php:355
 msgid "Search in the header"
 msgstr "Suche im Kopfbereich"
 
-#: inc/Design/Layout.php:316
+#: inc/Design/Layout.php:355
 msgid "A search field next to the menu."
 msgstr "Ein Suchfeld neben dem Menü."
 
-#: inc/Design/Layout.php:317
+#: inc/Design/Layout.php:356
 msgid "Breadcrumb navigation below the header"
 msgstr "Brotkrumen-Navigation unter dem Kopfbereich"
 
-#: inc/Design/Layout.php:317
+#: inc/Design/Layout.php:356
 msgid "Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page."
 msgstr "Zeigt, wo eine Seite liegt, z. B. „Startseite › Projekte › Schulgarten“. Nicht auf der Startseite."
 
-#: inc/Design/Layout.php:321
+#: inc/Design/Layout.php:360
 msgid "Order of the footer columns"
 msgstr "Reihenfolge der Spalten im Fußbereich"
 
-#: inc/Design/Layout.php:322
+#: inc/Design/Layout.php:361
 msgid "Change the order of the columns; on smartphones they appear one below the other in this order."
 msgstr "Ändere die Reihenfolge der Spalten; auf Smartphones erscheinen sie in dieser Reihenfolge untereinander."
 
-#: inc/Design/Layout.php:327
+#: inc/Design/Layout.php:366
 msgid "Font size overall"
 msgstr "Schriftgröße insgesamt"
 
-#: inc/Design/Layout.php:327
+#: inc/Design/Layout.php:366
 msgid "Makes all texts a little smaller or larger – helpful for older visitors."
 msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere Besucherinnen und Besucher."
 
-#: inc/Design/Layout.php:328
+#: inc/Design/Layout.php:367
 msgid "Weight of the headings"
 msgstr "Stärke der Überschriften"
 
-#: inc/Design/Layout.php:329
+#: inc/Design/Layout.php:368
 msgid "Line height of texts"
 msgstr "Zeilenabstand der Texte"
 
-#: inc/Design/Layout.php:329
+#: inc/Design/Layout.php:368
 msgid "More space between lines makes long texts easier to read."
 msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
 
-#: inc/Design/Layout.php:330
+#: inc/Design/Layout.php:369
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
 
-#: inc/Design/Layout.php:331
+#: inc/Design/Layout.php:370
 msgid "Responsive font sizes"
 msgstr "Mitwachsende Schriftgrößen"
 
-#: inc/Design/Layout.php:331
+#: inc/Design/Layout.php:370
 msgid "Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply."
 msgstr "Überschriften wachsen und schrumpfen stufenlos mit der Bildschirmbreite. Ausgeschaltet gelten feste Größen."
 
-#: inc/Design/Layout.php:332
+#: inc/Design/Layout.php:371
 msgid "Width of text areas"
 msgstr "Breite der Textbereiche"
 
-#: inc/Design/Layout.php:332
+#: inc/Design/Layout.php:371
 msgid "Narrow text areas are easier to read; wide ones show more side by side."
 msgstr "Schmale Textbereiche lesen sich leichter, breite zeigen mehr nebeneinander."
 
-#: inc/Design/Layout.php:333
+#: inc/Design/Layout.php:372
 msgid "Maximum page width"
 msgstr "Größte Seitenbreite"
 
-#: inc/Design/Layout.php:333
+#: inc/Design/Layout.php:372
 msgid "Width of wide sections such as card grids."
 msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
 
-#: inc/Design/Layout.php:334
+#: inc/Design/Layout.php:373
 msgid "Space between sections"
 msgstr "Abstand zwischen Abschnitten"
 
-#: inc/Design/Layout.php:335
+#: inc/Design/Layout.php:374
+#: src/editor/index.js:196
 msgid "Button style"
 msgstr "Stil der Buttons"
 
-#: inc/Design/Layout.php:336
+#: inc/Design/Layout.php:375
 msgid "Image style"
 msgstr "Stil der Bilder"
 
-#: inc/Design/Layout.php:336
+#: inc/Design/Layout.php:375
 msgid "Applies to images in the content; header images and logos stay unchanged."
 msgstr "Gilt für Bilder im Inhalt; Titelbilder und Logos bleiben unverändert."
 
-#: inc/Design/Layout.php:337
+#: inc/Design/Layout.php:376
 msgid "Always underline links in texts"
 msgstr "Links in Texten immer unterstreichen"
 
-#: inc/Design/Layout.php:337
+#: inc/Design/Layout.php:376
 msgid "Recommended: links can then be recognised without colour."
 msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
 
-#: inc/Design/Layout.php:464
+#: inc/Design/Layout.php:503
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:506
-#: patterns/banner-bild.php:33
-#: patterns/hero-spenden.php:32
-#: patterns/karten-zwei.php:53
-msgid "Donate now"
-msgstr "Jetzt spenden"
-
-#: inc/Design/Layout.php:652
-#: inc/Design/Layout.php:654
+#: inc/Design/Layout.php:693
+#: inc/Design/Layout.php:695
 #: patterns/abschnitt-suche-hilfe.php:19
 #: patterns/hidden-404.php:20
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
 
-#: inc/Design/Layout.php:657
+#: inc/Design/Layout.php:698
 msgid "Search …"
 msgstr "Suchen …"
-
-#: inc/Design/Layout.php:742
-#: src/admin/screens/organization.js:31
-msgid "Social media"
-msgstr "Social Media"
 
 #. translators: Design manifest (gemeinschaft: title).
 #: inc/Design/manifest-strings.php:15
@@ -1435,6 +1584,29 @@ msgstr "Tabelle – auf kleinen Bildschirmen seitlich scrollen"
 #: inc/Design/Media.php:59
 msgid "Image gallery – scroll sideways for more images"
 msgstr "Bildergalerie – seitlich scrollen für weitere Bilder"
+
+#: inc/Design/MobileNav.php:54
+#: src/admin/screens/header-settings.js:551
+msgid "Menu on smartphones"
+msgstr "Menü auf Smartphones"
+
+#: inc/Design/MobileNav.php:55
+msgid "How the menu opens after tapping the menu button. The menu on computers stays unchanged."
+msgstr "Wie sich das Menü nach dem Tippen auf die Menü-Schaltfläche öffnet. Das Menü am Computer bleibt unverändert."
+
+#: inc/Design/MobileNav.php:67
+msgid "Fold submenus on smartphones"
+msgstr "Untermenüs auf Smartphones zuklappen"
+
+#: inc/Design/MobileNav.php:68
+msgid "Submenus open with an arrow button. Switched off, all entries are shown one below the other."
+msgstr "Untermenüs öffnen sich mit einer Pfeil-Schaltfläche. Ausgeschaltet stehen alle Einträge untereinander."
+
+#. translators: %s: Name des Menüpunkts.
+#: inc/Design/MobileNav.php:122
+#, php-format
+msgid "Submenu of %s"
+msgstr "Untermenü von %s"
 
 #: inc/Editor/pattern-meta.php:12
 msgid "Greet visitors on the home page and lead them to the most important pages."
@@ -1748,128 +1920,128 @@ msgstr "Die Datenschutzerklärung eurer Webseite."
 msgid "Make your club understandable for everyone."
 msgstr "Euren Verein für alle verständlich machen."
 
-#: inc/Editor/pattern-meta.php:95
+#: inc/Editor/pattern-meta.php:94
 msgid "For a campaign, an event or an appeal. The page uses the template without page title."
 msgstr "Für eine Aktion, eine Veranstaltung oder einen Aufruf. Die Seite nutzt das Template ohne Seitentitel."
 
-#: inc/Editor/pattern-meta.php:98
+#: inc/Editor/pattern-meta.php:95
 msgid "When you have strong photos and stories."
 msgstr "Wenn ihr starke Fotos und Geschichten habt."
 
-#: inc/Editor/pattern-meta.php:99
+#: inc/Editor/pattern-meta.php:96
 msgid "When your work consists of several projects."
 msgstr "Wenn eure Arbeit aus mehreren Projekten besteht."
 
-#: inc/Editor/pattern-meta.php:100
+#: inc/Editor/pattern-meta.php:97
 msgid "When donations are the most important goal of the website."
 msgstr "Wenn Spenden das wichtigste Ziel der Webseite sind."
 
-#: inc/Editor/pattern-meta.php:101
+#: inc/Editor/pattern-meta.php:98
 msgid "For counselling services and clubs that mainly inform."
 msgstr "Für Beratungsangebote und Vereine, die vor allem informieren."
 
-#: inc/Editor/pattern-meta.php:102
+#: inc/Editor/pattern-meta.php:99
 msgid "For clubs with many meetings and events."
 msgstr "Für Vereine mit vielen Treffen und Veranstaltungen."
 
-#: inc/Editor/pattern-meta.php:103
+#: inc/Editor/pattern-meta.php:100
 msgid "Greet visitors on the home page with a strong photo."
 msgstr "Besucher auf der Startseite mit einem starken Foto begrüßen."
 
-#: inc/Editor/pattern-meta.php:104
+#: inc/Editor/pattern-meta.php:101
 msgid "Introduce a page with a photo that tells a story."
 msgstr "Eine Seite mit einem Foto einleiten, das eine Geschichte erzählt."
 
-#: inc/Editor/pattern-meta.php:105
-#: inc/Editor/pattern-meta.php:106
+#: inc/Editor/pattern-meta.php:102
+#: inc/Editor/pattern-meta.php:103
 msgid "A calm start for pages such as “About us”."
 msgstr "Ein ruhiger Einstieg für Seiten wie „Über uns“."
 
-#: inc/Editor/pattern-meta.php:107
+#: inc/Editor/pattern-meta.php:104
 msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr "Wenn noch kein passendes Foto da ist, oder für ruhige Unterseiten."
 
-#: inc/Editor/pattern-meta.php:108
+#: inc/Editor/pattern-meta.php:105
 msgid "Show opening hours, place and contact right at the start."
 msgstr "Öffnungszeiten, Ort und Kontakt gleich zu Beginn zeigen."
 
-#: inc/Editor/pattern-meta.php:109
+#: inc/Editor/pattern-meta.php:106
 msgid "For donation campaigns or a donation page."
 msgstr "Für Spendenaktionen oder eine Spendenseite."
 
-#: inc/Editor/pattern-meta.php:110
+#: inc/Editor/pattern-meta.php:107
 msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
 msgstr "Auf ein Fest oder die Mitgliederversammlung hinweisen. Mit dem Modul „Veranstaltungen“ (später) lässt sich die Box automatisch füllen."
 
-#: inc/Editor/pattern-meta.php:111
+#: inc/Editor/pattern-meta.php:108
 msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Nimm ein kurzes, ruhiges Video ohne Ton. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:112
+#: inc/Editor/pattern-meta.php:109
 msgid "Create a pause between two text sections with a strong photo."
 msgstr "Mit einem starken Foto eine Pause zwischen zwei Textabschnitten schaffen."
 
-#: inc/Editor/pattern-meta.php:113
+#: inc/Editor/pattern-meta.php:110
 msgid "For longer texts that read better in two columns on large screens."
 msgstr "Für längere Texte, die sich auf großen Bildschirmen in zwei Spalten besser lesen."
 
-#: inc/Editor/pattern-meta.php:114
+#: inc/Editor/pattern-meta.php:111
 msgid "Explain three steps or three topics side by side."
 msgstr "Drei Schritte oder drei Themen nebeneinander erklären."
 
-#: inc/Editor/pattern-meta.php:115
+#: inc/Editor/pattern-meta.php:112
 msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr "Mitglieder, Ehrenamtliche oder Partner erzählen lassen, was ihnen der Verein bedeutet."
 
-#: inc/Editor/pattern-meta.php:116
+#: inc/Editor/pattern-meta.php:113
 msgid "Tell the history of the club or the progress of a project."
 msgstr "Die Geschichte des Vereins oder den Verlauf eines Projekts erzählen."
 
-#: inc/Editor/pattern-meta.php:117
+#: inc/Editor/pattern-meta.php:114
 msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr "Besucher zur Mitgliedschaft einladen, zum Beispiel am Ende von „Über uns“."
 
-#: inc/Editor/pattern-meta.php:118
+#: inc/Editor/pattern-meta.php:115
 msgid "Answer frequent questions about membership, donations or events."
 msgstr "Häufige Fragen zu Mitgliedschaft, Spenden oder Veranstaltungen beantworten."
 
-#: inc/Editor/pattern-meta.php:119
+#: inc/Editor/pattern-meta.php:116
 msgid "Show offers for different groups without making the page long."
 msgstr "Angebote für verschiedene Gruppen zeigen, ohne die Seite lang zu machen."
 
-#: inc/Editor/pattern-meta.php:120
+#: inc/Editor/pattern-meta.php:117
 msgid "For the contact page or the end of any page. The data update automatically."
 msgstr "Für die Kontaktseite oder das Ende jeder Seite. Die Angaben aktualisieren sich automatisch."
 
-#: inc/Editor/pattern-meta.php:121
+#: inc/Editor/pattern-meta.php:118
 msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
 msgstr "Den Weg zeigen, ohne vorab etwas von Google Maps oder OpenStreetMap zu laden."
 
-#: inc/Editor/pattern-meta.php:122
+#: inc/Editor/pattern-meta.php:119
 msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Einen kurzen Film über den Verein zeigen. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:123
+#: inc/Editor/pattern-meta.php:120
 msgid "Separate two topics on a long page."
 msgstr "Zwei Themen auf einer langen Seite voneinander trennen."
 
-#: inc/Editor/pattern-meta.php:124
+#: inc/Editor/pattern-meta.php:121
 msgid "Lead to important pages at the end of a section."
 msgstr "Am Ende eines Abschnitts zu wichtigen Seiten führen."
 
-#: inc/Editor/pattern-meta.php:125
+#: inc/Editor/pattern-meta.php:122
 msgid "Show current news on the home page."
 msgstr "Aktuelle Neuigkeiten auf der Startseite zeigen."
 
-#: inc/Editor/pattern-meta.php:127
+#: inc/Editor/pattern-meta.php:124
 msgid "A clear home page for most clubs."
 msgstr "Eine übersichtliche Startseite für die meisten Vereine."
 
-#: inc/Editor/pattern-meta.php:128
+#: inc/Editor/pattern-meta.php:125
 msgid "When there are few photos yet: a calm home page that is quickly filled."
 msgstr "Wenn es noch wenige Fotos gibt: eine ruhige Startseite, die schnell gefüllt ist."
 
-#: inc/Editor/pattern-meta.php:129
+#: inc/Editor/pattern-meta.php:126
 msgid "For clubs with a lot to tell and photos to show."
 msgstr "Für Vereine mit viel zu erzählen und Fotos zum Zeigen."
 
@@ -1956,7 +2128,7 @@ msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP
 #: src/admin/screens/hubs.js:284
 #: src/admin/screens/index-entries.js:83
 #: src/admin/screens/index-entries.js:298
-#: src/admin/screens/organization.js:60
+#: src/admin/screens/organization.js:65
 #: src/admin/screens/tools.js:30
 msgid "Organisation details"
 msgstr "Vereinsdaten"
@@ -1972,10 +2144,6 @@ msgstr "Name des Vereins"
 #: inc/kernel/Organization/Organization.php:62
 msgid "Shown in the header (if no logo is used), in the footer and in search results."
 msgstr "Erscheint im Kopfbereich (wenn kein Logo verwendet wird), im Fußbereich und in Suchergebnissen."
-
-#: inc/kernel/Organization/Organization.php:63
-msgid "Short description"
-msgstr "Kurzbeschreibung"
 
 #: inc/kernel/Organization/Organization.php:63
 msgid "One or two sentences about what your organisation does."
@@ -2121,12 +2289,6 @@ msgstr "Bankverbindung"
 msgctxt "Pattern description"
 msgid "Account holder, IBAN and BIC from the club data with a note on the purpose of payment."
 msgstr "Kontoinhaber, IBAN und BIC aus den Vereinsdaten mit einem Hinweis zum Verwendungszweck."
-
-#: patterns/abschnitt-bankverbindung.php:19
-#: patterns/footer-4sp.php:41
-#: patterns/footer-umfangreich.php:42
-msgid "Bank details"
-msgstr "Bankverbindung"
 
 #: patterns/abschnitt-bankverbindung.php:23
 msgid "Donate by bank transfer"
@@ -2608,9 +2770,9 @@ msgstr "Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eur
 #: patterns/galerie-waagerecht.php:44
 #: patterns/hero-bild-links.php:18
 #: patterns/hero-bild-rechts.php:34
-#: patterns/karten-bild.php:30
-#: patterns/karten-bild.php:52
-#: patterns/karten-bild.php:74
+#: patterns/karten-bild.php:29
+#: patterns/karten-bild.php:47
+#: patterns/karten-bild.php:65
 #: patterns/slider-bilder.php:20
 #: patterns/slider-bilder.php:30
 #: patterns/slider-bilder.php:40
@@ -2892,7 +3054,7 @@ msgstr "Mitgliedsaufruf"
 #: patterns/abschnitt-mitglied.php:21
 #: patterns/abschnitt-schaltflaechen.php:20
 #: patterns/box-aufruf.php:21
-#: patterns/karten-zwei.php:26
+#: patterns/karten-zwei.php:25
 #: patterns/zahlen-dunkel.php:56
 msgid "Become a member"
 msgstr "Mitglied werden"
@@ -3497,7 +3659,7 @@ msgid "Discover the garden"
 msgstr "Garten entdecken"
 
 #: patterns/box-bild.php:61
-#: patterns/karten-bild.php:78
+#: patterns/karten-bild.php:69
 #: patterns/slider-karten.php:69
 msgid "Festivals"
 msgstr "Feste"
@@ -3647,12 +3809,6 @@ msgstr "Infoboxen"
 msgid "Good to know"
 msgstr "Gut zu wissen"
 
-#: patterns/box-info.php:27
-#: patterns/hero-infokarten.php:27
-#: patterns/karten-text.php:26
-msgid "Opening hours"
-msgstr "Öffnungszeiten"
-
 #: patterns/box-info.php:31
 msgid "Tuesday and Thursday from 3 to 6 pm, and by appointment."
 msgstr "Dienstag und Donnerstag von 15 bis 18 Uhr und nach Vereinbarung."
@@ -3697,10 +3853,6 @@ msgstr "Drei Partnerboxen mit Logo, Name, kurzem Text und Link."
 #: patterns/box-partner.php:17
 msgid "Partner boxes"
 msgstr "Partnerboxen"
-
-#: patterns/box-partner.php:19
-msgid "Our partners"
-msgstr "Unsere Partner"
 
 #: patterns/box-partner.php:25
 #: patterns/box-partner.php:45
@@ -4094,17 +4246,6 @@ msgstr "Fußbereich: zwei Spalten"
 msgctxt "Pattern title"
 msgid "Footer: three columns"
 msgstr "Fußbereich: drei Spalten"
-
-#: patterns/footer-3sp.php:35
-#: patterns/footer-4sp.php:35
-#: patterns/footer-umfangreich.php:36
-#: src/admin/screens/assistant.js:31
-#: src/admin/screens/hubs.js:167
-#: src/admin/screens/index-entries.js:40
-#: src/admin/screens/index-entries.js:213
-#: src/admin/screens/navigation.js:153
-msgid "Navigation"
-msgstr "Navigation"
 
 #: patterns/footer-4sp.php
 msgctxt "Pattern title"
@@ -4675,35 +4816,35 @@ msgstr "Was wir <strong>gemeinsam</strong> tun"
 msgid "Three focal points shape our work. All offers are open to members, relatives and neighbours."
 msgstr "Drei Schwerpunkte prägen unsere Arbeit. Alle Angebote sind offen für Mitglieder, Angehörige und Nachbarschaft."
 
-#: patterns/karten-bild.php:34
+#: patterns/karten-bild.php:33
 msgid "Living"
 msgstr "Wohnen"
 
-#: patterns/karten-bild.php:38
+#: patterns/karten-bild.php:37
 msgid "Describe your first offer in one or two sentences."
 msgstr "Beschreibe euer erstes Angebot in ein, zwei Sätzen."
 
-#: patterns/karten-bild.php:43
+#: patterns/karten-bild.php:42
 msgid "More about living"
 msgstr "Mehr zum Wohnen"
 
-#: patterns/karten-bild.php:56
+#: patterns/karten-bild.php:51
 msgid "Leisure"
 msgstr "Freizeit"
 
-#: patterns/karten-bild.php:60
+#: patterns/karten-bild.php:55
 msgid "Describe your second offer in one or two sentences."
 msgstr "Beschreibe euer zweites Angebot in ein, zwei Sätzen."
 
-#: patterns/karten-bild.php:65
+#: patterns/karten-bild.php:60
 msgid "To the offers"
 msgstr "Zu den Angeboten"
 
-#: patterns/karten-bild.php:82
+#: patterns/karten-bild.php:73
 msgid "Describe your third offer in one or two sentences."
 msgstr "Beschreibe euer drittes Angebot in ein, zwei Sätzen."
 
-#: patterns/karten-bild.php:87
+#: patterns/karten-bild.php:78
 msgid "See dates"
 msgstr "Termine ansehen"
 
@@ -4721,27 +4862,27 @@ msgstr "Drei Karten mit Überschrift und Text, ohne Bilder."
 msgid "Three cards without image"
 msgstr "Drei Karten ohne Bild"
 
-#: patterns/karten-text.php:30
+#: patterns/karten-text.php:29
 msgid "Monday to Friday from 9 am to 1 pm and by appointment."
 msgstr "Montag bis Freitag von 9 bis 13 Uhr und nach Vereinbarung."
 
-#: patterns/karten-text.php:38
+#: patterns/karten-text.php:33
 msgid "Contact persons"
 msgstr "Ansprechpersonen"
 
-#: patterns/karten-text.php:42
+#: patterns/karten-text.php:37
 msgid "Name the people visitors can turn to with questions."
 msgstr "Nenne die Personen, an die man sich mit Fragen wenden kann."
 
-#: patterns/karten-text.php:50
+#: patterns/karten-text.php:41
 msgid "Downloads"
 msgstr "Downloads"
 
-#: patterns/karten-text.php:54
+#: patterns/karten-text.php:45
 msgid "Membership application, statutes and flyer to download."
 msgstr "Mitgliedsantrag, Satzung und Flyer zum Herunterladen."
 
-#: patterns/karten-text.php:59
+#: patterns/karten-text.php:50
 msgid "To the downloads"
 msgstr "Zu den Downloads"
 
@@ -4763,15 +4904,15 @@ msgstr "Zwei Karten mit Rahmen"
 msgid "How you can help"
 msgstr "So kannst du helfen"
 
-#: patterns/karten-zwei.php:30
+#: patterns/karten-zwei.php:29
 msgid "As a member you support the club permanently and have a say in decisions."
 msgstr "Als Mitglied unterstützt du den Verein dauerhaft und redest bei Entscheidungen mit."
 
-#: patterns/karten-zwei.php:35
+#: patterns/karten-zwei.php:34
 msgid "Membership application"
 msgstr "Mitgliedsantrag"
 
-#: patterns/karten-zwei.php:48
+#: patterns/karten-zwei.php:43
 msgid "Every donation helps – once or regularly. You will receive a donation receipt."
 msgstr "Jede Spende hilft – einmalig oder regelmäßig. Du bekommst eine Spendenbescheinigung."
 
@@ -5345,7 +5486,7 @@ msgstr "Frühere Stände bleiben unter „Werkzeuge“ erhalten."
 #: src/admin/app.js:216
 #: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:172
-#: src/admin/screens/header-settings.js:250
+#: src/admin/screens/header-settings.js:254
 #: src/admin/screens/help.js:16
 #: src/admin/screens/help.js:35
 #: src/admin/screens/help.js:61
@@ -5452,6 +5593,7 @@ msgid "Choose image"
 msgstr "Bild wählen"
 
 #: src/admin/components/media-picker.js:95
+#: src/admin/screens/footer-settings.js:114
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -5526,20 +5668,20 @@ msgstr "Zurücksetzen"
 msgid "All settings on this page go back to the default of the design. This is saved as a draft first, so you can still look at it before publishing."
 msgstr "Alle Einstellungen dieser Seite gehen auf den Standard des Designs zurück. Das wird zuerst als Entwurf gespeichert, du kannst es dir also vor dem Veröffentlichen ansehen."
 
-#: src/admin/components/settings-fields.js:40
+#: src/admin/components/settings-fields.js:41
 #: src/admin/screens/designs.js:348
-#: src/admin/screens/header-settings.js:452
+#: src/admin/screens/header-settings.js:491
 msgid "On"
 msgstr "An"
 
-#: src/admin/components/settings-fields.js:41
+#: src/admin/components/settings-fields.js:42
 #: src/admin/screens/designs.js:349
-#: src/admin/screens/header-settings.js:456
+#: src/admin/screens/header-settings.js:495
 msgid "Off"
 msgstr "Aus"
 
 #. translators: %d: number of settings.
-#: src/admin/components/settings-fields.js:132
+#: src/admin/components/settings-fields.js:156
 #, js-format
 msgid "%d more setting in expert mode."
 msgid_plural "%d more settings in expert mode."
@@ -5658,7 +5800,7 @@ msgstr "Aktuell"
 
 #: src/admin/screens/assistant.js:88
 #: src/admin/screens/designs.js:245
-#: src/admin/screens/footer-settings.js:213
+#: src/admin/screens/footer-settings.js:351
 msgid "Recommended"
 msgstr "Empfohlen"
 
@@ -6052,7 +6194,7 @@ msgstr "Alle Karten nutzen die globale Einstellung."
 #: src/admin/screens/boxes.js:171
 #: src/admin/screens/colors-fonts.js:391
 #: src/admin/screens/colors-fonts.js:481
-#: src/admin/screens/header-settings.js:246
+#: src/admin/screens/header-settings.js:250
 msgid "Standard"
 msgstr "Standard"
 
@@ -6475,7 +6617,7 @@ msgid "Preview with your content"
 msgstr "Vorschau mit deinen Inhalten"
 
 #: src/admin/screens/designs.js:25
-#: src/admin/screens/header-settings.js:523
+#: src/admin/screens/header-settings.js:594
 #: src/editor/library.js:32
 msgid "Computer"
 msgstr "Computer"
@@ -6728,18 +6870,18 @@ msgid "None"
 msgstr "Keiner"
 
 #: src/admin/screens/fine-tuning.js:78
-#: src/admin/screens/header-settings.js:260
+#: src/admin/screens/header-settings.js:264
 msgid "Small"
 msgstr "Klein"
 
 #: src/admin/screens/fine-tuning.js:79
 #: src/admin/screens/fine-tuning.js:93
-#: src/admin/screens/header-settings.js:270
+#: src/admin/screens/header-settings.js:274
 msgid "Medium"
 msgstr "Mittel"
 
 #: src/admin/screens/fine-tuning.js:80
-#: src/admin/screens/header-settings.js:280
+#: src/admin/screens/header-settings.js:284
 msgid "Large"
 msgstr "Groß"
 
@@ -6911,92 +7053,117 @@ msgstr "Magazin: neuester Beitrag groß"
 msgid "Single post"
 msgstr "Einzelner Beitrag"
 
-#: src/admin/screens/footer-settings.js:48
+#: src/admin/screens/footer-settings.js:125
+msgid "Choose partner logos"
+msgstr "Partnerlogos wählen"
+
+#: src/admin/screens/footer-settings.js:146
+msgid "Add partner logos"
+msgstr "Partnerlogos hinzufügen"
+
+#: src/admin/screens/footer-settings.js:158
 msgid "The chosen layout has only one column; the order cannot be changed."
 msgstr "Der gewählte Aufbau hat nur eine Spalte; die Reihenfolge lässt sich nicht ändern."
 
-#: src/admin/screens/footer-settings.js:59
+#: src/admin/screens/footer-settings.js:169
 msgid "Column 1 (left in the layout)"
 msgstr "Spalte 1 (im Aufbau links)"
 
 #. translators: %d: number of the column.
-#: src/admin/screens/footer-settings.js:62
+#: src/admin/screens/footer-settings.js:172
 #, js-format
 msgid "Column %d"
 msgstr "Spalte %d"
 
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
-#: src/admin/screens/footer-settings.js:97
+#: src/admin/screens/footer-settings.js:235
 #: src/admin/screens/quick-start.js:591
 #, js-format
 msgid "Move “%s” up"
 msgstr "„%s“ nach oben verschieben"
 
-#: src/admin/screens/footer-settings.js:102
+#: src/admin/screens/footer-settings.js:240
 msgid "Up"
 msgstr "Nach oben"
 
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
-#: src/admin/screens/footer-settings.js:111
+#: src/admin/screens/footer-settings.js:249
 #: src/admin/screens/quick-start.js:608
 #, js-format
 msgid "Move “%s” down"
 msgstr "„%s“ nach unten verschieben"
 
-#: src/admin/screens/footer-settings.js:116
+#: src/admin/screens/footer-settings.js:254
 msgid "Down"
 msgstr "Nach unten"
 
-#: src/admin/screens/footer-settings.js:157
+#: src/admin/screens/footer-settings.js:295
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
 #: src/admin/screens/index-entries.js:200
 msgid "Footer"
 msgstr "Fußbereich"
 
-#: src/admin/screens/footer-settings.js:158
+#: src/admin/screens/footer-settings.js:296
 msgid "Layout of the area at the bottom of every page. Contact details come from the organisation details."
 msgstr "Aufbau des Bereichs unten auf jeder Seite. Die Kontaktangaben kommen aus den Vereinsdaten."
 
-#: src/admin/screens/footer-settings.js:165
+#: src/admin/screens/footer-settings.js:303
 msgid "How the footer is arranged and whether there is a link back to the top."
 msgstr "Wie der Fußbereich aufgebaut ist und ob es einen Link zurück nach oben gibt."
 
-#: src/admin/screens/footer-settings.js:169
+#: src/admin/screens/footer-settings.js:307
 msgid "The footer changes on all pages at the same time."
 msgstr "Der Fußbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/footer-settings.js:173
+#: src/admin/screens/footer-settings.js:311
 msgid "The layout recommended by the design."
 msgstr "Der vom Design empfohlene Aufbau."
 
-#: src/admin/screens/footer-settings.js:177
+#: src/admin/screens/footer-settings.js:315
 msgid "At the very bottom of every page."
 msgstr "Ganz unten auf jeder Seite."
 
-#: src/admin/screens/footer-settings.js:181
+#: src/admin/screens/footer-settings.js:319
 msgid "“Discard changes” or “Restore default”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
-#: src/admin/screens/footer-settings.js:188
-#: src/admin/screens/header-settings.js:321
+#: src/admin/screens/footer-settings.js:326
+#: src/admin/screens/header-settings.js:360
 #: src/admin/screens/quick-start.js:776
 msgid "Layout"
 msgstr "Aufbau"
 
-#: src/admin/screens/footer-settings.js:197
+#: src/admin/screens/footer-settings.js:335
 msgid "Layout of the footer"
 msgstr "Aufbau des Fußbereichs"
 
-#: src/admin/screens/footer-settings.js:221
+#: src/admin/screens/footer-settings.js:359
 msgid "Link “Back to top”"
 msgstr "Link „Nach oben“"
 
-#: src/admin/screens/footer-settings.js:238
+#: src/admin/screens/footer-settings.js:376
 msgid "all pages, at the bottom"
 msgstr "allen Seiten, ganz unten"
+
+#: src/admin/screens/footer-settings.js:382
+msgid "Elements in the footer"
+msgstr "Elemente im Fußbereich"
+
+#: src/admin/screens/footer-settings.js:385
+msgid "Switch individual elements on or off. Contents such as address, opening hours and social media come from the organisation details."
+msgstr "Schalte einzelne Elemente ein oder aus. Inhalte wie Adresse, Öffnungszeiten und Social Media kommen aus den Vereinsdaten."
+
+#: src/admin/screens/footer-settings.js:417
+#: src/admin/screens/header-settings.js:484
+msgid "As in the layout"
+msgstr "Wie im Aufbau"
+
+#: src/admin/screens/footer-settings.js:419
+msgid "Hide"
+msgstr "Ausblenden"
 
 #: src/admin/screens/header-settings.js:69
 msgid "The logo was changed. The previous logo remains in the media library."
@@ -7014,120 +7181,136 @@ msgstr "Aktuelles Logo"
 msgid "The logo is used in all designs and also in the footer and as a small icon in the browser tab."
 msgstr "Das Logo gilt für alle Designs und wird auch im Fußbereich und als kleines Symbol im Browser-Tab genutzt."
 
-#: src/admin/screens/header-settings.js:143
-msgid "Choose compact logo"
-msgstr "Kompaktes Logo wählen"
-
-#: src/admin/screens/header-settings.js:145
-msgid "Compact logo"
-msgstr "Kompaktes Logo"
-
-#: src/admin/screens/header-settings.js:190
+#: src/admin/screens/header-settings.js:194
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
 #: src/admin/screens/index-entries.js:188
 msgid "Header"
 msgstr "Kopfbereich"
 
-#: src/admin/screens/header-settings.js:191
+#: src/admin/screens/header-settings.js:195
 msgid "Logo, layout and the highlighted button at the top of every page."
 msgstr "Logo, Aufbau und der hervorgehobene Button oben auf jeder Seite."
 
-#: src/admin/screens/header-settings.js:198
+#: src/admin/screens/header-settings.js:202
 msgid "Logo, layout and button in the header of your website."
 msgstr "Logo, Aufbau und Button im Kopfbereich deiner Webseite."
 
-#: src/admin/screens/header-settings.js:202
+#: src/admin/screens/header-settings.js:206
 msgid "The header changes on all pages at the same time."
 msgstr "Der Kopfbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/header-settings.js:206
+#: src/admin/screens/header-settings.js:210
 msgid "The layout recommended by the design. A logo with little margin looks best in “Medium”."
 msgstr "Der vom Design empfohlene Aufbau. Ein Logo mit wenig Rand wirkt in „Mittel“ am besten."
 
-#: src/admin/screens/header-settings.js:210
+#: src/admin/screens/header-settings.js:214
 msgid "At the very top of every page, on smartphones with a menu button."
 msgstr "Ganz oben auf jeder Seite, auf dem Smartphone mit Menü-Button."
 
-#: src/admin/screens/header-settings.js:214
+#: src/admin/screens/header-settings.js:218
 msgid "“Discard changes” or “Restore default”; after publishing via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“; nach dem Veröffentlichen über die Sicherungen unter „Werkzeuge“."
 
-#: src/admin/screens/header-settings.js:230
+#: src/admin/screens/header-settings.js:234
 msgid "size of the design"
 msgstr "Größe des Designs"
 
-#: src/admin/screens/header-settings.js:293
-msgid "Compact logo for smartphones and when scrolling"
-msgstr "Kompaktes Logo für Smartphone und beim Scrollen"
+#: src/admin/screens/header-settings.js:297
+msgid "Further logos: compact and for dark backgrounds"
+msgstr "Weitere Logos: kompakt und für dunkle Hintergründe"
 
-#: src/admin/screens/header-settings.js:301
+#: src/admin/screens/header-settings.js:305
 msgid "Optional, for example only the symbol without lettering. Without a compact logo, the normal logo is shown smaller."
 msgstr "Optional, z. B. nur das Bildzeichen ohne Schriftzug. Ohne kompaktes Logo wird das normale Logo verkleinert."
 
-#: src/admin/screens/header-settings.js:330
+#: src/admin/screens/header-settings.js:313
+msgid "Choose compact logo"
+msgstr "Kompaktes Logo wählen"
+
+#: src/admin/screens/header-settings.js:317
+msgid "Compact logo"
+msgstr "Kompaktes Logo"
+
+#: src/admin/screens/header-settings.js:331
+msgid "Optional, a light version of your logo. It is shown in the footer and in a transparent header over a banner."
+msgstr "Optional eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner."
+
+#: src/admin/screens/header-settings.js:339
+msgid "Choose logo for dark backgrounds"
+msgstr "Logo für dunkle Hintergründe wählen"
+
+#: src/admin/screens/header-settings.js:369
 msgid "Layout of the header"
 msgstr "Aufbau des Kopfbereichs"
 
 #. translators: %s: design name.
-#: src/admin/screens/header-settings.js:351
+#: src/admin/screens/header-settings.js:390
 #, js-format
 msgid "Recommended for %s"
 msgstr "Empfohlen für %s"
 
-#: src/admin/screens/header-settings.js:369
+#: src/admin/screens/header-settings.js:408
 msgid "Show more layouts"
 msgstr "Weitere Varianten zeigen"
 
-#: src/admin/screens/header-settings.js:379
+#: src/admin/screens/header-settings.js:418
 msgid "Highlighted button"
 msgstr "Hervorgehobener Button"
 
-#: src/admin/screens/header-settings.js:390
+#: src/admin/screens/header-settings.js:429
 msgid "Label"
 msgstr "Beschriftung"
 
-#: src/admin/screens/header-settings.js:391
+#: src/admin/screens/header-settings.js:430
 msgid "e.g. Donate now"
 msgstr "z. B. Jetzt spenden"
 
-#: src/admin/screens/header-settings.js:412
+#: src/admin/screens/header-settings.js:451
 msgid "Leads to"
 msgstr "Führt zu"
 
-#: src/admin/screens/header-settings.js:414
+#: src/admin/screens/header-settings.js:453
 msgid "Address of the page, e.g. /donate/. Without a target no button is shown."
 msgstr "Adresse der Seite, z. B. /spenden/. Ohne Ziel wird kein Button angezeigt."
 
-#: src/admin/screens/header-settings.js:431
+#: src/admin/screens/header-settings.js:470
 msgid "behaviour of the layout"
 msgstr "Verhalten des Aufbaus"
 
-#: src/admin/screens/header-settings.js:437
+#: src/admin/screens/header-settings.js:476
 msgid "Stay at the top when scrolling"
 msgstr "Beim Scrollen oben bleiben"
 
-#: src/admin/screens/header-settings.js:445
-msgid "As in the layout"
-msgstr "Wie im Aufbau"
-
-#: src/admin/screens/header-settings.js:470
+#: src/admin/screens/header-settings.js:509
 msgid "all pages, top right; on smartphones in the menu"
 msgstr "allen Seiten, oben rechts; auf dem Smartphone im Menü"
 
-#: src/admin/screens/header-settings.js:482
+#: src/admin/screens/header-settings.js:521
 msgid "Name, information bar and search"
 msgstr "Name, Infoleiste und Suche"
 
-#: src/admin/screens/header-settings.js:509
+#: src/admin/screens/header-settings.js:554
+msgid "The menu button opens the menu on smartphones. It can be designed independently of the menu on computers and is fully usable with the keyboard."
+msgstr "Die Menü-Schaltfläche öffnet auf Smartphones das Menü. Es lässt sich unabhängig vom Menü am Computer gestalten und vollständig mit der Tastatur bedienen."
+
+#: src/admin/screens/header-settings.js:565
+msgid "Full screen (standard)"
+msgstr "Vollflächig (Standard)"
+
+#: src/admin/screens/header-settings.js:569
+msgid "Slides in from the side"
+msgstr "Fährt seitlich herein"
+
+#: src/admin/screens/header-settings.js:580
 msgid "Reset header and footer to the design default"
 msgstr "Kopf- und Fußbereich auf den Standard des Designs zurücksetzen"
 
-#: src/admin/screens/header-settings.js:517
+#: src/admin/screens/header-settings.js:588
 msgid "Preview of the header"
 msgstr "Vorschau des Kopfbereichs"
 
-#: src/admin/screens/header-settings.js:529
+#: src/admin/screens/header-settings.js:600
 msgid "Schematic view. “Preview” shows your real website with the draft."
 msgstr "Schematische Ansicht. „Vorschau“ zeigt deine echte Webseite mit dem Entwurf."
 
@@ -7217,7 +7400,7 @@ msgid "Safety"
 msgstr "Sicherheit"
 
 #: src/admin/screens/help.js:105
-#: src/editor/page-structure.js:596
+#: src/editor/page-structure.js:601
 msgid "Restore an earlier version"
 msgstr "Eine frühere Version wiederherstellen"
 
@@ -7670,31 +7853,27 @@ msgstr "Das Menü bleibt so, wie es auf deiner Webseite ist."
 msgid "Name and description"
 msgstr "Name und Beschreibung"
 
-#: src/admin/screens/organization.js:21
-msgid "Address"
-msgstr "Adresse"
-
-#: src/admin/screens/organization.js:41
+#: src/admin/screens/organization.js:46
 msgid "Bank details for donations"
 msgstr "Bankverbindung für Spenden"
 
-#: src/admin/screens/organization.js:65
+#: src/admin/screens/organization.js:70
 msgid "Name, address, contact and bank details of your organisation."
 msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins."
 
-#: src/admin/screens/organization.js:69
+#: src/admin/screens/organization.js:74
 msgid "The details appear automatically wherever they are used on your website."
 msgstr "Die Angaben erscheinen automatisch überall, wo sie auf deiner Webseite genutzt werden."
 
-#: src/admin/screens/organization.js:73
+#: src/admin/screens/organization.js:78
 msgid "Use general contact addresses rather than personal ones."
 msgstr "Nutze lieber allgemeine als persönliche Kontaktadressen."
 
-#: src/admin/screens/organization.js:77
+#: src/admin/screens/organization.js:82
 msgid "In the header and footer, in contact sections and on the donation page."
 msgstr "Im Kopf- und Fußbereich, bei Kontaktangaben und auf der Spendenseite."
 
-#: src/admin/screens/organization.js:81
+#: src/admin/screens/organization.js:86
 msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ vor dem Veröffentlichen; danach über die Sicherungen unter „Werkzeuge“."
 
@@ -8199,7 +8378,7 @@ msgstr "Smartphone-Bild entfernen"
 
 #: src/editor/index.js:62
 #: src/editor/index.js:66
-#: src/editor/index.js:387
+#: src/editor/index.js:389
 msgid "Page structure"
 msgstr "Seitenaufbau"
 
@@ -8243,71 +8422,75 @@ msgstr "Schatten"
 msgid "Image proportions"
 msgstr "Bildformat"
 
+#: src/editor/index.js:197
+msgid "Slider settings"
+msgstr "Slider-Einstellungen"
+
 #. translators: 1: number of elements, 2: number of pages.
-#: src/editor/index.js:214
+#: src/editor/index.js:216
 #, js-format
 msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
 msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
 msgstr[0] "Elemente mit diesem Stil: %1$d (auf %2$d Seite). Globale Änderungen wirken auf alle."
 msgstr[1] "Elemente mit diesem Stil: %1$d (auf %2$d Seiten). Globale Änderungen wirken auf alle."
 
-#: src/editor/index.js:225
+#: src/editor/index.js:227
 msgid "Change globally"
 msgstr "Global ändern"
 
-#: src/editor/index.js:244
+#: src/editor/index.js:246
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:256
+#: src/editor/index.js:258
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
 
-#: src/editor/index.js:264
+#: src/editor/index.js:266
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
 
-#: src/editor/index.js:309
+#: src/editor/index.js:311
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
 
-#: src/editor/index.js:358
+#: src/editor/index.js:360
 msgid "Introduction to the editor"
 msgstr "Einführung in den Editor"
 
-#: src/editor/index.js:362
+#: src/editor/index.js:364
 msgid "Get started"
 msgstr "Los geht’s"
 
-#: src/editor/index.js:369
+#: src/editor/index.js:371
 msgid "Your draft is ready"
 msgstr "Dein Entwurf ist bereit"
 
-#: src/editor/index.js:375
+#: src/editor/index.js:377
 msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
 msgstr "Klicke auf einen Text oder ein Bild auf der Seite, um es zu ändern. Beispieltexte und Platzhalterbilder sind zum Ersetzen da."
 
-#: src/editor/index.js:390
+#: src/editor/index.js:392
 msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
 msgstr "Rechts siehst du alle Abschnitte der Seite. Dort verschiebst, versteckst oder löschst du sie oder fügst neue aus der Vorlagenbibliothek hinzu."
 
-#: src/editor/index.js:402
+#: src/editor/index.js:404
 msgid "Publish when you are ready"
 msgstr "Veröffentlichen, wenn alles passt"
 
-#: src/editor/index.js:408
+#: src/editor/index.js:410
 msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Wir-mittendrin checks for missing image descriptions and other small issues."
 msgstr "Auf deiner Webseite ist nichts zu sehen, bis du auf „Veröffentlichen“ klickst. Vorher prüft Wir-mittendrin fehlende Bildbeschreibungen und andere Kleinigkeiten."
 
-#: src/editor/index.js:445
+#: src/editor/index.js:447
 msgid "Show introduction"
 msgstr "Einführung anzeigen"
 
-#: src/editor/index.js:467
+#: src/editor/index.js:469
 msgid "There are unpublished changes in Wir-mittendrin. Changes made here and the Wir-mittendrin draft can affect the same properties – publish or discard the draft in Wir-mittendrin first."
 msgstr "In Wir-mittendrin gibt es unveröffentlichte Änderungen. Änderungen hier und der Wir-mittendrin-Entwurf können dieselben Eigenschaften betreffen – veröffentliche oder verwirf den Entwurf in Wir-mittendrin zuerst."
 
-#: src/editor/index.js:479
+#: src/editor/index.js:481
 msgid "Open Wir-mittendrin"
 msgstr "Wir-mittendrin öffnen"
 
@@ -8368,7 +8551,7 @@ msgid "My templates"
 msgstr "Meine Vorlagen"
 
 #: src/editor/library.js:288
-#: src/editor/page-structure.js:558
+#: src/editor/page-structure.js:563
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
@@ -8537,42 +8720,42 @@ msgid "Delete the section “%s”? You can undo this afterwards or restore an e
 msgstr "Den Abschnitt „%s“ löschen? Du kannst das danach rückgängig machen oder eine frühere Fassung der Seite wiederherstellen."
 
 #. translators: %d: position
-#: src/editor/page-structure.js:474
+#: src/editor/page-structure.js:479
 #, js-format
 msgid "Section moved to position %d."
 msgstr "Abschnitt an Position %d verschoben."
 
 #. translators: 1: template name, 2: position.
-#: src/editor/page-structure.js:507
+#: src/editor/page-structure.js:512
 #, js-format
 msgid "“%1$s” was inserted as section %2$d. Existing sections stay unchanged."
 msgstr "„%1$s“ wurde als Abschnitt %2$d eingefügt. Bestehende Abschnitte bleiben unverändert."
 
-#: src/editor/page-structure.js:520
+#: src/editor/page-structure.js:525
 msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
 msgstr "Hier siehst du alle Abschnitte dieser Seite von oben nach unten. Du kannst sie verschieben, duplizieren, ausblenden oder löschen – die Inhalte selbst bearbeitest du direkt auf der Seite."
 
-#: src/editor/page-structure.js:527
+#: src/editor/page-structure.js:532
 msgid "This page has no sections yet. Add the first one with the button below."
 msgstr "Diese Seite hat noch keine Abschnitte. Füge mit der Schaltfläche unten den ersten hinzu."
 
-#: src/editor/page-structure.js:535
+#: src/editor/page-structure.js:540
 msgid "Sections of this page"
 msgstr "Abschnitte dieser Seite"
 
-#: src/editor/page-structure.js:562
+#: src/editor/page-structure.js:567
 msgid "New sections are inserted below the selected section."
 msgstr "Neue Abschnitte kommen unter den ausgewählten Abschnitt."
 
-#: src/editor/page-structure.js:566
+#: src/editor/page-structure.js:571
 msgid "New sections are inserted at the end of the page."
 msgstr "Neue Abschnitte kommen ans Ende der Seite."
 
-#: src/editor/page-structure.js:575
+#: src/editor/page-structure.js:580
 msgid "Protect the layout of sections"
 msgstr "Aufbau der Abschnitte schützen"
 
-#: src/editor/page-structure.js:579
+#: src/editor/page-structure.js:584
 msgid "Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident."
 msgstr "Texte und Bilder bleiben bearbeitbar; Spalten, Abstände und die Anordnung innerhalb eines Abschnitts lassen sich nicht versehentlich ändern."
 
