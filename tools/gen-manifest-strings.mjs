@@ -89,5 +89,7 @@ if ( process.argv.includes( '--check' ) ) {
 	console.log( `✓ Manifest-Texte aktuell (${ strings.size } Texte).` );
 } else {
 	fs.writeFileSync( OUT, content );
-	console.log( `✓ ${ path.relative( ROOT, OUT ) } (${ strings.size } Texte)` );
+	console.log(
+		`✓ ${ path.relative( ROOT, OUT ) } (${ strings.size } Texte)`
+	);
 }

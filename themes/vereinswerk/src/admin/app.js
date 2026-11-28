@@ -328,6 +328,22 @@ function useRouteGuard( route ) {
 	const previous = useRef( route );
 	const skip = useRef( false );
 	const [ pendingRoute, setPendingRoute ] = useState( null );
+
+	// Klicks auf App-Links abfangen, bevor der Bildschirm wechselt (Eingaben bleiben erhalten).
+	useEffect( () => {
+		const onClick = ( event ) => {
+			const link = event.target.closest?.( 'a[href^="#/"]' );
+			if ( ! link || ! isDirty ) {
+				return;
+			}
+			event.preventDefault();
+			setPendingRoute( link.getAttribute( 'href' ).slice( 1 ) );
+		};
+		document.addEventListener( 'click', onClick, true );
+		return () => document.removeEventListener( 'click', onClick, true );
+	}, [ isDirty ] );
+
+	// Rückfall für Zurück-Taste des Browsers: zurück zur vorherigen Route.
 	useEffect( () => {
 		if ( skip.current ) {
 			skip.current = false;
@@ -346,7 +362,6 @@ function useRouteGuard( route ) {
 		const target = pendingRoute;
 		clearDirty();
 		setPendingRoute( null );
-		skip.current = true;
 		go( target );
 	};
 	return { pendingRoute, stay: () => setPendingRoute( null ), leave };

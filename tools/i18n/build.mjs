@@ -54,7 +54,11 @@ for ( const pkg of PACKAGES ) {
 	if ( pkg.extra ) {
 		// Eigenes POT für das Zusatzpaket; Fundstellen relativ zum Projekt, damit make-json
 		// sie über den Präfix „packages/…“ dem Bundle zuordnen kann.
-		const extraPot = path.join( ROOT, '.local', `${ pkg.domain }-extra.pot` );
+		const extraPot = path.join(
+			ROOT,
+			'.local',
+			`${ pkg.domain }-extra.pot`
+		);
 		wp( [
 			'i18n',
 			'make-pot',
@@ -67,15 +71,15 @@ for ( const pkg of PACKAGES ) {
 		] );
 		fs.writeFileSync(
 			extraPot,
-			fs
-				.readFileSync( extraPot, 'utf8' )
-				.replace( /^#: (.+)$/gm, ( line, refs ) =>
+			fs.readFileSync( extraPot, 'utf8' ).replace(
+				/^#: (.+)$/gm,
+				( line, refs ) =>
 					'#: ' +
 					refs
 						.split( ' ' )
 						.map( ( ref ) => `${ pkg.extra }/${ ref }` )
 						.join( ' ' )
-				)
+			)
 		);
 		merge.push( `--merge=${ extraPot }` );
 	}

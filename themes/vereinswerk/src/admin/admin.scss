@@ -166,6 +166,11 @@
 	align-items: start;
 }
 
+/* Platz unter dem Inhalt, damit Meldungen unten nichts verdecken. */
+.vw-main {
+	padding-bottom: 140px;
+}
+
 .vw-conflict,
 .vw-editing {
 	margin-bottom: 16px;

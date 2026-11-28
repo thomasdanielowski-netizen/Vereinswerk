@@ -328,7 +328,7 @@ export default function ColorsFonts() {
 		},
 		flush: designs.flush,
 		reload: designs.reload,
-		isSaving: false,
+		isSaving: designs.isSaving,
 		draftCount: designs.draftCount,
 		reset: () => {
 			designs.changeDraft( PALETTE_PATH, null );
@@ -495,10 +495,7 @@ export default function ColorsFonts() {
 										<span
 											style={ { fontFamily: pair.body } }
 										>
-											{ __(
-												'Text in this font',
-												'vereinswerk'
-											) }
+											{ __( 'Together', 'vereinswerk' ) }
 										</span>
 									</span>
 								),

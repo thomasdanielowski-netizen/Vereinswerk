@@ -118,6 +118,16 @@ function setup() {
 			fs.symlinkSync( src, dest, 'dir' );
 		}
 	}
+	// Test-Hilfe für E2E (Hinweis eines „fremden“ Plugins, nur mit Parameter aktiv).
+	fs.mkdirSync( path.join( content, 'mu-plugins' ), { recursive: true } );
+	const notice = path.join( content, 'mu-plugins/vw-e2e-notice.php' );
+	if ( ! fs.existsSync( notice ) ) {
+		fs.symlinkSync(
+			path.join( ROOT, 'tests/e2e/fixtures/vw-e2e-notice.php' ),
+			notice,
+			'file'
+		);
+	}
 
 	const config = path.join( WP_DIR, 'wp-config.php' );
 	if ( ! fs.existsSync( config ) ) {

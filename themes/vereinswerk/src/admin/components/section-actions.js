@@ -67,6 +67,11 @@ export default function SectionActions( {
 	useReloadOnPublish( section.reload );
 	return (
 		<>
+			<SectionBanner
+				count={ section.isSaving ? 0 : changes }
+				onPublish={ publish }
+				onDiscard={ () => setConfirmDiscard( true ) }
+			/>
 			<Conflict
 				conflict={ section.conflict }
 				onKeepMine={ section.resolveKeepMine }

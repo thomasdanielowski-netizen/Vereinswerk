@@ -124,8 +124,8 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 |---|---|---|---|---|---|---|
 | T-E2E-THEME-NO-PLUGIN | Theme ohne Plugin: alle Templates/Core-Patterns fehlerfrei; plugin-abhängige Elemente gekennzeichnet | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 2 | geplant | A03.01, A03.20, A03.38–A03.39, A44.07, A44.13, A46.04, E03.14 |
 | T-E2E-PLUGIN-NO-THEME | Plugin mit fremdem Block-Theme (Twenty Twenty-Five): Blöcke und Module funktionsfähig, eigenes Menü | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 2 | geplant | A03.28–A03.29, A44.08 |
-| T-E2E-PLUGIN-DEACTIVATE | Plugin deaktivieren und reaktivieren: keine Daten verloren, keine Fehler | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.18, A05.28, E09.09 |
-| T-E2E-THEME-SWITCH | Wechsel zu Twenty Twenty-Five und zurück: Inhalte, Meta, Optionen, Menüs erhalten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.18, A03.37, A46.07, E09.10 |
+| T-E2E-PLUGIN-DEACTIVATE | Plugin deaktivieren und reaktivieren: keine Daten verloren, keine Fehler | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 6 | geplant | A03.18, A05.28, E09.09 |
+| T-E2E-THEME-SWITCH | Wechsel zu Twenty Twenty-Five und zurück: Inhalte, Meta, Optionen, Menüs erhalten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 6 | geplant | A03.18, A03.37, A46.07, E09.10 |
 | T-E2E-MODULES | Module einzeln (de)aktivierbar; deaktiviert keine Assets/Menüs, Daten bleiben | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.36, A18.01, A20.01, A21.01, A22.01, A25.01, A47.13, E02.18 |
 | T-E2E-INSTALL-ZIP | Frische Installation aus den ZIP-Paketen ohne weitere Plugins voll funktionsfähig | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 9 | geplant | A03.16–A03.17, A44.55, A45.08–A45.09 |
 | T-E2E-NO-ERRORS | 0 PHP-Notices/-Warnings (WP_DEBUG) und 0 JS-Konsolenfehler auf allen Demoseiten und Admin-Bildschirmen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) + Debug-Log-Auswertung | 2 | geplant | A46.30 |
@@ -684,6 +684,7 @@ Gemeinsame Rahmenbedingungen für alle Szenarien:
 |---|---|
 | 27.11.2026 | Erstanlage: alle im Backlog und in der Anforderungsmatrix verwendeten Test-IDs, Nutzerszenarien T-USER-01 … T-USER-21 ausformuliert; Status aller Tests „geplant“ |
 | 28.11.2026 | T-USER-22 „Galerie erstellen“ ergänzt (Zustimmung Auftraggeber 28.11.2026, schließt OE-05) |
+| 28.11.2026 | T-E2E-PLUGIN-DEACTIVATE und T-E2E-THEME-SWITCH zusätzlich in Phase 4b (Designanteil, Plan §8.2 verlangt sie für 4b); Modulanteil weiter in Phase 6 |
 
 ## Ergebnisse Phase 3 (28.11.2026)
 

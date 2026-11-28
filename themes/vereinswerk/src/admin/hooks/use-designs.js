@@ -250,6 +250,7 @@ export default function useDesigns() {
 		active,
 		draft,
 		draftCount: Object.keys( draft ).length,
+		isSaving: Object.keys( pending ).length > 0,
 		error,
 		busy,
 		conflict,

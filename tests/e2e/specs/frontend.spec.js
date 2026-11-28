@@ -94,7 +94,7 @@ test.describe( 'Theme- und Plugin-Wechsel ohne Datenverlust', () => {
 		await expect( page.getByText( 'Text Bleibt' ) ).toBeVisible();
 		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk' );
 		await expect(
-			page.getByRole( 'navigation', { name: 'Vereinswerk areas' } )
+			page.getByRole( 'navigation', { name: 'Vereinswerk', exact: true } )
 		).toBeVisible();
 		await requestUtils.activatePlugin( 'vereinswerk-core' );
 

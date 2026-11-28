@@ -1,214 +1,283 @@
 /**
- * T-E2E-SETTINGS-DRAFT, T-E2E-CONCURRENCY (ADR-022), T-E2E-DESIGN-SWITCH (Spike S2),
- * T-E2E-ADMIN-PERMISSIONS (E7).
+ * Verwaltung Phase 4b-1: App-Hülle, Rechte, Übersicht, Suche, Modus, Hinweisbereich.
+ * T-E2E-ADMIN-NAV, T-E2E-ADMIN-ROLES, T-E2E-COCKPIT, T-E2E-ADMIN-SEARCH, T-E2E-MODE-SWITCH,
+ * T-E2E-HELP, T-E2E-EMPTY-STATES (Teil), Q4.05 (Hinweise anderer Plugins).
  */
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
+const { loginAs, ensureUser, openApp } = require( './admin-helpers' );
 
-async function resetOrganization( requestUtils ) {
-	const current = await requestUtils.rest( {
-		path: '/vereinswerk/v1/settings/organization',
-	} );
-	// Entwurf verwerfen und Name zurücksetzen (veröffentlichter Stand).
-	const etag = current.etag;
-	const reset = await requestUtils.rest( {
-		path: '/vereinswerk/v1/settings/organization/reset',
-		method: 'POST',
-		headers: { 'If-Match': `"${ etag }"` },
-		data: { keys: [] },
-	} );
-	await requestUtils.rest( {
-		path: '/vereinswerk/v1/settings/organization/publish',
-		method: 'POST',
-		headers: { 'If-Match': `"${ reset.etag }"` },
-	} );
-}
-
-test.describe( 'Vereinswerk-Verwaltung', () => {
-	test.beforeEach( async ( { requestUtils } ) => {
-		await resetOrganization( requestUtils );
-	} );
-
-	test.afterEach( async ( { requestUtils } ) => {
-		await resetOrganization( requestUtils );
-		await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs/switch',
-			method: 'POST',
-			data: { design: 'gemeinschaft' },
-		} );
-	} );
-
-	test( 'Vereinsdaten: Entwurf ist nicht öffentlich, Veröffentlichen übernimmt ihn', async ( {
-		admin,
+test.describe( 'Verwaltung: Hülle und Navigation', () => {
+	test( 'drei Aufgabenbereiche, alle Unterseiten erreichbar, keine Dubletten (T-E2E-ADMIN-NAV)', async ( {
 		page,
-		requestUtils,
 	} ) => {
-		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk-manage' );
-		const form = page.locator( '.vw-settings-form' ).first();
-		await form
-			.getByLabel( 'Name of the organisation' )
-			.fill( 'Testverein e. V.' );
-		await form.getByRole( 'button', { name: 'Save draft' } ).click();
-		await expect(
-			form.locator( '.components-notice' ).filter( {
-				hasText: 'Draft saved. It is not visible on the website yet.',
-			} )
-		).toBeVisible();
-		await expect(
-			form.locator( '.components-notice' ).filter( {
-				hasText: 'You are looking at an unpublished draft.',
-			} )
-		).toBeVisible();
-
-		const before = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
-		} );
-		expect( before.published.name ).toBe( '' );
-
-		await form.getByRole( 'button', { name: 'Publish' } ).click();
-		await expect(
-			form.locator( '.components-notice' ).filter( {
-				hasText:
-					'Published. The changes are now visible on the website.',
-			} )
-		).toBeVisible();
-		const after = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
-		} );
-		expect( after.published.name ).toBe( 'Testverein e. V.' );
-	} );
-
-	test( 'Gleichzeitige Bearbeitung: der zweite Speichervorgang wird nicht still überschrieben', async ( {
-		admin,
-		page,
-		browser,
-		requestUtils,
-	} ) => {
-		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk-manage' );
-		const second = await browser.newPage();
-		await second.goto( '/wp-admin/admin.php?page=vereinswerk-manage' );
-
-		const first = page.locator( '.vw-settings-form' ).first();
-		const other = second.locator( '.vw-settings-form' ).first();
-		await other.getByLabel( 'City' ).waitFor();
-		await first.getByLabel( 'City' ).fill( 'Köln' );
-		await first.getByRole( 'button', { name: 'Save draft' } ).click();
-		await expect(
-			first
-				.locator( '.components-notice' )
-				.filter( { hasText: 'Draft saved.' } )
-		).toBeVisible();
-
-		await other.getByLabel( 'City' ).fill( 'Bonn' );
-		await other.getByRole( 'button', { name: 'Save draft' } ).click();
-		await expect(
-			other.locator( '.components-notice' ).filter( {
-				hasText: 'has changed these settings in the meantime',
-			} )
-		).toBeVisible();
-		await expect(
-			other.getByRole( 'button', { name: 'Load current version' } )
-		).toBeVisible();
-
-		const state = await requestUtils.rest( {
-			path: '/vereinswerk/v1/settings/organization',
-		} );
-		expect( state.draft.city ).toBe( 'Köln' );
-		await second.close();
-	} );
-
-	test( 'Designwechsel mit Bestätigung; Vorschau ändert nichts', async ( {
-		admin,
-		page,
-		requestUtils,
-	} ) => {
-		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk-design' );
-		const card = page
-			.locator( '.vw-designs__grid > .components-card' )
-			.filter( {
-				has: page.getByText( 'Klarheit', { exact: true } ),
-			} );
-		await card.getByRole( 'button', { name: 'Use this design' } ).click();
-		const dialog = page.getByRole( 'dialog' );
-		await expect( dialog ).toContainText(
-			'Stays the same: pages, posts, menus, pictures'
-		);
-		await dialog.getByRole( 'button', { name: 'Use this design' } ).click();
-		await expect(
-			page.locator( '.components-notice' ).filter( {
-				hasText:
-					'Done. Your content, menus and pictures were not changed.',
-			} )
-		).toBeVisible();
-
-		const designs = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
-		} );
-		expect( designs.active ).toBe( 'klarheit' );
-
-		// Vorschau eines anderen Designs: nur für diese Anfrage, ohne Datenbankänderung.
-		const preview = designs.designs.find(
-			( d ) => d.slug === 'gemeinschaft'
-		).previewUrl;
-		const response = await page.goto( preview );
-		expect( response.headers()[ 'cache-control' ] ).toContain( 'no-store' );
-		expect( response.headers()[ 'x-robots-tag' ] ).toContain( 'noindex' );
-		await expect( page.locator( 'body' ) ).toHaveClass(
-			/vw-design-gemeinschaft/
-		);
-		const unchanged = await requestUtils.rest( {
-			path: '/vereinswerk/v1/designs',
-		} );
-		expect( unchanged.active ).toBe( 'klarheit' );
-	} );
-
-	test( 'Redakteure sehen keine Gestaltungs- und Verwaltungsbereiche', async ( {
-		browser,
-		requestUtils,
-	} ) => {
-		const users = await requestUtils.rest( {
-			path: '/wp/v2/users',
-			params: { search: 'redaktion-e2e', context: 'edit' },
-		} );
-		if ( ! users.length ) {
-			await requestUtils.createUser( {
-				username: 'redaktion-e2e',
-				email: 'redaktion-e2e@example.org',
-				password: 'password',
-				roles: [ 'editor' ],
-			} );
+		await openApp( page, '/' );
+		const nav = page.getByRole( 'navigation', { name: 'Vereinswerk' } );
+		for ( const label of [
+			'Overview',
+			'Manage content',
+			'Design the website',
+			'Manage the website',
+			'Help',
+		] ) {
+			await expect(
+				nav.getByRole( 'link', { name: label, exact: true } )
+			).toHaveCount( 1 );
 		}
-		const context = await browser.newContext( {
-			storageState: { cookies: [], origins: [] },
+		const routes = {
+			'/gestalten/designs': 'Designs',
+			'/gestalten/farben': 'Colours and fonts',
+			'/gestalten/kopfbereich': 'Header',
+			'/gestalten/fussbereich': 'Footer',
+			'/gestalten/navigation': 'Navigation',
+			'/gestalten/boxen': 'Boxes and sections',
+			'/verwalten/vereinsdaten': 'Organisation details',
+			'/verwalten/module': 'Modules',
+			'/verwalten/einstellungen': 'Settings',
+			'/verwalten/werkzeuge': 'Tools',
+			'/hilfe': 'How can we help?',
+			'/inhalte': 'What would you like to edit?',
+		};
+		for ( const [ route, heading ] of Object.entries( routes ) ) {
+			await page.goto(
+				`/wp-admin/admin.php?page=vereinswerk#${ route }`
+			);
+			await expect(
+				page.getByRole( 'heading', { level: 1, name: heading } )
+			).toBeVisible();
+		}
+		// WordPress-Menü bleibt erreichbar (eingeklappt), Admin-Leiste sichtbar.
+		await expect( page.locator( '#adminmenu' ) ).toBeVisible();
+		await expect( page.locator( '#wpadminbar' ) ).toBeVisible();
+	} );
+
+	test( 'Rechte je Rolle: Sichtbarkeit und Zugriff serverseitig (T-E2E-ADMIN-ROLES)', async ( {
+		browser,
+		requestUtils,
+	} ) => {
+		for ( const role of [ 'editor', 'author', 'contributor' ] ) {
+			const username = `vw-${ role }-e2e`;
+			await ensureUser( requestUtils, username, role );
+			const { context, page } = await loginAs( browser, username );
+			await page.goto( '/wp-admin/admin.php?page=vereinswerk' );
+			const nav = page.getByRole( 'navigation', { name: 'Vereinswerk' } );
+			await expect(
+				nav.getByRole( 'link', { name: 'Overview' } )
+			).toBeVisible();
+			await expect(
+				nav.getByRole( 'link', { name: 'Design the website' } )
+			).toHaveCount( 0 );
+			await expect(
+				nav.getByRole( 'link', { name: 'Manage the website' } )
+			).toHaveCount( 0 );
+
+			// Direkter Aufruf per Route zeigt den Hinweis, die Seite selbst ist gesperrt.
+			await page.goto(
+				'/wp-admin/admin.php?page=vereinswerk#/gestalten/designs'
+			);
+			await expect(
+				page.getByRole( 'heading', {
+					name: 'This area is for the administrators of your website',
+				} )
+			).toBeVisible();
+			const nonce = await page.evaluate(
+				() => window.wp?.apiFetch?.nonceMiddleware?.nonce ?? ''
+			);
+			expect( nonce ).not.toBe( '' );
+			for ( const path of [
+				'designs',
+				'usage',
+				'settings/layout',
+				'settings/organization',
+			] ) {
+				const response = await page.request.get(
+					`/wp-json/vereinswerk/v1/${ path }`,
+					{
+						headers: { 'X-WP-Nonce': nonce },
+					}
+				);
+				expect( response.status(), `${ role }: ${ path }` ).toBe( 403 );
+			}
+			const cockpit = await page.request.get(
+				'/wp-json/vereinswerk/v1/cockpit',
+				{
+					headers: { 'X-WP-Nonce': nonce },
+				}
+			);
+			expect( cockpit.status() ).toBe( 200 );
+			const denied = await page.goto(
+				'/wp-admin/admin.php?page=vereinswerk-design'
+			);
+			expect( denied.status() ).toBe( 403 );
+			await context.close();
+		}
+	} );
+
+	test( 'Übersicht mit echten Daten, ausblendbaren Hinweisen und Rückgängig (T-E2E-COCKPIT)', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await requestUtils.rest( {
+			path: '/vereinswerk/v1/cockpit/preferences',
+			method: 'POST',
+			data: { hiddenChecks: [], hiddenSections: [] },
 		} );
-		const editorPage = await context.newPage();
-		await editorPage.goto( '/wp-login.php' );
-		await editorPage.locator( '#user_login' ).fill( 'redaktion-e2e' );
-		await editorPage.locator( '#user_pass' ).fill( 'password' );
-		await editorPage.locator( '#wp-submit' ).click();
-		await editorPage.waitForURL( /wp-admin/ );
-
-		await editorPage.goto( '/wp-admin/admin.php?page=vereinswerk' );
-		// Sprachunabhängig über die Ziele der Navigation prüfen.
-		const nav = editorPage.locator( '.vw-admin__header nav' );
+		const title = `Einladung zur Mitgliederversammlung ${ Date.now() }`;
+		const post = await requestUtils.rest( {
+			path: '/wp/v2/posts',
+			method: 'POST',
+			data: { title, status: 'draft' },
+		} );
+		await openApp( page, '/' );
 		await expect(
-			nav.locator( 'a[href*="page=vereinswerk-content"]' )
+			page.getByRole( 'heading', { name: 'Still missing' } )
+		).toBeVisible();
+		const drafts = page.locator( 'section' ).filter( {
+			has: page.getByRole( 'heading', { name: 'Drafts' } ),
+		} );
+		await expect(
+			drafts.getByRole( 'link', { name: title } )
+		).toBeVisible();
+
+		const todo = page.locator( '.vw-todo li' ).first();
+		const hint = await todo.locator( 'strong' ).innerText();
+		await todo
+			.getByRole( 'button', { name: `Hide hint “${ hint }”` } )
+			.click();
+		await expect(
+			page.locator( '.vw-todo li strong', { hasText: hint } )
+		).toHaveCount( 0 );
+		await page
+			.getByTestId( 'notice' )
+			.getByRole( 'button', { name: 'Undo' } )
+			.click();
+		await expect(
+			page.locator( '.vw-todo li strong', { hasText: hint } ).first()
+		).toBeVisible();
+
+		// Bereiche abschaltbar und wieder einblendbar.
+		// Meldungen schließen, damit sie nichts verdecken.
+		for ( const close of await page
+			.getByRole( 'button', { name: 'Close message' } )
+			.all() ) {
+			await close.click();
+		}
+		await page
+			.getByRole( 'button', { name: 'Hide area “Quick actions”' } )
+			.click();
+		await expect(
+			page.getByRole( 'heading', { name: 'Quick actions' } )
+		).toHaveCount( 0 );
+		await page
+			.getByRole( 'button', {
+				name: 'Show hidden hints and areas again',
+			} )
+			.click();
+		await expect(
+			page.getByRole( 'heading', { name: 'Quick actions' } )
+		).toBeVisible();
+		await requestUtils.rest( {
+			path: `/wp/v2/posts/${ post.id }`,
+			method: 'DELETE',
+			params: { force: true },
+		} );
+	} );
+
+	test( 'Suche findet Einstellungen auch über Synonyme und springt hin (T-E2E-ADMIN-SEARCH)', async ( {
+		page,
+	} ) => {
+		await openApp( page, '/' );
+		await page
+			.getByRole( 'searchbox', { name: 'Search settings' } )
+			.fill( 'bigger logo' );
+		const results = page.getByRole( 'region', { name: 'Search results' } );
+		await results
+			.getByRole( 'link', { name: /Logo and logo size/ } )
+			.click();
+		await expect( page ).toHaveURL( /#\/gestalten\/kopfbereich/ );
+		await expect(
+			page.locator( '#vw-setting-layout-logo_size' )
+		).toBeVisible();
+
+		await page
+			.getByRole( 'searchbox', { name: 'Search settings' } )
+			.fill( 'iban' );
+		await results.getByRole( 'link' ).first().click();
+		await expect( page ).toHaveURL( /#\/verwalten\/vereinsdaten/ );
+
+		await page
+			.getByRole( 'searchbox', { name: 'Search settings' } )
+			.fill( 'xyzunbekannt' );
+		await expect( results ).toContainText( 'Nothing found' );
+	} );
+
+	test( 'Moduswechsel blendet nur ein und aus, Werte bleiben (T-E2E-MODE-SWITCH)', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await openApp( page, '/gestalten/designs' );
+		const group = page.getByRole( 'group', { name: 'Operating mode' } );
+		await group.getByText( 'Expert', { exact: true } ).click();
+		await expect( page.getByTestId( 'notice' ).last() ).toContainText(
+			'Expert mode'
+		);
+		const me = await requestUtils.rest( {
+			path: '/wp/v2/users/me',
+			params: { context: 'edit' },
+		} );
+		expect( me.meta.vereinswerk_mode ).toBe( 'expert' );
+		await group.getByText( 'Beginner', { exact: true } ).click();
+		await expect( page.getByTestId( 'notice' ).last() ).toContainText(
+			'Beginner mode'
+		);
+	} );
+
+	test( 'Hinweise anderer Plugins erscheinen im eigenen Hinweisbereich (Q4.05)', async ( {
+		page,
+	} ) => {
+		// Test-Plugin gibt einen Hinweis aus (tests/e2e/fixtures/vw-e2e-notice.php).
+		await page.goto(
+			'/wp-admin/admin.php?page=vereinswerk&vw_e2e_notice=1#/'
+		);
+		const area = page.getByRole( 'region', {
+			name: 'Notices from WordPress and plugins',
+		} );
+		await expect(
+			area.getByText( 'Hinweis eines anderen Plugins (Test)' )
+		).toBeVisible();
+		// Der Hinweis steht im Hinweisbereich der App, nicht über dem Layout.
+		await expect(
+			page.locator( '.vw-app .vw-foreign .notice-warning' )
 		).toHaveCount( 1 );
+		await area
+			.getByRole( 'button', { name: /notice from WordPress/ } )
+			.click();
 		await expect(
-			nav.locator( 'a[href*="page=vereinswerk-design"]' )
-		).toHaveCount( 0 );
-		await expect(
-			nav.locator( 'a[href*="page=vereinswerk-manage"]' )
-		).toHaveCount( 0 );
+			area.getByText( 'Hinweis eines anderen Plugins (Test)' )
+		).toBeHidden();
+	} );
 
-		// Direkter Aufruf wird serverseitig verweigert.
-		const denied = await editorPage.goto(
-			'/wp-admin/admin.php?page=vereinswerk-design'
-		);
-		expect( denied.status() ).toBe( 403 );
-		const api = await editorPage.request.get(
-			'/wp-json/vereinswerk/v1/designs'
-		);
-		expect( [ 401, 403 ] ).toContain( api.status() );
-		await context.close();
+	test( 'Hilfe: Anleitungen durchsuchbar, Hilfe je Seite mit fünf Fragen (T-E2E-HELP)', async ( {
+		page,
+	} ) => {
+		await openApp( page, '/hilfe' );
+		await page
+			.getByRole( 'searchbox', { name: 'Search the help' } )
+			.fill( 'menu' );
+		await expect(
+			page.getByRole( 'button', { name: /Change the menu/ } )
+		).toBeVisible();
+		await openApp( page, '/gestalten/kopfbereich' );
+		await page
+			.getByRole( 'button', { name: 'Help for this page' } )
+			.click();
+		for ( const question of [
+			'What can I set here?',
+			'What does a change do?',
+			'What is recommended?',
+			'Where do I see the change?',
+			'How do I undo it?',
+		] ) {
+			await expect( page.getByText( question ) ).toBeVisible();
+		}
 	} );
 } );

@@ -283,7 +283,10 @@ for ( const slug of designs ) {
 						settings: {
 							color: {
 								palette: Object.entries( set.colors ?? {} ).map(
-									( [ slug, color ] ) => ( { slug, color } )
+									( [ colorSlug, color ] ) => ( {
+										slug: colorSlug,
+										color,
+									} )
 								),
 							},
 						},
