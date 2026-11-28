@@ -5,7 +5,7 @@
 | Phase | 5b – zweiter Teil des Seitenbaukastens und Abschluss von Phase 5 (Plan §12, §22, §9.1–9.3, §15, §16; Plan „Teilphase 5b“ mit Freigabe 11) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-5b-seiten` (von `claude/phase-5a-bausteine`) |
-| Stand | Version **0.6.0**; CI siehe Abschnitt 4 |
+| Stand | Version **0.6.0**; CI grün (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 5b | ausstehend |
 
@@ -37,7 +37,7 @@
 | ![Beitrag mit ähnlichen Beiträgen, Tradition](phase-5b/07-beitrag-tradition.jpg) | ![Leichte Sprache, Lebensfreude](phase-5b/08-leichte-sprache-lebensfreude.jpg) |
 | ![Downloads, Klarheit](phase-5b/09-seite-downloads-klarheit.jpg) | ![Startseite Gemeinschaft, Tradition](phase-5b/10-startseite-gemeinschaft-tradition.jpg) |
 
-Hinweis: Die Aufnahmen 02 und 05–07 stammen aus dem lokalen Abnahmelauf vor zwei kleinen Korrekturen (Spendenkonto-Karte im Titelbild in voller Spaltenhöhe; Bilder unter „Stimmen“ noch nicht geladen, weil die Aufnahme ohne Scrollen entstand) – beides ist behoben (Abschnitt 5).
+Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen der Abnahme).
 
 ### 1.2 Verwaltung, Editor und mobile Navigation
 
@@ -116,7 +116,9 @@ Hinweis: Die Aufnahmen 02 und 05–07 stammen aus dem lokalen Abnahmelauf vor zw
 | Vitest lokal | **76 / 76 bestanden** |
 | E2E lokal | Gesamtlauf in Chromium, Firefox und WebKit: 240 / 241, danach der eine WebKit-Fehler behoben (Abschnitt 5) und der Test in allen drei Engines grün |
 | Abnahme lokal | T-VIS-PAGE-TEMPLATES in 4 Designs: nach den Korrekturen aus Abschnitt 5 ohne Befund; T-VIS-PATTERNS, T-VIS-DESIGNS, T-VIS-ADMIN grün |
-<!-- CI -->
+| CI 1 (Baseline) | Lauf **46186265636** (Commit `49ae82d`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der Referenzbilder fiel auf, dass „Was wir tun“ in einer 5a-Vorlage zu „Was wir machen“ geworden war (zwei Generatoren übersetzten denselben englischen Text verschieden, Abschnitt 5); Baseline deshalb nicht übernommen. |
+| CI 2 (Baseline) | Lauf **46188690126** (Commit `c4174bc`, `[visual-baseline]`): **alle 16 Jobs grün**; daraus die Baseline übernommen (196 neue Referenzbilder für Seiten, Startseiten, Archive und neue Abschnitte; 286 geänderte, durchgesehen: neuer Menüpunkt „Beiträge“ in der Verwaltung, 404 mit Suche und Link zur Startseite, Karten-Vorlagen im Raster, sonst Verschiebungen um 1 px durch die Schriftdarstellung im CI-Bild). |
+| CI 3 (Prüflauf) | <!-- Prüflauf --> |
 
 ---
 
@@ -130,6 +132,7 @@ Hinweis: Die Aufnahmen 02 und 05–07 stammen aus dem lokalen Abnahmelauf vor zw
 | Startseite „kompakt“ (4b-2) hatte keine Hauptüberschrift | T-VIS-PAGE-TEMPLATES | behoben (Kopfbereich ohne Bild) |
 | Beitragsliste: Beitragstitel als H3 direkt nach dem Seitentitel | T-VIS-PAGE-TEMPLATES | behoben (H2) |
 | Aktive Kategorie im Filter: Kontrast 3,25 : 1 in Tradition | axe in der Abnahme | behoben (fett wie Buttons) |
+| Vier Texte aus 5b änderten bestehenden Wortlaut (u. a. „Was wir tun“ → „Was wir machen“), weil zwei Vorlagen-Generatoren denselben englischen Text verschieden übersetzten | Durchsicht der CI-Referenzbilder | behoben; `apply.py` meldet solche Konflikte jetzt |
 | Karten-Vorlage mit sehr langem Wort: Bild ragte in WebKit aus der Karte (keine Silbentrennung unter Linux) | E2E WebKit | behoben |
 | Titelbild „Spendenaufruf“: Karte „Spendenkonto“ wurde auf volle Spaltenhöhe gestreckt | Durchsicht der Bildschirmfotos | behoben |
 | Ganzseiten-Aufnahme der Vorlagengalerie zu hoch für Chromium (nur Testwerkzeug) | visueller Lauf | behoben (in Teilen) |
@@ -181,4 +184,14 @@ Hinweis: Die Aufnahmen 02 und 05–07 stammen aus dem lokalen Abnahmelauf vor zw
 
 ## 9. Git-Commits (Branch `claude/phase-5b-seiten`)
 
-<!-- Commits -->
+| Commit | Inhalt |
+|---|---|
+| `318ff78` | Freigabe 11 dokumentiert (5a abgenommen, ADR-031/032 entschieden, Restpunkte aus 4b nach Phase 5) |
+| `aff713f` | 17 Seitenvorlagen, fünf Startseiten, Seiten-Templates, Platzhalterprüfung |
+| `906bb87` | Beitragsübersicht als Karten/Liste/Magazin, Archiv-Templates, Block „Downloads“ |
+| `73ba1c5` | Restpunkte: mobile Navigation, Logo für dunkle Hintergründe, Fußbereich-Elemente, Experten-CSS u. a. |
+| `b22f201` | statische Vorschaubilder für alle 113 Vorlagen |
+| `49ae82d` | Abnahmetests, Version 0.6.0, ADR-033, Doku |
+| `c4174bc` | Übersetzungskonflikte, Spendenkonto-Karte, Vorschaubilder mit Beispieldaten |
+| `e4c5dfb` | Backlog fortgeschrieben, Bericht |
+| <!-- letzter --> | Baseline aus Lauf 46188690126, Bericht |
