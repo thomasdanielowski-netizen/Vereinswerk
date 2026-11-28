@@ -2,7 +2,7 @@
 
 Mit dieser Anleitung probierst du Wir-mittendrin auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.5.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 94 Vorlagen, Slider, Galerien, Boxen und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.5.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 74 Vorlagen, Slider, Galerien, Boxen und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
 
 ## 1. Voraussetzungen
 

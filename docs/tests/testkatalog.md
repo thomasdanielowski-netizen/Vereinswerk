@@ -726,7 +726,7 @@ Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Lauf {RUN}
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
-| `T-VIS-PATTERNS`, `T-A11Y-PATTERNS`, `T-VIS-HERO`, `T-VIS-BOX`, `T-VIS-GALLERY`, `T-VIS-SLIDER` | alle 91 Abschnittsvorlagen (94 Vorlagen ohne die 3 Startseiten) in 4 Designs × 1440/390 px: kein Überlauf, axe ohne „serious“/„critical“, keine fremden Hosts, reduzierte Bewegung; Pixelvergleich 390 px, Sichtprüfung 1440 px (tests/visual/patterns.visual.js) |
+| `T-VIS-PATTERNS`, `T-A11Y-PATTERNS`, `T-VIS-HERO`, `T-VIS-BOX`, `T-VIS-GALLERY`, `T-VIS-SLIDER` | alle 71 Abschnittsvorlagen der Bibliothek (74 Vorlagen ohne die 3 Startseiten) in 4 Designs × 1440/390 px: kein Überlauf, axe ohne „serious“/„critical“, keine fremden Hosts, reduzierte Bewegung; Pixelvergleich 390 px, Sichtprüfung 1440 px (tests/visual/patterns.visual.js) |
 | `T-E2E-SLIDER-KEYBOARD`, `T-A11Y-SLIDER` | Pfeiltasten, Ansage „2 von 3“, Punkte mit `aria-current`, sichtbare Pause nur mit Autoplay, Live-Region still während Autoplay |
 | `T-E2E-SLIDER-NOJS` | ohne JavaScript: Bedienelemente verborgen, Spur per Tastatur erreichbar und waagerecht scrollbar, alle Slides im Markup |
 | `T-E2E-SLIDER-CREATE` | Slide-Verwaltung im Editor nur mit Schaltflächen: später/früher, duplizieren, ausblenden (Ziehen nicht automatisiert geprüft) |

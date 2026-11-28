@@ -9,8 +9,9 @@ CACHE="$ROOT/.local/cache"
 DIR="$ROOT/.local/package-check"
 REPORT="$ROOT/test-results/package-check"
 WP_VERSION="${WIR_MITTENDRIN_WP_VERSION:-7.1.5}"
-THEME_ZIP="$(ls "$ROOT"/dist/wir-mittendrin-[0-9]*.zip | head -1)"
-PLUGIN_ZIP="$(ls "$ROOT"/dist/wir-mittendrin-core-[0-9]*.zip | head -1)"
+# Neueste Version (lokal können ältere Pakete in dist/ liegen).
+THEME_ZIP="$(ls -v "$ROOT"/dist/wir-mittendrin-[0-9]*.zip | tail -1)"
+PLUGIN_ZIP="$(ls -v "$ROOT"/dist/wir-mittendrin-core-[0-9]*.zip | tail -1)"
 ROOTFLAG=""
 [ "$(id -u)" = "0" ] && ROOTFLAG="--allow-root"
 wp() { php "$CACHE/wp-cli.phar" $ROOTFLAG --path="$DIR/wordpress" "$@"; }

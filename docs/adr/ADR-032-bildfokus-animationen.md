@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (Phase 5a, 28.11.2026; Abnahme mit Freigabe von 5a) |
+| Status | **vorgeschlagen** (Phase 5a, 28.11.2026; Entscheidung mit der Freigabe von 5a) |
 | Datum | 28.11.2026 |
 | Betrifft | Theme `inc/Design/Effects.php`, `src/editor/effects.js`, `assets/js/animations.js`, `assets/js/video.js` |
 | Bezug | ADR-001, ADR-008, ADR-013, ADR-031; E06.06, A11.16, A11.26, A14.20, A27, A10.54, A17.37 |

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (Phase 5a, 28.11.2026; Abnahme mit Freigabe von 5a) |
+| Status | **vorgeschlagen** (Phase 5a, 28.11.2026; Entscheidung mit der Freigabe von 5a) |
 | Datum | 28.11.2026 |
 | Betrifft | `plugins/wir-mittendrin-core` (Blöcke, Build), Theme-Vorlagenbibliothek (ADR-029), Übersetzungswerkzeug |
 | Bezug | ADR-001 (Trennung Theme/Plugin), ADR-008 (Interactivity API), ADR-016, ADR-029, A12, A14.10–12, A10.26, A27.06, E06 |
