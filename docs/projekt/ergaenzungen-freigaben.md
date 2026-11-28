@@ -375,3 +375,13 @@ Wortlaut: „Entwürfe freigegeben, Nutzertest erst am Produkt in 4b“ (Phasenb
 | Kopfbereich nur bis 6 Einstellungen, weitere nur im Expertenmodus | nicht gesondert beantwortet; gilt mit der Freigabe der Entwürfe, wie dort gezeigt |
 | Eigener Meldungsbaustein `Notices` statt Snackbar (ADR-026) | nicht gesondert beantwortet; gilt mit der Freigabe der Entwürfe, wie dort gezeigt |
 | Phase 4b | beginnt; der Umsetzungsplan wird zur Freigabe vorgelegt |
+
+## Freigabe 7 – Plan Phase 4b-1 (28.11.2026)
+
+Auswahl des Auftraggebers auf die Planungsfragen zu Phase 4b; Plan 4b-1 freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Schnitt | Phase 4b wird in zwei Teilphasen mit eigenem Bericht und eigener Freigabe umgesetzt: **4b-1** Verwaltung in wp-admin (App-Hülle, Übersicht, Designs, Farben und Schriften, Kopf-/Fußbereich, Navigation, Boxen, Verwalten, Modi, Hilfe, Übersetzung); **4b-2** Einrichtungsassistent, Schnellstart, Seitenaufbau, Vorlagenbibliothek, Vererbungsanzeige im Editor, Editor-Hilfen, Vorbereitung Nutzertest-Runde 1 |
+| Nutzertest-Runde 1 | Claude bereitet Leitfaden, Startzustand, Soll-Schrittzahlen (OE-08) und Protokolle vor. Die Runde bleibt „nicht durchgeführt“, bis ausgefüllte Protokolle vorliegen; Phase 5 kann parallel beginnen |
+| Prüfumgebung | eigene Testinstallation des Auftraggebers (nicht die Live-Seite); geliefert werden ZIP-Pakete, Installationsanleitung und Beispielinhalte |
