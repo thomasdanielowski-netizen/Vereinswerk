@@ -7,6 +7,7 @@
  * Schließen wird die ganze Meldung zur Schaltfläche. Meldungen mit Aktion (z. B. „Rückgängig“)
  * bleiben stehen, bis sie geschlossen werden (WCAG 2.2.1); reine Hinweise verschwinden nach 8 s.
  */
+import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { useEffect } from '@wordpress/element';
 import { close } from '@wordpress/icons';
@@ -40,7 +41,7 @@ function Notice( { notice, onRemove } ) {
 				className="vwa-notice__close"
 				icon={ close }
 				size="small"
-				label="Meldung schließen"
+				label={ __( 'Close message', 'vereinswerk' ) }
 				onClick={ () => onRemove( notice.id ) }
 			/>
 		</div>

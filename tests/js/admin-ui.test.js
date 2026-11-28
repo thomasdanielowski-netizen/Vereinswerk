@@ -13,7 +13,7 @@ describe( 'contrastRating', () => {
 		expect( contrastRating( '#1E2A35', '#F7F3ED' ).level ).toBe( 'good' );
 		expect( contrastRating( '#FFFFFF', '#EA670C' ) ).toMatchObject( {
 			level: 'large',
-			label: 'Nur für große Schrift geeignet',
+			label: 'Only suitable for large text',
 			ratio: '3,25 : 1',
 		} );
 		expect( contrastRating( '#FFFFFF', '#EA670C', true ).level ).toBe(
@@ -68,8 +68,8 @@ describe( 'searchSettings', () => {
 
 describe( 'draftLabel', () => {
 	it( 'uses singular and plural', () => {
-		expect( draftLabel( 0 ) ).toMatch( /veröffentlicht/ );
-		expect( draftLabel( 1 ) ).toMatch( /\(1 Änderung\)/ );
-		expect( draftLabel( 3 ) ).toMatch( /\(3 Änderungen\)/ );
+		expect( draftLabel( 0 ) ).toMatch( /published/ );
+		expect( draftLabel( 1 ) ).toMatch( /\(1 change\)/ );
+		expect( draftLabel( 3 ) ).toMatch( /\(3 changes\)/ );
 	} );
 } );

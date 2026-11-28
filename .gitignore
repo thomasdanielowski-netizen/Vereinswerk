@@ -18,3 +18,4 @@ playwright-report/
 # Lokaler Composer-Workaround (Proxy blockiert GitHub-Archive), siehe ADR-024
 composer.local.json
 composer.local.lock
+__pycache__/

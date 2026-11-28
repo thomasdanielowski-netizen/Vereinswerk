@@ -8,6 +8,10 @@ import '@vereinswerk/admin-ui/src/style.scss';
 import { StoreProvider } from './store';
 import App from './app';
 import './style.scss';
+// Deutsche Übersetzung der Bedienbausteine aus dem Theme (Bundle build/admin.js, ADR-009).
+import adminTranslations from '../../../themes/vereinswerk/languages/vereinswerk-de_DE-aa377c165c6b87664fc2deacf28cbe53.json';
+
+setLocaleData( adminTranslations.locale_data.messages, 'vereinswerk' );
 
 // Deutsche Texte der genutzten WordPress-Komponenten (im Produkt liefert WordPress sie selbst).
 setLocaleData( {

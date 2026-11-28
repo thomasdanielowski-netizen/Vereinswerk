@@ -10,10 +10,179 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T08:32:00+00:00\n"
+"POT-Creation-Date: 2026-11-28T10:43:42+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
+
+#: packages/admin-ui/src/components/action-bar.js:20
+msgid "Actions"
+msgstr "Aktionen"
+
+#: packages/admin-ui/src/components/action-bar.js:30
+#: packages/admin-ui/src/components/draft-banner.js:31
+#: src/admin/settings-form.js:245
+msgid "Publish"
+msgstr "Veröffentlichen"
+
+#: packages/admin-ui/src/components/action-bar.js:40
+#: src/admin/settings-form.js:252
+msgid "Save draft"
+msgstr "Entwurf speichern"
+
+#: packages/admin-ui/src/components/action-bar.js:49
+#: src/admin/designs.js:91
+msgid "Preview"
+msgstr "Vorschau"
+
+#: packages/admin-ui/src/components/action-bar.js:54
+#: src/admin/settings-form.js:259
+msgid "Discard changes"
+msgstr "Änderungen verwerfen"
+
+#. translators: 1: background name, 2: contrast ratio, e.g. "4,5 : 1".
+#: packages/admin-ui/src/components/color-field.js:29
+#, js-format
+msgid " on %1$s · contrast %2$s"
+msgstr " auf %1$s · Kontrast %2$s"
+
+#. translators: %s: contrast ratio, e.g. "4,5 : 1".
+#: packages/admin-ui/src/components/color-field.js:35
+#, js-format
+msgid " · contrast %s"
+msgstr " · Kontrast %s"
+
+#: packages/admin-ui/src/components/color-field.js:77
+msgid "Change"
+msgstr "Ändern"
+
+#: packages/admin-ui/src/components/confirm-dialog.js:27
+#: src/common/confirm-dialog.js:30
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: packages/admin-ui/src/components/draft-banner.js:26
+msgid "View preview"
+msgstr "Vorschau ansehen"
+
+#: packages/admin-ui/src/components/draft-banner.js:36
+msgid "Discard"
+msgstr "Verwerfen"
+
+#: packages/admin-ui/src/components/notices.js:44
+msgid "Close message"
+msgstr "Meldung schließen"
+
+#: packages/admin-ui/src/components/small.js:36
+msgid "Visible"
+msgstr "Sichtbar"
+
+#: packages/admin-ui/src/components/small.js:37
+#: src/editor/page-structure.js:152
+msgid "Hidden"
+msgstr "Ausgeblendet"
+
+#: packages/admin-ui/src/components/small.js:52
+msgid "Default of the design"
+msgstr "Standard des Designs"
+
+#. translators: %s: default value, e.g. "Medium".
+#: packages/admin-ui/src/components/small.js:67
+#, js-format
+msgid "Restore default: %s"
+msgstr "Standard wiederherstellen: %s"
+
+#: packages/admin-ui/src/components/small.js:70
+msgid "Restore default"
+msgstr "Standard wiederherstellen"
+
+#: packages/admin-ui/src/components/small.js:90
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: packages/admin-ui/src/components/small.js:103
+msgid "Visible on:"
+msgstr "Sichtbar auf:"
+
+#: packages/admin-ui/src/components/small.js:108
+msgid "Show"
+msgstr "Zeigen"
+
+#: packages/admin-ui/src/components/small.js:129
+#: src/editor/index.js:138
+msgid "Global"
+msgstr "Global"
+
+#: packages/admin-ui/src/components/small.js:130
+#: src/editor/index.js:158
+msgid "Individual"
+msgstr "Individuell"
+
+#: packages/admin-ui/src/components/small.js:134
+#: src/editor/index.js:176
+msgid "Use global setting"
+msgstr "Globale Einstellung verwenden"
+
+#: packages/admin-ui/src/components/small.js:161
+msgid "What can I set here?"
+msgstr "Was kann ich hier einstellen?"
+
+#: packages/admin-ui/src/components/small.js:162
+msgid "What does a change do?"
+msgstr "Was bewirkt eine Änderung?"
+
+#: packages/admin-ui/src/components/small.js:163
+msgid "What is recommended?"
+msgstr "Was wird empfohlen?"
+
+#: packages/admin-ui/src/components/small.js:164
+msgid "Where do I see the change?"
+msgstr "Wo sehe ich die Änderung?"
+
+#: packages/admin-ui/src/components/small.js:165
+msgid "How do I undo it?"
+msgstr "Wie mache ich sie rückgängig?"
+
+#: packages/admin-ui/src/components/small.js:168
+#: packages/admin-ui/src/components/small.js:177
+msgid "Help for this page"
+msgstr "Hilfe zu dieser Seite"
+
+#: packages/admin-ui/src/components/small.js:176
+msgid "Hide help"
+msgstr "Hilfe ausblenden"
+
+#: packages/admin-ui/src/logic.js:18
+msgid "Cannot be checked"
+msgstr "Nicht prüfbar"
+
+#: packages/admin-ui/src/logic.js:22
+msgid "Easy to read"
+msgstr "Gut lesbar"
+
+#: packages/admin-ui/src/logic.js:29
+msgid "Easy to read (large text)"
+msgstr "Gut lesbar (große Schrift)"
+
+#: packages/admin-ui/src/logic.js:34
+msgid "Only suitable for large text"
+msgstr "Nur für große Schrift geeignet"
+
+#: packages/admin-ui/src/logic.js:37
+msgid "Hard to read"
+msgstr "Schwer lesbar"
+
+#: packages/admin-ui/src/logic.js:86
+msgid "All changes are published."
+msgstr "Alle Änderungen sind veröffentlicht."
+
+#. translators: %d: number of unpublished changes.
+#: packages/admin-ui/src/logic.js:90
+#, js-format
+msgid "You are looking at an unpublished draft (%d change)."
+msgid_plural "You are looking at an unpublished draft (%d changes)."
+msgstr[0] "Du siehst einen unveröffentlichten Entwurf (%d Änderung)."
+msgstr[1] "Du siehst einen unveröffentlichten Entwurf (%d Änderungen)."
 
 #. Theme Name of the theme
 #: style.css
@@ -476,10 +645,6 @@ msgstr "Wähle das Erscheinungsbild deiner Webseite. Inhalte, Menüs und Bilder 
 msgid "Active"
 msgstr "Aktiv"
 
-#: src/admin/designs.js:91
-msgid "Preview"
-msgstr "Vorschau"
-
 #: src/admin/designs.js:103
 #: src/admin/designs.js:132
 msgid "Use this design"
@@ -564,25 +729,9 @@ msgstr "Aktuellen Stand laden"
 msgid "Reset “%s” to the default"
 msgstr "„%s“ auf den Standard zurücksetzen"
 
-#: src/admin/settings-form.js:245
-msgid "Publish"
-msgstr "Veröffentlichen"
-
-#: src/admin/settings-form.js:252
-msgid "Save draft"
-msgstr "Entwurf speichern"
-
-#: src/admin/settings-form.js:259
-msgid "Discard changes"
-msgstr "Änderungen verwerfen"
-
 #: src/common/confirm-dialog.js:23
 msgid "Please confirm"
 msgstr "Bitte bestätigen"
-
-#: src/common/confirm-dialog.js:30
-msgid "Cancel"
-msgstr "Abbrechen"
 
 #: src/editor/index.js:42
 #: src/editor/index.js:46
@@ -637,10 +786,6 @@ msgstr "Bildformat"
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:138
-msgid "Global"
-msgstr "Global"
-
 #: src/editor/index.js:140
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
@@ -648,14 +793,6 @@ msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner W
 #: src/editor/index.js:148
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
-
-#: src/editor/index.js:158
-msgid "Individual"
-msgstr "Individuell"
-
-#: src/editor/index.js:176
-msgid "Use global setting"
-msgstr "Globale Einstellung verwenden"
 
 #: src/editor/index.js:192
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
@@ -704,10 +841,6 @@ msgstr "%1$s wurde an Position %2$d verschoben."
 #, js-format
 msgid "Edit section “%s”"
 msgstr "Abschnitt „%s“ bearbeiten"
-
-#: src/editor/page-structure.js:152
-msgid "Hidden"
-msgstr "Ausgeblendet"
 
 #: src/editor/page-structure.js:161
 msgid "Move up"

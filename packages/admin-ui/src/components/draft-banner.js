@@ -1,6 +1,7 @@
 /**
  * Statusband für Entwürfe (Plan §10.1).
  */
+import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { draftLabel } from '../logic';
 
@@ -22,17 +23,17 @@ export default function DraftBanner( {
 			<span className="vwa-draft-banner__actions">
 				{ onPreview && (
 					<Button variant="link" onClick={ onPreview }>
-						Vorschau ansehen
+						{ __( 'View preview', 'vereinswerk' ) }
 					</Button>
 				) }
 				{ onPublish && (
 					<Button variant="link" onClick={ onPublish }>
-						Veröffentlichen
+						{ __( 'Publish', 'vereinswerk' ) }
 					</Button>
 				) }
 				{ onDiscard && (
 					<Button variant="link" onClick={ onDiscard }>
-						Verwerfen
+						{ __( 'Discard', 'vereinswerk' ) }
 					</Button>
 				) }
 			</span>

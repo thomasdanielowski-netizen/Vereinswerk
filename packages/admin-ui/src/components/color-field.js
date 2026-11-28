@@ -1,6 +1,7 @@
 /**
  * Farbfeld mit Kontrastampel (Plan §10). Die Bewertung steht als Text daneben, nicht nur als Farbe.
  */
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	BaseControl,
 	ColorPalette,
@@ -22,8 +23,18 @@ export function ContrastLight( {
 			<span className="vwa-contrast__icon" aria-hidden="true" />
 			<span>
 				<strong>{ rating.label }</strong>
-				{ against ? ` auf ${ against }` : '' } · Kontrast{ ' ' }
-				{ rating.ratio }
+				{ against
+					? sprintf(
+							/* translators: 1: background name, 2: contrast ratio, e.g. "4,5 : 1". */
+							__( ' on %1$s · contrast %2$s', 'vereinswerk' ),
+							against,
+							rating.ratio
+					  )
+					: sprintf(
+							/* translators: %s: contrast ratio, e.g. "4,5 : 1". */
+							__( ' · contrast %s', 'vereinswerk' ),
+							rating.ratio
+					  ) }
 			</span>
 		</p>
 	);
@@ -62,7 +73,9 @@ export default function ColorField( {
 							aria-hidden="true"
 						/>
 						<span>{ value.toUpperCase() }</span>
-						<span className="vwa-color-field__change">Ändern</span>
+						<span className="vwa-color-field__change">
+							{ __( 'Change', 'vereinswerk' ) }
+						</span>
 					</Button>
 				) }
 				renderContent={ () => (

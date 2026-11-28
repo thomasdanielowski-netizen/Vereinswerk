@@ -2,6 +2,7 @@
  * Einheitliche Aktionslogik (Plan §10.1): Veröffentlichen, Entwurf speichern, Vorschau,
  * Verwerfen und – räumlich getrennt – Zurücksetzen/Löschen.
  */
+import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
 import { check, seen } from '@wordpress/icons';
 
@@ -12,11 +13,11 @@ export default function ActionBar( {
 	onDiscard,
 	destructive,
 	hasChanges = true,
-	publishLabel = 'Veröffentlichen',
-	label = 'Aktionen',
+	publishLabel,
+	label,
 } ) {
 	return (
-		<div className="vwa-action-bar" role="group" aria-label={ label }>
+		<div className="vwa-action-bar" role="group" aria-label={ label ?? __( 'Actions', 'vereinswerk' ) }>
 			<div className="vwa-action-bar__main">
 				{ onPublish && (
 					<Button
@@ -26,7 +27,7 @@ export default function ActionBar( {
 						accessibleWhenDisabled
 						disabled={ ! hasChanges }
 					>
-						{ publishLabel }
+						{ publishLabel ?? __( 'Publish', 'vereinswerk' ) }
 					</Button>
 				) }
 				{ onSaveDraft && (
@@ -36,7 +37,7 @@ export default function ActionBar( {
 						accessibleWhenDisabled
 						disabled={ ! hasChanges }
 					>
-						Entwurf speichern
+						{ __( 'Save draft', 'vereinswerk' ) }
 					</Button>
 				) }
 				{ onPreview && (
@@ -45,12 +46,12 @@ export default function ActionBar( {
 						icon={ seen }
 						onClick={ onPreview }
 					>
-						Vorschau
+						{ __( 'Preview', 'vereinswerk' ) }
 					</Button>
 				) }
 				{ onDiscard && hasChanges && (
 					<Button variant="tertiary" onClick={ onDiscard }>
-						Änderungen verwerfen
+						{ __( 'Discard changes', 'vereinswerk' ) }
 					</Button>
 				) }
 			</div>

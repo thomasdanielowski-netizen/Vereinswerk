@@ -1,13 +1,14 @@
 /**
  * Sicherheitsabfrage mit Klartext über die Folgen (Plan §10.1). Basis: Theme-Komponente aus Phase 2.
  */
+import { __ } from '@wordpress/i18n';
 import { Button, Modal } from '@wordpress/components';
 
 export default function ConfirmDialog( {
 	title,
 	children,
 	confirmLabel,
-	cancelLabel = 'Abbrechen',
+	cancelLabel,
 	onConfirm,
 	onCancel,
 	isDestructive = false,
@@ -23,7 +24,7 @@ export default function ConfirmDialog( {
 			<div className="vwa-confirm__body">{ children }</div>
 			<div className="vwa-confirm__actions">
 				<Button variant="tertiary" onClick={ onCancel }>
-					{ cancelLabel }
+					{ cancelLabel ?? __( 'Cancel', 'vereinswerk' ) }
 				</Button>
 				<Button
 					variant="primary"

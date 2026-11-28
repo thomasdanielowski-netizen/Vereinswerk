@@ -30,10 +30,13 @@ const PACKAGES = [
 		dir: 'themes/vereinswerk',
 		domain: 'vereinswerk',
 		po: 'languages/de_DE.po',
+		// Bedienbausteine aus packages/admin-ui werden in beide Bundles gebündelt (ADR-026).
+		extra: 'packages/admin-ui',
 		entries: {
 			'src/admin/': 'build/admin.js',
 			'src/editor/': 'build/editor.js',
 			'src/common/': [ 'build/admin.js', 'build/editor.js' ],
+			'packages/admin-ui/': [ 'build/admin.js', 'build/editor.js' ],
 		},
 	},
 	{
@@ -47,6 +50,35 @@ const PACKAGES = [
 for ( const pkg of PACKAGES ) {
 	const dir = path.join( ROOT, pkg.dir );
 	const pot = path.join( dir, `languages/${ pkg.domain }.pot` );
+	const merge = [];
+	if ( pkg.extra ) {
+		// Eigenes POT für das Zusatzpaket; Fundstellen relativ zum Projekt, damit make-json
+		// sie über den Präfix „packages/…“ dem Bundle zuordnen kann.
+		const extraPot = path.join( ROOT, '.local', `${ pkg.domain }-extra.pot` );
+		wp( [
+			'i18n',
+			'make-pot',
+			path.join( ROOT, pkg.extra ),
+			extraPot,
+			`--domain=${ pkg.domain }`,
+			'--exclude=node_modules',
+			'--skip-audit',
+			'--skip-php',
+		] );
+		fs.writeFileSync(
+			extraPot,
+			fs
+				.readFileSync( extraPot, 'utf8' )
+				.replace( /^#: (.+)$/gm, ( line, refs ) =>
+					'#: ' +
+					refs
+						.split( ' ' )
+						.map( ( ref ) => `${ pkg.extra }/${ ref }` )
+						.join( ' ' )
+				)
+		);
+		merge.push( `--merge=${ extraPot }` );
+	}
 	wp( [
 		'i18n',
 		'make-pot',
@@ -55,6 +87,7 @@ for ( const pkg of PACKAGES ) {
 		`--domain=${ pkg.domain }`,
 		'--exclude=node_modules,build,vendor',
 		'--skip-audit',
+		...merge,
 	] );
 	execFileSync(
 		'python3',

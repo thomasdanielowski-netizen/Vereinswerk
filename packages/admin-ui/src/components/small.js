@@ -3,6 +3,7 @@
  * Hilfeblock, leerer Zustand, Seitenkopf.
  */
 import { Button, ToggleControl } from '@wordpress/components';
+import { __, sprintf } from '@wordpress/i18n';
 import { useState } from '@wordpress/element';
 import {
 	chevronDown,
@@ -15,8 +16,8 @@ export function ToggleText( {
 	label,
 	checked,
 	onChange,
-	on = 'Sichtbar',
-	off = 'Ausgeblendet',
+	on,
+	off,
 	help,
 } ) {
 	return (
@@ -31,7 +32,9 @@ export function ToggleText( {
 							( checked ? ' is-on' : '' )
 						}
 					>
-						{ checked ? on : off }
+						{ checked
+							? on ?? __( 'Visible', 'vereinswerk' )
+							: off ?? __( 'Hidden', 'vereinswerk' ) }
 					</span>
 				</span>
 			}
@@ -45,7 +48,9 @@ export function ToggleText( {
 export function ResetToDefault( { defaultLabel, onReset, isDefault } ) {
 	if ( isDefault ) {
 		return (
-			<p className="vwa-reset vwa-reset--default">Standard des Designs</p>
+			<p className="vwa-reset vwa-reset--default">
+				{ __( 'Default of the design', 'vereinswerk' ) }
+			</p>
 		);
 	}
 	return (
@@ -56,15 +61,20 @@ export function ResetToDefault( { defaultLabel, onReset, isDefault } ) {
 			iconSize={ 18 }
 			onClick={ onReset }
 		>
-			Standard wiederherstellen
-			{ defaultLabel ? `: ${ defaultLabel }` : '' }
+			{ defaultLabel
+				? sprintf(
+						/* translators: %s: default value, e.g. "Medium". */
+						__( 'Restore default: %s', 'vereinswerk' ),
+						defaultLabel
+				  )
+				: __( 'Restore default', 'vereinswerk' ) }
 		</Button>
 	);
 }
 
 export function Advanced( {
 	children,
-	label = 'Erweitert',
+	label,
 	initialOpen = false,
 } ) {
 	const [ open, setOpen ] = useState( initialOpen );
@@ -77,7 +87,7 @@ export function Advanced( {
 				aria-expanded={ open }
 				onClick={ () => setOpen( ! open ) }
 			>
-				{ label }
+				{ label ?? __( 'Advanced', 'vereinswerk' ) }
 			</Button>
 			{ open && (
 				<div className="vwa-advanced__content">{ children }</div>
@@ -89,10 +99,13 @@ export function Advanced( {
 export function WhereVisible( { where, onShow } ) {
 	return (
 		<p className="vwa-where">
-			<span className="vwa-where__label">Sichtbar auf:</span> { where }
+			<span className="vwa-where__label">
+				{ __( 'Visible on:', 'vereinswerk' ) }
+			</span>{ ' ' }
+			{ where }
 			{ onShow && (
 				<Button variant="link" onClick={ onShow }>
-					Zeigen
+					{ __( 'Show', 'vereinswerk' ) }
 				</Button>
 			) }
 		</p>
@@ -102,7 +115,7 @@ export function WhereVisible( { where, onShow } ) {
 export function InheritanceBadge( {
 	isGlobal,
 	onUseGlobal,
-	globalLabel = 'Global',
+	globalLabel,
 } ) {
 	return (
 		<span className="vwa-inheritance">
@@ -112,11 +125,13 @@ export function InheritanceBadge( {
 					( isGlobal ? 'vwa-badge--global' : 'vwa-badge--local' )
 				}
 			>
-				{ isGlobal ? globalLabel : 'Individuell' }
+				{ isGlobal
+					? globalLabel ?? __( 'Global', 'vereinswerk' )
+					: __( 'Individual', 'vereinswerk' ) }
 			</span>
 			{ ! isGlobal && onUseGlobal && (
 				<Button variant="link" onClick={ onUseGlobal }>
-					Globale Einstellung verwenden
+					{ __( 'Use global setting', 'vereinswerk' ) }
 				</Button>
 			) }
 		</span>
@@ -143,21 +158,23 @@ export function HelpBlock( {
 } ) {
 	const [ open, setOpen ] = useState( initialOpen );
 	const rows = [
-		[ 'Was kann ich hier einstellen?', what ],
-		[ 'Was bewirkt eine Änderung?', effect ],
-		[ 'Was wird empfohlen?', recommended ],
-		[ 'Wo sehe ich die Änderung?', where ],
-		[ 'Wie mache ich sie rückgängig?', undoText ],
+		[ __( 'What can I set here?', 'vereinswerk' ), what ],
+		[ __( 'What does a change do?', 'vereinswerk' ), effect ],
+		[ __( 'What is recommended?', 'vereinswerk' ), recommended ],
+		[ __( 'Where do I see the change?', 'vereinswerk' ), where ],
+		[ __( 'How do I undo it?', 'vereinswerk' ), undoText ],
 	].filter( ( [ , text ] ) => text );
 	return (
-		<aside className="vwa-help" aria-label="Hilfe zu dieser Seite">
+		<aside className="vwa-help" aria-label={ __( 'Help for this page', 'vereinswerk' ) }>
 			<Button
 				className="vwa-help__toggle"
 				icon={ helpIcon }
 				aria-expanded={ open }
 				onClick={ () => setOpen( ! open ) }
 			>
-				{ open ? 'Hilfe ausblenden' : 'Hilfe zu dieser Seite' }
+				{ open
+					? __( 'Hide help', 'vereinswerk' )
+					: __( 'Help for this page', 'vereinswerk' ) }
 			</Button>
 			{ open && (
 				<dl className="vwa-help__list">

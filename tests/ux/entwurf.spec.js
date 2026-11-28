@@ -24,7 +24,11 @@ const SCREENS = [
 	[ 'slideshow', '/editor/slideshow' ],
 ];
 const WIDTHS = [ 1440, 1024, 768, 390 ];
-const SHOTS = path.join( __dirname, '../../docs/berichte/phase-4a' );
+// Die Bildschirmfotos in docs/berichte/phase-4a sind die freigegebene Referenz (Freigabe 6) und
+// werden nur auf ausdrücklichen Wunsch neu geschrieben (UX_SHOTS=1); sonst in test-results.
+const SHOTS = process.env.UX_SHOTS
+	? path.join( __dirname, '../../docs/berichte/phase-4a' )
+	: path.join( __dirname, '../../test-results/ux-shots' );
 
 async function open( page, route, mode ) {
 	await page.goto( `./#${ route }` );

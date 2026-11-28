@@ -1,6 +1,7 @@
 /**
  * Reine Logik der Bedienbausteine (ohne React, per Vitest getestet).
  */
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { AA, contrast, formatRatio } from '../../contrast/index.js';
 
 /**
@@ -14,26 +15,26 @@ import { AA, contrast, formatRatio } from '../../contrast/index.js';
 export function contrastRating( foreground, background, large = false ) {
 	const ratio = contrast( foreground, background );
 	if ( ratio === null ) {
-		return { level: 'unknown', ratio: '–', label: 'Nicht prüfbar' };
+		return { level: 'unknown', ratio: '–', label: __( 'Cannot be checked', 'vereinswerk' ) };
 	}
 	const text = formatRatio( ratio ).replace( '.', ',' ) + ' : 1';
 	if ( ratio >= AA.text ) {
-		return { level: 'good', ratio: text, label: 'Gut lesbar' };
+		return { level: 'good', ratio: text, label: __( 'Easy to read', 'vereinswerk' ) };
 	}
 	if ( ratio >= AA.large ) {
 		return large
 			? {
 					level: 'good',
 					ratio: text,
-					label: 'Gut lesbar (große Schrift)',
+					label: __( 'Easy to read (large text)', 'vereinswerk' ),
 				}
 			: {
 					level: 'large',
 					ratio: text,
-					label: 'Nur für große Schrift geeignet',
+					label: __( 'Only suitable for large text', 'vereinswerk' ),
 				};
 	}
-	return { level: 'poor', ratio: text, label: 'Schwer lesbar' };
+	return { level: 'poor', ratio: text, label: __( 'Hard to read', 'vereinswerk' ) };
 }
 
 /**
@@ -82,9 +83,16 @@ export function searchSettings( index, query ) {
  */
 export function draftLabel( count ) {
 	if ( count <= 0 ) {
-		return 'Alle Änderungen sind veröffentlicht.';
+		return __( 'All changes are published.', 'vereinswerk' );
 	}
-	return count === 1
-		? 'Du siehst einen unveröffentlichten Entwurf (1 Änderung).'
-		: `Du siehst einen unveröffentlichten Entwurf (${ count } Änderungen).`;
+	return sprintf(
+		/* translators: %d: number of unpublished changes. */
+		_n(
+			'You are looking at an unpublished draft (%d change).',
+			'You are looking at an unpublished draft (%d changes).',
+			count,
+			'vereinswerk'
+		),
+		count
+	);
 }

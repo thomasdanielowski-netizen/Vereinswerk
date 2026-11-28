@@ -218,3 +218,7 @@ DE = {
 'Card: outlined':'Karte: Rahmen',
 'Card: elevated':'Karte: Schatten',
 }
+
+from translations_de_admin import ADMIN  # noqa: E402
+
+DE.update(ADMIN)
