@@ -5,7 +5,7 @@
 | Phase | 2 – Fundament (Plan Abschnitt 22; Umsetzungsplan Phase 2) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-2-fundament` (von `claude/entwicklungsplan`) |
-| Stand | Commit `0014f79` (siehe Abschnitt 9) |
+| Stand | Commit `a75de9e` + Abschlusscommit dieses Berichts (siehe Abschnitt 9); CI grün (Lauf 46119010716) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe für Phase 3 | **ausstehend** |
 
@@ -34,7 +34,7 @@
   - Vererbungsanzeige (ADR-019)
   - Update-Signaturprüfung (ADR-018)
   - Sperrschutz bei gleichzeitiger Bearbeitung (ADR-022)
-- **Tests:** PHPUnit **43**, Vitest **11**, Playwright-E2E **13** inklusive axe-Barrierefreiheitsprüfung – lokal alle grün; CI-Ergebnis siehe Abschnitt 4.
+- **Tests:** PHPUnit **43**, Vitest **11**, Playwright-E2E **13** inklusive axe-Barrierefreiheitsprüfung – lokal und in CI (12/12 Jobs) grün.
 - **Deutsche Oberfläche in Du-Form** (Übersetzungen für PHP und JavaScript).
 
 ## 1. Umgesetzte Funktionen
@@ -110,7 +110,14 @@ Bildschirmfotos der Prototypen (lokal, deutsche Oberfläche): [`phase-2/seitenau
   - PHPUnit unter PHP 8.5 (`setAccessible()` veraltet)
   - E2E-Protokollprüfung: 13/13 E2E bestanden, aber eine PHP-Meldung **aus dem WordPress-Core** (Dashboard-RSS-Widget) ließ die Prüfung scheitern
   - Alle drei behoben, die Protokollprüfung wertet jetzt nur Meldungen aus Vereinswerk-Code.
-- **Lauf für `0014f79`:** CI_ERGEBNIS_PLATZHALTER
+- **Lauf 46119010716** für `a75de9e` (Code-Stand identisch mit `0014f79` plus Doku): **alle 12 Jobs grün.** [Lauf ansehen](https://github.com/thomasdanielowski-netizen/Vereinswerk/actions/runs/46119010716)
+  - Projektprüfungen: Kern-Synchronität, Voraussetzungen, theme.json-Schema, Backlog, reproduzierbarer ZIP-Build
+  - PHP 8.3, 8.4, 8.5 und 8.6 (Vorschau): Syntax; PHPCS und PHPStan unter 8.3
+  - JavaScript/CSS: Lint, Vitest, Build
+  - PHPUnit mit PHP 8.3, 8.4 und 8.5
+  - E2E (13 Tests, inklusive Protokollprüfung)
+  - Installationspakete mit Theme Check und Plugin Check
+  - wp-env mit MariaDB (Vorschau): Aktivierung und Kern laufen
 
 ## 5. Gefundene und behobene Fehler
 
@@ -167,4 +174,5 @@ Bildschirmfotos der Prototypen (lokal, deutsche Oberfläche): [`phase-2/seitenau
 | `1421224` | Paket-Build, Prüfwerkzeuge, Übersetzungen (de_DE Du-Form), CI |
 | `0ecbd1e` | CI-Befunde behoben, ADR-Ergebnisse der Spikes, Entwicklerhandbuch, Backlog |
 | `0014f79` | Markierung ausgeblendeter Abschnitte im Editor-Rahmen, Bildschirmfotos |
+| `a75de9e` | Phasenbericht (Entwurf) und CHANGELOG 0.1.0 |
 | (dieser Bericht) | Phasenbericht 2 – Hash im Git-Log |
