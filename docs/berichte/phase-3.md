@@ -126,9 +126,18 @@ Danach http://localhost:8889 aufrufen. Das Design wechselst du unter Vereinswerk
 | Kontrast | 0 Fehler, 4 Warnungen (nur Option „Originalfarbe“) |
 | PHPCS, PHPStan, ESLint, Stylelint, Projektprüfungen | ohne Befund |
 
-**CI (GitHub Actions):** siehe Nachtrag am Ende dieses Abschnitts. Zwischenstände:
-- **Lauf 46125483028:** alle 15 Jobs grün, darunter E2E in Firefox und WebKit. Visuelle Prüfung mit dem Stand davor.
-- Danach wurden die Baseline aus der CI übernommen und die Tests stabilisiert; der Nachtrag nennt den abschließenden Lauf.
+**CI (GitHub Actions):**
+- **Lauf 46125483028:** alle 15 Jobs grün, darunter E2E in Firefox und WebKit (Zwischenstand).
+- **Lauf 46127465127** (`b938348`, Baseline-Erzeugung): **alle 15 Jobs grün**. Er erzeugte die maßgebliche visuelle Baseline (120 Aufnahmen), die in den folgenden Commit übernommen wurde. [Lauf ansehen](https://github.com/thomasdanielowski-netizen/Vereinswerk/actions/runs/46127465127)
+  - Projektprüfungen: inklusive Kontrastprüfung und Vollständigkeit der Designs, reproduzierbarer ZIP-Build
+  - PHP 8.3, 8.4, 8.5 und 8.6 (Vorschau): Syntax, PHPCS, PHPStan
+  - JavaScript/CSS: Lint, Vitest, Build
+  - PHPUnit mit PHP 8.3, 8.4 und 8.5
+  - E2E in Chromium, Firefox und WebKit
+  - visuelle Prüfung (129)
+  - Installationspakete mit Theme Check und Plugin Check
+  - wp-env mit MariaDB (Vorschau)
+- **Abschluss-Lauf** mit übernommener Baseline (Pixelvergleich gegen die CI-Baseline): siehe Nachtrag unten.
 
 ### Bewertungsbogen (ADR-023) – Selbsteinschätzung durch Claude
 
@@ -169,6 +178,7 @@ Die Bewertung beruht auf Bildschirmfotos in **emulierten** Breiten. Sie ersetzt 
 | Button in der Infoleiste zu klein für die Kontrastregel „große Schrift“ (Tradition) | neuer Varianten-Test (axe) | Buttons behalten die normale Größe |
 | Kartenauswahl im E2E-Test mehrdeutig; Testdaten der Bewertungsseite störten E2E | E2E | eindeutiger Selektor; Vereinsdaten vor jedem Test zurücksetzen |
 | axe lief in der CI mitten im Farbübergang des Kopfbereichs | CI (visuelle Prüfung) | Übergänge im Test abgeschaltet |
+| Brach das Menü um (in der CI bei 1024 px wegen breiterer Schriftglättung), ragte der transparente Kopfbereich über den Banner hinaus; weiße Menüpunkte standen auf hellem Grund | CI (axe, Lebensfreude) | `header.js` misst die tatsächliche Höhe (`--vw-header-h`); geprüft mit erzwungenem Umbruch bei 800–1440 px |
 | Fußbereich auf kurzen Seiten mitten im Bild; Menüabstände; Welle über Inhaltsbreite; leere 4. Spalte im Beitragsraster | Sichtprüfung | behoben |
 
 ## 6. Verbleibende Einschränkungen
@@ -235,4 +245,5 @@ Teststatus „automatisiert – bestanden“: 82 Einträge.
 | `0d44751` | ADR-025, ADR-005/010/023 fortgeschrieben, Tradition-Vergleich, CI-Baseline-Mechanik |
 | `7270f25`, `f2c9c3f` | Varianten-Prüfung, 320 px, H1/Schriftbudget, Doku |
 | `b3b6103` | Version 0.2.0, Übersetzungen, Backlog/Testkatalog, stabile visuelle Tests |
-| (folgende) | Übernahme der CI-Baseline, Phasenbericht |
+| `b938348` | Kopfbereich misst seine Höhe (Menü-Umbruch über dem Banner), Phasenbericht |
+| (folgende) | Übernahme der CI-Baseline; Nachtrag mit dem Abschluss-Lauf |
