@@ -1,0 +1,17 @@
+/* Welle am unteren Rand eines Banners (dekorativ). */
+.wp-block-cover.is-style-welle-unten {
+	padding-bottom: calc(var(--wp--custom--wave--height) + var(--wp--preset--spacing--40));
+}
+
+.wp-block-cover.is-style-welle-unten::after {
+	background-color: var(--wp--custom--wave--color);
+	bottom: -1px;
+	content: "";
+	height: var(--wp--custom--wave--height);
+	inset-inline: 0;
+	-webkit-mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}

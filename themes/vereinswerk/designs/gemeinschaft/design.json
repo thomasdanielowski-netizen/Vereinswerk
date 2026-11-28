@@ -1,0 +1,21 @@
+{
+	"title": "Gemeinschaft",
+	"description": "Warm, human and welcoming: cream surfaces, dark blue headings, orange accents, rounded cards and gentle shadows.",
+	"suitableFor": [
+		"Clubs with many volunteers",
+		"Social and neighbourhood initiatives",
+		"Sports clubs"
+	],
+	"header": "links",
+	"footer": "4sp",
+	"hero": "zweispaltig",
+	"cards": "karte",
+	"buttons": "pill",
+	"images": "abgerundet",
+	"animation": "subtle",
+	"fonts": {
+		"heading": "Figtree",
+		"body": "Nunito Sans"
+	},
+	"options": {}
+}

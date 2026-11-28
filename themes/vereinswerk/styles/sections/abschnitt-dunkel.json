@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Section: dark",
+	"slug": "abschnitt-dunkel",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--scheme--dark--background)",
+			"text": "var(--wp--custom--scheme--dark--text)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--section--padding)",
+				"bottom": "var(--wp--custom--section--padding)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--custom--scheme--dark--heading)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--custom--scheme--dark--link)"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--custom--scheme--dark--button-bg)",
+					"text": "var(--wp--custom--scheme--dark--button-text)"
+				},
+				"border": {
+					"color": "var(--wp--custom--scheme--dark--button-bg)"
+				}
+			}
+		},
+		"blocks": {
+			"core/separator": {
+				"color": {
+					"text": "var(--wp--custom--scheme--dark--border)"
+				}
+			}
+		}
+	}
+}

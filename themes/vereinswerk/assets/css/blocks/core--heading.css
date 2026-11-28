@@ -1,0 +1,9 @@
+/*
+ * „Markenwort“ in Überschriften (große Schrift; Token je Design
+ * kontrastgeprüft).
+ */
+.wp-block-heading.is-style-markenwort :is(strong, b, mark) {
+	background: none;
+	color: var(--wp--custom--brandword--heading);
+	font-weight: var(--wp--custom--brandword--weight);
+}

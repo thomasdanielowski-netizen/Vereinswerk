@@ -1,0 +1,21 @@
+{
+	"title": "Klarheit",
+	"description": "Calm, minimal and highly legible: plenty of white space, clear lines, strong blue and an unmistakable yellow focus.",
+	"suitableFor": [
+		"Associations with a lot of information",
+		"Self-help and advice organisations",
+		"Older or low-vision audiences"
+	],
+	"header": "zweizeilig",
+	"footer": "kompakt",
+	"hero": "textbetont",
+	"cards": "karte-rahmen",
+	"buttons": "eckig",
+	"images": "optional",
+	"animation": "none",
+	"fonts": {
+		"heading": "Atkinson Hyperlegible Next",
+		"body": "Atkinson Hyperlegible Next"
+	},
+	"options": {}
+}

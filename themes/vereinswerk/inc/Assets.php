@@ -7,6 +7,8 @@
 
 namespace Vereinswerk\Theme;
 
+use Vereinswerk\Theme\Design\DesignManager;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,6 +23,8 @@ final class Assets {
 	public static function register(): void {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'enqueue' ) );
 		add_action( 'init', array( self::class, 'block_styles' ) );
+		add_action( 'wp_head', array( self::class, 'preload_fonts' ), 1 );
+		add_action( 'after_setup_theme', array( self::class, 'editor_styles' ), 20 );
 	}
 
 	/**
@@ -28,6 +32,55 @@ final class Assets {
 	 */
 	public static function enqueue(): void {
 		wp_enqueue_style( 'vereinswerk-base', Theme::url( 'assets/css/base.css' ), array(), VEREINSWERK_THEME_VERSION );
+		$design = self::design_css();
+		if ( null !== $design ) {
+			wp_enqueue_style( 'vereinswerk-design', Theme::url( $design ), array( 'vereinswerk-base' ), VEREINSWERK_THEME_VERSION );
+		}
+	}
+
+	/**
+	 * CSS des wirksamen Designs (relativ zum Theme), falls vorhanden.
+	 */
+	public static function design_css(): ?string {
+		$slug = DesignManager::effective();
+		$file = 'designs/' . $slug . '/design.css';
+		return is_readable( Theme::path( $file ) ) ? $file : null;
+	}
+
+	/**
+	 * CSS des aktiven Designs auch im Editor (Inhalt und Site Editor).
+	 */
+	public static function editor_styles(): void {
+		$file = 'designs/' . DesignManager::active() . '/design.css';
+		if ( is_readable( Theme::path( $file ) ) ) {
+			add_editor_style( $file );
+		}
+	}
+
+	/**
+	 * Haupt-Textschrift des wirksamen Designs vorladen (Plan §16: kein Layoutsprung, schnelle Darstellung).
+	 */
+	public static function preload_fonts(): void {
+		$families = wp_get_global_settings( array( 'typography', 'fontFamilies', 'theme' ) );
+		$urls     = array();
+		foreach ( is_array( $families ) ? $families : array() as $family ) {
+			if ( ! in_array( $family['slug'] ?? '', array( 'body', 'heading' ), true ) ) {
+				continue;
+			}
+			foreach ( (array) ( $family['fontFace'] ?? array() ) as $face ) {
+				if ( 'italic' === ( $face['fontStyle'] ?? 'normal' ) ) {
+					continue;
+				}
+				$src = (array) ( $face['src'] ?? array() );
+				$src = (string) reset( $src );
+				if ( str_starts_with( $src, 'file:./' ) ) {
+					$urls[ $src ] = Theme::url( substr( $src, 7 ) );
+				}
+			}
+		}
+		foreach ( array_slice( array_values( $urls ), 0, 2 ) as $url ) {
+			printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $url ) );
+		}
 	}
 
 	/**

@@ -1,0 +1,17 @@
+/* Absatz „Zwei Spalten“ (ab Tablet-Breite). */
+@media (min-width: 782px) {
+
+	.is-style-zwei-spalten {
+		column-count: 2;
+		column-gap: var(--wp--preset--spacing--50);
+	}
+}
+
+/* „Markenwort“: hervorgehobene Wörter (fett/markiert) in der Markenfarbe. Die
+   Textvariante
+   erfüllt 4,5 : 1 auch in Normalgröße. */
+p.is-style-markenwort :is(strong, b, mark) {
+	background: none;
+	color: var(--wp--custom--brandword--text);
+	font-weight: var(--wp--custom--brandword--weight);
+}

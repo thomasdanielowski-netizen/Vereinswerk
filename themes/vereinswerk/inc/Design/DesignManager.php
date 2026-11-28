@@ -7,6 +7,7 @@
 
 namespace Vereinswerk\Theme\Design;
 
+use Vereinswerk\Kernel\V1\Kernel;
 use Vereinswerk\Theme\Theme;
 use WP_Error;
 use WP_Theme_JSON_Data;
@@ -15,12 +16,23 @@ use WP_Theme_JSON_Resolver;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Prinzip:
- * - Ein Design ist eine Style Variation (`styles/{slug}.json`).
- * - Die Anpassungen eines Nutzers liegen – wie im Site Editor – im Beitrag `wp_global_styles`.
- *   Beim Wechsel wird dieser Stand als Snapshot des bisherigen Designs gesichert und der
- *   Snapshot des Zieldesigns (oder dessen Werkseinstellung) eingespielt. Jede Änderung
- *   erzeugt eine native Global-Styles-Revision (Rückgängig über WordPress).
+ * Prinzip (ADR-005, fortgeschrieben in Phase 3):
+ * - Ein Design liegt in `designs/{slug}/` (theme.json, design.json, design.css).
+ * - Die Werkswerte des aktiven Designs werden über `wp_theme_json_data_theme` in die
+ *   Theme-Ebene eingeblendet. Theme-Updates verbessern damit auch bereits aktive Designs,
+ *   und die Paletten erscheinen im Editor als Theme-Werte statt als eigene Farben.
+ * - Die Anpassungen eines Nutzers liegen – wie im Site Editor – im Beitrag `wp_global_styles`
+ *   und enthalten nur echte Anpassungen. Beim Wechsel wird dieser Stand als Snapshot des
+ *   bisherigen Designs gesichert und der Snapshot des Zieldesigns eingespielt (ohne Snapshot:
+ *   leer, also Werkseinstellung). Jede Änderung erzeugt eine native Global-Styles-Revision.
+ * - Zum Snapshot eines Designs gehören außerdem die Einstellungen des Bereichs `layout`
+ *   (Kopf-/Fußbereich-Variante, Optionen) und im Site Editor angepasste Template Parts der
+ *   Bereiche Kopf und Fuß. Ohne Snapshot gelten die Theme-Dateien.
+ * - Design-Optionen (z. B. Tradition „Originalfarbe“) sind Teil-theme.json-Daten im Manifest,
+ *   die über die Werkswerte gelegt werden.
+ * - Die Designs sind bewusst keine Style Variations unter `styles/`: Der Wechsel läuft
+ *   ausschließlich über den Design-Manager, damit Snapshots, Header/Footer-Varianten und
+ *   Optionen konsistent mitwechseln.
  * - Ein Entwurf speichert nur geänderte Pfade und die Basis (Hash + Kopie) des Stands,
  *   auf dem er beruht. Hat jemand inzwischen im Site Editor dieselben Eigenschaften
  *   geändert, wird beim Veröffentlichen ein Konflikt gemeldet statt überschrieben;
@@ -39,37 +51,45 @@ final class DesignManager {
 	 * Hooks registrieren.
 	 */
 	public static function register(): void {
+		add_filter( 'wp_theme_json_data_theme', array( self::class, 'theme_layer' ), 5 );
 		add_filter( 'wp_theme_json_data_user', array( self::class, 'preview_filter' ), 20 );
+		add_action( 'init', array( self::class, 'prepare_preview' ), 0 );
 		add_action( 'template_redirect', array( self::class, 'preview_headers' ), 0 );
 		add_filter( 'wp_robots', array( self::class, 'preview_robots' ) );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 	}
 
 	/**
-	 * Verfügbare Designs aus `styles/*.json` (nur vollständige Variationen, keine Teil-Variationen).
+	 * Verfügbare Designs aus `designs/{slug}/theme.json`.
 	 *
-	 * @return array<string,array{title: string, file: string}>
+	 * @return array<string,array{title: string, file: string, dir: string}>
 	 */
 	public static function designs(): array {
-		$designs = array();
-		$files   = glob( Theme::path( 'styles/*.json' ) );
-		foreach ( false === $files ? array() : $files as $file ) {
-			$data = wp_json_file_decode( $file, array( 'associative' => true ) );
-			if ( ! is_array( $data ) || ! empty( $data['blockTypes'] ) ) {
-				continue;
+		static $cache = null;
+		if ( null === $cache ) {
+			$cache = array();
+			$files = glob( Theme::path( 'designs/*/theme.json' ) );
+			foreach ( false === $files ? array() : $files as $file ) {
+				$data = wp_json_file_decode( $file, array( 'associative' => true ) );
+				if ( ! is_array( $data ) ) {
+					continue;
+				}
+				$dir            = dirname( $file );
+				$slug           = basename( $dir );
+				$cache[ $slug ] = array(
+					'title' => (string) ( $data['title'] ?? $slug ),
+					'file'  => $file,
+					'dir'   => $dir,
+				);
 			}
-			$slug             = basename( $file, '.json' );
-			$designs[ $slug ] = array(
-				'title' => (string) ( $data['title'] ?? $slug ),
-				'file'  => $file,
-			);
 		}
 		/**
-		 * Designs erweitern (z. B. ein fünftes Design, Plan §8.1).
+		 * Designs erweitern (z. B. ein fünftes Design, Plan §8.1). Jeder Eintrag verweist auf
+		 * ein Verzeichnis mit theme.json (Pflicht), design.json und design.css (optional).
 		 *
-		 * @param array<string,array{title: string, file: string}> $designs Designs.
+		 * @param array<string,array{title: string, file: string, dir: string}> $designs Designs.
 		 */
-		return (array) apply_filters( 'vereinswerk_designs', $designs );
+		return (array) apply_filters( 'vereinswerk_designs', $cache );
 	}
 
 	/**
@@ -95,7 +115,7 @@ final class DesignManager {
 	}
 
 	/**
-	 * Werkseinstellung eines Designs (settings + styles der Variation).
+	 * Werkseinstellung eines Designs (settings + styles aus `designs/{slug}/theme.json`).
 	 *
 	 * @param string $slug Design.
 	 * @return array<string,mixed>|null
@@ -107,11 +127,177 @@ final class DesignManager {
 		}
 		$data = wp_json_file_decode( $designs[ $slug ]['file'], array( 'associative' => true ) );
 		return array(
+			'version'  => 3,
+			'settings' => is_array( $data['settings'] ?? null ) ? $data['settings'] : array(),
+			'styles'   => is_array( $data['styles'] ?? null ) ? $data['styles'] : array(),
+		);
+	}
+
+	/**
+	 * Leere Benutzerebene (= Werkseinstellung des aktiven Designs).
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function empty_user_data(): array {
+		return array(
 			'version'                     => 3,
 			'isGlobalStylesUserThemeJSON' => true,
-			'settings'                    => is_array( $data['settings'] ?? null ) ? $data['settings'] : array(),
-			'styles'                      => is_array( $data['styles'] ?? null ) ? $data['styles'] : array(),
 		);
+	}
+
+	/**
+	 * Design, dessen Werkswerte in dieser Anfrage gelten (Vorschau oder aktives Design).
+	 */
+	public static function effective(): string {
+		$slug = self::requested_preview() ?? self::active();
+		return array_key_exists( $slug, self::designs() ) ? $slug : self::DEFAULT;
+	}
+
+	/**
+	 * Filter `wp_theme_json_data_theme`: Werkswerte des wirksamen Designs einblenden.
+	 *
+	 * @param WP_Theme_JSON_Data $theme_json Theme-Daten.
+	 */
+	public static function theme_layer( WP_Theme_JSON_Data $theme_json ): WP_Theme_JSON_Data {
+		$slug = self::effective();
+		$data = self::factory_data( $slug );
+		if ( null === $data ) {
+			return $theme_json;
+		}
+		foreach ( Layout::enabled_options( $slug ) as $option ) {
+			if ( is_array( $option['theme'] ?? null ) ) {
+				$data = self::merge_design_data( $data, $option['theme'] );
+			}
+		}
+		return $theme_json->update_with( $data );
+	}
+
+	/**
+	 * Teil-Daten über Design-Daten legen. Preset-Listen (Palette, Schriftgrößen, Schatten …)
+	 * werden nach `slug` zusammengeführt statt ersetzt.
+	 *
+	 * @param array<string,mixed> $base    Design-Daten.
+	 * @param array<string,mixed> $overlay Teil-Daten.
+	 * @return array<string,mixed>
+	 */
+	public static function merge_design_data( array $base, array $overlay ): array {
+		foreach ( $overlay as $key => $value ) {
+			$current = $base[ $key ] ?? null;
+			if ( is_array( $value ) && is_array( $current ) && array_is_list( $value ) && array_is_list( $current ) && isset( $value[0]['slug'] ) ) {
+				$by_slug = array();
+				foreach ( $current as $item ) {
+					$by_slug[ (string) ( $item['slug'] ?? '' ) ] = $item;
+				}
+				foreach ( $value as $item ) {
+					$slug             = (string) ( $item['slug'] ?? '' );
+					$by_slug[ $slug ] = array_merge( $by_slug[ $slug ] ?? array(), $item );
+				}
+				$base[ $key ] = array_values( $by_slug );
+			} elseif ( is_array( $value ) && is_array( $current ) && ! array_is_list( $value ) ) {
+				$base[ $key ] = self::merge_design_data( $current, $value );
+			} else {
+				$base[ $key ] = $value;
+			}
+		}
+		return $base;
+	}
+
+	/**
+	 * Im Site Editor angepasste Template Parts der Bereiche Kopf und Fuß.
+	 *
+	 * @return array<int,array{slug: string, title: string, area: string, content: string, id: int}>
+	 */
+	public static function custom_parts(): array {
+		$parts = array();
+		foreach ( get_block_templates( array(), 'wp_template_part' ) as $part ) {
+			if ( 'custom' !== $part->source || ! in_array( $part->area, array( 'header', 'footer' ), true ) || empty( $part->wp_id ) ) {
+				continue;
+			}
+			$parts[] = array(
+				'slug'    => (string) $part->slug,
+				'title'   => (string) $part->title,
+				'area'    => (string) $part->area,
+				'content' => (string) $part->content,
+				'id'      => (int) $part->wp_id,
+			);
+		}
+		return $parts;
+	}
+
+	/**
+	 * Template Parts eines Snapshots einspielen; ohne Snapshot gelten die Theme-Dateien.
+	 * Bisherige Anpassungen wandern in den Papierkorb (sie sind im Snapshot des alten Designs gesichert).
+	 *
+	 * @param array<int,array<string,mixed>> $parts Template Parts.
+	 */
+	private static function restore_parts( array $parts ): void {
+		foreach ( self::custom_parts() as $part ) {
+			if ( EMPTY_TRASH_DAYS ) {
+				wp_trash_post( $part['id'] );
+			} else {
+				wp_delete_post( $part['id'], true );
+			}
+		}
+		foreach ( $parts as $part ) {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'wp_template_part',
+					'post_status'  => 'publish',
+					'post_name'    => sanitize_title( (string) ( $part['slug'] ?? '' ) ),
+					'post_title'   => (string) ( $part['title'] ?? '' ),
+					'post_content' => wp_slash( (string) ( $part['content'] ?? '' ) ),
+				),
+				true
+			);
+			if ( is_wp_error( $id ) || ! $id ) {
+				continue;
+			}
+			wp_set_post_terms( $id, array( get_stylesheet() ), 'wp_theme' );
+			wp_set_post_terms( $id, array( (string) ( $part['area'] ?? 'uncategorized' ) ), 'wp_template_part_area' );
+		}
+	}
+
+	/**
+	 * Veröffentlichte Werte des Bereichs `layout`.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function layout_values(): array {
+		try {
+			return Kernel::instance()->store->published( Layout::SECTION );
+		} catch ( \LogicException $e ) {
+			return array();
+		}
+	}
+
+	/**
+	 * Werte des Bereichs `layout` setzen (wie gespeichert; leer = Standard des Designs).
+	 *
+	 * @param array<string,mixed> $values Werte.
+	 */
+	private static function write_layout( array $values ): void {
+		try {
+			$store = Kernel::instance()->store;
+		} catch ( \LogicException $e ) {
+			return;
+		}
+		$defaults = Kernel::instance()->registry->defaults( Layout::SECTION );
+		$values   = array_merge( $defaults, array_intersect_key( $values, $defaults ) );
+		$etag     = $store->save_draft( Layout::SECTION, $values, $store->etag( Layout::SECTION ) );
+		$store->publish( Layout::SECTION, $etag );
+	}
+
+	/**
+	 * Vorschau-Anfragen: Theme-JSON-Caches nicht dauerhaft teilen (sonst könnte ein
+	 * persistenter Objekt-Cache die Vorschau ausliefern oder die Vorschau den
+	 * veröffentlichten Stand zeigen) und bereits berechnete Daten verwerfen.
+	 */
+	public static function prepare_preview(): void {
+		if ( null === self::requested_preview() ) {
+			return;
+		}
+		wp_cache_add_non_persistent_groups( array( 'theme_json' ) );
+		wp_clean_theme_json_cache();
 	}
 
 	/**
@@ -146,19 +332,37 @@ final class DesignManager {
 		$previous                        = $state['active'];
 		$state['snapshots'][ $previous ] = array(
 			'data'     => self::current_user_data(),
+			'layout'   => self::layout_values(),
+			'parts'    => array_map( static fn( array $part ): array => array_diff_key( $part, array( 'id' => true ) ), self::custom_parts() ),
 			'saved_at' => current_time( 'mysql', true ),
 			'saved_by' => get_current_user_id(),
 		);
+		$snapshot                        = $state['snapshots'][ $slug ] ?? array();
 		$target                          = isset( $state['snapshots'][ $slug ]['data'] ) && is_array( $state['snapshots'][ $slug ]['data'] )
 			? $state['snapshots'][ $slug ]['data']
-			: self::factory_data( $slug );
+			: self::empty_user_data();
 		$result                          = self::write_user_data( (array) $target );
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
+		$layout = self::layout_values();
+		self::write_layout(
+			array_merge(
+				// Zielunabhängige Inhalte (Button im Kopfbereich) bleiben erhalten.
+				array_intersect_key( $layout, array_flip( array( 'header_button_label', 'header_button_url' ) ) ),
+				array(
+					'header_variant' => '',
+					'footer_variant' => '',
+					'design_options' => array(),
+				),
+				is_array( $snapshot['layout'] ?? null ) ? array_diff_key( $snapshot['layout'], array_flip( array( 'header_button_label', 'header_button_url' ) ) ) : array()
+			)
+		);
+		self::restore_parts( is_array( $snapshot['parts'] ?? null ) ? $snapshot['parts'] : array() );
 		$state['active'] = $slug;
 		$state['draft']  = array();
 		update_option( self::OPTION, $state, false );
+		wp_clean_theme_json_cache();
 
 		/**
 		 * Das Design wurde gewechselt.
@@ -171,23 +375,24 @@ final class DesignManager {
 	}
 
 	/**
-	 * Gestaltung eines Designs auf Werkseinstellung zurücksetzen (Inhalte bleiben unberührt).
+	 * Gestaltung eines Designs auf Werkseinstellung zurücksetzen: Global-Styles-Anpassungen und
+	 * angepasste Kopf-/Fußbereiche. Inhalte und die Auswahl unter „Kopf- und Fußbereich“ bleiben.
 	 *
 	 * @param string $slug Design.
 	 * @return true|WP_Error
 	 */
 	public static function reset( string $slug ) {
-		$factory = self::factory_data( $slug );
-		if ( null === $factory ) {
+		if ( null === self::factory_data( $slug ) ) {
 			return new WP_Error( 'vereinswerk_unknown_design', __( 'This design does not exist.', 'vereinswerk' ), array( 'status' => 404 ) );
 		}
 		$state = self::state();
 		unset( $state['snapshots'][ $slug ] );
 		if ( $state['active'] === $slug ) {
-			$result = self::write_user_data( $factory );
+			$result = self::write_user_data( self::empty_user_data() );
 			if ( is_wp_error( $result ) ) {
 				return $result;
 			}
+			self::restore_parts( array() );
 			$state['draft'] = array();
 		}
 		update_option( self::OPTION, $state, false );
@@ -292,7 +497,7 @@ final class DesignManager {
 		} elseif ( isset( $state['snapshots'][ $slug ]['data'] ) ) {
 			$data = (array) $state['snapshots'][ $slug ]['data'];
 		} else {
-			$data = (array) self::factory_data( $slug );
+			$data = self::empty_user_data();
 		}
 		if ( $slug === $state['active'] && ! empty( $_GET[ self::PREVIEW_DRAFT ] ) && ! empty( $state['draft']['changes'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce in requested_preview() geprüft.
 			foreach ( (array) $state['draft']['changes'] as $path => $value ) {
@@ -327,7 +532,8 @@ final class DesignManager {
 		if ( empty( $_GET[ self::PREVIEW_PARAM ] ) || empty( $_GET['_wpnonce'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Prüfung folgt.
 			return null;
 		}
-		if ( ! is_user_logged_in() || ! current_user_can( 'edit_theme_options' ) ) {
+		// Vor `init` steht der angemeldete Nutzer noch nicht verlässlich fest.
+		if ( ! did_action( 'init' ) || ! is_user_logged_in() || ! current_user_can( 'edit_theme_options' ) ) {
 			return null;
 		}
 		if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_GET['_wpnonce'] ) ), self::NONCE_ACTION ) ) {
@@ -373,7 +579,7 @@ final class DesignManager {
 	 * @return string[]
 	 */
 	public static function body_class( array $classes ): array {
-		$classes[] = 'vw-design-' . sanitize_html_class( self::requested_preview() ?? self::active() );
+		$classes[] = 'vw-design-' . sanitize_html_class( self::effective() );
 		return $classes;
 	}
 
@@ -475,7 +681,7 @@ final class DesignManager {
 		if ( is_wp_error( $result ) ) {
 			return $result;
 		}
-		WP_Theme_JSON_Resolver::clean_cached_data();
+		wp_clean_theme_json_cache();
 		return true;
 	}
 }

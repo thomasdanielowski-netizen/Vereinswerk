@@ -8,8 +8,10 @@
 namespace Vereinswerk\Theme;
 
 use Vereinswerk\Theme\Admin\AdminShell;
+use Vereinswerk\Theme\Design\BlockStyles;
 use Vereinswerk\Theme\Design\DesignManager;
 use Vereinswerk\Theme\Design\DesignRestController;
+use Vereinswerk\Theme\Design\Layout;
 use Vereinswerk\Theme\Editor\EditorAssets;
 
 defined( 'ABSPATH' ) || exit;
@@ -27,6 +29,8 @@ final class Theme {
 		Setup::register();
 		Assets::register();
 		DesignManager::register();
+		BlockStyles::register();
+		Layout::register();
 		( new DesignRestController() )->register();
 		EditorAssets::register();
 		AdminShell::register();

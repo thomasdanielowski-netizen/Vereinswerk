@@ -1,0 +1,114 @@
+/*
+ * Design „Tradition – Wir mittendrin“ (docs/designs/tradition.md, ADR-025).
+ * Wiedererkennung der bisherigen Website mit den Abweichungen A1–A16.
+ */
+
+/*
+ * Kopfbereich „klassisch“: großes Logo oben, kompakt und weiß beim Scrollen
+ * (§5).
+ */
+.vw-header--klassisch .wp-block-site-logo img {
+	height: auto;
+	transition: width var(--wp--custom--animation--duration) ease;
+	width: clamp(70px, 9vw, 140px) !important;
+}
+
+.vw-header--klassisch.vw-is-scrolled {
+	padding-block: 0;
+}
+
+.vw-header--klassisch.vw-is-scrolled .wp-block-site-logo img {
+	width: 70px !important;
+}
+
+.vw-header--klassisch .wp-block-navigation-item__content:hover {
+	color: var(--wp--preset--color--accent-strong);
+}
+
+/* Aktueller Menüpunkt: orange (Textvariante, A4) und unterstrichen. */
+.vw-header--klassisch .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--wp--preset--color--accent-strong);
+}
+
+/* Spenden-Button im Kopfbereich: Kontur-Pille, beim Überfahren gefüllt (§5). */
+.vw-header-button .is-style-outline .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--primary-strong);
+	border-color: var(--wp--preset--color--primary-strong);
+	box-shadow: 0 0 0 4px var(--wp--preset--color--accent);
+	color: #fff;
+}
+
+/* Banner (§6): größere Mindesthöhe auf großen Bildschirmen. */
+@media (min-width: 1200px) {
+
+	.wp-block-cover.vw-hero {
+		min-height: 830px !important;
+	}
+}
+
+/* Überschriften in Abschnitten: großzügiger Abstand wie im Original (1,5em). */
+:is(h1, h2, h3) + p {
+	margin-block-start: 1.5em;
+}
+
+/* Zitat: groß und kursiv, ohne Linie (§7). */
+.wp-block-quote {
+	padding-inline-start: 0;
+}
+
+.wp-block-quote {
+	border-inline-start: 0;
+}
+
+/* Hinweisboxen: graue Fläche mit 6-px-Leiste (§7). */
+[class*="is-style-hinweis"] {
+	border-radius: var(--wp--custom--radius--small);
+}
+
+/*
+ * Fußbereich „klassisch“ (§8): Welle in Pfirsich, drei Spalten, Menü mit
+ * weißen Punkten.
+ */
+.vw-footer--klassisch {
+	font-size: var(--wp--preset--font-size--medium);
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation__container {
+	display: block;
+	list-style: disc;
+	padding-inline-start: 1.2em;
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation-item {
+	display: list-item;
+}
+
+.vw-footer--klassisch .vw-footer-legal {
+	border-top-color: rgb(255 255 255 / 0.4);
+	font-size: 1rem;
+}
+
+.vw-footer--klassisch .vw-footer-logo img {
+	background: #fff;
+	border-radius: 50%;
+	padding: 6px;
+}
+
+.vw-footer-wrap {
+	margin-block-start: 0;
+}
+
+.vw-footer-wrap > .vw-footer-wave {
+	color: var(--wp--preset--color--accent);
+	height: var(--wp--custom--wave--height);
+}
+
+/* Kleine Bildschirme: kleinere Radien (§10). */
+@media (max-width: 450px) {
+
+	:root {
+		--wp--custom--image--radius: 20px;
+		--wp--custom--card--radius: 20px;
+	}
+}

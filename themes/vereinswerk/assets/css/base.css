@@ -1,23 +1,153 @@
 /*
- * Vereinswerk – Basis-Styles (Phase 2, bewusst minimal).
- * Die Designsysteme folgen in Phase 3. Farben, Schriften und
- * Abstände kommen ausschließlich aus theme.json (Design-Tokens).
+ * Vereinswerk – Basis-Styles für alle Designs (ADR-025).
+ * Werte kommen ausschließlich aus Design-Tokens (theme.json, settings.custom).
+ * Block-spezifisches CSS liegt in assets/css/blocks/, Design-Eigenheiten in
+ * designs/<slug>/design.css.
  */
 
 html {
-	scroll-padding-top: 5rem;
+	scroll-padding-top: calc(var(--wp--custom--header--height-compact, 4rem) + 1rem);
 }
 
-:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-	outline: var(--wp--custom--focus--width, 3px) solid var(--wp--preset--color--focus, currentColor);
-	outline-offset: var(--wp--custom--focus--offset, 2px);
+/* Fokus: gut sichtbar für alle Bedienelemente (WCAG 2.4.7, 2.4.11, 1.4.11). */
+:where(a, button, input, select, textarea, summary, [tabindex], .wp-element-button):focus-visible {
+	box-shadow: 0 0 0 calc(var(--wp--custom--focus--offset) + var(--wp--custom--focus--width) + 3px) var(--wp--custom--focus--halo);
+	outline: var(--wp--custom--focus--width) solid var(--vw-focus, var(--wp--preset--color--focus));
+	outline-offset: var(--wp--custom--focus--offset);
 }
 
-.vw-site-header,
+/*
+ * Farben je Fläche (Abschnitte, Banner, Kopf- und Fußbereich),
+ * kontrastgeprüft über tools/check-contrast.mjs:
+ * Fokus, Kontur- und Text-Buttons. Verschachtelte Block-Variationen in
+ * Section Styles wertet
+ * WordPress nicht aus, daher steuern CSS-Variablen die Buttons innerhalb
+ * einer Fläche.
+ */
+.is-style-abschnitt-hell {
+	--vw-focus: var(--wp--custom--scheme--light--focus);
+	--vw-link-color: var(--wp--custom--scheme--light--link);
+}
+
+.is-style-abschnitt-alternativ {
+	--vw-focus: var(--wp--custom--scheme--alt--focus);
+	--vw-link-color: var(--wp--custom--scheme--alt--link);
+}
+
+.is-style-abschnitt-dunkel {
+	--vw-focus: var(--wp--custom--scheme--dark--focus);
+	--vw-link-color: var(--wp--custom--scheme--dark--link);
+	--vw-outline-color: var(--wp--custom--scheme--dark--link);
+	--vw-outline-border: var(--wp--custom--scheme--dark--link);
+}
+
+.is-style-abschnitt-akzent {
+	--vw-focus: var(--wp--custom--scheme--accent--focus);
+	--vw-link-color: var(--wp--custom--scheme--accent--link);
+	--vw-outline-color: var(--wp--custom--scheme--accent--link);
+	--vw-outline-border: var(--wp--custom--scheme--accent--link);
+}
+
+.wp-block-cover.vw-hero {
+	--vw-link-color: var(--wp--custom--on-image--text);
+	--vw-outline-color: var(--wp--custom--on-image--text);
+	--vw-outline-border: var(--wp--custom--on-image--text);
+}
+
+.vw-site-header {
+	--vw-focus: var(--wp--custom--header--focus);
+}
+
 .vw-site-footer {
-	padding-block: var(--wp--preset--spacing--40);
+	--vw-focus: var(--wp--custom--footer--focus);
 }
 
+/* Überspringen-Link des Cores sichtbar gestalten. */
+.skip-link.screen-reader-text:focus {
+	background: var(--wp--preset--color--base);
+	color: var(--wp--preset--color--text);
+}
+
+/*
+ * Formularelemente (Rahmen ≥ 3 : 1 über das Token --wp--custom--form--border-
+ * color).
+ */
+:where(input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="range"]), select, textarea) {
+	background-color: var(--wp--custom--form--background);
+	border: var(--wp--custom--form--border-width) solid var(--wp--custom--form--border-color);
+	border-radius: var(--wp--custom--form--radius);
+	color: var(--wp--preset--color--text);
+	font: inherit;
+	max-width: 100%;
+	min-height: 2.75rem;
+	padding: 0.5em 0.75em;
+}
+
+:where(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--wp--preset--color--primary);
+	height: 1.25em;
+	width: 1.25em;
+}
+
+/* Hervorhebungen ohne Browserstandard-Gelb. */
+mark:not(.has-inline-color) {
+	background: none;
+	color: inherit;
+	font-weight: var(--wp--custom--font-weight--strong);
+}
+
+/* Lesebreite für lange Texte (Rechtstexte, Beiträge). */
+.vw-reading-width,
+.vw-reading-width > .is-layout-constrained > :where(:not(.alignleft, .alignright, .alignfull)) {
+	max-width: var(--wp--custom--layout--reading);
+}
+
+/* Mindestgröße für Bedienelemente (WCAG 2.5.8, Ziel 44 px). */
+:where(.wp-element-button, .wp-block-navigation-item__content, .wp-block-navigation__responsive-container-open, .wp-block-navigation__responsive-container-close) {
+	min-height: 2.75rem;
+}
+
+.wp-block-navigation__responsive-container-open,
+.wp-block-navigation__responsive-container-close {
+	align-items: center;
+	display: inline-flex;
+	justify-content: center;
+	min-width: 2.75rem;
+}
+
+/* Kopf- und Fußbereich (Varianten in patterns/header-*.php, footer-*.php). */
+.vw-site-header {
+	padding-block: var(--wp--preset--spacing--30);
+	position: relative;
+	z-index: 20;
+}
+
+.vw-site-header.vw-is-sticky {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+}
+
+.vw-site-header.vw-is-scrolled {
+	box-shadow: var(--wp--custom--header--shadow);
+}
+
+.vw-site-footer {
+	padding-block: var(--wp--preset--spacing--60);
+}
+
+.vw-site-footer a:where(:not(.wp-element-button)) {
+	color: inherit;
+}
+
+/*
+ * Leere Vereinsdaten werden serverseitig ausgeblendet; leere Absätze nie
+ * anzeigen.
+ */
+.vw-site-footer p:empty {
+	display: none;
+}
+
+/* Bewegung nur, wenn gewünscht (WCAG 2.3.3). */
 @media (prefers-reduced-motion: reduce) {
 
 	*,
@@ -28,4 +158,212 @@ html {
 		scroll-behavior: auto !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+/* ---------------------------------------------------------------------------
+ * Kopfbereich: fixiert und transparent über dem Banner (Varianten
+ * „transparent“, „klassisch“).
+ * Die Fixierung sitzt am <header>-Template-Part, weil `position: sticky` sonst
+ * nur innerhalb des Kopfbereichs selbst wirken würde.
+ * ------------------------------------------------------------------------- */
+.vw-site-header .vw-brand {
+	gap: var(--wp--preset--spacing--30);
+}
+
+.vw-site-header .wp-block-site-title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.vw-header-actions {
+	gap: var(--wp--preset--spacing--40);
+}
+
+header.wp-block-template-part:has(.vw-is-sticky) {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 30;
+}
+
+header.wp-block-template-part .vw-site-header {
+	transition: background-color var(--wp--custom--animation--duration) ease, box-shadow var(--wp--custom--animation--duration) ease, padding var(--wp--custom--animation--duration) ease;
+}
+
+/* Transparent über dem Banner nur ab Tablet-Breite; darunter deckend. */
+@media (min-width: 782px) {
+
+	.vw-has-hero header.wp-block-template-part:has(.vw-header--transparent, .vw-header--klassisch) {
+		margin-bottom: calc(-1 * var(--wp--custom--header--height));
+	}
+
+	.vw-has-hero .vw-site-header:is(.vw-header--transparent, .vw-header--klassisch):not(.vw-is-scrolled) {
+		background-color: transparent !important;
+		box-shadow: none;
+	}
+
+	.vw-has-hero .vw-site-header:is(.vw-header--transparent, .vw-header--klassisch) {
+		min-height: var(--wp--custom--header--height);
+	}
+
+	.vw-has-hero:has(.vw-header--transparent, .vw-header--klassisch) .vw-hero {
+		padding-top: calc(var(--wp--custom--header--height) + var(--wp--preset--spacing--40));
+	}
+}
+
+/* Kopfzeile bricht nicht um; der Titel darf zweizeilig werden. */
+.vw-site-header .alignwide.is-layout-flex:has(> .vw-brand) {
+	flex-wrap: nowrap;
+}
+
+.vw-site-header .vw-brand {
+	min-width: 0;
+}
+
+.vw-site-header .vw-brand .wp-block-site-title {
+	font-size: clamp(1rem, 0.85rem + 0.8vw, var(--wp--preset--font-size--large));
+	line-height: 1.2;
+}
+
+@media (max-width: 599px) {
+
+	/* Kleine Bildschirme: Menü statt zusätzlichem Button. */
+	.vw-site-header .vw-header-button {
+		display: none;
+	}
+}
+
+/* Zweizeiliger Kopfbereich: Infoleiste + Hauptzeile. */
+.vw-site-header.vw-header--zweizeilig {
+	padding-block: 0;
+}
+
+.vw-header-topbar {
+	padding-block: var(--wp--preset--spacing--20);
+}
+
+.vw-header-topbar .vw-topbar-contact {
+	gap: var(--wp--preset--spacing--40);
+}
+
+.vw-header-topbar p {
+	margin: 0;
+}
+
+.vw-header-main {
+	padding-block: var(--wp--preset--spacing--30);
+}
+
+.vw-site-header.vw-header--kompakt {
+	padding-block: var(--wp--preset--spacing--20);
+}
+
+/* ---------------------------------------------------------------------------
+ * Banner (Cover mit Klasse vw-hero): Schleier und Textfarbe aus Design-Tokens.
+ * ------------------------------------------------------------------------- */
+.wp-block-cover.vw-hero {
+	color: var(--wp--custom--on-image--text);
+}
+
+.wp-block-cover.vw-hero.vw-hero > .wp-block-cover__background.has-background-dim {
+	background-color: var(--wp--custom--on-image--scrim);
+	opacity: 1;
+}
+
+.wp-block-cover.vw-hero :is(h1, h2, h3, p) {
+	color: inherit;
+}
+
+.wp-block-cover.vw-hero .is-style-markenwort :is(strong, b, mark) {
+	color: var(--wp--custom--on-image--brandword);
+}
+
+.vw-main--front > .wp-block-post-content > :first-child.vw-hero {
+	margin-block-start: 0;
+}
+
+.vw-has-hero .wp-site-blocks > main,
+.vw-has-hero .vw-main--front {
+	margin-block-start: 0;
+}
+
+/* Abschnitte schließen ohne Lücke aneinander an. */
+.wp-block-post-content > .alignfull[class*="is-style-abschnitt"] + .alignfull,
+.wp-block-post-content > .alignfull + .alignfull[class*="is-style-abschnitt"] {
+	margin-block-start: 0;
+}
+
+/* ---------------------------------------------------------------------------
+ * Beitragskarten, Kennzahlen, Seitenkopf.
+ * ------------------------------------------------------------------------- */
+.vw-post-card {
+	overflow: hidden;
+}
+
+.vw-post-card .wp-block-post-featured-image {
+	margin: 0;
+}
+
+.vw-post-card .wp-block-post-featured-image img {
+	border-radius: 0;
+}
+
+.vw-post-card .wp-block-post-title a {
+	text-decoration: none;
+}
+
+.vw-post-card .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+.vw-stat-number {
+	line-height: var(--wp--custom--line-height--tight);
+	margin-block-end: 0;
+}
+
+.vw-stat-number + p {
+	margin-block-start: var(--wp--preset--spacing--20);
+}
+
+.vw-page-header {
+	margin-block-end: var(--wp--preset--spacing--50);
+}
+
+/* Fußbereich. */
+.vw-site-footer .vw-footer-heading {
+	color: inherit;
+	font-size: var(--wp--preset--font-size--medium);
+	margin-block-end: var(--wp--preset--spacing--20);
+}
+
+.vw-site-footer p {
+	margin-block: 0 var(--wp--preset--spacing--20);
+}
+
+.vw-site-footer .vw-footer-nav .wp-block-navigation__container {
+	gap: var(--wp--preset--spacing--20) var(--wp--preset--spacing--40);
+}
+
+/* Aktueller Menüpunkt: nicht nur über Farbe erkennbar (WCAG 1.4.1). */
+.vw-main-nav .wp-block-navigation-item__content[aria-current="page"] {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.35em;
+}
+
+.vw-footer-legal {
+	border-top: 1px solid currentcolor;
+	margin-block-start: var(--wp--preset--spacing--50);
+	padding-block-start: var(--wp--preset--spacing--30);
+}
+
+.vw-footer-legal p {
+	margin: 0;
+}
+
+.vw-footer-wrap > .vw-footer-wave {
+	margin-block: 0 -1px;
+}
+
+.vw-footer-wrap {
+	margin-block-start: var(--wp--preset--spacing--60);
 }

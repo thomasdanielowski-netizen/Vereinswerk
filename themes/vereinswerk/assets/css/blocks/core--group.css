@@ -1,0 +1,33 @@
+/* Welle am unteren Rand (dekorativ, ohne Inhalt für Screenreader). */
+.wp-block-group.is-style-welle-unten {
+	padding-bottom: calc(var(--wp--custom--wave--height) + var(--wp--preset--spacing--40));
+	position: relative;
+}
+
+.wp-block-group.is-style-welle-unten::after {
+	background-color: var(--wp--custom--wave--color);
+	bottom: -1px;
+	content: "";
+	height: var(--wp--custom--wave--height);
+	inset-inline: 0;
+	-webkit-mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	pointer-events: none;
+	position: absolute;
+}
+
+/*
+ * Gleich hohe Karten in Spalten und Rastern; Buttons stehen am Kartenfuß (Plan
+ * §12).
+ */
+:is(.wp-block-column, .is-layout-grid > *, .wp-block-post) > .wp-block-group[class*="is-style-karte"]:only-child,
+.is-layout-grid > .wp-block-group[class*="is-style-karte"] {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+.wp-block-group[class*="is-style-karte"] > .wp-block-buttons:last-child {
+	margin-top: auto;
+	padding-top: var(--wp--preset--spacing--30);
+}

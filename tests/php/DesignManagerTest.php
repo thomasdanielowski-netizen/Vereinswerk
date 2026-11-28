@@ -58,8 +58,8 @@ class DesignManagerTest extends WP_UnitTestCase {
 		$this->assertTrue( DesignManager::switch_to( 'klarheit' ) );
 		$this->assertSame( 'klarheit', DesignManager::active() );
 		$klarheit = DesignManager::current_user_data();
-		$this->assertSame( '4px', $klarheit['styles']['elements']['button']['border']['radius'] );
-		$this->assertArrayNotHasKey( 'text', $klarheit['styles']['color'] ?? array(), 'Anpassungen eines Designs gelten nicht für das andere.' );
+		$this->assertSame( DesignManager::empty_user_data(), $klarheit, 'Ein Design ohne Snapshot startet ohne Anpassungen (Werkseinstellung).' );
+		$this->assertSame( $this->factory_value( 'klarheit', 'settings.custom.button.radius' ), wp_get_global_settings( array( 'custom', 'button', 'radius' ) ), 'Die Werkswerte des Zieldesigns gelten.' );
 
 		$this->customize( 'styles.color.background', '#fafafa' );
 		$this->assertTrue( DesignManager::switch_to( 'gemeinschaft' ) );
@@ -70,6 +70,51 @@ class DesignManagerTest extends WP_UnitTestCase {
 
 		$this->assertSame( '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->', get_post( $page )->post_content, 'Inhalte bleiben unverändert.' );
 		$this->assertGreaterThanOrEqual( 3, count( wp_get_post_revisions( WP_Theme_JSON_Resolver::get_user_global_styles_post_id() ) ), 'Jeder Wechsel ist als Revision wiederherstellbar.' );
+	}
+
+	/**
+	 * Wert aus der Werkseinstellung eines Designs.
+	 *
+	 * @param string $slug Design.
+	 * @param string $path Pfad mit Punkten.
+	 * @return mixed
+	 */
+	private function factory_value( string $slug, string $path ) {
+		$value = DesignManager::factory_data( $slug );
+		foreach ( explode( '.', $path ) as $key ) {
+			$value = $value[ $key ] ?? null;
+		}
+		return $value;
+	}
+
+	/**
+	 * Palette einer Herkunft als slug => Farbe.
+	 *
+	 * @param string $origin theme|custom.
+	 * @return array<string,string>
+	 */
+	private function palette( string $origin ): array {
+		$settings = wp_get_global_settings();
+		return array_map( 'strtoupper', wp_list_pluck( $settings['color']['palette'][ $origin ] ?? array(), 'color', 'slug' ) );
+	}
+
+	public function test_design_values_come_from_the_theme_layer_not_from_user_data(): void {
+		foreach ( array_keys( DesignManager::designs() ) as $slug ) {
+			$this->assertTrue( DesignManager::switch_to( $slug ) );
+			$expected = array_map( 'strtoupper', wp_list_pluck( $this->factory_value( $slug, 'settings.color.palette' ), 'color', 'slug' ) );
+			$this->assertSame( $expected, $this->palette( 'theme' ), "Palette von {$slug} gilt als Theme-Palette (Theme-Updates erreichen aktive Designs)." );
+			$this->assertSame( array(), $this->palette( 'custom' ), 'Keine doppelten Paletten als eigene Farben.' );
+			$this->assertSame( DesignManager::empty_user_data(), DesignManager::current_user_data() );
+		}
+	}
+
+	public function test_prepare_preview_switches_effective_design_only_for_the_request(): void {
+		$this->assertGreaterThan( 0, did_action( 'init' ), 'Test setzt init voraus.' );
+		$_GET[ DesignManager::PREVIEW_PARAM ] = 'klarheit';
+		$_GET['_wpnonce']                     = wp_create_nonce( DesignManager::NONCE_ACTION );
+		DesignManager::prepare_preview();
+		$this->assertSame( 'klarheit', DesignManager::effective() );
+		$this->assertSame( 'gemeinschaft', DesignManager::active() );
 	}
 
 	public function test_unknown_design_is_rejected(): void {
@@ -120,8 +165,8 @@ class DesignManagerTest extends WP_UnitTestCase {
 		$before_posts   = $wpdb->get_var( "SELECT MD5(GROUP_CONCAT(ID || post_content || post_modified)) FROM {$wpdb->posts}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$before_options = $wpdb->get_var( "SELECT COUNT(*) || MAX(option_id) FROM {$wpdb->options}" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		wp_clean_theme_json_cache();
-		$settings = wp_get_global_settings();
-		$this->assertSame( '#0B4F8A', strtoupper( wp_list_pluck( $settings['color']['palette']['custom'] ?? array(), 'color', 'slug' )['primary'] ?? '' ), 'Die Vorschau zeigt das Zieldesign.' );
+		$this->assertSame( strtoupper( wp_list_pluck( $this->factory_value( 'klarheit', 'settings.color.palette' ), 'color', 'slug' )['primary'] ), $this->palette( 'theme' )['primary'] ?? '', 'Die Vorschau zeigt das Zieldesign.' );
+		$this->assertNotSame( '#333333', wp_get_global_styles( array( 'color', 'text' ) ), 'Anpassungen des aktiven Designs gelten nicht in der Vorschau eines anderen Designs.' );
 		$this->assertSame( $before_posts, $wpdb->get_var( "SELECT MD5(GROUP_CONCAT(ID || post_content || post_modified)) FROM {$wpdb->posts}" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$this->assertSame( $before_options, $wpdb->get_var( "SELECT COUNT(*) || MAX(option_id) FROM {$wpdb->options}" ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
 		$this->assertSame( 'gemeinschaft', DesignManager::active(), 'Die veröffentlichte Seite bleibt unverändert.' );

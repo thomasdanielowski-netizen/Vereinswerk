@@ -1,0 +1,12 @@
+/* Liste „Punkte Marke“: Aufzählungspunkte in der Markenfarbe (dekorativ). */
+.wp-block-list.is-style-punkte-marke {
+	padding-inline-start: var(--wp--custom--list--indent);
+}
+
+.wp-block-list.is-style-punkte-marke > li::marker {
+	color: var(--wp--custom--list--marker);
+}
+
+.wp-block-list.is-style-punkte-marke ul > li::marker {
+	color: var(--wp--custom--decor--soft);
+}

@@ -1,0 +1,63 @@
+/*
+ * Design „Lebensfreude“: emotional, bildstark, kontrastreich (ADR-025).
+ */
+
+/* Banner: großzügig, Überschrift ausdrucksstark. */
+.wp-block-cover.vw-hero {
+	min-height: max(70vh, 560px) !important;
+}
+
+.wp-block-cover.vw-hero h1 {
+	letter-spacing: -0.02em;
+	line-height: 1.05;
+}
+
+/* Bildkarten: Bild randlos oben, leichter Zoom beim Überfahren. */
+.wp-block-group.is-style-karte {
+	overflow: hidden;
+}
+
+.wp-block-group.is-style-karte > .wp-block-image:first-child {
+	margin: calc(-1 * var(--wp--custom--card--padding)) calc(-1 * var(--wp--custom--card--padding)) var(--wp--preset--spacing--40);
+	max-width: none;
+	overflow: hidden;
+}
+
+.wp-block-group.is-style-karte > .wp-block-image:first-child img {
+	border-radius: 0;
+	width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) and (min-width: 782px) {
+
+	.wp-block-group.is-style-karte > .wp-block-image:first-child img {
+		transition: transform var(--wp--custom--animation--duration) ease;
+	}
+
+	.wp-block-group.is-style-karte:hover > .wp-block-image:first-child img {
+		transform: scale(1.05);
+	}
+}
+
+/* Kennzahlen in der Überschriftenschrift. */
+.vw-stat-number {
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+}
+
+/*
+ * Kopfbereich auf dunklem Grund: Links hell, aktueller Punkt in Koralle
+ * (hell).
+ */
+.vw-site-header .wp-block-navigation-item__content[aria-current="page"] {
+	color: #f7a79d;
+}
+
+.vw-site-header.vw-is-scrolled {
+	background-color: var(--wp--preset--color--header-bg) !important;
+}
+
+/* Fußbereich: Titel in der Überschriftenschrift, groß. */
+.vw-site-footer .wp-block-site-title {
+	font-size: var(--wp--preset--font-size--x-large);
+}

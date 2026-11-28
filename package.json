@@ -14,7 +14,7 @@
 	"scripts": {
 		"build": "npm run build --workspaces --if-present",
 		"start": "npm run start --workspaces --if-present",
-		"lint:js": "wp-scripts lint-js themes/vereinswerk/src tests/e2e tests/js tools",
+		"lint:js": "wp-scripts lint-js themes/vereinswerk/src themes/vereinswerk/assets/js tests/e2e tests/js tools packages/contrast",
 		"lint:css": "wp-scripts lint-style \"themes/vereinswerk/**/*.{css,scss}\" \"!**/build/**\" \"!**/node_modules/**\"",
 		"test:js": "wp-scripts test-unit-js tests/js",
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js",
@@ -27,7 +27,9 @@
 		"check:requirements": "node tools/check-requirements.mjs",
 		"check:backlog": "python3 tools/projekt/check-backlog.py",
 		"check:theme-json": "node tools/check-theme-json.mjs",
-		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:backlog",
+		"check:contrast": "node tools/check-contrast.mjs",
+		"seed:review": "node tools/local-env/seed-review-site.mjs",
+		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:contrast && npm run check:backlog",
 		"zip": "npm run build && node tools/build-zip.mjs",
 		"i18n": "node tools/i18n/build.mjs"
 	},

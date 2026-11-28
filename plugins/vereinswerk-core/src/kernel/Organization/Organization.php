@@ -96,6 +96,7 @@ final class Organization {
 
 		add_filter( 'vereinswerk_settings_sanitize', array( self::class, 'sanitize' ), 10, 2 );
 		add_action( 'init', array( self::class, 'register_binding_source' ) );
+		add_filter( 'render_block', array( self::class, 'hide_empty_bindings' ), 20, 2 );
 	}
 
 	/**
@@ -181,7 +182,22 @@ final class Organization {
 	}
 
 	/**
-	 * Wert für eine Bindung (veröffentlichter Stand, maskiert).
+	 * Abgeleitete Schlüssel zusätzlich zu den gespeicherten Feldern.
+	 *
+	 * - `postal_city`: „PLZ Ort“
+	 * - `address`: „Straße, PLZ Ort“
+	 * - `email_link`: E-Mail als `mailto:`-Link (gegen einfache Adresssammler kodiert)
+	 * - `phone_link`: Telefonnummer als `tel:`-Link
+	 * - `copyright`: „© Jahr Name“ (Jahr zur Laufzeit, auch in gespeicherten Template Parts aktuell)
+	 * - `privacy_link`: Link zur Datenschutzerklärung (WordPress-Einstellung), falls veröffentlicht
+	 * - `iban_line`, `bic_line`: „IBAN DE12 3456 …“ bzw. „BIC …“ mit Bezeichnung
+	 *
+	 * @var string[]
+	 */
+	public const DERIVED_KEYS = array( 'postal_city', 'address', 'email_link', 'phone_link', 'copyright', 'privacy_link', 'iban_line', 'bic_line' );
+
+	/**
+	 * Wert für eine Bindung (veröffentlichter Stand, maskiert). Leere Werte ergeben null.
 	 *
 	 * @param array<string,mixed> $source_args Argumente.
 	 */
@@ -190,7 +206,56 @@ final class Organization {
 		if ( '' === $key || null === self::$store ) {
 			return null;
 		}
-		$value = self::$store->get( self::SECTION, $key );
-		return is_string( $value ) && '' !== $value ? esc_html( $value ) : null;
+		$get  = function ( string $field ): string {
+			$value = null === self::$store ? '' : self::$store->get( self::SECTION, $field );
+			return is_string( $value ) ? trim( $value ) : '';
+		};
+		$html = static fn( string $value ): ?string => '' === $value ? null : $value;
+		switch ( $key ) {
+			case 'postal_city':
+				return $html( esc_html( trim( $get( 'postal_code' ) . ' ' . $get( 'city' ) ) ) );
+			case 'address':
+				$line = trim( $get( 'postal_code' ) . ' ' . $get( 'city' ) );
+				return $html( esc_html( implode( ', ', array_filter( array( $get( 'street' ), $line ) ) ) ) );
+			case 'email_link':
+				$email = $get( 'email' );
+				return '' === $email || ! is_email( $email ) ? null : sprintf( '<a href="%s">%s</a>', esc_url( 'mailto:' . antispambot( $email, 1 ) ), esc_html( antispambot( $email ) ) );
+			case 'phone_link':
+				$phone = $get( 'phone' );
+				$tel   = (string) preg_replace( '/[^0-9+]/', '', $phone );
+				return '' === $tel ? null : sprintf( '<a href="%s">%s</a>', esc_url( 'tel:' . $tel, array( 'tel' ) ), esc_html( $phone ) );
+			case 'copyright':
+				$name = '' !== $get( 'name' ) ? $get( 'name' ) : (string) get_bloginfo( 'name' );
+				return $html( esc_html( trim( '© ' . wp_date( 'Y' ) . ' ' . $name ) ) );
+			case 'iban_line':
+				$iban = strtoupper( (string) preg_replace( '/\s+/', '', $get( 'iban' ) ) );
+				return '' === $iban ? null : esc_html( 'IBAN ' . trim( chunk_split( $iban, 4, ' ' ) ) );
+			case 'bic_line':
+				return '' === $get( 'bic' ) ? null : esc_html( 'BIC ' . strtoupper( $get( 'bic' ) ) );
+			case 'privacy_link':
+				$url = get_privacy_policy_url();
+				return '' === $url ? null : sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Privacy policy', 'vereinswerk-core' ) );
+		}//end switch
+		$value = $get( $key );
+		return $html( esc_html( $value ) );
+	}
+
+	/**
+	 * Blöcke, deren gebundener Inhalt leer ist, werden nicht ausgegeben (keine leeren
+	 * Absätze im Fußbereich, Phase-2-Befund). Im Editor zeigt der Block weiterhin seinen Platzhalter.
+	 *
+	 * @param string              $content Gerendertes Markup.
+	 * @param array<string,mixed> $block   Geparster Block.
+	 */
+	public static function hide_empty_bindings( string $content, array $block ): string {
+		$bindings = $block['attrs']['metadata']['bindings'] ?? null;
+		if ( ! is_array( $bindings ) || ! isset( $bindings['content'] ) || ! is_array( $bindings['content'] ) ) {
+			return $content;
+		}
+		if ( 'vereinswerk/organization' !== ( $bindings['content']['source'] ?? '' ) ) {
+			return $content;
+		}
+		$args = is_array( $bindings['content']['args'] ?? null ) ? $bindings['content']['args'] : array();
+		return null === self::binding_value( $args ) ? '' : $content;
 	}
 }

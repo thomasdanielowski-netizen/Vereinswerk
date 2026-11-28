@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Section: accent",
+	"slug": "abschnitt-akzent",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--scheme--accent--background)",
+			"text": "var(--wp--custom--scheme--accent--text)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--section--padding)",
+				"bottom": "var(--wp--custom--section--padding)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--custom--scheme--accent--heading)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--custom--scheme--accent--link)"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--custom--scheme--accent--button-bg)",
+					"text": "var(--wp--custom--scheme--accent--button-text)"
+				},
+				"border": {
+					"color": "var(--wp--custom--scheme--accent--button-bg)"
+				}
+			}
+		},
+		"blocks": {
+			"core/separator": {
+				"color": {
+					"text": "var(--wp--custom--scheme--accent--border)"
+				}
+			}
+		}
+	}
+}

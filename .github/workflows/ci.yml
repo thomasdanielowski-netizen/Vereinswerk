@@ -28,7 +28,12 @@ jobs:
       - run: node tools/sync-kernel.mjs --check
       - run: node tools/check-requirements.mjs
       - run: node tools/check-theme-json.mjs
-      - run: VEREINSWERK_PHASE=2 python3 tools/projekt/check-backlog.py
+      - name: Kontrastprüfung aller Designs (WCAG 2.2 AA, blockierend)
+        run: node tools/check-contrast.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kontrastbericht, path: test-results/contrast/ }
+      - run: VEREINSWERK_PHASE=3 python3 tools/projekt/check-backlog.py
       - name: Reproduzierbarer ZIP-Build
         run: |
           node tools/build-zip.mjs

@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Section: alternative",
+	"slug": "abschnitt-alternativ",
+	"blockTypes": [
+		"core/group",
+		"core/columns"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--custom--scheme--alt--background)",
+			"text": "var(--wp--custom--scheme--alt--text)"
+		},
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--section--padding)",
+				"bottom": "var(--wp--custom--section--padding)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--custom--scheme--alt--heading)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--custom--scheme--alt--link)"
+				}
+			},
+			"button": {
+				"color": {
+					"background": "var(--wp--custom--scheme--alt--button-bg)",
+					"text": "var(--wp--custom--scheme--alt--button-text)"
+				},
+				"border": {
+					"color": "var(--wp--custom--scheme--alt--button-bg)"
+				}
+			}
+		},
+		"blocks": {
+			"core/separator": {
+				"color": {
+					"text": "var(--wp--custom--scheme--alt--border)"
+				}
+			}
+		}
+	}
+}
