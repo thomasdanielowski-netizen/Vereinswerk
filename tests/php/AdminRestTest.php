@@ -128,8 +128,18 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 
 	public function test_cockpit_counts_lists_and_checks(): void {
 		wp_set_current_user( $this->users['administrator'] );
-		self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Über uns' ) );
-		self::factory()->post->create( array( 'post_title' => 'Sommerfest', 'post_status' => 'draft' ) );
+		self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_title' => 'Über uns',
+			)
+		);
+		self::factory()->post->create(
+			array(
+				'post_title'  => 'Sommerfest',
+				'post_status' => 'draft',
+			)
+		);
 		$attachment = self::factory()->attachment->create( array( 'post_mime_type' => 'image/jpeg' ) );
 
 		$response = $this->request( 'GET', '/cockpit' );
@@ -240,7 +250,12 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 	 */
 	public function test_reset_creates_backup_that_can_be_restored(): void {
 		wp_set_current_user( $this->users['administrator'] );
-		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->' ) );
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->',
+			)
+		);
 		$this->customize( 'styles.color.text', '#123456' );
 
 		$this->assertSame( 200, $this->request( 'POST', '/designs/gemeinschaft/reset' )->get_status() );
@@ -282,7 +297,7 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 
 	public function test_usage_lists_pages_with_individual_card_overrides(): void {
 		wp_set_current_user( $this->users['administrator'] );
-		$page = self::factory()->post->create(
+		$page  = self::factory()->post->create(
 			array(
 				'post_type'    => 'page',
 				'post_title'   => 'Projekte',
