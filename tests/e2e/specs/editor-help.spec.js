@@ -209,10 +209,11 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 		);
 		await expect
 			.poll( () =>
-				page.evaluate( () =>
-					window.wp.data
-						.select( 'core/block-editor' )
-						.getBlockOrder().length
+				page.evaluate(
+					() =>
+						window.wp.data
+							.select( 'core/block-editor' )
+							.getBlockOrder().length
 				)
 			)
 			.toBe( 1 );
