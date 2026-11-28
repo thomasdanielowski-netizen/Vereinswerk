@@ -1,0 +1,22 @@
+{
+  "$comment": "Einzige Quelle für Systemvoraussetzungen (ADR-002, Plan §2). Änderungen nur über ADR; tools/check-requirements.mjs prüft alle Stellen.",
+  "wordpress": {
+    "requires": "7.1",
+    "testedUpTo": "7.1"
+  },
+  "php": {
+    "requires": "8.3",
+    "tested": [ "8.3", "8.4", "8.5" ],
+    "preview": [ "8.6" ]
+  },
+  "database": {
+    "minimum": "wie WordPress-Core (MySQL/MariaDB 5.5.5)",
+    "recommended": "MySQL 8.4 LTS oder neuer bzw. MariaDB 10.11 LTS oder neuer"
+  },
+  "themeJsonVersion": 3,
+  "packages": {
+    "theme": { "slug": "vereinswerk", "version": "0.1.0" },
+    "plugin": { "slug": "vereinswerk-core", "version": "0.1.0" },
+    "kernel": { "version": "0.1.0" }
+  }
+}

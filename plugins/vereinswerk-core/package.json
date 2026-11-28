@@ -1,0 +1,8 @@
+{
+	"name": "@vereinswerk/core",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Vereinswerk Core \u2013 Begleitplugin",
+	"license": "GPL-2.0-or-later",
+	"scripts": {}
+}

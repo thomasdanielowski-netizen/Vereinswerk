@@ -1,0 +1,11 @@
+{
+	"name": "@vereinswerk/theme",
+	"version": "0.1.0",
+	"private": true,
+	"description": "Vereinswerk Block-Theme",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build admin=./src/admin/index.js editor=./src/editor/index.js --output-path=build",
+		"start": "wp-scripts start admin=./src/admin/index.js editor=./src/editor/index.js --output-path=build"
+	}
+}

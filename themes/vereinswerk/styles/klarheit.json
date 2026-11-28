@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Klarheit",
+	"description": "Draft (Phase 2 stub for the design-switch spike). Complete design follows in Phase 3.",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "primary", "name": "Primary", "color": "#0B4F8A" },
+				{ "slug": "accent", "name": "Accent", "color": "#FFBF47" },
+				{ "slug": "base-alt", "name": "Alternative background", "color": "#F5F6F7" }
+			]
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"border": { "radius": "4px" }
+			}
+		}
+	}
+}

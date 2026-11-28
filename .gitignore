@@ -1,0 +1,20 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+vendor/
+build/
+dist/
+*.zip
+# Lokale Test- und Laufzeitumgebung
+.wp-env.override.json
+.local/
+test-results/
+playwright-report/
+.phpunit.result.cache
+.phpunit.cache/
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+# Lokaler Composer-Workaround (Proxy blockiert GitHub-Archive), siehe ADR-024
+composer.local.json
+composer.local.lock

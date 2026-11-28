@@ -1,0 +1,110 @@
+// Editor-Oberfläche der Spikes (Gestaltung folgt nach den UX-Entwürfen, Phase 4a).
+
+.vw-structure {
+	padding: 16px;
+
+	&__intro,
+	&__empty {
+		color: #3c434a;
+		margin-top: 0;
+	}
+
+	&__list {
+		list-style: none;
+		margin: 0 0 16px;
+		padding: 0;
+	}
+
+	&__item {
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		display: grid;
+		gap: 12px;
+		grid-template-columns: 88px 1fr;
+		margin-bottom: 8px;
+		padding: 8px;
+
+		&.is-hidden {
+			background: repeating-linear-gradient(-45deg, #f6f7f7, #f6f7f7 6px, #fff 6px, #fff 12px);
+		}
+	}
+
+	&__preview {
+		background: none;
+		border: 0;
+		cursor: pointer;
+		padding: 0;
+	}
+
+	&__thumb {
+		border: 1px solid #dcdcde;
+		height: 66px;
+		overflow: hidden;
+		pointer-events: none;
+		width: 88px;
+	}
+
+	&__label {
+		display: block;
+	}
+
+	&__badge {
+		background: #1e1e1e;
+		border-radius: 2px;
+		color: #fff;
+		display: inline-block;
+		font-size: 11px;
+		margin: 2px 0;
+		padding: 0 6px;
+	}
+
+	&__summary {
+		color: #50575e;
+		font-size: 12px;
+		margin: 2px 0 4px;
+	}
+
+	&__add {
+		justify-content: center;
+		width: 100%;
+	}
+}
+
+.vw-badge {
+	border-radius: 2px;
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 0 6px;
+
+	&--global {
+		background: #f0f0f1;
+		color: #1e1e1e;
+	}
+
+	&--individual {
+		background: #fcf0e3;
+		color: #6b3a00;
+	}
+}
+
+.vw-inheritance__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 8px;
+		justify-content: space-between;
+		margin-bottom: 8px;
+	}
+}
+
+.is-vw-hidden {
+	opacity: 0.55;
+	outline: 2px dashed #8c8f94;
+	outline-offset: 2px;
+}

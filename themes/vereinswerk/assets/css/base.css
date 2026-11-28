@@ -1,0 +1,29 @@
+/*
+ * Vereinswerk – Basis-Styles (Phase 2, bewusst minimal; Designsysteme folgen in Phase 3).
+ * Farben, Schriften und Abstände kommen ausschließlich aus theme.json (Design-Tokens).
+ */
+
+html {
+	scroll-padding-top: 5rem;
+}
+
+:where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+	outline: var(--wp--custom--focus--width, 3px) solid var(--wp--preset--color--focus, currentColor);
+	outline-offset: var(--wp--custom--focus--offset, 2px);
+}
+
+.vw-site-header,
+.vw-site-footer {
+	padding-block: var(--wp--preset--spacing--40);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		scroll-behavior: auto !important;
+		transition-duration: 0.01ms !important;
+	}
+}

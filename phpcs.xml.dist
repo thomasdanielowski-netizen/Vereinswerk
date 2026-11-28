@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<ruleset name="Vereinswerk">
+	<description>Coding-Standards für Vereinswerk (WordPress Coding Standards + PHP-Kompatibilität).</description>
+
+	<file>themes/vereinswerk</file>
+	<file>plugins/vereinswerk-core</file>
+	<file>packages/kernel-php/src</file>
+	<file>tests/php</file>
+
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<!-- Synchronisierte Kopien des Kerns werden an der Quelle (packages/kernel-php) geprüft. -->
+	<exclude-pattern>themes/vereinswerk/inc/kernel/*</exclude-pattern>
+	<exclude-pattern>plugins/vereinswerk-core/src/kernel/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="8.3-"/>
+	<config name="minimum_wp_version" value="7.1"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress">
+		<!-- PSR-4-Dateinamen (Klassenname.php) statt class-*.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="vereinswerk"/>
+				<element value="vereinswerk-core"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="vereinswerk"/>
+				<element value="Vereinswerk"/>
+				<element value="vw"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Tests dürfen Testklassen ohne Präfix und mit PHPUnit-Konventionen benennen. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment.MissingShort">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+</ruleset>

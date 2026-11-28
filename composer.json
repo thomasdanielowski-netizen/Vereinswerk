@@ -1,0 +1,36 @@
+{
+	"name": "vereinswerk/monorepo",
+	"description": "Vereinswerk \u2013 Entwicklungswerkzeuge (PHP). Theme und Plugin haben keine Composer-Laufzeitabh\u00e4ngigkeiten.",
+	"type": "project",
+	"license": "GPL-2.0-or-later",
+	"require": {
+		"php": ">=8.3"
+	},
+	"require-dev": {
+		"wp-coding-standards/wpcs": "3.4.1",
+		"phpcompatibility/phpcompatibility-wp": "2.1.8",
+		"dealerdirect/phpcodesniffer-composer-installer": "^1.0",
+		"phpstan/phpstan": "2.3.7",
+		"szepeviktor/phpstan-wordpress": "2.0.4",
+		"phpstan/extension-installer": "^1.4",
+		"phpunit/phpunit": "^9.6",
+		"yoast/phpunit-polyfills": "^1.1",
+		"wp-phpunit/wp-phpunit": "7.1.*"
+	},
+	"config": {
+		"allow-plugins": {
+			"dealerdirect/phpcodesniffer-composer-installer": true,
+			"phpstan/extension-installer": true
+		},
+		"sort-packages": true,
+		"platform": {
+			"php": "8.3.0"
+		}
+	},
+	"scripts": {
+		"lint": "phpcs",
+		"lint:fix": "phpcbf",
+		"analyse": "phpstan analyse --memory-limit=1G",
+		"test": "phpunit -c phpunit.xml.dist"
+	}
+}

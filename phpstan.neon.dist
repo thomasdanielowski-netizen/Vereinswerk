@@ -1,0 +1,15 @@
+# Statische Analyse (Level 6). WordPress-Stubs über szepeviktor/phpstan-wordpress.
+parameters:
+	level: 6
+	paths:
+		- packages/kernel-php/src
+		- themes/vereinswerk/functions.php
+		- themes/vereinswerk/inc
+		- plugins/vereinswerk-core/vereinswerk-core.php
+		- plugins/vereinswerk-core/src
+	excludePaths:
+		- themes/vereinswerk/inc/kernel
+		- plugins/vereinswerk-core/src/kernel
+	bootstrapFiles:
+		- tools/phpstan/bootstrap.php
+	treatPhpDocTypesAsCertain: false
