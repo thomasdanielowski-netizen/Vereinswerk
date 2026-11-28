@@ -7,8 +7,7 @@
  * Description: Three tinted boxes with icon beside the text, for practical information.
  * Viewport Width: 1280
  *
- * Boxentyp der Vorlagenbibliothek (Phase 5a, A13). Erzeugt mit dem Generator der Phase 5a;
- * Varianten über die Box-Darstellung (Klassen `wm-box--*`).
+ * Boxentyp der Vorlagenbibliothek (Phase 5a, A13). Erzeugt mit tools/patterns (Phase 5a).
  *
  * @package WirMittendrin
  */

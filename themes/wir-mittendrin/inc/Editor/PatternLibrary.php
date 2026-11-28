@@ -50,14 +50,18 @@ final class PatternLibrary {
 	 */
 	public static function categories(): array {
 		return array(
-			'wir-mittendrin-banner'      => __( 'Banners', 'wir-mittendrin' ),
-			'wir-mittendrin-text-bild'   => __( 'Text and image', 'wir-mittendrin' ),
-			'wir-mittendrin-karten'      => __( 'Cards', 'wir-mittendrin' ),
-			'wir-mittendrin-boxen'       => __( 'Boxes', 'wir-mittendrin' ),
-			'wir-mittendrin-zahlen'      => __( 'Numbers', 'wir-mittendrin' ),
-			'wir-mittendrin-hinweise'    => __( 'Quotes and notices', 'wir-mittendrin' ),
-			'wir-mittendrin-aufrufe'     => __( 'Calls to action', 'wir-mittendrin' ),
-			'wir-mittendrin-startseiten' => __( 'Home pages', 'wir-mittendrin' ),
+			'wir-mittendrin-banner'        => __( 'Hero and banners', 'wir-mittendrin' ),
+			'wir-mittendrin-text-bild'     => __( 'Text and image', 'wir-mittendrin' ),
+			'wir-mittendrin-karten'        => __( 'Cards', 'wir-mittendrin' ),
+			'wir-mittendrin-boxen'         => __( 'Boxes', 'wir-mittendrin' ),
+			'wir-mittendrin-zahlen'        => __( 'Numbers', 'wir-mittendrin' ),
+			'wir-mittendrin-hinweise'      => __( 'Quotes and notices', 'wir-mittendrin' ),
+			'wir-mittendrin-aufrufe'       => __( 'Calls to action', 'wir-mittendrin' ),
+			'wir-mittendrin-informationen' => __( 'Information', 'wir-mittendrin' ),
+			'wir-mittendrin-medien'        => __( 'Media', 'wir-mittendrin' ),
+			'wir-mittendrin-beitraege'     => __( 'Posts', 'wir-mittendrin' ),
+			'wir-mittendrin-elemente'      => __( 'Small elements', 'wir-mittendrin' ),
+			'wir-mittendrin-startseiten'   => __( 'Home pages', 'wir-mittendrin' ),
 		);
 	}
 

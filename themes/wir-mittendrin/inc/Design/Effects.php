@@ -47,6 +47,7 @@ final class Effects {
 		add_filter( 'wir_mittendrin_motion_allowed', array( self::class, 'motion_allowed' ) );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'inline_styles' ), 20 );
+		add_filter( 'render_block_core/cover', array( self::class, 'video_toggle' ), 10, 2 );
 	}
 
 	/**
@@ -149,6 +150,7 @@ final class Effects {
 	 */
 	public static function register_module(): void {
 		wp_register_script_module( 'wir-mittendrin/animations', Theme::url( 'assets/js/animations.js' ), array(), WIR_MITTENDRIN_THEME_VERSION );
+		wp_register_script_module( 'wir-mittendrin/video', Theme::url( 'assets/js/video.js' ), array(), WIR_MITTENDRIN_THEME_VERSION );
 	}
 
 	/**
@@ -288,5 +290,29 @@ final class Effects {
 		);
 		$img    = $match[0][0];
 		return substr_replace( $html, '<picture class="wm-picture">' . $source . $img . '</picture>', $match[0][1], strlen( $img ) );
+	}
+
+	/**
+	 * Hintergrundvideo im Titelbild: Schaltfläche zum Anhalten (A11.11, WCAG 2.2.2).
+	 * Ohne JavaScript bleibt sie verborgen; bei „Bewegung reduzieren“ blendet CSS das Video aus.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function video_toggle( string $content, array $block ): string {
+		if ( 'video' !== ( $block['attrs']['backgroundType'] ?? '' ) || str_contains( $content, 'wm-video-toggle' ) ) {
+			return $content;
+		}
+		$pos = strrpos( $content, '</div>' );
+		if ( false === $pos ) {
+			return $content;
+		}
+		$button = sprintf(
+			'<button type="button" class="wm-video-toggle" hidden data-label-play="%1$s" data-label-pause="%2$s">%2$s</button>',
+			esc_attr__( 'Play video', 'wir-mittendrin' ),
+			esc_attr__( 'Pause video', 'wir-mittendrin' )
+		);
+		wp_enqueue_script_module( 'wir-mittendrin/video' );
+		return substr_replace( $content, $button, $pos, 0 );
 	}
 }

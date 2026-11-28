@@ -165,7 +165,9 @@ final class UserMode {
 			'core/accordion-heading',
 			'core/accordion-panel',
 			'core/tabs',
-			'core/tab',
+			'core/tab-list',
+			'core/tab-panels',
+			'core/tab-panel',
 			'core/table',
 			'core/file',
 			'core/video',
@@ -174,6 +176,18 @@ final class UserMode {
 			'core/block',
 			'core/pattern',
 			'core/icon',
+			// Beitragsübersichten aus der Vorlagenbibliothek (Phase 5a).
+			'core/query',
+			'core/post-template',
+			'core/post-title',
+			'core/post-date',
+			'core/post-excerpt',
+			'core/post-featured-image',
+			'core/query-no-results',
+			'core/query-pagination',
+			'core/query-pagination-next',
+			'core/query-pagination-previous',
+			'core/query-pagination-numbers',
 		);
 		$registered = array_keys( \WP_Block_Type_Registry::get_instance()->get_all_registered() );
 		$own        = array_values( array_filter( $registered, static fn( string $name ) => str_starts_with( $name, 'wir-mittendrin/' ) ) );

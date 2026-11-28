@@ -73,4 +73,10 @@ PHASE5A = {
         "Überschriften, Texte und Schaltflächen stehen auf einer Linie, auch bei unterschiedlich langen Texten. Abgeschnitten wird nichts.",
     "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page.":
         "Dieser Text ist deutlich länger als in den anderen Karten der Reihe. Abgeschnitten wird nichts, aber die Karten wirken ungleich – kürze ihn oder stelle die Einzelheiten auf eine eigene Seite.",
+    "Hero and banners": "Hero und Banner",
+    "Information": "Informationen",
+    "Media": "Medien",
+    "Small elements": "Kleine Elemente",
+    "Pause video": "Video anhalten",
+    "Play video": "Video abspielen",
 }
