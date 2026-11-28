@@ -5,7 +5,7 @@
 | Phase | 5a – erster Teil des Seitenbaukastens (Plan §12, §22, §9.1–9.3, §15, §16; Plan „Phase 5“ mit Freigabe 10) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-5a-bausteine` (von `claude/umbenennung-wir-mittendrin`) |
-| Stand | Version **0.5.0**; CI siehe Abschnitt 4 |
+| Stand | Version **0.5.0**; CI grün (Lauf 46172839231, Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 5a | **ausstehend** |
 
@@ -141,7 +141,7 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 | CI 3 | Lauf **46169187281** (Commit `5e217df`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der neuen Referenzbilder fiel auf, dass „Links immer unterstreichen“ auch den Namen im Kopfbereich und das Menü im Fußbereich unterstrich (Abschnitt 5); Baseline deshalb nicht übernommen. |
 | CI 4 (Baseline) | Lauf **46170302763** (Commit `e0fbb61`, `[visual-baseline]`): **15 von 16 Jobs grün**, visuelle Prüfung grün; daraus die Baseline übernommen (240 neue Referenzbilder, 151 geänderte: neue Navigationseinträge der Verwaltung, Silbentrennung in schmalen Karten, geänderte Vorlagen; durchgesehen). Rot: E2E WebKit, Test `T-E2E-BOX` – WebKit hob beim Öffnen der Seitenleiste die Blockauswahl auf und erzeugte die Blöcke neu (Testablauf, kein Produktfehler; im Lauf davor war derselbe Test grün). Test korrigiert, lokal 3 × in drei Engines grün. |
 | CI 5 (Prüflauf) | Lauf **46171871066** (Commit `71971da`): **15 von 16 Jobs grün** – E2E in Chromium, Firefox und WebKit, visuelle Prüfung gegen die übernommene Baseline, Paketbau mit Theme- und Plugin-Check. Rot: Projektprüfungen, weil die CI die Backlog-Prüfung noch mit Phase „4b“ aufrief (nur in `package.json` auf Phase 5 umgestellt). Workflow korrigiert. |
-| CI 6 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
+| CI 6 (Prüflauf) | Lauf **46172839231** (Commit `16468eb`): **alle 16 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, visuelle Prüfung gegen die übernommene Baseline, UX-Entwurf, Projektprüfungen, MariaDB-Vorschau. |
 
 ---
 
@@ -223,4 +223,5 @@ Außerdem an den Tests: Bibliothekstests an die gewachsene Bibliothek angepasst;
 | `5e217df` | Plugin-Übersetzungen, Silbentrennung, Bildschirmfotos, Testkatalog |
 | `04779f6` | Berichtsentwurf, ADR-031/032 vorgeschlagen, Vorlagenzahl korrigiert, Paketprüfung |
 | `e0fbb61` | „Links immer unterstreichen“ nur im Inhalt |
-| (folgende) | Baseline aus Lauf 46170302763, Box-Test für WebKit, Backlog, Bericht |
+| `71971da` | Baseline aus Lauf 46170302763, Box-Test für WebKit, Backlog, Bericht |
+| `16468eb` | CI: Backlog-Prüfung mit Phase 5 |
