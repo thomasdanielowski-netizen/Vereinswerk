@@ -2,10 +2,20 @@
  * Vereinswerk-Editor-Erweiterungen (Phase-2-Spikes S1, S3, S4).
  */
 import apiFetch from '@wordpress/api-fetch';
-import { InspectorControls } from '@wordpress/block-editor';
-import { Button, Notice, PanelBody } from '@wordpress/components';
+import {
+	InspectorControls,
+	store as blockEditorStore,
+} from '@wordpress/block-editor';
+import { Button, Guide, Notice, PanelBody } from '@wordpress/components';
 import { createHigherOrderComponent } from '@wordpress/compose';
-import { dispatch, select, useSelect } from '@wordpress/data';
+import {
+	dispatch,
+	select,
+	subscribe,
+	useDispatch,
+	useSelect,
+} from '@wordpress/data';
+import { store as preferencesStore } from '@wordpress/preferences';
 import {
 	PluginMoreMenuItem,
 	PluginSidebar,
@@ -13,12 +23,13 @@ import {
 	store as editorStore,
 } from '@wordpress/editor';
 import domReady from '@wordpress/dom-ready';
+import { useEffect } from '@wordpress/element';
 import { addFilter } from '@wordpress/hooks';
 import { store as noticesStore } from '@wordpress/notices';
-import { __ } from '@wordpress/i18n';
+import { __, _n, sprintf } from '@wordpress/i18n';
 import { layout } from '@wordpress/icons';
 import { registerPlugin } from '@wordpress/plugins';
-import { detectOverrides, resetOverride } from './inheritance';
+import { detectOverrides, resetOverride, styleOf } from './inheritance';
 import PageStructure from './page-structure';
 import { isHidden } from './summary';
 import './editor.scss';
@@ -53,7 +64,48 @@ registerPlugin( SIDEBAR, {
 	},
 } );
 
+/**
+ * Element mit eigener Gestaltung finden (Sprung aus „Webseite gestalten › Boxen“, E04).
+ *
+ * @param {Array}  blocks Blöcke.
+ * @param {string} style  Stilname (z. B. „karte“).
+ * @return {string} clientId oder ''.
+ */
+function findStyled( blocks, style ) {
+	for ( const block of blocks ) {
+		if (
+			styleOf( block.attributes ) === style &&
+			detectOverrides( block.attributes ).length > 0
+		) {
+			return block.clientId;
+		}
+		const inner = findStyled( block.innerBlocks ?? [], style );
+		if ( inner ) {
+			return inner;
+		}
+	}
+	return '';
+}
+
 domReady( () => {
+	if ( config.openPanel === 'gestaltung' && config.style ) {
+		const unsubscribe = subscribe( () => {
+			const blocks = select( blockEditorStore ).getBlocks();
+			if ( blocks.length === 0 ) {
+				return;
+			}
+			unsubscribe();
+			const id = findStyled( blocks, config.style );
+			if ( id ) {
+				dispatch( blockEditorStore ).selectBlock( id );
+				dispatch( 'core/interface' )?.enableComplementaryArea(
+					'core',
+					'edit-post/block'
+				);
+			}
+		} );
+		return;
+	}
 	if (
 		config.openPanel === 'seitenaufbau' ||
 		( config.mode === 'beginner' &&
@@ -112,6 +164,40 @@ const LABELS = {
 	shadow: __( 'Shadow', 'vereinswerk' ),
 	aspectRatio: __( 'Image proportions', 'vereinswerk' ),
 };
+
+/**
+ * „Betrifft N Elemente auf M Seiten“ für Elemente mit einem gemeinsamen Stil (E04.15).
+ *
+ * @param {Object} props
+ * @param {Object} props.attributes Attribute des Blocks.
+ */
+function StyleUsage( { attributes } ) {
+	const style = styleOf( attributes );
+	const usage = style ? config.usage?.[ style ] : null;
+	if ( ! usage || ! usage.elements ) {
+		return null;
+	}
+	return (
+		<p className="vw-inheritance__usage">
+			{ sprintf(
+				/* translators: 1: number of elements, 2: number of pages. */
+				_n(
+					'Elements with this style: %1$d (on %2$d page). Global changes affect all of them.',
+					'Elements with this style: %1$d (on %2$d pages). Global changes affect all of them.',
+					usage.pages,
+					'vereinswerk'
+				),
+				usage.elements,
+				usage.pages
+			) }{ ' ' }
+			{ config.boxesUrl && (
+				<a href={ config.boxesUrl }>
+					{ __( 'Change globally', 'vereinswerk' ) }
+				</a>
+			) }
+		</p>
+	);
+}
 
 const withInheritancePanel = createHigherOrderComponent(
 	( BlockEdit ) =>
@@ -183,6 +269,7 @@ const withInheritancePanel = createHigherOrderComponent(
 										</ul>
 									</>
 								) }
+								<StyleUsage attributes={ props.attributes } />
 								{ config.mode === 'beginner' &&
 									overrides.length > 0 && (
 										<Notice
@@ -232,3 +319,101 @@ addFilter(
 	'vereinswerk/hidden-class',
 	withHiddenClass
 );
+
+/* A39.14: Optionale Einführung nach einem Schnellstart (einmalig, abschaltbar, merkt sich den Zustand). */
+function Tour( { onFinish } ) {
+	return (
+		<Guide
+			className="vw-tour"
+			contentLabel={ __( 'Introduction to the editor', 'vereinswerk' ) }
+			finishButtonText={ __( 'Get started', 'vereinswerk' ) }
+			onFinish={ onFinish }
+			pages={ [
+				{
+					content: (
+						<>
+							<h2>
+								{ __( 'Your draft is ready', 'vereinswerk' ) }
+							</h2>
+							<p>
+								{ __(
+									'Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced.',
+									'vereinswerk'
+								) }
+							</p>
+						</>
+					),
+				},
+				{
+					content: (
+						<>
+							<h2>{ __( 'Page structure', 'vereinswerk' ) }</h2>
+							<p>
+								{ __(
+									'On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library.',
+									'vereinswerk'
+								) }
+							</p>
+						</>
+					),
+				},
+				{
+					content: (
+						<>
+							<h2>
+								{ __(
+									'Publish when you are ready',
+									'vereinswerk'
+								) }
+							</h2>
+							<p>
+								{ __(
+									'Nothing is visible on your website until you click “Publish”. Before publishing, Vereinswerk checks for missing image descriptions and other small issues.',
+									'vereinswerk'
+								) }
+							</p>
+						</>
+					),
+				},
+			] }
+		/>
+	);
+}
+
+registerPlugin( 'vereinswerk-tour', {
+	render: function Render() {
+		const done = useSelect(
+			( s ) => s( preferencesStore ).get( 'vereinswerk', 'tourDone' ),
+			[]
+		);
+		const forced = useSelect(
+			( s ) => s( preferencesStore ).get( 'vereinswerk', 'tourShow' ),
+			[]
+		);
+		const { set } = useDispatch( preferencesStore );
+		const show = ( config.tour && ! done ) || forced;
+		useEffect( () => {
+			if ( show ) {
+				// Nur eine Einführung: die allgemeine WordPress-Begrüßung entfällt.
+				set( 'core/edit-post', 'welcomeGuide', false );
+			}
+		}, [ show, set ] );
+		return (
+			<>
+				<PluginMoreMenuItem
+					onClick={ () => set( 'vereinswerk', 'tourShow', true ) }
+				>
+					{ __( 'Show introduction', 'vereinswerk' ) }
+				</PluginMoreMenuItem>
+				{ show && (
+					<Tour
+						onFinish={ () => {
+							set( 'vereinswerk', 'tourDone', true );
+							set( 'vereinswerk', 'tourShow', false );
+						} }
+					/>
+				) }
+			</>
+		);
+	},
+} );

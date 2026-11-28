@@ -7,7 +7,6 @@
  * Description: Banner with wave, image and text, key figures, cards, quote and donation call.
  * Viewport Width: 1280
  * Post Types: page
- * Block Types: core/post-content
  *
  * Startsatz der Vorlagenbibliothek (Phase 4b-2, ADR-029). Bilder: eigene Platzhalter (CC0).
  *

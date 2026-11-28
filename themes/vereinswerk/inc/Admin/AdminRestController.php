@@ -161,7 +161,13 @@ final class AdminRestController {
 						'title'      => get_the_title( $post_id ),
 						'type'       => get_post_type( $post_id ),
 						'properties' => array_values( array_unique( array_merge( $posts[ $post_id ]['properties'] ?? array(), array_keys( $props ) ) ) ),
-						'editUrl'    => add_query_arg( 'vw_panel', 'gestaltung', (string) get_edit_post_link( $post_id, 'raw' ) ),
+						'editUrl'    => add_query_arg(
+							array(
+								'vw_panel' => 'gestaltung',
+								'vw_style' => $name,
+							),
+							(string) get_edit_post_link( $post_id, 'raw' )
+						),
 					);
 				}
 			}

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T12:45:40+00:00\n"
+"POT-Creation-Date: 2026-11-28T12:57:24+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -59,6 +59,7 @@ msgstr ""
 #: packages/admin-ui/src/components/confirm-dialog.js:27
 #: src/admin/screens/quick-start.js:75
 #: src/common/confirm-dialog.js:30
+#: src/editor/page-structure.js:133
 msgid "Cancel"
 msgstr ""
 
@@ -83,7 +84,7 @@ msgstr ""
 
 #: packages/admin-ui/src/components/small.js:30
 #: src/admin/screens/footer-settings.js:123
-#: src/editor/page-structure.js:152
+#: src/editor/page-structure.js:270
 msgid "Hidden"
 msgstr ""
 
@@ -114,17 +115,17 @@ msgid "Show"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:138
+#: src/editor/index.js:224
 msgid "Global"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:158
+#: src/editor/index.js:244
 msgid "Individual"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:176
+#: src/editor/index.js:262
 msgid "Use global setting"
 msgstr ""
 
@@ -337,7 +338,7 @@ msgid "Donate"
 msgstr ""
 
 #: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:809
+#: inc/Admin/Assistant.php:811
 #: patterns/footer-2sp.php:26
 #: patterns/footer-3sp.php:26
 #: patterns/footer-4sp.php:26
@@ -426,35 +427,35 @@ msgstr ""
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr ""
 
-#: inc/Admin/Assistant.php:794
+#: inc/Admin/Assistant.php:796
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr ""
 
-#: inc/Admin/Assistant.php:796
+#: inc/Admin/Assistant.php:798
 msgid "Here you will find news from our club."
 msgstr ""
 
-#: inc/Admin/Assistant.php:801
+#: inc/Admin/Assistant.php:803
 msgid "Explain here how people can support your club."
 msgstr ""
 
-#: inc/Admin/Assistant.php:803
+#: inc/Admin/Assistant.php:805
 msgid "We look forward to hearing from you."
 msgstr ""
 
-#: inc/Admin/Assistant.php:805
+#: inc/Admin/Assistant.php:807
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr ""
 
-#: inc/Admin/Assistant.php:806
+#: inc/Admin/Assistant.php:808
 msgid "Information according to § 5 DDG"
 msgstr ""
 
-#: inc/Admin/Assistant.php:807
+#: inc/Admin/Assistant.php:809
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr ""
 
-#: inc/Admin/Assistant.php:808
+#: inc/Admin/Assistant.php:810
 msgid "Register of associations: [district court and register number]"
 msgstr ""
 
@@ -637,7 +638,7 @@ msgid "Text"
 msgstr ""
 
 #: inc/Design/BlockStyles.php:59
-#: src/editor/index.js:110
+#: src/editor/index.js:162
 msgid "Rounded corners"
 msgstr ""
 
@@ -1208,31 +1209,31 @@ msgid "For clubs with a lot to tell and photos to show."
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:53
-msgid "Home pages"
-msgstr ""
-
-#: inc/Editor/PatternLibrary.php:54
 msgid "Banners"
 msgstr ""
 
-#: inc/Editor/PatternLibrary.php:55
+#: inc/Editor/PatternLibrary.php:54
 msgid "Text and image"
 msgstr ""
 
-#: inc/Editor/PatternLibrary.php:56
+#: inc/Editor/PatternLibrary.php:55
 msgid "Cards"
 msgstr ""
 
-#: inc/Editor/PatternLibrary.php:57
+#: inc/Editor/PatternLibrary.php:56
 msgid "Numbers"
 msgstr ""
 
-#: inc/Editor/PatternLibrary.php:58
+#: inc/Editor/PatternLibrary.php:57
 msgid "Quotes and notices"
 msgstr ""
 
-#: inc/Editor/PatternLibrary.php:59
+#: inc/Editor/PatternLibrary.php:58
 msgid "Calls to action"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:59
+msgid "Home pages"
 msgstr ""
 
 #. translators: 1: installed WordPress version, 2: required version.
@@ -2054,27 +2055,27 @@ msgid "Expert"
 msgstr ""
 
 #: src/admin/app.js:265
-#: src/admin/screens/assistant.js:140
+#: src/admin/screens/assistant.js:152
 msgid "View website"
 msgstr ""
 
-#: src/admin/app.js:418
+#: src/admin/app.js:422
 msgid "Skip to content"
 msgstr ""
 
-#: src/admin/app.js:433
+#: src/admin/app.js:437
 msgid "Leave without saving?"
 msgstr ""
 
-#: src/admin/app.js:434
+#: src/admin/app.js:438
 msgid "Leave page"
 msgstr ""
 
-#: src/admin/app.js:435
+#: src/admin/app.js:439
 msgid "Stay here"
 msgstr ""
 
-#: src/admin/app.js:441
+#: src/admin/app.js:445
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr ""
 
@@ -2311,7 +2312,7 @@ msgstr ""
 
 #: src/admin/screens/assistant.js:30
 #: src/admin/screens/hubs.js:71
-#: src/admin/screens/quick-start.js:508
+#: src/admin/screens/quick-start.js:513
 msgid "Pages"
 msgstr ""
 
@@ -2323,316 +2324,318 @@ msgstr ""
 msgid "Summary"
 msgstr ""
 
-#: src/admin/screens/assistant.js:100
-msgid "Done! Your website is set up."
-msgstr ""
-
-#. translators: %s: page title.
-#: src/admin/screens/assistant.js:113
-#, js-format
-msgid "Edit “%s”"
-msgstr ""
-
-#: src/admin/screens/assistant.js:128
-msgid "New pages are drafts. Check them, replace the placeholder texts and images, and then publish them."
-msgstr ""
-
-#: src/admin/screens/assistant.js:143
-msgid "Go to overview"
-msgstr ""
-
-#: src/admin/screens/assistant.js:242
-msgid "Saved. You can continue the setup at any time from the overview."
-msgstr ""
-
-#: src/admin/screens/assistant.js:274
-msgid "Name of your club"
-msgstr ""
-
-#: src/admin/screens/assistant.js:280
-msgid "What does your club do? (one or two sentences)"
-msgstr ""
-
-#: src/admin/screens/assistant.js:284
-msgid "Appears on the website and in search engines. You can change it later."
-msgstr ""
-
-#: src/admin/screens/assistant.js:293
-msgid "Also use the name as the title of the website"
-msgstr ""
-
-#. translators: %s: current website title.
-#: src/admin/screens/assistant.js:299
-#, js-format
-msgid "Current title: %s"
-msgstr ""
-
-#: src/admin/screens/assistant.js:307
-msgid "Someone has already started changing the club data. Your entries will be added to that draft and not published automatically."
-msgstr ""
-
-#: src/admin/screens/assistant.js:318
-#: src/admin/screens/header-settings.js:99
-msgid "Choose logo"
-msgstr ""
-
-#: src/admin/screens/assistant.js:323
-msgid "Selected logo"
-msgstr ""
-
-#: src/admin/screens/assistant.js:329
-msgid "No logo yet? Skip this step – the name of your club will then be shown in text."
-msgstr ""
-
-#: src/admin/screens/assistant.js:339
-msgid "Which design do you like?"
-msgstr ""
-
-#: src/admin/screens/assistant.js:355
+#: src/admin/screens/assistant.js:85
 msgid "Current"
 msgstr ""
 
-#: src/admin/screens/assistant.js:357
+#: src/admin/screens/assistant.js:87
 #: src/admin/screens/designs.js:240
 #: src/admin/screens/footer-settings.js:112
 msgid "Recommended"
 msgstr ""
 
+#: src/admin/screens/assistant.js:112
+msgid "Done! Your website is set up."
+msgstr ""
+
+#. translators: %s: page title.
+#: src/admin/screens/assistant.js:125
+#, js-format
+msgid "Edit “%s”"
+msgstr ""
+
+#: src/admin/screens/assistant.js:140
+msgid "New pages are drafts. Check them, replace the placeholder texts and images, and then publish them."
+msgstr ""
+
+#: src/admin/screens/assistant.js:155
+msgid "Go to overview"
+msgstr ""
+
+#: src/admin/screens/assistant.js:254
+msgid "Saved. You can continue the setup at any time from the overview."
+msgstr ""
+
+#: src/admin/screens/assistant.js:286
+msgid "Name of your club"
+msgstr ""
+
+#: src/admin/screens/assistant.js:292
+msgid "What does your club do? (one or two sentences)"
+msgstr ""
+
+#: src/admin/screens/assistant.js:296
+msgid "Appears on the website and in search engines. You can change it later."
+msgstr ""
+
+#: src/admin/screens/assistant.js:305
+msgid "Also use the name as the title of the website"
+msgstr ""
+
+#. translators: %s: current website title.
+#: src/admin/screens/assistant.js:311
+#, js-format
+msgid "Current title: %s"
+msgstr ""
+
+#: src/admin/screens/assistant.js:319
+msgid "Someone has already started changing the club data. Your entries will be added to that draft and not published automatically."
+msgstr ""
+
+#: src/admin/screens/assistant.js:330
+#: src/admin/screens/header-settings.js:99
+msgid "Choose logo"
+msgstr ""
+
+#: src/admin/screens/assistant.js:335
+msgid "Selected logo"
+msgstr ""
+
+#: src/admin/screens/assistant.js:341
+msgid "No logo yet? Skip this step – the name of your club will then be shown in text."
+msgstr ""
+
+#: src/admin/screens/assistant.js:351
+msgid "Which design do you like?"
+msgstr ""
+
 #. translators: %s: design name.
-#: src/admin/screens/assistant.js:371
+#. translators: %s: template name.
+#: src/admin/screens/assistant.js:379
+#: src/editor/library.js:370
 #, js-format
 msgid "Preview “%s”"
 msgstr ""
 
-#: src/admin/screens/assistant.js:379
+#: src/admin/screens/assistant.js:387
 msgid "There is an unpublished design draft. The design and colours will only be changed after it has been published or discarded."
 msgstr ""
 
-#: src/admin/screens/assistant.js:390
+#: src/admin/screens/assistant.js:398
 #: src/admin/screens/colors-fonts.js:376
 msgid "Colours"
 msgstr ""
 
-#: src/admin/screens/assistant.js:401
+#: src/admin/screens/assistant.js:409
 msgid "Matches the design"
 msgstr ""
 
-#: src/admin/screens/assistant.js:416
+#: src/admin/screens/assistant.js:424
 msgid "Font"
 msgstr ""
 
-#: src/admin/screens/assistant.js:431
+#: src/admin/screens/assistant.js:439
 #: src/admin/screens/colors-fonts.js:126
 #: src/admin/screens/colors-fonts.js:498
 msgid "Together"
 msgstr ""
 
-#: src/admin/screens/assistant.js:450
+#: src/admin/screens/assistant.js:458
 msgid "Street and house number"
 msgstr ""
 
-#: src/admin/screens/assistant.js:454
+#: src/admin/screens/assistant.js:462
 msgid "Postcode"
 msgstr ""
 
-#: src/admin/screens/assistant.js:455
+#: src/admin/screens/assistant.js:463
 msgid "Town"
 msgstr ""
 
-#: src/admin/screens/assistant.js:456
+#: src/admin/screens/assistant.js:464
 msgid "Email address for enquiries"
 msgstr ""
 
-#: src/admin/screens/assistant.js:460
+#: src/admin/screens/assistant.js:468
 msgid "Phone (optional)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:465
+#: src/admin/screens/assistant.js:473
 msgid "Preferably a general address, not a private one."
 msgstr ""
 
-#: src/admin/screens/assistant.js:484
+#: src/admin/screens/assistant.js:492
 msgid "Which pages should we create?"
 msgstr ""
 
-#: src/admin/screens/assistant.js:487
+#: src/admin/screens/assistant.js:495
 msgid "New pages are created as drafts. Existing pages are never changed."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:498
+#: src/admin/screens/assistant.js:506
 #, js-format
 msgid "“%s” already exists."
 msgstr ""
 
-#: src/admin/screens/assistant.js:512
+#: src/admin/screens/assistant.js:523
 msgid "Use the existing page (recommended)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:527
+#: src/admin/screens/assistant.js:541
 msgid "Also create a new page as a draft"
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:541
+#: src/admin/screens/assistant.js:555
 #, js-format
 msgid "%s (required)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:561
+#: src/admin/screens/assistant.js:578
 msgid "Fill new pages with sample texts"
 msgstr ""
 
-#: src/admin/screens/assistant.js:565
+#: src/admin/screens/assistant.js:582
 msgid "Sample texts and placeholder images show what a page could look like. You replace them later."
 msgstr ""
 
 #. translators: 1: menu name, 2: number of entries.
-#: src/admin/screens/assistant.js:581
+#: src/admin/screens/assistant.js:598
 #, js-format
 msgid "Your menu “%1$s” has %2$d entry."
 msgid_plural "Your menu “%1$s” has %2$d entries."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/screens/assistant.js:597
+#: src/admin/screens/assistant.js:614
 msgid "Add the new pages to the menu (recommended)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:608
+#: src/admin/screens/assistant.js:625
 msgid "Leave the menu unchanged"
 msgstr ""
 
-#: src/admin/screens/assistant.js:613
+#: src/admin/screens/assistant.js:630
 msgid "We create a menu with these pages. You can change the order later under “Navigation”."
 msgstr ""
 
-#: src/admin/screens/assistant.js:633
+#: src/admin/screens/assistant.js:650
 msgid "Pages appear in the menu as soon as they are published. Legal notice and privacy policy are linked in the footer."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/assistant.js:647
+#: src/admin/screens/assistant.js:664
 #, js-format
 msgid "Your home page is “%s”."
 msgstr ""
 
-#: src/admin/screens/assistant.js:653
+#: src/admin/screens/assistant.js:670
 msgid "Your website does not have its own home page yet."
 msgstr ""
 
-#: src/admin/screens/assistant.js:665
+#: src/admin/screens/assistant.js:682
 msgid "Keep the existing home page (recommended)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:678
+#: src/admin/screens/assistant.js:695
 msgid "Create a new home page as a draft – the old one stays"
 msgstr ""
 
-#: src/admin/screens/assistant.js:682
+#: src/admin/screens/assistant.js:699
 msgid "Create a home page as a draft (recommended)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:694
+#: src/admin/screens/assistant.js:711
 msgid "Not now"
 msgstr ""
 
-#: src/admin/screens/assistant.js:700
+#: src/admin/screens/assistant.js:717
 msgid "Layout of the new home page"
 msgstr ""
 
-#: src/admin/screens/assistant.js:717
+#: src/admin/screens/assistant.js:734
 msgid "As soon as you publish the new page, it becomes the home page of your website."
 msgstr ""
 
-#: src/admin/screens/assistant.js:728
+#: src/admin/screens/assistant.js:745
 msgid "This is what we set up now"
 msgstr ""
 
-#: src/admin/screens/assistant.js:733
+#: src/admin/screens/assistant.js:750
 msgid "Club:"
 msgstr ""
 
-#: src/admin/screens/assistant.js:739
+#: src/admin/screens/assistant.js:756
 msgid "Design:"
 msgstr ""
 
-#: src/admin/screens/assistant.js:756
+#: src/admin/screens/assistant.js:772
 msgid "Contact:"
 msgstr ""
 
-#: src/admin/screens/assistant.js:766
+#: src/admin/screens/assistant.js:781
 msgid "New pages (draft):"
 msgstr ""
 
-#: src/admin/screens/assistant.js:776
+#: src/admin/screens/assistant.js:791
 msgid "Home page:"
 msgstr ""
 
-#: src/admin/screens/assistant.js:779
+#: src/admin/screens/assistant.js:794
 msgid "new home page as a draft"
 msgstr ""
 
-#: src/admin/screens/assistant.js:780
+#: src/admin/screens/assistant.js:798
 msgid "stays unchanged"
 msgstr ""
 
-#: src/admin/screens/assistant.js:792
+#: src/admin/screens/assistant.js:810
 msgid "Preview the design"
 msgstr ""
 
-#: src/admin/screens/assistant.js:797
+#: src/admin/screens/assistant.js:815
 msgid "Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later."
 msgstr ""
 
-#: src/admin/screens/assistant.js:814
+#: src/admin/screens/assistant.js:837
 #: src/admin/screens/cockpit.js:281
 msgid "Setup"
 msgstr ""
 
-#: src/admin/screens/assistant.js:817
+#: src/admin/screens/assistant.js:840
 msgid "Continue later"
 msgstr ""
 
-#: src/admin/screens/assistant.js:823
+#: src/admin/screens/assistant.js:846
 msgid "Setup steps"
 msgstr ""
 
-#: src/admin/screens/assistant.js:851
+#: src/admin/screens/assistant.js:874
 msgid "(done)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:856
+#: src/admin/screens/assistant.js:879
 msgid "(skipped)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:874
+#: src/admin/screens/assistant.js:897
 #: src/admin/screens/cockpit.js:302
 msgid "Setup progress"
 msgstr ""
 
 #. translators: 1: current step, 2: number of steps.
-#: src/admin/screens/assistant.js:885
+#: src/admin/screens/assistant.js:908
 #: src/admin/screens/quick-start.js:86
 #, js-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: src/admin/screens/assistant.js:905
+#: src/admin/screens/assistant.js:928
 #: src/admin/screens/quick-start.js:104
 msgid "Back"
 msgstr ""
 
-#: src/admin/screens/assistant.js:914
+#: src/admin/screens/assistant.js:937
 msgid "Skip"
 msgstr ""
 
-#: src/admin/screens/assistant.js:922
+#: src/admin/screens/assistant.js:945
 #: src/admin/screens/quick-start.js:196
 msgid "Next"
 msgstr ""
 
-#: src/admin/screens/assistant.js:931
+#: src/admin/screens/assistant.js:954
 msgid "Finish setup"
 msgstr ""
 
@@ -2808,7 +2811,7 @@ msgid "spacing of the design"
 msgstr ""
 
 #: src/admin/screens/boxes.js:321
-#: src/editor/index.js:108
+#: src/editor/index.js:160
 msgid "Inner spacing"
 msgstr ""
 
@@ -3135,14 +3138,17 @@ msgstr ""
 
 #: src/admin/screens/designs.js:25
 #: src/admin/screens/header-settings.js:483
+#: src/editor/library.js:32
 msgid "Computer"
 msgstr ""
 
 #: src/admin/screens/designs.js:26
+#: src/editor/library.js:33
 msgid "Tablet"
 msgstr ""
 
 #: src/admin/screens/designs.js:27
+#: src/editor/library.js:34
 msgid "Smartphone"
 msgstr ""
 
@@ -3582,6 +3588,7 @@ msgid "Safety"
 msgstr ""
 
 #: src/admin/screens/help.js:102
+#: src/editor/page-structure.js:571
 msgid "Restore an earlier version"
 msgstr ""
 
@@ -4091,80 +4098,80 @@ msgstr ""
 msgid "Add the page to the menu"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:352
+#: src/admin/screens/quick-start.js:355
 msgid "The menu entry appears as soon as the page is published."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:392
+#: src/admin/screens/quick-start.js:395
 msgid "What is the post about?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:397
+#: src/admin/screens/quick-start.js:400
 msgid "Title of the post"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:398
+#: src/admin/screens/quick-start.js:401
 msgid "Short and concrete, for example “Summer festival on 12 July”."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:408
+#: src/admin/screens/quick-start.js:411
 msgid "Add a picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:412
+#: src/admin/screens/quick-start.js:415
 msgid "Choose picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:414
+#: src/admin/screens/quick-start.js:417
 msgid "Selected picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:419
+#: src/admin/screens/quick-start.js:424
 msgid "Optional. The picture appears in the news overview and at the top of the post."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:428
+#: src/admin/screens/quick-start.js:433
 msgid "Choose a category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:432
+#: src/admin/screens/quick-start.js:437
 msgid "Category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:438
+#: src/admin/screens/quick-start.js:443
 msgid "No category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:495
+#: src/admin/screens/quick-start.js:500
 msgid "Which pages should be added?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:500
+#: src/admin/screens/quick-start.js:505
 msgid "All pages are already in the menu."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:518
+#: src/admin/screens/quick-start.js:523
 #, js-format
 msgid "%s (draft – appears after publishing)"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:542
+#: src/admin/screens/quick-start.js:548
 msgid "Put them in order"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:546
+#: src/admin/screens/quick-start.js:552
 msgid "The new entries are added at the end of the menu in this order."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:559
+#: src/admin/screens/quick-start.js:565
 #, js-format
 msgid "Move “%s” up"
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:571
+#: src/admin/screens/quick-start.js:582
 #, js-format
 msgid "Move “%s” down"
 msgstr ""
@@ -4251,75 +4258,243 @@ msgstr ""
 msgid "Please confirm"
 msgstr ""
 
-#: src/editor/index.js:42
-#: src/editor/index.js:46
+#: src/editor/index.js:53
+#: src/editor/index.js:57
+#: src/editor/index.js:350
 msgid "Page structure"
 msgstr ""
 
-#: src/editor/index.js:76
+#: src/editor/index.js:128
 msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
 msgstr ""
 
-#: src/editor/index.js:96
+#: src/editor/index.js:148
 msgid "Switch to beginner mode"
 msgstr ""
 
-#: src/editor/index.js:97
+#: src/editor/index.js:149
 msgid "Switch to expert mode"
 msgstr ""
 
-#: src/editor/index.js:105
+#: src/editor/index.js:157
 msgid "Background colour"
 msgstr ""
 
-#: src/editor/index.js:106
+#: src/editor/index.js:158
 msgid "Text colour"
 msgstr ""
 
-#: src/editor/index.js:107
+#: src/editor/index.js:159
 msgid "Font size"
 msgstr ""
 
-#: src/editor/index.js:109
+#: src/editor/index.js:161
 msgid "Outer spacing"
 msgstr ""
 
-#: src/editor/index.js:111
+#: src/editor/index.js:163
 msgid "Border"
 msgstr ""
 
-#: src/editor/index.js:112
+#: src/editor/index.js:164
 msgid "Shadow"
 msgstr ""
 
-#: src/editor/index.js:113
+#: src/editor/index.js:165
 msgid "Image proportions"
 msgstr ""
 
-#: src/editor/index.js:128
+#. translators: 1: number of elements, 2: number of pages.
+#: src/editor/index.js:184
+#, js-format
+msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
+msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/editor/index.js:195
+msgid "Change globally"
+msgstr ""
+
+#: src/editor/index.js:214
 msgid "Design of this element"
 msgstr ""
 
-#: src/editor/index.js:140
+#: src/editor/index.js:226
 msgid "This element uses the global design settings of your website."
 msgstr ""
 
-#: src/editor/index.js:148
+#: src/editor/index.js:234
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr ""
 
-#: src/editor/index.js:192
+#: src/editor/index.js:279
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr ""
 
+#: src/editor/index.js:328
+msgid "Introduction to the editor"
+msgstr ""
+
+#: src/editor/index.js:329
+msgid "Get started"
+msgstr ""
+
+#: src/editor/index.js:336
+msgid "Your draft is ready"
+msgstr ""
+
+#: src/editor/index.js:339
+msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
+msgstr ""
+
+#: src/editor/index.js:352
+msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
+msgstr ""
+
+#: src/editor/index.js:364
+msgid "Publish when you are ready"
+msgstr ""
+
+#: src/editor/index.js:370
+msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Vereinswerk checks for missing image descriptions and other small issues."
+msgstr ""
+
+#: src/editor/index.js:406
+msgid "Show introduction"
+msgstr ""
+
+#: src/editor/library.js:107
+msgid "Needs the companion plugin “Vereinswerk Core”."
+msgstr ""
+
+#: src/editor/library.js:111
+msgid "Needs a module that is switched off."
+msgstr ""
+
+#: src/editor/library.js:117
+msgid "Switch on the module"
+msgstr ""
+
+#: src/editor/library.js:131
+msgid "← Back to the overview"
+msgstr ""
+
+#: src/editor/library.js:139
+msgid "Good for:"
+msgstr ""
+
+#: src/editor/library.js:144
+msgid "Preview on"
+msgstr ""
+
+#: src/editor/library.js:157
+msgid "The template is inserted with sample texts that you replace afterwards. Existing sections stay unchanged."
+msgstr ""
+
+#: src/editor/library.js:170
+msgid "Insert this template"
+msgstr ""
+
+#: src/editor/library.js:180
+msgid "Remove from favourites"
+msgstr ""
+
+#: src/editor/library.js:181
+msgid "Add to favourites"
+msgstr ""
+
+#: src/editor/library.js:272
+msgid "All"
+msgstr ""
+
+#: src/editor/library.js:273
+msgid "Favourites"
+msgstr ""
+
+#: src/editor/library.js:274
+msgid "Recently used"
+msgstr ""
+
+#: src/editor/library.js:276
+msgid "My templates"
+msgstr ""
+
+#: src/editor/library.js:281
+#: src/editor/page-structure.js:538
+msgid "Add section"
+msgstr ""
+
+#: src/editor/library.js:299
+msgid "Categories"
+msgstr ""
+
+#: src/editor/library.js:324
+msgid "Search templates"
+msgstr ""
+
+#. translators: %d: number of templates.
+#: src/editor/library.js:331
+#, js-format
+msgid "%d template · shown in the active design"
+msgid_plural "%d templates · shown in the active design"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/editor/library.js:343
+msgid "You have not saved any templates yet. In the page structure, choose “Save as template” for a section."
+msgstr ""
+
+#: src/editor/library.js:347
+msgid "No template matches. Try a different word or choose “All”."
+msgstr ""
+
+#. translators: %s: template name.
+#: src/editor/library.js:403
+#, js-format
+msgid "Insert “%s”"
+msgstr ""
+
+#: src/editor/library.js:410
+msgid "Insert"
+msgstr ""
+
+#. translators: %s: template name.
+#: src/editor/library.js:427
+#, js-format
+msgid "Favourite: %s"
+msgstr ""
+
+#. translators: %s: template name.
+#: src/editor/page-structure.js:89
+#, js-format
+msgid "Saved as template “%s”. You find it in the template library under “My templates”."
+msgstr ""
+
+#: src/editor/page-structure.js:108
+msgid "Save section as template"
+msgstr ""
+
+#: src/editor/page-structure.js:120
+msgid "Name of the template"
+msgstr ""
+
+#: src/editor/page-structure.js:121
+msgid "The section stays on this page. Changes to the template later do not affect pages where it is already used."
+msgstr ""
+
+#: src/editor/page-structure.js:141
+msgid "Save template"
+msgstr ""
+
 #. translators: %s: heading text
-#: src/editor/page-structure.js:45
+#: src/editor/page-structure.js:162
 #, js-format
 msgid "Heading “%s”"
 msgstr ""
 
 #. translators: %d: number of images
-#: src/editor/page-structure.js:58
+#: src/editor/page-structure.js:175
 #, js-format
 msgid "%d image"
 msgid_plural "%d images"
@@ -4327,109 +4502,131 @@ msgstr[0] ""
 msgstr[1] ""
 
 #. translators: %d: number of buttons
-#: src/editor/page-structure.js:71
+#: src/editor/page-structure.js:188
 #, js-format
 msgid "%d button"
 msgid_plural "%d buttons"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/editor/page-structure.js:81
+#: src/editor/page-structure.js:198
 msgid "Empty section"
 msgstr ""
 
 #. translators: 1: position, 2: total
-#: src/editor/page-structure.js:98
+#: src/editor/page-structure.js:216
 #, js-format
 msgid "Section %1$d of %2$d"
 msgstr ""
 
 #. translators: 1: section name, 2: new position
-#: src/editor/page-structure.js:115
+#: src/editor/page-structure.js:233
 #, js-format
 msgid "%1$s moved to position %2$d."
 msgstr ""
 
 #. translators: %s: section name
-#: src/editor/page-structure.js:136
+#: src/editor/page-structure.js:254
 #, js-format
 msgid "Edit section “%s”"
 msgstr ""
 
-#: src/editor/page-structure.js:161
+#: src/editor/page-structure.js:279
 msgid "Move up"
 msgstr ""
 
-#: src/editor/page-structure.js:171
+#: src/editor/page-structure.js:289
 msgid "Move down"
 msgstr ""
 
-#: src/editor/page-structure.js:181
+#: src/editor/page-structure.js:299
 msgid "Duplicate"
 msgstr ""
 
-#: src/editor/page-structure.js:193
+#: src/editor/page-structure.js:311
 msgid "Show on the website"
 msgstr ""
 
-#: src/editor/page-structure.js:194
+#: src/editor/page-structure.js:312
 msgid "Hide on the website"
 msgstr ""
 
-#: src/editor/page-structure.js:205
+#: src/editor/page-structure.js:323
 msgid "Section is visible again."
 msgstr ""
 
-#: src/editor/page-structure.js:209
+#: src/editor/page-structure.js:327
 msgid "Section is hidden on the website. It is kept on this page."
 msgstr ""
 
-#: src/editor/page-structure.js:222
+#: src/editor/page-structure.js:339
+msgid "Save as template"
+msgstr ""
+
+#: src/editor/page-structure.js:348
 msgid "Delete"
 msgstr ""
 
-#: src/editor/page-structure.js:231
+#: src/editor/page-structure.js:364
 msgid "Delete section?"
 msgstr ""
 
-#: src/editor/page-structure.js:232
+#: src/editor/page-structure.js:365
 msgid "Delete section"
 msgstr ""
 
-#: src/editor/page-structure.js:233
+#: src/editor/page-structure.js:366
 msgid "Keep section"
 msgstr ""
 
-#: src/editor/page-structure.js:238
+#: src/editor/page-structure.js:371
 msgid "Section deleted. You can undo this with “Undo” (Ctrl+Z)."
 msgstr ""
 
 #. translators: %s: section name
-#: src/editor/page-structure.js:248
+#: src/editor/page-structure.js:381
 #, js-format
 msgid "Delete the section “%s”? You can undo this afterwards or restore an earlier version of the page."
 msgstr ""
 
 #. translators: %d: position
-#: src/editor/page-structure.js:281
+#: src/editor/page-structure.js:457
 #, js-format
 msgid "Section moved to position %d."
 msgstr ""
 
-#: src/editor/page-structure.js:294
+#. translators: 1: template name, 2: position.
+#: src/editor/page-structure.js:490
+#, js-format
+msgid "“%1$s” was inserted as section %2$d. Existing sections stay unchanged."
+msgstr ""
+
+#: src/editor/page-structure.js:503
 msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
 msgstr ""
 
-#: src/editor/page-structure.js:301
+#: src/editor/page-structure.js:510
 msgid "This page has no sections yet. Add the first one with the button below."
 msgstr ""
 
-#: src/editor/page-structure.js:309
+#: src/editor/page-structure.js:518
 msgid "Sections of this page"
 msgstr ""
 
-#: src/editor/page-structure.js:335
-msgid "Add section"
+#: src/editor/page-structure.js:542
+msgid "New sections are inserted below the selected section."
+msgstr ""
+
+#: src/editor/page-structure.js:546
+msgid "New sections are inserted at the end of the page."
+msgstr ""
+
+#: src/editor/page-structure.js:554
+msgid "Protect the layout of sections"
+msgstr ""
+
+#: src/editor/page-structure.js:555
+msgid "Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident."
 msgstr ""
 
 #: designs/gemeinschaft/theme.json

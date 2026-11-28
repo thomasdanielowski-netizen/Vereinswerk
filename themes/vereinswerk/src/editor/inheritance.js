@@ -118,3 +118,16 @@ export function resetOverride( attributes, id ) {
 	}
 	return changes;
 }
+
+/**
+ * Stilname aus den Klassen eines Blocks (z. B. „karte-rahmen“ aus „is-style-karte-rahmen“).
+ *
+ * @param {Object} attributes Blockattribute.
+ * @return {string} Stilname oder ''.
+ */
+export function styleOf( attributes = {} ) {
+	const match = String( attributes.className ?? '' ).match(
+		/(?:^|\s)is-style-([a-z0-9-]+)/
+	);
+	return match ? match[ 1 ] : '';
+}

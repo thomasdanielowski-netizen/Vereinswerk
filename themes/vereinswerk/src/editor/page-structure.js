@@ -11,23 +11,140 @@ import {
 	BlockPreview,
 	store as blockEditorStore,
 } from '@wordpress/block-editor';
-import { getBlockType } from '@wordpress/blocks';
-import { Button, Flex, FlexItem, VisuallyHidden } from '@wordpress/components';
+import { getBlockType, serialize } from '@wordpress/blocks';
+import {
+	Button,
+	CheckboxControl,
+	Flex,
+	FlexItem,
+	Modal,
+	TextControl,
+	VisuallyHidden,
+} from '@wordpress/components';
+import { store as coreStore } from '@wordpress/core-data';
 import { useDispatch, useSelect } from '@wordpress/data';
 import { store as editorStore } from '@wordpress/editor';
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
+import { store as noticesStore } from '@wordpress/notices';
+import { store as preferencesStore } from '@wordpress/preferences';
 import { __, sprintf, _n } from '@wordpress/i18n';
 import {
 	arrowDown,
 	arrowUp,
+	backup,
 	copy,
 	plus,
 	seen,
+	symbol,
 	trash,
 	unseen,
 } from '@wordpress/icons';
 import { isHidden, summarizeBlock, withHidden } from './summary';
 import ConfirmDialog from '../common/confirm-dialog';
+import Library from './library';
+import { insertionIndex } from './library-model';
+
+const config = window.vereinswerkEditor || {};
+
+/* Blöcke, deren Aufbau im Einsteigermodus geschützt wird (nur Inhalte bearbeitbar, A06.10). */
+const SECTION_BLOCKS = [
+	'core/group',
+	'core/cover',
+	'core/columns',
+	'core/media-text',
+];
+
+/**
+ * Einen Abschnitt als eigene Vorlage speichern (E01.13): nicht synchronisierte Vorlage
+ * (wp_block), erscheint in der Bibliothek unter „Meine Vorlagen“.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.block   Abschnitt.
+ * @param {string}   props.label   Bezeichnung.
+ * @param {Function} props.onClose Schließen.
+ */
+function SaveAsTemplate( { block, label, onClose } ) {
+	const [ title, setTitle ] = useState( label );
+	const [ busy, setBusy ] = useState( false );
+	const { saveEntityRecord } = useDispatch( coreStore );
+	const { createSuccessNotice, createErrorNotice } =
+		useDispatch( noticesStore );
+	const save = async () => {
+		setBusy( true );
+		try {
+			await saveEntityRecord(
+				'postType',
+				'wp_block',
+				{
+					title,
+					content: serialize( [ block ] ),
+					status: 'publish',
+					wp_pattern_sync_status: 'unsynced',
+				},
+				{ throwOnError: true }
+			);
+			createSuccessNotice(
+				sprintf(
+					/* translators: %s: template name. */
+					__(
+						'Saved as template “%s”. You find it in the template library under “My templates”.',
+						'vereinswerk'
+					),
+					title
+				),
+				{ type: 'snackbar' }
+			);
+			onClose();
+		} catch ( e ) {
+			createErrorNotice( e?.message ?? String( e ), {
+				type: 'snackbar',
+			} );
+		} finally {
+			setBusy( false );
+		}
+	};
+	return (
+		<Modal
+			title={ __( 'Save section as template', 'vereinswerk' ) }
+			onRequestClose={ onClose }
+			size="small"
+		>
+			<form
+				onSubmit={ ( event ) => {
+					event.preventDefault();
+					save();
+				} }
+			>
+				<TextControl
+					__nextHasNoMarginBottom
+					label={ __( 'Name of the template', 'vereinswerk' ) }
+					help={ __(
+						'The section stays on this page. Changes to the template later do not affect pages where it is already used.',
+						'vereinswerk'
+					) }
+					value={ title }
+					onChange={ setTitle }
+				/>
+				<Flex
+					justify="flex-end"
+					className="vw-structure__modal-actions"
+				>
+					<Button variant="tertiary" onClick={ onClose }>
+						{ __( 'Cancel', 'vereinswerk' ) }
+					</Button>
+					<Button
+						variant="primary"
+						type="submit"
+						isBusy={ busy }
+						disabled={ busy || ! title.trim() }
+					>
+						{ __( 'Save template', 'vereinswerk' ) }
+					</Button>
+				</Flex>
+			</form>
+		</Modal>
+	);
+}
 
 function sectionLabel( block ) {
 	return (
@@ -91,6 +208,7 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
 		updateBlockAttributes,
 	} = useDispatch( blockEditorStore );
 	const [ confirmDelete, setConfirmDelete ] = useState( false );
+	const [ saveAs, setSaveAs ] = useState( false );
 	const label = sectionLabel( block );
 	const hidden = isHidden( block );
 	const summary = summarizeBlock( block );
@@ -217,6 +335,14 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
 					<FlexItem>
 						<Button
 							size="small"
+							icon={ symbol }
+							label={ __( 'Save as template', 'vereinswerk' ) }
+							onClick={ () => setSaveAs( true ) }
+						/>
+					</FlexItem>
+					<FlexItem>
+						<Button
+							size="small"
 							icon={ trash }
 							isDestructive
 							label={ __( 'Delete', 'vereinswerk' ) }
@@ -225,6 +351,13 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
 					</FlexItem>
 				</Flex>
 			</div>
+			{ saveAs && (
+				<SaveAsTemplate
+					block={ block }
+					label={ label }
+					onClose={ () => setSaveAs( false ) }
+				/>
+			) }
 			<ConfirmDialog
 				isOpen={ confirmDelete }
 				isDestructive
@@ -256,16 +389,59 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
 	);
 }
 
+/**
+ * Layoutschutz im Einsteigermodus (A06.10): Abschnitte nur inhaltlich bearbeitbar. Nutzt den
+ * Bearbeitungsmodus des Block-Editors – am gespeicherten Inhalt ändert sich nichts.
+ *
+ * @param {Array}   blocks  Abschnitte.
+ * @param {boolean} protect Schutz an.
+ */
+function useLayoutProtection( blocks, protect ) {
+	const { setBlockEditingMode, unsetBlockEditingMode } =
+		useDispatch( blockEditorStore );
+	const ids = blocks
+		.filter( ( b ) => SECTION_BLOCKS.includes( b.name ) )
+		.map( ( b ) => b.clientId )
+		.join( ',' );
+	useEffect( () => {
+		const list = ids ? ids.split( ',' ) : [];
+		if ( ! protect ) {
+			return;
+		}
+		list.forEach( ( id ) => setBlockEditingMode( id, 'contentOnly' ) );
+		return () => list.forEach( ( id ) => unsetBlockEditingMode( id ) );
+	}, [ ids, protect, setBlockEditingMode, unsetBlockEditingMode ] );
+}
+
 export default function PageStructure() {
-	const blocks = useSelect( ( select ) => {
-		const store = select( blockEditorStore );
-		return store
-			.getBlockOrder()
-			.map( ( id ) => store.getBlock( id ) )
-			.filter( Boolean );
-	}, [] );
-	const { moveBlockToPosition } = useDispatch( blockEditorStore );
-	const { setIsInserterOpened } = useDispatch( editorStore );
+	const { blocks, order, selectedRoot, lastRevisionId, revisionsCount } =
+		useSelect( ( select ) => {
+			const store = select( blockEditorStore );
+			const editor = select( editorStore );
+			const ids = store.getBlockOrder();
+			const selected = store.getSelectedBlockClientId();
+			const parents = selected ? store.getBlockParents( selected ) : [];
+			return {
+				blocks: ids
+					.map( ( id ) => store.getBlock( id ) )
+					.filter( Boolean ),
+				order: ids,
+				selectedRoot: parents.length ? parents[ 0 ] : selected || '',
+				lastRevisionId: editor.getCurrentPostLastRevisionId(),
+				revisionsCount: editor.getCurrentPostRevisionsCount(),
+			};
+		}, [] );
+	const { moveBlockToPosition, insertBlocks } =
+		useDispatch( blockEditorStore );
+	const { set: setPreference } = useDispatch( preferencesStore );
+	const protect = useSelect(
+		( select ) =>
+			select( preferencesStore ).get( 'vereinswerk', 'protectLayout' ) ??
+			config.mode === 'beginner',
+		[]
+	);
+	const [ libraryOpen, setLibraryOpen ] = useState( false );
+	useLayoutProtection( blocks, protect );
 
 	const onDragStart = ( event, clientId ) => {
 		event.dataTransfer.effectAllowed = 'move';
@@ -286,6 +462,39 @@ export default function PageStructure() {
 				)
 			);
 		}
+	};
+
+	const onInsert = ( inserted, item ) => {
+		const named =
+			inserted.length === 1 && ! inserted[ 0 ].attributes?.metadata?.name
+				? [
+						{
+							...inserted[ 0 ],
+							attributes: {
+								...inserted[ 0 ].attributes,
+								metadata: {
+									...( inserted[ 0 ].attributes?.metadata ??
+										{} ),
+									name: item.title,
+								},
+							},
+						},
+					]
+				: inserted;
+		const index = insertionIndex( order, selectedRoot );
+		insertBlocks( named, index, '', true );
+		setLibraryOpen( false );
+		speak(
+			sprintf(
+				/* translators: 1: template name, 2: position. */
+				__(
+					'“%1$s” was inserted as section %2$d. Existing sections stay unchanged.',
+					'vereinswerk'
+				),
+				item.title,
+				index + 1
+			)
+		);
 	};
 
 	return (
@@ -324,16 +533,50 @@ export default function PageStructure() {
 				variant="primary"
 				icon={ plus }
 				className="vw-structure__add"
-				onClick={ () =>
-					setIsInserterOpened( {
-						rootClientId: undefined,
-						insertionIndex: blocks.length,
-						tab: 'patterns',
-					} )
-				}
+				onClick={ () => setLibraryOpen( true ) }
 			>
 				{ __( 'Add section', 'vereinswerk' ) }
 			</Button>
+			<p className="vw-structure__note">
+				{ selectedRoot
+					? __(
+							'New sections are inserted below the selected section.',
+							'vereinswerk'
+						)
+					: __(
+							'New sections are inserted at the end of the page.',
+							'vereinswerk'
+						) }
+			</p>
+			<CheckboxControl
+				__nextHasNoMarginBottom
+				className="vw-structure__protect"
+				label={ __( 'Protect the layout of sections', 'vereinswerk' ) }
+				help={ __(
+					'Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident.',
+					'vereinswerk'
+				) }
+				checked={ !! protect }
+				onChange={ ( on ) =>
+					setPreference( 'vereinswerk', 'protectLayout', on )
+				}
+			/>
+			{ revisionsCount > 0 && lastRevisionId && (
+				<Button
+					variant="link"
+					icon={ backup }
+					className="vw-structure__revisions"
+					href={ `${ config.adminUrl ?? '/wp-admin/' }revision.php?revision=${ lastRevisionId }` }
+				>
+					{ __( 'Restore an earlier version', 'vereinswerk' ) }
+				</Button>
+			) }
+			{ libraryOpen && (
+				<Library
+					onClose={ () => setLibraryOpen( false ) }
+					onInsert={ onInsert }
+				/>
+			) }
 		</div>
 	);
 }

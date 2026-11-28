@@ -7,6 +7,7 @@
 
 namespace Vereinswerk\Theme\Editor;
 
+use Vereinswerk\Kernel\V1\Editor\UsageIndex;
 use Vereinswerk\Kernel\V1\Editor\UserMode;
 use Vereinswerk\Theme\Theme;
 
@@ -55,9 +56,34 @@ final class EditorAssets {
 				array(
 					'mode'      => $mode,
 					'openPanel' => isset( $_GET['vw_panel'] ) ? sanitize_key( wp_unslash( $_GET['vw_panel'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'style'     => isset( $_GET['vw_style'] ) ? sanitize_key( wp_unslash( $_GET['vw_style'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'tour'      => isset( $_GET['vw_tour'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'adminUrl'  => admin_url( '/' ),
+					'boxesUrl'  => current_user_can( 'edit_theme_options' ) ? admin_url( 'admin.php?page=vereinswerk#/gestalten/boxen' ) : '',
+					'helpUrl'   => admin_url( 'admin.php?page=vereinswerk#/hilfe' ),
+					'library'   => PatternLibrary::editor_data(),
+					'usage'     => self::style_usage(),
 				)
 			) . ';',
 			'before'
 		);
+	}
+
+	/**
+	 * Verwendung der Block-Stile über alle Seiten (für „betrifft N Elemente auf M Seiten“, E04.15).
+	 *
+	 * @return array<string,array{elements: int, pages: int}> Stilname => Zahlen.
+	 */
+	public static function style_usage(): array {
+		if ( ! class_exists( UsageIndex::class ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( (array) ( UsageIndex::summary()['styles'] ?? array() ) as $key => $entry ) {
+			$style = substr( (string) $key, (int) strrpos( (string) $key, '/' ) + 1 );
+			$out[ $style ]['elements'] = ( $out[ $style ]['elements'] ?? 0 ) + (int) ( $entry['count'] ?? 0 );
+			$out[ $style ]['pages']    = max( $out[ $style ]['pages'] ?? 0, (int) ( $entry['posts'] ?? 0 ) );
+		}
+		return $out;
 	}
 }

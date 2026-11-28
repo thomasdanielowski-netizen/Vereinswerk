@@ -50,13 +50,13 @@ final class PatternLibrary {
 	 */
 	public static function categories(): array {
 		return array(
-			'vereinswerk-startseiten' => __( 'Home pages', 'vereinswerk' ),
 			'vereinswerk-banner'      => __( 'Banners', 'vereinswerk' ),
 			'vereinswerk-text-bild'   => __( 'Text and image', 'vereinswerk' ),
 			'vereinswerk-karten'      => __( 'Cards', 'vereinswerk' ),
 			'vereinswerk-zahlen'      => __( 'Numbers', 'vereinswerk' ),
 			'vereinswerk-hinweise'    => __( 'Quotes and notices', 'vereinswerk' ),
 			'vereinswerk-aufrufe'     => __( 'Calls to action', 'vereinswerk' ),
+			'vereinswerk-startseiten' => __( 'Home pages', 'vereinswerk' ),
 		);
 	}
 
@@ -159,6 +159,14 @@ final class PatternLibrary {
 				'postTypes'   => array_values( array_map( 'strval', (array) ( $pattern['postTypes'] ?? array() ) ) ),
 			);
 		}//end foreach
+		// Reihenfolge: Kategorien wie in categories(), innerhalb davon wie im Metadaten-Register.
+		$cat_order  = array_flip( array_keys( self::categories() ) );
+		$meta_order = array_flip( array_keys( $meta ) );
+		usort(
+			$items,
+			static fn( array $a, array $b ): int => array( $cat_order[ $a['categories'][0] ] ?? 99, $meta_order[ $a['name'] ] ?? 999 )
+				<=> array( $cat_order[ $b['categories'][0] ] ?? 99, $meta_order[ $b['name'] ] ?? 999 )
+		);
 		/**
 		 * Einträge der Vorlagenbibliothek ergänzen oder ändern.
 		 *
