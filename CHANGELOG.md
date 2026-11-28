@@ -12,7 +12,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Produktname „Wir-mittendrin“ statt „Vereinswerk“ (der alte Name war nicht frei): Theme `wir-mittendrin`, Begleitplugin `wir-mittendrin-core` („Wir-mittendrin Core“), Text-Domains, PHP-Namensraum `WirMittendrin\`, Konstanten `WIR_MITTENDRIN_*`, Optionen, Metafelder, Hooks und REST-Namensraum `wir-mittendrin/v1` (ADR-030)
 - Testinstallationen mit 0.4.0 bitte entfernen und mit 0.4.1 neu aufsetzen; Einstellungen unter den alten Namen werden nicht übernommen
 
-## [0.4.0] – 28.11.2026 (Entwicklungsstand Phase 4b-2, Freigabe ausstehend; nicht für den Produktivbetrieb)
+## [0.4.0] – 28.11.2026 (Entwicklungsstand Phase 4b-2, freigegeben am 28.11.2026; nicht für den Produktivbetrieb)
 
 ### Added
 - Einrichtungsassistent mit neun Bildschirmen (alle 13 Punkte aus A07): überspringbar, später fortsetzbar, erneut startbar; nichts wird überschrieben, neue Seiten als Entwurf, vorher automatische Sicherung; Inhalte in der Sprache der Webseite (ADR-028)

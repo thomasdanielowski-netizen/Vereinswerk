@@ -147,7 +147,7 @@ Alle 22 Aufnahmen: `docs/berichte/phase-4b-1/`.
 | E2E Chromium lokal | **36 / 36 bestanden**; Rundreise, Dialog und Warnung zusätzlich in Firefox und WebKit lokal grün |
 | axe/Überlauf Verwaltung | **120 / 120** ohne schwere Verstöße und ohne Überlauf |
 | CI Baseline | Lauf **46141801597** (Commit `f5f1260`): **alle Jobs grün**; visuelle Baseline neu erzeugt (56 neue Verwaltungsaufnahmen; 4 geänderte: `klarheit-404-*`, gewollt, weil „Nach oben“ jetzt in der Fußbereichsfläche steht) |
-| CI Prüflauf | Lauf **46142502926** (Commit `bb377ff`) gegen die übernommene Baseline: **alle 17 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, visuelle Prüfung der Designs und der Verwaltung (T-VIS-ADMIN), UX-Entwürfe, Lint/Unit/Build, Pakete mit Theme Check und Plugin Check, MariaDB-Vorschau |
+| CI Prüflauf | Lauf **46142502926** (Commit `bb377ff`) gegen die übernommene Baseline: **alle 16 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, visuelle Prüfung der Designs und der Verwaltung (T-VIS-ADMIN), UX-Entwürfe, Lint/Unit/Build, Pakete mit Theme Check und Plugin Check, MariaDB-Vorschau |
 
 **Abgleich mit den freigegebenen Entwürfen (T-VIS-ADMIN, Seite an Seite):**
 

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Phase 4b-2, 28.11.2026); Bestätigung mit der Freigabe von 4b-2 |
+| Status | **entschieden** (Freigabe 9, 28.11.2026; vorgeschlagen in Phase 4b-2) |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
 | Betrifft | `themes/wir-mittendrin/inc/Admin/Assistant.php`, `inc/Admin/QuickStart.php`, `src/admin/screens/assistant.js`, `src/admin/screens/quick-start.js` |

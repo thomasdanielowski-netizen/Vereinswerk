@@ -397,3 +397,16 @@ Wortlaut: „4b-1 freigegeben, ADR-027 einverstanden, plane 4b-2“ (Phasenberic
 | Offene Experteneinstellungen aus dem Bericht 4b-1 | **nach Phase 5 verschoben** (mit dem Seitenbaukasten, wo jede Gestaltung in allen vier Designs visuell abgenommen wird): A17.20–24, A17.27–30, A17.34, A17.35, A17.37 (Typografie, Layoutwerte, Button-/Bildstil, reduzierte Animation), A15.12, A15.13, A15.15–19, A15.22 (weitere Kopfbereich-Optionen), A16.23 (Reihenfolge Fußbereich), A06.13–21 (Expertenmodus im Editor), A05.21, A05.22, E02.17 (Bereiche „Mobile Darstellung“ und „Barrierefreiheit“). Keine Abschwächung, nur andere Phase |
 | Einrichtungsassistent | **9 Bildschirme** wie im freigegebenen Entwurf 4a; alle 13 Punkte aus A07.03–15 werden darin abgedeckt (Name und Beschreibung, Farben und Schrift jeweils gemeinsam; Beispielinhalte als Option im Schritt „Seiten“; Vorschau in der Zusammenfassung). T-E2E-WIZARD prüft die 13 Punkte |
 | Phase 4b-2 | beginnt nach Plan: Einrichtungsassistent, Schnellstart (Startseite, Unterseite, Beitrag, Navigation), Vorlagenbibliothek und Seitenaufbau, Vererbung im Editor, Editor-Hilfen, Vorbereitung der Nutzertest-Runde 1 |
+
+## Freigabe 9 – Teilphase 4b-2 und Produktname (28.11.2026)
+
+Vorlauf: Der Auftraggeber stellte fest, dass „Vereinswerk“ nicht frei ist, und gab vor: „Neuer Name: ersetze Vereinswerk durch Wir-mittendrin“. Umgesetzt als eigener Schritt (Version 0.4.1, ADR-030, Bericht `docs/berichte/umbenennung-wir-mittendrin.md`).
+
+Wortlaut der Freigabe: „Schreibweise passt, 4b-2 freigegeben“.
+
+| Punkt | Entscheidung |
+|---|---|
+| Produktname | **„Wir-mittendrin“** (mit Bindestrich, „m“ klein), Plugin **„Wir-mittendrin Core“**; Kurznamen `wir-mittendrin`, `wir-mittendrin-core` (ADR-030). Der Verein heißt in der Dokumentation weiter „Wir mittendrin e. V.“ |
+| Teilphase 4b-2 | freigegeben; die in 4b-2 umgesetzten Backlog-Einträge (78) sind damit abgenommen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; die Nutzertest-Runde 1 steht weiter aus (Status „nicht durchgeführt“) |
+| ADR-028, ADR-029 | entschieden (bisher vorgeschlagen; Bestätigung mit der Freigabe von 4b-2 vorgesehen) |
+| Offen, nicht entschieden | Umbenennung des GitHub-Repositorys; Schutz vor fremden Updates und Verteilungsweg (ADR-030 Nr. 4, mit Phase 9); Termin und Teilnehmende der Nutzertest-Runde 1; Planung von Phase 5 |

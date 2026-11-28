@@ -5,7 +5,7 @@
 | Phase | 4a – UX-Entwürfe der Administrationsoberfläche (Plan §10, §10.1, §22, Q4/Q5) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-4a-ux-entwuerfe` (von `claude/phase-3-design-system`) |
-| Stand | Commit `60415db` (Entwurf, Tests, Doku) + Abschlusscommit dieses Berichts; CI grün (Lauf 46134570158, 17/17 Jobs) |
+| Stand | Commit `60415db` (Entwurf, Tests, Doku) + Abschlusscommit dieses Berichts; CI grün (Lauf 46134570158, 16/16 Jobs) |
 | Verfasst von | Claude (Projektteam) |
 | Klickbarer Entwurf | privates Artifact: <https://claude.ai/artifact/AnWD5doeqDBXKzEPmqUV9E> · im Repository: `docs/ux/entwurf/` (lokal: `npm run start:ux`) |
 | Freigabe der Entwürfe (Beginn 4b) | **erteilt am 28.11.2026**; Nutzertest erst am Produkt in 4b (siehe `docs/projekt/ergaenzungen-freigaben.md`, Freigabe 6) |
@@ -153,7 +153,7 @@ Alle 56 Aufnahmen liegen in `docs/berichte/phase-4a/`: 14 Bildschirme × Einstei
 | `tests/ux` lokal | **119 / 119 bestanden** (emuliert) |
 | Vitest | **24 / 24 bestanden** (davon neu: `admin-ui.test.js`) |
 | `npm run lint:js`, `lint:css`, `check:backlog` | ohne Befund |
-| CI | Lauf 46134570158 (Commit `0e22f04`, enthält `60415db`): **17 / 17 Jobs grün**, darunter erstmals „UX-Entwürfe (Build, axe, Tastaturabläufe)“. Die Läufe zu `fd517e8` und `60415db` wurden durch Folge-Pushes abgebrochen. |
+| CI | Lauf 46134570158 (Commit `0e22f04`, enthält `60415db`): **16 / 16 Jobs grün**, darunter erstmals „UX-Entwürfe (Build, axe, Tastaturabläufe)“. Die Läufe zu `fd517e8` und `60415db` wurden durch Folge-Pushes abgebrochen. |
 | Einsteiger-Checkliste | 12 / 12 Bildschirme erfüllt (Selbstprüfung). Grenzfall: der Kopfbereich mit 6 Einstellungen |
 | Szenario-Abgleich | 15 abgedeckt (9 davon automatisch geprüft), 6 teilweise, 1 Lücke |
 

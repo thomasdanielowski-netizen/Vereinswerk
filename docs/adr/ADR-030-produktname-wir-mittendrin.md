@@ -16,7 +16,7 @@
 
 ## Entscheidung
 
-1. **Neuer Name:** sichtbar **„Wir-mittendrin“**, das Begleitplugin heißt **„Wir-mittendrin Core“**.
+1. **Neuer Name:** sichtbar **„Wir-mittendrin“** (mit Bindestrich, „m“ klein), das Begleitplugin heißt **„Wir-mittendrin Core“**. Schreibweise bestätigt mit Freigabe 9 („Schreibweise passt“).
 2. **Schreibweisen im Code:**
 
    | Art | alt | neu |
