@@ -140,7 +140,8 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 | CI 2 | Lauf **46167236014** (Commit `63143f5`, `[visual-baseline]`): **alle 16 Jobs grün**. Baseline nicht übernommen, weil danach noch Silbentrennung und Übersetzungen dazukamen. |
 | CI 3 | Lauf **46169187281** (Commit `5e217df`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der neuen Referenzbilder fiel auf, dass „Links immer unterstreichen“ auch den Namen im Kopfbereich und das Menü im Fußbereich unterstrich (Abschnitt 5); Baseline deshalb nicht übernommen. |
 | CI 4 (Baseline) | Lauf **46170302763** (Commit `e0fbb61`, `[visual-baseline]`): **15 von 16 Jobs grün**, visuelle Prüfung grün; daraus die Baseline übernommen (240 neue Referenzbilder, 151 geänderte: neue Navigationseinträge der Verwaltung, Silbentrennung in schmalen Karten, geänderte Vorlagen; durchgesehen). Rot: E2E WebKit, Test `T-E2E-BOX` – WebKit hob beim Öffnen der Seitenleiste die Blockauswahl auf und erzeugte die Blöcke neu (Testablauf, kein Produktfehler; im Lauf davor war derselbe Test grün). Test korrigiert, lokal 3 × in drei Engines grün. |
-| CI 5 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
+| CI 5 (Prüflauf) | Lauf **46171871066** (Commit `71971da`): **15 von 16 Jobs grün** – E2E in Chromium, Firefox und WebKit, visuelle Prüfung gegen die übernommene Baseline, Paketbau mit Theme- und Plugin-Check. Rot: Projektprüfungen, weil die CI die Backlog-Prüfung noch mit Phase „4b“ aufrief (nur in `package.json` auf Phase 5 umgestellt). Workflow korrigiert. |
+| CI 6 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
 
 ---
 
