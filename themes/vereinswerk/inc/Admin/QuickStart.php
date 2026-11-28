@@ -122,6 +122,7 @@ final class QuickStart {
 				'post_title'    => $title,
 				'post_content'  => wp_slash( "<!-- wp:paragraph -->\n<p></p>\n<!-- /wp:paragraph -->" ),
 				'post_category' => $category && term_exists( $category, 'category' ) ? array( $category ) : array(),
+				'meta_input'    => array( Assistant::PAGE_META => 1 ),
 			),
 			true
 		);
@@ -186,6 +187,7 @@ final class QuickStart {
 				'post_status'  => 'publish',
 				'post_title'   => Assistant::in_site_locale( static fn() => __( 'Main menu', 'vereinswerk' ) ),
 				'post_content' => wp_slash( $links ),
+				'meta_input'   => array( Assistant::PAGE_META => 1 ),
 			)
 		);
 		return true;

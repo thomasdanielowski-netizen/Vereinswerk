@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T13:28:30+00:00\n"
+"POT-Creation-Date: 2026-11-28T13:36:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -117,17 +117,17 @@ msgid "Show"
 msgstr "Zeigen"
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:231
+#: src/editor/index.js:244
 msgid "Global"
 msgstr "Global"
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:251
+#: src/editor/index.js:264
 msgid "Individual"
 msgstr "Individuell"
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:269
+#: src/editor/index.js:282
 msgid "Use global setting"
 msgstr "Globale Einstellung verwenden"
 
@@ -346,7 +346,7 @@ msgid "Donate"
 msgstr "Spenden"
 
 #: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:811
+#: inc/Admin/Assistant.php:812
 #: patterns/footer-2sp.php:26
 #: patterns/footer-3sp.php:26
 #: patterns/footer-4sp.php:26
@@ -426,44 +426,44 @@ msgid "The new pages were added to your menu. They appear there as soon as they 
 msgstr "Die neuen Seiten wurden deinem Menü hinzugefügt. Sie erscheinen dort, sobald sie veröffentlicht sind."
 
 #: inc/Admin/Assistant.php:713
-#: inc/Admin/QuickStart.php:187
+#: inc/Admin/QuickStart.php:188
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr "Hauptmenü"
 
-#: inc/Admin/Assistant.php:717
+#: inc/Admin/Assistant.php:718
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr "Ein Menü wurde angelegt. Seiten erscheinen darin, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:796
+#: inc/Admin/Assistant.php:797
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr "Stellt euren Verein hier vor: wer ihr seid, was ihr tut und für wen ihr da seid."
 
-#: inc/Admin/Assistant.php:798
+#: inc/Admin/Assistant.php:799
 msgid "Here you will find news from our club."
 msgstr "Hier findest du Neuigkeiten aus unserem Verein."
 
-#: inc/Admin/Assistant.php:803
+#: inc/Admin/Assistant.php:804
 msgid "Explain here how people can support your club."
 msgstr "Erklärt hier, wie man euren Verein unterstützen kann."
 
-#: inc/Admin/Assistant.php:805
+#: inc/Admin/Assistant.php:806
 msgid "We look forward to hearing from you."
 msgstr "Wir freuen uns auf deine Nachricht."
 
-#: inc/Admin/Assistant.php:807
+#: inc/Admin/Assistant.php:808
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr "Bitte prüft diese Angaben sorgfältig und ergänzt, was fehlt. Diese Vorlage ist keine Rechtsberatung."
 
-#: inc/Admin/Assistant.php:808
+#: inc/Admin/Assistant.php:809
 msgid "Information according to § 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: inc/Admin/Assistant.php:809
+#: inc/Admin/Assistant.php:810
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr "Vertreten durch: [Namen der vertretungsberechtigten Vorstandsmitglieder]"
 
-#: inc/Admin/Assistant.php:810
+#: inc/Admin/Assistant.php:811
 msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 
@@ -636,7 +636,7 @@ msgstr "Bitte wähle einen Aufbau."
 msgid "Please enter a title."
 msgstr "Bitte gib einen Titel ein."
 
-#: inc/Admin/QuickStart.php:148
+#: inc/Admin/QuickStart.php:149
 msgid "Please choose at least one page."
 msgstr "Bitte wähle mindestens eine Seite."
 
@@ -646,7 +646,7 @@ msgid "Text"
 msgstr "Text"
 
 #: inc/Design/BlockStyles.php:59
-#: src/editor/index.js:169
+#: src/editor/index.js:182
 msgid "Rounded corners"
 msgstr "Abgerundete Ecken"
 
@@ -2880,7 +2880,7 @@ msgid "spacing of the design"
 msgstr "Abstand des Designs"
 
 #: src/admin/screens/boxes.js:321
-#: src/editor/index.js:167
+#: src/editor/index.js:180
 msgid "Inner spacing"
 msgstr "Innenabstand"
 
@@ -3660,7 +3660,7 @@ msgstr "Sicherheit"
 #: src/admin/screens/help.js:102
 #: src/editor/page-structure.js:570
 msgid "Restore an earlier version"
-msgstr "Frühere Version wiederherstellen"
+msgstr "Eine frühere Version wiederherstellen"
 
 #: src/admin/screens/help.js:104
 msgid "Pages and posts: in the editor open “Revisions” in the sidebar."
@@ -4418,115 +4418,115 @@ msgstr "Bitte bestätigen"
 
 #: src/editor/index.js:54
 #: src/editor/index.js:58
-#: src/editor/index.js:357
+#: src/editor/index.js:370
 msgid "Page structure"
 msgstr "Seitenaufbau"
 
-#: src/editor/index.js:135
+#: src/editor/index.js:148
 msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
 msgstr "Bitte speichere zuerst deine Änderungen. Danach kannst du den Modus wechseln – es geht nichts verloren."
 
-#: src/editor/index.js:155
+#: src/editor/index.js:168
 msgid "Switch to beginner mode"
 msgstr "Zum Einsteigermodus wechseln"
 
-#: src/editor/index.js:156
+#: src/editor/index.js:169
 msgid "Switch to expert mode"
 msgstr "Zum Expertenmodus wechseln"
 
-#: src/editor/index.js:164
+#: src/editor/index.js:177
 msgid "Background colour"
 msgstr "Hintergrundfarbe"
 
-#: src/editor/index.js:165
+#: src/editor/index.js:178
 msgid "Text colour"
 msgstr "Textfarbe"
 
-#: src/editor/index.js:166
+#: src/editor/index.js:179
 msgid "Font size"
 msgstr "Schriftgröße"
 
-#: src/editor/index.js:168
+#: src/editor/index.js:181
 msgid "Outer spacing"
 msgstr "Außenabstand"
 
-#: src/editor/index.js:170
+#: src/editor/index.js:183
 msgid "Border"
 msgstr "Rahmen"
 
-#: src/editor/index.js:171
+#: src/editor/index.js:184
 msgid "Shadow"
 msgstr "Schatten"
 
-#: src/editor/index.js:172
+#: src/editor/index.js:185
 msgid "Image proportions"
 msgstr "Bildformat"
 
 #. translators: 1: number of elements, 2: number of pages.
-#: src/editor/index.js:191
+#: src/editor/index.js:204
 #, js-format
 msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
 msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
 msgstr[0] "Elemente mit diesem Stil: %1$d (auf %2$d Seite). Globale Änderungen wirken auf alle."
 msgstr[1] "Elemente mit diesem Stil: %1$d (auf %2$d Seiten). Globale Änderungen wirken auf alle."
 
-#: src/editor/index.js:202
+#: src/editor/index.js:215
 msgid "Change globally"
 msgstr "Global ändern"
 
-#: src/editor/index.js:221
+#: src/editor/index.js:234
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:233
+#: src/editor/index.js:246
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
 
-#: src/editor/index.js:241
+#: src/editor/index.js:254
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
 
-#: src/editor/index.js:286
+#: src/editor/index.js:299
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
 
-#: src/editor/index.js:335
+#: src/editor/index.js:348
 msgid "Introduction to the editor"
 msgstr "Einführung in den Editor"
 
-#: src/editor/index.js:336
+#: src/editor/index.js:349
 msgid "Get started"
 msgstr "Los geht’s"
 
-#: src/editor/index.js:343
+#: src/editor/index.js:356
 msgid "Your draft is ready"
 msgstr "Dein Entwurf ist bereit"
 
-#: src/editor/index.js:346
+#: src/editor/index.js:359
 msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
 msgstr "Klicke auf einen Text oder ein Bild auf der Seite, um es zu ändern. Beispieltexte und Platzhalterbilder sind zum Ersetzen da."
 
-#: src/editor/index.js:359
+#: src/editor/index.js:372
 msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
 msgstr "Rechts siehst du alle Abschnitte der Seite. Dort verschiebst, versteckst oder löschst du sie oder fügst neue aus der Vorlagenbibliothek hinzu."
 
-#: src/editor/index.js:371
+#: src/editor/index.js:384
 msgid "Publish when you are ready"
 msgstr "Veröffentlichen, wenn alles passt"
 
-#: src/editor/index.js:377
+#: src/editor/index.js:390
 msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Vereinswerk checks for missing image descriptions and other small issues."
 msgstr "Auf deiner Webseite ist nichts zu sehen, bis du auf „Veröffentlichen“ klickst. Vorher prüft Vereinswerk fehlende Bildbeschreibungen und andere Kleinigkeiten."
 
-#: src/editor/index.js:413
+#: src/editor/index.js:427
 msgid "Show introduction"
 msgstr "Einführung anzeigen"
 
-#: src/editor/index.js:435
+#: src/editor/index.js:449
 msgid "There are unpublished changes in Vereinswerk. Changes made here and the Vereinswerk draft can affect the same properties – publish or discard the draft in Vereinswerk first."
 msgstr "In Vereinswerk gibt es unveröffentlichte Änderungen. Änderungen hier und der Vereinswerk-Entwurf können dieselben Eigenschaften betreffen – veröffentliche oder verwirf den Entwurf in Vereinswerk zuerst."
 
-#: src/editor/index.js:447
+#: src/editor/index.js:461
 msgid "Open Vereinswerk"
 msgstr "Vereinswerk öffnen"
 

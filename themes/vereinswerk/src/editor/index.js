@@ -113,15 +113,28 @@ domReady( () => {
 		} );
 		return;
 	}
-	if (
-		config.openPanel === 'seitenaufbau' ||
-		( config.mode === 'beginner' &&
-			select( editorStore )?.getCurrentPostType?.() === 'page' )
-	) {
+	const openStructure = () =>
 		dispatch( 'core/interface' )?.enableComplementaryArea(
 			'core',
 			`${ SIDEBAR }/${ SIDEBAR }`
 		);
+	if ( config.openPanel === 'seitenaufbau' ) {
+		openStructure();
+		return;
+	}
+	if ( config.mode === 'beginner' ) {
+		// Im Einsteigermodus öffnet sich der Seitenaufbau bei Seiten von selbst – erst, wenn
+		// der Editor den Beitragstyp kennt (bei domReady ist er oft noch nicht geladen).
+		const unsubscribe = subscribe( () => {
+			const type = select( editorStore ).getCurrentPostType();
+			if ( ! type ) {
+				return;
+			}
+			unsubscribe();
+			if ( type === 'page' ) {
+				openStructure();
+			}
+		} );
 	}
 } );
 
@@ -400,8 +413,9 @@ registerPlugin( 'vereinswerk-tour', {
 		const { set } = useDispatch( preferencesStore );
 		const show = ( config.tour && ! done ) || forced;
 		useEffect( () => {
-			if ( show ) {
-				// Nur eine Einführung: die allgemeine WordPress-Begrüßung entfällt.
+			if ( show || config.mode === 'beginner' ) {
+				// Nur eine Einführung: Die allgemeine WordPress-Begrüßung entfällt nach einem
+				// Schnellstart und im Einsteigermodus (eigene Einführung, Hilfe im Seitenaufbau).
 				set( 'core/edit-post', 'welcomeGuide', false );
 			}
 		}, [ show, set ] );

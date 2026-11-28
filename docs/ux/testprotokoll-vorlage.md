@@ -1,26 +1,5 @@
-# Testprotokoll – Entwurf Phase 4a
+# Testprotokoll (ersetzt)
 
-| Feld | Eintrag |
-|---|---|
-| Testperson (anonym) | P__ |
-| Datum, Uhrzeit | |
-| Gerät, Browser | |
-| Erfahrung mit WordPress | keine / wenig / viel |
-| Moderation, Protokoll | |
+Diese Vorlage gehörte zum Test am UX-Entwurf der Phase 4a. Der Test wurde nicht durchgeführt (Freigabe 6: „Nutzertest erst am Produkt“).
 
-| Nr. | Erfolg (ja / teilweise / nein) | Zeit (mm:ss) | Fehlklicks | Hilfebedarf (0–3) | SEQ (1–7) | Beobachtungen und wörtliche Aussagen |
-|---|---|---|---|---|---|---|
-| 1 Einrichten | | | | | | |
-| 2 Farben ansehen | | | | | | |
-| 3 Design ausprobieren | | | | | | |
-| 4 Abschnitte ordnen | | | | | | |
-| 5 Vorlage einfügen | | | | | | |
-| 6 Slideshow | | | | | | |
-
-**Abschlussfragen:**
-
-1. Am einfachsten / am schwierigsten:
-2. Unverständliche Wörter:
-3. Zutrauen, die Webseite zu pflegen (ja / eher ja / eher nein / nein), Begründung:
-
-**Einwilligung** zur anonymisierten Auswertung erteilt: ☐ ja
+Für die Nutzertest-Runde 1 gilt der [Protokollbogen in docs/tests/nutzertests/protokoll-vorlage.md](../tests/nutzertests/protokoll-vorlage.md) zusammen mit dem [Testleitfaden](testleitfaden.md).

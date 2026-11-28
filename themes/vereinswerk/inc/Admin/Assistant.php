@@ -712,6 +712,7 @@ final class Assistant {
 				'post_status'  => 'publish',
 				'post_title'   => self::in_site_locale( static fn() => __( 'Main menu', 'vereinswerk' ) ),
 				'post_content' => wp_slash( $links ),
+				'meta_input'   => array( self::PAGE_META => 1 ),
 			)
 		);
 		return self::line( 'menu', 'ok', __( 'A menu was created. Pages appear in it as soon as they are published.', 'vereinswerk' ) );

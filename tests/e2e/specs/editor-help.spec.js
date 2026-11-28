@@ -102,9 +102,9 @@ test.describe( 'Editor-Hilfen', () => {
 		try {
 			await page.goto( '/wp-admin/site-editor.php' );
 			await expect(
-				page
-					.locator( '.components-snackbar' )
-					.filter( { hasText: 'There are unpublished changes in Vereinswerk.' } )
+				page.locator( '.components-snackbar' ).filter( {
+					hasText: 'There are unpublished changes in Vereinswerk.',
+				} )
 			).toBeVisible( { timeout: 20000 } );
 		} finally {
 			await requestUtils.rest( {

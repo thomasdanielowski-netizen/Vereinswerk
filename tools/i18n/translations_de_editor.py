@@ -375,7 +375,6 @@ EDITOR = {
 'New sections are inserted at the end of the page.': 'Neue Abschnitte kommen ans Ende der Seite.',
 'Protect the layout of sections': 'Aufbau der Abschnitte schützen',
 'Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident.': 'Texte und Bilder bleiben bearbeitbar; Spalten, Abstände und die Anordnung innerhalb eines Abschnitts lassen sich nicht versehentlich ändern.',
-'Restore an earlier version': 'Frühere Version wiederherstellen',
 # Verwaltung: Startseite, Seitenlayouts, Suche
 'Sections of the home page in the page structure': 'Abschnitte der Startseite im Seitenaufbau',
 'Page layouts': 'Seitenlayouts',
