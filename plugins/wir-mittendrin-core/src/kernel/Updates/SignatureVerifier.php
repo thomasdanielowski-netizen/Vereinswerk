@@ -44,7 +44,7 @@ final class SignatureVerifier {
 	 * @var array<string,string>
 	 */
 	private const PACKAGES = array(
-		'theme:wir-mittendrin'                            => 'wir-mittendrin',
+		'theme:wir-mittendrin' => 'wir-mittendrin',
 		'plugin:wir-mittendrin-core/wir-mittendrin-core.php' => 'wir-mittendrin-core',
 	);
 

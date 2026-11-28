@@ -37,10 +37,9 @@
 
 ## 2. Zusätzlich
 
-- **Schutz vor fremden Updates:**
-  - Theme und Plugin tragen den Header `Update URI` (Repository-Adresse).
-  - WordPress fragt für diese Pakete deshalb nicht bei wordpress.org nach.
-  - Der eigene Update-Weg folgt wie geplant in Phase 9 (ADR-018).
+- **Schutz vor fremden Updates: offen.**
+  - Den Header `Update URI` hatte ich ergänzt. Der Theme Check in der CI hat ihn als Pflichtfehler gemeldet (Lauf 46154130468), weil er nur für Themes außerhalb des wordpress.org-Verzeichnisses gedacht ist. Plugin Check behandelt ihn ebenso.
+  - Das widerspricht A03.01 und A03.28 („Theme Check / Plugin Check ohne Fehler“). Deshalb habe ich ihn wieder entfernt und die Frage in ADR-030 Nr. 4 als Entscheidung für dich festgehalten.
 - **Verfügbarkeit geprüft (28.11.2026):** `wir-mittendrin` und `wir-mittendrin-core` sind im Plugin- und im Theme-Verzeichnis von wordpress.org frei; die Suche nach „mittendrin“ findet dort nichts. **Markenrecht und Domain sind nicht geprüft.**
 - **Version 0.4.1** in allen Versionsangaben (Theme, Plugin, Kernel, Pakete, Hilfs-Plugin).
 - **Dokumentation:**
@@ -59,6 +58,7 @@
 | Projektprüfungen lokal | OK (Kernel synchron, theme.json gültig, Kontrast, Backlog, Matrix) |
 | E2E lokal, Chromium, Gesamtlauf | **54 / 54** |
 | Pakete | reproduzierbar gebaut (zwei Bauläufe, gleiche Prüfsummen) |
+| CI Lauf 46154130468 | abgebrochen durch neuen Push; vorher zwei Befunde: Kernel-Kopie nicht synchron (Formatierung, behoben) und Theme Check: `Update URI` unzulässig (entfernt, siehe oben) |
 | CI Baseline-Lauf | Ergebnis im Nachtrag |
 | CI Prüflauf | Ergebnis im Nachtrag |
 
@@ -68,8 +68,8 @@
 
 | Datei | SHA-256 |
 |---|---|
-| `wir-mittendrin-0.4.1.zip` | `847b4b69331824d44ebf15846ef3d7bbf837c0b9cbc5219f94950c2ae12b3bad` |
-| `wir-mittendrin-core-0.4.1.zip` | `8f49279bdf3bdb5a799e205ceb023abe082414613b0b1bff6ea332d5d7513836` |
+| `wir-mittendrin-0.4.1.zip` | `1d5b75a27781972a72259c465a1a4308d49c40036e1c6dd6e708b39f03e9f4c4` |
+| `wir-mittendrin-core-0.4.1.zip` | `e6de2bc97bde3839d6cf99c0f6fcefc815740333c11559071472face813de338` |
 | `wir-mittendrin-beispielinhalte-0.4.1.zip` | `5b8144c3c62606e3c0652e9abc9ef206511f35808e13ef41c4c4e92717695e76` |
 
 **Testinstallation:**
@@ -80,11 +80,12 @@
 ## 5. Hinweise und Risiken
 
 - **Verwechslung Produkt und Verein:** Das Produkt heißt „Wir-mittendrin“ (mit Bindestrich), der erste Anwendungsfall „Wir mittendrin e. V.“. Wenn das Produkt später auch anderen Vereinen angeboten wird, trägt es den Namen eines bestimmten Vereins – das ist bei Marke und Vermarktung zu bedenken.
-- **GitHub-Repository:** heißt weiter „Vereinswerk“. Es kann in den Repository-Einstellungen auf GitHub umbenannt werden; GitHub leitet alte Adressen weiter. Danach passe ich `Theme URI`, `Plugin URI` und `Update URI` an.
+- **GitHub-Repository:** heißt weiter „Vereinswerk“. Es kann in den Repository-Einstellungen auf GitHub umbenannt werden; GitHub leitet alte Adressen weiter. Danach passe ich `Theme URI` und `Plugin URI` an.
 - **Nebenbefund:** Beim Abschluss von 4b-2 war versehentlich ein lokaler Symlink `node_modules` in einen Commit geraten. Er ist entfernt; das Ignoriermuster deckt jetzt auch Symlinks ab.
 
 ## 6. Entscheidungen für dich
 
 1. Passt die Schreibweise **„Wir-mittendrin“** (mit Bindestrich, „m“ klein) für das Produkt, und „Wir-mittendrin Core“ für das Plugin?
 2. Soll das GitHub-Repository ebenfalls umbenannt werden (machst du in den GitHub-Einstellungen)?
-3. Die Freigabe von 4b-2 steht weiter aus; teste am besten gleich mit den 0.4.1-Paketen.
+3. **Schutz vor fremden Updates (ADR-030 Nr. 4):** Sollen Theme und Plugin später außerhalb von wordpress.org verteilt werden (dann `Update URI` mit einer begründeten Ausnahme bei Theme Check / Plugin Check) oder über das Verzeichnis? Mein Vorschlag: mit dem Update-Weg in Phase 9 entscheiden; bis dahin bleibt alles prüffrei.
+4. Die Freigabe von 4b-2 steht weiter aus; teste am besten gleich mit den 0.4.1-Paketen.

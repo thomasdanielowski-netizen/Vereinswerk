@@ -35,7 +35,7 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-027 | Architektur der Verwaltungs-App (Routen, Rechte-Matrix, Entwürfe, Konflikte, weiche Sperre, Hinweisbereich, Sicherungen) | entschieden (Freigabe 8) | [ADR-027-verwaltungs-app-architektur.md](ADR-027-verwaltungs-app-architektur.md) |
 | ADR-028 | Einrichtungsassistent und Schnellstart (Zustand statt Sofortänderung, Abschluss mit Sicherung, nichts überschreiben, Sprache der Webseite) | vorgeschlagen (Phase 4b-2) | [ADR-028-einrichtungsassistent-schnellstart.md](ADR-028-einrichtungsassistent-schnellstart.md) |
 | ADR-029 | Vorlagenbibliothek, Layoutschutz, Vererbungsanzeige und Hinweise vor dem Veröffentlichen | vorgeschlagen (Phase 4b-2) | [ADR-029-vorlagenbibliothek.md](ADR-029-vorlagenbibliothek.md) |
-| ADR-030 | Produktname „Wir-mittendrin“ statt „Vereinswerk“ (Schreibweisen, `Update URI`, keine Migration) | entschieden (28.11.2026) | [ADR-030-produktname-wir-mittendrin.md](ADR-030-produktname-wir-mittendrin.md) |
+| ADR-030 | Produktname „Wir-mittendrin“ statt „Vereinswerk“ (Schreibweisen, keine Migration; Schutz vor fremden Updates offen) | entschieden (28.11.2026), Nr. 4 offen | [ADR-030-produktname-wir-mittendrin.md](ADR-030-produktname-wir-mittendrin.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

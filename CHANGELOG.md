@@ -12,9 +12,6 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Produktname „Wir-mittendrin“ statt „Vereinswerk“ (der alte Name war nicht frei): Theme `wir-mittendrin`, Begleitplugin `wir-mittendrin-core` („Wir-mittendrin Core“), Text-Domains, PHP-Namensraum `WirMittendrin\`, Konstanten `WIR_MITTENDRIN_*`, Optionen, Metafelder, Hooks und REST-Namensraum `wir-mittendrin/v1` (ADR-030)
 - Testinstallationen mit 0.4.0 bitte entfernen und mit 0.4.1 neu aufsetzen; Einstellungen unter den alten Namen werden nicht übernommen
 
-### Added
-- Header `Update URI` in Theme und Plugin: WordPress fragt für diese Pakete nicht bei wordpress.org nach Updates (Schutz vor gleichnamigen fremden Paketen)
-
 ## [0.4.0] – 28.11.2026 (Entwicklungsstand Phase 4b-2, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added
