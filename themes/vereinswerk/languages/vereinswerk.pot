@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:05:29+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:24:08+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -20,22 +20,23 @@ msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/settings-form.js:245
+#: src/admin/app.js:117
+#: src/admin/app.js:122
 msgid "Publish"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:44
-#: src/admin/settings-form.js:252
 msgid "Save draft"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/designs.js:91
+#: src/admin/app.js:244
+#: src/admin/screens/colors-fonts.js:529
+#: src/admin/screens/designs.js:275
 msgid "Preview"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:58
-#: src/admin/settings-form.js:259
 msgid "Discard changes"
 msgstr ""
 
@@ -65,6 +66,8 @@ msgid "View preview"
 msgstr ""
 
 #: packages/admin-ui/src/components/draft-banner.js:36
+#: src/admin/components/section-actions.js:108
+#: src/admin/screens/navigation.js:420
 msgid "Discard"
 msgstr ""
 
@@ -73,10 +76,12 @@ msgid "Close message"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:29
+#: src/admin/screens/footer-settings.js:122
 msgid "Visible"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:30
+#: src/admin/screens/footer-settings.js:123
 #: src/editor/page-structure.js:152
 msgid "Hidden"
 msgstr ""
@@ -187,7 +192,8 @@ msgstr[1] ""
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/index.js:162
+#: src/admin/app.js:67
+#: src/admin/app.js:268
 msgid "Vereinswerk"
 msgstr ""
 
@@ -247,22 +253,52 @@ msgid "Empty: everybody chooses for themselves. Otherwise the mode is fixed for 
 msgstr ""
 
 #: inc/Admin/AdminShell.php:63
+#: src/admin/screens/cockpit.js:175
+#: src/admin/screens/index-entries.js:11
 msgid "Overview"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:67
+#: src/admin/screens/cockpit.js:148
+#: src/admin/screens/hubs.js:60
+#: src/admin/screens/index-entries.js:14
 msgid "Manage content"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:71
+#: src/admin/screens/boxes.js:171
+#: src/admin/screens/cockpit.js:155
+#: src/admin/screens/colors-fonts.js:342
+#: src/admin/screens/designs.js:193
+#: src/admin/screens/footer-settings.js:55
+#: src/admin/screens/header-settings.js:188
+#: src/admin/screens/hubs.js:115
+#: src/admin/screens/index-entries.js:19
+#: src/admin/screens/index-entries.js:84
+#: src/admin/screens/index-entries.js:97
+#: src/admin/screens/index-entries.js:124
+#: src/admin/screens/index-entries.js:137
+#: src/admin/screens/index-entries.js:147
+#: src/admin/screens/navigation.js:152
 msgid "Design the website"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:75
+#: src/admin/screens/admin-settings.js:30
+#: src/admin/screens/cockpit.js:165
+#: src/admin/screens/hubs.js:201
+#: src/admin/screens/index-entries.js:50
+#: src/admin/screens/index-entries.js:160
+#: src/admin/screens/modules.js:39
+#: src/admin/screens/organization.js:49
+#: src/admin/screens/tools.js:216
 msgid "Manage the website"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:79
+#: src/admin/screens/help.js:165
+#: src/admin/screens/index-entries.js:72
+#: src/admin/screens/index-entries.js:184
 msgid "Help"
 msgstr ""
 
@@ -312,6 +348,7 @@ msgid "Open privacy settings"
 msgstr ""
 
 #: inc/Admin/Cockpit.php:295
+#: src/admin/screens/header-settings.js:222
 msgid "Logo"
 msgstr ""
 
@@ -438,6 +475,7 @@ msgid "Show all images"
 msgstr ""
 
 #: inc/Design/BlockStyles.php:39
+#: src/admin/screens/colors-fonts.js:61
 msgid "Text"
 msgstr ""
 
@@ -500,6 +538,7 @@ msgid "Menus"
 msgstr ""
 
 #: inc/Design/DesignManager.php:518
+#: src/admin/screens/hubs.js:88
 msgid "Images and documents"
 msgstr ""
 
@@ -512,6 +551,11 @@ msgid "Forms and module settings"
 msgstr ""
 
 #: inc/Design/DesignManager.php:523
+#: src/admin/app.js:141
+#: src/admin/screens/colors-fonts.js:343
+#: src/admin/screens/hubs.js:137
+#: src/admin/screens/index-entries.js:28
+#: src/admin/screens/index-entries.js:96
 msgid "Colours and fonts"
 msgstr ""
 
@@ -536,7 +580,12 @@ msgstr ""
 msgid "This backup no longer exists."
 msgstr ""
 
-#: inc/Design/DesignManager.php:808
+#: inc/Design/DesignManager.php:656
+#: inc/Design/DesignManager.php:660
+msgid "This version no longer exists."
+msgstr ""
+
+#: inc/Design/DesignManager.php:857
 msgid "The design settings could not be saved."
 msgstr ""
 
@@ -590,6 +639,7 @@ msgid "Optional: a small version of your logo, for example only the symbol. It i
 msgstr ""
 
 #: inc/Design/Layout.php:192
+#: src/admin/screens/header-settings.js:235
 msgid "Logo size"
 msgstr ""
 
@@ -645,11 +695,11 @@ msgstr ""
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr ""
 
-#: inc/Design/Layout.php:372
+#: inc/Design/Layout.php:377
 msgid "Vereinswerk: header and footer"
 msgstr ""
 
-#: inc/Design/Layout.php:414
+#: inc/Design/Layout.php:419
 msgid "Donate now"
 msgstr ""
 
@@ -886,6 +936,7 @@ msgstr ""
 
 #: inc/Design/Manifest.php:44
 #: inc/Design/Manifest.php:61
+#: src/admin/screens/boxes.js:342
 msgid "Compact"
 msgstr ""
 
@@ -917,11 +968,15 @@ msgstr ""
 msgid "Classic with wave"
 msgstr ""
 
-#: inc/Design/Manifest.php:164
+#: inc/Design/Manifest.php:181
+#: src/admin/screens/boxes.js:165
+#: src/admin/screens/colors-fonts.js:391
+#: src/admin/screens/colors-fonts.js:481
+#: src/admin/screens/header-settings.js:245
 msgid "Standard"
 msgstr ""
 
-#: inc/Design/Manifest.php:165
+#: inc/Design/Manifest.php:182
 msgid "The original colours of the design"
 msgstr ""
 
@@ -939,7 +994,12 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:43
 #: inc/kernel/Organization/Organization.php:178
-#: src/admin/index.js:95
+#: src/admin/app.js:154
+#: src/admin/screens/hubs.js:212
+#: src/admin/screens/index-entries.js:55
+#: src/admin/screens/index-entries.js:159
+#: src/admin/screens/organization.js:50
+#: src/admin/screens/tools.js:30
 msgid "Organisation details"
 msgstr ""
 
@@ -1085,6 +1145,7 @@ msgstr ""
 #: patterns/footer-3sp.php:26
 #: patterns/footer-4sp.php:26
 #: patterns/footer-umfangreich.php:27
+#: src/admin/screens/organization.js:26
 msgid "Contact"
 msgstr ""
 
@@ -1096,6 +1157,10 @@ msgstr ""
 #: patterns/footer-3sp.php:35
 #: patterns/footer-4sp.php:35
 #: patterns/footer-umfangreich.php:36
+#: src/admin/screens/hubs.js:161
+#: src/admin/screens/index-entries.js:40
+#: src/admin/screens/index-entries.js:136
+#: src/admin/screens/navigation.js:153
 msgid "Navigation"
 msgstr ""
 
@@ -1210,100 +1275,1780 @@ msgctxt "Pattern title"
 msgid "Search form"
 msgstr ""
 
-#: src/admin/designs.js:37
-msgid "Done. Your content, menus and pictures were not changed."
+#: src/admin/app.js:93
+#: src/admin/hooks/use-designs.js:214
+#: src/admin/hooks/use-section.js:149
+msgid "Published. The changes are now visible on your website."
 msgstr ""
 
-#: src/admin/designs.js:57
-msgid "Choose the overall look of your website. Your content, menus and pictures always stay the same; only the design changes. Your adjustments are kept for each design."
+#: src/admin/app.js:121
+msgid "Publish all changes?"
 msgstr ""
 
-#: src/admin/designs.js:80
-msgid "Active"
-msgstr ""
-
-#: src/admin/designs.js:103
-#: src/admin/designs.js:132
-msgid "Use this design"
-msgstr ""
-
-#: src/admin/designs.js:116
-#: src/admin/designs.js:131
-msgid "Reset design settings"
-msgstr ""
-
-#. translators: %s: design name
-#: src/admin/designs.js:152
+#. translators: %d: number of changes.
+#: src/admin/app.js:129
 #, js-format
-msgid "Reset all design adjustments of “%s” to the original state? Content is not affected."
+msgid "%d change becomes visible on your website:"
+msgid_plural "%d changes become visible on your website:"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/app.js:146
+#: src/admin/screens/tools.js:25
+msgid "Header, footer and boxes"
 msgstr ""
 
-#. translators: %s: design name
-#: src/admin/designs.js:160
+#: src/admin/app.js:158
+#: src/admin/screens/hubs.js:223
+#: src/admin/screens/index-entries.js:59
+#: src/admin/screens/modules.js:41
+#: src/admin/screens/tools.js:36
+msgid "Modules"
+msgstr ""
+
+#: src/admin/app.js:161
+#: src/admin/screens/admin-settings.js:31
+#: src/admin/screens/hubs.js:234
+#: src/admin/screens/index-entries.js:64
+#: src/admin/screens/tools.js:33
+msgid "Settings"
+msgstr ""
+
+#: src/admin/app.js:165
+msgid "Earlier versions remain available under “Tools”."
+msgstr ""
+
+#: src/admin/app.js:185
+#: src/admin/screens/boxes.js:166
+#: src/admin/screens/header-settings.js:246
+#: src/admin/screens/help.js:16
+#: src/admin/screens/help.js:35
+#: src/admin/screens/help.js:58
+#: src/admin/screens/help.js:83
+msgid "Design"
+msgstr ""
+
+#. translators: %d: number of unpublished changes.
+#: src/admin/app.js:199
 #, js-format
-msgid "Switch to “%s”? Stays the same: pages, posts, menus, pictures, organisation details. Changes: colours, fonts and the look of header, footer and boxes. Your adjustments to the current design are saved and come back when you switch back."
+msgid "Draft: %d"
 msgstr ""
 
-#: src/admin/index.js:24
-msgid "This area is being built (Phase 4)."
+#: src/admin/app.js:202
+#: src/admin/screens/cockpit.js:19
+msgid "published"
 msgstr ""
 
-#: src/admin/index.js:36
-msgid "Welcome! Choose what you would like to do."
+#: src/admin/app.js:211
+msgid "Expert mode (set by the administration)"
 msgstr ""
 
-#: src/admin/index.js:54
-msgid "Tip: The free companion plugin “Vereinswerk Core” adds projects, events, team, partners and forms."
+#: src/admin/app.js:215
+msgid "Beginner mode (set by the administration)"
 msgstr ""
 
-#: src/admin/index.js:66
-msgid "Pages"
+#: src/admin/app.js:222
+msgid "Operating mode"
 msgstr ""
 
-#: src/admin/index.js:67
-msgid "Posts"
+#: src/admin/app.js:226
+msgid "Beginner"
 msgstr ""
 
-#: src/admin/index.js:68
-msgid "Pictures and files"
+#: src/admin/app.js:230
+msgid "Expert"
 msgstr ""
 
-#: src/admin/index.js:80
-msgid "Projects, events, team and partners follow with Vereinswerk Core (Phase 6)."
+#: src/admin/app.js:254
+msgid "View website"
 msgstr ""
 
-#: src/admin/index.js:126
+#: src/admin/app.js:372
+msgid "Skip to content"
+msgstr ""
+
+#: src/admin/app.js:387
+msgid "Leave without saving?"
+msgstr ""
+
+#: src/admin/app.js:388
+msgid "Leave page"
+msgstr ""
+
+#: src/admin/app.js:389
+msgid "Stay here"
+msgstr ""
+
+#: src/admin/app.js:395
+msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
+msgstr ""
+
+#: src/admin/components/conflict.js:20
+msgid "Changed in the meantime"
+msgstr ""
+
+#: src/admin/components/conflict.js:29
+msgid "Apply my changes anyway"
+msgstr ""
+
+#: src/admin/components/conflict.js:32
+msgid "Discard mine and load the current state"
+msgstr ""
+
+#. translators: %s: names of other people.
+#: src/admin/components/editing-notice.js:36
+#, js-format
+msgid "%s also has this page open right now. If you both change the same setting, you will be asked which version to keep."
+msgstr ""
+
+#: src/admin/components/foreign-notices.js:36
+msgid "Notices from WordPress and plugins"
+msgstr ""
+
+#. translators: %d: number of notices.
+#: src/admin/components/foreign-notices.js:50
+#, js-format
+msgid "%d notice from WordPress or a plugin"
+msgid_plural "%d notices from WordPress or plugins"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/components/media-picker.js:22
+msgid "Use this image"
+msgstr ""
+
+#: src/admin/components/media-picker.js:55
+msgid "Replace image"
+msgstr ""
+
+#: src/admin/components/media-picker.js:56
+msgid "Choose image"
+msgstr ""
+
+#: src/admin/components/media-picker.js:64
+msgid "Remove"
+msgstr ""
+
+#: src/admin/components/screen-states.js:11
+msgid "Loading …"
+msgstr ""
+
+#: src/admin/components/screen-states.js:20
+msgid "This page could not be loaded. Check your internet connection and try again."
+msgstr ""
+
+#: src/admin/components/screen-states.js:28
+msgid "Try again"
+msgstr ""
+
+#: src/admin/components/screen-states.js:39
+msgid "This area is for the administrators of your website"
+msgstr ""
+
+#: src/admin/components/screen-states.js:45
+msgid "You look after the content. Design and settings are handled by the administration of your organisation."
+msgstr ""
+
+#: src/admin/components/screen-states.js:51
+#: src/admin/components/screen-states.js:62
+msgid "Go to the overview"
+msgstr ""
+
+#: src/admin/components/screen-states.js:60
+msgid "This page does not exist"
+msgstr ""
+
+#: src/admin/components/search.js:81
 msgid "Search settings"
 msgstr ""
 
-#: src/admin/index.js:139
-msgid "The full manual follows in later phases."
+#: src/admin/components/search.js:82
+msgid "Search, e.g. “bigger logo”"
 msgstr ""
 
-#: src/admin/index.js:163
-msgid "Vereinswerk areas"
+#: src/admin/components/search.js:93
+msgid "Search results"
 msgstr ""
 
-#: src/admin/settings-form.js:102
-msgid "Draft saved. It is not visible on the website yet."
+#: src/admin/components/search.js:117
+msgid "Nothing found. Try another word or open the help."
 msgstr ""
 
-#: src/admin/settings-form.js:126
-msgid "Published. The changes are now visible on the website."
+#: src/admin/components/section-actions.js:98
+msgid "Saving draft …"
 msgstr ""
 
-#: src/admin/settings-form.js:155
-msgid "You are looking at an unpublished draft. Visitors still see the published version."
+#: src/admin/components/section-actions.js:100
+msgid "Draft saved automatically. Visible on the website only after publishing."
 msgstr ""
 
-#: src/admin/settings-form.js:169
-msgid "Load current version"
+#: src/admin/components/section-actions.js:107
+#: src/admin/screens/navigation.js:419
+msgid "Discard changes?"
 msgstr ""
 
-#. translators: %s: setting name
-#: src/admin/settings-form.js:223
+#: src/admin/components/section-actions.js:117
+msgid "Your unpublished changes on this page will be removed. The published state stays as it is."
+msgstr ""
+
+#: src/admin/components/section-actions.js:127
+#: src/admin/screens/designs.js:422
+msgid "Reset"
+msgstr ""
+
+#: src/admin/components/section-actions.js:137
+msgid "All settings on this page go back to the default of the design. This is saved as a draft first, so you can still look at it before publishing."
+msgstr ""
+
+#: src/admin/components/settings-fields.js:40
+#: src/admin/screens/designs.js:337
+#: src/admin/screens/header-settings.js:445
+msgid "On"
+msgstr ""
+
+#: src/admin/components/settings-fields.js:41
+#: src/admin/screens/designs.js:338
+#: src/admin/screens/header-settings.js:449
+msgid "Off"
+msgstr ""
+
+#. translators: %d: number of settings.
+#: src/admin/components/settings-fields.js:132
 #, js-format
-msgid "Reset “%s” to the default"
+msgid "%d more setting in expert mode."
+msgid_plural "%d more settings in expert mode."
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/context.js:64
+msgid "Expert mode: you now see all settings. Your values stay as they are."
+msgstr ""
+
+#: src/admin/context.js:68
+msgid "Beginner mode: you only see the most important settings. Your values stay as they are."
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/hooks/use-designs.js:83
+#, js-format
+msgid "Done: “%s” is active. Your content, menus and images were not changed."
+msgstr ""
+
+#: src/admin/hooks/use-designs.js:91
+#: src/admin/screens/cockpit.js:131
+#: src/admin/screens/header-settings.js:79
+#: src/admin/screens/navigation.js:101
+#: src/admin/screens/navigation.js:140
+msgid "Undo"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/hooks/use-designs.js:116
+#, js-format
+msgid "“%s” is active again."
+msgstr ""
+
+#: src/admin/hooks/use-designs.js:131
+msgid "The design was reset. A backup is available under “Manage the website › Tools”."
+msgstr ""
+
+#: src/admin/hooks/use-designs.js:137
+msgid "Open tools"
+msgstr ""
+
+#: src/admin/hooks/use-designs.js:210
+msgid "Published. Changes made elsewhere in the meantime (for example in the Site Editor) were kept."
+msgstr ""
+
+#: src/admin/hooks/use-designs.js:235
+msgid "The draft was discarded. The published design applies again."
+msgstr ""
+
+#: src/admin/hooks/use-section.js:163
+msgid "The draft was discarded. The published state applies again."
+msgstr ""
+
+#. translators: 1: date, 2: time.
+#: src/admin/hooks/use-section.js:228
+#, js-format
+msgid "%1$s at %2$s"
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:23
+msgid "Everybody chooses"
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:24
+msgid "Always beginner mode"
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:25
+msgid "Always expert mode"
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:35
+msgid "Whether the people in your team may choose between beginner and expert mode."
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:39
+msgid "With a fixed mode, the switch in the header is replaced by a note."
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:43
+msgid "“Everybody chooses” – beginner mode is the default anyway."
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:47
+msgid "In the administration and in the editor of the people with this role."
+msgstr ""
+
+#: src/admin/screens/admin-settings.js:51
+msgid "Set the choice back to “Everybody chooses”. Values are never deleted by a mode."
+msgstr ""
+
+#: src/admin/screens/boxes.js:29
+msgid "background colour"
+msgstr ""
+
+#: src/admin/screens/boxes.js:30
+msgid "text colour"
+msgstr ""
+
+#: src/admin/screens/boxes.js:31
+msgid "font size"
+msgstr ""
+
+#: src/admin/screens/boxes.js:32
+msgid "inner spacing"
+msgstr ""
+
+#: src/admin/screens/boxes.js:33
+msgid "outer spacing"
+msgstr ""
+
+#: src/admin/screens/boxes.js:34
+msgid "corners"
+msgstr ""
+
+#: src/admin/screens/boxes.js:35
+msgid "border"
+msgstr ""
+
+#: src/admin/screens/boxes.js:36
+msgid "shadow"
+msgstr ""
+
+#: src/admin/screens/boxes.js:37
+msgid "aspect ratio"
+msgstr ""
+
+#. translators: %d: number of cards.
+#: src/admin/screens/boxes.js:70
+#, js-format
+msgid "%d card on your pages"
+msgid_plural "%d cards on your pages"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/admin/screens/boxes.js:82
+msgid "These pages contain cards with their own design. They do not change with the global setting."
+msgstr ""
+
+#: src/admin/screens/boxes.js:92
+msgid "Page"
+msgstr ""
+
+#: src/admin/screens/boxes.js:95
+msgid "Card style"
+msgstr ""
+
+#: src/admin/screens/boxes.js:98
+msgid "Own setting"
+msgstr ""
+
+#: src/admin/screens/boxes.js:102
+msgid "Action"
+msgstr ""
+
+#: src/admin/screens/boxes.js:125
+#: src/admin/screens/tools.js:176
+msgid "Open page"
+msgstr ""
+
+#: src/admin/screens/boxes.js:137
+msgid "In the page, select the card and choose “Use global setting” in the panel “Design of this element”."
+msgstr ""
+
+#: src/admin/screens/boxes.js:146
+msgid "All consistent"
+msgstr ""
+
+#: src/admin/screens/boxes.js:148
+msgid "All cards use the global setting."
+msgstr ""
+
+#: src/admin/screens/boxes.js:172
+#: src/admin/screens/hubs.js:167
+#: src/admin/screens/index-entries.js:44
+#: src/admin/screens/index-entries.js:146
+msgid "Boxes and sections"
+msgstr ""
+
+#: src/admin/screens/boxes.js:173
+msgid "The look of all cards and boxes on your website. Single sections can differ from it."
+msgstr ""
+
+#: src/admin/screens/boxes.js:180
+msgid "How cards and boxes look on all pages."
+msgstr ""
+
+#: src/admin/screens/boxes.js:184
+msgid "All cards change, except those you designed individually on a page."
+msgstr ""
+
+#: src/admin/screens/boxes.js:188
+msgid "The default of the design. Individual deviations only if a section should stand out."
+msgstr ""
+
+#: src/admin/screens/boxes.js:192
+msgid "On all pages with cards, e.g. “What we do” on the home page."
+msgstr ""
+
+#: src/admin/screens/boxes.js:196
+msgid "“Restore default”; single sections with “Use global setting” in the page."
+msgstr ""
+
+#: src/admin/screens/boxes.js:203
+msgid "Global setting"
+msgstr ""
+
+#: src/admin/screens/boxes.js:211
+msgid "look of the design"
+msgstr ""
+
+#: src/admin/screens/boxes.js:217
+msgid "Appearance"
+msgstr ""
+
+#: src/admin/screens/boxes.js:233
+msgid "Coloured area"
+msgstr ""
+
+#: src/admin/screens/boxes.js:241
+msgid "With border"
+msgstr ""
+
+#: src/admin/screens/boxes.js:249
+msgid "With shadow"
+msgstr ""
+
+#: src/admin/screens/boxes.js:257
+msgid "Plain"
+msgstr ""
+
+#: src/admin/screens/boxes.js:270
+msgid "corners of the design"
+msgstr ""
+
+#: src/admin/screens/boxes.js:276
+msgid "Corners"
+msgstr ""
+
+#: src/admin/screens/boxes.js:292
+msgid "Square"
+msgstr ""
+
+#: src/admin/screens/boxes.js:297
+msgid "Slightly rounded"
+msgstr ""
+
+#: src/admin/screens/boxes.js:305
+msgid "Round"
+msgstr ""
+
+#: src/admin/screens/boxes.js:315
+msgid "spacing of the design"
+msgstr ""
+
+#: src/admin/screens/boxes.js:321
+#: src/editor/index.js:108
+msgid "Inner spacing"
+msgstr ""
+
+#: src/admin/screens/boxes.js:352
+msgid "Normal"
+msgstr ""
+
+#: src/admin/screens/boxes.js:362
+msgid "Generous"
+msgstr ""
+
+#: src/admin/screens/boxes.js:378
+msgid "Show in the preview"
+msgstr ""
+
+#: src/admin/screens/boxes.js:383
+msgid "Sections with their own design"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:20
+msgid "scheduled"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:21
+msgid "private"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:22
+msgid "Draft"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:23
+msgid "Waiting for review"
+msgstr ""
+
+#. translators: %s: name of the area.
+#: src/admin/screens/cockpit.js:45
+#, js-format
+msgid "Hide area “%s”"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:128
+msgid "Hidden. You can show it again at any time."
+msgstr ""
+
+#: src/admin/screens/cockpit.js:149
+msgid "Pages, posts and images"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:156
+msgid "Design, colours, fonts, header and footer"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:166
+msgid "Organisation details, modules, backups"
+msgstr ""
+
+#. translators: %s: first name or display name.
+#: src/admin/screens/cockpit.js:178
+#, js-format
+msgid "Hello, %s!"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:181
+msgid "What would you like to do today?"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:203
+msgid "Quick actions"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:209
+msgid "New post"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:212
+msgid "New page"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:219
+msgid "Upload images"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:227
+msgid "Edit home page"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:235
+#: src/admin/screens/cockpit.js:399
+msgid "Change design"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:245
+msgid "Setup"
+msgstr ""
+
+#. translators: 1: completed steps, 2: total steps.
+#: src/admin/screens/cockpit.js:252
+#, js-format
+msgid "%1$d of %2$d steps completed"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:266
+msgid "Setup progress"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:279
+msgid "Still missing"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:286
+msgid "Everything important is done"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:291
+msgid "There is nothing missing at the moment. New hints appear here automatically."
+msgstr ""
+
+#. translators: %s: hint title.
+#: src/admin/screens/cockpit.js:329
+#, js-format
+msgid "Hide hint “%s”"
+msgstr ""
+
+#. translators: %d: number of completed items.
+#: src/admin/screens/cockpit.js:348
+#, js-format
+msgid "Done (%d)"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:378
+msgid "Active design"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/cockpit.js:387
+#, js-format
+msgid "Home page in the design %s"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:406
+msgid "Recently edited"
+msgstr ""
+
+#. translators: 1: pages, 2: posts, 3: images.
+#: src/admin/screens/cockpit.js:413
+#, js-format
+msgid "%1$d pages · %2$d posts · %3$d images"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:424
+msgid "Nothing has been published yet."
+msgstr ""
+
+#: src/admin/screens/cockpit.js:433
+msgid "Drafts"
+msgstr ""
+
+#: src/admin/screens/cockpit.js:439
+msgid "There are no drafts at the moment."
+msgstr ""
+
+#: src/admin/screens/cockpit.js:459
+msgid "Show hidden hints and areas again"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:35
+msgid "Brand colour"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:40
+msgid "Second colour"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:45
+msgid "Accent"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:51
+msgid "Background"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:57
+msgid "Background of highlighted areas"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:64
+msgid "Headings"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:68
+msgid "Links"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:71
+msgid "Buttons"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:77
+msgid "Text on buttons"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:82
+msgid "Footer background"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:88
+msgid "Footer text"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:112
+msgid "Preview with the chosen colours and fonts"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:121
+msgid "About us · News · Contact"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:126
+msgid "Together"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:127
+msgid "in the middle"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:130
+msgid "We bring people together – at home, in their free time and at festivals."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:136
+msgid "More about us"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:169
+msgid "No earlier versions yet. A version is saved every time you publish."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:191
+#: src/admin/screens/colors-fonts.js:200
+#: src/admin/screens/tools.js:90
+#: src/admin/screens/tools.js:102
+msgid "Restore"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:199
+msgid "Restore this version?"
+msgstr ""
+
+#. translators: %s: date.
+#: src/admin/screens/colors-fonts.js:212
+#, js-format
+msgid "The version from %s is active again."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:228
+msgid "Colours and fonts go back to this version and are visible on the website immediately. The current state is kept as a version, so you can switch back."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:344
+msgid "Changes are saved as a draft first. Only “Publish” makes them visible on the website."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:351
+msgid "The colours and fonts of your website."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:355
+msgid "The change applies to all pages. First a draft is created that only you can see."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:359
+msgid "A colour set instead of single colours: the sets are checked for good readability."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:363
+msgid "On all pages: backgrounds, headings, links, buttons and the footer."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:367
+msgid "“Discard changes” before publishing; afterwards via the design versions on this page."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:376
+msgid "Colours"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:380
+msgid "Colour set"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:411
+msgid "This design keeps its original colours. In expert mode you can change single colours."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:419
+msgid "You are using individual colours. Choose a set to return to checked combinations."
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:458
+msgid "all pages"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:467
+msgid "Fonts"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:470
+msgid "Font pair"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:498
+msgid "Text in this font"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:514
+msgid "Back to the colours and fonts of the design"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:522
+msgid "Design versions"
+msgstr ""
+
+#: src/admin/screens/colors-fonts.js:546
+msgid "Preview with your content"
+msgstr ""
+
+#: src/admin/screens/designs.js:25
+#: src/admin/screens/header-settings.js:483
+msgid "Computer"
+msgstr ""
+
+#: src/admin/screens/designs.js:26
+msgid "Tablet"
+msgstr ""
+
+#: src/admin/screens/designs.js:27
+msgid "Smartphone"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:36
+#, js-format
+msgid "Preview: %s"
+msgstr ""
+
+#: src/admin/screens/designs.js:45
+msgid "Device"
+msgstr ""
+
+#: src/admin/screens/designs.js:51
+msgid "With your own content. The preview does not change your website."
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:61
+#, js-format
+msgid "Your website in the design %s"
+msgstr ""
+
+#: src/admin/screens/designs.js:69
+msgid "Close"
+msgstr ""
+
+#: src/admin/screens/designs.js:73
+msgid "Use this design"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:86
+#, js-format
+msgid "Switch to “%s”?"
+msgstr ""
+
+#: src/admin/screens/designs.js:89
+msgid "Switch design"
+msgstr ""
+
+#: src/admin/screens/designs.js:99
+msgid "Stays the same"
+msgstr ""
+
+#: src/admin/screens/designs.js:107
+msgid "Changes"
+msgstr ""
+
+#. translators: 1: design name, 2: date.
+#: src/admin/screens/designs.js:119
+#, js-format
+msgid "Your earlier changes in “%1$s” will be restored (saved on %2$s)."
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:128
+#, js-format
+msgid "“%s” starts with its default values."
+msgstr ""
+
+#. translators: %s: current design name.
+#: src/admin/screens/designs.js:136
+#, js-format
+msgid "Your changes in “%s” remain saved."
+msgstr ""
+
+#: src/admin/screens/designs.js:194
+#: src/admin/screens/hubs.js:126
+#: src/admin/screens/index-entries.js:24
+#: src/admin/screens/index-entries.js:83
+msgid "Designs"
+msgstr ""
+
+#: src/admin/screens/designs.js:195
+msgid "A design defines colours, fonts, shapes, header and footer. Your content stays unchanged when you switch."
+msgstr ""
+
+#: src/admin/screens/designs.js:202
+msgid "You choose one of the design worlds for your whole website."
+msgstr ""
+
+#: src/admin/screens/designs.js:206
+msgid "Colours, fonts, shapes, header and footer change. Texts, images, pages and menus stay the same."
+msgstr ""
+
+#: src/admin/screens/designs.js:210
+msgid "“Gemeinschaft” suits most organisations. Look at every design in the preview first."
+msgstr ""
+
+#: src/admin/screens/designs.js:214
+msgid "On all pages of your website."
+msgstr ""
+
+#: src/admin/screens/designs.js:215
+msgid "Right after switching with “Undo”, or later by choosing the previous design again. Your changes are kept for each design."
+msgstr ""
+
+#: src/admin/screens/designs.js:235
+msgid "Active"
+msgstr ""
+
+#: src/admin/screens/designs.js:240
+#: src/admin/screens/footer-settings.js:112
+msgid "Recommended"
+msgstr ""
+
+#: src/admin/screens/designs.js:248
+msgid "Suitable for:"
+msgstr ""
+
+#. translators: %s: date.
+#: src/admin/screens/designs.js:257
+#, js-format
+msgid "Your earlier changes are saved (%s)."
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:271
+#, js-format
+msgid "Preview of %s"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:287
+#, js-format
+msgid "Use %s"
+msgstr ""
+
+#: src/admin/screens/designs.js:291
+msgid "Use"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:308
+#, js-format
+msgid "Settings of “%s”"
+msgstr ""
+
+#: src/admin/screens/designs.js:315
+msgid "This design has no additional options."
+msgstr ""
+
+#: src/admin/screens/designs.js:323
+msgid "This design offers additional options in expert mode."
+msgstr ""
+
+#: src/admin/screens/designs.js:354
+msgid "the option colour"
+msgstr ""
+
+#: src/admin/screens/designs.js:372
+msgid "Adjust colours and fonts"
+msgstr ""
+
+#: src/admin/screens/designs.js:384
+msgid "Reset design"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/designs.js:419
+#, js-format
+msgid "Reset “%s”?"
+msgstr ""
+
+#: src/admin/screens/designs.js:431
+msgid "Your colour, font and header changes in this design go back to the default. Content, menus and images stay unchanged. A backup is created automatically first."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:56
+#: src/admin/screens/hubs.js:155
+#: src/admin/screens/index-entries.js:36
+#: src/admin/screens/index-entries.js:123
+msgid "Footer"
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:57
+msgid "Layout of the area at the bottom of every page. Contact details come from the organisation details."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:64
+msgid "How the footer is arranged and whether there is a link back to the top."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:68
+msgid "The footer changes on all pages at the same time."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:72
+msgid "The layout recommended by the design."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:76
+msgid "At the very bottom of every page."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:80
+msgid "“Discard changes” or “Restore default”."
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:87
+#: src/admin/screens/header-settings.js:317
+msgid "Layout"
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:96
+msgid "Layout of the footer"
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:120
+msgid "Link “Back to top”"
+msgstr ""
+
+#: src/admin/screens/footer-settings.js:131
+msgid "all pages, at the bottom"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:68
+msgid "The logo was changed. The previous logo remains in the media library."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:72
+msgid "The logo was removed from the header. The image remains in the media library."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:99
+msgid "Choose logo"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:101
+msgid "Current logo"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:106
+msgid "The logo is used in all designs and also in the footer and as a small icon in the browser tab."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:142
+msgid "Choose compact logo"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:144
+msgid "Compact logo"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:189
+#: src/admin/screens/hubs.js:146
+#: src/admin/screens/index-entries.js:32
+#: src/admin/screens/index-entries.js:111
+msgid "Header"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:190
+msgid "Logo, layout and the highlighted button at the top of every page."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:197
+msgid "Logo, layout and button in the header of your website."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:201
+msgid "The header changes on all pages at the same time."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:205
+msgid "The layout recommended by the design. A logo with little margin looks best in “Medium”."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:209
+msgid "At the very top of every page, on smartphones with a menu button."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:213
+msgid "“Discard changes” or “Restore default”; after publishing via the backups under “Tools”."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:229
+msgid "size of the design"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:256
+msgid "Small"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:266
+msgid "Medium"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:276
+msgid "Large"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:289
+msgid "Compact logo for smartphones and when scrolling"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:297
+msgid "Optional, for example only the symbol without lettering. Without a compact logo, the normal logo is shown smaller."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:326
+msgid "Layout of the header"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/header-settings.js:347
+#, js-format
+msgid "Recommended for %s"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:365
+msgid "Show more layouts"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:372
+msgid "Highlighted button"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:383
+msgid "Label"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:384
+msgid "e.g. Donate now"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:405
+msgid "Leads to"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:407
+msgid "Address of the page, e.g. /donate/. Without a target no button is shown."
+msgstr ""
+
+#: src/admin/screens/header-settings.js:424
+msgid "behaviour of the layout"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:430
+msgid "Stay at the top when scrolling"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:438
+msgid "As in the layout"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:460
+msgid "all pages, top right; on smartphones in the menu"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:472
+msgid "Reset header and footer to the design default"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:480
+msgid "Preview of the header"
+msgstr ""
+
+#: src/admin/screens/header-settings.js:489
+msgid "Schematic view. “Preview” shows your real website with the draft."
+msgstr ""
+
+#: src/admin/screens/help.js:17
+msgid "Change the logo"
+msgstr ""
+
+#: src/admin/screens/help.js:19
+msgid "Open “Design the website” › “Header”."
+msgstr ""
+
+#: src/admin/screens/help.js:20
+msgid "Choose “Replace image” and pick or upload the new file."
+msgstr ""
+
+#: src/admin/screens/help.js:24
+msgid "Choose a logo size if needed and check the preview."
+msgstr ""
+
+#: src/admin/screens/help.js:28
+msgid "Click “Publish”."
+msgstr ""
+
+#: src/admin/screens/help.js:36
+msgid "Switch the design without losing content"
+msgstr ""
+
+#: src/admin/screens/help.js:38
+msgid "Open “Design the website” › “Designs”."
+msgstr ""
+
+#: src/admin/screens/help.js:39
+msgid "Look at the design in the preview – with your own content."
+msgstr ""
+
+#: src/admin/screens/help.js:43
+msgid "Click “Use” and confirm the overview."
+msgstr ""
+
+#: src/admin/screens/help.js:44
+msgid "Don’t like it? Choose “Undo” right afterwards."
+msgstr ""
+
+#: src/admin/screens/help.js:48
+msgid "Note: the designs are only switched here, not under “Browse styles” in the Site Editor."
+msgstr ""
+
+#: src/admin/screens/help.js:59
+msgid "Change colours safely"
+msgstr ""
+
+#: src/admin/screens/help.js:61
+msgid "Open “Design the website” › “Colours and fonts”."
+msgstr ""
+
+#: src/admin/screens/help.js:65
+msgid "Choose a colour set. The sets are checked for good readability."
+msgstr ""
+
+#: src/admin/screens/help.js:69
+msgid "Your choice is saved as a draft. Look at it with “Preview”."
+msgstr ""
+
+#: src/admin/screens/help.js:73
+msgid "Click “Publish” – or “Discard changes” if you prefer the old colours."
+msgstr ""
+
+#: src/admin/screens/help.js:84
+msgid "Change the menu"
+msgstr ""
+
+#: src/admin/screens/help.js:86
+msgid "Open “Design the website” › “Navigation”."
+msgstr ""
+
+#: src/admin/screens/help.js:87
+msgid "Add pages, change the order with the arrows or move an item into a submenu."
+msgstr ""
+
+#: src/admin/screens/help.js:91
+msgid "Click “Save menu”. Right afterwards you can still choose “Undo”."
+msgstr ""
+
+#: src/admin/screens/help.js:101
+#: src/admin/screens/help.js:122
+msgid "Safety"
+msgstr ""
+
+#: src/admin/screens/help.js:102
+msgid "Restore an earlier version"
+msgstr ""
+
+#: src/admin/screens/help.js:104
+msgid "Pages and posts: in the editor open “Revisions” in the sidebar."
+msgstr ""
+
+#: src/admin/screens/help.js:108
+msgid "Colours and fonts: “Design versions” › “Restore”."
+msgstr ""
+
+#: src/admin/screens/help.js:112
+msgid "Header, footer and organisation details: “Manage the website” › “Tools”. The backup is loaded as a draft; only “Publish” applies it."
+msgstr ""
+
+#: src/admin/screens/help.js:123
+msgid "Draft, preview and publish"
+msgstr ""
+
+#: src/admin/screens/help.js:125
+msgid "Every change in “Design the website” and “Manage the website” is saved as a draft automatically after two seconds."
+msgstr ""
+
+#: src/admin/screens/help.js:129
+msgid "Nobody else sees the draft. The bar at the top shows how many changes are unpublished."
+msgstr ""
+
+#: src/admin/screens/help.js:133
+msgid "“Preview” shows your website with the draft, without changing anything."
+msgstr ""
+
+#: src/admin/screens/help.js:137
+msgid "Only “Publish” makes the changes visible. Nothing is ever published automatically."
+msgstr ""
+
+#: src/admin/screens/help.js:166
+msgid "How can we help?"
+msgstr ""
+
+#: src/admin/screens/help.js:167
+msgid "Short instructions for the most common tasks. Every settings page also has “Help for this page”."
+msgstr ""
+
+#: src/admin/screens/help.js:174
+msgid "Search the help"
+msgstr ""
+
+#: src/admin/screens/help.js:181
+msgid "Instructions"
+msgstr ""
+
+#: src/admin/screens/help.js:200
+msgid "No instructions found."
+msgstr ""
+
+#: src/admin/screens/help.js:219
+msgid "Go there"
+msgstr ""
+
+#: src/admin/screens/help.js:230
+#: src/admin/screens/index-entries.js:183
+msgid "Beginner and expert mode"
+msgstr ""
+
+#: src/admin/screens/help.js:233
+msgid "In beginner mode you only see the most important settings, each with a recommended default. Expert mode shows all options, for example single colours and additional links."
+msgstr ""
+
+#: src/admin/screens/help.js:240
+msgid "You are using expert mode."
+msgstr ""
+
+#: src/admin/screens/help.js:241
+msgid "You are using beginner mode."
+msgstr ""
+
+#: src/admin/screens/help.js:245
+msgid "Switching only shows or hides settings – your values are never deleted."
+msgstr ""
+
+#: src/admin/screens/hubs.js:61
+msgid "What would you like to edit?"
+msgstr ""
+
+#: src/admin/screens/hubs.js:62
+msgid "All content of your organisation in one place. Pages and posts are also available in the usual WordPress menu."
+msgstr ""
+
+#: src/admin/screens/hubs.js:71
+msgid "Pages"
+msgstr ""
+
+#: src/admin/screens/hubs.js:73
+msgid "Home page, About us, Contact …"
+msgstr ""
+
+#: src/admin/screens/hubs.js:81
+msgid "Posts"
+msgstr ""
+
+#: src/admin/screens/hubs.js:83
+msgid "News and reports"
+msgstr ""
+
+#: src/admin/screens/hubs.js:90
+msgid "Photos, logos and downloads"
+msgstr ""
+
+#: src/admin/screens/hubs.js:100
+msgid "Projects, events, team and partners are added by the companion plugin “Vereinswerk Core”."
+msgstr ""
+
+#: src/admin/screens/hubs.js:116
+msgid "How should your website look?"
+msgstr ""
+
+#: src/admin/screens/hubs.js:117
+msgid "Everything you change here is first saved as a draft. You decide when it becomes visible."
+msgstr ""
+
+#: src/admin/screens/hubs.js:129
+msgid "Choose the design of your website"
+msgstr ""
+
+#: src/admin/screens/hubs.js:138
+msgid "Colour sets, font pairs, readability"
+msgstr ""
+
+#: src/admin/screens/hubs.js:147
+msgid "Logo, layout and highlighted button"
+msgstr ""
+
+#: src/admin/screens/hubs.js:156
+msgid "Layout and “Back to top”"
+msgstr ""
+
+#: src/admin/screens/hubs.js:162
+msgid "Menu items and their order"
+msgstr ""
+
+#: src/admin/screens/hubs.js:168
+msgid "Look of all cards and boxes"
+msgstr ""
+
+#: src/admin/screens/hubs.js:178
+msgid "Site Editor (WordPress)"
+msgstr ""
+
+#: src/admin/screens/hubs.js:182
+msgid "Templates and template parts in detail"
+msgstr ""
+
+#: src/admin/screens/hubs.js:202
+msgid "Settings of your website"
+msgstr ""
+
+#: src/admin/screens/hubs.js:203
+msgid "Organisation details, functions and backups. Privacy, forms and search engines follow with the modules."
+msgstr ""
+
+#: src/admin/screens/hubs.js:213
+msgid "Name, address, contact and bank details"
+msgstr ""
+
+#: src/admin/screens/hubs.js:224
+msgid "Switch functions on or off without losing content"
+msgstr ""
+
+#: src/admin/screens/hubs.js:235
+msgid "Operating mode for the roles of your team"
+msgstr ""
+
+#: src/admin/screens/hubs.js:243
+#: src/admin/screens/index-entries.js:68
+#: src/admin/screens/index-entries.js:173
+#: src/admin/screens/tools.js:217
+msgid "Tools"
+msgstr ""
+
+#: src/admin/screens/hubs.js:244
+#: src/admin/screens/index-entries.js:172
+msgid "Backups and earlier versions"
+msgstr ""
+
+#: src/admin/screens/hubs.js:252
+msgid "Privacy (WordPress)"
+msgstr ""
+
+#: src/admin/screens/hubs.js:253
+msgid "Page with your privacy policy"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:86
+msgid "change design, look, appearance, theme, style, switch design"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:99
+msgid "colour, main colour, background, font, typeface, text size, readable"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:110
+msgid "Logo and logo size"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:113
+msgid "bigger logo, smaller logo, logo size, header, top of the page, donate button"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:126
+msgid "bottom of the page, imprint link, back to top"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:139
+msgid "menu, menu item, submenu, order of pages"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:149
+msgid "cards, boxes, shadow, corners, rounded, spacing"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:162
+msgid "address, email, phone, bank account, iban, contact"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:175
+msgid "backup, restore, undo, earlier version"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:186
+msgid "more settings, all options, simple view"
+msgstr ""
+
+#: src/admin/screens/modules.js:20
+msgid "Modules are provided by the companion plugin “Vereinswerk Core”. Activate it to use projects, events, team and more."
+msgstr ""
+
+#: src/admin/screens/modules.js:46
+msgid "Which functions your website offers."
+msgstr ""
+
+#: src/admin/screens/modules.js:50
+msgid "Switched-off functions disappear from the administration and the website. Content remains saved."
+msgstr ""
+
+#: src/admin/screens/modules.js:54
+msgid "Only switch on what you really use. That keeps the administration clear."
+msgstr ""
+
+#: src/admin/screens/modules.js:58
+msgid "In the administration menu and on the pages that use the function."
+msgstr ""
+
+#: src/admin/screens/modules.js:62
+msgid "Simply switch the module on again; nothing is lost."
+msgstr ""
+
+#: src/admin/screens/navigation.js:106
+msgid "The previous menu is active again."
+msgstr ""
+
+#. translators: %s: menu item.
+#: src/admin/screens/navigation.js:132
+#, js-format
+msgid "“%s” was removed from the menu. The page itself remains."
+msgstr ""
+
+#: src/admin/screens/navigation.js:154
+msgid "The menu items at the top of your website."
+msgstr ""
+
+#: src/admin/screens/navigation.js:161
+msgid "Which pages are in the menu and in which order."
+msgstr ""
+
+#: src/admin/screens/navigation.js:165
+msgid "The menu changes on all pages and in the smartphone menu."
+msgstr ""
+
+#: src/admin/screens/navigation.js:169
+msgid "At most six items; subpages as a submenu."
+msgstr ""
+
+#: src/admin/screens/navigation.js:173
+msgid "In the header of every page."
+msgstr ""
+
+#: src/admin/screens/navigation.js:174
+msgid "“Undo” right after saving or “Discard changes” before."
+msgstr ""
+
+#: src/admin/screens/navigation.js:182
+msgid "This menu contains special elements (for example search or social media). To keep them, edit it in the Site Editor."
+msgstr ""
+
+#: src/admin/screens/navigation.js:188
+msgid "Open in the Site Editor"
+msgstr ""
+
+#: src/admin/screens/navigation.js:194
+msgid "Main menu"
+msgstr ""
+
+#: src/admin/screens/navigation.js:199
+msgid "At the moment the menu automatically shows all published pages."
+msgstr ""
+
+#: src/admin/screens/navigation.js:214
+msgid "Choose the menu items myself"
+msgstr ""
+
+#: src/admin/screens/navigation.js:236
+msgid "(submenu)"
+msgstr ""
+
+#: src/admin/screens/navigation.js:254
+msgid "Main item"
+msgstr ""
+
+#: src/admin/screens/navigation.js:258
+msgid "Into submenu"
+msgstr ""
+
+#. translators: %s: menu item.
+#: src/admin/screens/navigation.js:269
+#, js-format
+msgid "Move %s up"
+msgstr ""
+
+#. translators: %s: menu item.
+#: src/admin/screens/navigation.js:283
+#, js-format
+msgid "Move %s down"
+msgstr ""
+
+#. translators: %s: menu item.
+#: src/admin/screens/navigation.js:297
+#, js-format
+msgid "Remove %s"
+msgstr ""
+
+#: src/admin/screens/navigation.js:310
+msgid "Add page"
+msgstr ""
+
+#: src/admin/screens/navigation.js:315
+msgid "Choose a page …"
+msgstr ""
+
+#: src/admin/screens/navigation.js:339
+msgid "Add"
+msgstr ""
+
+#: src/admin/screens/navigation.js:347
+msgid "Link text"
+msgstr ""
+
+#: src/admin/screens/navigation.js:356
+msgid "Address (URL)"
+msgstr ""
+
+#: src/admin/screens/navigation.js:383
+msgid "Add link"
+msgstr ""
+
+#: src/admin/screens/navigation.js:388
+msgid "the header of all pages"
+msgstr ""
+
+#: src/admin/screens/navigation.js:392
+msgid "Save menu"
+msgstr ""
+
+#: src/admin/screens/navigation.js:397
+msgid "The menu was saved and is visible on your website."
+msgstr ""
+
+#: src/admin/screens/navigation.js:408
+msgid "Open the full menu editor"
+msgstr ""
+
+#: src/admin/screens/navigation.js:429
+msgid "The menu stays as it is on your website."
+msgstr ""
+
+#: src/admin/screens/organization.js:16
+msgid "Name and description"
+msgstr ""
+
+#: src/admin/screens/organization.js:21
+msgid "Address"
+msgstr ""
+
+#: src/admin/screens/organization.js:31
+msgid "Bank details for donations"
+msgstr ""
+
+#: src/admin/screens/organization.js:55
+msgid "Name, address, contact and bank details of your organisation."
+msgstr ""
+
+#: src/admin/screens/organization.js:59
+msgid "The details appear automatically wherever they are used on your website."
+msgstr ""
+
+#: src/admin/screens/organization.js:63
+msgid "Use general contact addresses rather than personal ones."
+msgstr ""
+
+#: src/admin/screens/organization.js:67
+msgid "In the header and footer, in contact sections and on the donation page."
+msgstr ""
+
+#: src/admin/screens/organization.js:71
+msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
+msgstr ""
+
+#: src/admin/screens/tools.js:62
+msgid "No design backups yet. A backup is created automatically before a design is reset."
+msgstr ""
+
+#: src/admin/screens/tools.js:71
+msgid "before restoring"
+msgstr ""
+
+#: src/admin/screens/tools.js:72
+msgid "before resetting"
+msgstr ""
+
+#. translators: %s: design name.
+#: src/admin/screens/tools.js:99
+#, js-format
+msgid "Restore the backup of “%s”?"
+msgstr ""
+
+#: src/admin/screens/tools.js:112
+msgid "The backup was restored. The previous state was backed up as well."
+msgstr ""
+
+#: src/admin/screens/tools.js:125
+msgid "Colours, fonts, header and footer of this design go back to the state of the backup. Content stays unchanged. The current state is backed up first."
+msgstr ""
+
+#: src/admin/screens/tools.js:150
+msgid "No backups yet."
+msgstr ""
+
+#: src/admin/screens/tools.js:169
+msgid "The backup was loaded as a draft. Check it and publish it to make it visible."
+msgstr ""
+
+#: src/admin/screens/tools.js:200
+msgid "Load as draft"
+msgstr ""
+
+#: src/admin/screens/tools.js:218
+msgid "Backups and earlier versions of your settings."
+msgstr ""
+
+#: src/admin/screens/tools.js:224
+msgid "Return to an earlier state of your design or settings."
+msgstr ""
+
+#: src/admin/screens/tools.js:228
+msgid "Only the chosen area goes back. Content such as pages and images is never affected."
+msgstr ""
+
+#: src/admin/screens/tools.js:232
+msgid "Use the newest backup that still looked right."
+msgstr ""
+
+#: src/admin/screens/tools.js:236
+msgid "Depending on the area: header, footer, colours or organisation details."
+msgstr ""
+
+#: src/admin/screens/tools.js:240
+msgid "Before restoring, the current state is backed up as well."
+msgstr ""
+
+#: src/admin/screens/tools.js:251
+msgid "Design backups"
+msgstr ""
+
+#: src/admin/screens/tools.js:272
+msgid "Nothing to restore"
+msgstr ""
+
+#: src/admin/screens/tools.js:273
+msgid "There are no backups you may restore."
+msgstr ""
+
+#: src/admin/screens/tools.js:280
+msgid "Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar."
 msgstr ""
 
 #: src/common/confirm-dialog.js:23
@@ -1337,10 +3082,6 @@ msgstr ""
 
 #: src/editor/index.js:107
 msgid "Font size"
-msgstr ""
-
-#: src/editor/index.js:108
-msgid "Inner spacing"
 msgstr ""
 
 #: src/editor/index.js:109

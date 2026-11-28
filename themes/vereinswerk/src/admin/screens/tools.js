@@ -1,0 +1,287 @@
+/**
+ * Werkzeuge: Sicherungen der Designs (vor jedem Zurücksetzen) und der Einstellungen (vor jedem
+ * Veröffentlichen) wiederherstellen (A35.05–07). Einstellungs-Sicherungen landen im Entwurf und
+ * werden erst mit „Veröffentlichen“ wirksam; Design-Sicherungen wirken sofort und sind selbst
+ * wieder gesichert.
+ */
+import { Button } from '@wordpress/components';
+import { useCallback, useEffect, useState } from '@wordpress/element';
+import { __, sprintf } from '@wordpress/i18n';
+import {
+	ConfirmDialog,
+	EmptyState,
+	HelpBlock,
+	PageHeader,
+} from '@vereinswerk/admin-ui';
+import { api, errorText, settings } from '../api';
+import { useApp } from '../context';
+import { formatTime } from '../hooks/use-section';
+import { routeForSetting } from './index-entries';
+import { Loading } from '../components/screen-states';
+
+const SECTIONS = () => [
+	{
+		id: 'layout',
+		label: __( 'Header, footer and boxes', 'vereinswerk' ),
+		task: 'design',
+	},
+	{
+		id: 'organization',
+		label: __( 'Organisation details', 'vereinswerk' ),
+		task: 'manage',
+	},
+	{ id: 'admin', label: __( 'Settings', 'vereinswerk' ), task: 'manage' },
+	{
+		id: 'modules',
+		label: __( 'Modules', 'vereinswerk' ),
+		task: 'manage',
+		plugin: true,
+	},
+];
+
+function DesignBackups() {
+	const { notify } = useApp();
+	const [ items, setItems ] = useState( null );
+	const [ confirm, setConfirm ] = useState( null );
+	const load = useCallback(
+		() =>
+			api( '/designs/backups' )
+				.then( setItems )
+				.catch( () => setItems( [] ) ),
+		[]
+	);
+	useEffect( () => {
+		load();
+	}, [ load ] );
+	if ( ! items ) {
+		return <Loading />;
+	}
+	if ( ! items.length ) {
+		return (
+			<p className="vw-muted">
+				{ __(
+					'No design backups yet. A backup is created automatically before a design is reset.',
+					'vereinswerk'
+				) }
+			</p>
+		);
+	}
+	const reason = ( r ) =>
+		r === 'restore'
+			? __( 'before restoring', 'vereinswerk' )
+			: __( 'before resetting', 'vereinswerk' );
+	return (
+		<>
+			<ul className="vw-list">
+				{ items.map( ( item ) => (
+					<li key={ item.id }>
+						<span>
+							<strong>{ item.designTitle }</strong>{ ' ' }
+							<span className="vw-muted">
+								{ formatTime( item.created ) } ·{ ' ' }
+								{ reason( item.reason ) }
+								{ item.user ? ` · ${ item.user }` : '' }
+							</span>
+						</span>
+						<Button
+							variant="link"
+							onClick={ () => setConfirm( item ) }
+						>
+							{ __( 'Restore', 'vereinswerk' ) }
+						</Button>
+					</li>
+				) ) }
+			</ul>
+			{ confirm && (
+				<ConfirmDialog
+					title={ sprintf(
+						/* translators: %s: design name. */
+						__( 'Restore the backup of “%s”?', 'vereinswerk' ),
+						confirm.designTitle
+					) }
+					confirmLabel={ __( 'Restore', 'vereinswerk' ) }
+					onConfirm={ async () => {
+						const item = confirm;
+						setConfirm( null );
+						try {
+							await api(
+								`/designs/backups/${ item.id }/restore`,
+								{ method: 'POST' }
+							);
+							notify(
+								__(
+									'The backup was restored. The previous state was backed up as well.',
+									'vereinswerk'
+								)
+							);
+							load();
+						} catch ( e ) {
+							notify( errorText( e ), [], 'error' );
+						}
+					} }
+					onCancel={ () => setConfirm( null ) }
+				>
+					<p>
+						{ __(
+							'Colours, fonts, header and footer of this design go back to the state of the backup. Content stays unchanged. The current state is backed up first.',
+							'vereinswerk'
+						) }
+					</p>
+				</ConfirmDialog>
+			) }
+		</>
+	);
+}
+
+function SettingsBackups( { section } ) {
+	const { notify, refreshDrafts } = useApp();
+	const [ items, setItems ] = useState( null );
+	useEffect( () => {
+		settings( section.id, 'backups' )
+			.then( setItems )
+			.catch( () => setItems( [] ) );
+	}, [ section.id ] );
+	if ( ! items ) {
+		return <Loading />;
+	}
+	if ( ! items.length ) {
+		return (
+			<p className="vw-muted">
+				{ __( 'No backups yet.', 'vereinswerk' ) }
+			</p>
+		);
+	}
+	const restore = async ( item ) => {
+		try {
+			const state = await settings( section.id );
+			await settings( section.id, 'restore', {
+				data: { index: item.index },
+				etag: state.etag,
+			} );
+			refreshDrafts();
+			const route =
+				routeForSetting( section.id, '*' ) ??
+				routeForSetting(
+					section.id,
+					Object.keys( state.settings )[ 0 ]
+				);
+			notify(
+				__(
+					'The backup was loaded as a draft. Check it and publish it to make it visible.',
+					'vereinswerk'
+				),
+				route
+					? [
+							{
+								label: __( 'Open page', 'vereinswerk' ),
+								onClick: () => ( window.location.hash = route ),
+							},
+						]
+					: []
+			);
+		} catch ( e ) {
+			notify( errorText( e ), [], 'error' );
+		}
+	};
+	return (
+		<ul className="vw-list">
+			{ items.slice( 0, 5 ).map( ( item ) => (
+				<li key={ item.index }>
+					<span>
+						{ formatTime( item.modified ) }
+						{ item.modifiedBy && (
+							<span className="vw-muted">
+								{ ' ' }
+								· { item.modifiedBy }
+							</span>
+						) }
+					</span>
+					<Button variant="link" onClick={ () => restore( item ) }>
+						{ __( 'Load as draft', 'vereinswerk' ) }
+					</Button>
+				</li>
+			) ) }
+		</ul>
+	);
+}
+
+export default function Tools() {
+	const { can, config } = useApp();
+	const sections = SECTIONS().filter(
+		( s ) => can[ s.task ] && ( ! s.plugin || config.pluginActive )
+	);
+	return (
+		<>
+			<PageHeader
+				eyebrow={ __( 'Manage the website', 'vereinswerk' ) }
+				title={ __( 'Tools', 'vereinswerk' ) }
+				description={ __(
+					'Backups and earlier versions of your settings.',
+					'vereinswerk'
+				) }
+			/>
+			<HelpBlock
+				what={ __(
+					'Return to an earlier state of your design or settings.',
+					'vereinswerk'
+				) }
+				effect={ __(
+					'Only the chosen area goes back. Content such as pages and images is never affected.',
+					'vereinswerk'
+				) }
+				recommended={ __(
+					'Use the newest backup that still looked right.',
+					'vereinswerk'
+				) }
+				where={ __(
+					'Depending on the area: header, footer, colours or organisation details.',
+					'vereinswerk'
+				) }
+				undo={ __(
+					'Before restoring, the current state is backed up as well.',
+					'vereinswerk'
+				) }
+			/>
+			{ can.design && (
+				<section
+					className="vw-card"
+					aria-labelledby="vw-design-backups"
+				>
+					<h2 id="vw-design-backups" className="vw-card__title">
+						{ __( 'Design backups', 'vereinswerk' ) }
+					</h2>
+					<DesignBackups />
+				</section>
+			) }
+			{ sections.map( ( section ) => (
+				<section
+					key={ section.id }
+					className="vw-card"
+					aria-labelledby={ `vw-backups-${ section.id }` }
+				>
+					<h2
+						id={ `vw-backups-${ section.id }` }
+						className="vw-card__title"
+					>
+						{ section.label }
+					</h2>
+					<SettingsBackups section={ section } />
+				</section>
+			) ) }
+			{ ! can.design && ! sections.length && (
+				<EmptyState title={ __( 'Nothing to restore', 'vereinswerk' ) }>
+					{ __(
+						'There are no backups you may restore.',
+						'vereinswerk'
+					) }
+				</EmptyState>
+			) }
+			<p className="vw-note">
+				{ __(
+					'Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar.',
+					'vereinswerk'
+				) }
+			</p>
+		</>
+	);
+}

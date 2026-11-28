@@ -298,8 +298,13 @@ final class Layout {
 			$snapshot = DesignManager::state()['snapshots'][ $preview ]['layout'] ?? array();
 			return array_merge( $defaults, is_array( $snapshot ) ? $snapshot : array() );
 		}
+		// Vorschau mit Entwurf: auch unveröffentlichte Einstellungen dieses Bereichs zeigen
+		// (nur in der geprüften Vorschau-Anfrage, nichts wird geschrieben).
+		$with_draft = null !== $preview && ! empty( $_GET[ DesignManager::PREVIEW_DRAFT ] ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce in requested_preview() geprüft.
 		try {
-			$values = Kernel::instance()->store->published( self::SECTION );
+			$values = $with_draft
+				? Kernel::instance()->store->effective( self::SECTION, true )
+				: Kernel::instance()->store->published( self::SECTION );
 		} catch ( \LogicException $e ) {
 			$values = array();
 		}

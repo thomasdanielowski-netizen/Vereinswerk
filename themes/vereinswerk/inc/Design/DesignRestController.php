@@ -137,6 +137,24 @@ final class DesignRestController {
 		);
 		register_rest_route(
 			'vereinswerk/v1',
+			'/designs/versions',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => static fn() => rest_ensure_response( DesignManager::versions() ),
+				'permission_callback' => $perm,
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
+			'/designs/versions/(?P<id>\\d+)/restore',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => fn( WP_REST_Request $r ) => $this->respond( DesignManager::restore_version( (int) $r['id'] ) ),
+				'permission_callback' => $perm,
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
 			'/designs/backups',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -175,6 +193,7 @@ final class DesignRestController {
 				'colorSets'     => $manifest['colorSets'] ?? array(),
 				'fontPairs'     => $manifest['fontPairs'] ?? array(),
 				'palette'       => $manifest['palette'] ?? array(),
+				'paletteNames'  => $manifest['paletteNames'] ?? array(),
 				'image'         => $manifest['image'] ?? '',
 				'active'        => $slug === $state['active'],
 				'hasSnapshot'   => isset( $state['snapshots'][ $slug ] ),
@@ -191,10 +210,30 @@ final class DesignRestController {
 					'modified' => isset( $state['draft']['modified'] ) ? mysql_to_rfc3339( (string) $state['draft']['modified'] ) : null,
 				),
 				'draftPreviewUrl' => DesignManager::preview_url( $state['active'], true ),
+				'custom'          => self::custom_values(),
+				'variants'        => array(
+					'header' => Manifest::header_labels(),
+					'footer' => Manifest::footer_labels(),
+				),
 			)
 		);
 		$response->header( 'Cache-Control', 'private, no-store' );
 		return $response;
+	}
+
+	/**
+	 * Veröffentlichte Anpassungen von Farben und Schriften (Benutzerebene der Global Styles).
+	 *
+	 * @return array{palette: array<int,array<string,string>>|null, fontFamilies: array<int,mixed>|null}
+	 */
+	private static function custom_values(): array {
+		$data    = DesignManager::current_user_data();
+		$palette = $data['settings']['color']['palette']['theme'] ?? null;
+		$fonts   = $data['settings']['typography']['fontFamilies']['theme'] ?? null;
+		return array(
+			'palette'      => is_array( $palette ) ? array_values( $palette ) : null,
+			'fontFamilies' => is_array( $fonts ) ? array_values( $fonts ) : null,
+		);
 	}
 
 	/**

@@ -21,6 +21,10 @@
 			"label": "Original colour",
 			"description": "Uses the original orange #EA670C for the footer and orange boxes. White body text on this colour does not reach the WCAG AA contrast ratio (3.26 : 1 instead of 4.5 : 1).",
 			"contrastWarning": true,
+			"sample": {
+				"foreground": "#FFFFFF",
+				"background": "#EA670C"
+			},
 			"theme": {
 				"settings": {
 					"color": {

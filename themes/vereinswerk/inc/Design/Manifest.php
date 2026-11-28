@@ -97,24 +97,25 @@ final class Manifest {
 		$footer = (string) ( $data['footer'] ?? '4sp' );
 		$image  = is_readable( $designs[ $slug ]['dir'] . '/preview.jpg' ) ? Theme::url( 'designs/' . $slug . '/preview.jpg' ) : '';
 		return array(
-			'slug'        => $slug,
-			'title'       => self::t( (string) ( $data['title'] ?? $designs[ $slug ]['title'] ) ),
-			'description' => self::t( (string) ( $data['description'] ?? '' ) ),
-			'suitableFor' => array_map( static fn( $s ): string => self::t( (string) $s ), (array) ( $data['suitableFor'] ?? array() ) ),
-			'recommended' => ! empty( $data['recommended'] ),
-			'header'      => array(
+			'slug'         => $slug,
+			'title'        => self::t( (string) ( $data['title'] ?? $designs[ $slug ]['title'] ) ),
+			'description'  => self::t( (string) ( $data['description'] ?? '' ) ),
+			'suitableFor'  => array_map( static fn( $s ): string => self::t( (string) $s ), (array) ( $data['suitableFor'] ?? array() ) ),
+			'recommended'  => ! empty( $data['recommended'] ),
+			'header'       => array(
 				'slug'  => $header,
 				'label' => self::header_labels()[ $header ] ?? $header,
 			),
-			'footer'      => array(
+			'footer'       => array(
 				'slug'  => $footer,
 				'label' => self::footer_labels()[ $footer ] ?? $footer,
 			),
-			'options'     => $options,
-			'colorSets'   => self::color_sets( $data, $slug ),
-			'fontPairs'   => self::font_pairs( $slug ),
-			'palette'     => self::palette( $slug ),
-			'image'       => $image,
+			'options'      => $options,
+			'colorSets'    => self::color_sets( $data, $slug ),
+			'fontPairs'    => self::font_pairs( $slug ),
+			'palette'      => self::palette( $slug ),
+			'paletteNames' => self::palette_names( $slug ),
+			'image'        => $image,
 		);
 	}
 
@@ -141,6 +142,22 @@ final class Manifest {
 			}
 		}
 		return $palette;
+	}
+
+	/**
+	 * Namen der Paletten-Einträge (für die Benutzerebene, die die vollständige Liste braucht).
+	 *
+	 * @param string $slug Design.
+	 * @return array<string,string>
+	 */
+	public static function palette_names( string $slug ): array {
+		$names = array();
+		foreach ( (array) ( DesignManager::factory_data( $slug )['settings']['color']['palette'] ?? array() ) as $entry ) {
+			if ( is_array( $entry ) && isset( $entry['slug'] ) ) {
+				$names[ (string) $entry['slug'] ] = (string) ( $entry['name'] ?? $entry['slug'] );
+			}
+		}
+		return $names;
 	}
 
 	/**

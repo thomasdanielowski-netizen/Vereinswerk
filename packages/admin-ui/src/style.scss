@@ -440,8 +440,9 @@
 
 		&.is-selected {
 			background: var(--vwa-surface);
-			box-shadow: var(--vwa-shadow);
-			color: var(--vwa-ink);
+			box-shadow: var(--vwa-shadow), inset 0 0 0 1px var(--vwa-accent);
+			color: var(--vwa-accent-strong);
+			font-weight: 600;
 		}
 
 		&:has(:focus-visible) {

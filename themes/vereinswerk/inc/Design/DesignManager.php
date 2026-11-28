@@ -619,6 +619,55 @@ final class DesignManager {
 	}
 
 	/**
+	 * Gestaltungsversionen: native Revisionen der Global Styles (neueste zuerst).
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function versions(): array {
+		$post_id = WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
+		if ( ! $post_id ) {
+			return array();
+		}
+		$items = array();
+		foreach ( wp_get_post_revisions( $post_id, array( 'posts_per_page' => 20 ) ) as $revision ) {
+			$data    = json_decode( $revision->post_content, true );
+			$author  = get_userdata( (int) $revision->post_author );
+			$items[] = array(
+				'id'      => (int) $revision->ID,
+				'date'    => mysql_to_rfc3339( $revision->post_date_gmt ),
+				'author'  => $author ? $author->display_name : null,
+				'changes' => is_array( $data ) ? count( self::diff_paths( self::empty_user_data(), $data ) ) : 0,
+			);
+		}
+		return $items;
+	}
+
+	/**
+	 * Gestaltungsversion wiederherstellen. Der aktuelle Stand bleibt als Revision erhalten;
+	 * ein offener Entwurf wird verworfen, damit er nicht auf einem veralteten Stand beruht.
+	 *
+	 * @param int $revision_id Revision.
+	 * @return true|WP_Error
+	 */
+	public static function restore_version( int $revision_id ) {
+		$revision = wp_get_post_revision( $revision_id );
+		$post_id  = WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
+		if ( ! $revision || (int) $revision->post_parent !== (int) $post_id ) {
+			return new WP_Error( 'vereinswerk_unknown_version', __( 'This version no longer exists.', 'vereinswerk' ), array( 'status' => 404 ) );
+		}
+		$data = json_decode( $revision->post_content, true );
+		if ( ! is_array( $data ) ) {
+			return new WP_Error( 'vereinswerk_unknown_version', __( 'This version no longer exists.', 'vereinswerk' ), array( 'status' => 404 ) );
+		}
+		$result = self::write_user_data( $data );
+		if ( is_wp_error( $result ) ) {
+			return $result;
+		}
+		self::discard_draft();
+		return true;
+	}
+
+	/**
 	 * Vorschau: Design (und optional Entwurf) nur für diese Anfrage einblenden.
 	 * Keine Datenbankänderung. Nur für berechtigte, angemeldete Nutzer mit gültigem Nonce.
 	 *

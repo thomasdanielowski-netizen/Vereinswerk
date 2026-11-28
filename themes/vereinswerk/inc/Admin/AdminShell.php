@@ -151,9 +151,14 @@ final class AdminShell {
 		wp_enqueue_script( 'vereinswerk-admin', Theme::url( 'build/admin.js' ), $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'vereinswerk-admin', 'vereinswerk', Theme::path( 'languages' ) );
 		wp_enqueue_script( 'heartbeat' );
+		if ( Capabilities::can( 'design' ) || Capabilities::can( 'manage' ) ) {
+			// Mediathek für Logo-Auswahl (Kopfbereich, Vereinsdaten).
+			wp_enqueue_media();
+		}
 		wp_enqueue_style( 'wp-components' );
 		if ( is_readable( Theme::path( 'build/admin.css' ) ) ) {
 			wp_enqueue_style( 'vereinswerk-admin', Theme::url( 'build/admin.css' ), array( 'wp-components' ), $asset['version'] );
+			wp_add_inline_style( 'vereinswerk-admin', self::font_faces() );
 		}
 
 		$areas = array();
@@ -198,27 +203,56 @@ final class AdminShell {
 		$active  = DesignManager::active();
 		$can     = Capabilities::for_current_user();
 		return array(
-			'area'         => self::current_area(),
-			'areas'        => $areas,
-			'sections'     => $sections,
-			'siteUrl'      => home_url( '/' ),
-			'adminUrl'     => admin_url( '/' ),
-			'siteName'     => get_bloginfo( 'name' ),
-			'logo'         => $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'thumbnail' ) : '',
-			'activeDesign' => $can['design'] ? array(
+			'area'            => self::current_area(),
+			'areas'           => $areas,
+			'sections'        => $sections,
+			'siteUrl'         => home_url( '/' ),
+			'adminUrl'        => admin_url( '/' ),
+			'siteName'        => get_bloginfo( 'name' ),
+			'logo'            => $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'thumbnail' ) : '',
+			'activeDesign'    => $can['design'] ? array(
 				'slug'  => $active,
 				'title' => (string) ( $designs[ $active ]['title'] ?? $active ),
 			) : null,
-			'pluginActive' => defined( 'VEREINSWERK_CORE_VERSION' ),
-			'user'         => array(
+			'pluginActive'    => defined( 'VEREINSWERK_CORE_VERSION' ),
+			'draftPreviewUrl' => $can['design'] ? DesignManager::preview_url( $active, true ) : '',
+			'user'            => array(
 				'id'          => (int) $user->ID,
 				'displayName' => (string) $user->display_name,
 				'mode'        => UserMode::get( (int) $user->ID ),
 				'modeFixed'   => '' !== AdminSettings::fixed_mode( (int) $user->ID ),
 			),
-			'drafts'       => AdminRestController::drafts(),
-			'can'          => $can,
-			'version'      => VEREINSWERK_THEME_VERSION,
+			'drafts'          => AdminRestController::drafts(),
+			'can'             => $can,
+			'version'         => VEREINSWERK_THEME_VERSION,
 		);
+	}
+
+	/**
+	 * Schrift-Regeln (font-face) aller Design-Schriften für die Schriftvorschau (lokal, ADR-010).
+	 */
+	public static function font_faces(): string {
+		$css  = '';
+		$seen = array();
+		foreach ( array_keys( DesignManager::designs() ) as $slug ) {
+			$data = DesignManager::factory_data( $slug );
+			foreach ( (array) ( $data['settings']['typography']['fontFamilies'] ?? array() ) as $family ) {
+				foreach ( (array) ( $family['fontFace'] ?? array() ) as $face ) {
+					$src = (string) ( (array) ( $face['src'] ?? array() ) )[0];
+					if ( ! str_starts_with( $src, 'file:./' ) || isset( $seen[ $src ] ) ) {
+						continue;
+					}
+					$seen[ $src ] = true;
+					$css         .= sprintf(
+						'@font-face{font-family:"%s";font-style:%s;font-weight:%s;font-display:swap;src:url("%s") format("woff2");}',
+						esc_attr( (string) ( $face['fontFamily'] ?? '' ) ),
+						esc_attr( (string) ( $face['fontStyle'] ?? 'normal' ) ),
+						esc_attr( (string) ( $face['fontWeight'] ?? '400' ) ),
+						esc_url( Theme::url( substr( $src, 7 ) ) )
+					);
+				}
+			}
+		}
+		return $css;
 	}
 }
