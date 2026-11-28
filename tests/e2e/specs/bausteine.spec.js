@@ -616,6 +616,7 @@ test.describe( 'Slide-Verwaltung im Editor (T-E2E-SLIDER-CREATE)', () => {
 				.selectBlock( block.clientId );
 		} );
 		await editor.openDocumentSettingsSidebar();
+		await page.getByRole( 'tab', { name: 'Block' } ).click();
 		const items = page.locator( '.wm-slides__item' );
 		await expect( items ).toHaveCount( 3 );
 
@@ -1012,13 +1013,16 @@ test.describe( 'Boxen und Galerien', () => {
 					.selectBlock( id );
 				return id;
 			}, predicate );
-		const card = await select(
-			"/is-style-karte/.test( b.attributes.className || '' )"
-		);
+		await select( "/is-style-karte/.test( b.attributes.className || '' )" );
 		await editor.openDocumentSettingsSidebar();
+		// Die Seitenleiste kann auf „Seite“ stehen: ausdrücklich „Block“ wählen.
+		await page.getByRole( 'tab', { name: 'Block' } ).click();
+		// WebKit hebt die Auswahl beim Öffnen der Seitenleiste auf: erneut auswählen.
+		await select( "/is-style-karte/.test( b.attributes.className || '' )" );
 		const panel = page.locator( '.components-panel__body' ).filter( {
 			hasText: 'Box layout',
 		} );
+		await expect( panel ).toBeVisible();
 		if ( ! ( await panel.getByLabel( 'Corners' ).isVisible() ) ) {
 			await panel.getByRole( 'button', { name: 'Box layout' } ).click();
 		}
@@ -1027,10 +1031,9 @@ test.describe( 'Boxen und Galerien', () => {
 			.getByLabel( 'Image', { exact: true } )
 			.selectOption( { label: 'Beside the text' } );
 		const className = await page.evaluate(
-			( id ) =>
-				window.wp.data.select( 'core/block-editor' ).getBlock( id )
-					.attributes.className,
-			card
+			() =>
+				window.wp.data.select( 'core/block-editor' ).getSelectedBlock()
+					.attributes.className
 		);
 		expect( className ).toContain( 'wm-box--square' );
 		expect( className ).toContain( 'wm-box--media-side' );

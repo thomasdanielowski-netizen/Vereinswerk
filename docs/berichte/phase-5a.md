@@ -90,7 +90,7 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 
 - **ADRs:** neu **ADR-031** „Eigene Blöcke im Begleitplugin“ und **ADR-032** „Bildfokus und Animationen“ (beide vorgeschlagen); fortgeschrieben ADR-016, ADR-019, ADR-029.
 - **Freigabe 10** dokumentiert (zwei Teilphasen, Modulansichten nach Phase 6, `Update URI` mit genau einer zugelassenen Meldung).
-- **Backlog:** Stand nach 5a siehe Abschnitt 7; Übersicht und Matrix neu berechnet; die Konsistenzprüfung läuft jetzt mit Phase 5.
+- **Backlog:** 268 Einträge geprüft (Abschnitt 7); Übersicht und Matrix neu berechnet; die Konsistenzprüfung läuft jetzt mit Phase 5.
 - **Testkatalog:** „Ergebnisse Phase 5a“.
 - **Weitere Dokumente:** Lizenzregister (Vorlagenmedien: Video, SVGs, Platzhalterbilder), Testinstallation 0.5.0, CHANGELOG 0.5.0.
 
@@ -139,7 +139,7 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 | CI 1 | Lauf **46165547217** (Commit `8f9e2fa`, `[visual-baseline]`): 15 von 16 Jobs grün, E2E in allen drei Engines grün. Rot: visuelle Prüfung, weil axe im Beitragskarussell einen Fehler fand (Abschnitt 5); die übrigen drei Designs liefen deshalb nicht mehr. |
 | CI 2 | Lauf **46167236014** (Commit `63143f5`, `[visual-baseline]`): **alle 16 Jobs grün**. Baseline nicht übernommen, weil danach noch Silbentrennung und Übersetzungen dazukamen. |
 | CI 3 | Lauf **46169187281** (Commit `5e217df`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der neuen Referenzbilder fiel auf, dass „Links immer unterstreichen“ auch den Namen im Kopfbereich und das Menü im Fußbereich unterstrich (Abschnitt 5); Baseline deshalb nicht übernommen. |
-| CI 4 (Baseline) | Lauf **{B}** (Commit `{BC}`, `[visual-baseline]`): {B_RESULT} |
+| CI 4 (Baseline) | Lauf **46170302763** (Commit `e0fbb61`, `[visual-baseline]`): **15 von 16 Jobs grün**, visuelle Prüfung grün; daraus die Baseline übernommen (240 neue Referenzbilder, 151 geänderte: neue Navigationseinträge der Verwaltung, Silbentrennung in schmalen Karten, geänderte Vorlagen; durchgesehen). Rot: E2E WebKit, Test `T-E2E-BOX` – WebKit hob beim Öffnen der Seitenleiste die Blockauswahl auf und erzeugte die Blöcke neu (Testablauf, kein Produktfehler; im Lauf davor war derselbe Test grün). Test korrigiert, lokal 3 × in drei Engines grün. |
 | CI 5 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
 
 ---
@@ -182,7 +182,14 @@ Außerdem an den Tests: Bibliothekstests an die gewachsene Bibliothek angepasst;
 
 ## 7. Offene Anforderungen
 
-{BACKLOG}
+| Bereich | Stand nach 5a |
+|---|---|
+| A10, A11, A12, A13, A14, A27 (ohne Parallax), E06 (ohne .05), A15.12–22, A17 (Experteneinstellungen), A05.21/22, A06.13/14/16/20/21, A07.24, A26.02–04, A28.11/12/17, A29.17/19/20, A44.29–33 | umgesetzt, Abnahme ausstehend; wo kein eigener automatisierter Nachweis läuft, steht der Teststatus auf „geplant“ |
+| A10.55/56, A06.15, A16.23, E06.05, A03.29, A03.35, A04.19/40/93, A44.27 | teilweise (Rest in 5b, Phase 6 oder 7, siehe Bemerkung im Backlog) |
+| A06.17/18, A27.08 | offen (5b bzw. P2) |
+| A09, A19, A23/A24 (statische Seiten), A26 (ohne .02–.04), A28/A29 (Gesamtabnahme), A34.20/21, A44.28 | Teilphase 5b |
+
+**Backlog gesamt:** 745 offen · 96 in Arbeit · 254 umgesetzt · 467 abgenommen (von 1562). Teststatus: 443 automatisiert – bestanden, 1 manuell – bestanden (Größenmessung), 1008 geplant, 110 ohne Test („–“).
 
 ---
 
@@ -213,4 +220,6 @@ Außerdem an den Tests: Bibliothekstests an die gewachsene Bibliothek angepasst;
 | `8f9e2fa` | E2E-Tests, Version 0.5.0, ADR-031/032, Doku |
 | `63143f5` | weitere E2E-Nachweise, Beitragskarussell und Bildunterschriften barrierefrei |
 | `5e217df` | Plugin-Übersetzungen, Silbentrennung, Bildschirmfotos, Testkatalog |
-| (folgende) | Baseline übernommen, Backlog, Bericht |
+| `04779f6` | Berichtsentwurf, ADR-031/032 vorgeschlagen, Vorlagenzahl korrigiert, Paketprüfung |
+| `e0fbb61` | „Links immer unterstreichen“ nur im Inhalt |
+| (folgende) | Baseline aus Lauf 46170302763, Box-Test für WebKit, Backlog, Bericht |

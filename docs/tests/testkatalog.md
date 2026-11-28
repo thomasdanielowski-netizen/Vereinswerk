@@ -722,7 +722,7 @@ Geprüft wurde der klickbare Entwurf (`docs/ux/entwurf/`, Beispieldaten), nicht 
 
 ## Ergebnisse Phase 5a (28.11.2026)
 
-Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Lauf {RUN}). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Läufe 46169187281 und 46170302763). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
