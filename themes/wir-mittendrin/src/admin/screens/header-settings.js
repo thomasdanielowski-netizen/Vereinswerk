@@ -26,6 +26,7 @@ import SectionActions, {
 } from '../components/section-actions';
 import MediaPicker from '../components/media-picker';
 import EditingNotice from '../components/editing-notice';
+import { SettingFields } from '../components/settings-fields';
 
 const BEGINNER_VARIANTS = 4;
 
@@ -473,6 +474,33 @@ export default function HeaderSettings() {
 							onShow={ () =>
 								openPreview( config.draftPreviewUrl )
 							}
+						/>
+					</section>
+
+					<section className="vw-card" aria-labelledby="vw-extras">
+						<h2 id="vw-extras" className="vw-card__title">
+							{ __(
+								'Name, information bar and search',
+								'wir-mittendrin'
+							) }
+						</h2>
+						<SettingFields
+							section="layout"
+							state={ layout }
+							names={ [
+								'header_site_title',
+								'header_tagline',
+								'topbar',
+								...( v.topbar
+									? [
+											'topbar_phone',
+											'topbar_email',
+											'topbar_social',
+										]
+									: [] ),
+								'header_search',
+								'breadcrumbs',
+							] }
 						/>
 					</section>
 

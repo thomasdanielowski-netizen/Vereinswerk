@@ -42,6 +42,11 @@ final class Layout {
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_filter( 'render_block_core/template-part', array( self::class, 'footer_top_link' ), 10, 2 );
 		add_filter( 'render_block_core/site-logo', array( self::class, 'compact_logo' ), 10, 2 );
+		add_filter( 'render_block_core/group', array( self::class, 'header_extras' ), 20, 2 );
+		add_filter( 'render_block_core/navigation', array( self::class, 'header_search_after_menu' ), 20, 2 );
+		add_filter( 'render_block_core/template-part', array( self::class, 'header_bars' ), 20, 2 );
+		add_action( 'wp_enqueue_scripts', array( self::class, 'footer_order_css' ), 20 );
+		add_filter( 'wp_theme_json_data_theme', array( self::class, 'fixed_type_sizes' ), 30 );
 	}
 
 	/**
@@ -274,6 +279,66 @@ final class Layout {
 				),
 			)
 		);
+		self::register_phase5a( $registry );
+	}
+
+	/**
+	 * Einstellungen aus Phase 5a: Kopfbereich-Extras (A15), Reihenfolge im Fußbereich (A16.23),
+	 * Typografie und Layout (A17), Button- und Bildstil, Lesbarkeit (Freigabe 8: aus 4b-1 verschoben).
+	 *
+	 * @param \WirMittendrin\Kernel\V1\Settings\Registry $registry Registry.
+	 */
+	private static function register_phase5a( $registry ): void {
+		$bool = static fn( string $label, string $help, bool $fallback = false, string $mode = 'beginner', array $keywords = array() ): array => array(
+			'type'     => 'boolean',
+			'default'  => $fallback,
+			'label'    => $label,
+			'help'     => $help,
+			'mode'     => $mode,
+			'keywords' => $keywords,
+		);
+		$enum = static fn( string $label, string $help, array $values, string $mode = 'expert', array $keywords = array() ): array => array(
+			'type'     => 'string',
+			'default'  => '',
+			'label'    => $label,
+			'help'     => $help,
+			'mode'     => $mode,
+			'keywords' => $keywords,
+			'schema'   => array( 'enum' => array_merge( array( '' ), $values ) ),
+		);
+		$defs = array(
+			'header_site_title' => $bool( __( 'Show the name of the organisation next to the logo', 'wir-mittendrin' ), __( 'Useful if the logo does not contain the name.', 'wir-mittendrin' ), false, 'beginner', array( 'site title', 'name', 'logo' ) ),
+			'header_tagline'    => $bool( __( 'Show the subtitle below the name', 'wir-mittendrin' ), __( 'The subtitle is set under Settings › General (“Tagline”).', 'wir-mittendrin' ), false, 'expert', array( 'tagline', 'subtitle' ) ),
+			'topbar'            => $bool( __( 'Information bar above the header', 'wir-mittendrin' ), __( 'A narrow bar with phone, e-mail and social media from the organisation details.', 'wir-mittendrin' ), false, 'beginner', array( 'top bar', 'phone', 'e-mail', 'social media' ) ),
+			'topbar_phone'      => $bool( __( 'Phone number in the information bar', 'wir-mittendrin' ), '', true, 'expert' ),
+			'topbar_email'      => $bool( __( 'E-mail address in the information bar', 'wir-mittendrin' ), '', true, 'expert' ),
+			'topbar_social'     => $bool( __( 'Social media links in the information bar', 'wir-mittendrin' ), __( 'The addresses are entered under Organisation details › Social media.', 'wir-mittendrin' ), true, 'expert' ),
+			'header_search'     => $bool( __( 'Search in the header', 'wir-mittendrin' ), __( 'A search field next to the menu.', 'wir-mittendrin' ), false, 'beginner', array( 'search' ) ),
+			'breadcrumbs'       => $bool( __( 'Breadcrumb navigation below the header', 'wir-mittendrin' ), __( 'Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page.', 'wir-mittendrin' ), false, 'expert', array( 'breadcrumbs', 'path' ) ),
+			'footer_order'      => array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Order of the footer columns', 'wir-mittendrin' ),
+				'help'     => __( 'Change the order of the columns; on smartphones they appear one below the other in this order.', 'wir-mittendrin' ),
+				'mode'     => 'expert',
+				'keywords' => array( 'footer', 'order', 'columns' ),
+				'schema'   => array( 'pattern' => '^([1-4](,[1-4]){0,3})?$' ),
+			),
+			'type_scale'        => $enum( __( 'Font size overall', 'wir-mittendrin' ), __( 'Makes all texts a little smaller or larger – helpful for older visitors.', 'wir-mittendrin' ), array( 'kompakt', 'gross', 'sehr-gross' ), 'beginner', array( 'font size', 'text size', 'readability' ) ),
+			'heading_weight'    => $enum( __( 'Weight of the headings', 'wir-mittendrin' ), '', array( '400', '600', '700', '800' ), 'expert', array( 'font weight', 'bold', 'headings' ) ),
+			'line_height'       => $enum( __( 'Line height of texts', 'wir-mittendrin' ), __( 'More space between lines makes long texts easier to read.', 'wir-mittendrin' ), array( 'eng', 'normal', 'weit' ), 'expert', array( 'line height', 'readability' ) ),
+			'heading_tracking'  => $enum( __( 'Letter spacing of headings', 'wir-mittendrin' ), '', array( 'eng', 'normal', 'weit' ), 'expert', array( 'letter spacing', 'tracking' ) ),
+			'fluid_type'        => $bool( __( 'Responsive font sizes', 'wir-mittendrin' ), __( 'Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply.', 'wir-mittendrin' ), true, 'expert', array( 'responsive', 'fluid', 'font size' ) ),
+			'content_width'     => $enum( __( 'Width of text areas', 'wir-mittendrin' ), __( 'Narrow text areas are easier to read; wide ones show more side by side.', 'wir-mittendrin' ), array( 'schmal', 'normal', 'breit' ), 'expert', array( 'content width', 'layout' ) ),
+			'max_width'         => $enum( __( 'Maximum page width', 'wir-mittendrin' ), __( 'Width of wide sections such as card grids.', 'wir-mittendrin' ), array( 'normal', 'breit', 'sehr-breit' ), 'expert', array( 'page width', 'wide', 'layout' ) ),
+			'section_spacing'   => $enum( __( 'Space between sections', 'wir-mittendrin' ), '', array( 'kompakt', 'normal', 'grosszuegig' ), 'expert', array( 'spacing', 'sections', 'padding' ) ),
+			'button_style'      => $enum( __( 'Button style', 'wir-mittendrin' ), '', array( 'rund', 'eckig', 'kontur' ), 'expert', array( 'buttons', 'shape' ) ),
+			'image_style'       => $enum( __( 'Image style', 'wir-mittendrin' ), __( 'Applies to images in the content; header images and logos stay unchanged.', 'wir-mittendrin' ), array( 'abgerundet', 'eckig', 'schatten' ), 'expert', array( 'images', 'corners', 'shadow' ) ),
+			'links_underlined'  => $bool( __( 'Always underline links in texts', 'wir-mittendrin' ), __( 'Recommended: links can then be recognised without colour.', 'wir-mittendrin' ), true, 'beginner', array( 'links', 'accessibility', 'underline' ) ),
+		);
+		foreach ( $defs as $key => $args ) {
+			$registry->register( self::SECTION, $key, $args );
+		}
 	}
 
 	/**
@@ -294,6 +359,26 @@ final class Layout {
 			'card_look'           => '',
 			'card_radius'         => '',
 			'card_spacing'        => '',
+			'header_site_title'   => false,
+			'header_tagline'      => false,
+			'topbar'              => false,
+			'topbar_phone'        => true,
+			'topbar_email'        => true,
+			'topbar_social'       => true,
+			'header_search'       => false,
+			'breadcrumbs'         => false,
+			'footer_order'        => '',
+			'type_scale'          => '',
+			'heading_weight'      => '',
+			'line_height'         => '',
+			'heading_tracking'    => '',
+			'fluid_type'          => true,
+			'content_width'       => '',
+			'max_width'           => '',
+			'section_spacing'     => '',
+			'button_style'        => '',
+			'image_style'         => '',
+			'links_underlined'    => true,
 		);
 		$preview  = DesignManager::requested_preview();
 		if ( null !== $preview && DesignManager::active() !== $preview ) {
@@ -493,17 +578,201 @@ final class Layout {
 		$settings  = self::settings();
 		// Einstellungen aus „Webseite gestalten“ wirken über Klassen und CSS-Variablen (base.css).
 		foreach ( array(
-			'logo_size'     => 'vw-logo-',
-			'header_sticky' => 'vw-sticky-',
-			'card_look'     => 'vw-cards-',
-			'card_radius'   => 'vw-card-radius-',
-			'card_spacing'  => 'vw-card-space-',
+			'logo_size'        => 'vw-logo-',
+			'header_sticky'    => 'vw-sticky-',
+			'card_look'        => 'vw-cards-',
+			'card_radius'      => 'vw-card-radius-',
+			'card_spacing'     => 'vw-card-space-',
+			'type_scale'       => 'vw-type-',
+			'heading_weight'   => 'vw-heading-weight-',
+			'line_height'      => 'vw-leading-',
+			'heading_tracking' => 'vw-tracking-',
+			'content_width'    => 'vw-content-',
+			'max_width'        => 'vw-wide-',
+			'section_spacing'  => 'vw-section-space-',
+			'button_style'     => 'vw-buttons-',
+			'image_style'      => 'vw-images-',
 		) as $key => $prefix ) {
 			$value = (string) ( $settings[ $key ] ?? '' );
 			if ( '' !== $value ) {
 				$classes[] = $prefix . sanitize_html_class( $value );
 			}
 		}
+		if ( ! empty( $settings['links_underlined'] ) ) {
+			$classes[] = 'vw-links-underlined';
+		}
 		return $classes;
+	}
+
+	/**
+	 * Name und Untertitel neben dem Logo (A15.12/13), Suche neben dem Menü (A15.19).
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function header_extras( string $content, array $block ): string {
+		$class   = (string) ( $block['attrs']['className'] ?? '' );
+		$brand   = str_contains( $class, 'vw-brand' );
+		$actions = str_contains( $class, 'vw-header-actions' ) || str_contains( $class, 'vw-header-end' );
+		if ( ! $brand && ! $actions ) {
+			return $content;
+		}
+		$settings = self::settings();
+		$extra    = '';
+		if ( $brand ) {
+			// Steht der Name schon im Kopfbereich (Variante „zentriert“), nicht doppelt zeigen.
+			$title   = ! empty( $settings['header_site_title'] ) && ! str_contains( $content, 'wp-block-site-title' );
+			$tagline = (string) get_bloginfo( 'description' );
+			$tagline = ! empty( $settings['header_tagline'] ) && '' !== $tagline ? $tagline : '';
+			if ( $title || '' !== $tagline ) {
+				$extra .= '<div class="vw-brand__text">';
+				if ( $title ) {
+					$extra .= '<p class="vw-brand__title"><a href="' . esc_url( home_url( '/' ) ) . '" rel="home">' . esc_html( get_bloginfo( 'name' ) ) . '</a></p>';
+				}
+				if ( '' !== $tagline ) {
+					$extra .= '<p class="vw-brand__tagline">' . esc_html( $tagline ) . '</p>';
+				}
+				$extra .= '</div>';
+			}
+		} elseif ( ! empty( $settings['header_search'] ) ) {
+			$extra = self::header_search();
+		}
+		if ( '' === $extra ) {
+			return $content;
+		}
+		$pos = strrpos( $content, '</div>' );
+		return false === $pos ? $content : substr_replace( $content, $extra, $pos, 0 );
+	}
+
+	/**
+	 * Suchfeld des Kopfbereichs (A15.19).
+	 */
+	public static function header_search(): string {
+		$search = array(
+			'label'          => __( 'Search', 'wir-mittendrin' ),
+			'showLabel'      => false,
+			'buttonText'     => __( 'Search', 'wir-mittendrin' ),
+			'buttonUseIcon'  => true,
+			'buttonPosition' => 'button-inside',
+			'placeholder'    => __( 'Search …', 'wir-mittendrin' ),
+			'className'      => 'vw-header-search',
+		);
+		return do_blocks( '<!-- wp:search ' . wp_json_encode( $search ) . ' /-->' );
+	}
+
+	/**
+	 * Varianten ohne Bereich für Aktionen (zentriert): Suche direkt nach dem Hauptmenü.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function header_search_after_menu( string $content, array $block ): string {
+		if ( ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'vw-main-nav' ) || 'zentriert' !== self::header_variant() ) {
+			return $content;
+		}
+		return empty( self::settings()['header_search'] ) ? $content : $content . self::header_search();
+	}
+
+	/**
+	 * Infoleiste über dem Kopfbereich (A15.15–18) und Brotkrumen darunter (A15.22).
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function header_bars( string $content, array $block ): string {
+		$is_header = 'header' === ( $block['attrs']['slug'] ?? '' ) || 'header' === ( $block['attrs']['tagName'] ?? '' ) || 'header' === ( $block['attrs']['area'] ?? '' );
+		if ( ! $is_header ) {
+			return $content;
+		}
+		$settings = self::settings();
+		$before   = ! empty( $settings['topbar'] ) ? self::topbar( $settings ) : '';
+		$after    = '';
+		if ( ! empty( $settings['header_search'] ) ) {
+			// Auf kleinen Bildschirmen eine eigene Zeile über die ganze Breite (CSS blendet um).
+			$after .= '<div class="vw-mobile-search">' . self::header_search() . '</div>';
+		}
+		if ( ! empty( $settings['breadcrumbs'] ) && ! is_front_page() ) {
+			$after .= '<div class="vw-breadcrumbs">' . do_blocks( '<!-- wp:breadcrumbs {"align":"wide"} /-->' ) . '</div>';
+		}
+		return $before . $content . $after;
+	}
+
+	/**
+	 * Inhalt der Infoleiste aus den Vereinsdaten.
+	 *
+	 * @param array<string,mixed> $settings Einstellungen.
+	 */
+	private static function topbar( array $settings ): string {
+		try {
+			$org = (array) Kernel::instance()->store->published( 'organization' );
+		} catch ( \LogicException $e ) {
+			$org = array();
+		}
+		$items = array();
+		// Die Variante „zweizeilig“ zeigt Telefon und E-Mail schon selbst: nicht doppelt.
+		$own   = 'zweizeilig' === self::header_variant();
+		$phone = $own ? '' : trim( (string) ( $org['phone'] ?? '' ) );
+		if ( ! empty( $settings['topbar_phone'] ) && '' !== $phone ) {
+			$items[] = '<a href="tel:' . esc_attr( (string) preg_replace( '/[^0-9+]/', '', $phone ) ) . '">' . esc_html( $phone ) . '</a>';
+		}
+		$email = $own ? '' : sanitize_email( (string) ( $org['email'] ?? '' ) );
+		if ( ! empty( $settings['topbar_email'] ) && '' !== $email ) {
+			$items[] = '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
+		}
+		$social = array();
+		if ( ! empty( $settings['topbar_social'] ) ) {
+			foreach ( array(
+				'social_facebook'  => 'Facebook',
+				'social_instagram' => 'Instagram',
+				'social_youtube'   => 'YouTube',
+				'social_mastodon'  => 'Mastodon',
+			) as $key => $label ) {
+				$url = esc_url( (string) ( $org[ $key ] ?? '' ) );
+				if ( '' !== $url ) {
+					$social[] = '<li><a href="' . $url . '" rel="me noopener">' . esc_html( $label ) . '</a></li>';
+				}
+			}
+		}
+		if ( array() === $items && array() === $social ) {
+			return '';
+		}
+		$html  = '<div class="vw-topbar"><div class="vw-topbar__inner">';
+		$html .= '<p class="vw-topbar__contact">' . implode( '<span aria-hidden="true"> · </span>', $items ) . '</p>';
+		if ( array() !== $social ) {
+			$html .= '<ul class="vw-topbar__social" aria-label="' . esc_attr__( 'Social media', 'wir-mittendrin' ) . '">' . implode( '', $social ) . '</ul>';
+		}
+		return $html . '</div></div>';
+	}
+
+	/**
+	 * Reihenfolge der Spalten im Fußbereich (A16.23), z. B. „3,1,2“.
+	 */
+	public static function footer_order_css(): void {
+		$order = (string) self::settings()['footer_order'];
+		if ( ! preg_match( '/^[1-4](,[1-4]){0,3}$/', $order ) ) {
+			return;
+		}
+		$css = '';
+		foreach ( explode( ',', $order ) as $position => $column ) {
+			$css .= '.vw-site-footer>.wp-block-columns>.wp-block-column:nth-child(' . (int) $column . '){order:' . ( $position + 1 ) . '}';
+		}
+		wp_add_inline_style( 'wir-mittendrin-base', $css );
+	}
+
+	/**
+	 * Feste statt fließender Schriftgrößen (A17.24), wenn so eingestellt.
+	 *
+	 * @param \WP_Theme_JSON_Data $data Daten.
+	 */
+	public static function fixed_type_sizes( \WP_Theme_JSON_Data $data ): \WP_Theme_JSON_Data {
+		if ( ! empty( self::settings()['fluid_type'] ) ) {
+			return $data;
+		}
+		return $data->update_with(
+			array(
+				'version'  => 3,
+				'settings' => array( 'typography' => array( 'fluid' => false ) ),
+			)
+		);
 	}
 }

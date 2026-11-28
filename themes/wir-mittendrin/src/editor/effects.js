@@ -128,7 +128,7 @@ function MotionPanel( { name, attributes, setAttributes } ) {
 				__nextHasNoMarginBottom
 				label={ __( 'Animation', 'wir-mittendrin' ) }
 				help={ __(
-					'Gentle and optional. Visitors who reduce motion in their system settings see the content without animation. The website can switch all animations off (Design › Motion).',
+					'Gentle and optional. Visitors who reduce motion in their system settings see the content without animation. The website can switch all animations off (Design the website › Motion and sliders).',
 					'wir-mittendrin'
 				) }
 				value={ value }

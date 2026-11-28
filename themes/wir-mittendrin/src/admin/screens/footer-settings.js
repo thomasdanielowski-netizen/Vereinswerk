@@ -2,8 +2,9 @@
  * Fußbereich (A16): Aufbau als Bildkacheln und Link „Nach oben“. Die Inhalte (Kontakt,
  * Impressum-Links) kommen aus den Vereinsdaten und der Navigation.
  */
+import { Button } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	ChoiceTiles,
 	HelpBlock,
@@ -22,8 +23,108 @@ import SectionActions, {
 } from '../components/section-actions';
 import EditingNotice from '../components/editing-notice';
 
+/** Spaltenzahl der Fußbereich-Varianten (patterns/footer-*.php). */
+const COLUMN_COUNT = {
+	'1sp': 0,
+	'2sp': 2,
+	'3sp': 3,
+	'4sp': 4,
+	klassisch: 3,
+	umfangreich: 4,
+	kompakt: 0,
+};
+
+/**
+ * Reihenfolge der Spalten (A16.23): Auf- und Ab-Schaltflächen statt Ziehen.
+ *
+ * @param {Object} props         Eigenschaften.
+ * @param {Object} props.layout  useSection( 'layout' ).
+ * @param {number} props.columns Spalten der gewählten Variante.
+ */
+export function FooterOrder( { layout, columns } ) {
+	if ( columns < 2 ) {
+		return (
+			<p className="vw-muted">
+				{ __(
+					'The chosen layout has only one column; the order cannot be changed.',
+					'wir-mittendrin'
+				) }
+			</p>
+		);
+	}
+	const labels = {};
+	for ( let n = 1; n <= columns; n++ ) {
+		labels[ n ] =
+			n === 1
+				? __( 'Column 1 (left in the layout)', 'wir-mittendrin' )
+				: sprintf(
+						/* translators: %d: number of the column. */
+						__( 'Column %d', 'wir-mittendrin' ),
+						n
+					);
+	}
+	const stored = String( layout.values.footer_order || '' )
+		.split( ',' )
+		.filter( ( n ) => labels[ n ] );
+	const order = [
+		...stored,
+		...Object.keys( labels ).filter( ( n ) => ! stored.includes( n ) ),
+	];
+	const move = ( index, delta ) => {
+		const next = [ ...order ];
+		const [ item ] = next.splice( index, 1 );
+		next.splice( index + delta, 0, item );
+		const value = next.join( ',' );
+		const natural = Object.keys( labels ).join( ',' );
+		layout.change( 'footer_order', value === natural ? '' : value );
+	};
+	return (
+		<Field section="layout" name="footer_order" state={ layout }>
+			<fieldset className="vw-footer-order">
+				<legend>{ layout.meta.footer_order?.label }</legend>
+				<p className="vw-muted">{ layout.meta.footer_order?.help }</p>
+				<ol className="vw-footer-order__list">
+					{ order.map( ( n, i ) => (
+						<li key={ n } className="vw-footer-order__item">
+							<span>{ labels[ n ] }</span>
+							<Button
+								size="small"
+								variant="secondary"
+								disabled={ i === 0 }
+								accessibleWhenDisabled
+								label={ sprintf(
+									/* translators: %s: column of the footer. */
+									__( 'Move “%s” up', 'wir-mittendrin' ),
+									labels[ n ]
+								) }
+								onClick={ () => move( i, -1 ) }
+							>
+								{ __( 'Up', 'wir-mittendrin' ) }
+							</Button>
+							<Button
+								size="small"
+								variant="secondary"
+								disabled={ i === order.length - 1 }
+								accessibleWhenDisabled
+								label={ sprintf(
+									/* translators: %s: column of the footer. */
+									__( 'Move “%s” down', 'wir-mittendrin' ),
+									labels[ n ]
+								) }
+								onClick={ () => move( i, 1 ) }
+							>
+								{ __( 'Down', 'wir-mittendrin' ) }
+							</Button>
+						</li>
+					) ) }
+				</ol>
+			</fieldset>
+		</Field>
+	);
+}
+
 export default function FooterSettings() {
-	const { config } = useApp();
+	const { config, isExpert } = useApp();
 	const layout = useSection( 'layout' );
 	const [ info, setInfo ] = useState( null );
 	useEffect( () => {
@@ -127,6 +228,12 @@ export default function FooterSettings() {
 						help={ layout.meta.footer_top_link?.help }
 					/>
 				</Field>
+				{ isExpert && (
+					<FooterOrder
+						layout={ layout }
+						columns={ COLUMN_COUNT[ current ] ?? 0 }
+					/>
+				) }
 				<WhereVisible
 					where={ __( 'all pages, at the bottom', 'wir-mittendrin' ) }
 					onShow={ () => openPreview( config.draftPreviewUrl ) }

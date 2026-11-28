@@ -181,6 +181,42 @@ export function DesignHub() {
 						route: '/gestalten/boxen',
 					},
 					{
+						id: 'type-layout',
+						title: __( 'Fonts and layout', 'wir-mittendrin' ),
+						text: __(
+							'Font sizes, widths, buttons and images',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/schrift-layout',
+					},
+					{
+						id: 'motion',
+						title: __( 'Motion and sliders', 'wir-mittendrin' ),
+						text: __(
+							'Animations and standard settings of sliders',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/bewegung',
+					},
+					{
+						id: 'mobile',
+						title: __( 'Mobile view', 'wir-mittendrin' ),
+						text: __(
+							'Details for smartphones and tablets',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/mobil',
+					},
+					{
+						id: 'accessibility',
+						title: __( 'Accessibility', 'wir-mittendrin' ),
+						text: __(
+							'Readability, links and motion',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/barrierefreiheit',
+					},
+					{
 						id: 'home-page',
 						title: __( 'Home page', 'wir-mittendrin' ),
 						text: __(

@@ -59,12 +59,12 @@ final class Organization {
 			$extra
 		);
 		$fields = array(
-			'name'           => $text( __( 'Name of the organisation', 'wir-mittendrin' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin' ), 120 ),
-			'description'    => $text( __( 'Short description', 'wir-mittendrin' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin' ), 300 ),
-			'street'         => $text( __( 'Street and number', 'wir-mittendrin' ), '', 120 ),
-			'postal_code'    => $text( __( 'Postal code', 'wir-mittendrin' ), '', 12 ),
-			'city'           => $text( __( 'City', 'wir-mittendrin' ), '', 80 ),
-			'email'          => $text(
+			'name'             => $text( __( 'Name of the organisation', 'wir-mittendrin' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin' ), 120 ),
+			'description'      => $text( __( 'Short description', 'wir-mittendrin' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin' ), 300 ),
+			'street'           => $text( __( 'Street and number', 'wir-mittendrin' ), '', 120 ),
+			'postal_code'      => $text( __( 'Postal code', 'wir-mittendrin' ), '', 12 ),
+			'city'             => $text( __( 'City', 'wir-mittendrin' ), '', 80 ),
+			'email'            => $text(
 				__( 'Email address', 'wir-mittendrin' ),
 				__( 'Public contact address. Use a general address rather than a personal one.', 'wir-mittendrin' ),
 				120,
@@ -84,11 +84,55 @@ final class Organization {
 					),
 				)
 			),
-			'phone'          => $text( __( 'Phone number', 'wir-mittendrin' ), '', 40 ),
-			'account_holder' => $text( __( 'Account holder', 'wir-mittendrin' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin' ), 120 ),
-			'bank_name'      => $text( __( 'Bank', 'wir-mittendrin' ), '', 120 ),
-			'iban'           => $text( __( 'IBAN', 'wir-mittendrin' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin' ), 42 ),
-			'bic'            => $text( __( 'BIC', 'wir-mittendrin' ), '', 11 ),
+			'phone'            => $text( __( 'Phone number', 'wir-mittendrin' ), '', 40 ),
+			'social_facebook'  => $text(
+				__( 'Facebook page', 'wir-mittendrin' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_instagram' => $text(
+				__( 'Instagram profile', 'wir-mittendrin' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_youtube'   => $text(
+				__( 'YouTube channel', 'wir-mittendrin' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_mastodon'  => $text(
+				__( 'Mastodon profile', 'wir-mittendrin' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'account_holder'   => $text( __( 'Account holder', 'wir-mittendrin' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin' ), 120 ),
+			'bank_name'        => $text( __( 'Bank', 'wir-mittendrin' ), '', 120 ),
+			'iban'             => $text( __( 'IBAN', 'wir-mittendrin' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin' ), 42 ),
+			'bic'              => $text( __( 'BIC', 'wir-mittendrin' ), '', 11 ),
 		);
 		foreach ( $fields as $key => $args ) {
 			$registry->register( self::SECTION, $key, $args );

@@ -44,6 +44,22 @@ export const NAV = () => [
 				label: __( 'Boxes and sections', 'wir-mittendrin' ),
 			},
 			{
+				path: '/gestalten/schrift-layout',
+				label: __( 'Fonts and layout', 'wir-mittendrin' ),
+			},
+			{
+				path: '/gestalten/bewegung',
+				label: __( 'Motion and sliders', 'wir-mittendrin' ),
+			},
+			{
+				path: '/gestalten/mobil',
+				label: __( 'Mobile view', 'wir-mittendrin' ),
+			},
+			{
+				path: '/gestalten/barrierefreiheit',
+				label: __( 'Accessibility', 'wir-mittendrin' ),
+			},
+			{
 				path: '/gestalten/startseite',
 				label: __( 'Home page', 'wir-mittendrin' ),
 			},
@@ -210,6 +226,55 @@ export const SCREEN_INDEX = () => [
 		],
 	},
 	{
+		id: 'screen-type-layout',
+		task: 'design',
+		route: '/gestalten/schrift-layout',
+		label: __( 'Fonts and layout', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'font size, line height, bold, width, spacing, buttons, images',
+				'wir-mittendrin'
+			),
+		],
+	},
+	{
+		id: 'screen-motion',
+		task: 'design',
+		route: '/gestalten/bewegung',
+		label: __( 'Motion and sliders', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'animation, slider, slideshow, carousel, autoplay',
+				'wir-mittendrin'
+			),
+		],
+	},
+	{
+		id: 'screen-mobile',
+		task: 'design',
+		route: '/gestalten/mobil',
+		label: __( 'Mobile view', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__( 'smartphone, tablet, mobile, small screen', 'wir-mittendrin' ),
+		],
+	},
+	{
+		id: 'screen-accessibility',
+		task: 'design',
+		route: '/gestalten/barrierefreiheit',
+		label: __( 'Accessibility', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'accessible, barrier-free, readability, contrast, reduce motion',
+				'wir-mittendrin'
+			),
+		],
+	},
+	{
 		id: 'screen-organisation',
 		task: 'manage',
 		route: '/verwalten/vereinsdaten',
@@ -258,7 +323,20 @@ const SETTING_ROUTES = {
 		card_radius: '/gestalten/boxen',
 		card_spacing: '/gestalten/boxen',
 		design_options: '/gestalten/designs',
+		header_site_title: '/gestalten/kopfbereich',
+		header_tagline: '/gestalten/kopfbereich',
+		topbar: '/gestalten/kopfbereich',
+		topbar_phone: '/gestalten/kopfbereich',
+		topbar_email: '/gestalten/kopfbereich',
+		topbar_social: '/gestalten/kopfbereich',
+		header_search: '/gestalten/kopfbereich',
+		breadcrumbs: '/gestalten/kopfbereich',
+		footer_order: '/gestalten/fussbereich',
+		links_underlined: '/gestalten/barrierefreiheit',
+		'*': '/gestalten/schrift-layout',
 	},
+	effects: { '*': '/gestalten/bewegung' },
+	slider: { '*': '/gestalten/bewegung' },
 	organization: {
 		logo_compact: '/gestalten/kopfbereich',
 		'*': '/verwalten/vereinsdaten',

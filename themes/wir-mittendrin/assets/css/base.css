@@ -591,3 +591,239 @@ body.vw-card-space-grosszuegig {
 .wm-picture {
 	display: contents;
 }
+
+/* ----------------------------------------------------------------------------
+ * Feineinstellungen aus „Webseite gestalten“ (Phase 5a; A15, A17, Freigabe 8).
+ * Wirken über Klassen am <body>; leere Auswahl = Werte des Designs.
+ * ------------------------------------------------------------------------- */
+
+/* Schriftgröße insgesamt (A17.20): skaliert alle rem-Werte. */
+:root:has(body.vw-type-kompakt) {
+	font-size: 93.75%;
+}
+
+:root:has(body.vw-type-gross) {
+	font-size: 112.5%;
+}
+
+:root:has(body.vw-type-sehr-gross) {
+	font-size: 125%;
+}
+
+/* Gewicht und Laufweite der Überschriften (A17.21, A17.23). */
+body.vw-heading-weight-400 :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 400;
+}
+
+body.vw-heading-weight-600 :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+}
+
+body.vw-heading-weight-700 :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 700;
+}
+
+body.vw-heading-weight-800 :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 800;
+}
+
+body.vw-tracking-eng :is(h1, h2, h3, h4, h5, h6) {
+	letter-spacing: -0.02em;
+}
+
+body.vw-tracking-normal :is(h1, h2, h3, h4, h5, h6) {
+	letter-spacing: 0;
+}
+
+body.vw-tracking-weit :is(h1, h2, h3, h4, h5, h6) {
+	letter-spacing: 0.03em;
+}
+
+/* Zeilenhöhe (A17.22). */
+body.vw-leading-eng {
+	line-height: 1.45;
+}
+
+body.vw-leading-normal {
+	line-height: 1.6;
+}
+
+body.vw-leading-weit {
+	line-height: 1.8;
+}
+
+/* Breiten (A17.27–29) und Abschnittsabstände (A17.30). */
+body.vw-content-schmal {
+	--wp--style--global--content-size: 620px;
+}
+
+body.vw-content-normal {
+	--wp--style--global--content-size: 720px;
+}
+
+body.vw-content-breit {
+	--wp--style--global--content-size: 860px;
+}
+
+body.vw-wide-normal {
+	--wp--style--global--wide-size: 1140px;
+}
+
+body.vw-wide-breit {
+	--wp--style--global--wide-size: 1320px;
+}
+
+body.vw-wide-sehr-breit {
+	--wp--style--global--wide-size: 1480px;
+}
+
+body.vw-section-space-kompakt {
+	--wp--custom--section--padding: clamp(2rem, 4vw, 3rem);
+}
+
+body.vw-section-space-normal {
+	--wp--custom--section--padding: clamp(3rem, 6vw, 4.5rem);
+}
+
+body.vw-section-space-grosszuegig {
+	--wp--custom--section--padding: clamp(4rem, 9vw, 7rem);
+}
+
+/* Button-Stil (A17.34). */
+body.vw-buttons-rund .wp-element-button {
+	border-radius: 999px;
+}
+
+body.vw-buttons-eckig .wp-element-button {
+	border-radius: 0;
+}
+
+body.vw-buttons-kontur .wp-block-button:not(.is-style-text) .wp-element-button {
+	background: transparent;
+	border: 2px solid currentcolor;
+	color: var(--wp--preset--color--link);
+}
+
+/* Bildstil im Inhalt (A17.35); Titelbilder und Logos bleiben unverändert. */
+body.vw-images-abgerundet :where(.entry-content, .wp-block-post-content) .wp-block-image img {
+	border-radius: var(--wp--custom--radius--large, 12px);
+}
+
+body.vw-images-eckig :where(.entry-content, .wp-block-post-content) .wp-block-image img {
+	border-radius: 0;
+}
+
+body.vw-images-schatten :where(.entry-content, .wp-block-post-content) .wp-block-image img {
+	box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
+}
+
+/* Links im Fließtext immer unterstrichen (Barrierefreiheit). */
+body.vw-links-underlined :where(p, li, td, figcaption) a:not(.wp-element-button) {
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+/* Name und Untertitel neben dem Logo (A15.12/13). */
+.vw-brand__text {
+	display: flex;
+	flex-direction: column;
+	gap: 0.1rem;
+}
+
+.vw-brand__title {
+	font-family: var(--wp--preset--font-family--heading, inherit);
+	font-size: var(--wp--preset--font-size--large);
+	font-weight: 700;
+	line-height: 1.2;
+	margin: 0;
+}
+
+.vw-brand__title a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.vw-brand__tagline {
+	font-size: var(--wp--preset--font-size--small);
+	margin: 0;
+	opacity: 0.85;
+}
+
+/* Infoleiste über dem Kopfbereich (A15.15–18). */
+.vw-topbar {
+	background: var(--wp--preset--color--primary-strong);
+	color: var(--wp--preset--color--base);
+	font-size: var(--wp--preset--font-size--small);
+	padding-inline: var(--wp--style--root--padding-left, 1rem);
+}
+
+/* Kein Blockabstand zwischen Infoleiste und Kopfbereich. */
+.wp-site-blocks > .vw-topbar + * {
+	margin-block-start: 0;
+}
+
+.vw-topbar__inner {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.25rem 1.5rem;
+	justify-content: space-between;
+	margin-inline: auto;
+	max-width: var(--wp--style--global--wide-size);
+	min-height: 2.25rem;
+}
+
+.vw-topbar a {
+	color: inherit;
+	display: inline-block;
+	padding-block: 0.4rem;
+}
+
+.vw-topbar__contact {
+	margin: 0;
+}
+
+.vw-topbar__social {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 1rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+/* Suche im Kopfbereich (A15.19); auf Smartphones eigene Zeile. */
+.vw-header-search {
+	max-width: 14rem;
+}
+
+.vw-mobile-search {
+	display: none;
+	padding: 0.5rem var(--wp--style--root--padding-left, 1rem);
+}
+
+.vw-mobile-search .vw-header-search {
+	max-width: none;
+}
+
+@media (max-width: 781px) {
+
+	.vw-site-header .vw-header-search {
+		display: none;
+	}
+
+	.vw-mobile-search {
+		display: block;
+	}
+}
+
+/* Brotkrumen unter dem Kopfbereich (A15.22). */
+.vw-breadcrumbs {
+	font-size: var(--wp--preset--font-size--small);
+	padding: 0.75rem var(--wp--style--root--padding-left, 1rem);
+}
+
+.vw-breadcrumbs > * {
+	margin-inline: auto;
+	max-width: var(--wp--style--global--wide-size);
+}

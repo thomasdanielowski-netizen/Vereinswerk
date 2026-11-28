@@ -27,6 +27,16 @@ const GROUPS = () => [
 		names: [ 'email', 'phone' ],
 	},
 	{
+		id: 'social',
+		title: __( 'Social media', 'wir-mittendrin' ),
+		names: [
+			'social_facebook',
+			'social_instagram',
+			'social_youtube',
+			'social_mastodon',
+		],
+	},
+	{
 		id: 'bank',
 		title: __( 'Bank details for donations', 'wir-mittendrin' ),
 		names: [ 'account_holder', 'bank_name', 'iban', 'bic' ],

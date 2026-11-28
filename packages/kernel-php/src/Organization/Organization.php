@@ -59,12 +59,12 @@ final class Organization {
 			$extra
 		);
 		$fields = array(
-			'name'           => $text( __( 'Name of the organisation', 'wir-mittendrin-kernel' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin-kernel' ), 120 ),
-			'description'    => $text( __( 'Short description', 'wir-mittendrin-kernel' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin-kernel' ), 300 ),
-			'street'         => $text( __( 'Street and number', 'wir-mittendrin-kernel' ), '', 120 ),
-			'postal_code'    => $text( __( 'Postal code', 'wir-mittendrin-kernel' ), '', 12 ),
-			'city'           => $text( __( 'City', 'wir-mittendrin-kernel' ), '', 80 ),
-			'email'          => $text(
+			'name'             => $text( __( 'Name of the organisation', 'wir-mittendrin-kernel' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin-kernel' ), 120 ),
+			'description'      => $text( __( 'Short description', 'wir-mittendrin-kernel' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin-kernel' ), 300 ),
+			'street'           => $text( __( 'Street and number', 'wir-mittendrin-kernel' ), '', 120 ),
+			'postal_code'      => $text( __( 'Postal code', 'wir-mittendrin-kernel' ), '', 12 ),
+			'city'             => $text( __( 'City', 'wir-mittendrin-kernel' ), '', 80 ),
+			'email'            => $text(
 				__( 'Email address', 'wir-mittendrin-kernel' ),
 				__( 'Public contact address. Use a general address rather than a personal one.', 'wir-mittendrin-kernel' ),
 				120,
@@ -84,11 +84,55 @@ final class Organization {
 					),
 				)
 			),
-			'phone'          => $text( __( 'Phone number', 'wir-mittendrin-kernel' ), '', 40 ),
-			'account_holder' => $text( __( 'Account holder', 'wir-mittendrin-kernel' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin-kernel' ), 120 ),
-			'bank_name'      => $text( __( 'Bank', 'wir-mittendrin-kernel' ), '', 120 ),
-			'iban'           => $text( __( 'IBAN', 'wir-mittendrin-kernel' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin-kernel' ), 42 ),
-			'bic'            => $text( __( 'BIC', 'wir-mittendrin-kernel' ), '', 11 ),
+			'phone'            => $text( __( 'Phone number', 'wir-mittendrin-kernel' ), '', 40 ),
+			'social_facebook'  => $text(
+				__( 'Facebook page', 'wir-mittendrin-kernel' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin-kernel' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_instagram' => $text(
+				__( 'Instagram profile', 'wir-mittendrin-kernel' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin-kernel' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_youtube'   => $text(
+				__( 'YouTube channel', 'wir-mittendrin-kernel' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin-kernel' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'social_mastodon'  => $text(
+				__( 'Mastodon profile', 'wir-mittendrin-kernel' ),
+				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin-kernel' ),
+				300,
+				array(
+					'schema' => array(
+						'maxLength' => 300,
+						'pattern'   => '^(https?://.+)?$',
+					),
+				)
+			),
+			'account_holder'   => $text( __( 'Account holder', 'wir-mittendrin-kernel' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin-kernel' ), 120 ),
+			'bank_name'        => $text( __( 'Bank', 'wir-mittendrin-kernel' ), '', 120 ),
+			'iban'             => $text( __( 'IBAN', 'wir-mittendrin-kernel' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin-kernel' ), 42 ),
+			'bic'              => $text( __( 'BIC', 'wir-mittendrin-kernel' ), '', 11 ),
 		);
 		foreach ( $fields as $key => $args ) {
 			$registry->register( self::SECTION, $key, $args );

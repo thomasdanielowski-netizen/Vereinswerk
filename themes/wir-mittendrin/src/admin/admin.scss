@@ -1515,3 +1515,39 @@
 		width: 64px;
 	}
 }
+
+// Reihenfolge der Fußbereich-Spalten (A16.23).
+.vw-footer-order {
+	border: 0;
+	margin: 0;
+	padding: 0;
+
+	legend {
+		font-weight: 600;
+		padding: 0;
+	}
+}
+
+.vw-footer-order__list {
+	display: grid;
+	gap: 8px;
+	list-style: none;
+	margin: 8px 0 0;
+	padding: 0;
+}
+
+.vw-footer-order__item {
+	align-items: center;
+	background: #fff;
+	border: 1px solid var(--vwa-border);
+	border-radius: var(--vwa-radius-sm);
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	padding: 8px 8px 8px 16px;
+
+	> span {
+		flex: 1 1 12em;
+		min-width: 0;
+	}
+}

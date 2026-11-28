@@ -259,53 +259,72 @@ export function FooterScheme( { variant } ) {
 		);
 	};
 	return (
-		<svg viewBox="0 0 150 34" width="150" height="34" aria-hidden="true">
-			<rect x="0" y="0" width="150" height="34" rx="4" fill="#254b6d" />
-			{ columns &&
-				[ ...Array( columns ) ].map( ( _, i ) => col( i, columns ) ) }
-			{ variant === 'kompakt' && (
-				<>
+		<svg viewBox="0 0 150 90" className="vw-scheme" aria-hidden="true">
+			{ /* Seite mit Inhalt, darunter der Fußbereich. */ }
+			<rect x="0" y="0" width="150" height="90" fill="#f6f7f7" />
+			<rect x="20" y="14" width="70" height="5" rx="2.5" fill="#c3c4c7" />
+			<rect
+				x="20"
+				y="25"
+				width="110"
+				height="3"
+				rx="1.5"
+				fill="#dcdcde"
+			/>
+			<rect x="20" y="32" width="96" height="3" rx="1.5" fill="#dcdcde" />
+			<g transform="translate(0 56)">
+				<rect x="0" y="0" width="150" height="34" fill="#254b6d" />
+				{ columns &&
+					[ ...Array( columns ) ].map( ( _, i ) =>
+						col( i, columns )
+					) }
+				{ variant === 'kompakt' && (
+					<>
+						<rect
+							x="8"
+							y="15"
+							width="40"
+							height="4"
+							rx="2"
+							fill="#fff"
+						/>
+						<rect
+							x="98"
+							y="15"
+							width="44"
+							height="4"
+							rx="2"
+							fill="#c3c4c7"
+						/>
+					</>
+				) }
+				{ variant === 'klassisch' && (
+					<>
+						<path
+							d="M0 8 Q 37 0 75 8 T 150 8 V0 H0Z"
+							fill="#f7c6a6"
+						/>
+						<rect
+							x="50"
+							y="18"
+							width="50"
+							height="4"
+							rx="2"
+							fill="#fff"
+						/>
+					</>
+				) }
+				{ variant === 'umfangreich' && (
 					<rect
-						x="8"
-						y="15"
-						width="40"
-						height="4"
-						rx="2"
-						fill="#fff"
-					/>
-					<rect
-						x="98"
-						y="15"
-						width="44"
-						height="4"
-						rx="2"
+						x="5"
+						y="28"
+						width="140"
+						height="2"
+						rx="1"
 						fill="#c3c4c7"
 					/>
-				</>
-			) }
-			{ variant === 'klassisch' && (
-				<>
-					<path d="M0 8 Q 37 0 75 8 T 150 8 V0 H0Z" fill="#f7c6a6" />
-					<rect
-						x="50"
-						y="18"
-						width="50"
-						height="4"
-						rx="2"
-						fill="#fff"
-					/>
-				</>
-			) }
-			{ variant === 'umfangreich' && (
-				<rect
-					x="5"
-					y="28"
-					width="140"
-					height="2"
-					rx="1"
-					fill="#c3c4c7"
-				/>
-			) }
+				) }
+			</g>
 		</svg>
 	);
 }

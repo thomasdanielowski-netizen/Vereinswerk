@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:52:39+00:00\n"
+"POT-Creation-Date: 2026-11-28T16:03:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -21,8 +21,8 @@ msgstr "Aktionen"
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:133
-#: src/admin/app.js:138
+#: src/admin/app.js:143
+#: src/admin/app.js:148
 msgid "Publish"
 msgstr "Veröffentlichen"
 
@@ -31,7 +31,7 @@ msgid "Save draft"
 msgstr "Entwurf speichern"
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:263
+#: src/admin/app.js:273
 #: src/admin/screens/colors-fonts.js:529
 #: src/admin/screens/designs.js:286
 msgid "Preview"
@@ -79,12 +79,12 @@ msgid "Close message"
 msgstr "Meldung schließen"
 
 #: packages/admin-ui/src/components/small.js:29
-#: src/admin/screens/footer-settings.js:122
+#: src/admin/screens/footer-settings.js:223
 msgid "Visible"
 msgstr "Sichtbar"
 
 #: packages/admin-ui/src/components/small.js:30
-#: src/admin/screens/footer-settings.js:123
+#: src/admin/screens/footer-settings.js:224
 #: src/editor/page-structure.js:270
 msgid "Hidden"
 msgstr "Ausgeblendet"
@@ -196,8 +196,8 @@ msgstr[1] "Du siehst einen unveröffentlichten Entwurf (%d Änderungen)."
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/app.js:81
-#: src/admin/app.js:287
+#: src/admin/app.js:91
+#: src/admin/app.js:297
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -259,8 +259,8 @@ msgstr "Leer: Jede Person wählt selbst. Sonst ist der Modus für diese Rolle fe
 #: inc/Admin/AdminShell.php:63
 #: src/admin/screens/cockpit.js:217
 #: src/admin/screens/index-entries.js:11
-#: src/admin/screens/index-entries.js:118
-#: src/admin/screens/index-entries.js:128
+#: src/admin/screens/index-entries.js:134
+#: src/admin/screens/index-entries.js:144
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -276,17 +276,25 @@ msgstr "Inhalte pflegen"
 #: src/admin/screens/cockpit.js:194
 #: src/admin/screens/colors-fonts.js:342
 #: src/admin/screens/designs.js:195
-#: src/admin/screens/footer-settings.js:55
-#: src/admin/screens/header-settings.js:188
+#: src/admin/screens/fine-tuning.js:188
+#: src/admin/screens/fine-tuning.js:276
+#: src/admin/screens/fine-tuning.js:325
+#: src/admin/screens/fine-tuning.js:364
+#: src/admin/screens/footer-settings.js:156
+#: src/admin/screens/header-settings.js:189
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
-#: src/admin/screens/index-entries.js:92
-#: src/admin/screens/index-entries.js:105
-#: src/admin/screens/index-entries.js:141
-#: src/admin/screens/index-entries.js:154
-#: src/admin/screens/index-entries.js:181
-#: src/admin/screens/index-entries.js:194
-#: src/admin/screens/index-entries.js:204
+#: src/admin/screens/index-entries.js:108
+#: src/admin/screens/index-entries.js:121
+#: src/admin/screens/index-entries.js:157
+#: src/admin/screens/index-entries.js:170
+#: src/admin/screens/index-entries.js:197
+#: src/admin/screens/index-entries.js:210
+#: src/admin/screens/index-entries.js:220
+#: src/admin/screens/index-entries.js:233
+#: src/admin/screens/index-entries.js:246
+#: src/admin/screens/index-entries.js:259
+#: src/admin/screens/index-entries.js:269
 #: src/admin/screens/navigation.js:152
 #: src/admin/screens/page-layouts.js:22
 #: src/admin/screens/page-layouts.js:145
@@ -296,19 +304,19 @@ msgstr "Webseite gestalten"
 #: inc/Admin/AdminShell.php:75
 #: src/admin/screens/admin-settings.js:30
 #: src/admin/screens/cockpit.js:204
-#: src/admin/screens/hubs.js:228
-#: src/admin/screens/index-entries.js:58
-#: src/admin/screens/index-entries.js:217
+#: src/admin/screens/hubs.js:264
+#: src/admin/screens/index-entries.js:74
+#: src/admin/screens/index-entries.js:282
 #: src/admin/screens/modules.js:39
-#: src/admin/screens/organization.js:49
+#: src/admin/screens/organization.js:59
 #: src/admin/screens/tools.js:216
 msgid "Manage the website"
 msgstr "Webseite verwalten"
 
 #: inc/Admin/AdminShell.php:79
 #: src/admin/screens/help.js:168
-#: src/admin/screens/index-entries.js:80
-#: src/admin/screens/index-entries.js:241
+#: src/admin/screens/index-entries.js:96
+#: src/admin/screens/index-entries.js:306
 msgid "Help"
 msgstr "Hilfe"
 
@@ -368,7 +376,7 @@ msgstr "Impressum"
 
 #: inc/Admin/Assistant.php:245
 #: inc/Admin/Cockpit.php:276
-#: inc/kernel/Organization/Organization.php:237
+#: inc/kernel/Organization/Organization.php:281
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
@@ -507,7 +515,7 @@ msgstr "Datenschutz-Einstellungen öffnen"
 
 #: inc/Admin/Cockpit.php:296
 #: src/admin/screens/assistant.js:26
-#: src/admin/screens/header-settings.js:222
+#: src/admin/screens/header-settings.js:223
 msgid "Logo"
 msgstr "Logo"
 
@@ -657,6 +665,7 @@ msgid "Text"
 msgstr "Text"
 
 #: inc/Design/BlockStyles.php:59
+#: src/admin/screens/fine-tuning.js:69
 #: src/editor/index.js:192
 msgid "Rounded corners"
 msgstr "Abgerundete Ecken"
@@ -748,11 +757,11 @@ msgid "Forms and module settings"
 msgstr "Formulare und Einstellungen der Module"
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:157
+#: src/admin/app.js:167
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
 #: src/admin/screens/index-entries.js:28
-#: src/admin/screens/index-entries.js:153
+#: src/admin/screens/index-entries.js:169
 msgid "Colours and fonts"
 msgstr "Farben und Schriften"
 
@@ -787,6 +796,7 @@ msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
 
 #: inc/Design/Effects.php:66
+#: src/admin/screens/fine-tuning.js:392
 #: src/editor/effects.js:123
 msgid "Motion"
 msgstr "Bewegung"
@@ -819,122 +829,274 @@ msgstr "Video abspielen"
 msgid "Pause video"
 msgstr "Video anhalten"
 
-#: inc/Design/Layout.php:62
+#: inc/Design/Layout.php:66
 msgid "Back to top"
 msgstr "Nach oben"
 
-#: inc/Design/Layout.php:117
+#: inc/Design/Layout.php:121
 msgid "Header and footer"
 msgstr "Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:118
+#: inc/Design/Layout.php:122
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
 
-#: inc/Design/Layout.php:130
+#: inc/Design/Layout.php:134
 msgid "Header layout"
 msgstr "Aufbau des Kopfbereichs"
 
-#: inc/Design/Layout.php:131
-#: inc/Design/Layout.php:143
+#: inc/Design/Layout.php:135
+#: inc/Design/Layout.php:147
 msgid "Leave empty to use the layout recommended by the design."
 msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
 
-#: inc/Design/Layout.php:142
+#: inc/Design/Layout.php:146
 msgid "Footer layout"
 msgstr "Aufbau des Fußbereichs"
 
-#: inc/Design/Layout.php:154
+#: inc/Design/Layout.php:158
 msgid "Highlighted button in the header: label"
 msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
 
-#: inc/Design/Layout.php:155
+#: inc/Design/Layout.php:159
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
 
-#: inc/Design/Layout.php:166
+#: inc/Design/Layout.php:170
 msgid "Highlighted button in the header: target"
 msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
 
-#: inc/Design/Layout.php:167
+#: inc/Design/Layout.php:171
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
-#: inc/Design/Layout.php:179
+#: inc/Design/Layout.php:183
 msgid "Compact logo (symbol)"
 msgstr "Kompaktes Logo (Bildzeichen)"
 
-#: inc/Design/Layout.php:180
+#: inc/Design/Layout.php:184
 msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
 msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
 
-#: inc/Design/Layout.php:194
-#: src/admin/screens/header-settings.js:235
+#: inc/Design/Layout.php:198
+#: src/admin/screens/header-settings.js:236
 msgid "Logo size"
 msgstr "Logo-Größe"
 
-#: inc/Design/Layout.php:195
+#: inc/Design/Layout.php:199
 msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
 msgstr "Leer lassen, um die vom Design empfohlene Größe zu nutzen. Auf Smartphones erscheint das Logo etwas kleiner."
 
-#: inc/Design/Layout.php:206
+#: inc/Design/Layout.php:210
 msgid "Keep the header visible when scrolling"
 msgstr "Kopfbereich beim Scrollen sichtbar halten"
 
-#: inc/Design/Layout.php:207
+#: inc/Design/Layout.php:211
 msgid "Leave empty to use the behaviour of the header layout."
 msgstr "Leer lassen, um das Verhalten des gewählten Aufbaus zu nutzen."
 
-#: inc/Design/Layout.php:218
+#: inc/Design/Layout.php:222
 msgid "Link “Back to top” in the footer"
 msgstr "Link „Nach oben“ im Fußbereich"
 
-#: inc/Design/Layout.php:219
+#: inc/Design/Layout.php:223
 msgid "Helps visitors on long pages to get back to the menu quickly."
 msgstr "Hilft Besucherinnen und Besuchern auf langen Seiten, schnell zum Menü zurückzukommen."
 
-#: inc/Design/Layout.php:229
+#: inc/Design/Layout.php:233
 msgid "Appearance of cards"
 msgstr "Aussehen der Karten"
 
-#: inc/Design/Layout.php:230
+#: inc/Design/Layout.php:234
 msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
 msgstr "Gilt für alle Karten im Stil „Karte“. Leer lassen, um das Aussehen des Designs zu nutzen."
 
-#: inc/Design/Layout.php:241
+#: inc/Design/Layout.php:245
 msgid "Corners of cards and boxes"
 msgstr "Ecken von Karten und Kästen"
 
-#: inc/Design/Layout.php:242
+#: inc/Design/Layout.php:246
 msgid "Applies to all card styles. Leave empty to use the corners of the design."
 msgstr "Gilt für alle Kartenstile. Leer lassen, um die Ecken des Designs zu nutzen."
 
-#: inc/Design/Layout.php:253
+#: inc/Design/Layout.php:257
 msgid "Inner spacing of cards"
 msgstr "Innenabstand der Karten"
 
-#: inc/Design/Layout.php:254
+#: inc/Design/Layout.php:258
 msgid "Space between the edge of a card and its content."
 msgstr "Abstand zwischen dem Rand einer Karte und ihrem Inhalt."
 
-#: inc/Design/Layout.php:265
+#: inc/Design/Layout.php:269
 msgid "Design options"
 msgstr "Design-Optionen"
 
-#: inc/Design/Layout.php:266
+#: inc/Design/Layout.php:270
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
 
-#: inc/Design/Layout.php:379
+#: inc/Design/Layout.php:309
+msgid "Show the name of the organisation next to the logo"
+msgstr "Vereinsnamen neben dem Logo zeigen"
+
+#: inc/Design/Layout.php:309
+msgid "Useful if the logo does not contain the name."
+msgstr "Sinnvoll, wenn der Name nicht im Logo steht."
+
+#: inc/Design/Layout.php:310
+msgid "Show the subtitle below the name"
+msgstr "Untertitel unter dem Namen zeigen"
+
+#: inc/Design/Layout.php:310
+msgid "The subtitle is set under Settings › General (“Tagline”)."
+msgstr "Den Untertitel legst du unter Einstellungen › Allgemein fest („Untertitel“)."
+
+#: inc/Design/Layout.php:311
+msgid "Information bar above the header"
+msgstr "Infoleiste über dem Kopfbereich"
+
+#: inc/Design/Layout.php:311
+msgid "A narrow bar with phone, e-mail and social media from the organisation details."
+msgstr "Eine schmale Leiste mit Telefon, E-Mail und Social Media aus den Vereinsdaten."
+
+#: inc/Design/Layout.php:312
+msgid "Phone number in the information bar"
+msgstr "Telefonnummer in der Infoleiste"
+
+#: inc/Design/Layout.php:313
+msgid "E-mail address in the information bar"
+msgstr "E-Mail-Adresse in der Infoleiste"
+
+#: inc/Design/Layout.php:314
+msgid "Social media links in the information bar"
+msgstr "Social-Media-Links in der Infoleiste"
+
+#: inc/Design/Layout.php:314
+msgid "The addresses are entered under Organisation details › Social media."
+msgstr "Die Adressen trägst du unter Vereinsdaten › Social Media ein."
+
+#: inc/Design/Layout.php:315
+msgid "Search in the header"
+msgstr "Suche im Kopfbereich"
+
+#: inc/Design/Layout.php:315
+msgid "A search field next to the menu."
+msgstr "Ein Suchfeld neben dem Menü."
+
+#: inc/Design/Layout.php:316
+msgid "Breadcrumb navigation below the header"
+msgstr "Brotkrumen-Navigation unter dem Kopfbereich"
+
+#: inc/Design/Layout.php:316
+msgid "Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page."
+msgstr "Zeigt, wo eine Seite liegt, z. B. „Startseite › Projekte › Schulgarten“. Nicht auf der Startseite."
+
+#: inc/Design/Layout.php:320
+msgid "Order of the footer columns"
+msgstr "Reihenfolge der Spalten im Fußbereich"
+
+#: inc/Design/Layout.php:321
+msgid "Change the order of the columns; on smartphones they appear one below the other in this order."
+msgstr "Ändere die Reihenfolge der Spalten; auf Smartphones erscheinen sie in dieser Reihenfolge untereinander."
+
+#: inc/Design/Layout.php:326
+msgid "Font size overall"
+msgstr "Schriftgröße insgesamt"
+
+#: inc/Design/Layout.php:326
+msgid "Makes all texts a little smaller or larger – helpful for older visitors."
+msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere Besucherinnen und Besucher."
+
+#: inc/Design/Layout.php:327
+msgid "Weight of the headings"
+msgstr "Stärke der Überschriften"
+
+#: inc/Design/Layout.php:328
+msgid "Line height of texts"
+msgstr "Zeilenabstand der Texte"
+
+#: inc/Design/Layout.php:328
+msgid "More space between lines makes long texts easier to read."
+msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
+
+#: inc/Design/Layout.php:329
+msgid "Letter spacing of headings"
+msgstr "Buchstabenabstand der Überschriften"
+
+#: inc/Design/Layout.php:330
+msgid "Responsive font sizes"
+msgstr "Mitwachsende Schriftgrößen"
+
+#: inc/Design/Layout.php:330
+msgid "Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply."
+msgstr "Überschriften wachsen und schrumpfen stufenlos mit der Bildschirmbreite. Ausgeschaltet gelten feste Größen."
+
+#: inc/Design/Layout.php:331
+msgid "Width of text areas"
+msgstr "Breite der Textbereiche"
+
+#: inc/Design/Layout.php:331
+msgid "Narrow text areas are easier to read; wide ones show more side by side."
+msgstr "Schmale Textbereiche lesen sich leichter, breite zeigen mehr nebeneinander."
+
+#: inc/Design/Layout.php:332
+msgid "Maximum page width"
+msgstr "Größte Seitenbreite"
+
+#: inc/Design/Layout.php:332
+msgid "Width of wide sections such as card grids."
+msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
+
+#: inc/Design/Layout.php:333
+msgid "Space between sections"
+msgstr "Abstand zwischen Abschnitten"
+
+#: inc/Design/Layout.php:334
+msgid "Button style"
+msgstr "Stil der Buttons"
+
+#: inc/Design/Layout.php:335
+msgid "Image style"
+msgstr "Stil der Bilder"
+
+#: inc/Design/Layout.php:335
+msgid "Applies to images in the content; header images and logos stay unchanged."
+msgstr "Gilt für Bilder im Inhalt; Titelbilder und Logos bleiben unverändert."
+
+#: inc/Design/Layout.php:336
+msgid "Always underline links in texts"
+msgstr "Links in Texten immer unterstreichen"
+
+#: inc/Design/Layout.php:336
+msgid "Recommended: links can then be recognised without colour."
+msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
+
+#: inc/Design/Layout.php:463
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:421
+#: inc/Design/Layout.php:505
 #: patterns/banner-bild.php:33
 #: patterns/hero-spenden.php:32
 #: patterns/karten-zwei.php:53
 msgid "Donate now"
 msgstr "Jetzt spenden"
+
+#: inc/Design/Layout.php:633
+#: inc/Design/Layout.php:635
+#: patterns/hidden-404.php:19
+#: patterns/hidden-search-form.php:11
+msgid "Search"
+msgstr "Suchen"
+
+#: inc/Design/Layout.php:638
+msgid "Search …"
+msgstr "Suchen …"
+
+#: inc/Design/Layout.php:710
+#: src/admin/screens/organization.js:31
+msgid "Social media"
+msgstr "Social Media"
 
 #. translators: Design manifest (gemeinschaft: title).
 #: inc/Design/manifest-strings.php:15
@@ -1170,6 +1332,7 @@ msgstr "Zweizeilig mit Infoleiste"
 #: inc/Design/Manifest.php:44
 #: inc/Design/Manifest.php:61
 #: src/admin/screens/boxes.js:357
+#: src/admin/screens/fine-tuning.js:57
 msgid "Compact"
 msgstr "Kompakt"
 
@@ -1569,12 +1732,12 @@ msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Yo
 msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
 #: inc/kernel/Organization/Organization.php:43
-#: inc/kernel/Organization/Organization.php:178
-#: src/admin/app.js:170
-#: src/admin/screens/hubs.js:239
-#: src/admin/screens/index-entries.js:63
-#: src/admin/screens/index-entries.js:216
-#: src/admin/screens/organization.js:50
+#: inc/kernel/Organization/Organization.php:222
+#: src/admin/app.js:180
+#: src/admin/screens/hubs.js:275
+#: src/admin/screens/index-entries.js:79
+#: src/admin/screens/index-entries.js:281
+#: src/admin/screens/organization.js:60
 #: src/admin/screens/tools.js:30
 msgid "Organisation details"
 msgstr "Vereinsdaten"
@@ -1623,35 +1786,58 @@ msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine pers�
 msgid "Phone number"
 msgstr "Telefonnummer"
 
-#: inc/kernel/Organization/Organization.php:88
+#: inc/kernel/Organization/Organization.php:89
+msgid "Facebook page"
+msgstr "Facebook-Seite"
+
+#: inc/kernel/Organization/Organization.php:90
+#: inc/kernel/Organization/Organization.php:101
+#: inc/kernel/Organization/Organization.php:112
+#: inc/kernel/Organization/Organization.php:123
+msgid "Full address of your page, e.g. https://… – shown as a link in the header bar and footer."
+msgstr "Vollständige Adresse deiner Seite, z. B. https://… – erscheint als Link in der Infoleiste und im Fußbereich."
+
+#: inc/kernel/Organization/Organization.php:100
+msgid "Instagram profile"
+msgstr "Instagram-Profil"
+
+#: inc/kernel/Organization/Organization.php:111
+msgid "YouTube channel"
+msgstr "YouTube-Kanal"
+
+#: inc/kernel/Organization/Organization.php:122
+msgid "Mastodon profile"
+msgstr "Mastodon-Profil"
+
+#: inc/kernel/Organization/Organization.php:132
 msgid "Account holder"
 msgstr "Kontoinhaber"
 
-#: inc/kernel/Organization/Organization.php:88
+#: inc/kernel/Organization/Organization.php:132
 msgid "Exactly as registered with the bank."
 msgstr "Genau so, wie bei der Bank hinterlegt."
 
-#: inc/kernel/Organization/Organization.php:89
+#: inc/kernel/Organization/Organization.php:133
 msgid "Bank"
 msgstr "Bank"
 
-#: inc/kernel/Organization/Organization.php:90
+#: inc/kernel/Organization/Organization.php:134
 msgid "IBAN"
 msgstr "IBAN"
 
-#: inc/kernel/Organization/Organization.php:90
+#: inc/kernel/Organization/Organization.php:134
 msgid "International bank account number. It is checked for typing errors when you save."
 msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler geprüft."
 
-#: inc/kernel/Organization/Organization.php:91
+#: inc/kernel/Organization/Organization.php:135
 msgid "BIC"
 msgstr "BIC"
 
-#: inc/kernel/Organization/Organization.php:121
+#: inc/kernel/Organization/Organization.php:165
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
 
-#: inc/kernel/Organization/Organization.php:135
+#: inc/kernel/Organization/Organization.php:179
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
 
@@ -3122,7 +3308,7 @@ msgstr "Fußbereich: drei Spalten"
 #: src/admin/screens/assistant.js:31
 #: src/admin/screens/hubs.js:167
 #: src/admin/screens/index-entries.js:40
-#: src/admin/screens/index-entries.js:193
+#: src/admin/screens/index-entries.js:209
 #: src/admin/screens/navigation.js:153
 msgid "Navigation"
 msgstr "Navigation"
@@ -3620,11 +3806,6 @@ msgstr "Seite nicht gefunden"
 msgid "The page you are looking for does not exist (anymore). Try the search or go to the home page."
 msgstr "Die gesuchte Seite gibt es nicht (mehr). Nutze die Suche oder geh zur Startseite."
 
-#: patterns/hidden-404.php:19
-#: patterns/hidden-search-form.php:11
-msgid "Search"
-msgstr "Suchen"
-
 #: patterns/hidden-home-title.php
 msgctxt "Pattern title"
 msgid "Posts page title"
@@ -4096,53 +4277,53 @@ msgstr "„Hier kann ich so sein, wie ich bin. Und am Donnerstag koche ich für 
 msgid "Member of the club"
 msgstr "Mitglied des Vereins"
 
-#: src/admin/app.js:107
+#: src/admin/app.js:117
 #: src/admin/hooks/use-designs.js:214
 #: src/admin/hooks/use-section.js:149
 msgid "Published. The changes are now visible on your website."
 msgstr "Veröffentlicht. Die Änderungen sind jetzt auf deiner Webseite sichtbar."
 
-#: src/admin/app.js:137
+#: src/admin/app.js:147
 msgid "Publish all changes?"
 msgstr "Alle Änderungen veröffentlichen?"
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:145
+#: src/admin/app.js:155
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] "%d Änderung wird auf deiner Webseite sichtbar:"
 msgstr[1] "%d Änderungen werden auf deiner Webseite sichtbar:"
 
-#: src/admin/app.js:162
+#: src/admin/app.js:172
 #: src/admin/screens/tools.js:25
 msgid "Header, footer and boxes"
 msgstr "Kopfbereich, Fußbereich und Boxen"
 
-#: src/admin/app.js:177
-#: src/admin/screens/hubs.js:250
-#: src/admin/screens/index-entries.js:67
+#: src/admin/app.js:187
+#: src/admin/screens/hubs.js:286
+#: src/admin/screens/index-entries.js:83
 #: src/admin/screens/modules.js:42
 #: src/admin/screens/tools.js:36
 msgid "Modules"
 msgstr "Module"
 
-#: src/admin/app.js:180
+#: src/admin/app.js:190
 #: src/admin/screens/admin-settings.js:31
-#: src/admin/screens/hubs.js:261
-#: src/admin/screens/index-entries.js:72
+#: src/admin/screens/hubs.js:297
+#: src/admin/screens/index-entries.js:88
 #: src/admin/screens/tools.js:33
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/admin/app.js:184
+#: src/admin/app.js:194
 msgid "Earlier versions remain available under “Tools”."
 msgstr "Frühere Stände bleiben unter „Werkzeuge“ erhalten."
 
-#: src/admin/app.js:204
+#: src/admin/app.js:214
 #: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:172
-#: src/admin/screens/header-settings.js:249
+#: src/admin/screens/header-settings.js:250
 #: src/admin/screens/help.js:16
 #: src/admin/screens/help.js:35
 #: src/admin/screens/help.js:61
@@ -4151,58 +4332,58 @@ msgid "Design"
 msgstr "Design"
 
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:218
+#: src/admin/app.js:228
 #, js-format
 msgid "Draft: %d"
 msgstr "Entwurf: %d"
 
-#: src/admin/app.js:221
+#: src/admin/app.js:231
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr "veröffentlicht"
 
-#: src/admin/app.js:230
+#: src/admin/app.js:240
 msgid "Expert mode (set by the administration)"
 msgstr "Expertenmodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:234
+#: src/admin/app.js:244
 msgid "Beginner mode (set by the administration)"
 msgstr "Einsteigermodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:241
+#: src/admin/app.js:251
 msgid "Operating mode"
 msgstr "Bedienmodus"
 
-#: src/admin/app.js:245
+#: src/admin/app.js:255
 msgid "Beginner"
 msgstr "Einsteiger"
 
-#: src/admin/app.js:249
+#: src/admin/app.js:259
 msgid "Expert"
 msgstr "Experte"
 
-#: src/admin/app.js:273
+#: src/admin/app.js:283
 #: src/admin/screens/assistant.js:154
 msgid "View website"
 msgstr "Zur Webseite"
 
-#: src/admin/app.js:430
+#: src/admin/app.js:440
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-#: src/admin/app.js:445
+#: src/admin/app.js:455
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
-#: src/admin/app.js:446
+#: src/admin/app.js:456
 msgid "Leave page"
 msgstr "Seite verlassen"
 
-#: src/admin/app.js:447
+#: src/admin/app.js:457
 msgid "Stay here"
 msgstr "Hier bleiben"
 
-#: src/admin/app.js:453
+#: src/admin/app.js:463
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr "Deine letzten Änderungen sind noch nicht als Entwurf gespeichert. Wenn du jetzt gehst, gehen sie verloren."
 
@@ -4325,13 +4506,13 @@ msgstr "Alle Einstellungen dieser Seite gehen auf den Standard des Designs zurü
 
 #: src/admin/components/settings-fields.js:40
 #: src/admin/screens/designs.js:348
-#: src/admin/screens/header-settings.js:451
+#: src/admin/screens/header-settings.js:452
 msgid "On"
 msgstr "An"
 
 #: src/admin/components/settings-fields.js:41
 #: src/admin/screens/designs.js:349
-#: src/admin/screens/header-settings.js:455
+#: src/admin/screens/header-settings.js:456
 msgid "Off"
 msgstr "Aus"
 
@@ -4359,7 +4540,7 @@ msgstr "Fertig: „%s“ ist aktiv. Deine Inhalte, Menüs und Bilder wurden nich
 
 #: src/admin/hooks/use-designs.js:91
 #: src/admin/screens/cockpit.js:170
-#: src/admin/screens/header-settings.js:79
+#: src/admin/screens/header-settings.js:80
 #: src/admin/screens/navigation.js:101
 #: src/admin/screens/navigation.js:140
 msgid "Undo"
@@ -4444,9 +4625,9 @@ msgid "Pages"
 msgstr "Seiten"
 
 #: src/admin/screens/assistant.js:32
-#: src/admin/screens/hubs.js:185
-#: src/admin/screens/index-entries.js:48
-#: src/admin/screens/index-entries.js:91
+#: src/admin/screens/hubs.js:221
+#: src/admin/screens/index-entries.js:64
+#: src/admin/screens/index-entries.js:107
 #: src/admin/screens/page-layouts.js:23
 msgid "Home page"
 msgstr "Startseite"
@@ -4461,7 +4642,7 @@ msgstr "Aktuell"
 
 #: src/admin/screens/assistant.js:88
 #: src/admin/screens/designs.js:245
-#: src/admin/screens/footer-settings.js:112
+#: src/admin/screens/footer-settings.js:213
 msgid "Recommended"
 msgstr "Empfohlen"
 
@@ -4514,7 +4695,7 @@ msgid "Someone has already started changing the club data. Your entries will be 
 msgstr "Jemand hat schon begonnen, die Vereinsdaten zu ändern. Deine Angaben kommen in diesen Entwurf und werden nicht automatisch veröffentlicht."
 
 #: src/admin/screens/assistant.js:332
-#: src/admin/screens/header-settings.js:99
+#: src/admin/screens/header-settings.js:100
 msgid "Choose logo"
 msgstr "Logo wählen"
 
@@ -4552,6 +4733,7 @@ msgid "Matches the design"
 msgstr "Passt zum Design"
 
 #: src/admin/screens/assistant.js:429
+#: src/admin/screens/fine-tuning.js:213
 msgid "Font"
 msgstr "Schrift"
 
@@ -4854,14 +5036,14 @@ msgstr "Alle Karten nutzen die globale Einstellung."
 #: src/admin/screens/boxes.js:171
 #: src/admin/screens/colors-fonts.js:391
 #: src/admin/screens/colors-fonts.js:481
-#: src/admin/screens/header-settings.js:245
+#: src/admin/screens/header-settings.js:246
 msgid "Standard"
 msgstr "Standard"
 
 #: src/admin/screens/boxes.js:178
 #: src/admin/screens/hubs.js:176
 #: src/admin/screens/index-entries.js:44
-#: src/admin/screens/index-entries.js:203
+#: src/admin/screens/index-entries.js:219
 msgid "Boxes and sections"
 msgstr "Boxen und Abschnitte"
 
@@ -4910,6 +5092,7 @@ msgid "With border"
 msgstr "Mit Rahmen"
 
 #: src/admin/screens/boxes.js:261
+#: src/admin/screens/fine-tuning.js:71
 msgid "With shadow"
 msgstr "Mit Schatten"
 
@@ -4927,6 +5110,9 @@ msgid "Corners"
 msgstr "Ecken"
 
 #: src/admin/screens/boxes.js:307
+#: src/admin/screens/fine-tuning.js:64
+#: src/admin/screens/fine-tuning.js:70
+#: src/admin/screens/fine-tuning.js:87
 #: src/editor/box-panel.js:50
 msgid "Square"
 msgstr "Eckig"
@@ -4949,10 +5135,16 @@ msgid "Inner spacing"
 msgstr "Innenabstand"
 
 #: src/admin/screens/boxes.js:367
+#: src/admin/screens/fine-tuning.js:34
+#: src/admin/screens/fine-tuning.js:40
+#: src/admin/screens/fine-tuning.js:46
+#: src/admin/screens/fine-tuning.js:51
+#: src/admin/screens/fine-tuning.js:58
 msgid "Normal"
 msgstr "Normal"
 
 #: src/admin/screens/boxes.js:377
+#: src/admin/screens/fine-tuning.js:59
 msgid "Generous"
 msgstr "Großzügig"
 
@@ -5029,7 +5221,7 @@ msgstr "Schnell erledigt"
 
 #: src/admin/screens/cockpit.js:251
 #: src/admin/screens/help.js:186
-#: src/admin/screens/index-entries.js:127
+#: src/admin/screens/index-entries.js:143
 #: src/admin/screens/quick-start.js:80
 msgid "Quick start"
 msgstr "Schnellstart"
@@ -5267,7 +5459,7 @@ msgid "Preview with your content"
 msgstr "Vorschau mit deinen Inhalten"
 
 #: src/admin/screens/designs.js:25
-#: src/admin/screens/header-settings.js:495
+#: src/admin/screens/header-settings.js:523
 #: src/editor/library.js:32
 msgid "Computer"
 msgstr "Computer"
@@ -5349,7 +5541,7 @@ msgstr "Deine Anpassungen in „%s“ bleiben gespeichert."
 #: src/admin/screens/designs.js:196
 #: src/admin/screens/hubs.js:129
 #: src/admin/screens/index-entries.js:24
-#: src/admin/screens/index-entries.js:140
+#: src/admin/screens/index-entries.js:156
 msgid "Designs"
 msgstr "Designs"
 
@@ -5443,193 +5635,451 @@ msgstr "„%s“ zurücksetzen?"
 msgid "Your colour, font and header changes in this design go back to the default. Content, menus and images stay unchanged. A backup is created automatically first."
 msgstr "Deine Farb-, Schrift- und Kopfbereich-Anpassungen in diesem Design gehen auf den Standard zurück. Inhalte, Menüs und Bilder bleiben unverändert. Vorher wird automatisch eine Sicherung angelegt."
 
-#: src/admin/screens/footer-settings.js:56
+#: src/admin/screens/fine-tuning.js:19
+#: src/admin/screens/fine-tuning.js:25
+#: src/admin/screens/fine-tuning.js:32
+#: src/admin/screens/fine-tuning.js:38
+#: src/admin/screens/fine-tuning.js:44
+#: src/admin/screens/fine-tuning.js:50
+#: src/admin/screens/fine-tuning.js:56
+#: src/admin/screens/fine-tuning.js:62
+#: src/admin/screens/fine-tuning.js:68
+#: src/editor/box-panel.js:42
+msgid "As in the design"
+msgstr "Wie im Design"
+
+#: src/admin/screens/fine-tuning.js:20
+msgid "A little smaller"
+msgstr "Etwas kleiner"
+
+#: src/admin/screens/fine-tuning.js:21
+msgid "Larger"
+msgstr "Größer"
+
+#: src/admin/screens/fine-tuning.js:22
+msgid "Much larger"
+msgstr "Deutlich größer"
+
+#: src/admin/screens/fine-tuning.js:26
+msgid "Regular"
+msgstr "Normal"
+
+#: src/admin/screens/fine-tuning.js:27
+msgid "Semi-bold"
+msgstr "Halbfett"
+
+#: src/admin/screens/fine-tuning.js:28
+msgid "Bold"
+msgstr "Fett"
+
+#: src/admin/screens/fine-tuning.js:29
+msgid "Extra bold"
+msgstr "Extrafett"
+
+#: src/admin/screens/fine-tuning.js:33
+#: src/admin/screens/fine-tuning.js:39
+msgid "Tight"
+msgstr "Eng"
+
+#: src/admin/screens/fine-tuning.js:35
+msgid "Airy"
+msgstr "Luftig"
+
+#: src/admin/screens/fine-tuning.js:41
+#: src/admin/screens/fine-tuning.js:47
+#: src/admin/screens/fine-tuning.js:52
+msgid "Wide"
+msgstr "Weit"
+
+#: src/admin/screens/fine-tuning.js:45
+msgid "Narrow (easy to read)"
+msgstr "Schmal (gut lesbar)"
+
+#: src/admin/screens/fine-tuning.js:53
+msgid "Very wide"
+msgstr "Sehr breit"
+
+#: src/admin/screens/fine-tuning.js:63
+msgid "Rounded (pill)"
+msgstr "Abgerundet (Pille)"
+
+#: src/admin/screens/fine-tuning.js:65
+msgid "Outline only"
+msgstr "Nur Umriss"
+
+#: src/admin/screens/fine-tuning.js:77
+msgid "None"
+msgstr "Keiner"
+
+#: src/admin/screens/fine-tuning.js:78
+#: src/admin/screens/header-settings.js:260
+msgid "Small"
+msgstr "Klein"
+
+#: src/admin/screens/fine-tuning.js:79
+#: src/admin/screens/fine-tuning.js:93
+#: src/admin/screens/header-settings.js:270
+msgid "Medium"
+msgstr "Mittel"
+
+#: src/admin/screens/fine-tuning.js:80
+#: src/admin/screens/header-settings.js:280
+msgid "Large"
+msgstr "Groß"
+
+#: src/admin/screens/fine-tuning.js:83
+msgid "Original"
+msgstr "Original"
+
+#: src/admin/screens/fine-tuning.js:88
+msgid "Portrait 3:4"
+msgstr "Hochformat 3:4"
+
+#: src/admin/screens/fine-tuning.js:91
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: src/admin/screens/fine-tuning.js:92
+msgid "Low"
+msgstr "Niedrig"
+
+#: src/admin/screens/fine-tuning.js:94
+msgid "High"
+msgstr "Hoch"
+
+#: src/admin/screens/fine-tuning.js:97
+msgid "Slide sideways"
+msgstr "Seitlich schieben"
+
+#: src/admin/screens/fine-tuning.js:98
+msgid "Fade"
+msgstr "Überblenden"
+
+#: src/admin/screens/fine-tuning.js:189
+#: src/admin/screens/hubs.js:185
+#: src/admin/screens/index-entries.js:48
+#: src/admin/screens/index-entries.js:232
+msgid "Fonts and layout"
+msgstr "Schrift und Layout"
+
+#: src/admin/screens/fine-tuning.js:190
+msgid "Fine-tune font sizes, line spacing, widths and the look of buttons and images. Each design remembers its own settings."
+msgstr "Stimme Schriftgrößen, Zeilenabstand, Breiten und das Aussehen von Buttons und Bildern fein ab. Jedes Design merkt sich seine eigenen Einstellungen."
+
+#: src/admin/screens/fine-tuning.js:196
+msgid "Details of typography and layout that apply to all pages."
+msgstr "Feinheiten von Schrift und Layout, die für alle Seiten gelten."
+
+#: src/admin/screens/fine-tuning.js:200
+msgid "Changes are saved as a draft; you can check them in the preview before publishing."
+msgstr "Änderungen werden als Entwurf gespeichert; du kannst sie vor dem Veröffentlichen in der Vorschau prüfen."
+
+#: src/admin/screens/fine-tuning.js:225
+msgid "Widths and spacing"
+msgstr "Breiten und Abstände"
+
+#: src/admin/screens/fine-tuning.js:231
+msgid "Buttons and images"
+msgstr "Buttons und Bilder"
+
+#: src/admin/screens/fine-tuning.js:245
+msgid "Animations"
+msgstr "Animationen"
+
+#: src/admin/screens/fine-tuning.js:252
+msgid "Standard settings of sliders"
+msgstr "Standardeinstellungen der Slider"
+
+#: src/admin/screens/fine-tuning.js:277
+#: src/admin/screens/hubs.js:194
+#: src/admin/screens/index-entries.js:52
+#: src/admin/screens/index-entries.js:245
+msgid "Motion and sliders"
+msgstr "Bewegung und Slider"
+
+#: src/admin/screens/fine-tuning.js:278
+msgid "Animations and the standard settings of all slideshows and carousels. Each slider can deviate individually in the editor."
+msgstr "Animationen und die Standardeinstellungen aller Slideshows und Karussells. Jeder Slider kann im Editor einzeln abweichen."
+
+#: src/admin/screens/fine-tuning.js:285
+msgid "Sliders are part of the companion plugin Wir-mittendrin Core."
+msgstr "Slider gehören zum Begleit-Plugin Wir-mittendrin Core."
+
+#: src/admin/screens/fine-tuning.js:303
+msgid "Header and text on smartphones"
+msgstr "Kopfbereich und Text auf Smartphones"
+
+#: src/admin/screens/fine-tuning.js:309
+msgid "Motion on smartphones"
+msgstr "Bewegung auf Smartphones"
+
+#: src/admin/screens/fine-tuning.js:316
+msgid "Sliders on small screens"
+msgstr "Slider auf kleinen Bildschirmen"
+
+#: src/admin/screens/fine-tuning.js:326
+#: src/admin/screens/hubs.js:203
+#: src/admin/screens/index-entries.js:56
+#: src/admin/screens/index-entries.js:258
+msgid "Mobile view"
+msgstr "Mobile Darstellung"
+
+#: src/admin/screens/fine-tuning.js:327
+msgid "Everything that affects how the website looks on smartphones and tablets."
+msgstr "Alles, was beeinflusst, wie die Webseite auf Smartphones und Tablets aussieht."
+
+#: src/admin/screens/fine-tuning.js:333
+msgid "The website adapts automatically. Here you decide on a few details for small screens."
+msgstr "Die Webseite passt sich automatisch an. Hier entscheidest du ein paar Feinheiten für kleine Bildschirme."
+
+#: src/admin/screens/fine-tuning.js:337
+msgid "Tip: check every change in the preview with the smartphone view."
+msgstr "Tipp: Prüfe jede Änderung in der Vorschau mit der Smartphone-Ansicht."
+
+#: src/admin/screens/fine-tuning.js:348
+msgid "Open preview"
+msgstr "Vorschau öffnen"
+
+#: src/admin/screens/fine-tuning.js:365
+#: src/admin/screens/hubs.js:212
+#: src/admin/screens/index-entries.js:60
+#: src/admin/screens/index-entries.js:268
+msgid "Accessibility"
+msgstr "Barrierefreiheit"
+
+#: src/admin/screens/fine-tuning.js:366
+msgid "Settings that make the website easier to use for everyone – for example for people with poor eyesight or who are sensitive to motion."
+msgstr "Einstellungen, die die Webseite für alle leichter nutzbar machen – etwa für Menschen, die schlecht sehen oder empfindlich auf Bewegung reagieren."
+
+#: src/admin/screens/fine-tuning.js:372
+msgid "All designs already meet the requirements for contrast, keyboard use and screen readers. These settings go a little further."
+msgstr "Alle Designs erfüllen schon die Anforderungen an Kontrast, Tastaturbedienung und Screenreader. Diese Einstellungen gehen noch etwas weiter."
+
+#: src/admin/screens/fine-tuning.js:376
+msgid "Before publishing a page, the editor also points out missing alternative texts and skipped heading levels."
+msgstr "Vor dem Veröffentlichen einer Seite weist der Editor außerdem auf fehlende Alternativtexte und übersprungene Überschriftenebenen hin."
+
+#: src/admin/screens/fine-tuning.js:386
+msgid "Readability"
+msgstr "Lesbarkeit"
+
+#: src/admin/screens/footer-settings.js:48
+msgid "The chosen layout has only one column; the order cannot be changed."
+msgstr "Der gewählte Aufbau hat nur eine Spalte; die Reihenfolge lässt sich nicht ändern."
+
+#: src/admin/screens/footer-settings.js:59
+msgid "Column 1 (left in the layout)"
+msgstr "Spalte 1 (im Aufbau links)"
+
+#. translators: %d: number of the column.
+#: src/admin/screens/footer-settings.js:62
+#, js-format
+msgid "Column %d"
+msgstr "Spalte %d"
+
+#. translators: %s: column of the footer.
+#. translators: %s: page title.
+#: src/admin/screens/footer-settings.js:97
+#: src/admin/screens/quick-start.js:588
+#, js-format
+msgid "Move “%s” up"
+msgstr "„%s“ nach oben verschieben"
+
+#: src/admin/screens/footer-settings.js:102
+msgid "Up"
+msgstr "Nach oben"
+
+#. translators: %s: column of the footer.
+#. translators: %s: page title.
+#: src/admin/screens/footer-settings.js:111
+#: src/admin/screens/quick-start.js:605
+#, js-format
+msgid "Move “%s” down"
+msgstr "„%s“ nach unten verschieben"
+
+#: src/admin/screens/footer-settings.js:116
+msgid "Down"
+msgstr "Nach unten"
+
+#: src/admin/screens/footer-settings.js:157
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
-#: src/admin/screens/index-entries.js:180
+#: src/admin/screens/index-entries.js:196
 msgid "Footer"
 msgstr "Fußbereich"
 
-#: src/admin/screens/footer-settings.js:57
+#: src/admin/screens/footer-settings.js:158
 msgid "Layout of the area at the bottom of every page. Contact details come from the organisation details."
 msgstr "Aufbau des Bereichs unten auf jeder Seite. Die Kontaktangaben kommen aus den Vereinsdaten."
 
-#: src/admin/screens/footer-settings.js:64
+#: src/admin/screens/footer-settings.js:165
 msgid "How the footer is arranged and whether there is a link back to the top."
 msgstr "Wie der Fußbereich aufgebaut ist und ob es einen Link zurück nach oben gibt."
 
-#: src/admin/screens/footer-settings.js:68
+#: src/admin/screens/footer-settings.js:169
 msgid "The footer changes on all pages at the same time."
 msgstr "Der Fußbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/footer-settings.js:72
+#: src/admin/screens/footer-settings.js:173
 msgid "The layout recommended by the design."
 msgstr "Der vom Design empfohlene Aufbau."
 
-#: src/admin/screens/footer-settings.js:76
+#: src/admin/screens/footer-settings.js:177
 msgid "At the very bottom of every page."
 msgstr "Ganz unten auf jeder Seite."
 
-#: src/admin/screens/footer-settings.js:80
+#: src/admin/screens/footer-settings.js:181
 msgid "“Discard changes” or “Restore default”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
-#: src/admin/screens/footer-settings.js:87
-#: src/admin/screens/header-settings.js:320
+#: src/admin/screens/footer-settings.js:188
+#: src/admin/screens/header-settings.js:321
 #: src/admin/screens/quick-start.js:773
 msgid "Layout"
 msgstr "Aufbau"
 
-#: src/admin/screens/footer-settings.js:96
+#: src/admin/screens/footer-settings.js:197
 msgid "Layout of the footer"
 msgstr "Aufbau des Fußbereichs"
 
-#: src/admin/screens/footer-settings.js:120
+#: src/admin/screens/footer-settings.js:221
 msgid "Link “Back to top”"
 msgstr "Link „Nach oben“"
 
-#: src/admin/screens/footer-settings.js:131
+#: src/admin/screens/footer-settings.js:238
 msgid "all pages, at the bottom"
 msgstr "allen Seiten, ganz unten"
 
-#: src/admin/screens/header-settings.js:68
+#: src/admin/screens/header-settings.js:69
 msgid "The logo was changed. The previous logo remains in the media library."
 msgstr "Das Logo wurde geändert. Das bisherige Logo bleibt in der Mediathek erhalten."
 
-#: src/admin/screens/header-settings.js:72
+#: src/admin/screens/header-settings.js:73
 msgid "The logo was removed from the header. The image remains in the media library."
 msgstr "Das Logo wurde aus dem Kopfbereich entfernt. Das Bild bleibt in der Mediathek erhalten."
 
-#: src/admin/screens/header-settings.js:101
+#: src/admin/screens/header-settings.js:102
 msgid "Current logo"
 msgstr "Aktuelles Logo"
 
-#: src/admin/screens/header-settings.js:106
+#: src/admin/screens/header-settings.js:107
 msgid "The logo is used in all designs and also in the footer and as a small icon in the browser tab."
 msgstr "Das Logo gilt für alle Designs und wird auch im Fußbereich und als kleines Symbol im Browser-Tab genutzt."
 
-#: src/admin/screens/header-settings.js:142
+#: src/admin/screens/header-settings.js:143
 msgid "Choose compact logo"
 msgstr "Kompaktes Logo wählen"
 
-#: src/admin/screens/header-settings.js:144
+#: src/admin/screens/header-settings.js:145
 msgid "Compact logo"
 msgstr "Kompaktes Logo"
 
-#: src/admin/screens/header-settings.js:189
+#: src/admin/screens/header-settings.js:190
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
-#: src/admin/screens/index-entries.js:168
+#: src/admin/screens/index-entries.js:184
 msgid "Header"
 msgstr "Kopfbereich"
 
-#: src/admin/screens/header-settings.js:190
+#: src/admin/screens/header-settings.js:191
 msgid "Logo, layout and the highlighted button at the top of every page."
 msgstr "Logo, Aufbau und der hervorgehobene Button oben auf jeder Seite."
 
-#: src/admin/screens/header-settings.js:197
+#: src/admin/screens/header-settings.js:198
 msgid "Logo, layout and button in the header of your website."
 msgstr "Logo, Aufbau und Button im Kopfbereich deiner Webseite."
 
-#: src/admin/screens/header-settings.js:201
+#: src/admin/screens/header-settings.js:202
 msgid "The header changes on all pages at the same time."
 msgstr "Der Kopfbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/header-settings.js:205
+#: src/admin/screens/header-settings.js:206
 msgid "The layout recommended by the design. A logo with little margin looks best in “Medium”."
 msgstr "Der vom Design empfohlene Aufbau. Ein Logo mit wenig Rand wirkt in „Mittel“ am besten."
 
-#: src/admin/screens/header-settings.js:209
+#: src/admin/screens/header-settings.js:210
 msgid "At the very top of every page, on smartphones with a menu button."
 msgstr "Ganz oben auf jeder Seite, auf dem Smartphone mit Menü-Button."
 
-#: src/admin/screens/header-settings.js:213
+#: src/admin/screens/header-settings.js:214
 msgid "“Discard changes” or “Restore default”; after publishing via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“; nach dem Veröffentlichen über die Sicherungen unter „Werkzeuge“."
 
-#: src/admin/screens/header-settings.js:229
+#: src/admin/screens/header-settings.js:230
 msgid "size of the design"
 msgstr "Größe des Designs"
 
-#: src/admin/screens/header-settings.js:259
-msgid "Small"
-msgstr "Klein"
-
-#: src/admin/screens/header-settings.js:269
-msgid "Medium"
-msgstr "Mittel"
-
-#: src/admin/screens/header-settings.js:279
-msgid "Large"
-msgstr "Groß"
-
-#: src/admin/screens/header-settings.js:292
+#: src/admin/screens/header-settings.js:293
 msgid "Compact logo for smartphones and when scrolling"
 msgstr "Kompaktes Logo für Smartphone und beim Scrollen"
 
-#: src/admin/screens/header-settings.js:300
+#: src/admin/screens/header-settings.js:301
 msgid "Optional, for example only the symbol without lettering. Without a compact logo, the normal logo is shown smaller."
 msgstr "Optional, z. B. nur das Bildzeichen ohne Schriftzug. Ohne kompaktes Logo wird das normale Logo verkleinert."
 
-#: src/admin/screens/header-settings.js:329
+#: src/admin/screens/header-settings.js:330
 msgid "Layout of the header"
 msgstr "Aufbau des Kopfbereichs"
 
 #. translators: %s: design name.
-#: src/admin/screens/header-settings.js:350
+#: src/admin/screens/header-settings.js:351
 #, js-format
 msgid "Recommended for %s"
 msgstr "Empfohlen für %s"
 
-#: src/admin/screens/header-settings.js:368
+#: src/admin/screens/header-settings.js:369
 msgid "Show more layouts"
 msgstr "Weitere Varianten zeigen"
 
-#: src/admin/screens/header-settings.js:378
+#: src/admin/screens/header-settings.js:379
 msgid "Highlighted button"
 msgstr "Hervorgehobener Button"
 
-#: src/admin/screens/header-settings.js:389
+#: src/admin/screens/header-settings.js:390
 msgid "Label"
 msgstr "Beschriftung"
 
-#: src/admin/screens/header-settings.js:390
+#: src/admin/screens/header-settings.js:391
 msgid "e.g. Donate now"
 msgstr "z. B. Jetzt spenden"
 
-#: src/admin/screens/header-settings.js:411
+#: src/admin/screens/header-settings.js:412
 msgid "Leads to"
 msgstr "Führt zu"
 
-#: src/admin/screens/header-settings.js:413
+#: src/admin/screens/header-settings.js:414
 msgid "Address of the page, e.g. /donate/. Without a target no button is shown."
 msgstr "Adresse der Seite, z. B. /spenden/. Ohne Ziel wird kein Button angezeigt."
 
-#: src/admin/screens/header-settings.js:430
+#: src/admin/screens/header-settings.js:431
 msgid "behaviour of the layout"
 msgstr "Verhalten des Aufbaus"
 
-#: src/admin/screens/header-settings.js:436
+#: src/admin/screens/header-settings.js:437
 msgid "Stay at the top when scrolling"
 msgstr "Beim Scrollen oben bleiben"
 
-#: src/admin/screens/header-settings.js:444
+#: src/admin/screens/header-settings.js:445
 msgid "As in the layout"
 msgstr "Wie im Aufbau"
 
-#: src/admin/screens/header-settings.js:469
+#: src/admin/screens/header-settings.js:470
 msgid "all pages, top right; on smartphones in the menu"
 msgstr "allen Seiten, oben rechts; auf dem Smartphone im Menü"
 
-#: src/admin/screens/header-settings.js:481
+#: src/admin/screens/header-settings.js:482
+msgid "Name, information bar and search"
+msgstr "Name, Infoleiste und Suche"
+
+#: src/admin/screens/header-settings.js:509
 msgid "Reset header and footer to the design default"
 msgstr "Kopf- und Fußbereich auf den Standard des Designs zurücksetzen"
 
-#: src/admin/screens/header-settings.js:489
+#: src/admin/screens/header-settings.js:517
 msgid "Preview of the header"
 msgstr "Vorschau des Kopfbereichs"
 
-#: src/admin/screens/header-settings.js:501
+#: src/admin/screens/header-settings.js:529
 msgid "Schematic view. “Preview” shows your real website with the draft."
 msgstr "Schematische Ansicht. „Vorschau“ zeigt deine echte Webseite mit dem Entwurf."
 
@@ -5780,7 +6230,7 @@ msgid "Go there"
 msgstr "Direkt dorthin"
 
 #: src/admin/screens/help.js:248
-#: src/admin/screens/index-entries.js:240
+#: src/admin/screens/index-entries.js:305
 msgid "Beginner and expert mode"
 msgstr "Einsteiger- und Expertenmodus"
 
@@ -5857,125 +6307,157 @@ msgid "Look of all cards and boxes"
 msgstr "Aussehen aller Karten und Kästen"
 
 #: src/admin/screens/hubs.js:186
+msgid "Font sizes, widths, buttons and images"
+msgstr "Schriftgrößen, Breiten, Buttons und Bilder"
+
+#: src/admin/screens/hubs.js:195
+msgid "Animations and standard settings of sliders"
+msgstr "Animationen und Standards der Slider"
+
+#: src/admin/screens/hubs.js:204
+msgid "Details for smartphones and tablets"
+msgstr "Feinheiten für Smartphones und Tablets"
+
+#: src/admin/screens/hubs.js:213
+msgid "Readability, links and motion"
+msgstr "Lesbarkeit, Links und Bewegung"
+
+#: src/admin/screens/hubs.js:222
 msgid "Sections of the home page in the page structure"
 msgstr "Abschnitte der Startseite im Seitenaufbau"
 
-#: src/admin/screens/hubs.js:194
-#: src/admin/screens/index-entries.js:52
-#: src/admin/screens/index-entries.js:104
+#: src/admin/screens/hubs.js:230
+#: src/admin/screens/index-entries.js:68
+#: src/admin/screens/index-entries.js:120
 #: src/admin/screens/page-layouts.js:146
 msgid "Page layouts"
 msgstr "Seitenlayouts"
 
-#: src/admin/screens/hubs.js:195
+#: src/admin/screens/hubs.js:231
 msgid "Ready-made sections and home pages"
 msgstr "Fertige Abschnitte und Startseiten"
 
-#: src/admin/screens/hubs.js:205
+#: src/admin/screens/hubs.js:241
 msgid "Site Editor (WordPress)"
 msgstr "Website-Editor (WordPress)"
 
-#: src/admin/screens/hubs.js:209
+#: src/admin/screens/hubs.js:245
 msgid "Templates and template parts in detail"
 msgstr "Templates und Template-Teile im Detail"
 
-#: src/admin/screens/hubs.js:229
+#: src/admin/screens/hubs.js:265
 msgid "Settings of your website"
 msgstr "Einstellungen deiner Webseite"
 
-#: src/admin/screens/hubs.js:230
+#: src/admin/screens/hubs.js:266
 msgid "Organisation details, functions and backups. Privacy, forms and search engines follow with the modules."
 msgstr "Vereinsdaten, Funktionen und Sicherungen. Datenschutz, Formulare und Suchmaschinen folgen mit den Modulen."
 
-#: src/admin/screens/hubs.js:240
+#: src/admin/screens/hubs.js:276
 msgid "Name, address, contact and bank details"
 msgstr "Name, Adresse, Kontakt und Bankverbindung"
 
-#: src/admin/screens/hubs.js:251
+#: src/admin/screens/hubs.js:287
 msgid "Switch functions on or off without losing content"
 msgstr "Funktionen ein- und ausschalten, ohne Inhalte zu verlieren"
 
-#: src/admin/screens/hubs.js:262
+#: src/admin/screens/hubs.js:298
 msgid "Operating mode for the roles of your team"
 msgstr "Bedienmodus für die Rollen deines Teams"
 
-#: src/admin/screens/hubs.js:270
-#: src/admin/screens/index-entries.js:76
-#: src/admin/screens/index-entries.js:230
+#: src/admin/screens/hubs.js:306
+#: src/admin/screens/index-entries.js:92
+#: src/admin/screens/index-entries.js:295
 #: src/admin/screens/tools.js:217
 msgid "Tools"
 msgstr "Werkzeuge"
 
-#: src/admin/screens/hubs.js:271
-#: src/admin/screens/index-entries.js:229
+#: src/admin/screens/hubs.js:307
+#: src/admin/screens/index-entries.js:294
 msgid "Backups and earlier versions"
 msgstr "Sicherungen und frühere Stände"
 
-#: src/admin/screens/hubs.js:279
+#: src/admin/screens/hubs.js:315
 msgid "Privacy (WordPress)"
 msgstr "Datenschutz (WordPress)"
 
-#: src/admin/screens/hubs.js:280
+#: src/admin/screens/hubs.js:316
 msgid "Page with your privacy policy"
 msgstr "Seite mit deiner Datenschutzerklärung"
 
-#: src/admin/screens/index-entries.js:94
+#: src/admin/screens/index-entries.js:110
 msgid "start page, front page, first page, sections, page structure, banner"
 msgstr "Startseite, Titelseite, erste Seite, Abschnitte, Seitenaufbau, Banner"
 
-#: src/admin/screens/index-entries.js:107
+#: src/admin/screens/index-entries.js:123
 msgid "templates, patterns, sections, layout, ready-made, page template"
 msgstr "Vorlagen, Muster, Abschnitte, Aufbau, fertig, Seitenvorlage"
 
-#: src/admin/screens/index-entries.js:117
+#: src/admin/screens/index-entries.js:133
 msgid "Setup assistant"
 msgstr "Einrichtungsassistent"
 
-#: src/admin/screens/index-entries.js:120
+#: src/admin/screens/index-entries.js:136
 msgid "set up, first steps, wizard, start, setup"
 msgstr "einrichten, erste Schritte, Assistent, Start, Einrichtung"
 
-#: src/admin/screens/index-entries.js:130
+#: src/admin/screens/index-entries.js:146
 msgid "new page, new post, create, write, add to menu"
 msgstr "neue Seite, neuer Beitrag, anlegen, schreiben, ins Menü"
 
-#: src/admin/screens/index-entries.js:143
+#: src/admin/screens/index-entries.js:159
 msgid "change design, look, appearance, theme, style, switch design"
 msgstr "design ändern, aussehen, erscheinungsbild, theme, stil, design wechseln"
 
-#: src/admin/screens/index-entries.js:156
+#: src/admin/screens/index-entries.js:172
 msgid "colour, main colour, background, font, typeface, text size, readable"
 msgstr "farbe, hauptfarbe, hintergrund, schrift, schriftart, schriftgröße, lesbar"
 
-#: src/admin/screens/index-entries.js:167
+#: src/admin/screens/index-entries.js:183
 msgid "Logo and logo size"
 msgstr "Logo und Logo-Größe"
 
-#: src/admin/screens/index-entries.js:170
+#: src/admin/screens/index-entries.js:186
 msgid "bigger logo, smaller logo, logo size, header, top of the page, donate button"
 msgstr "logo größer, logo kleiner, logogröße, kopfbereich, header, oben auf der seite, spenden-button"
 
-#: src/admin/screens/index-entries.js:183
+#: src/admin/screens/index-entries.js:199
 msgid "bottom of the page, imprint link, back to top"
 msgstr "unten auf der seite, footer, impressum-link, nach oben"
 
-#: src/admin/screens/index-entries.js:196
+#: src/admin/screens/index-entries.js:212
 msgid "menu, menu item, submenu, order of pages"
 msgstr "menü, menüpunkt, untermenü, reihenfolge der seiten"
 
-#: src/admin/screens/index-entries.js:206
+#: src/admin/screens/index-entries.js:222
 msgid "cards, boxes, shadow, corners, rounded, spacing"
 msgstr "karten, boxen, kästen, schatten, ecken, abgerundet, abstand"
 
-#: src/admin/screens/index-entries.js:219
+#: src/admin/screens/index-entries.js:235
+msgid "font size, line height, bold, width, spacing, buttons, images"
+msgstr "Schriftgröße, Zeilenabstand, fett, Breite, Abstand, Buttons, Bilder"
+
+#: src/admin/screens/index-entries.js:248
+msgid "animation, slider, slideshow, carousel, autoplay"
+msgstr "Animation, Slider, Slideshow, Karussell, automatisch abspielen"
+
+#: src/admin/screens/index-entries.js:261
+msgid "smartphone, tablet, mobile, small screen"
+msgstr "Smartphone, Handy, Tablet, mobil, kleiner Bildschirm"
+
+#: src/admin/screens/index-entries.js:271
+msgid "accessible, barrier-free, readability, contrast, reduce motion"
+msgstr "barrierefrei, zugänglich, Lesbarkeit, Kontrast, Bewegung reduzieren"
+
+#: src/admin/screens/index-entries.js:284
 msgid "address, email, phone, bank account, iban, contact"
 msgstr "adresse, e-mail, telefon, bankverbindung, konto, iban, kontakt"
 
-#: src/admin/screens/index-entries.js:232
+#: src/admin/screens/index-entries.js:297
 msgid "backup, restore, undo, earlier version"
 msgstr "sicherung, backup, wiederherstellen, rückgängig, frühere version"
 
-#: src/admin/screens/index-entries.js:243
+#: src/admin/screens/index-entries.js:308
 msgid "more settings, all options, simple view"
 msgstr "mehr einstellungen, alle optionen, einfache ansicht"
 
@@ -6136,27 +6618,27 @@ msgstr "Name und Beschreibung"
 msgid "Address"
 msgstr "Adresse"
 
-#: src/admin/screens/organization.js:31
+#: src/admin/screens/organization.js:41
 msgid "Bank details for donations"
 msgstr "Bankverbindung für Spenden"
 
-#: src/admin/screens/organization.js:55
+#: src/admin/screens/organization.js:65
 msgid "Name, address, contact and bank details of your organisation."
 msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins."
 
-#: src/admin/screens/organization.js:59
+#: src/admin/screens/organization.js:69
 msgid "The details appear automatically wherever they are used on your website."
 msgstr "Die Angaben erscheinen automatisch überall, wo sie auf deiner Webseite genutzt werden."
 
-#: src/admin/screens/organization.js:63
+#: src/admin/screens/organization.js:73
 msgid "Use general contact addresses rather than personal ones."
 msgstr "Nutze lieber allgemeine als persönliche Kontaktadressen."
 
-#: src/admin/screens/organization.js:67
+#: src/admin/screens/organization.js:77
 msgid "In the header and footer, in contact sections and on the donation page."
 msgstr "Im Kopf- und Fußbereich, bei Kontaktangaben und auf der Spendenseite."
 
-#: src/admin/screens/organization.js:71
+#: src/admin/screens/organization.js:81
 msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ vor dem Veröffentlichen; danach über die Sicherungen unter „Werkzeuge“."
 
@@ -6388,18 +6870,6 @@ msgstr "Reihenfolge festlegen"
 msgid "The new entries are added at the end of the menu in this order."
 msgstr "Die neuen Einträge kommen in dieser Reihenfolge ans Ende des Menüs."
 
-#. translators: %s: page title.
-#: src/admin/screens/quick-start.js:588
-#, js-format
-msgid "Move “%s” up"
-msgstr "„%s“ nach oben verschieben"
-
-#. translators: %s: page title.
-#: src/admin/screens/quick-start.js:605
-#, js-format
-msgid "Move “%s” down"
-msgstr "„%s“ nach unten verschieben"
-
 #: src/admin/screens/quick-start.js:640
 msgid "Grid"
 msgstr "Raster"
@@ -6557,10 +7027,6 @@ msgstr "Box-Darstellung"
 msgid "Frame, tinted surface or shadow: choose under “Styles”. Here you decide on corners and the position of image and icon."
 msgstr "Rahmen, Fläche oder Schatten wählst du unter „Stile“. Hier legst du Ecken und die Lage von Bild und Icon fest."
 
-#: src/editor/box-panel.js:42
-msgid "As in the design"
-msgstr "Wie im Design"
-
 #: src/editor/box-panel.js:46
 msgid "Rounded"
 msgstr "Abgerundet"
@@ -6640,8 +7106,8 @@ msgid "Animation"
 msgstr "Animation"
 
 #: src/editor/effects.js:130
-msgid "Gentle and optional. Visitors who reduce motion in their system settings see the content without animation. The website can switch all animations off (Design › Motion)."
-msgstr "Dezent und freiwillig. Wer in den Systemeinstellungen Bewegung reduziert, sieht den Inhalt ohne Animation. Alle Animationen lassen sich für die ganze Webseite abschalten (Gestalten › Bewegung)."
+msgid "Gentle and optional. Visitors who reduce motion in their system settings see the content without animation. The website can switch all animations off (Design the website › Motion and sliders)."
+msgstr "Dezent und freiwillig. Wer in den Systemeinstellungen Bewegung reduziert, sieht den Inhalt ohne Animation. Alle Animationen lassen sich für die ganze Webseite abschalten (Webseite gestalten › Bewegung und Slider)."
 
 #: src/editor/effects.js:153
 msgid "Image on smartphones"
