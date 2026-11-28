@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **bestätigt** (Aufgabenbereiche, ein Ort pro Einstellung); Ergänzungen aus Q4 und Q5 **vorgeschlagen** |
+| Status | **bestätigt** (Aufgabenbereiche, ein Ort pro Einstellung); Q4 und Q5 in Phase 4a als **Entwurf zur Freigabe** konkretisiert |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (Admin-Shell), Plugin (eingehängte Bereiche), `packages/admin-ui` |
@@ -68,8 +68,27 @@
 - Nutzertest-Runden 1–3 (Q5: Fehlklicks, Hilfebedarf).
 - Test-IDs für Rechte- und Admin-Tests noch zu vergeben.
 
+## Phase 4a: Konkretisierung von Q4 und Q5 (28.11.2026, Entwurf zur Freigabe)
+
+**Q4 – App-Hülle im Entwurf** (`docs/ux/entwurf/`):
+- **Kopfzeile:** Vereinslogo und Name; Designstatus („Design Gemeinschaft · veröffentlicht“ bzw. „Entwurf: n“); Suche mit Synonymen; Schalter Einsteiger/Experte; Vorschau; „Veröffentlichen“ bei offenem Entwurf.
+- **Navigation:** Seitennavigation mit den Aufgabenbereichen und ihren Unterseiten; unter 960 px als umbrechende Leiste.
+- **Vollbildseiten:** Assistent und Editor-Ansichten ohne App-Navigation.
+- **WordPress-Werkzeugleiste:** bleibt sichtbar.
+- **Gestaltungsregeln:** `docs/ux/richtlinien.md`, Bausteine und Tokens in ADR-026.
+
+**Q5 – Einsteigermodus im Entwurf:**
+- höchstens sechs Einstellungen je Bildschirm (Kopfbereich), sonst zwei bis vier
+- Auswahl über Kacheln mit Mini-Vorschau, Standard gekennzeichnet
+- Zahlenwerte und Einheiten nur im Expertenmodus
+- jede Aktion umkehrbar (Rückgängig, Verwerfen, Versionen)
+- Prüfung je Bildschirm: `docs/ux/einsteiger-checkliste.md`; Abgleich mit allen 22 Szenarien: `docs/ux/abgleich-nutzerszenarien.md`
+
+**Rollen:** Redaktion sieht Übersicht (inhaltlich gefiltert), Inhalte pflegen und Hilfe. Gestaltung und Verwaltung zeigen für sie einen Hinweis statt Inhalt; im Produkt sind sie serverseitig gesperrt.
+
 ## Verweise
 
+- ADR-026 (Admin-Designsystem und Bedienbausteine), `docs/ux/`
 - Plan Abschnitte 6.1, 10, 10.1, 11, 17, 22 (Phase 4a/4b), 28 (Q4, Q5)
 - Projektauftrag Abschnitte 5, 8, 34, 39; Ergänzungen E2, E5; Qualitätspunkte Q4, Q5
 - Verwandt: ADR-001, ADR-005, ADR-013, ADR-016, ADR-019

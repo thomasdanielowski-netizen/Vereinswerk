@@ -6,6 +6,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Phase 4a (UX-Entwürfe, Freigabe ausstehend): Bedienbausteine `packages/admin-ui` (ADR-026), klickbarer Verwaltungsentwurf `docs/ux/entwurf/` (`npm run build:ux`), Gestaltungsrichtlinien, Benutzerflüsse, Abgleich der 22 Nutzerszenarien, Einsteiger-Checkliste, Testleitfaden; Prüfung `tests/ux` und CI-Job „UX-Entwürfe“
+
 ## [0.2.0] – 28.11.2026 (Entwicklungsstand Phase 3, nicht für den Produktivbetrieb)
 
 ### Added
