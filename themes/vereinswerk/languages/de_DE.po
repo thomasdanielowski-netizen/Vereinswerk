@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T13:04:40+00:00\n"
+"POT-Creation-Date: 2026-11-28T13:28:30+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -117,17 +117,17 @@ msgid "Show"
 msgstr "Zeigen"
 
 #: packages/admin-ui/src/components/small.js:114
-#: src/editor/index.js:225
+#: src/editor/index.js:231
 msgid "Global"
 msgstr "Global"
 
 #: packages/admin-ui/src/components/small.js:115
-#: src/editor/index.js:245
+#: src/editor/index.js:251
 msgid "Individual"
 msgstr "Individuell"
 
 #: packages/admin-ui/src/components/small.js:119
-#: src/editor/index.js:263
+#: src/editor/index.js:269
 msgid "Use global setting"
 msgstr "Globale Einstellung verwenden"
 
@@ -646,7 +646,7 @@ msgid "Text"
 msgstr "Text"
 
 #: inc/Design/BlockStyles.php:59
-#: src/editor/index.js:163
+#: src/editor/index.js:169
 msgid "Rounded corners"
 msgstr "Abgerundete Ecken"
 
@@ -2471,7 +2471,7 @@ msgstr "Welches Design gefällt euch?"
 #. translators: %s: design name.
 #. translators: %s: template name.
 #: src/admin/screens/assistant.js:379
-#: src/editor/library.js:370
+#: src/editor/library.js:377
 #, js-format
 msgid "Preview “%s”"
 msgstr "Vorschau „%s“"
@@ -2880,7 +2880,7 @@ msgid "spacing of the design"
 msgstr "Abstand des Designs"
 
 #: src/admin/screens/boxes.js:321
-#: src/editor/index.js:161
+#: src/editor/index.js:167
 msgid "Inner spacing"
 msgstr "Innenabstand"
 
@@ -3658,7 +3658,7 @@ msgid "Safety"
 msgstr "Sicherheit"
 
 #: src/admin/screens/help.js:102
-#: src/editor/page-structure.js:571
+#: src/editor/page-structure.js:570
 msgid "Restore an earlier version"
 msgstr "Frühere Version wiederherstellen"
 
@@ -4156,13 +4156,7 @@ msgstr "Im Editor mit „Rückgängig“ oder über „Frühere Version wiederhe
 msgid "Ready-made sections and home pages. In the editor you find them under “Add section”, with a preview in your design."
 msgstr "Fertige Abschnitte und Startseiten. Im Editor findest du sie unter „Abschnitt hinzufügen“, mit Vorschau in deinem Design."
 
-#. translators: %s: template name.
-#: src/admin/screens/page-layouts.js:186
-#, js-format
-msgid "Create a page with “%s”"
-msgstr "Seite mit „%s“ anlegen"
-
-#: src/admin/screens/page-layouts.js:193
+#: src/admin/screens/page-layouts.js:185
 msgid "Create page with it"
 msgstr "Seite damit anlegen"
 
@@ -4424,115 +4418,115 @@ msgstr "Bitte bestätigen"
 
 #: src/editor/index.js:54
 #: src/editor/index.js:58
-#: src/editor/index.js:351
+#: src/editor/index.js:357
 msgid "Page structure"
 msgstr "Seitenaufbau"
 
-#: src/editor/index.js:129
+#: src/editor/index.js:135
 msgid "Please save your changes first. Then you can switch the mode – nothing will be lost."
 msgstr "Bitte speichere zuerst deine Änderungen. Danach kannst du den Modus wechseln – es geht nichts verloren."
 
-#: src/editor/index.js:149
+#: src/editor/index.js:155
 msgid "Switch to beginner mode"
 msgstr "Zum Einsteigermodus wechseln"
 
-#: src/editor/index.js:150
+#: src/editor/index.js:156
 msgid "Switch to expert mode"
 msgstr "Zum Expertenmodus wechseln"
 
-#: src/editor/index.js:158
+#: src/editor/index.js:164
 msgid "Background colour"
 msgstr "Hintergrundfarbe"
 
-#: src/editor/index.js:159
+#: src/editor/index.js:165
 msgid "Text colour"
 msgstr "Textfarbe"
 
-#: src/editor/index.js:160
+#: src/editor/index.js:166
 msgid "Font size"
 msgstr "Schriftgröße"
 
-#: src/editor/index.js:162
+#: src/editor/index.js:168
 msgid "Outer spacing"
 msgstr "Außenabstand"
 
-#: src/editor/index.js:164
+#: src/editor/index.js:170
 msgid "Border"
 msgstr "Rahmen"
 
-#: src/editor/index.js:165
+#: src/editor/index.js:171
 msgid "Shadow"
 msgstr "Schatten"
 
-#: src/editor/index.js:166
+#: src/editor/index.js:172
 msgid "Image proportions"
 msgstr "Bildformat"
 
 #. translators: 1: number of elements, 2: number of pages.
-#: src/editor/index.js:185
+#: src/editor/index.js:191
 #, js-format
 msgid "Elements with this style: %1$d (on %2$d page). Global changes affect all of them."
 msgid_plural "Elements with this style: %1$d (on %2$d pages). Global changes affect all of them."
 msgstr[0] "Elemente mit diesem Stil: %1$d (auf %2$d Seite). Globale Änderungen wirken auf alle."
 msgstr[1] "Elemente mit diesem Stil: %1$d (auf %2$d Seiten). Globale Änderungen wirken auf alle."
 
-#: src/editor/index.js:196
+#: src/editor/index.js:202
 msgid "Change globally"
 msgstr "Global ändern"
 
-#: src/editor/index.js:215
+#: src/editor/index.js:221
 msgid "Design of this element"
 msgstr "Gestaltung dieses Elements"
 
-#: src/editor/index.js:227
+#: src/editor/index.js:233
 msgid "This element uses the global design settings of your website."
 msgstr "Dieses Element übernimmt die globalen Gestaltungseinstellungen deiner Webseite."
 
-#: src/editor/index.js:235
+#: src/editor/index.js:241
 msgid "These properties were changed individually for this element. Everything else follows the global design."
 msgstr "Diese Eigenschaften wurden für dieses Element individuell geändert. Alles andere folgt der globalen Gestaltung."
 
-#: src/editor/index.js:280
+#: src/editor/index.js:286
 msgid "Individual values can only be changed in expert mode. They are kept in beginner mode."
 msgstr "Individuelle Werte lassen sich nur im Expertenmodus ändern. Im Einsteigermodus bleiben sie erhalten."
 
-#: src/editor/index.js:329
+#: src/editor/index.js:335
 msgid "Introduction to the editor"
 msgstr "Einführung in den Editor"
 
-#: src/editor/index.js:330
+#: src/editor/index.js:336
 msgid "Get started"
 msgstr "Los geht’s"
 
-#: src/editor/index.js:337
+#: src/editor/index.js:343
 msgid "Your draft is ready"
 msgstr "Dein Entwurf ist bereit"
 
-#: src/editor/index.js:340
+#: src/editor/index.js:346
 msgid "Click on a text or image on the page to change it. Sample texts and placeholder images are meant to be replaced."
 msgstr "Klicke auf einen Text oder ein Bild auf der Seite, um es zu ändern. Beispieltexte und Platzhalterbilder sind zum Ersetzen da."
 
-#: src/editor/index.js:353
+#: src/editor/index.js:359
 msgid "On the right you see all sections of the page. Move, hide or delete them there, or add new ones from the template library."
 msgstr "Rechts siehst du alle Abschnitte der Seite. Dort verschiebst, versteckst oder löschst du sie oder fügst neue aus der Vorlagenbibliothek hinzu."
 
-#: src/editor/index.js:365
+#: src/editor/index.js:371
 msgid "Publish when you are ready"
 msgstr "Veröffentlichen, wenn alles passt"
 
-#: src/editor/index.js:371
+#: src/editor/index.js:377
 msgid "Nothing is visible on your website until you click “Publish”. Before publishing, Vereinswerk checks for missing image descriptions and other small issues."
 msgstr "Auf deiner Webseite ist nichts zu sehen, bis du auf „Veröffentlichen“ klickst. Vorher prüft Vereinswerk fehlende Bildbeschreibungen und andere Kleinigkeiten."
 
-#: src/editor/index.js:407
+#: src/editor/index.js:413
 msgid "Show introduction"
 msgstr "Einführung anzeigen"
 
-#: src/editor/index.js:429
+#: src/editor/index.js:435
 msgid "There are unpublished changes in Vereinswerk. Changes made here and the Vereinswerk draft can affect the same properties – publish or discard the draft in Vereinswerk first."
 msgstr "In Vereinswerk gibt es unveröffentlichte Änderungen. Änderungen hier und der Vereinswerk-Entwurf können dieselben Eigenschaften betreffen – veröffentliche oder verwirf den Entwurf in Vereinswerk zuerst."
 
-#: src/editor/index.js:438
+#: src/editor/index.js:447
 msgid "Open Vereinswerk"
 msgstr "Vereinswerk öffnen"
 
@@ -4576,63 +4570,63 @@ msgstr "Aus den Favoriten entfernen"
 msgid "Add to favourites"
 msgstr "Zu den Favoriten"
 
-#: src/editor/library.js:272
+#: src/editor/library.js:279
 msgid "All"
 msgstr "Alle"
 
-#: src/editor/library.js:273
+#: src/editor/library.js:280
 msgid "Favourites"
 msgstr "Favoriten"
 
-#: src/editor/library.js:274
+#: src/editor/library.js:281
 msgid "Recently used"
 msgstr "Zuletzt verwendet"
 
-#: src/editor/library.js:276
+#: src/editor/library.js:283
 msgid "My templates"
 msgstr "Meine Vorlagen"
 
-#: src/editor/library.js:281
-#: src/editor/page-structure.js:538
+#: src/editor/library.js:288
+#: src/editor/page-structure.js:537
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
-#: src/editor/library.js:299
+#: src/editor/library.js:306
 msgid "Categories"
 msgstr "Kategorien"
 
-#: src/editor/library.js:324
+#: src/editor/library.js:331
 msgid "Search templates"
 msgstr "Vorlagen durchsuchen"
 
 #. translators: %d: number of templates.
-#: src/editor/library.js:331
+#: src/editor/library.js:338
 #, js-format
 msgid "%d template · shown in the active design"
 msgid_plural "%d templates · shown in the active design"
 msgstr[0] "%d Vorlage · angezeigt im aktiven Design"
 msgstr[1] "%d Vorlagen · angezeigt im aktiven Design"
 
-#: src/editor/library.js:343
+#: src/editor/library.js:350
 msgid "You have not saved any templates yet. In the page structure, choose “Save as template” for a section."
 msgstr "Du hast noch keine eigenen Vorlagen gespeichert. Wähle im Seitenaufbau bei einem Abschnitt „Als Vorlage speichern“."
 
-#: src/editor/library.js:347
+#: src/editor/library.js:354
 msgid "No template matches. Try a different word or choose “All”."
 msgstr "Keine Vorlage passt. Versuche ein anderes Wort oder wähle „Alle“."
 
 #. translators: %s: template name.
-#: src/editor/library.js:403
+#: src/editor/library.js:410
 #, js-format
 msgid "Insert “%s”"
 msgstr "„%s“ einfügen"
 
-#: src/editor/library.js:410
+#: src/editor/library.js:417
 msgid "Insert"
 msgstr "Einfügen"
 
 #. translators: %s: template name.
-#: src/editor/library.js:427
+#: src/editor/library.js:434
 #, js-format
 msgid "Favourite: %s"
 msgstr "Favorit: %s"
@@ -4762,42 +4756,42 @@ msgid "Delete the section “%s”? You can undo this afterwards or restore an e
 msgstr "Den Abschnitt „%s“ löschen? Du kannst das danach rückgängig machen oder eine frühere Fassung der Seite wiederherstellen."
 
 #. translators: %d: position
-#: src/editor/page-structure.js:457
+#: src/editor/page-structure.js:456
 #, js-format
 msgid "Section moved to position %d."
 msgstr "Abschnitt an Position %d verschoben."
 
 #. translators: 1: template name, 2: position.
-#: src/editor/page-structure.js:490
+#: src/editor/page-structure.js:489
 #, js-format
 msgid "“%1$s” was inserted as section %2$d. Existing sections stay unchanged."
 msgstr "„%1$s“ wurde als Abschnitt %2$d eingefügt. Bestehende Abschnitte bleiben unverändert."
 
-#: src/editor/page-structure.js:503
+#: src/editor/page-structure.js:502
 msgid "Here you see all sections of this page from top to bottom. Move, duplicate, hide or delete them – the content itself is edited directly on the page."
 msgstr "Hier siehst du alle Abschnitte dieser Seite von oben nach unten. Du kannst sie verschieben, duplizieren, ausblenden oder löschen – die Inhalte selbst bearbeitest du direkt auf der Seite."
 
-#: src/editor/page-structure.js:510
+#: src/editor/page-structure.js:509
 msgid "This page has no sections yet. Add the first one with the button below."
 msgstr "Diese Seite hat noch keine Abschnitte. Füge mit der Schaltfläche unten den ersten hinzu."
 
-#: src/editor/page-structure.js:518
+#: src/editor/page-structure.js:517
 msgid "Sections of this page"
 msgstr "Abschnitte dieser Seite"
 
-#: src/editor/page-structure.js:542
+#: src/editor/page-structure.js:541
 msgid "New sections are inserted below the selected section."
 msgstr "Neue Abschnitte kommen unter den ausgewählten Abschnitt."
 
-#: src/editor/page-structure.js:546
+#: src/editor/page-structure.js:545
 msgid "New sections are inserted at the end of the page."
 msgstr "Neue Abschnitte kommen ans Ende der Seite."
 
-#: src/editor/page-structure.js:554
+#: src/editor/page-structure.js:553
 msgid "Protect the layout of sections"
 msgstr "Aufbau der Abschnitte schützen"
 
-#: src/editor/page-structure.js:555
+#: src/editor/page-structure.js:554
 msgid "Texts and images stay editable; columns, spacing and the arrangement inside a section cannot be changed by accident."
 msgstr "Texte und Bilder bleiben bearbeitbar; Spalten, Abstände und die Anordnung innerhalb eines Abschnitts lassen sich nicht versehentlich ändern."
 

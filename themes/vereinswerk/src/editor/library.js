@@ -8,7 +8,7 @@
  */
 import apiFetch from '@wordpress/api-fetch';
 import { BlockPreview } from '@wordpress/block-editor';
-import { parse } from '@wordpress/blocks';
+import { cloneBlock, parse } from '@wordpress/blocks';
 import { Button, Modal, SearchControl, Spinner } from '@wordpress/components';
 import { store as coreStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
@@ -241,14 +241,16 @@ export default function Library( { onClose, onInsert } ) {
 
 	const blocksOf = useMemo( () => {
 		const cache = new Map();
+		// Nach Inhalt zwischenspeichern: Beim ersten Öffnen sind die Inhalte der Vorlagen
+		// eventuell noch nicht geladen – dann darf keine leere Liste hängen bleiben.
 		return ( item ) => {
-			if ( ! cache.has( item.name ) ) {
-				cache.set(
-					item.name,
-					item.content ? parse( item.content ) : []
-				);
+			if ( ! item.content ) {
+				return [];
 			}
-			return cache.get( item.name );
+			if ( ! cache.has( item.content ) ) {
+				cache.set( item.content, parse( item.content ) );
+			}
+			return cache.get( item.content );
 		};
 	}, [] );
 
@@ -264,7 +266,12 @@ export default function Library( { onClose, onInsert } ) {
 			return;
 		}
 		saveMeta( pushRecent( meta, item.name ) );
-		onInsert( blocksOf( item ), item );
+		// Immer neue Blöcke (eigene clientIds): Die Vorschau nutzt dieselbe Vorlage, und
+		// eine Vorlage kann mehrfach eingefügt werden.
+		onInsert(
+			blocksOf( item ).map( ( block ) => cloneBlock( block ) ),
+			item
+		);
 	};
 	const favorite = ( item ) => saveMeta( toggleFavorite( meta, item.name ) );
 

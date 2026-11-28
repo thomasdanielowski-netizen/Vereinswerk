@@ -30,7 +30,7 @@ import { __, _n, sprintf } from '@wordpress/i18n';
 import { layout } from '@wordpress/icons';
 import { registerPlugin } from '@wordpress/plugins';
 import { detectOverrides, resetOverride, styleOf } from './inheritance';
-import PageStructure from './page-structure';
+import PageStructure, { useLayoutProtection } from './page-structure';
 import './prepublish';
 import { isHidden } from './summary';
 import './editor.scss';
@@ -92,18 +92,24 @@ domReady( () => {
 	if ( config.openPanel === 'gestaltung' && config.style ) {
 		const unsubscribe = subscribe( () => {
 			const blocks = select( blockEditorStore ).getBlocks();
-			if ( blocks.length === 0 ) {
+			const ready =
+				select( editorStore ).__unstableIsEditorReady?.() ?? true;
+			if ( ! ready || blocks.length === 0 ) {
 				return;
 			}
 			unsubscribe();
 			const id = findStyled( blocks, config.style );
-			if ( id ) {
+			if ( ! id ) {
+				return;
+			}
+			// Nach dem Start setzt der Editor die Auswahl zurück – danach auswählen.
+			window.setTimeout( () => {
 				dispatch( blockEditorStore ).selectBlock( id );
 				dispatch( 'core/interface' )?.enableComplementaryArea(
 					'core',
 					'edit-post/block'
 				);
-			}
+			}, 300 );
 		} );
 		return;
 	}
@@ -432,6 +438,9 @@ domReady( () => {
 		),
 		{
 			id: 'vereinswerk-draft',
+			// Snackbar: Der Website-Editor zeigt sie in der Übersicht und beim Bearbeiten.
+			type: 'snackbar',
+			explicitDismiss: true,
 			isDismissible: true,
 			actions: [
 				{
@@ -441,4 +450,30 @@ domReady( () => {
 			],
 		}
 	);
+} );
+
+/* A06.10: Layoutschutz im Einsteigermodus – unabhängig davon, ob der Seitenaufbau offen ist. */
+registerPlugin( 'vereinswerk-layout-protection', {
+	render: function Render() {
+		const { blocks, protect, postType } = useSelect( ( s ) => {
+			const store = s( blockEditorStore );
+			return {
+				blocks: store
+					.getBlockOrder()
+					.map( ( id ) => store.getBlock( id ) )
+					.filter( Boolean ),
+				protect:
+					s( preferencesStore ).get(
+						'vereinswerk',
+						'protectLayout'
+					) ?? config.mode === 'beginner',
+				postType: s( editorStore ).getCurrentPostType(),
+			};
+		}, [] );
+		useLayoutProtection(
+			blocks,
+			protect && [ 'page', 'post' ].includes( postType )
+		);
+		return null;
+	},
 } );

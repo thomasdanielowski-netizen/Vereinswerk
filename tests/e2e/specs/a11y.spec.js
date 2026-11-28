@@ -61,6 +61,15 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 			'/verwalten/einstellungen',
 			'/verwalten/werkzeuge',
 			'/hilfe',
+			'/gestalten/startseite',
+			'/gestalten/seitenlayouts',
+			// Vollbild-Routen (Phase 4b-2): Assistent und Schnellstart.
+			'/assistent',
+			'/schnellstart',
+			'/schnellstart/startseite',
+			'/schnellstart/seite',
+			'/schnellstart/beitrag',
+			'/schnellstart/navigation',
 		];
 		const problems = [];
 		for ( const mode of [ 'beginner', 'expert' ] ) {
@@ -76,7 +85,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 						`/wp-admin/admin.php?page=vereinswerk#${ route }`
 					);
 					await page
-						.locator( '.vw-app .vw-main h1' )
+						.locator( '.vw-app #vw-main h1' )
 						.first()
 						.waitFor();
 					await page.waitForLoadState( 'networkidle' );

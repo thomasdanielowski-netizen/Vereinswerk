@@ -47,7 +47,7 @@ import { insertionIndex } from './library-model';
 const config = window.vereinswerkEditor || {};
 
 /* Blöcke, deren Aufbau im Einsteigermodus geschützt wird (nur Inhalte bearbeitbar, A06.10). */
-const SECTION_BLOCKS = [
+export const SECTION_BLOCKS = [
 	'core/group',
 	'core/cover',
 	'core/columns',
@@ -396,7 +396,7 @@ function Section( { block, index, total, onDragStart, onDrop } ) {
  * @param {Array}   blocks  Abschnitte.
  * @param {boolean} protect Schutz an.
  */
-function useLayoutProtection( blocks, protect ) {
+export function useLayoutProtection( blocks, protect ) {
 	const { setBlockEditingMode, unsetBlockEditingMode } =
 		useDispatch( blockEditorStore );
 	const ids = blocks
@@ -441,7 +441,6 @@ export default function PageStructure() {
 		[]
 	);
 	const [ libraryOpen, setLibraryOpen ] = useState( false );
-	useLayoutProtection( blocks, protect );
 
 	const onDragStart = ( event, clientId ) => {
 		event.dataTransfer.effectAllowed = 'move';

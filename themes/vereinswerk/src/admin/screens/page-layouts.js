@@ -7,7 +7,7 @@
  */
 import { Button } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
-import { __, sprintf } from '@wordpress/i18n';
+import { __ } from '@wordpress/i18n';
 import { EmptyState, HelpBlock, PageHeader } from '@vereinswerk/admin-ui';
 import { api, errorText } from '../api';
 import { useApp } from '../context';
@@ -181,19 +181,14 @@ export function PageLayouts() {
 												variant="secondary"
 												size="compact"
 												href={ link }
-												aria-label={ sprintf(
-													/* translators: %s: template name. */
-													__(
-														'Create a page with “%s”',
-														'vereinswerk'
-													),
-													item.title
-												) }
 											>
 												{ __(
 													'Create page with it',
 													'vereinswerk'
 												) }
+												<span className="screen-reader-text">
+													{ `: ${ item.title }` }
+												</span>
 											</Button>
 										) }
 									</li>
