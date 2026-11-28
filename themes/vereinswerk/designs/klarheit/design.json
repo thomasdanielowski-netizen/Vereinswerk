@@ -1,6 +1,6 @@
 {
 	"title": "Klarheit",
-	"description": "Calm, minimal and highly legible: plenty of white space, clear lines, strong blue and an unmistakable yellow focus.",
+	"description": "Calm and very easy to read: white space, clear lines, strong blue and a yellow focus.",
 	"suitableFor": [
 		"Associations with a lot of information",
 		"Self-help and advice organisations",
@@ -17,5 +17,31 @@
 		"heading": "Atkinson Hyperlegible Next",
 		"body": "Atkinson Hyperlegible Next"
 	},
-	"options": {}
+	"options": {},
+	"fontPair": {
+		"label": "Especially clear",
+		"description": "Atkinson Hyperlegible Next"
+	},
+	"colorSets": {
+		"gruen": {
+			"label": "Green",
+			"description": "Dark green instead of blue",
+			"colors": {
+				"primary": "#1E6B47",
+				"primary-strong": "#154D33",
+				"link": "#1E6B47",
+				"button-bg": "#1E6B47"
+			}
+		},
+		"violett": {
+			"label": "Violet",
+			"description": "Deep violet instead of blue",
+			"colors": {
+				"primary": "#5B3A8C",
+				"primary-strong": "#432A69",
+				"link": "#5B3A8C",
+				"button-bg": "#5B3A8C"
+			}
+		}
+	}
 }

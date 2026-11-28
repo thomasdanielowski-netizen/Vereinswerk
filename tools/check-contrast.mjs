@@ -6,6 +6,9 @@
  * Design und – getrennt ausgewiesen – jeder Design-Option aufgelöst und gegen WCAG 2.2 AA geprüft:
  * Text 4,5 : 1, große Schrift 3 : 1, Bedienelemente und Fokus 3 : 1 (Nicht-Text-Kontrast).
  *
+ * Farbsets (`colorSets`, Einsteigermodus der Verwaltung) werden wie Optionen geprüft, aber ohne
+ * Ausnahme: Jede Unterschreitung ist ein Fehler.
+ *
  * Optionen mit `"contrastWarning": true` im Manifest (z. B. Tradition „Originalfarbe“) sind bewusst
  * wählbar (Entscheidung A3): Ihre Unterschreitungen erscheinen als Warnung, nicht als Fehler.
  *
@@ -269,6 +272,24 @@ for ( const slug of designs ) {
 				name: `Option „${ option.label ?? key }“`,
 				options: [ option.theme ?? {} ],
 				warnOnly: option.contrastWarning === true,
+			} )
+		),
+		// Farbsets für den Einsteigermodus (Phase 4b): müssen AA ohne Ausnahme erfüllen.
+		...Object.entries( manifest.colorSets ?? {} ).map(
+			( [ key, set ] ) => ( {
+				name: `Farbset „${ set.label ?? key }“`,
+				options: [
+					{
+						settings: {
+							color: {
+								palette: Object.entries( set.colors ?? {} ).map(
+									( [ slug, color ] ) => ( { slug, color } )
+								),
+							},
+						},
+					},
+				],
+				warnOnly: false,
 			} )
 		),
 	];

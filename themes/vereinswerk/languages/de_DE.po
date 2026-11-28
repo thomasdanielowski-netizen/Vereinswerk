@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:46:07+00:00\n"
+"POT-Creation-Date: 2026-11-28T10:57:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -186,8 +186,8 @@ msgstr[1] "Du siehst einen unveröffentlichten Entwurf (%d Änderungen)."
 
 #. Theme Name of the theme
 #: style.css
-#: inc/Admin/AdminShell.php:67
-#: inc/Admin/AdminShell.php:68
+#: inc/Admin/AdminShell.php:90
+#: inc/Admin/AdminShell.php:91
 #: src/admin/index.js:162
 msgid "Vereinswerk"
 msgstr "Vereinswerk"
@@ -207,33 +207,212 @@ msgstr "Block-Theme für Vereine, Fördervereine und gemeinnützige Organisation
 msgid "Vereinswerk-Projekt"
 msgstr ""
 
-#: inc/Admin/AdminShell.php:40
+#: inc/Admin/AdminRestController.php:101
+msgid "Card"
+msgstr "Karte"
+
+#: inc/Admin/AdminRestController.php:102
+msgid "Card: outlined"
+msgstr "Karte: Rahmen"
+
+#: inc/Admin/AdminRestController.php:103
+msgid "Card: elevated"
+msgstr "Karte: Schatten"
+
+#: inc/Admin/AdminRestController.php:104
+msgid "Card: tinted"
+msgstr "Karte: Fläche"
+
+#: inc/Admin/AdminShell.php:63
 msgid "Overview"
 msgstr "Übersicht"
 
-#: inc/Admin/AdminShell.php:44
+#: inc/Admin/AdminShell.php:67
 msgid "Manage content"
 msgstr "Inhalte pflegen"
 
-#: inc/Admin/AdminShell.php:48
+#: inc/Admin/AdminShell.php:71
 msgid "Design the website"
 msgstr "Webseite gestalten"
 
-#: inc/Admin/AdminShell.php:52
+#: inc/Admin/AdminShell.php:75
 msgid "Manage the website"
 msgstr "Webseite verwalten"
 
-#: inc/Admin/AdminShell.php:56
+#: inc/Admin/AdminShell.php:79
 msgid "Help"
 msgstr "Hilfe"
 
-#: inc/Admin/AdminShell.php:107
+#: inc/Admin/AdminShell.php:130
 msgid "You are not allowed to open this area."
 msgstr "Du darfst diesen Bereich nicht öffnen."
 
-#: inc/Admin/AdminShell.php:112
+#: inc/Admin/AdminShell.php:137
 msgid "The Vereinswerk administration needs JavaScript."
 msgstr "Die Vereinswerk-Verwaltung benötigt JavaScript."
+
+#: inc/Admin/Cockpit.php:161
+msgid "(no title)"
+msgstr "(ohne Titel)"
+
+#: inc/Admin/Cockpit.php:253
+msgid "Legal notice (imprint)"
+msgstr "Impressum"
+
+#: inc/Admin/Cockpit.php:254
+msgid "Your website has a published legal notice page."
+msgstr "Deine Webseite hat ein veröffentlichtes Impressum."
+
+#: inc/Admin/Cockpit.php:254
+msgid "Websites of clubs in Germany usually need a legal notice. Create a page called “Impressum”."
+msgstr "Webseiten von Vereinen in Deutschland brauchen in der Regel ein Impressum. Lege eine Seite „Impressum“ an."
+
+#: inc/Admin/Cockpit.php:256
+msgid "Create page"
+msgstr "Seite anlegen"
+
+#: inc/Admin/Cockpit.php:275
+#: inc/kernel/Organization/Organization.php:237
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: inc/Admin/Cockpit.php:276
+msgid "A privacy policy page is published."
+msgstr "Eine Datenschutzerklärung ist veröffentlicht."
+
+#: inc/Admin/Cockpit.php:276
+msgid "Choose or publish the page with your privacy policy. WordPress links to it in forms and comments."
+msgstr "Wähle oder veröffentliche die Seite mit deiner Datenschutzerklärung. WordPress verlinkt sie bei Formularen und Kommentaren."
+
+#: inc/Admin/Cockpit.php:278
+msgid "Open privacy settings"
+msgstr "Datenschutz-Einstellungen öffnen"
+
+#: inc/Admin/Cockpit.php:295
+msgid "Logo"
+msgstr "Logo"
+
+#: inc/Admin/Cockpit.php:296
+msgid "Your logo is shown in the header."
+msgstr "Dein Logo erscheint im Kopfbereich."
+
+#: inc/Admin/Cockpit.php:296
+msgid "Add your club’s logo. Until then, the name of the club is shown in the header."
+msgstr "Füge das Logo deines Vereins hinzu. Bis dahin steht der Vereinsname im Kopfbereich."
+
+#: inc/Admin/Cockpit.php:298
+msgid "Add logo"
+msgstr "Logo hinzufügen"
+
+#: inc/Admin/Cockpit.php:320
+msgid "Contact details"
+msgstr "Kontaktangaben"
+
+#: inc/Admin/Cockpit.php:321
+msgid "Visitors can see how to reach you."
+msgstr "Besucherinnen und Besucher sehen, wie sie euch erreichen."
+
+#: inc/Admin/Cockpit.php:321
+msgid "Enter an email address or phone number so visitors can reach you."
+msgstr "Gib eine E-Mail-Adresse oder Telefonnummer an, damit man euch erreicht."
+
+#: inc/Admin/Cockpit.php:323
+msgid "Enter contact details"
+msgstr "Kontaktangaben eintragen"
+
+#: inc/Admin/Cockpit.php:340
+msgid "Image descriptions"
+msgstr "Bildbeschreibungen"
+
+#: inc/Admin/Cockpit.php:342
+msgid "All images have a description for people who cannot see them."
+msgstr "Alle Bilder haben eine Beschreibung für Menschen, die sie nicht sehen können."
+
+#. translators: %d: number of images.
+#: inc/Admin/Cockpit.php:344
+#, php-format
+msgid "%d image has no description yet. Descriptions help people who cannot see the image."
+msgid_plural "%d images have no description yet. Descriptions help people who cannot see the images."
+msgstr[0] "%d Bild hat noch keine Beschreibung. Beschreibungen helfen Menschen, die das Bild nicht sehen können."
+msgstr[1] "%d Bilder haben noch keine Beschreibung. Beschreibungen helfen Menschen, die die Bilder nicht sehen können."
+
+#: inc/Admin/Cockpit.php:346
+msgid "Show images"
+msgstr "Bilder anzeigen"
+
+#: inc/Admin/Cockpit.php:367
+msgid "Readability of colours"
+msgstr "Lesbarkeit der Farben"
+
+#: inc/Admin/Cockpit.php:369
+msgid "All colours of the design are easy to read."
+msgstr "Alle Farben des Designs sind gut lesbar."
+
+#. translators: %s: name of the design option, e.g. "Original colour".
+#: inc/Admin/Cockpit.php:371
+#, php-format
+msgid "The option “%s” is switched on. Some text on it is harder to read."
+msgstr "Die Option „%s“ ist eingeschaltet. Mancher Text darauf ist schwerer lesbar."
+
+#: inc/Admin/Cockpit.php:373
+msgid "Check design"
+msgstr "Design prüfen"
+
+#: inc/Admin/Cockpit.php:391
+msgid "PHP version"
+msgstr "PHP-Version"
+
+#. translators: %s: PHP version.
+#: inc/Admin/Cockpit.php:394
+#, php-format
+msgid "Your server uses PHP %s."
+msgstr "Dein Server nutzt PHP %s."
+
+#. translators: 1: installed PHP version, 2: recommended version.
+#: inc/Admin/Cockpit.php:396
+#, php-format
+msgid "Your server uses PHP %1$s. PHP %2$s or newer is recommended; your hosting provider can usually change this in the customer area."
+msgstr "Dein Server nutzt PHP %1$s. Empfohlen ist PHP %2$s oder neuer; das kannst du meist im Kundenbereich deines Webhosters umstellen."
+
+#: inc/Admin/Cockpit.php:421
+msgid "Sending emails"
+msgstr "E-Mail-Versand"
+
+#: inc/Admin/Cockpit.php:422
+msgid "Emails are sent through a configured mail service."
+msgstr "E-Mails werden über einen eingerichteten Mail-Dienst verschickt."
+
+#: inc/Admin/Cockpit.php:422
+msgid "No mail service (SMTP) is set up. Messages from contact forms may end up in spam. An SMTP plugin helps."
+msgstr "Es ist kein Mail-Dienst (SMTP) eingerichtet. Nachrichten aus Kontaktformularen landen dann womöglich im Spam. Ein SMTP-Plugin hilft."
+
+#: inc/Admin/Cockpit.php:424
+msgid "Find SMTP plugins"
+msgstr "SMTP-Plugins finden"
+
+#: inc/Admin/Cockpit.php:442
+msgid "Visible to search engines"
+msgstr "Für Suchmaschinen sichtbar"
+
+#: inc/Admin/Cockpit.php:443
+msgid "Search engines may show your website."
+msgstr "Suchmaschinen dürfen deine Webseite anzeigen."
+
+#: inc/Admin/Cockpit.php:443
+msgid "Search engines are asked not to show your website. Switch this off when the website is ready."
+msgstr "Suchmaschinen werden gebeten, deine Webseite nicht anzuzeigen. Schalte das ab, sobald die Webseite fertig ist."
+
+#: inc/Admin/Cockpit.php:445
+msgid "Open reading settings"
+msgstr "Einstellungen zum Lesen öffnen"
+
+#: inc/Admin/MediaFilter.php:101
+msgid "Only images without a description are shown. Open an image and fill in “Alternative text”."
+msgstr "Es werden nur Bilder ohne Beschreibung angezeigt. Öffne ein Bild und fülle „Alternativer Text“ aus."
+
+#: inc/Admin/MediaFilter.php:103
+msgid "Show all images"
+msgstr "Alle Bilder anzeigen"
 
 #: inc/Design/BlockStyles.php:39
 msgid "Text"
@@ -257,6 +436,7 @@ msgid "Brand bullets"
 msgstr "Punkte in Markenfarbe"
 
 #: inc/Design/BlockStyles.php:85
+#: inc/Design/Manifest.php:58
 msgid "Two columns"
 msgstr "Zwei Spalten"
 
@@ -278,16 +458,61 @@ msgstr "Welle"
 msgid "Wave at the bottom"
 msgstr "Welle unten"
 
-#: inc/Design/DesignManager.php:326
-#: inc/Design/DesignManager.php:386
+#: inc/Design/DesignManager.php:328
+#: inc/Design/DesignManager.php:390
+#: inc/Design/DesignManager.php:501
 msgid "This design does not exist."
 msgstr "Dieses Design gibt es nicht."
 
-#: inc/Design/DesignManager.php:452
+#: inc/Design/DesignManager.php:460
 msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
 msgstr "Einige Eigenschaften aus deinem Entwurf wurden inzwischen geändert (zum Beispiel im Website-Editor). Damit diese Änderungen nicht überschrieben werden, wurde nichts veröffentlicht. Sieh dir beide Fassungen an und entscheide, welche gelten soll."
 
-#: inc/Design/DesignManager.php:670
+#: inc/Design/DesignManager.php:516
+msgid "Pages, posts and their texts"
+msgstr "Seiten, Beiträge und ihre Texte"
+
+#: inc/Design/DesignManager.php:517
+msgid "Menus"
+msgstr "Menüs"
+
+#: inc/Design/DesignManager.php:518
+msgid "Images and documents"
+msgstr "Bilder und Dokumente"
+
+#: inc/Design/DesignManager.php:519
+msgid "Organisation details and logo"
+msgstr "Vereinsdaten und Logo"
+
+#: inc/Design/DesignManager.php:520
+msgid "Forms and module settings"
+msgstr "Formulare und Einstellungen der Module"
+
+#: inc/Design/DesignManager.php:523
+msgid "Colours and fonts"
+msgstr "Farben und Schriften"
+
+#: inc/Design/DesignManager.php:524
+msgid "Shapes of buttons, cards and images"
+msgstr "Formen von Buttons, Karten und Bildern"
+
+#. translators: %s: header layout, e.g. "Logo left, menu right".
+#: inc/Design/DesignManager.php:526
+#, php-format
+msgid "Header: %s"
+msgstr "Kopfbereich: %s"
+
+#. translators: %s: footer layout, e.g. "Four columns".
+#: inc/Design/DesignManager.php:528
+#, php-format
+msgid "Footer: %s"
+msgstr "Fußbereich: %s"
+
+#: inc/Design/DesignManager.php:593
+msgid "This backup no longer exists."
+msgstr "Diese Sicherung gibt es nicht mehr."
+
+#: inc/Design/DesignManager.php:808
 msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
 
@@ -343,6 +568,278 @@ msgstr "Vereinswerk: Kopf- und Fußbereich"
 #: inc/Design/Layout.php:264
 msgid "Donate now"
 msgstr "Jetzt spenden"
+
+#. translators: Design manifest (gemeinschaft: title).
+#: inc/Design/manifest-strings.php:15
+msgid "Gemeinschaft"
+msgstr "Gemeinschaft"
+
+#. translators: Design manifest (gemeinschaft: description).
+#: inc/Design/manifest-strings.php:17
+msgid "Warm, human and welcoming: cream surfaces, dark blue headings and orange accents."
+msgstr "Warm, menschlich und einladend: Cremeflächen, dunkelblaue Überschriften, orange Akzente."
+
+#. translators: Design manifest (gemeinschaft: suitable for).
+#: inc/Design/manifest-strings.php:19
+msgid "Clubs with many volunteers"
+msgstr "Vereine mit vielen Ehrenamtlichen"
+
+#. translators: Design manifest (gemeinschaft: suitable for).
+#: inc/Design/manifest-strings.php:21
+msgid "Social and neighbourhood initiatives"
+msgstr "Soziale Initiativen und Nachbarschaftsprojekte"
+
+#. translators: Design manifest (gemeinschaft: suitable for).
+#: inc/Design/manifest-strings.php:23
+msgid "Sports clubs"
+msgstr "Sportvereine"
+
+#. translators: Design manifest (gemeinschaft: font pair).
+#: inc/Design/manifest-strings.php:25
+msgid "Friendly"
+msgstr "Freundlich"
+
+#. translators: Design manifest (gemeinschaft: font pair).
+#: inc/Design/manifest-strings.php:27
+msgid "Figtree and Nunito Sans"
+msgstr "Figtree und Nunito Sans"
+
+#. translators: Design manifest (gemeinschaft: colour set kuehl).
+#: inc/Design/manifest-strings.php:29
+msgid "Cooler"
+msgstr "Kühler"
+
+#. translators: Design manifest (gemeinschaft: colour set kuehl).
+#: inc/Design/manifest-strings.php:31
+msgid "Light blue instead of cream"
+msgstr "Hellblau statt Creme"
+
+#. translators: Design manifest (gemeinschaft: colour set natur).
+#: inc/Design/manifest-strings.php:33
+msgid "Nature"
+msgstr "Natur"
+
+#. translators: Design manifest (gemeinschaft: colour set natur).
+#: inc/Design/manifest-strings.php:35
+msgid "Sage and forest green"
+msgstr "Salbei und Waldgrün"
+
+#. translators: Design manifest (gemeinschaft: colour set kontrast).
+#: inc/Design/manifest-strings.php:37
+msgid "High contrast"
+msgstr "Kontrastreich"
+
+#. translators: Design manifest (gemeinschaft: colour set kontrast).
+#: inc/Design/manifest-strings.php:39
+msgid "White, deep navy and orange"
+msgstr "Weiß, Schwarzblau, Orange"
+
+#. translators: Design manifest (klarheit: title).
+#: inc/Design/manifest-strings.php:41
+msgid "Klarheit"
+msgstr "Klarheit"
+
+#. translators: Design manifest (klarheit: description).
+#: inc/Design/manifest-strings.php:43
+msgid "Calm and very easy to read: white space, clear lines, strong blue and a yellow focus."
+msgstr "Ruhig und sehr gut lesbar: Weißraum, klare Linien, kräftiges Blau, gelber Fokus."
+
+#. translators: Design manifest (klarheit: suitable for).
+#: inc/Design/manifest-strings.php:45
+msgid "Associations with a lot of information"
+msgstr "Vereine mit viel Information"
+
+#. translators: Design manifest (klarheit: suitable for).
+#: inc/Design/manifest-strings.php:47
+msgid "Self-help and advice organisations"
+msgstr "Selbsthilfe und Beratung"
+
+#. translators: Design manifest (klarheit: suitable for).
+#: inc/Design/manifest-strings.php:49
+msgid "Older or low-vision audiences"
+msgstr "Ältere oder sehbeeinträchtigte Menschen"
+
+#. translators: Design manifest (klarheit: font pair).
+#: inc/Design/manifest-strings.php:51
+msgid "Especially clear"
+msgstr "Besonders klar"
+
+#. translators: Design manifest (klarheit: font pair).
+#: inc/Design/manifest-strings.php:53
+msgid "Atkinson Hyperlegible Next"
+msgstr "Atkinson Hyperlegible Next"
+
+#. translators: Design manifest (klarheit: colour set gruen).
+#: inc/Design/manifest-strings.php:55
+msgid "Green"
+msgstr "Grün"
+
+#. translators: Design manifest (klarheit: colour set gruen).
+#: inc/Design/manifest-strings.php:57
+msgid "Dark green instead of blue"
+msgstr "Dunkelgrün statt Blau"
+
+#. translators: Design manifest (klarheit: colour set violett).
+#: inc/Design/manifest-strings.php:59
+msgid "Violet"
+msgstr "Violett"
+
+#. translators: Design manifest (klarheit: colour set violett).
+#: inc/Design/manifest-strings.php:61
+msgid "Deep violet instead of blue"
+msgstr "Tiefes Violett statt Blau"
+
+#. translators: Design manifest (lebensfreude: title).
+#: inc/Design/manifest-strings.php:63
+msgid "Lebensfreude"
+msgstr "Lebensfreude"
+
+#. translators: Design manifest (lebensfreude: description).
+#: inc/Design/manifest-strings.php:65
+msgid "Emotional and image-led: large photos, expressive headings and coral accents."
+msgstr "Emotional und bildstark: große Fotos, ausdrucksstarke Überschriften, Korallakzente."
+
+#. translators: Design manifest (lebensfreude: suitable for).
+#: inc/Design/manifest-strings.php:67
+msgid "Cultural and carnival clubs"
+msgstr "Kultur- und Karnevalsvereine"
+
+#. translators: Design manifest (lebensfreude: suitable for).
+#: inc/Design/manifest-strings.php:69
+msgid "Youth work and leisure"
+msgstr "Jugendarbeit und Freizeit"
+
+#. translators: Design manifest (lebensfreude: suitable for).
+#: inc/Design/manifest-strings.php:71
+msgid "Organisations with many photos"
+msgstr "Vereine mit vielen Fotos"
+
+#. translators: Design manifest (lebensfreude: font pair).
+#: inc/Design/manifest-strings.php:73
+msgid "Expressive"
+msgstr "Ausdrucksstark"
+
+#. translators: Design manifest (lebensfreude: font pair).
+#: inc/Design/manifest-strings.php:75
+msgid "Fraunces and Inter"
+msgstr "Fraunces und Inter"
+
+#. translators: Design manifest (lebensfreude: colour set meer).
+#: inc/Design/manifest-strings.php:77
+msgid "Sea"
+msgstr "Meer"
+
+#. translators: Design manifest (lebensfreude: colour set meer).
+#: inc/Design/manifest-strings.php:79
+msgid "Turquoise instead of coral"
+msgstr "Türkis statt Koralle"
+
+#. translators: Design manifest (lebensfreude: colour set sonne).
+#: inc/Design/manifest-strings.php:81
+msgid "Sun"
+msgstr "Sonne"
+
+#. translators: Design manifest (lebensfreude: colour set sonne).
+#: inc/Design/manifest-strings.php:83
+msgid "Warm apricot"
+msgstr "Warmes Apricot"
+
+#. translators: Design manifest (tradition: title).
+#: inc/Design/manifest-strings.php:85
+msgid "Tradition – Wir mittendrin"
+msgstr "Tradition – Wir mittendrin"
+
+#. translators: Design manifest (tradition: description).
+#: inc/Design/manifest-strings.php:87
+msgid "The familiar look of the previous Wir mittendrin website: orange, peach waves and soft shapes."
+msgstr "Das vertraute Bild der bisherigen Website von Wir mittendrin: Orange, Pfirsich-Wellen, weiche Formen."
+
+#. translators: Design manifest (tradition: suitable for).
+#: inc/Design/manifest-strings.php:89
+msgid "Wir mittendrin e. V."
+msgstr "Wir mittendrin e. V."
+
+#. translators: Design manifest (tradition: suitable for).
+#: inc/Design/manifest-strings.php:91
+msgid "Organisations that want to keep the established look of this site"
+msgstr "Vereine, die das bekannte Erscheinungsbild dieser Seite behalten möchten"
+
+#. translators: Design manifest (tradition: option originalfarbe).
+#: inc/Design/manifest-strings.php:93
+msgid "Original colour"
+msgstr "Originalfarbe"
+
+#. translators: Design manifest (tradition: option originalfarbe).
+#: inc/Design/manifest-strings.php:95
+msgid "Uses the original orange #EA670C for the footer and orange boxes. White body text on this colour does not reach the WCAG AA contrast ratio (3.26 : 1 instead of 4.5 : 1)."
+msgstr "Verwendet das Original-Orange #EA670C für den Fußbereich und orange Boxen. Weißer Fließtext erreicht darauf nicht den Kontrast nach WCAG AA (3,26 : 1 statt 4,5 : 1)."
+
+#. translators: Design manifest (tradition: font pair).
+#: inc/Design/manifest-strings.php:97
+msgid "Classic"
+msgstr "Klassisch"
+
+#. translators: Design manifest (tradition: font pair).
+#: inc/Design/manifest-strings.php:99
+msgid "Open Sans"
+msgstr "Open Sans"
+
+#: inc/Design/Manifest.php:40
+msgid "Logo left, menu right"
+msgstr "Logo links, Menü rechts"
+
+#: inc/Design/Manifest.php:41
+msgid "Logo centred, menu below"
+msgstr "Logo mittig, Menü darunter"
+
+#: inc/Design/Manifest.php:42
+msgid "Menu left, logo centred, button right"
+msgstr "Menü links, Logo mittig, Button rechts"
+
+#: inc/Design/Manifest.php:43
+msgid "Two rows with info bar"
+msgstr "Zweizeilig mit Infoleiste"
+
+#: inc/Design/Manifest.php:44
+#: inc/Design/Manifest.php:61
+msgid "Compact"
+msgstr "Kompakt"
+
+#: inc/Design/Manifest.php:45
+msgid "Transparent over the banner"
+msgstr "Transparent über dem Banner"
+
+#: inc/Design/Manifest.php:46
+msgid "Classic (transparent, white when scrolling)"
+msgstr "Klassisch (transparent, beim Scrollen weiß)"
+
+#: inc/Design/Manifest.php:57
+msgid "One column"
+msgstr "Eine Spalte"
+
+#: inc/Design/Manifest.php:59
+msgid "Three columns"
+msgstr "Drei Spalten"
+
+#: inc/Design/Manifest.php:60
+msgid "Four columns"
+msgstr "Vier Spalten"
+
+#: inc/Design/Manifest.php:62
+msgid "Extensive"
+msgstr "Umfangreich"
+
+#: inc/Design/Manifest.php:63
+msgid "Classic with wave"
+msgstr "Klassisch mit Welle"
+
+#: inc/Design/Manifest.php:164
+msgid "Standard"
+msgstr "Standard"
+
+#: inc/Design/Manifest.php:165
+msgid "The original colours of the design"
+msgstr "Die Originalfarben des Designs"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: inc/kernel/Compat/Requirements.php:39
@@ -437,10 +934,6 @@ msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen 
 #: inc/kernel/Organization/Organization.php:135
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
-
-#: inc/kernel/Organization/Organization.php:237
-msgid "Privacy policy"
-msgstr "Datenschutzerklärung"
 
 #: inc/kernel/Settings/RestController.php:116
 msgid "This settings area does not exist."

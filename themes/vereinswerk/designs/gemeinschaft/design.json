@@ -1,6 +1,7 @@
 {
 	"title": "Gemeinschaft",
-	"description": "Warm, human and welcoming: cream surfaces, dark blue headings, orange accents, rounded cards and gentle shadows.",
+	"description": "Warm, human and welcoming: cream surfaces, dark blue headings and orange accents.",
+	"recommended": true,
 	"suitableFor": [
 		"Clubs with many volunteers",
 		"Social and neighbourhood initiatives",
@@ -17,5 +18,51 @@
 		"heading": "Figtree",
 		"body": "Nunito Sans"
 	},
-	"options": {}
+	"options": {},
+	"fontPair": {
+		"label": "Friendly",
+		"description": "Figtree and Nunito Sans"
+	},
+	"colorSets": {
+		"kuehl": {
+			"label": "Cooler",
+			"description": "Light blue instead of cream",
+			"colors": {
+				"base-alt": "#E5EDF2",
+				"border": "#C9D6DF"
+			}
+		},
+		"natur": {
+			"label": "Nature",
+			"description": "Sage and forest green",
+			"colors": {
+				"primary": "#2F5D46",
+				"primary-strong": "#234836",
+				"secondary": "#4A7560",
+				"heading": "#2F5D46",
+				"link": "#2F5D46",
+				"footer-bg": "#2F5D46",
+				"base-alt": "#EEF3EC",
+				"border": "#CFD9CB",
+				"accent": "#D9A441",
+				"button-bg": "#D9A441",
+				"accent-strong": "#7A5300",
+				"text": "#1F2A24"
+			}
+		},
+		"kontrast": {
+			"label": "High contrast",
+			"description": "White, deep navy and orange",
+			"colors": {
+				"base-alt": "#F4F4F4",
+				"text": "#0E1820",
+				"primary": "#14283B",
+				"primary-strong": "#0E1C2A",
+				"heading": "#14283B",
+				"link": "#14283B",
+				"footer-bg": "#14283B",
+				"border": "#8C949C"
+			}
+		}
+	}
 }

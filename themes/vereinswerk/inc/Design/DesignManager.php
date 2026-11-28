@@ -42,6 +42,8 @@ defined( 'ABSPATH' ) || exit;
 final class DesignManager {
 
 	public const OPTION        = 'vereinswerk_design_state';
+	public const BACKUPS       = 'vereinswerk_design_backups';
+	public const MAX_BACKUPS   = 10;
 	public const PREVIEW_PARAM = 'vw_preview_design';
 	public const PREVIEW_DRAFT = 'vw_preview_draft';
 	public const NONCE_ACTION  = 'vereinswerk_preview_design';
@@ -377,6 +379,8 @@ final class DesignManager {
 	/**
 	 * Gestaltung eines Designs auf Werkseinstellung zurücksetzen: Global-Styles-Anpassungen und
 	 * angepasste Kopf-/Fußbereiche. Inhalte und die Auswahl unter „Kopf- und Fußbereich“ bleiben.
+	 * Vorher wird automatisch eine Sicherung angelegt (A04.99, A35.07; wiederherstellbar unter
+	 * „Webseite verwalten › Werkzeuge“).
 	 *
 	 * @param string $slug Design.
 	 * @return true|WP_Error
@@ -385,6 +389,7 @@ final class DesignManager {
 		if ( null === self::factory_data( $slug ) ) {
 			return new WP_Error( 'vereinswerk_unknown_design', __( 'This design does not exist.', 'vereinswerk' ), array( 'status' => 404 ) );
 		}
+		self::backup( $slug, 'reset' );
 		$state = self::state();
 		unset( $state['snapshots'][ $slug ] );
 		if ( $state['active'] === $slug ) {
@@ -420,10 +425,13 @@ final class DesignManager {
 	/**
 	 * Entwurf veröffentlichen. Änderungen anderer (z. B. im Site Editor) an denselben
 	 * Eigenschaften führen zu einem Konflikt; unabhängige Änderungen werden zusammengeführt.
+	 * Mit `$force` (ausdrückliche Wahl „Meine Änderungen übernehmen“) gelten die Werte des
+	 * Entwurfs auch für die betroffenen Eigenschaften; alle anderen bleiben erhalten.
 	 *
+	 * @param bool $force Konflikt bewusst zugunsten des Entwurfs auflösen.
 	 * @return array{merged: string[]}|WP_Error
 	 */
-	public static function publish_draft() {
+	public static function publish_draft( bool $force = false ) {
 		$state = self::state();
 		$draft = $state['draft'];
 		if ( empty( $draft['changes'] ) ) {
@@ -431,7 +439,7 @@ final class DesignManager {
 		}
 		$current = self::current_user_data();
 		$merged  = array();
-		if ( self::hash( $current ) !== ( $draft['base_hash'] ?? '' ) ) {
+		if ( ! $force && self::hash( $current ) !== ( $draft['base_hash'] ?? '' ) ) {
 			$changed_elsewhere = self::diff_paths( (array) ( $draft['base'] ?? array() ), $current );
 			$overlap           = array_values(
 				array_filter(
@@ -478,6 +486,136 @@ final class DesignManager {
 		$state          = self::state();
 		$state['draft'] = array();
 		update_option( self::OPTION, $state, false );
+	}
+
+	/**
+	 * Was beim Wechsel zu einem Design gleich bleibt, was sich ändert und was wiederhergestellt wird
+	 * (Plan §8.2, A04.97). Texte sind übersetzt.
+	 *
+	 * @param string $slug Zieldesign.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public static function summary( string $slug ) {
+		$target = Manifest::get( $slug );
+		if ( null === $target ) {
+			return new WP_Error( 'vereinswerk_unknown_design', __( 'This design does not exist.', 'vereinswerk' ), array( 'status' => 404 ) );
+		}
+		$state    = self::state();
+		$current  = Manifest::get( $state['active'] );
+		$snapshot = $state['snapshots'][ $slug ] ?? null;
+		$header   = $snapshot['layout']['header_variant'] ?? '';
+		$footer   = $snapshot['layout']['footer_variant'] ?? '';
+		$headers  = Manifest::header_labels();
+		$footers  = Manifest::footer_labels();
+		$saved_by = isset( $snapshot['saved_by'] ) ? get_userdata( (int) $snapshot['saved_by'] ) : false;
+		return array(
+			'design'   => $slug,
+			'title'    => $target['title'],
+			'from'     => $current['title'] ?? $state['active'],
+			'stays'    => array(
+				__( 'Pages, posts and their texts', 'vereinswerk' ),
+				__( 'Menus', 'vereinswerk' ),
+				__( 'Images and documents', 'vereinswerk' ),
+				__( 'Organisation details and logo', 'vereinswerk' ),
+				__( 'Forms and module settings', 'vereinswerk' ),
+			),
+			'changes'  => array(
+				__( 'Colours and fonts', 'vereinswerk' ),
+				__( 'Shapes of buttons, cards and images', 'vereinswerk' ),
+				/* translators: %s: header layout, e.g. "Logo left, menu right". */
+				sprintf( __( 'Header: %s', 'vereinswerk' ), '' !== $header ? ( $headers[ $header ] ?? $header ) : $target['header']['label'] ),
+				/* translators: %s: footer layout, e.g. "Four columns". */
+				sprintf( __( 'Footer: %s', 'vereinswerk' ), '' !== $footer ? ( $footers[ $footer ] ?? $footer ) : $target['footer']['label'] ),
+			),
+			'restores' => is_array( $snapshot ) ? array(
+				'savedAt' => isset( $snapshot['saved_at'] ) ? mysql_to_rfc3339( (string) $snapshot['saved_at'] ) : null,
+				'savedBy' => $saved_by ? $saved_by->display_name : null,
+				'parts'   => count( (array) ( $snapshot['parts'] ?? array() ) ),
+			) : null,
+			'keeps'    => $current['title'] ?? $state['active'],
+		);
+	}
+
+	/**
+	 * Sicherung der Gestaltung eines Designs anlegen (die letzten zehn bleiben).
+	 *
+	 * @param string $slug   Design.
+	 * @param string $reason Anlass (reset, restore).
+	 * @return string Kennung der Sicherung.
+	 */
+	public static function backup( string $slug, string $reason ): string {
+		$state  = self::state();
+		$active = $state['active'] === $slug;
+		$entry  = array(
+			'id'      => wp_generate_uuid4(),
+			'design'  => $slug,
+			'reason'  => sanitize_key( $reason ),
+			'data'    => $active ? self::current_user_data() : ( $state['snapshots'][ $slug ]['data'] ?? self::empty_user_data() ),
+			'layout'  => $active ? self::layout_values() : ( $state['snapshots'][ $slug ]['layout'] ?? array() ),
+			'parts'   => $active
+				? array_map( static fn( array $part ): array => array_diff_key( $part, array( 'id' => true ) ), self::custom_parts() )
+				: ( $state['snapshots'][ $slug ]['parts'] ?? array() ),
+			'created' => current_time( 'mysql', true ),
+			'user'    => get_current_user_id(),
+		);
+		$list   = self::backups();
+		array_unshift( $list, $entry );
+		update_option( self::BACKUPS, array_slice( $list, 0, self::MAX_BACKUPS ), false );
+		return $entry['id'];
+	}
+
+	/**
+	 * Gespeicherte Sicherungen (neueste zuerst).
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	public static function backups(): array {
+		$list = get_option( self::BACKUPS, array() );
+		return is_array( $list ) ? array_values( array_filter( $list, 'is_array' ) ) : array();
+	}
+
+	/**
+	 * Sicherung wiederherstellen. Der aktuelle Stand wird vorher selbst gesichert, damit auch
+	 * die Wiederherstellung umkehrbar ist.
+	 *
+	 * @param string $id Kennung.
+	 * @return true|WP_Error
+	 */
+	public static function restore_backup( string $id ) {
+		$entry = null;
+		foreach ( self::backups() as $backup ) {
+			if ( ( $backup['id'] ?? '' ) === $id ) {
+				$entry = $backup;
+				break;
+			}
+		}
+		if ( null === $entry || null === self::factory_data( (string) $entry['design'] ) ) {
+			return new WP_Error( 'vereinswerk_unknown_backup', __( 'This backup no longer exists.', 'vereinswerk' ), array( 'status' => 404 ) );
+		}
+		$slug = (string) $entry['design'];
+		self::backup( $slug, 'restore' );
+		$state = self::state();
+		if ( $state['active'] === $slug ) {
+			$result = self::write_user_data( (array) $entry['data'] );
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+			self::write_layout( array_merge( self::layout_values(), (array) $entry['layout'] ) );
+			self::restore_parts( (array) $entry['parts'] );
+			$state          = self::state();
+			$state['draft'] = array();
+		} else {
+			$state['snapshots'][ $slug ] = array(
+				'data'     => (array) $entry['data'],
+				'layout'   => (array) $entry['layout'],
+				'parts'    => (array) $entry['parts'],
+				'saved_at' => current_time( 'mysql', true ),
+				'saved_by' => get_current_user_id(),
+			);
+		}
+		update_option( self::OPTION, $state, false );
+		wp_clean_theme_json_cache();
+		return true;
 	}
 
 	/**

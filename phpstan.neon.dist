@@ -10,6 +10,7 @@ parameters:
 	excludePaths:
 		- themes/vereinswerk/inc/kernel
 		- plugins/vereinswerk-core/src/kernel
+		- themes/vereinswerk/inc/Design/manifest-strings.php
 	bootstrapFiles:
 		- tools/phpstan/bootstrap.php
 	treatPhpDocTypesAsCertain: false

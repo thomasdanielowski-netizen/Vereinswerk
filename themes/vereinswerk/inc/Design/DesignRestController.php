@@ -7,6 +7,7 @@
 
 namespace Vereinswerk\Theme\Design;
 
+use Vereinswerk\Theme\Admin\Capabilities;
 use WP_Error;
 use WP_REST_Request;
 use WP_REST_Response;
@@ -15,7 +16,8 @@ use WP_REST_Server;
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Nur für Nutzer mit `edit_theme_options` (serverseitig geprüft).
+ * Nur für Nutzer mit dem Recht „Webseite gestalten“ (Standard `edit_theme_options`,
+ * serverseitig geprüft, `Capabilities::cap( 'design' )`).
  */
 final class DesignRestController {
 
@@ -30,7 +32,7 @@ final class DesignRestController {
 	 * Routen.
 	 */
 	public function routes(): void {
-		$perm = static fn() => current_user_can( 'edit_theme_options' );
+		$perm = static fn() => Capabilities::can( 'design' );
 		register_rest_route(
 			'vereinswerk/v1',
 			'/designs',
@@ -104,7 +106,50 @@ final class DesignRestController {
 			'/designs/draft/publish',
 			array(
 				'methods'             => WP_REST_Server::CREATABLE,
-				'callback'            => fn() => $this->respond( DesignManager::publish_draft() ),
+				'callback'            => function ( WP_REST_Request $r ) {
+					$result = DesignManager::publish_draft( (bool) $r['force'] );
+					if ( is_wp_error( $result ) ) {
+						return $result;
+					}
+					$response = $this->index();
+					$data     = $response->get_data();
+					$data['merged'] = $result['merged'];
+					$response->set_data( $data );
+					return $response;
+				},
+				'permission_callback' => $perm,
+				'args'                => array(
+					'force' => array(
+						'type'    => 'boolean',
+						'default' => false,
+					),
+				),
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
+			'/designs/(?P<design>[a-z0-9-]+)/summary',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => static fn( WP_REST_Request $r ) => DesignManager::summary( (string) $r['design'] ),
+				'permission_callback' => $perm,
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
+			'/designs/backups',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => fn() => rest_ensure_response( $this->backups() ),
+				'permission_callback' => $perm,
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
+			'/designs/backups/(?P<id>[a-f0-9-]{36})/restore',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => fn( WP_REST_Request $r ) => $this->respond( DesignManager::restore_backup( (string) $r['id'] ) ),
 				'permission_callback' => $perm,
 			)
 		);
@@ -117,15 +162,26 @@ final class DesignRestController {
 		$state   = DesignManager::state();
 		$designs = array();
 		foreach ( DesignManager::designs() as $slug => $design ) {
+			$manifest  = Manifest::get( $slug ) ?? array();
 			$designs[] = array(
 				'slug'          => $slug,
-				'title'         => $design['title'],
+				'title'         => $manifest['title'] ?? $design['title'],
+				'description'   => $manifest['description'] ?? '',
+				'suitableFor'   => $manifest['suitableFor'] ?? array(),
+				'recommended'   => $manifest['recommended'] ?? false,
+				'header'        => $manifest['header'] ?? null,
+				'footer'        => $manifest['footer'] ?? null,
+				'options'       => $manifest['options'] ?? array(),
+				'colorSets'     => $manifest['colorSets'] ?? array(),
+				'fontPairs'     => $manifest['fontPairs'] ?? array(),
+				'palette'       => $manifest['palette'] ?? array(),
+				'image'         => $manifest['image'] ?? '',
 				'active'        => $slug === $state['active'],
 				'hasSnapshot'   => isset( $state['snapshots'][ $slug ] ),
 				'snapshotSaved' => isset( $state['snapshots'][ $slug ]['saved_at'] ) ? mysql_to_rfc3339( (string) $state['snapshots'][ $slug ]['saved_at'] ) : null,
 				'previewUrl'    => DesignManager::preview_url( $slug ),
 			);
-		}
+		}//end foreach
 		$response = new WP_REST_Response(
 			array(
 				'active'          => $state['active'],
@@ -139,6 +195,28 @@ final class DesignRestController {
 		);
 		$response->header( 'Cache-Control', 'private, no-store' );
 		return $response;
+	}
+
+	/**
+	 * Sicherungen ohne die gespeicherten Daten selbst.
+	 *
+	 * @return array<int,array<string,mixed>>
+	 */
+	private function backups(): array {
+		$items = array();
+		foreach ( DesignManager::backups() as $backup ) {
+			$user     = get_userdata( (int) ( $backup['user'] ?? 0 ) );
+			$manifest = Manifest::get( (string) ( $backup['design'] ?? '' ) );
+			$items[]  = array(
+				'id'          => (string) $backup['id'],
+				'design'      => (string) $backup['design'],
+				'designTitle' => $manifest['title'] ?? (string) $backup['design'],
+				'reason'      => (string) ( $backup['reason'] ?? '' ),
+				'created'     => isset( $backup['created'] ) ? mysql_to_rfc3339( (string) $backup['created'] ) : null,
+				'user'        => $user ? $user->display_name : null,
+			);
+		}
+		return $items;
 	}
 
 	/**

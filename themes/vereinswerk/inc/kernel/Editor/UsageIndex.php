@@ -74,7 +74,7 @@ final class UsageIndex {
 	 * Analysiert Block-Markup.
 	 *
 	 * @param string $content Inhalt.
-	 * @return array{blocks: array<string,int>, styles: array<string,int>, overrides: array<string,array<string,int>>}
+	 * @return array{blocks: array<string,int>, styles: array<string,int>, overrides: array<string,array<string,int>>, style_overrides?: array<string,array<string,int>>}
 	 */
 	public static function analyse( string $content ): array {
 		$usage = array(
@@ -139,7 +139,7 @@ final class UsageIndex {
 			)
 		);
 		foreach ( $ids as $id ) {
-			$usage = get_post_meta( (int) $id, self::META, true );
+			$usage = self::for_post( (int) $id );
 			if ( ! is_array( $usage ) ) {
 				continue;
 			}
@@ -157,6 +157,46 @@ final class UsageIndex {
 		}
 		set_transient( self::TRANSIENT, $summary, DAY_IN_SECONDS );
 		return $summary;
+	}
+
+	/**
+	 * Gespeicherte Verwendung eines Beitrags.
+	 *
+	 * @param int $post_id Beitrag.
+	 * @return array<string,mixed>|null
+	 */
+	public static function for_post( int $post_id ): ?array {
+		$usage = get_post_meta( $post_id, self::META, true );
+		return is_array( $usage ) ? $usage : null;
+	}
+
+	/**
+	 * Beiträge, in denen ein Blockstil (z. B. „core/group/karte-rahmen“) individuell
+	 * überschrieben wird.
+	 *
+	 * @param string $style Block/Stil.
+	 * @return array<int,array<string,int>> Beitrags-ID => Eigenschaft => Anzahl.
+	 */
+	public static function posts_overriding_style( string $style ): array {
+		$result = array();
+		$ids    = get_posts(
+			array(
+				'post_type'      => 'any',
+				'post_status'    => array( 'publish', 'draft', 'pending', 'future', 'private' ),
+				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- nur in der Verwaltung, begrenzte Anzahl.
+				'fields'         => 'ids',
+				'posts_per_page' => 200, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Obergrenze für die Verwaltungsanzeige.
+				'no_found_rows'  => true,
+			)
+		);
+		foreach ( $ids as $id ) {
+			$usage = self::for_post( (int) $id );
+			$props = $usage['style_overrides'][ $style ] ?? null;
+			if ( is_array( $props ) && array() !== $props ) {
+				$result[ (int) $id ] = array_map( 'intval', $props );
+			}
+		}
+		return $result;
 	}
 
 	/**
@@ -185,13 +225,22 @@ final class UsageIndex {
 						$usage['styles'][ $style ] = ( $usage['styles'][ $style ] ?? 0 ) + 1;
 					}
 				}
+				$block_styles = array_values(
+					array_filter(
+						array_map( static fn( $c ) => str_starts_with( (string) $c, 'is-style-' ) ? $name . '/' . substr( (string) $c, 9 ) : '', (array) $classes )
+					)
+				);
 				foreach ( self::overrides( $attrs ) as $prop ) {
 					$usage['overrides'][ $name ][ $prop ] = ( $usage['overrides'][ $name ][ $prop ] ?? 0 ) + 1;
+					// Überschreibungen je Stil (z. B. Kartenstil), für die Vererbungsanzeige der Verwaltung.
+					foreach ( $block_styles as $style ) {
+						$usage['style_overrides'][ $style ][ $prop ] = ( $usage['style_overrides'][ $style ][ $prop ] ?? 0 ) + 1;
+					}
 				}
-			}
+			}//end if
 			if ( ! empty( $block['innerBlocks'] ) && is_array( $block['innerBlocks'] ) ) {
 				self::walk( $block['innerBlocks'], $usage );
 			}
-		}
+		}//end foreach
 	}
 }

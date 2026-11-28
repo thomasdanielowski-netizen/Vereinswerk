@@ -1,6 +1,6 @@
 {
 	"title": "Tradition – Wir mittendrin",
-	"description": "The familiar look of the existing Wir mittendrin website, implemented accessibly with the Vereinswerk components (docs/designs/tradition.md).",
+	"description": "The familiar look of the previous Wir mittendrin website: orange, peach waves and soft shapes.",
 	"suitableFor": [
 		"Wir mittendrin e. V.",
 		"Organisations that want to keep the established look of this site"
@@ -41,5 +41,10 @@
 				}
 			}
 		}
-	}
+	},
+	"fontPair": {
+		"label": "Classic",
+		"description": "Open Sans"
+	},
+	"colorSets": {}
 }

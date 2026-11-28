@@ -1,0 +1,300 @@
+<?php
+/**
+ * Verwaltung Phase 4b-1: Rechte-Matrix, Übersicht, Verwendungsanzeige, Design-Routen
+ * (Zusammenfassung, Sicherungen, Konflikt) – T-SEC-CAPS, T-E2E-COCKPIT-Grundlage,
+ * T-UNIT-DESIGN-RESET, T-UNIT-BACKUP-SETTINGS (Designs).
+ *
+ * @package Vereinswerk
+ */
+
+use Vereinswerk\Theme\Admin\AdminShell;
+use Vereinswerk\Theme\Admin\Capabilities;
+use Vereinswerk\Theme\Admin\Cockpit;
+use Vereinswerk\Theme\Admin\MediaFilter;
+use Vereinswerk\Theme\Design\DesignManager;
+use Vereinswerk\Theme\Design\Manifest;
+
+/**
+ * @covers \Vereinswerk\Theme\Admin\AdminRestController
+ * @covers \Vereinswerk\Theme\Admin\Capabilities
+ * @covers \Vereinswerk\Theme\Admin\Cockpit
+ * @covers \Vereinswerk\Theme\Admin\MediaFilter
+ * @covers \Vereinswerk\Theme\Admin\AdminShell
+ * @covers \Vereinswerk\Theme\Design\DesignRestController
+ * @covers \Vereinswerk\Theme\Design\Manifest
+ */
+class AdminRestTest extends WP_Test_REST_TestCase {
+
+	/**
+	 * Benutzer je Rolle.
+	 *
+	 * @var array<string,int>
+	 */
+	private array $users = array();
+
+	public function set_up(): void {
+		parent::set_up();
+		foreach ( array( 'administrator', 'editor', 'author', 'contributor', 'subscriber' ) as $role ) {
+			$this->users[ $role ] = self::factory()->user->create( array( 'role' => $role ) );
+		}
+		delete_option( DesignManager::OPTION );
+		delete_option( DesignManager::BACKUPS );
+		wp_clean_theme_json_cache();
+		do_action( 'rest_api_init' );
+	}
+
+	public function tear_down(): void {
+		remove_all_filters( 'vereinswerk_capability_map' );
+		remove_all_filters( 'vereinswerk_cockpit_checks' );
+		parent::tear_down();
+	}
+
+	private function request( string $method, string $path, array $body = array() ): WP_REST_Response {
+		$request = new WP_REST_Request( $method, '/vereinswerk/v1' . $path );
+		if ( $body ) {
+			$request->set_header( 'Content-Type', 'application/json' );
+			$request->set_body( (string) wp_json_encode( $body ) );
+		}
+		return rest_get_server()->dispatch( $request );
+	}
+
+	private function customize( string $path, $value ): void {
+		$data = DesignManager::set_path( DesignManager::current_user_data(), $path, $value );
+		wp_update_post(
+			array(
+				'ID'           => WP_Theme_JSON_Resolver::get_user_global_styles_post_id(),
+				'post_content' => wp_slash( (string) wp_json_encode( $data ) ),
+			)
+		);
+		wp_clean_theme_json_cache();
+	}
+
+	/**
+	 * Rechte-Matrix (T-SEC-CAPS): Sichtbarkeit und Zugriff je Rolle, serverseitig.
+	 */
+	public function test_capability_matrix_per_role(): void {
+		$expected = array(
+			'administrator' => array( 200, 200, 200 ),
+			'editor'        => array( 200, 403, 403 ),
+			'author'        => array( 200, 403, 403 ),
+			'contributor'   => array( 200, 403, 403 ),
+			'subscriber'    => array( 403, 403, 403 ),
+		);
+		foreach ( $expected as $role => $codes ) {
+			wp_set_current_user( $this->users[ $role ] );
+			$this->assertSame( $codes[0], $this->request( 'GET', '/cockpit' )->get_status(), "$role: Übersicht" );
+			$this->assertSame( $codes[1], $this->request( 'GET', '/designs' )->get_status(), "$role: Designs" );
+			$this->assertSame( $codes[2], $this->request( 'GET', '/usage' )->get_status(), "$role: Verwendung" );
+		}
+		wp_set_current_user( 0 );
+		$this->assertSame( 401, $this->request( 'GET', '/cockpit' )->get_status() );
+		$this->assertSame( 401, $this->request( 'POST', '/designs/switch', array( 'design' => 'klarheit' ) )->get_status() );
+		wp_set_current_user( $this->users['editor'] );
+		$this->assertSame( 403, $this->request( 'POST', '/designs/switch', array( 'design' => 'klarheit' ) )->get_status() );
+		$this->assertSame( 'gemeinschaft', DesignManager::active() );
+	}
+
+	public function test_capability_map_is_filterable_but_never_empty(): void {
+		add_filter(
+			'vereinswerk_capability_map',
+			static fn( array $map ): array => array_merge(
+				$map,
+				array(
+					'design' => 'edit_others_posts',
+					'manage' => '',
+				)
+			)
+		);
+		$this->assertSame( 'edit_others_posts', Capabilities::cap( 'design' ) );
+		$this->assertSame( 'manage_options', Capabilities::cap( 'manage' ), 'leerer Wert fällt auf den Standard zurück' );
+		wp_set_current_user( $this->users['editor'] );
+		$this->assertSame( 200, $this->request( 'GET', '/designs' )->get_status() );
+	}
+
+	public function test_bootstrap_only_contains_what_the_user_may_see(): void {
+		wp_set_current_user( $this->users['editor'] );
+		$boot = AdminShell::bootstrap();
+		$this->assertNull( $boot['activeDesign'] );
+		$this->assertFalse( $boot['can']['design'] );
+		$this->assertFalse( $boot['can']['manage'] );
+		$this->assertTrue( $boot['can']['content'] );
+		$this->assertSame( 'beginner', $boot['user']['mode'] );
+
+		wp_set_current_user( $this->users['administrator'] );
+		$boot = AdminShell::bootstrap();
+		$this->assertSame( 'gemeinschaft', $boot['activeDesign']['slug'] );
+		$this->assertTrue( $boot['can']['manage'] );
+	}
+
+	public function test_cockpit_counts_lists_and_checks(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		self::factory()->post->create( array( 'post_type' => 'page', 'post_title' => 'Über uns' ) );
+		self::factory()->post->create( array( 'post_title' => 'Sommerfest', 'post_status' => 'draft' ) );
+		$attachment = self::factory()->attachment->create( array( 'post_mime_type' => 'image/jpeg' ) );
+
+		$response = $this->request( 'GET', '/cockpit' );
+		$this->assertSame( 'private, no-store', $response->get_headers()['Cache-Control'] );
+		$data = $response->get_data();
+		$this->assertSame( 1, $data['counts']['pages'] );
+		$this->assertSame( 1, $data['counts']['drafts'] );
+		$this->assertSame( 'Sommerfest', $data['drafts'][0]['title'] );
+		$this->assertSame( 'gemeinschaft', $data['design']['slug'] );
+
+		$ids = wp_list_pluck( $data['checks'], 'status', 'id' );
+		$this->assertSame( 'todo', $ids['imprint'] );
+		$this->assertSame( 'todo', $ids['logo'] );
+		$this->assertSame( 'todo', $ids['alt-texts'], 'Bild ohne Alternativtext' );
+		$this->assertArrayHasKey( 'php', $ids, 'Systemhinweise für die Verwaltung' );
+		$this->assertSame( 4, $data['setup']['total'] );
+
+		update_post_meta( $attachment, '_wp_attachment_image_alt', 'Kinder am Hochbeet' );
+		self::factory()->post->create(
+			array(
+				'post_type'  => 'page',
+				'post_name'  => 'impressum',
+				'post_title' => 'Impressum',
+			)
+		);
+		$ids = wp_list_pluck( $this->request( 'GET', '/cockpit' )->get_data()['checks'], 'status', 'id' );
+		$this->assertSame( 'ok', $ids['imprint'] );
+		$this->assertSame( 'ok', $ids['alt-texts'] );
+		$this->assertSame( 0, MediaFilter::missing_alt_count() );
+	}
+
+	public function test_editor_sees_no_system_hints_and_no_design(): void {
+		wp_set_current_user( $this->users['editor'] );
+		$data = $this->request( 'GET', '/cockpit' )->get_data();
+		$this->assertNull( $data['design'] );
+		$groups = array_unique( wp_list_pluck( $data['checks'], 'group' ) );
+		$this->assertNotContains( 'system', $groups );
+		$this->assertNotContains( 'contrast', wp_list_pluck( $data['checks'], 'id' ) );
+	}
+
+	public function test_cockpit_preferences_are_per_user(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$saved = $this->request(
+			'POST',
+			'/cockpit/preferences',
+			array(
+				'hiddenChecks'   => array( 'smtp', 'smtp', 'PHP' ),
+				'hiddenSections' => array( 'recent' ),
+			)
+		)->get_data();
+		$this->assertSame( array( 'smtp', 'php' ), $saved['hiddenChecks'] );
+		$this->assertSame( array( 'recent' ), Cockpit::preferences()['hiddenSections'] );
+		wp_set_current_user( $this->users['editor'] );
+		$this->assertSame( array(), Cockpit::preferences()['hiddenChecks'] );
+	}
+
+	public function test_additional_checks_via_filter_are_validated(): void {
+		add_filter(
+			'vereinswerk_cockpit_checks',
+			static function ( array $checks ): array {
+				$checks[] = array(
+					'id'     => 'projects',
+					'group'  => 'content',
+					'status' => 'todo',
+					'title'  => 'Noch kein Projekt',
+				);
+				$checks[] = array( 'id' => 'kaputt' );
+				return $checks;
+			}
+		);
+		wp_set_current_user( $this->users['administrator'] );
+		$ids = wp_list_pluck( Cockpit::checks(), 'id' );
+		$this->assertContains( 'projects', $ids );
+		$this->assertNotContains( 'kaputt', $ids );
+	}
+
+	public function test_designs_index_contains_translatable_manifest_and_options(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$designs   = $this->request( 'GET', '/designs' )->get_data()['designs'];
+		$tradition = wp_list_filter( $designs, array( 'slug' => 'tradition' ) );
+		$tradition = reset( $tradition );
+		$this->assertNotSame( '', $tradition['description'] );
+		$this->assertSame( 'originalfarbe', $tradition['options'][0]['slug'] );
+		$this->assertTrue( $tradition['options'][0]['contrastWarning'] );
+		$this->assertFalse( $tradition['options'][0]['enabled'] );
+		$this->assertSame( 'klassisch', $tradition['header']['slug'] );
+		$this->assertStringEndsWith( 'designs/tradition/preview.jpg', $tradition['image'] );
+		$this->assertSame( Manifest::header_labels()['klassisch'], $tradition['header']['label'] );
+	}
+
+	public function test_switch_summary_names_what_stays_changes_and_is_restored(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$summary = $this->request( 'GET', '/designs/klarheit/summary' )->get_data();
+		$this->assertSame( 'Klarheit', $summary['title'] );
+		$this->assertNull( $summary['restores'] );
+		$this->assertCount( 5, $summary['stays'] );
+		$this->assertStringContainsString( Manifest::header_labels()['zweizeilig'], implode( ' ', $summary['changes'] ) );
+
+		$this->customize( 'styles.color.text', '#123456' );
+		DesignManager::switch_to( 'klarheit' );
+		$back = $this->request( 'GET', '/designs/gemeinschaft/summary' )->get_data();
+		$this->assertNotNull( $back['restores']['savedAt'] );
+		$this->assertSame( 404, $this->request( 'GET', '/designs/gibtesnicht/summary' )->get_status() );
+	}
+
+	/**
+	 * T-UNIT-DESIGN-RESET: Zurücksetzen legt eine Sicherung an, die sich wiederherstellen lässt.
+	 */
+	public function test_reset_creates_backup_that_can_be_restored(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$page = self::factory()->post->create( array( 'post_type' => 'page', 'post_content' => '<!-- wp:paragraph --><p>Inhalt</p><!-- /wp:paragraph -->' ) );
+		$this->customize( 'styles.color.text', '#123456' );
+
+		$this->assertSame( 200, $this->request( 'POST', '/designs/gemeinschaft/reset' )->get_status() );
+		$this->assertArrayNotHasKey( 'styles', DesignManager::current_user_data() );
+		$this->assertStringContainsString( 'Inhalt', get_post( $page )->post_content, 'Inhalte bleiben unverändert' );
+
+		$backups = $this->request( 'GET', '/designs/backups' )->get_data();
+		$this->assertCount( 1, $backups );
+		$this->assertSame( 'reset', $backups[0]['reason'] );
+		$this->assertArrayNotHasKey( 'data', $backups[0], 'Liste ohne gespeicherte Werte' );
+
+		$this->assertSame( 200, $this->request( 'POST', '/designs/backups/' . $backups[0]['id'] . '/restore' )->get_status() );
+		$this->assertSame( '#123456', DesignManager::current_user_data()['styles']['color']['text'] );
+		$this->assertCount( 2, DesignManager::backups(), 'auch die Wiederherstellung ist umkehrbar' );
+		$this->assertSame( 404, $this->request( 'POST', '/designs/backups/00000000-0000-4000-8000-000000000000/restore' )->get_status() );
+	}
+
+	public function test_backups_keep_the_latest_ten(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		for ( $i = 0; $i < 12; $i++ ) {
+			DesignManager::backup( 'gemeinschaft', 'reset' );
+		}
+		$this->assertCount( DesignManager::MAX_BACKUPS, DesignManager::backups() );
+	}
+
+	public function test_conflicting_draft_can_be_published_with_explicit_force(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$this->customize( 'styles.color.text', '#111111' );
+		DesignManager::save_draft( array( 'styles.color.text' => '#222222' ) );
+		$this->customize( 'styles.color.text', '#333333' );
+		$conflict = $this->request( 'POST', '/designs/draft/publish' );
+		$this->assertSame( 409, $conflict->get_status() );
+		$this->assertSame( '#333333', DesignManager::current_user_data()['styles']['color']['text'] );
+
+		$forced = $this->request( 'POST', '/designs/draft/publish', array( 'force' => true ) );
+		$this->assertSame( 200, $forced->get_status() );
+		$this->assertSame( '#222222', DesignManager::current_user_data()['styles']['color']['text'] );
+	}
+
+	public function test_usage_lists_pages_with_individual_card_overrides(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$page = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_title'   => 'Projekte',
+				'post_content' => '<!-- wp:group {"className":"is-style-karte-rahmen","style":{"spacing":{"padding":{"top":"4rem"}}}} --><div class="wp-block-group is-style-karte-rahmen"></div><!-- /wp:group --><!-- wp:group {"className":"is-style-karte-rahmen"} --><div class="wp-block-group is-style-karte-rahmen"></div><!-- /wp:group -->',
+			)
+		);
+		$cards = array_column( $this->request( 'GET', '/usage' )->get_data()['cards'], null, 'style' );
+		$this->assertSame( 2, $cards['karte-rahmen']['elements'] );
+		$this->assertSame( 1, $cards['karte-rahmen']['pages'] );
+		$this->assertSame( $page, $cards['karte-rahmen']['overridden'][0]['id'] );
+		$this->assertSame( array( 'padding' ), $cards['karte-rahmen']['overridden'][0]['properties'] );
+		$this->assertStringContainsString( 'vw_panel=gestaltung', $cards['karte-rahmen']['overridden'][0]['editUrl'] );
+		$this->assertSame( array(), $cards['karte']['overridden'] );
+	}
+}

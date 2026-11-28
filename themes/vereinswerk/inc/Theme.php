@@ -7,7 +7,9 @@
 
 namespace Vereinswerk\Theme;
 
+use Vereinswerk\Theme\Admin\AdminRestController;
 use Vereinswerk\Theme\Admin\AdminShell;
+use Vereinswerk\Theme\Admin\MediaFilter;
 use Vereinswerk\Theme\Design\BlockStyles;
 use Vereinswerk\Theme\Design\DesignManager;
 use Vereinswerk\Theme\Design\DesignRestController;
@@ -34,6 +36,8 @@ final class Theme {
 		( new DesignRestController() )->register();
 		EditorAssets::register();
 		AdminShell::register();
+		AdminRestController::register();
+		MediaFilter::register();
 	}
 
 	/**

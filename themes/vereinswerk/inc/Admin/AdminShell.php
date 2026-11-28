@@ -7,6 +7,7 @@
 
 namespace Vereinswerk\Theme\Admin;
 
+use Vereinswerk\Kernel\V1\Editor\UserMode;
 use Vereinswerk\Theme\Design\DesignManager;
 use Vereinswerk\Theme\Theme;
 
@@ -16,6 +17,10 @@ defined( 'ABSPATH' ) || exit;
  * Top-Level-Menü mit den Aufgabenbereichen. Jede Seite prüft ihre Berechtigung
  * serverseitig (WordPress verweigert den Aufruf ohne Capability). Das Plugin
  * hängt eigene Bereiche über den Filter `vereinswerk_admin_sections` ein.
+ *
+ * Auf den Vereinswerk-Seiten ist das WordPress-Menü eingeklappt (Symbolleiste, weiter
+ * erreichbar), die App nutzt die volle Fläche (Q4). Hinweise von WordPress und anderen
+ * Plugins landen in einem eigenen Hinweisbereich (Q4.05, ADR-027).
  */
 final class AdminShell {
 
@@ -27,6 +32,24 @@ final class AdminShell {
 	public static function register(): void {
 		add_action( 'admin_menu', array( self::class, 'menu' ), 9 );
 		add_action( 'admin_enqueue_scripts', array( self::class, 'enqueue' ) );
+		add_filter( 'admin_body_class', array( self::class, 'body_class' ) );
+	}
+
+	/**
+	 * Ist die aktuelle Admin-Seite eine Vereinswerk-Seite?
+	 */
+	public static function is_app_page(): bool {
+		$page = isset( $_GET['page'] ) ? sanitize_key( wp_unslash( $_GET['page'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Navigation.
+		return self::SLUG === $page || ( str_starts_with( $page, self::SLUG . '-' ) && array_key_exists( substr( $page, strlen( self::SLUG ) + 1 ), self::areas() ) );
+	}
+
+	/**
+	 * Body-Klassen: WordPress-Menü einklappen, App-Layout.
+	 *
+	 * @param string $classes Klassen.
+	 */
+	public static function body_class( string $classes ): string {
+		return self::is_app_page() ? $classes . ' folded vereinswerk-app-page ' : $classes;
 	}
 
 	/**
@@ -38,23 +61,23 @@ final class AdminShell {
 		return array(
 			'overview' => array(
 				'label'      => __( 'Overview', 'vereinswerk' ),
-				'capability' => 'edit_posts',
+				'capability' => Capabilities::cap( 'overview' ),
 			),
 			'content'  => array(
 				'label'      => __( 'Manage content', 'vereinswerk' ),
-				'capability' => 'edit_posts',
+				'capability' => Capabilities::cap( 'content' ),
 			),
 			'design'   => array(
 				'label'      => __( 'Design the website', 'vereinswerk' ),
-				'capability' => 'edit_theme_options',
+				'capability' => Capabilities::cap( 'design' ),
 			),
 			'manage'   => array(
 				'label'      => __( 'Manage the website', 'vereinswerk' ),
-				'capability' => 'manage_options',
+				'capability' => Capabilities::cap( 'manage' ),
 			),
 			'help'     => array(
 				'label'      => __( 'Help', 'vereinswerk' ),
-				'capability' => 'edit_posts',
+				'capability' => Capabilities::cap( 'help' ),
 			),
 		);
 	}
@@ -66,7 +89,7 @@ final class AdminShell {
 		add_menu_page(
 			__( 'Vereinswerk', 'vereinswerk' ),
 			__( 'Vereinswerk', 'vereinswerk' ),
-			'edit_posts',
+			Capabilities::cap( 'overview' ),
 			self::SLUG,
 			array( self::class, 'render' ),
 			'dashicons-groups',
@@ -106,8 +129,10 @@ final class AdminShell {
 		if ( ! current_user_can( self::areas()[ $area ]['capability'] ) ) {
 			wp_die( esc_html__( 'You are not allowed to open this area.', 'vereinswerk' ), 403 );
 		}
+		// WordPress verschiebt Hinweise (common.js) hinter `.wp-header-end`; die App hängt diesen
+		// Container in ihren Hinweisbereich ein, ohne die Hinweise selbst zu verändern.
 		printf(
-			'<div class="wrap vereinswerk-admin-wrap"><div id="vereinswerk-admin" data-area="%s"><noscript>%s</noscript></div></div>',
+			'<div class="wrap vereinswerk-admin-wrap"><div id="vereinswerk-foreign-notices" class="vw-foreign-notices"><hr class="wp-header-end"></div><div id="vereinswerk-admin" data-area="%s"><noscript>%s</noscript></div></div>',
 			esc_attr( $area ),
 			esc_html__( 'The Vereinswerk administration needs JavaScript.', 'vereinswerk' )
 		);
@@ -153,21 +178,44 @@ final class AdminShell {
 		);
 		wp_add_inline_script(
 			'vereinswerk-admin',
-			'window.vereinswerkAdmin = ' . wp_json_encode(
-				array(
-					'area'         => self::current_area(),
-					'areas'        => $areas,
-					'sections'     => $sections,
-					'siteUrl'      => home_url( '/' ),
-					'activeDesign' => DesignManager::active(),
-					'pluginActive' => defined( 'VEREINSWERK_CORE_VERSION' ),
-					'can'          => array(
-						'designs' => current_user_can( 'edit_theme_options' ),
-						'manage'  => current_user_can( 'manage_options' ),
-					),
-				)
-			) . ';',
+			'window.vereinswerkAdmin = ' . wp_json_encode( self::bootstrap( $areas, $sections ) ) . ';',
 			'before'
+		);
+	}
+
+	/**
+	 * Startdaten der App. Enthält nur, was der Benutzer sehen darf.
+	 *
+	 * @param array<int,array<string,string>> $areas    Erlaubte Bereiche.
+	 * @param array<int,array<string,mixed>>  $sections Zusätzliche Bereiche (Plugin).
+	 * @return array<string,mixed>
+	 */
+	public static function bootstrap( array $areas = array(), array $sections = array() ): array {
+		$user    = wp_get_current_user();
+		$logo_id = (int) get_theme_mod( 'custom_logo', (int) get_option( 'site_logo', 0 ) );
+		$designs = DesignManager::designs();
+		$active  = DesignManager::active();
+		$can     = Capabilities::for_current_user();
+		return array(
+			'area'         => self::current_area(),
+			'areas'        => $areas,
+			'sections'     => $sections,
+			'siteUrl'      => home_url( '/' ),
+			'adminUrl'     => admin_url( '/' ),
+			'siteName'     => get_bloginfo( 'name' ),
+			'logo'         => $logo_id ? (string) wp_get_attachment_image_url( $logo_id, 'thumbnail' ) : '',
+			'activeDesign' => $can['design'] ? array(
+				'slug'  => $active,
+				'title' => (string) ( $designs[ $active ]['title'] ?? $active ),
+			) : null,
+			'pluginActive' => defined( 'VEREINSWERK_CORE_VERSION' ),
+			'user'         => array(
+				'id'          => (int) $user->ID,
+				'displayName' => (string) $user->display_name,
+				'mode'        => UserMode::get( (int) $user->ID ),
+			),
+			'can'          => $can,
+			'version'      => VEREINSWERK_THEME_VERSION,
 		);
 	}
 }
