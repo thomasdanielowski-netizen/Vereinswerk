@@ -173,7 +173,8 @@ Die Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-A
 | T-VIS-PATTERNS lokal | Überlauf, axe, fremde Hosts in 4 Designs × 2 Breiten **ohne Befund** |
 | CI Baseline | Lauf **46150813882** (Commit `ff5d46b`, `[visual-baseline]`): **alle 17 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, visuelle Prüfung (Baseline neu: 76 neue Aufnahmen, 36 geänderte Verwaltungsaufnahmen wegen neuer Navigationseinträge und Schaltflächen; Aufnahmen der Webseiten unverändert), UX-Entwurf, MariaDB-Vorschau |
 | CI Prüflauf 1 | Lauf **46151699311** (Commit `022c528`): **14 von 17 Jobs grün, E2E in allen drei Engines rot.** Ursache war ein **Produktfehler**, den der neue Layoutschutz-Test aufgedeckt hat: Wer den Schalter „Abschnitte vor Layoutänderungen schützen“ einmal umgelegt hatte, behielt den Schutz auch nach dem Wechsel in den Expertenmodus. Der folgende Test `editor-modes` fand deshalb dort keinen Abstandsregler. Behoben: Der Schutz gilt nur im Einsteigermodus, der Schalter erscheint nur dort. Der Layoutschutz-Test prüft jetzt den Wechsel in den Expertenmodus mit (ohne die Korrektur nachweislich rot). Außerdem lief `admin.spec.js` „Suche findet Einstellungen“ in Firefox erst im zweiten Versuch grün (instabil, beobachten). |
-| CI Prüflauf 2 | Lauf nach der Korrektur: Ergebnis im Nachtrag |
+| CI Prüflauf 2 | Lauf **46152719272** (Commit `aa495ac`): **16 von 17 Jobs grün**, E2E in Chromium, Firefox und WebKit grün. Rot war nur die Formatprüfung (Prettier) im neuen Testabschnitt; korrigiert. |
+| CI Prüflauf 3 | Lauf nach der Formatkorrektur: Ergebnis im Nachtrag |
 
 **Abgleich mit den freigegebenen Entwürfen (Seite an Seite):**
 
