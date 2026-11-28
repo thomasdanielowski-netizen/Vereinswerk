@@ -12,6 +12,7 @@ import {
 	linksIn,
 	longParagraphs,
 	missingAlt,
+	placeholderDownloads,
 	placeholderImages,
 	placeholderTexts,
 	runChecks,
@@ -109,6 +110,28 @@ describe( 'placeholderTexts', () => {
 		expect( placeholderTexts( blocks ).map( ( i ) => i.clientId ) ).toEqual(
 			[ 'open' ]
 		);
+	} );
+} );
+
+describe( 'placeholderDownloads', () => {
+	it( 'erkennt Beispieleinträge ohne Datei', () => {
+		const blocks = [
+			block(
+				'wir-mittendrin/downloads',
+				{ files: [ { id: 0, url: '#', title: 'Satzung' } ] },
+				[],
+				'sample'
+			),
+			block(
+				'wir-mittendrin/downloads',
+				{ files: [ { id: 5, url: '/satzung.pdf', title: 'Satzung' } ] },
+				[],
+				'real'
+			),
+		];
+		expect(
+			placeholderDownloads( blocks ).map( ( i ) => i.clientId )
+		).toEqual( [ 'sample' ] );
 	} );
 } );
 

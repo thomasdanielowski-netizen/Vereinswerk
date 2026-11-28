@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:39:45+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:54:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -46,7 +46,7 @@ msgstr ""
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
-#: src/Blocks/Blocks.php:107
+#: src/Blocks/Blocks.php:108
 msgid "Wir-mittendrin"
 msgstr ""
 
@@ -58,163 +58,185 @@ msgstr ""
 msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
 msgstr ""
 
-#: src/Blocks/Blocks.php:156
+#: src/Blocks/Blocks.php:157
 msgid "Sliders"
 msgstr ""
 
-#: src/Blocks/Blocks.php:157
+#: src/Blocks/Blocks.php:158
 msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
 msgstr ""
 
-#: src/Blocks/Blocks.php:170
+#: src/Blocks/Blocks.php:171
 #: src-js/blocks/slider/edit.js:149
 msgid "Visible slides on large screens"
 msgstr ""
 
-#: src/Blocks/Blocks.php:171
+#: src/Blocks/Blocks.php:172
 #: src-js/blocks/slider/edit.js:162
 msgid "Visible slides on tablets"
 msgstr ""
 
-#: src/Blocks/Blocks.php:172
+#: src/Blocks/Blocks.php:173
 #: src-js/blocks/slider/edit.js:175
 msgid "Visible slides on smartphones"
 msgstr ""
 
-#: src/Blocks/Blocks.php:173
+#: src/Blocks/Blocks.php:174
 #: src-js/blocks/slider/edit.js:188
 msgid "Space between slides"
 msgstr ""
 
-#: src/Blocks/Blocks.php:174
+#: src/Blocks/Blocks.php:175
 #: src-js/blocks/slider/edit.js:217
 msgid "Image aspect ratio"
 msgstr ""
 
-#: src/Blocks/Blocks.php:175
+#: src/Blocks/Blocks.php:176
 #: src-js/blocks/slider/edit.js:248
 msgid "Height"
 msgstr ""
 
-#: src/Blocks/Blocks.php:176
+#: src/Blocks/Blocks.php:177
 #: src-js/blocks/slider/edit.js:278
 msgid "Play automatically"
 msgstr ""
 
-#: src/Blocks/Blocks.php:177
+#: src/Blocks/Blocks.php:178
 msgid "Milliseconds per slide"
 msgstr ""
 
-#: src/Blocks/Blocks.php:178
+#: src/Blocks/Blocks.php:179
 #: src-js/blocks/slider/edit.js:333
 msgid "Duration of the transition (ms)"
 msgstr ""
 
-#: src/Blocks/Blocks.php:179
+#: src/Blocks/Blocks.php:180
 #: src-js/blocks/slider/edit.js:312
 msgid "Transition"
 msgstr ""
 
-#: src/Blocks/Blocks.php:180
+#: src/Blocks/Blocks.php:181
 #: src-js/blocks/slider/edit.js:346
 msgid "Start again after the last slide"
 msgstr ""
 
-#: src/Blocks/Blocks.php:181
+#: src/Blocks/Blocks.php:182
 #: src-js/blocks/slider/edit.js:356
 msgid "Previous and next buttons"
 msgstr ""
 
-#: src/Blocks/Blocks.php:182
+#: src/Blocks/Blocks.php:183
 #: src-js/blocks/slider/edit.js:366
 msgid "Position dots"
 msgstr ""
 
-#: src/Blocks/Blocks.php:291
+#: src/Blocks/Blocks.php:292
 msgid "carousel"
 msgstr ""
 
-#: src/Blocks/Blocks.php:292
+#: src/Blocks/Blocks.php:293
 msgid "Slideshow"
 msgstr ""
 
-#: src/Blocks/Blocks.php:330
+#: src/Blocks/Blocks.php:331
 #: src-js/blocks/slider/slides-panel.js:67
 msgid "Slides"
 msgstr ""
 
-#: src/Blocks/Blocks.php:338
+#: src/Blocks/Blocks.php:339
 msgid "slide"
 msgstr ""
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:340
+#: src/Blocks/Blocks.php:341
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:363
+#: src/Blocks/Blocks.php:364
 msgid "Pause"
 msgstr ""
 
-#: src/Blocks/Blocks.php:364
+#: src/Blocks/Blocks.php:365
 msgid "Play"
 msgstr ""
 
-#: src/Blocks/Blocks.php:368
+#: src/Blocks/Blocks.php:369
 msgid "Previous slide"
 msgstr ""
 
-#: src/Blocks/Blocks.php:371
+#: src/Blocks/Blocks.php:372
 msgid "Choose a slide"
 msgstr ""
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:374
+#: src/Blocks/Blocks.php:375
 #, php-format
 msgid "Show slide %d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:379
+#: src/Blocks/Blocks.php:380
 msgid "Next slide"
 msgstr ""
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:383
+#: src/Blocks/Blocks.php:384
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:394
+#: src/Blocks/Blocks.php:395
 #: src-js/blocks/before-after/index.js:60
 msgid "Before"
 msgstr ""
 
-#: src/Blocks/Blocks.php:394
+#: src/Blocks/Blocks.php:395
 #: src-js/blocks/before-after/index.js:61
 msgid "After"
 msgstr ""
 
-#: src/Blocks/Blocks.php:416
+#: src/Blocks/Blocks.php:417
 msgid "Comparison: move to show more of the first or the second image"
 msgstr ""
 
 #. translators: %s: Anteil des ersten Bildes in Prozent.
-#: src/Blocks/Blocks.php:418
+#: src/Blocks/Blocks.php:419
 #, php-format
 msgid "%s % of the first image"
 msgstr ""
 
-#: src/Blocks/Blocks.php:460
+#. translators: %s: Datum der letzten Änderung.
+#: src/Blocks/Blocks.php:488
+#, php-format
+msgid "updated %s"
+msgstr ""
+
+#. translators: 1: Name der Datei, 2: Format und Größe.
+#: src/Blocks/Blocks.php:514
+#, php-format
+msgid "Download: %1$s (%2$s)"
+msgstr ""
+
+#. translators: %s: Name der Datei.
+#: src/Blocks/Blocks.php:516
+#, php-format
+msgid "Download: %s"
+msgstr ""
+
+#: src/Blocks/Blocks.php:518
+msgid "Download"
+msgstr ""
+
+#: src/Blocks/Blocks.php:559
 msgid "Filter images"
 msgstr ""
 
-#: src/Blocks/Blocks.php:461
+#: src/Blocks/Blocks.php:560
 msgid "All"
 msgstr ""
 
 #. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:467
+#: src/Blocks/Blocks.php:566
 #, php-format
 msgid "%d images shown"
 msgstr ""
@@ -478,6 +500,7 @@ msgid "Contact and enquiry forms with spam protection that does not use external
 msgstr ""
 
 #: src/Modules/ModuleRegistry.php:74
+#: src-js/blocks/downloads/index.js:82
 msgid "Downloads"
 msgstr ""
 
@@ -555,6 +578,64 @@ msgstr ""
 
 #: src-js/blocks/counter/edit.js:96
 msgid "What is counted, e.g. members"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:41
+msgid "Show document title"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:42
+msgid "Show file format"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:43
+msgid "Show file size"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:44
+msgid "Show date of last update"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:47
+msgid "Show description from the media library"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:52
+msgid "Show “Download” button"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:56
+msgid "Details"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:67
+msgid "Format, size, date and description are taken from the media library and always stay up to date."
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:83
+msgid "Choose files from the media library or upload new ones, for example the statutes or a membership form as PDF."
+msgstr ""
+
+#. translators: %d: Nummer der Datei.
+#: src-js/blocks/downloads/index.js:114
+#, js-format
+msgid "Name of file %d"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:133
+msgid "Move up"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:141
+msgid "Move down"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:153
+msgid "Remove"
+msgstr ""
+
+#: src-js/blocks/downloads/index.js:173
+msgid "Add files"
 msgstr ""
 
 #: src-js/blocks/gallery-filter/index.js:25
@@ -827,6 +908,46 @@ msgstr ""
 #: src-js/blocks/counter/block.json
 msgctxt "block keyword"
 msgid "counter"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block title"
+msgid "Downloads"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block description"
+msgid "Files from the media library for download. Format, size, date and description are added automatically; each detail can be switched off."
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "download"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "file"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "PDF"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "documents"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "statutes"
+msgstr ""
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "form"
 msgstr ""
 
 #: src-js/blocks/gallery-filter/block.json

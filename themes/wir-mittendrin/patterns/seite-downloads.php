@@ -17,4 +17,8 @@ defined( 'ABSPATH' ) || exit;
 ?>
 <!-- wp:pattern {"slug":"wir-mittendrin/text-einleitung"} /-->
 
-<!-- wp:pattern {"slug":"wir-mittendrin/box-download"} /-->
+<!-- wp:pattern {"slug":"wir-mittendrin/abschnitt-downloads-satzung"} /-->
+
+<!-- wp:pattern {"slug":"wir-mittendrin/abschnitt-downloads-antraege"} /-->
+
+<!-- wp:pattern {"slug":"wir-mittendrin/abschnitt-downloads-jahresberichte"} /-->

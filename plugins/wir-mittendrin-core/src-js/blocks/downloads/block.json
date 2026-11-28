@@ -1,0 +1,40 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/downloads",
+	"version": "0.6.0",
+	"title": "Downloads",
+	"category": "wir-mittendrin",
+	"icon": "download",
+	"description": "Files from the media library for download. Format, size, date and description are added automatically; each detail can be switched off.",
+	"keywords": [ "download", "file", "PDF", "documents", "statutes", "form" ],
+	"textdomain": "wir-mittendrin-core",
+	"attributes": {
+		"files": {
+			"type": "array",
+			"default": [],
+			"items": {
+				"type": "object",
+				"properties": {
+					"id": { "type": "integer" },
+					"url": { "type": "string" },
+					"title": { "type": "string" }
+				}
+			}
+		},
+		"showTitle": { "type": "boolean", "default": true },
+		"showFormat": { "type": "boolean", "default": true },
+		"showSize": { "type": "boolean", "default": true },
+		"showDate": { "type": "boolean", "default": false },
+		"showDescription": { "type": "boolean", "default": true },
+		"showButton": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

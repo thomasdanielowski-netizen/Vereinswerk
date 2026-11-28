@@ -39,6 +39,7 @@ import {
 	AccessibilityScreen,
 	MobileScreen,
 	MotionScreen,
+	PostsScreen,
 	TypeLayoutScreen,
 } from './screens/fine-tuning';
 
@@ -54,6 +55,7 @@ const SCREENS = {
 	'/gestalten/boxen': Boxes,
 	'/gestalten/schrift-layout': TypeLayoutScreen,
 	'/gestalten/bewegung': MotionScreen,
+	'/gestalten/beitraege': PostsScreen,
 	'/gestalten/mobil': MobileScreen,
 	'/gestalten/barrierefreiheit': AccessibilityScreen,
 	'/gestalten/startseite': HomePage,

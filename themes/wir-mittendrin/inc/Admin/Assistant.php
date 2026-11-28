@@ -761,9 +761,10 @@ final class Assistant {
 	/**
 	 * Seite als Entwurf anlegen.
 	 *
-	 * @param string $title   Titel.
-	 * @param string $content Inhalt.
-	 * @param string $slug    Wunsch-Slug.
+	 * @param string $title    Titel.
+	 * @param string $content  Inhalt.
+	 * @param string $slug     Wunsch-Slug.
+	 * @param string $template Seiten-Template ('' = Standard).
 	 * @return int|WP_Error
 	 */
 	public static function create_page( string $title, string $content, string $slug = '', string $template = '' ) {

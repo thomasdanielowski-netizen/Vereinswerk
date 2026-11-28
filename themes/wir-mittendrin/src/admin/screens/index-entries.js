@@ -48,6 +48,10 @@ export const NAV = () => [
 				label: __( 'Fonts and layout', 'wir-mittendrin' ),
 			},
 			{
+				path: '/gestalten/beitraege',
+				label: __( 'Posts', 'wir-mittendrin' ),
+			},
+			{
 				path: '/gestalten/bewegung',
 				label: __( 'Motion and sliders', 'wir-mittendrin' ),
 			},
@@ -226,6 +230,19 @@ export const SCREEN_INDEX = () => [
 		],
 	},
 	{
+		id: 'screen-posts',
+		task: 'design',
+		route: '/gestalten/beitraege',
+		label: __( 'Posts', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'blog, news, cards, list, magazine, author, related posts',
+				'wir-mittendrin'
+			),
+		],
+	},
+	{
 		id: 'screen-type-layout',
 		task: 'design',
 		route: '/gestalten/schrift-layout',
@@ -333,6 +350,11 @@ const SETTING_ROUTES = {
 		breadcrumbs: '/gestalten/kopfbereich',
 		footer_order: '/gestalten/fussbereich',
 		links_underlined: '/gestalten/barrierefreiheit',
+		blog_layout: '/gestalten/beitraege',
+		blog_filter: '/gestalten/beitraege',
+		blog_author: '/gestalten/beitraege',
+		blog_related: '/gestalten/beitraege',
+		blog_latest: '/gestalten/beitraege',
 		'*': '/gestalten/schrift-layout',
 	},
 	effects: { '*': '/gestalten/bewegung' },

@@ -128,7 +128,8 @@ write('download', 'Download boxes', 'Downloadboxen', 'Three boxes for documents 
               grid([card([icon('download'), h(t(ti, tid)), p(t(m, md), 'wm-box__meta', 'small'), buttons(button(t('Download', 'Herunterladen'), 'outline'))], 'karte-rahmen')
                     for ti, tid, m, md in [('Statutes', 'Satzung', 'PDF · 240 KB', 'PDF · 240 KB'),
                                            ('Membership form', 'Mitgliedsantrag', 'PDF · 120 KB', 'PDF · 120 KB'),
-                                           ('Annual report', 'Jahresbericht', 'PDF · 1.2 MB', 'PDF · 1,2 MB')]])))
+                                           ('Annual report', 'Jahresbericht', 'PDF · 1.2 MB', 'PDF · 1,2 MB')]])),
+      category='wir-mittendrin-boxen, wir-mittendrin-faq-downloads')
 
 # 15 Zitatbox
 write('zitat', 'Quote boxes', 'Zitatboxen', 'Three boxes with short quotes from members or guests.', 'Drei Boxen mit kurzen Zitaten von Mitgliedern oder Gästen.',

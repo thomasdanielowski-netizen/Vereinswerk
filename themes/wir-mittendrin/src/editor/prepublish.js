@@ -42,6 +42,11 @@ export function issueText( issue ) {
 				'A text placeholder from a template has not been completed yet (text in square brackets). Replace it with your own information or delete the paragraph.',
 				'wir-mittendrin'
 			);
+		case 'placeholder-download':
+			return __(
+				'A download list still contains sample entries without a file. Choose your own files from the media library or remove the entries.',
+				'wir-mittendrin'
+			);
 		case 'heading-empty':
 			return __( 'A heading is empty.', 'wir-mittendrin' );
 		case 'heading-h1':

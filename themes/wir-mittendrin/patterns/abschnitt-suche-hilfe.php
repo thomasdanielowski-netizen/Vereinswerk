@@ -4,8 +4,9 @@
  * Slug: wir-mittendrin/abschnitt-suche-hilfe
  * Categories: wir-mittendrin-elemente
  * Keywords: search, help, not found
- * Description: Search field with links to the most important pages.
+ * Description: Search field and a link to the home page.
  * Viewport Width: 1280
+ * Template Types: 404, search
  *
  * Abschnitt der Vorlagenbibliothek (Phase 5b). Erzeugt mit tools/patterns (Phase 5b).
  *
@@ -21,5 +22,9 @@ defined( 'ABSPATH' ) || exit;
 <p><?php echo esc_html__( 'Or continue here:', 'wir-mittendrin' ); ?></p>
 <!-- /wp:paragraph -->
 
-<!-- wp:page-list {"className":"wm-page-links"} /--></div>
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html__( 'To the home page', 'wir-mittendrin' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons --></div>
 <!-- /wp:group -->

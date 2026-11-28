@@ -685,6 +685,11 @@
 			"name": "page-schmal",
 			"title": "Narrow page",
 			"postTypes": [ "page" ]
+		},
+		{
+			"name": "single-ohne-titelbild",
+			"title": "Post without header image",
+			"postTypes": [ "post" ]
 		}
 	],
 	"templateParts": [

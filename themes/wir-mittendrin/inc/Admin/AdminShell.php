@@ -216,6 +216,7 @@ final class AdminShell {
 			) : null,
 			'pluginActive'    => defined( 'WIR_MITTENDRIN_CORE_VERSION' ),
 			'draftPreviewUrl' => $can['design'] ? DesignManager::preview_url( $active, true ) : '',
+			'postsUrl'        => (string) ( get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : ( 'posts' === get_option( 'show_on_front' ) ? home_url( '/' ) : '' ) ),
 			'user'            => array(
 				'id'          => (int) $user->ID,
 				'displayName' => (string) $user->display_name,

@@ -190,6 +190,15 @@ export function DesignHub() {
 						route: '/gestalten/schrift-layout',
 					},
 					{
+						id: 'posts',
+						title: __( 'Posts', 'wir-mittendrin' ),
+						text: __(
+							'Cards, list or magazine; related posts',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/beitraege',
+					},
+					{
 						id: 'motion',
 						title: __( 'Motion and sliders', 'wir-mittendrin' ),
 						text: __(

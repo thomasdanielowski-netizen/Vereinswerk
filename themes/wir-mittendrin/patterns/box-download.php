@@ -2,7 +2,7 @@
 /**
  * Title: Download boxes
  * Slug: wir-mittendrin/box-download
- * Categories: wir-mittendrin-boxen
+ * Categories: wir-mittendrin-boxen, wir-mittendrin-faq-downloads
  * Keywords: download, documents, PDF, statutes, application
  * Description: Three boxes for documents with icon, title, file details and download button.
  * Viewport Width: 1280

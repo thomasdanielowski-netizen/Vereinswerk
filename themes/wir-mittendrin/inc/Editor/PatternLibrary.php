@@ -58,6 +58,7 @@ final class PatternLibrary {
 			'wir-mittendrin-hinweise'      => __( 'Quotes and notices', 'wir-mittendrin' ),
 			'wir-mittendrin-aufrufe'       => __( 'Calls to action', 'wir-mittendrin' ),
 			'wir-mittendrin-informationen' => __( 'Information', 'wir-mittendrin' ),
+			'wir-mittendrin-faq-downloads' => __( 'FAQ and downloads', 'wir-mittendrin' ),
 			'wir-mittendrin-medien'        => __( 'Media', 'wir-mittendrin' ),
 			'wir-mittendrin-beitraege'     => __( 'Posts', 'wir-mittendrin' ),
 			'wir-mittendrin-elemente'      => __( 'Small elements', 'wir-mittendrin' ),
@@ -195,7 +196,13 @@ final class PatternLibrary {
 	public static function meta(): array {
 		$file = __DIR__ . '/pattern-meta.php';
 		$meta = is_readable( $file ) ? include $file : array();
-		return is_array( $meta ) ? $meta : array();
+		$meta = is_array( $meta ) ? $meta : array();
+		$file = __DIR__ . '/pattern-templates.php';
+		$tpls = is_readable( $file ) ? include $file : array();
+		foreach ( is_array( $tpls ) ? $tpls : array() as $name => $template ) {
+			$meta[ $name ]['template'] = (string) $template;
+		}
+		return $meta;
 	}
 
 	/**

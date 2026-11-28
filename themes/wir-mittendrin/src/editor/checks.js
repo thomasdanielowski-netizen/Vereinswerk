@@ -110,6 +110,26 @@ export function placeholderTexts( blocks ) {
 }
 
 /**
+ * Beispieleinträge im Block „Downloads“ aus Vorlagen (ohne Datei aus der Mediathek).
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function placeholderDownloads( blocks ) {
+	return flatten( blocks )
+		.filter(
+			( b ) =>
+				b.name === 'wir-mittendrin/downloads' &&
+				( b.attributes?.files ?? [] ).some(
+					( f ) => ! f?.id || ! f?.url || f.url === '#'
+				)
+		)
+		.map( ( b ) => ( {
+			type: 'placeholder-download',
+			clientId: b.clientId,
+		} ) );
+}
+
+/**
  * Überschriftenhierarchie (A29.25): übersprungene Ebenen, weitere Hauptüberschriften,
  * leere Überschriften.
  *
@@ -325,6 +345,7 @@ export function runChecks( blocks, options = {} ) {
 		...missingAlt( blocks ),
 		...placeholderImages( blocks ),
 		...placeholderTexts( blocks ),
+		...placeholderDownloads( blocks ),
 		...headingIssues( blocks, options.titleIsH1 ?? true ),
 		...linkIssues( blocks ),
 		...contrastIssues( blocks, options.palette ?? {} ),

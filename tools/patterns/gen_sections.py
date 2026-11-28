@@ -260,7 +260,7 @@ FAQ = [('Who can become a member?', 'Wer kann Mitglied werden?', 'Everyone who s
 write('faq', 'Frequently asked questions', 'Häufige Fragen', 'Questions and answers that open with a click (accordion).', 'Fragen und Antworten, die sich per Klick öffnen (Akkordeon).',
       ['FAQ', 'questions', 'answers', 'accordion'], ['FAQ', 'Fragen', 'Antworten', 'Akkordeon'],
       'Answer frequent questions about membership, donations or events.', 'Häufige Fragen zu Mitgliedschaft, Spenden oder Veranstaltungen beantworten.',
-      plain_section(('Frequently asked questions', 'Häufige Fragen'), [h(t('Frequently asked questions', 'Häufige Fragen'), 2), accordion([(t(a, b), t(c, d)) for a, b, c, d in FAQ])]), **sec('informationen'))
+      plain_section(('Frequently asked questions', 'Häufige Fragen'), [h(t('Frequently asked questions', 'Häufige Fragen'), 2), accordion([(t(a, b), t(c, d)) for a, b, c, d in FAQ])]), **{**sec('informationen'), 'category': 'wir-mittendrin-informationen, wir-mittendrin-faq-downloads'})
 
 # Registerkarten (A10.33) mit core/tabs
 write('registerkarten', 'Tabs', 'Registerkarten', 'Three tabs with different content, for example per target group.', 'Drei Registerkarten mit unterschiedlichem Inhalt, zum Beispiel je Zielgruppe.',
@@ -269,7 +269,7 @@ write('registerkarten', 'Tabs', 'Registerkarten', 'Three tabs with different con
       plain_section(('Tabs', 'Registerkarten'), [h(t('Offers for everyone', 'Angebote für alle'), 2), tabs([
           ('For children', 'Für Kinder', [p(t('Homework help on Mondays and the holiday programme in summer.', 'Hausaufgabenhilfe montags und das Ferienprogramm im Sommer.'))]),
           ('For families', 'Für Familien', [p(t('Family breakfast every first Sunday of the month.', 'Familienfrühstück an jedem ersten Sonntag im Monat.'))]),
-          ('For seniors', 'Für Seniorinnen und Senioren', [p(t('Coffee afternoon and help with smartphones every Thursday.', 'Kaffeenachmittag und Smartphone-Hilfe jeden Donnerstag.'))])])]), **sec('informationen'))
+          ('For seniors', 'Für Seniorinnen und Senioren', [p(t('Coffee afternoon and help with smartphones every Thursday.', 'Kaffeenachmittag und Smartphone-Hilfe jeden Donnerstag.'))])])]), **{**sec('informationen'), 'category': 'wir-mittendrin-informationen, wir-mittendrin-faq-downloads'})
 
 # Kontaktinformationen (A10.35) aus den Vereinsdaten
 write('kontakt', 'Contact information', 'Kontaktinformationen', 'Address, e-mail and phone from the club data, next to opening hours.', 'Adresse, E-Mail und Telefon aus den Vereinsdaten neben den Öffnungszeiten.',

@@ -15,6 +15,7 @@ use WirMittendrin\Theme\Admin\EditingLock;
 use WirMittendrin\Theme\Admin\MediaFilter;
 use WirMittendrin\Theme\Admin\QuickStart;
 use WirMittendrin\Theme\Design\BlockStyles;
+use WirMittendrin\Theme\Design\Blog;
 use WirMittendrin\Theme\Design\DesignManager;
 use WirMittendrin\Theme\Design\DesignRestController;
 use WirMittendrin\Theme\Design\Effects;
@@ -40,6 +41,7 @@ final class Theme {
 		DesignManager::register();
 		BlockStyles::register();
 		Layout::register();
+		Blog::register();
 		Effects::register();
 		Media::register();
 		( new DesignRestController() )->register();

@@ -329,12 +329,123 @@ header.wp-block-template-part .vw-site-header {
 	border-radius: 0;
 }
 
+/* Kurze Inhalte füllen die Karte (Kartenstil ist eine Flex-Spalte). */
+.vw-post-card > .vw-post-card__body {
+	width: 100%;
+}
+
 .vw-post-card .wp-block-post-title a {
 	text-decoration: none;
 }
 
 .vw-post-card .wp-block-post-title a:hover {
 	text-decoration: underline;
+}
+
+/*
+ * Darstellung der Beitragsübersicht (A19.15–17, „Gestalten › Beiträge“).
+ * Gilt nur für die Übersicht der Archiv-Templates (.vw-overview), nicht
+ * für die Abschnitte unter einem Beitrag.
+ */
+.vw-blog-liste .vw-overview {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.vw-blog-liste .vw-overview .vw-post-card > *,
+.vw-blog-magazin .vw-overview > li:first-child .vw-post-card > * {
+	margin-inline: 0;
+	max-width: none;
+}
+
+@media (min-width: 600px) {
+
+	.vw-blog-liste .vw-overview .wp-block-post > .wp-block-group.vw-post-card {
+		align-items: center;
+		display: grid;
+		gap: var(--wp--preset--spacing--40);
+		grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+		padding-block-end: 0 !important;
+	}
+
+	.vw-blog-liste .vw-overview .vw-post-card > * {
+		margin-block: 0;
+	}
+
+	.vw-blog-liste .vw-overview .vw-post-card__body {
+		padding-block: var(--wp--preset--spacing--40);
+	}
+
+	.vw-blog-liste .vw-overview .vw-post-card__image,
+	.vw-blog-liste .vw-overview .vw-post-card__image img {
+		height: 100%;
+	}
+}
+
+.vw-blog-magazin .vw-overview > li:first-child {
+	grid-column: 1 / -1;
+}
+
+@media (min-width: 782px) {
+
+	.vw-blog-magazin .vw-overview > li:first-child > .wp-block-group.vw-post-card {
+		align-items: center;
+		display: grid;
+		gap: var(--wp--preset--spacing--50);
+		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+		padding-block-end: 0 !important;
+	}
+
+	.vw-blog-magazin .vw-overview > li:first-child .vw-post-card > * {
+		margin-block: 0;
+	}
+
+	.vw-blog-magazin .vw-overview > li:first-child .wp-block-post-title {
+		font-size: var(--wp--custom--heading--level-2);
+	}
+}
+
+/* Hervorgehobene Beiträge (A19.09): Hinweis in Text, nicht nur Farbe. */
+.vw-sticky-badge {
+	background: var(--wp--preset--color--button-bg);
+	border-radius: var(--wp--custom--radius--pill);
+	color: var(--wp--preset--color--button-text);
+	display: inline-block;
+	font-size: var(--wp--preset--font-size--small);
+	font-weight: 700;
+	margin: 0;
+	padding: 0.15em 0.75em;
+}
+
+/* Kategorien-Filter über der Übersicht (A19.14). */
+.vw-blog-filter {
+	align-items: center;
+	gap: var(--wp--preset--spacing--20);
+	margin-block-end: var(--wp--preset--spacing--40);
+}
+
+/* Beitrag: Angaben, Navigation, Abschnitte darunter. */
+.vw-post-meta > * {
+	margin: 0;
+}
+
+.vw-post-meta .vw-post-author::before {
+	content: "·";
+	margin-inline-end: 0.5em;
+}
+
+.vw-post-footer {
+	margin-block-start: var(--wp--preset--spacing--60);
+}
+
+.vw-post-nav {
+	border-block-start: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+	gap: var(--wp--preset--spacing--40);
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.vw-related-posts,
+.vw-latest-posts {
+	margin-block-start: var(--wp--preset--spacing--70);
 }
 
 .vw-stat-number {

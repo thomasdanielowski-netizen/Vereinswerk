@@ -58,6 +58,7 @@ final class Blocks {
 		add_filter( 'render_block_wir-mittendrin/slide', array( self::class, 'render_slide' ), 10, 2 );
 		add_filter( 'render_block_wir-mittendrin/before-after', array( self::class, 'render_before_after' ) );
 		add_filter( 'render_block_wir-mittendrin/gallery-filter', array( self::class, 'render_gallery_filter' ) );
+		add_filter( 'render_block_wir-mittendrin/downloads', array( self::class, 'render_downloads' ), 10, 2 );
 		add_action( 'wir_mittendrin_kernel_loaded', array( self::class, 'register_settings' ) );
 	}
 
@@ -419,6 +420,104 @@ final class Blocks {
 		);
 		$pos = strrpos( $html, '</div>' );
 		return false === $pos ? $html : substr_replace( $html, $range, $pos, 0 );
+	}
+
+	/**
+	 * Downloads (A26.05–16): aus der gespeicherten Linkliste wird je Datei ein Eintrag mit Name,
+	 * Format, Größe, Aktualisierungsdatum und Beschreibung aus der Mediathek (je Angabe
+	 * abschaltbar) und einer Schaltfläche mit eindeutigem zugänglichem Namen.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function render_downloads( string $content, array $block ): string {
+		$attrs = (array) ( $block['attrs'] ?? array() );
+		$files = array_values( array_filter( (array) ( $attrs['files'] ?? array() ), 'is_array' ) );
+		if ( array() === $files ) {
+			return '';
+		}
+		$show = static fn( string $key, bool $fallback ): bool => (bool) ( $attrs[ $key ] ?? $fallback );
+
+		// Äußeres Element mit den Block-Klassen (Ausrichtung, Farben) übernehmen.
+		$end = strpos( $content, '>' );
+		if ( false === $end ) {
+			return $content;
+		}
+		$open = substr( $content, 0, $end + 1 );
+		$out  = '';
+		foreach ( $files as $file ) {
+			$out .= self::download_item( $file, $show );
+		}
+		return $open . '<ul class="wp-block-wir-mittendrin-downloads__list">' . $out . '</ul></div>';
+	}
+
+	/**
+	 * Ein Eintrag der Downloads.
+	 *
+	 * @param array<string,mixed>         $file Datei (id, url, title).
+	 * @param callable(string,bool): bool $show Schalter einer Angabe (eingeschaltet oder nicht).
+	 */
+	private static function download_item( array $file, callable $show ): string {
+		$id    = (int) ( $file['id'] ?? 0 );
+		$post  = $id ? get_post( $id ) : null;
+		$valid = $post instanceof \WP_Post && 'attachment' === $post->post_type;
+		$url   = $valid ? (string) wp_get_attachment_url( $id ) : (string) ( $file['url'] ?? '' );
+		$title = trim( (string) ( $file['title'] ?? '' ) );
+		if ( '' === $title && $valid ) {
+			$title = get_the_title( $post );
+		}
+		if ( '' === $url ) {
+			return '';
+		}
+		$meta = array();
+		if ( $valid && $show( 'showFormat', true ) ) {
+			$ext = strtoupper( (string) pathinfo( (string) get_attached_file( $id ), PATHINFO_EXTENSION ) );
+			if ( '' !== $ext ) {
+				$meta[] = $ext;
+			}
+		}
+		if ( $valid && $show( 'showSize', true ) ) {
+			$path = (string) get_attached_file( $id );
+			$size = '' !== $path && is_readable( $path ) ? (int) filesize( $path ) : (int) ( wp_get_attachment_metadata( $id )['filesize'] ?? 0 );
+			if ( $size > 0 ) {
+				$meta[] = size_format( $size, $size >= MB_IN_BYTES ? 1 : 0 );
+			}
+		}
+		if ( $valid && $show( 'showDate', false ) ) {
+			/* translators: %s: Datum der letzten Änderung. */
+			$meta[] = sprintf( __( 'updated %s', 'wir-mittendrin-core' ), get_the_modified_date( '', $post ) );
+		}
+		$description = '';
+		if ( $valid && $show( 'showDescription', true ) ) {
+			$description = trim( wp_strip_all_tags( '' !== trim( $post->post_content ) ? $post->post_content : $post->post_excerpt ) );
+		}
+		$details = implode( ' · ', $meta );
+		$html    = '<li class="wp-block-wir-mittendrin-downloads__item"><span class="wp-block-wir-mittendrin-downloads__text">';
+		// Ohne Schaltfläche ist der Titel der Link; ohne Titel bleibt er im Namen der Schaltfläche.
+		if ( $show( 'showButton', true ) ) {
+			if ( $show( 'showTitle', true ) ) {
+				$html .= '<span class="wp-block-wir-mittendrin-downloads__title">' . esc_html( $title ) . '</span>';
+			}
+		} else {
+			$html .= '<a class="wp-block-wir-mittendrin-downloads__title" href="' . esc_url( $url ) . '">' . esc_html( $title ) . '</a>';
+		}
+		if ( '' !== $details ) {
+			$html .= '<span class="wp-block-wir-mittendrin-downloads__meta">' . esc_html( $details ) . '</span>';
+		}
+		if ( '' !== $description ) {
+			$html .= '<span class="wp-block-wir-mittendrin-downloads__description">' . esc_html( $description ) . '</span>';
+		}
+		$html .= '</span>';
+		if ( $show( 'showButton', true ) ) {
+			$label = '' !== $details
+				/* translators: 1: Name der Datei, 2: Format und Größe. */
+				? sprintf( __( 'Download: %1$s (%2$s)', 'wir-mittendrin-core' ), $title, $details )
+				/* translators: %s: Name der Datei. */
+				: sprintf( __( 'Download: %s', 'wir-mittendrin-core' ), $title );
+			$html .= '<a class="wp-block-wir-mittendrin-downloads__button wp-element-button" href="' . esc_url( $url ) . '" download aria-label="' . esc_attr( $label ) . '">'
+				. esc_html__( 'Download', 'wir-mittendrin-core' ) . '</a>';
+		}
+		return $html . '</li>';
 	}
 
 	/**

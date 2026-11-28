@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T18:39:43+00:00\n"
+"POT-Creation-Date: 2026-11-28T18:53:59+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -20,8 +20,8 @@ msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:143
-#: src/admin/app.js:148
+#: src/admin/app.js:145
+#: src/admin/app.js:150
 msgid "Publish"
 msgstr ""
 
@@ -30,7 +30,7 @@ msgid "Save draft"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:273
+#: src/admin/app.js:275
 #: src/admin/screens/colors-fonts.js:529
 #: src/admin/screens/designs.js:286
 msgid "Preview"
@@ -111,7 +111,7 @@ msgid "Visible on:"
 msgstr ""
 
 #: packages/admin-ui/src/components/small.js:97
-#: src/editor/prepublish.js:148
+#: src/editor/prepublish.js:153
 msgid "Show"
 msgstr ""
 
@@ -195,8 +195,8 @@ msgstr[1] ""
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/app.js:91
-#: src/admin/app.js:297
+#: src/admin/app.js:93
+#: src/admin/app.js:299
 msgid "Wir-mittendrin"
 msgstr ""
 
@@ -257,9 +257,10 @@ msgstr ""
 
 #: inc/Admin/AdminShell.php:63
 #: src/admin/screens/cockpit.js:217
+#: src/admin/screens/fine-tuning.js:447
 #: src/admin/screens/index-entries.js:11
-#: src/admin/screens/index-entries.js:134
-#: src/admin/screens/index-entries.js:144
+#: src/admin/screens/index-entries.js:138
+#: src/admin/screens/index-entries.js:148
 msgid "Overview"
 msgstr ""
 
@@ -279,21 +280,23 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:276
 #: src/admin/screens/fine-tuning.js:325
 #: src/admin/screens/fine-tuning.js:364
+#: src/admin/screens/fine-tuning.js:411
 #: src/admin/screens/footer-settings.js:156
 #: src/admin/screens/header-settings.js:189
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
-#: src/admin/screens/index-entries.js:108
-#: src/admin/screens/index-entries.js:121
-#: src/admin/screens/index-entries.js:157
-#: src/admin/screens/index-entries.js:170
-#: src/admin/screens/index-entries.js:197
-#: src/admin/screens/index-entries.js:210
-#: src/admin/screens/index-entries.js:220
-#: src/admin/screens/index-entries.js:233
-#: src/admin/screens/index-entries.js:246
-#: src/admin/screens/index-entries.js:259
-#: src/admin/screens/index-entries.js:269
+#: src/admin/screens/index-entries.js:112
+#: src/admin/screens/index-entries.js:125
+#: src/admin/screens/index-entries.js:161
+#: src/admin/screens/index-entries.js:174
+#: src/admin/screens/index-entries.js:201
+#: src/admin/screens/index-entries.js:214
+#: src/admin/screens/index-entries.js:224
+#: src/admin/screens/index-entries.js:237
+#: src/admin/screens/index-entries.js:250
+#: src/admin/screens/index-entries.js:263
+#: src/admin/screens/index-entries.js:276
+#: src/admin/screens/index-entries.js:286
 #: src/admin/screens/navigation.js:152
 #: src/admin/screens/page-layouts.js:22
 #: src/admin/screens/page-layouts.js:145
@@ -303,9 +306,9 @@ msgstr ""
 #: inc/Admin/AdminShell.php:75
 #: src/admin/screens/admin-settings.js:30
 #: src/admin/screens/cockpit.js:204
-#: src/admin/screens/hubs.js:264
-#: src/admin/screens/index-entries.js:74
-#: src/admin/screens/index-entries.js:282
+#: src/admin/screens/hubs.js:273
+#: src/admin/screens/index-entries.js:78
+#: src/admin/screens/index-entries.js:299
 #: src/admin/screens/modules.js:39
 #: src/admin/screens/organization.js:59
 #: src/admin/screens/tools.js:216
@@ -314,8 +317,8 @@ msgstr ""
 
 #: inc/Admin/AdminShell.php:79
 #: src/admin/screens/help.js:168
-#: src/admin/screens/index-entries.js:96
-#: src/admin/screens/index-entries.js:306
+#: src/admin/screens/index-entries.js:100
+#: src/admin/screens/index-entries.js:323
 msgid "Help"
 msgstr ""
 
@@ -728,6 +731,54 @@ msgstr ""
 msgid "Horizontal row"
 msgstr ""
 
+#: inc/Design/Blog.php:72
+msgid "Layout of the post overview"
+msgstr ""
+
+#: inc/Design/Blog.php:73
+msgid "Applies to the news page, categories, tags, the archive and the search results."
+msgstr ""
+
+#: inc/Design/Blog.php:80
+msgid "Show categories as a filter above the posts"
+msgstr ""
+
+#: inc/Design/Blog.php:80
+msgid "A row of links to the categories; works without JavaScript."
+msgstr ""
+
+#: inc/Design/Blog.php:81
+msgid "Show the author of a post"
+msgstr ""
+
+#: inc/Design/Blog.php:81
+msgid "The name appears next to the date. Many clubs leave it out."
+msgstr ""
+
+#: inc/Design/Blog.php:82
+msgid "Show related posts below a post"
+msgstr ""
+
+#: inc/Design/Blog.php:82
+msgid "Up to three posts from the same category."
+msgstr ""
+
+#: inc/Design/Blog.php:83
+msgid "Show the latest posts below a post"
+msgstr ""
+
+#: inc/Design/Blog.php:83
+msgid "The three most recent posts, without the current one."
+msgstr ""
+
+#: inc/Design/Blog.php:205
+msgid "More posts"
+msgstr ""
+
+#: inc/Design/Blog.php:225
+msgid "Highlighted"
+msgstr ""
+
 #: inc/Design/DesignManager.php:328
 #: inc/Design/DesignManager.php:390
 #: inc/Design/DesignManager.php:501
@@ -760,11 +811,11 @@ msgid "Forms and module settings"
 msgstr ""
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:167
+#: src/admin/app.js:169
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
 #: src/admin/screens/index-entries.js:28
-#: src/admin/screens/index-entries.js:169
+#: src/admin/screens/index-entries.js:173
 msgid "Colours and fonts"
 msgstr ""
 
@@ -1087,8 +1138,8 @@ msgstr ""
 
 #: inc/Design/Layout.php:652
 #: inc/Design/Layout.php:654
-#: patterns/abschnitt-suche-hilfe.php:18
-#: patterns/hidden-404.php:19
+#: patterns/abschnitt-suche-hilfe.php:19
+#: patterns/hidden-404.php:20
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr ""
@@ -1625,191 +1676,199 @@ msgid "On the error page and the search results: help visitors find their way."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:73
-msgid "Introduce your club as a whole."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:74
-msgid "Tell how your club came about."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:75
-msgid "Explain what your club wants to achieve."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:76
-msgid "A page with all news from the club."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:77
-msgid "For clubs that write regularly."
+msgid "Replace the sample entries with your own files from the media library."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:78
-msgid "Everything people need to know before joining."
+msgid "Introduce your club as a whole."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:79
-msgid "Ask for donations and show what they make possible."
+msgid "Tell how your club came about."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:80
-msgid "Thank the people and companies who support you."
+msgid "Explain what your club wants to achieve."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:81
-msgid "Show how people can reach you. A contact form follows with the forms module."
+msgid "A page with all news from the club."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:82
-msgid "Show photos of festivals, projects or the club rooms."
+msgid "For clubs that write regularly."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:83
-msgid "Answer the questions you are asked again and again."
+msgid "Everything people need to know before joining."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:84
-msgid "Offer forms and documents in one place."
+msgid "Ask for donations and show what they make possible."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:85
-msgid "Report transparently on your work."
+msgid "Thank the people and companies who support you."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:86
-msgid "The mandatory legal notice of your website."
+msgid "Show how people can reach you. A contact form follows with the forms module."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:87
-msgid "The privacy policy of your website."
+msgid "Show photos of festivals, projects or the club rooms."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:88
-msgid "Make your club understandable for everyone."
+msgid "Answer the questions you are asked again and again."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:89
-msgid "For a campaign, an event or an appeal. The page uses the template without page title."
+msgid "Offer forms and documents in one place."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:90
-msgid "When you have strong photos and stories."
+msgid "Report transparently on your work."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:91
-msgid "When your work consists of several projects."
+msgid "The mandatory legal notice of your website."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:92
-msgid "When donations are the most important goal of the website."
+msgid "The privacy policy of your website."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:93
-msgid "For counselling services and clubs that mainly inform."
-msgstr ""
-
-#: inc/Editor/pattern-meta.php:94
-msgid "For clubs with many meetings and events."
+msgid "Make your club understandable for everyone."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:95
-msgid "Greet visitors on the home page with a strong photo."
+msgid "For a campaign, an event or an appeal. The page uses the template without page title."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:96
-msgid "Introduce a page with a photo that tells a story."
-msgstr ""
-
-#: inc/Editor/pattern-meta.php:97
 #: inc/Editor/pattern-meta.php:98
-msgid "A calm start for pages such as “About us”."
+msgid "When you have strong photos and stories."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:99
-msgid "When there is no suitable photo yet, or for calm subpages."
+msgid "When your work consists of several projects."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:100
-msgid "Show opening hours, place and contact right at the start."
+msgid "When donations are the most important goal of the website."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:101
-msgid "For donation campaigns or a donation page."
+msgid "For counselling services and clubs that mainly inform."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:102
-msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
+msgid "For clubs with many meetings and events."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:103
-msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "Greet visitors on the home page with a strong photo."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:104
-msgid "Create a pause between two text sections with a strong photo."
+msgid "Introduce a page with a photo that tells a story."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:105
-msgid "For longer texts that read better in two columns on large screens."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:106
-msgid "Explain three steps or three topics side by side."
+msgid "A calm start for pages such as “About us”."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:107
-msgid "Let members, volunteers or partners tell what the club means to them."
+msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:108
-msgid "Tell the history of the club or the progress of a project."
+msgid "Show opening hours, place and contact right at the start."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:109
-msgid "Invite visitors to become members, for example at the end of “About us”."
+msgid "For donation campaigns or a donation page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:110
-msgid "Answer frequent questions about membership, donations or events."
+msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:111
-msgid "Show offers for different groups without making the page long."
+msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:112
-msgid "For the contact page or the end of any page. The data update automatically."
+msgid "Create a pause between two text sections with a strong photo."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:113
-msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
+msgid "For longer texts that read better in two columns on large screens."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:114
-msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "Explain three steps or three topics side by side."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:115
-msgid "Separate two topics on a long page."
+msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:116
-msgid "Lead to important pages at the end of a section."
+msgid "Tell the history of the club or the progress of a project."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:117
-msgid "Show current news on the home page."
+msgid "Invite visitors to become members, for example at the end of “About us”."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:118
+msgid "Answer frequent questions about membership, donations or events."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:119
-msgid "A clear home page for most clubs."
+msgid "Show offers for different groups without making the page long."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:120
-msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgid "For the contact page or the end of any page. The data update automatically."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:121
+msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:122
+msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:123
+msgid "Separate two topics on a long page."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:124
+msgid "Lead to important pages at the end of a section."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:125
+msgid "Show current news on the home page."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:127
+msgid "A clear home page for most clubs."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:128
+msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:129
 msgid "For clubs with a lot to tell and photos to show."
 msgstr ""
 
@@ -1847,23 +1906,31 @@ msgid "Information"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:61
-msgid "Media"
+msgid "FAQ and downloads"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:62
-#: src/admin/screens/hubs.js:81
-msgid "Posts"
+msgid "Media"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:63
-msgid "Small elements"
+#: src/admin/screens/fine-tuning.js:412
+#: src/admin/screens/hubs.js:81
+#: src/admin/screens/hubs.js:194
+#: src/admin/screens/index-entries.js:52
+#: src/admin/screens/index-entries.js:236
+msgid "Posts"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:64
-msgid "Home pages"
+msgid "Small elements"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:65
+msgid "Home pages"
+msgstr ""
+
+#: inc/Editor/PatternLibrary.php:66
 #: src/admin/screens/assistant.js:30
 #: src/admin/screens/hubs.js:71
 #: src/admin/screens/quick-start.js:539
@@ -1884,10 +1951,10 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:43
 #: inc/kernel/Organization/Organization.php:222
-#: src/admin/app.js:180
-#: src/admin/screens/hubs.js:275
-#: src/admin/screens/index-entries.js:79
-#: src/admin/screens/index-entries.js:281
+#: src/admin/app.js:182
+#: src/admin/screens/hubs.js:284
+#: src/admin/screens/index-entries.js:83
+#: src/admin/screens/index-entries.js:298
 #: src/admin/screens/organization.js:60
 #: src/admin/screens/tools.js:30
 msgid "Organisation details"
@@ -2188,6 +2255,7 @@ msgid "The three latest posts as cards with image, date, title and excerpt – u
 msgstr ""
 
 #: patterns/abschnitt-beitraege.php:17
+#: patterns/hidden-related-posts.php:35
 #: patterns/slider-beitraege.php:17
 msgid "Latest posts"
 msgstr ""
@@ -2241,6 +2309,178 @@ msgstr ""
 
 #: patterns/abschnitt-datenschutz.php:63
 msgid "[Responsible supervisory authority of your federal state]"
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php
+msgctxt "Pattern title"
+msgid "Membership forms"
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php
+msgctxt "Pattern description"
+msgid "Forms for membership, supporting membership and SEPA mandate."
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php:17
+#: patterns/abschnitt-downloads-antraege.php:19
+msgid "Membership forms"
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php:23
+msgid "Fill in the form, sign it and send it to us by post or e-mail."
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php:26
+#: patterns/abschnitt-downloads-antraege.php:27
+#: patterns/box-download.php:45
+msgid "Membership form"
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php:26
+#: patterns/abschnitt-downloads-antraege.php:27
+msgid "Supporting membership form"
+msgstr ""
+
+#: patterns/abschnitt-downloads-antraege.php:26
+#: patterns/abschnitt-downloads-antraege.php:27
+msgid "SEPA direct debit mandate"
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php
+msgctxt "Pattern title"
+msgid "Information brochures"
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php
+msgctxt "Pattern description"
+msgid "Flyers and brochures about the club and its offers."
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php:17
+#: patterns/abschnitt-downloads-broschueren.php:19
+msgid "Information brochures"
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php:23
+msgid "Our flyers to read, print and pass on."
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php:26
+#: patterns/abschnitt-downloads-broschueren.php:27
+msgid "Club flyer"
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php:26
+#: patterns/abschnitt-downloads-broschueren.php:27
+msgid "Offers for families"
+msgstr ""
+
+#: patterns/abschnitt-downloads-broschueren.php:26
+#: patterns/abschnitt-downloads-broschueren.php:27
+msgid "Information in Easy Language"
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php
+msgctxt "Pattern title"
+msgid "Annual reports"
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php
+msgctxt "Pattern description"
+msgid "The annual reports of recent years for download."
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php:17
+#: patterns/abschnitt-downloads-jahresberichte.php:19
+msgid "Annual reports"
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php:23
+msgid "Here we report on what we have achieved and how we used the money."
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php:26
+#: patterns/abschnitt-downloads-jahresberichte.php:27
+msgid "Annual report 2025"
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php:26
+#: patterns/abschnitt-downloads-jahresberichte.php:27
+msgid "Annual report 2024"
+msgstr ""
+
+#: patterns/abschnitt-downloads-jahresberichte.php:26
+#: patterns/abschnitt-downloads-jahresberichte.php:27
+msgid "Annual report 2023"
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php
+msgctxt "Pattern title"
+msgid "Press information"
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php
+msgctxt "Pattern description"
+msgid "Press releases, logo and photos for journalists."
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php:17
+#: patterns/abschnitt-downloads-presse.php:19
+msgid "Press information"
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php:23
+msgid "Press releases and material for reporting. For questions, please contact us directly."
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php:26
+#: patterns/abschnitt-downloads-presse.php:27
+msgid "Press release: Summer festival"
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php:26
+#: patterns/abschnitt-downloads-presse.php:27
+msgid "Logo package"
+msgstr ""
+
+#: patterns/abschnitt-downloads-presse.php:26
+#: patterns/abschnitt-downloads-presse.php:27
+msgid "Press photos"
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php
+msgctxt "Pattern title"
+msgid "Statutes"
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php
+msgctxt "Pattern description"
+msgid "The statutes and the rules of procedure for download."
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php:17
+#: patterns/abschnitt-downloads-satzung.php:19
+#: patterns/box-download.php:27
+msgid "Statutes"
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php:23
+msgid "Our statutes describe the purpose of the club and how decisions are made."
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php:26
+#: patterns/abschnitt-downloads-satzung.php:27
+msgid "Statutes (current version)"
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php:26
+#: patterns/abschnitt-downloads-satzung.php:27
+msgid "Rules of procedure"
+msgstr ""
+
+#: patterns/abschnitt-downloads-satzung.php:26
+#: patterns/abschnitt-downloads-satzung.php:27
+msgid "Contribution regulations"
 msgstr ""
 
 #: patterns/abschnitt-drei-spalten.php
@@ -2564,6 +2804,7 @@ msgid "Categories as filter"
 msgstr ""
 
 #: patterns/abschnitt-kategorien.php:19
+#: patterns/hidden-post-loop.php:17
 msgid "Topics:"
 msgstr ""
 
@@ -2789,15 +3030,20 @@ msgstr ""
 
 #: patterns/abschnitt-suche-hilfe.php
 msgctxt "Pattern description"
-msgid "Search field with links to the most important pages."
+msgid "Search field and a link to the home page."
 msgstr ""
 
-#: patterns/abschnitt-suche-hilfe.php:17
+#: patterns/abschnitt-suche-hilfe.php:18
 msgid "Search and help"
 msgstr ""
 
-#: patterns/abschnitt-suche-hilfe.php:21
+#: patterns/abschnitt-suche-hilfe.php:22
 msgid "Or continue here:"
+msgstr ""
+
+#: patterns/abschnitt-suche-hilfe.php:27
+#: patterns/hidden-404.php:24
+msgid "To the home page"
 msgstr ""
 
 #: patterns/abschnitt-trenner.php
@@ -3277,10 +3523,6 @@ msgstr ""
 msgid "Documents"
 msgstr ""
 
-#: patterns/box-download.php:27
-msgid "Statutes"
-msgstr ""
-
 #: patterns/box-download.php:31
 msgid "PDF · 240 KB"
 msgstr ""
@@ -3289,10 +3531,6 @@ msgstr ""
 #: patterns/box-download.php:54
 #: patterns/box-download.php:72
 msgid "Download"
-msgstr ""
-
-#: patterns/box-download.php:45
-msgid "Membership form"
 msgstr ""
 
 #: patterns/box-download.php:49
@@ -3862,7 +4100,7 @@ msgstr ""
 #: src/admin/screens/assistant.js:31
 #: src/admin/screens/hubs.js:167
 #: src/admin/screens/index-entries.js:40
-#: src/admin/screens/index-entries.js:209
+#: src/admin/screens/index-entries.js:213
 #: src/admin/screens/navigation.js:153
 msgid "Navigation"
 msgstr ""
@@ -4347,11 +4585,11 @@ msgctxt "Pattern title"
 msgid "404 content"
 msgstr ""
 
-#: patterns/hidden-404.php:12
+#: patterns/hidden-404.php:13
 msgid "Page not found"
 msgstr ""
 
-#: patterns/hidden-404.php:16
+#: patterns/hidden-404.php:17
 msgid "The page you are looking for does not exist (anymore). Try the search or go to the home page."
 msgstr ""
 
@@ -4367,6 +4605,20 @@ msgstr ""
 
 #: patterns/hidden-no-results.php:12
 msgid "Nothing found. Please try a different search term."
+msgstr ""
+
+#: patterns/hidden-post-loop.php
+msgctxt "Pattern title"
+msgid "Post overview"
+msgstr ""
+
+#: patterns/hidden-related-posts.php
+msgctxt "Pattern title"
+msgid "More posts"
+msgstr ""
+
+#: patterns/hidden-related-posts.php:17
+msgid "Related posts"
 msgstr ""
 
 #: patterns/hidden-search-form.php
@@ -5046,50 +5298,50 @@ msgstr ""
 msgid "Member of the club"
 msgstr ""
 
-#: src/admin/app.js:117
+#: src/admin/app.js:119
 #: src/admin/hooks/use-designs.js:214
 #: src/admin/hooks/use-section.js:149
 msgid "Published. The changes are now visible on your website."
 msgstr ""
 
-#: src/admin/app.js:147
+#: src/admin/app.js:149
 msgid "Publish all changes?"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:155
+#: src/admin/app.js:157
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/app.js:172
+#: src/admin/app.js:174
 #: src/admin/screens/tools.js:25
 msgid "Header, footer and boxes"
 msgstr ""
 
-#: src/admin/app.js:187
-#: src/admin/screens/hubs.js:286
-#: src/admin/screens/index-entries.js:83
+#: src/admin/app.js:189
+#: src/admin/screens/hubs.js:295
+#: src/admin/screens/index-entries.js:87
 #: src/admin/screens/modules.js:42
 #: src/admin/screens/tools.js:36
 msgid "Modules"
 msgstr ""
 
-#: src/admin/app.js:190
+#: src/admin/app.js:192
 #: src/admin/screens/admin-settings.js:31
-#: src/admin/screens/hubs.js:297
-#: src/admin/screens/index-entries.js:88
+#: src/admin/screens/hubs.js:306
+#: src/admin/screens/index-entries.js:92
 #: src/admin/screens/tools.js:33
 msgid "Settings"
 msgstr ""
 
-#: src/admin/app.js:194
+#: src/admin/app.js:196
 msgid "Earlier versions remain available under “Tools”."
 msgstr ""
 
-#: src/admin/app.js:214
+#: src/admin/app.js:216
 #: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:172
 #: src/admin/screens/header-settings.js:250
@@ -5101,58 +5353,58 @@ msgid "Design"
 msgstr ""
 
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:228
+#: src/admin/app.js:230
 #, js-format
 msgid "Draft: %d"
 msgstr ""
 
-#: src/admin/app.js:231
+#: src/admin/app.js:233
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr ""
 
-#: src/admin/app.js:240
+#: src/admin/app.js:242
 msgid "Expert mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:244
+#: src/admin/app.js:246
 msgid "Beginner mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:251
+#: src/admin/app.js:253
 msgid "Operating mode"
 msgstr ""
 
-#: src/admin/app.js:255
+#: src/admin/app.js:257
 msgid "Beginner"
 msgstr ""
 
-#: src/admin/app.js:259
+#: src/admin/app.js:261
 msgid "Expert"
 msgstr ""
 
-#: src/admin/app.js:283
+#: src/admin/app.js:285
 #: src/admin/screens/assistant.js:154
 msgid "View website"
 msgstr ""
 
-#: src/admin/app.js:440
+#: src/admin/app.js:442
 msgid "Skip to content"
 msgstr ""
 
-#: src/admin/app.js:455
+#: src/admin/app.js:457
 msgid "Leave without saving?"
 msgstr ""
 
-#: src/admin/app.js:456
+#: src/admin/app.js:458
 msgid "Leave page"
 msgstr ""
 
-#: src/admin/app.js:457
+#: src/admin/app.js:459
 msgid "Stay here"
 msgstr ""
 
-#: src/admin/app.js:463
+#: src/admin/app.js:465
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr ""
 
@@ -5388,9 +5640,9 @@ msgid "Colours and font"
 msgstr ""
 
 #: src/admin/screens/assistant.js:32
-#: src/admin/screens/hubs.js:221
-#: src/admin/screens/index-entries.js:64
-#: src/admin/screens/index-entries.js:107
+#: src/admin/screens/hubs.js:230
+#: src/admin/screens/index-entries.js:68
+#: src/admin/screens/index-entries.js:111
 #: src/admin/screens/page-layouts.js:23
 msgid "Home page"
 msgstr ""
@@ -5806,7 +6058,7 @@ msgstr ""
 #: src/admin/screens/boxes.js:178
 #: src/admin/screens/hubs.js:176
 #: src/admin/screens/index-entries.js:44
-#: src/admin/screens/index-entries.js:219
+#: src/admin/screens/index-entries.js:223
 msgid "Boxes and sections"
 msgstr ""
 
@@ -5984,7 +6236,7 @@ msgstr ""
 
 #: src/admin/screens/cockpit.js:251
 #: src/admin/screens/help.js:186
-#: src/admin/screens/index-entries.js:143
+#: src/admin/screens/index-entries.js:147
 #: src/admin/screens/quick-start.js:80
 msgid "Quick start"
 msgstr ""
@@ -6304,7 +6556,7 @@ msgstr ""
 #: src/admin/screens/designs.js:196
 #: src/admin/screens/hubs.js:129
 #: src/admin/screens/index-entries.js:24
-#: src/admin/screens/index-entries.js:156
+#: src/admin/screens/index-entries.js:160
 msgid "Designs"
 msgstr ""
 
@@ -6521,7 +6773,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:189
 #: src/admin/screens/hubs.js:185
 #: src/admin/screens/index-entries.js:48
-#: src/admin/screens/index-entries.js:232
+#: src/admin/screens/index-entries.js:249
 msgid "Fonts and layout"
 msgstr ""
 
@@ -6554,9 +6806,9 @@ msgid "Standard settings of sliders"
 msgstr ""
 
 #: src/admin/screens/fine-tuning.js:277
-#: src/admin/screens/hubs.js:194
-#: src/admin/screens/index-entries.js:52
-#: src/admin/screens/index-entries.js:245
+#: src/admin/screens/hubs.js:203
+#: src/admin/screens/index-entries.js:56
+#: src/admin/screens/index-entries.js:262
 msgid "Motion and sliders"
 msgstr ""
 
@@ -6581,9 +6833,9 @@ msgid "Sliders on small screens"
 msgstr ""
 
 #: src/admin/screens/fine-tuning.js:326
-#: src/admin/screens/hubs.js:203
-#: src/admin/screens/index-entries.js:56
-#: src/admin/screens/index-entries.js:258
+#: src/admin/screens/hubs.js:212
+#: src/admin/screens/index-entries.js:60
+#: src/admin/screens/index-entries.js:275
 msgid "Mobile view"
 msgstr ""
 
@@ -6604,9 +6856,9 @@ msgid "Open preview"
 msgstr ""
 
 #: src/admin/screens/fine-tuning.js:365
-#: src/admin/screens/hubs.js:212
-#: src/admin/screens/index-entries.js:60
-#: src/admin/screens/index-entries.js:268
+#: src/admin/screens/hubs.js:221
+#: src/admin/screens/index-entries.js:64
+#: src/admin/screens/index-entries.js:285
 msgid "Accessibility"
 msgstr ""
 
@@ -6624,6 +6876,38 @@ msgstr ""
 
 #: src/admin/screens/fine-tuning.js:386
 msgid "Readability"
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:413
+msgid "How news and posts are shown: as cards, as a list or as a magazine, with or without author and related posts."
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:419
+msgid "The overview of all posts, the category and tag pages, the archive and the search results, as well as the area below a post."
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:423
+msgid "Every post appears automatically in the chosen layout – you only write the text and choose a picture."
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:435
+msgid "Open the post overview"
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:451
+msgid "Cards (standard)"
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:452
+msgid "List with picture next to the text"
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:456
+msgid "Magazine: latest post large"
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:465
+msgid "Single post"
 msgstr ""
 
 #: src/admin/screens/footer-settings.js:48
@@ -6667,7 +6951,7 @@ msgstr ""
 #: src/admin/screens/footer-settings.js:157
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
-#: src/admin/screens/index-entries.js:196
+#: src/admin/screens/index-entries.js:200
 msgid "Footer"
 msgstr ""
 
@@ -6740,7 +7024,7 @@ msgstr ""
 #: src/admin/screens/header-settings.js:190
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
-#: src/admin/screens/index-entries.js:184
+#: src/admin/screens/index-entries.js:188
 msgid "Header"
 msgstr ""
 
@@ -6993,7 +7277,7 @@ msgid "Go there"
 msgstr ""
 
 #: src/admin/screens/help.js:248
-#: src/admin/screens/index-entries.js:305
+#: src/admin/screens/index-entries.js:322
 msgid "Beginner and expert mode"
 msgstr ""
 
@@ -7074,153 +7358,161 @@ msgid "Font sizes, widths, buttons and images"
 msgstr ""
 
 #: src/admin/screens/hubs.js:195
-msgid "Animations and standard settings of sliders"
+msgid "Cards, list or magazine; related posts"
 msgstr ""
 
 #: src/admin/screens/hubs.js:204
-msgid "Details for smartphones and tablets"
+msgid "Animations and standard settings of sliders"
 msgstr ""
 
 #: src/admin/screens/hubs.js:213
-msgid "Readability, links and motion"
+msgid "Details for smartphones and tablets"
 msgstr ""
 
 #: src/admin/screens/hubs.js:222
+msgid "Readability, links and motion"
+msgstr ""
+
+#: src/admin/screens/hubs.js:231
 msgid "Sections of the home page in the page structure"
 msgstr ""
 
-#: src/admin/screens/hubs.js:230
-#: src/admin/screens/index-entries.js:68
-#: src/admin/screens/index-entries.js:120
+#: src/admin/screens/hubs.js:239
+#: src/admin/screens/index-entries.js:72
+#: src/admin/screens/index-entries.js:124
 #: src/admin/screens/page-layouts.js:146
 msgid "Page layouts"
 msgstr ""
 
-#: src/admin/screens/hubs.js:231
+#: src/admin/screens/hubs.js:240
 msgid "Ready-made sections and home pages"
 msgstr ""
 
-#: src/admin/screens/hubs.js:241
+#: src/admin/screens/hubs.js:250
 msgid "Site Editor (WordPress)"
 msgstr ""
 
-#: src/admin/screens/hubs.js:245
+#: src/admin/screens/hubs.js:254
 msgid "Templates and template parts in detail"
 msgstr ""
 
-#: src/admin/screens/hubs.js:265
+#: src/admin/screens/hubs.js:274
 msgid "Settings of your website"
 msgstr ""
 
-#: src/admin/screens/hubs.js:266
+#: src/admin/screens/hubs.js:275
 msgid "Organisation details, functions and backups. Privacy, forms and search engines follow with the modules."
 msgstr ""
 
-#: src/admin/screens/hubs.js:276
+#: src/admin/screens/hubs.js:285
 msgid "Name, address, contact and bank details"
 msgstr ""
 
-#: src/admin/screens/hubs.js:287
+#: src/admin/screens/hubs.js:296
 msgid "Switch functions on or off without losing content"
 msgstr ""
 
-#: src/admin/screens/hubs.js:298
+#: src/admin/screens/hubs.js:307
 msgid "Operating mode for the roles of your team"
 msgstr ""
 
-#: src/admin/screens/hubs.js:306
-#: src/admin/screens/index-entries.js:92
-#: src/admin/screens/index-entries.js:295
+#: src/admin/screens/hubs.js:315
+#: src/admin/screens/index-entries.js:96
+#: src/admin/screens/index-entries.js:312
 #: src/admin/screens/tools.js:217
 msgid "Tools"
 msgstr ""
 
-#: src/admin/screens/hubs.js:307
-#: src/admin/screens/index-entries.js:294
+#: src/admin/screens/hubs.js:316
+#: src/admin/screens/index-entries.js:311
 msgid "Backups and earlier versions"
 msgstr ""
 
-#: src/admin/screens/hubs.js:315
+#: src/admin/screens/hubs.js:324
 msgid "Privacy (WordPress)"
 msgstr ""
 
-#: src/admin/screens/hubs.js:316
+#: src/admin/screens/hubs.js:325
 msgid "Page with your privacy policy"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:110
+#: src/admin/screens/index-entries.js:114
 msgid "start page, front page, first page, sections, page structure, banner"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:123
+#: src/admin/screens/index-entries.js:127
 msgid "templates, patterns, sections, layout, ready-made, page template"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:133
+#: src/admin/screens/index-entries.js:137
 msgid "Setup assistant"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:136
+#: src/admin/screens/index-entries.js:140
 msgid "set up, first steps, wizard, start, setup"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:146
+#: src/admin/screens/index-entries.js:150
 msgid "new page, new post, create, write, add to menu"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:159
+#: src/admin/screens/index-entries.js:163
 msgid "change design, look, appearance, theme, style, switch design"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:172
+#: src/admin/screens/index-entries.js:176
 msgid "colour, main colour, background, font, typeface, text size, readable"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:183
+#: src/admin/screens/index-entries.js:187
 msgid "Logo and logo size"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:186
+#: src/admin/screens/index-entries.js:190
 msgid "bigger logo, smaller logo, logo size, header, top of the page, donate button"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:199
+#: src/admin/screens/index-entries.js:203
 msgid "bottom of the page, imprint link, back to top"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:212
+#: src/admin/screens/index-entries.js:216
 msgid "menu, menu item, submenu, order of pages"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:222
+#: src/admin/screens/index-entries.js:226
 msgid "cards, boxes, shadow, corners, rounded, spacing"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:235
+#: src/admin/screens/index-entries.js:239
+msgid "blog, news, cards, list, magazine, author, related posts"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:252
 msgid "font size, line height, bold, width, spacing, buttons, images"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:248
+#: src/admin/screens/index-entries.js:265
 msgid "animation, slider, slideshow, carousel, autoplay"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:261
+#: src/admin/screens/index-entries.js:278
 msgid "smartphone, tablet, mobile, small screen"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:271
+#: src/admin/screens/index-entries.js:288
 msgid "accessible, barrier-free, readability, contrast, reduce motion"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:284
+#: src/admin/screens/index-entries.js:301
 msgid "address, email, phone, bank account, iban, contact"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:297
+#: src/admin/screens/index-entries.js:314
 msgid "backup, restore, undo, earlier version"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:308
+#: src/admin/screens/index-entries.js:325
 msgid "more settings, all options, simple view"
 msgstr ""
 
@@ -8296,66 +8588,70 @@ msgid "A text placeholder from a template has not been completed yet (text in sq
 msgstr ""
 
 #: src/editor/prepublish.js:46
+msgid "A download list still contains sample entries without a file. Choose your own files from the media library or remove the entries."
+msgstr ""
+
+#: src/editor/prepublish.js:51
 msgid "A heading is empty."
 msgstr ""
 
-#: src/editor/prepublish.js:48
+#: src/editor/prepublish.js:53
 msgid "There is more than one main heading (H1). The page title is already the main heading – use “Heading 2” for sections."
 msgstr ""
 
 #. translators: 1: previous heading level, 2: new heading level.
-#: src/editor/prepublish.js:55
+#: src/editor/prepublish.js:60
 #, js-format
 msgid "A heading level is skipped (from H%1$d to H%2$d). Screen readers use headings like a table of contents – go down one level at a time."
 msgstr ""
 
-#: src/editor/prepublish.js:63
+#: src/editor/prepublish.js:68
 msgid "A link or button does not lead anywhere yet. Add the target address or remove the button."
 msgstr ""
 
-#: src/editor/prepublish.js:68
+#: src/editor/prepublish.js:73
 msgid "A link leads to a PDF file. PDFs are often hard to read on smartphones and with screen readers – if possible, also put the most important content on the page itself."
 msgstr ""
 
 #. translators: %s: contrast ratio.
-#: src/editor/prepublish.js:75
+#: src/editor/prepublish.js:80
 #, js-format
 msgid "Text and background colour of an element have too little contrast (%s : 1). Many people find this hard to read – choose a darker or lighter colour."
 msgstr ""
 
-#: src/editor/prepublish.js:82
+#: src/editor/prepublish.js:87
 msgid "A paragraph is very long. Short paragraphs with one idea each are easier to read."
 msgstr ""
 
-#: src/editor/prepublish.js:87
+#: src/editor/prepublish.js:92
 msgid "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page."
 msgstr ""
 
-#: src/editor/prepublish.js:117
+#: src/editor/prepublish.js:122
 msgid "Before publishing"
 msgstr ""
 
-#: src/editor/prepublish.js:123
+#: src/editor/prepublish.js:128
 msgid "Everything looks good: images have descriptions, headings are in order and links lead somewhere."
 msgstr ""
 
-#: src/editor/prepublish.js:131
+#: src/editor/prepublish.js:136
 msgid "A few hints – you can publish anyway and fix them later."
 msgstr ""
 
-#: src/editor/prepublish.js:165
+#: src/editor/prepublish.js:170
 msgid "This image file is large and makes the page load slowly, especially on smartphones. Recommended: a JPG or WebP file under 500 KB."
 msgstr ""
 
-#: src/editor/prepublish.js:169
+#: src/editor/prepublish.js:174
 msgid "This image is small for this width and may look blurry. Recommended: at least 1600 pixels wide for full width, 1200 pixels for wide."
 msgstr ""
 
-#: src/editor/prepublish.js:173
+#: src/editor/prepublish.js:178
 msgid "Photos are usually much smaller as JPG or WebP than as PNG."
 msgstr ""
 
-#: src/editor/prepublish.js:208
+#: src/editor/prepublish.js:213
 msgid "Image hints"
 msgstr ""
 
@@ -8760,6 +9056,11 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Narrow page"
+msgstr ""
+
+#: theme.json
+msgctxt "Custom template name"
+msgid "Post without header image"
 msgstr ""
 
 #: theme.json

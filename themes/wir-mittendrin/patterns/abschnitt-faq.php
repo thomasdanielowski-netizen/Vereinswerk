@@ -2,7 +2,7 @@
 /**
  * Title: Frequently asked questions
  * Slug: wir-mittendrin/abschnitt-faq
- * Categories: wir-mittendrin-informationen
+ * Categories: wir-mittendrin-informationen, wir-mittendrin-faq-downloads
  * Keywords: FAQ, questions, answers, accordion
  * Description: Questions and answers that open with a click (accordion).
  * Viewport Width: 1280

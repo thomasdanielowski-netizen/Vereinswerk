@@ -2,7 +2,7 @@
 /**
  * Title: Tabs
  * Slug: wir-mittendrin/abschnitt-registerkarten
- * Categories: wir-mittendrin-informationen
+ * Categories: wir-mittendrin-informationen, wir-mittendrin-faq-downloads
  * Keywords: tabs, target groups, offers
  * Description: Three tabs with different content, for example per target group.
  * Viewport Width: 1280

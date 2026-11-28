@@ -3,6 +3,7 @@
  * Title: 404 content
  * Slug: wir-mittendrin/hidden-404
  * Inserter: no
+ * Template Types: 404
  *
  * @package WirMittendrin
  */
@@ -17,3 +18,9 @@
 <!-- /wp:paragraph -->
 
 <!-- wp:search {"label":"<?php echo esc_attr__( 'Search', 'wir-mittendrin' ); ?>","buttonText":"<?php echo esc_attr__( 'Search', 'wir-mittendrin' ); ?>"} /-->
+
+<!-- wp:buttons -->
+<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline"} -->
+<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html__( 'To the home page', 'wir-mittendrin' ); ?></a></div>
+<!-- /wp:button --></div>
+<!-- /wp:buttons -->

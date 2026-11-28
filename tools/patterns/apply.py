@@ -31,13 +31,7 @@ width = max(len(n) for n, _, _ in meta) + 2
 
 
 def entry(u, extra):
-    if not extra:
-        return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) )"
-    keys = ['use', *extra]
-    w = max(len(k) for k in keys) + 2
-    lines = [f"\t\t{repr('use').ljust(w)} => __( '{q(u)}', 'wir-mittendrin' ),"]
-    lines += [f"\t\t{repr(k).ljust(w)} => '{q(v)}'," for k, v in extra.items()]
-    return "array(\n" + "\n".join(lines) + "\n\t)"
+    return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) )"
 
 
 block = BEGIN + ''.join(f"\t{('%s' % repr(n).replace(chr(34), chr(39))).ljust(width)} => {entry(u, x)},\n" for n, u, x in meta) + END
@@ -53,6 +47,13 @@ else:
     anchor = "\t'wir-mittendrin/startseite-klassisch'"
     src = src.replace(anchor, block + anchor, 1)
 open(META_FILE, 'w').write(src)
+
+# Seiten-Templates, die eine Vorlage mitbringt (Phase 5b), als eigene kleine Zuordnung.
+templates = [(n, x['template']) for n, _, x in meta if x.get('template')]
+tw = max([len(n) for n, _ in templates] or [0]) + 2
+with open(f'{ROOT}/themes/wir-mittendrin/inc/Editor/pattern-templates.php', 'w') as out:
+    out.write("<?php\n/**\n * Seiten-Templates der Vorlagen (Vorlagenname => Template). Generiert von tools/patterns/apply.py.\n *\n * @package WirMittendrin\n */\n\n"
+              "defined( 'ABSPATH' ) || exit;\n\nreturn array(\n" + ''.join(f"\t{repr(n).ljust(tw)} => '{q(t)}',\n" for n, t in templates) + ");\n")
 
 # Übersetzungen: vorhandene (ohne die Musterdatei) haben Vorrang.
 sys.path.insert(0, f'{ROOT}/tools/i18n')

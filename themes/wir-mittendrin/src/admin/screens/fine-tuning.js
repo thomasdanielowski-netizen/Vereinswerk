@@ -396,3 +396,76 @@ export function AccessibilityScreen() {
 		/>
 	);
 }
+
+/**
+ * Webseite gestalten › Beiträge (Phase 5b, A19): Darstellung der Beitragsübersicht und
+ * Angaben am Beitrag. Gilt für alle Beiträge; ein neuer Beitrag braucht keine Gestaltung.
+ */
+export function PostsScreen() {
+	const { config } = useApp();
+	return (
+		<Screen
+			header={
+				<>
+					<PageHeader
+						eyebrow={ __( 'Design the website', 'wir-mittendrin' ) }
+						title={ __( 'Posts', 'wir-mittendrin' ) }
+						description={ __(
+							'How news and posts are shown: as cards, as a list or as a magazine, with or without author and related posts.',
+							'wir-mittendrin'
+						) }
+					/>
+					<HelpBlock
+						what={ __(
+							'The overview of all posts, the category and tag pages, the archive and the search results, as well as the area below a post.',
+							'wir-mittendrin'
+						) }
+						effect={ __(
+							'Every post appears automatically in the chosen layout – you only write the text and choose a picture.',
+							'wir-mittendrin'
+						) }
+					/>
+					{ config.postsUrl && (
+						<p>
+							<Button
+								variant="secondary"
+								href={ config.postsUrl }
+								target="_blank"
+							>
+								{ __(
+									'Open the post overview',
+									'wir-mittendrin'
+								) }
+							</Button>
+						</p>
+					) }
+				</>
+			}
+			groups={ [
+				{
+					section: 'layout',
+					title: __( 'Overview', 'wir-mittendrin' ),
+					names: [ 'blog_layout', 'blog_filter' ],
+					options: {
+						blog_layout: {
+							'': __( 'Cards (standard)', 'wir-mittendrin' ),
+							liste: __(
+								'List with picture next to the text',
+								'wir-mittendrin'
+							),
+							magazin: __(
+								'Magazine: latest post large',
+								'wir-mittendrin'
+							),
+						},
+					},
+				},
+				{
+					section: 'layout',
+					title: __( 'Single post', 'wir-mittendrin' ),
+					names: [ 'blog_author', 'blog_related', 'blog_latest' ],
+				},
+			] }
+		/>
+	);
+}

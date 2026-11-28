@@ -258,13 +258,52 @@ write('kategorien', 'Categories as filter', 'Kategorien als Filter', 'All post c
             cls='wm-filter', align='wide', layout='{"type":"flex","flexWrap":"wrap"}', name=('Categories as filter', 'Kategorien als Filter')), **sec('beitraege'))
 
 # Suche und Hilfe (Template-Vorlagen für 404 und Suchergebnisse, A09.28/29)
-write('suche-hilfe', 'Search and help', 'Suche und Hilfe', 'Search field with links to the most important pages.',
-      'Suchfeld mit Links zu den wichtigsten Seiten.',
+write('suche-hilfe', 'Search and help', 'Suche und Hilfe', 'Search field and a link to the home page.',
+      'Suchfeld und ein Link zur Startseite.',
       ['search', 'help', 'not found'], ['Suche', 'Hilfe', 'nicht gefunden'],
       'On the error page and the search results: help visitors find their way.', 'Auf der Fehlerseite und bei den Suchergebnissen: Besuchern weiterhelfen.',
       group(['<!-- wp:search {"label":' + tj('Search', 'Suchen') + ',"buttonText":' + tj('Search', 'Suchen') + '} /-->',
              p(t('Or continue here:', 'Oder hier weiter:')),
-             '<!-- wp:page-list {"className":"wm-page-links"} /-->'], name=('Search and help', 'Suche und Hilfe')), **sec('elemente'))
+             buttons('<!-- wp:button {"className":"is-style-outline"} -->\n<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button" href="<?php echo esc_url( home_url( \'/\' ) ); ?>">' + t('To the home page', 'Zur Startseite') + '</a></div>\n<!-- /wp:button -->')], name=('Search and help', 'Suche und Hilfe')), template_types=['404', 'search'], **sec('elemente'))
+
+# Downloads (A26.05–10): Block „Downloads“ des Plugins mit Platzhalter-Einträgen (ohne Datei,
+# von der Prüfung vor dem Veröffentlichen erkannt). Ohne Plugin ist die Vorlage gesperrt.
+FD = dict(category='wir-mittendrin-faq-downloads', prefix='abschnitt-', note='Abschnitt der Vorlagenbibliothek (Phase 5b, A26).', phase='5b')
+
+
+def downloads(files):
+    items = ','.join('{"id":0,"url":"#","title":' + tj(en, de) + '}' for en, de in files)
+    lis = ''.join('<li class="wp-block-wir-mittendrin-downloads__item"><a class="wp-block-wir-mittendrin-downloads__link" href="#">' + t(en, de) + '</a></li>' for en, de in files)
+    return ('<!-- wp:wir-mittendrin/downloads {"files":[' + items + ']} -->\n<div class="wp-block-wir-mittendrin-downloads">'
+            '<ul class="wp-block-wir-mittendrin-downloads__list">' + lis + '</ul></div>\n<!-- /wp:wir-mittendrin/downloads -->')
+
+
+DL = [
+    ('satzung', 'Statutes', 'Satzung', 'The statutes and the rules of procedure for download.', 'Satzung und Geschäftsordnung zum Herunterladen.',
+     ['statutes', 'rules', 'constitution'], ['Satzung', 'Geschäftsordnung', 'Vereinsrecht'],
+     'Our statutes describe the purpose of the club and how decisions are made.', 'Unsere Satzung beschreibt den Zweck des Vereins und wie Entscheidungen getroffen werden.',
+     [('Statutes (current version)', 'Satzung (aktuelle Fassung)'), ('Rules of procedure', 'Geschäftsordnung'), ('Contribution regulations', 'Beitragsordnung')]),
+    ('antraege', 'Membership forms', 'Mitgliedsanträge', 'Forms for membership, supporting membership and SEPA mandate.', 'Formulare für Mitgliedschaft, Fördermitgliedschaft und SEPA-Mandat.',
+     ['membership form', 'application', 'join'], ['Mitgliedsantrag', 'Antrag', 'Beitritt'],
+     'Fill in the form, sign it and send it to us by post or e-mail.', 'Fülle das Formular aus, unterschreibe es und schick es uns per Post oder E-Mail.',
+     [('Membership form', 'Mitgliedsantrag'), ('Supporting membership form', 'Antrag auf Fördermitgliedschaft'), ('SEPA direct debit mandate', 'SEPA-Lastschriftmandat')]),
+    ('jahresberichte', 'Annual reports', 'Jahresberichte', 'The annual reports of recent years for download.', 'Die Jahresberichte der letzten Jahre zum Herunterladen.',
+     ['annual report', 'transparency', 'report'], ['Jahresbericht', 'Transparenz', 'Bericht'],
+     'Here we report on what we have achieved and how we used the money.', 'Hier berichten wir, was wir erreicht haben und wie wir das Geld verwendet haben.',
+     [('Annual report 2025', 'Jahresbericht 2025'), ('Annual report 2024', 'Jahresbericht 2024'), ('Annual report 2023', 'Jahresbericht 2023')]),
+    ('broschueren', 'Information brochures', 'Informationsbroschüren', 'Flyers and brochures about the club and its offers.', 'Flyer und Broschüren über den Verein und seine Angebote.',
+     ['brochure', 'flyer', 'information'], ['Broschüre', 'Flyer', 'Information'],
+     'Our flyers to read, print and pass on.', 'Unsere Flyer zum Lesen, Ausdrucken und Weitergeben.',
+     [('Club flyer', 'Vereinsflyer'), ('Offers for families', 'Angebote für Familien'), ('Information in Easy Language', 'Informationen in Leichter Sprache')]),
+    ('presse', 'Press information', 'Presseinformationen', 'Press releases, logo and photos for journalists.', 'Pressemitteilungen, Logo und Fotos für Journalistinnen und Journalisten.',
+     ['press', 'media', 'press release'], ['Presse', 'Medien', 'Pressemitteilung'],
+     'Press releases and material for reporting. For questions, please contact us directly.', 'Pressemitteilungen und Material für die Berichterstattung. Bei Fragen melde dich direkt bei uns.',
+     [('Press release: Summer festival', 'Pressemitteilung: Sommerfest'), ('Logo package', 'Logo-Paket'), ('Press photos', 'Pressefotos')]),
+]
+for slug, title, title_de, desc, desc_de, kw, kw_de, intro, intro_de, files in DL:
+    write(f'downloads-{slug}', title, title_de, desc, desc_de, kw, kw_de,
+          'Replace the sample entries with your own files from the media library.', 'Ersetze die Beispieleinträge durch eure eigenen Dateien aus der Mediathek.',
+          plain_section((title, title_de), [h(t(title, title_de), 2), p(t(intro, intro_de)), downloads(files)]), **FD)
 
 # =============================================================================================
 # Seitenvorlagen (Kategorie „Seiten“)
@@ -305,10 +344,10 @@ PAGES = [
      ['text-einleitung', 'abschnitt-faq', 'box-kontakt']),
     ('downloads', 'Downloads', 'Downloads', 'Documents for download such as statutes, application form and reports.', 'Dokumente zum Herunterladen wie Satzung, Antrag und Berichte.',
      ['downloads', 'documents', 'PDF'], ['Downloads', 'Dokumente', 'PDF'], 'Offer forms and documents in one place.', 'Formulare und Dokumente an einer Stelle anbieten.',
-     ['text-einleitung', 'box-download']),
+     ['text-einleitung', 'abschnitt-downloads-satzung', 'abschnitt-downloads-antraege', 'abschnitt-downloads-jahresberichte']),
     ('berichte', 'Activity reports', 'Tätigkeitsberichte', 'Figures of the year, reports for download and the most important stages.', 'Zahlen des Jahres, Berichte zum Herunterladen und die wichtigsten Stationen.',
      ['reports', 'annual report', 'transparency'], ['Berichte', 'Jahresbericht', 'Transparenz'], 'Report transparently on your work.', 'Transparent über eure Arbeit berichten.',
-     ['text-einleitung', 'zahlen-dunkel', 'box-download', 'abschnitt-zeitleiste']),
+     ['text-einleitung', 'zahlen-dunkel', 'abschnitt-downloads-jahresberichte', 'abschnitt-zeitleiste']),
     ('impressum', 'Legal notice', 'Impressum', 'Legal notice with marked placeholders and the club data. Not legal advice.', 'Impressum mit markierten Platzhaltern und den Vereinsdaten. Keine Rechtsberatung.',
      ['legal notice', 'imprint', 'legal'], ['Impressum', 'Anbieterkennzeichnung', 'Recht'], 'The mandatory legal notice of your website.', 'Das vorgeschriebene Impressum eurer Webseite.',
      ['abschnitt-impressum']),
