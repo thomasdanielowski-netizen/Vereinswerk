@@ -18,16 +18,15 @@ Eine Testseite bekommst du zum Beispiel so:
 
 ## 2. Pakete
 
-Du brauchst zwei ZIP-Dateien:
-
 | Datei | Inhalt |
 |---|---|
 | `vereinswerk-0.3.0.zip` | Theme „Vereinswerk“ (Designs, Verwaltung) |
 | `vereinswerk-core-0.3.0.zip` | Begleitplugin „Vereinswerk Core“ (Module; in dieser Phase nur der Schalter „Module“) |
+| `vereinswerk-beispielinhalte-0.3.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
-- Alternativ: GitHub › Actions › letzter grüner Lauf des Branches › Artefakt **„pakete“**.
+- Alternativ: GitHub › Actions › letzter grüner Lauf des Branches › Artefakt **„pakete“** (Theme und Plugin); das Hilfs-Plugin erzeugt `python3 tools/testinstallation/build-demo-plugin.py`.
 
 ## 3. Installieren
 
@@ -39,14 +38,13 @@ Danach findest du links im WordPress-Menü den Eintrag **„Vereinswerk“**.
 
 ## 4. Beispielinhalte (optional)
 
-Damit die Designs nicht leer aussehen, kannst du Beispielinhalte laden:
+Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Werkzeuge › Daten importieren › WordPress › „Jetzt installieren“ und dann „Importer ausführen“.
-2. Datei `beispielinhalte.xml` (liegt in diesem Ordner) auswählen und hochladen.
-3. Autoren zuordnen (z. B. dir selbst) und **„Dateianhänge herunterladen und importieren“ nicht anhaken**: Die Beispielbilder sind Platzhalter auf der Testseite des Projekts und werden nicht benötigt.
-4. Einstellungen › Lesen › „Eine statische Seite“ › Startseite: **„Startseite“**.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-beispielinhalte-0.3.0.zip` › Jetzt installieren › **Aktivieren**.
+2. Einmal auf „Vereinswerk“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
+3. Das Hilfs-Plugin danach deaktivieren und löschen – es wird nicht mehr gebraucht.
 
-Die Beispielinhalte stammen vom fiktiven „Beispielverein Sonnenseite e. V.“ und enthalten keine echten Daten.
+> **Achtung:** Das Hilfs-Plugin überschreibt Titel, Untertitel, Logo und Vereinsdaten der Seite und entfernt die WordPress-Beispielseiten („Hallo Welt“, „Beispiel-Seite“). Deshalb nur auf einer Testseite verwenden.
 
 ## 5. Was du ausprobieren kannst
 

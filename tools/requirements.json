@@ -15,8 +15,8 @@
   },
   "themeJsonVersion": 3,
   "packages": {
-    "theme": { "slug": "vereinswerk", "version": "0.2.0" },
-    "plugin": { "slug": "vereinswerk-core", "version": "0.2.0" },
-    "kernel": { "version": "0.2.0" }
+    "theme": { "slug": "vereinswerk", "version": "0.3.0" },
+    "plugin": { "slug": "vereinswerk-core", "version": "0.3.0" },
+    "kernel": { "version": "0.3.0" }
   }
 }

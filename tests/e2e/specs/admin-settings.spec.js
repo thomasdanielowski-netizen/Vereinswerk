@@ -66,10 +66,19 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 
 	test( 'Warnung beim Verlassen mit ungespeicherten Änderungen (T-E2E-ADMIN-SAVE)', async ( {
 		page,
+		requestUtils,
 	} ) => {
-		await openApp( page, '/verwalten/vereinsdaten' );
-		await page.getByLabel( 'City' ).fill( 'Köln' );
-		// Sofort weiter (vor dem automatischen Speichern nach 2 s).
+		// Der Menü-Editor speichert nicht automatisch – Änderungen bleiben bis zum Speichern offen.
+		const created = await requestUtils.rest( {
+			path: '/wp/v2/pages',
+			method: 'POST',
+			data: { title: `Warntest ${ Date.now() }`, status: 'publish' },
+		} );
+		await openApp( page, '/gestalten/navigation' );
+		await page
+			.getByLabel( 'Add page' )
+			.selectOption( { label: created.title.raw } );
+		await page.getByRole( 'button', { name: 'Add', exact: true } ).click();
 		await page
 			.getByRole( 'navigation', { name: 'Vereinswerk' } )
 			.getByRole( 'link', { name: 'Overview' } )
@@ -79,8 +88,28 @@ test.describe( 'Verwaltung: Einstellungen', () => {
 		} );
 		await expect( dialog ).toBeVisible();
 		await dialog.getByRole( 'button', { name: 'Stay here' } ).click();
-		await expect( page ).toHaveURL( /vereinsdaten/ );
-		await expect( page.getByLabel( 'City' ) ).toHaveValue( 'Köln' );
+		await expect( page ).toHaveURL( /navigation/ );
+		await expect( page.locator( '.vw-menu-list' ) ).toContainText(
+			created.title.raw
+		);
+
+		// Verlassen verwirft bewusst.
+		await page
+			.getByRole( 'navigation', { name: 'Vereinswerk' } )
+			.getByRole( 'link', { name: 'Overview' } )
+			.click();
+		await page
+			.getByRole( 'dialog' )
+			.getByRole( 'button', { name: 'Leave page' } )
+			.click();
+		await expect(
+			page.getByRole( 'heading', { name: 'Still missing' } )
+		).toBeVisible();
+		await requestUtils.rest( {
+			path: `/wp/v2/pages/${ created.id }`,
+			method: 'DELETE',
+			params: { force: true },
+		} );
 	} );
 
 	test( 'Gleichzeitige Bearbeitung: Hinweis auf andere Person, 409 mit Auswahl (T-E2E-CONCURRENCY)', async ( {

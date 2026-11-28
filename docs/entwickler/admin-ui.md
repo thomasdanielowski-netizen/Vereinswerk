@@ -47,4 +47,28 @@ import '@vereinswerk/admin-ui/src/style.scss';
 - **Ansehen:** `npm run start:ux`, dann http://localhost:8890
 - **Prüfen:** `npm run test:ux`
   - Umfang: 14 Bildschirme × 2 Modi × 4 Breiten, je mit axe, Überlauf und Konsolenfehlern, dazu 7 Tastaturabläufe
-  - Nebenergebnis: Bildschirmfotos in `docs/berichte/phase-4a/`
+  - Nebenergebnis: Bildschirmfotos in `test-results/ux-shots/`; die freigegebene Referenz in `docs/berichte/phase-4a/` wird nur mit `UX_SHOTS=1` neu geschrieben
+
+## Verwaltungs-App (Phase 4b-1, ADR-027)
+
+**Ort:** `themes/vereinswerk/src/admin/` (Bundle `build/admin.js`, `build/admin.css`); Server: `themes/vereinswerk/inc/Admin/`.
+
+| Datei | Aufgabe |
+|---|---|
+| `index.js`, `app.js` | Einstieg, Hülle (Kopfzeile, Navigation, Routen, „Alles veröffentlichen“, Warnung beim Verlassen) |
+| `context.js` | Startdaten (`window.vereinswerkAdmin`), Modus, Meldungen, Entwurfszähler, ungespeicherte Änderungen |
+| `api.js`, `router.js` | REST-Hilfen (`vereinswerk/v1`, ETag), Hash-Routen und Zuordnung Route → Aufgabe |
+| `hooks/use-section.js` | Registry-Bereich mit Entwurf, Autospeichern (2 s), Veröffentlichen, Verwerfen, Zurücksetzen, Konflikt |
+| `hooks/use-designs.js` | Designs, Wechsel mit Rückgängig, Zurücksetzen, Gestaltungs-Entwurf |
+| `components/` | Hinweisbereich, Suche, Konflikt, weiche Sperre, Mediathek, Aktionen einer Einstellungsseite, Registry-Felder |
+| `screens/` | Bildschirme (Übersicht, Einstiege, Designs, Farben und Schriften, Kopf-/Fußbereich, Navigation, Boxen, Vereinsdaten, Module, Einstellungen, Werkzeuge, Hilfe) |
+| `navigation-model.js` | Menü-Editor: `wp_navigation`-Inhalt ↔ Liste (Vitest `tests/js/navigation-model.test.js`) |
+
+**Neuen Bildschirm ergänzen:**
+1. Komponente in `screens/` anlegen (Aufbau: `PageHeader`, `HelpBlock` mit fünf Fragen, Karten, `SectionActions`).
+2. Route in `app.js` (`SCREENS`) und Navigation in `screens/index-entries.js` (`NAV`, Suchindex mit übersetzbaren Synonymen).
+3. Recht: Die Route erbt die Aufgabe aus `router.js` (`areaOf`); REST-Routen prüfen serverseitig `Capabilities::can()`.
+4. Texte englisch mit `__()`, Übersetzung in `tools/i18n/translations_de_admin.py`, dann `npm run i18n`.
+5. Tests: E2E in `tests/e2e/specs/admin*.spec.js`, Route in die axe-Liste von `a11y.spec.js` und in `tests/visual/admin.visual.js`.
+
+**Lokal:** `npm run build`, `npm run env:start`, dann http://localhost:8889/wp-admin/admin.php?page=vereinswerk (admin / password).

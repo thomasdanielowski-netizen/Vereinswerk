@@ -396,7 +396,7 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 		$this->assertStringNotContainsString( 'vw-cards-', implode( ' ', $classes ) );
 
 		$footer = \Vereinswerk\Theme\Design\Layout::footer_top_link(
-			'<footer class="wp-block-template-part"><p>x</p></footer>',
+			'<footer class="wp-block-template-part"><div class="vw-site-footer"><p>x</p></div></footer>',
 			array(
 				'attrs' => array(
 					'slug'    => 'footer',
@@ -405,7 +405,7 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 			)
 		);
 		$this->assertStringContainsString( 'class="vw-to-top"', $footer );
-		$this->assertStringEndsWith( '</p></footer>', $footer );
+		$this->assertStringEndsWith( '<span aria-hidden="true">↑</span></a></p></div></footer>', $footer, 'innerhalb der Fläche des Fußbereichs' );
 		$header = \Vereinswerk\Theme\Design\Layout::footer_top_link( '<header></header>', array( 'attrs' => array( 'slug' => 'header' ) ) );
 		$this->assertSame( '<header></header>', $header );
 

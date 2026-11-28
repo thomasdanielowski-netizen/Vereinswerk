@@ -332,7 +332,11 @@ function useRouteGuard( route ) {
 	// Klicks auf App-Links abfangen, bevor der Bildschirm wechselt (Eingaben bleiben erhalten).
 	useEffect( () => {
 		const onClick = ( event ) => {
-			const link = event.target.closest?.( 'a[href^="#/"]' );
+			const target =
+				event.target?.nodeType === 1
+					? event.target
+					: event.target?.parentElement;
+			const link = target?.closest( 'a[href^="#/"]' );
 			if ( ! link || ! isDirty ) {
 				return;
 			}

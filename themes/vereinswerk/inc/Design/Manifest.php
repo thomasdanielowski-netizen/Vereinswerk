@@ -178,7 +178,7 @@ final class Manifest {
 		$sets    = array(
 			array(
 				'slug'        => 'standard',
-				'label'       => __( 'Standard', 'vereinswerk' ),
+				'label'       => __( 'Original colours', 'vereinswerk' ),
 				'description' => __( 'The original colours of the design', 'vereinswerk' ),
 				'colors'      => array(),
 				'swatches'    => $swatch( array() ),

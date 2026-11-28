@@ -123,7 +123,11 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 		await trigger.click();
 		const dialog = page.getByRole( 'dialog' );
 		await expect( dialog ).toBeVisible();
-		await expect( dialog.locator( ':focus' ) ).toHaveCount( 1 );
+		// Der Fokus liegt im Dialog (WordPress fokussiert den Dialog selbst oder ein Element darin).
+		const focusInside = await dialog.evaluate( ( el ) =>
+			el.contains( el.ownerDocument.activeElement )
+		);
+		expect( focusInside ).toBe( true );
 		await page.keyboard.press( 'Escape' );
 		await expect( dialog ).toHaveCount( 0 );
 		await expect( trigger ).toBeFocused();

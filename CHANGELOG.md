@@ -6,7 +6,22 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.0] – 28.11.2026 (Entwicklungsstand Phase 4b-1, nicht für den Produktivbetrieb)
+
 ### Added
+- Verwaltung „Vereinswerk“ in wp-admin nach den freigegebenen Entwürfen (ADR-027): App-Hülle mit Kopfzeile (Logo, Design-Status, Suche mit Synonymen, Einsteiger/Experte, Vorschau, „Alles veröffentlichen“ mit Zusammenfassung), Navigation nach Rechten, Hinweisbereich für WordPress und andere Plugins, Warnung bei ungespeicherten Änderungen
+- Übersicht mit echten Daten: Zähler, letzte Inhalte, Entwürfe, Einrichtungsstand, „Fehlt noch“ (Impressum, Datenschutz, Logo, Kontakt, Bilder ohne Beschreibung, Kontrast, PHP, Maildienst, Suchmaschinen), Schnellaktionen; Hinweise und Bereiche persönlich ausblendbar
+- Designs: echte Vorschau (Computer/Tablet/Smartphone), Wechsel mit Übersicht und Rückgängig, Option mit Kontrastwarnung, Zurücksetzen mit automatischer Sicherung
+- Farben und Schriften: Farbsets und Schriftpaare (Einsteiger), Einzelfarben mit Kontrastampel (Experte), Entwurf mit Autospeichern, Konfliktauflösung mit dem Website-Editor, Gestaltungsversionen
+- Kopfbereich (Logo, Logo-Größe, kompaktes Logo, Aufbau, Button, Fixierung), Fußbereich (Aufbau, „Nach oben“), vereinfachter Menü-Editor, Boxen und Abschnitte mit Vererbungsanzeige
+- Webseite verwalten: Vereinsdaten, Module, Modus-Vorgaben je Rolle, Werkzeuge (Sicherungen von Designs und Einstellungen); Hilfe mit Anleitungen
+- Rechte-Matrix (`vereinswerk_capability_map`), weiche Sperre über Heartbeat, REST-Routen `/cockpit`, `/drafts`, `/usage`, `/designs/{slug}/summary`, `/designs/versions`, `/designs/backups`, `/settings/{bereich}/backups|restore`
+- Farbsets in den Design-Manifesten mit Kontrastprüfung in der CI; übersetzbare Manifest-Texte
+- Vollständige deutsche Übersetzung der Verwaltung (Du-Form); Bedienbausteine übersetzbar
+- Testinstallation: Anleitung und Hilfs-Plugin mit Beispielinhalten (`docs/testinstallation/`)
+- Tests: PHPUnit `AdminRestTest`, Vitest Menü-Editor, E2E Verwaltung, Designs, Einstellungen, Designwechsel-Rundreise (Plugin aus/an, Theme-Wechsel), axe aller Bildschirme in vier Breiten
+
+### Changed
 - Phase 4a (UX-Entwürfe, freigegeben am 28.11.2026): Bedienbausteine `packages/admin-ui` (ADR-026), klickbarer Verwaltungsentwurf `docs/ux/entwurf/` (`npm run build:ux`), Gestaltungsrichtlinien, Benutzerflüsse, Abgleich der 22 Nutzerszenarien, Einsteiger-Checkliste, Testleitfaden; Prüfung `tests/ux` und CI-Job „UX-Entwürfe“
 
 ## [0.2.0] – 28.11.2026 (Entwicklungsstand Phase 3, nicht für den Produktivbetrieb)

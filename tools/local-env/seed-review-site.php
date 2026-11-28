@@ -19,11 +19,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit( 1 );
 }
 
-$vw_dir  = dirname( __DIR__, 2 ) . '/tests/fixtures/review-site';
+// Auch vom Test-Plugin „Beispielinhalte“ genutzt (docs/testinstallation): dort mit eigenem Verzeichnis.
+$vw_dir  = defined( 'VW_REVIEW_SITE_DIR' ) ? (string) VW_REVIEW_SITE_DIR : dirname( __DIR__, 2 ) . '/tests/fixtures/review-site';
+$vw_fail = static function ( string $message ): void {
+	if ( defined( 'WP_CLI' ) && WP_CLI ) {
+		fwrite( STDERR, $message . "\n" );
+		exit( 1 );
+	}
+	throw new RuntimeException( esc_html( $message ) );
+};
 $vw_site = json_decode( (string) file_get_contents( $vw_dir . '/site.json' ), true );
 if ( ! is_array( $vw_site ) ) {
-	fwrite( STDERR, "site.json fehlt oder ist ungültig.\n" );
-	exit( 1 );
+	$vw_fail( 'site.json fehlt oder ist ungültig.' );
 }
 wp_set_current_user( 1 );
 // Pattern-Liste neu einlesen (WordPress puffert sie je Theme-Version).
@@ -68,8 +75,7 @@ foreach ( array_merge( array_keys( $vw_site['media'] ), array( 'logo' ) ) as $vw
 		'logo' === $vw_key ? 'Platzhalter-Logo' : $vw_site['media'][ $vw_key ]
 	);
 	if ( is_wp_error( $vw_id ) ) {
-		fwrite( STDERR, $vw_key . ': ' . $vw_id->get_error_message() . "\n" );
-		exit( 1 );
+		$vw_fail( $vw_key . ': ' . $vw_id->get_error_message() );
 	}
 	update_post_meta( $vw_id, '_vereinswerk_fixture', 1 );
 	update_post_meta( $vw_id, '_wp_attachment_image_alt', 'logo' === $vw_key ? '' : $vw_site['media'][ $vw_key ] );
@@ -105,8 +111,7 @@ foreach ( $vw_site['pages'] as $vw_page ) {
 		true
 	);
 	if ( is_wp_error( $vw_id ) ) {
-		fwrite( STDERR, $vw_id->get_error_message() . "\n" );
-		exit( 1 );
+		$vw_fail( $vw_id->get_error_message() );
 	}
 	if ( ! empty( $vw_page['front'] ) ) {
 		update_option( 'show_on_front', 'page' );

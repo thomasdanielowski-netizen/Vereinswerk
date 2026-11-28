@@ -559,4 +559,5 @@ ADMIN = {
 'Nothing to restore':'Nichts wiederherzustellen',
 'There are no backups you may restore.':'Es gibt keine Sicherungen, die du wiederherstellen darfst.',
 'Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar.':'Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder her: Öffne die Seite und wähle in der Seitenleiste „Revisionen“.',
+'Original colours':'Originalfarben',
 }

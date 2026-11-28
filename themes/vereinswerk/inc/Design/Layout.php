@@ -61,7 +61,9 @@ final class Layout {
 			'<p class="vw-to-top"><a href="#">%s <span aria-hidden="true">↑</span></a></p>',
 			esc_html__( 'Back to top', 'vereinswerk' )
 		);
-		$pos  = strrpos( $content, '</footer>' );
+		// In die farbige Fläche des Fußbereichs setzen: vor das letzte schließende </div> vor </footer>.
+		$end = strrpos( $content, '</footer>' );
+		$pos = false === $end ? strrpos( $content, '</div>' ) : strrpos( substr( $content, 0, $end ), '</div>' );
 		return false === $pos ? $content . $link : substr_replace( $content, $link, $pos, 0 );
 	}
 

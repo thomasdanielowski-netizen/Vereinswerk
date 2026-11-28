@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Vereinswerk 0.2.0\n"
+"Project-Id-Version: Vereinswerk 0.3.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/vereinswerk\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T11:24:08+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:50:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -31,7 +31,7 @@ msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:53
 #: src/admin/app.js:244
-#: src/admin/screens/colors-fonts.js:529
+#: src/admin/screens/colors-fonts.js:526
 #: src/admin/screens/designs.js:275
 msgid "Preview"
 msgstr ""
@@ -66,7 +66,7 @@ msgid "View preview"
 msgstr ""
 
 #: packages/admin-ui/src/components/draft-banner.js:36
-#: src/admin/components/section-actions.js:108
+#: src/admin/components/section-actions.js:113
 #: src/admin/screens/navigation.js:420
 msgid "Discard"
 msgstr ""
@@ -593,113 +593,113 @@ msgstr ""
 msgid "Back to top"
 msgstr ""
 
-#: inc/Design/Layout.php:115
+#: inc/Design/Layout.php:117
 msgid "Header and footer"
 msgstr ""
 
-#: inc/Design/Layout.php:116
+#: inc/Design/Layout.php:118
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr ""
 
-#: inc/Design/Layout.php:128
+#: inc/Design/Layout.php:130
 msgid "Header layout"
 msgstr ""
 
-#: inc/Design/Layout.php:129
-#: inc/Design/Layout.php:141
+#: inc/Design/Layout.php:131
+#: inc/Design/Layout.php:143
 msgid "Leave empty to use the layout recommended by the design."
 msgstr ""
 
-#: inc/Design/Layout.php:140
+#: inc/Design/Layout.php:142
 msgid "Footer layout"
 msgstr ""
 
-#: inc/Design/Layout.php:152
+#: inc/Design/Layout.php:154
 msgid "Highlighted button in the header: label"
 msgstr ""
 
-#: inc/Design/Layout.php:153
+#: inc/Design/Layout.php:155
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr ""
 
-#: inc/Design/Layout.php:164
+#: inc/Design/Layout.php:166
 msgid "Highlighted button in the header: target"
 msgstr ""
 
-#: inc/Design/Layout.php:165
+#: inc/Design/Layout.php:167
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr ""
 
-#: inc/Design/Layout.php:177
+#: inc/Design/Layout.php:179
 msgid "Compact logo (symbol)"
 msgstr ""
 
-#: inc/Design/Layout.php:178
+#: inc/Design/Layout.php:180
 msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
 msgstr ""
 
-#: inc/Design/Layout.php:192
+#: inc/Design/Layout.php:194
 #: src/admin/screens/header-settings.js:235
 msgid "Logo size"
 msgstr ""
 
-#: inc/Design/Layout.php:193
+#: inc/Design/Layout.php:195
 msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
 msgstr ""
 
-#: inc/Design/Layout.php:204
+#: inc/Design/Layout.php:206
 msgid "Keep the header visible when scrolling"
 msgstr ""
 
-#: inc/Design/Layout.php:205
+#: inc/Design/Layout.php:207
 msgid "Leave empty to use the behaviour of the header layout."
 msgstr ""
 
-#: inc/Design/Layout.php:216
+#: inc/Design/Layout.php:218
 msgid "Link “Back to top” in the footer"
 msgstr ""
 
-#: inc/Design/Layout.php:217
+#: inc/Design/Layout.php:219
 msgid "Helps visitors on long pages to get back to the menu quickly."
 msgstr ""
 
-#: inc/Design/Layout.php:227
+#: inc/Design/Layout.php:229
 msgid "Appearance of cards"
 msgstr ""
 
-#: inc/Design/Layout.php:228
+#: inc/Design/Layout.php:230
 msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
 msgstr ""
 
-#: inc/Design/Layout.php:239
+#: inc/Design/Layout.php:241
 msgid "Corners of cards and boxes"
 msgstr ""
 
-#: inc/Design/Layout.php:240
+#: inc/Design/Layout.php:242
 msgid "Applies to all card styles. Leave empty to use the corners of the design."
 msgstr ""
 
-#: inc/Design/Layout.php:251
+#: inc/Design/Layout.php:253
 msgid "Inner spacing of cards"
 msgstr ""
 
-#: inc/Design/Layout.php:252
+#: inc/Design/Layout.php:254
 msgid "Space between the edge of a card and its content."
 msgstr ""
 
-#: inc/Design/Layout.php:263
+#: inc/Design/Layout.php:265
 msgid "Design options"
 msgstr ""
 
-#: inc/Design/Layout.php:264
+#: inc/Design/Layout.php:266
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr ""
 
-#: inc/Design/Layout.php:377
+#: inc/Design/Layout.php:379
 msgid "Vereinswerk: header and footer"
 msgstr ""
 
-#: inc/Design/Layout.php:419
+#: inc/Design/Layout.php:421
 msgid "Donate now"
 msgstr ""
 
@@ -969,11 +969,7 @@ msgid "Classic with wave"
 msgstr ""
 
 #: inc/Design/Manifest.php:181
-#: src/admin/screens/boxes.js:165
-#: src/admin/screens/colors-fonts.js:391
-#: src/admin/screens/colors-fonts.js:481
-#: src/admin/screens/header-settings.js:245
-msgid "Standard"
+msgid "Original colours"
 msgstr ""
 
 #: inc/Design/Manifest.php:182
@@ -1363,23 +1359,23 @@ msgstr ""
 msgid "View website"
 msgstr ""
 
-#: src/admin/app.js:372
+#: src/admin/app.js:391
 msgid "Skip to content"
 msgstr ""
 
-#: src/admin/app.js:387
+#: src/admin/app.js:406
 msgid "Leave without saving?"
 msgstr ""
 
-#: src/admin/app.js:388
+#: src/admin/app.js:407
 msgid "Leave page"
 msgstr ""
 
-#: src/admin/app.js:389
+#: src/admin/app.js:408
 msgid "Stay here"
 msgstr ""
 
-#: src/admin/app.js:395
+#: src/admin/app.js:414
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr ""
 
@@ -1474,29 +1470,29 @@ msgstr ""
 msgid "Nothing found. Try another word or open the help."
 msgstr ""
 
-#: src/admin/components/section-actions.js:98
+#: src/admin/components/section-actions.js:103
 msgid "Saving draft …"
 msgstr ""
 
-#: src/admin/components/section-actions.js:100
+#: src/admin/components/section-actions.js:105
 msgid "Draft saved automatically. Visible on the website only after publishing."
 msgstr ""
 
-#: src/admin/components/section-actions.js:107
+#: src/admin/components/section-actions.js:112
 #: src/admin/screens/navigation.js:419
 msgid "Discard changes?"
 msgstr ""
 
-#: src/admin/components/section-actions.js:117
+#: src/admin/components/section-actions.js:122
 msgid "Your unpublished changes on this page will be removed. The published state stays as it is."
 msgstr ""
 
-#: src/admin/components/section-actions.js:127
+#: src/admin/components/section-actions.js:132
 #: src/admin/screens/designs.js:422
 msgid "Reset"
 msgstr ""
 
-#: src/admin/components/section-actions.js:137
+#: src/admin/components/section-actions.js:142
 msgid "All settings on this page go back to the default of the design. This is saved as a draft first, so you can still look at it before publishing."
 msgstr ""
 
@@ -1685,6 +1681,13 @@ msgstr ""
 
 #: src/admin/screens/boxes.js:148
 msgid "All cards use the global setting."
+msgstr ""
+
+#: src/admin/screens/boxes.js:165
+#: src/admin/screens/colors-fonts.js:391
+#: src/admin/screens/colors-fonts.js:481
+#: src/admin/screens/header-settings.js:245
+msgid "Standard"
 msgstr ""
 
 #: src/admin/screens/boxes.js:172
@@ -1991,6 +1994,7 @@ msgid "About us · News · Contact"
 msgstr ""
 
 #: src/admin/screens/colors-fonts.js:126
+#: src/admin/screens/colors-fonts.js:498
 msgid "Together"
 msgstr ""
 
@@ -2083,19 +2087,15 @@ msgstr ""
 msgid "Font pair"
 msgstr ""
 
-#: src/admin/screens/colors-fonts.js:498
-msgid "Text in this font"
-msgstr ""
-
-#: src/admin/screens/colors-fonts.js:514
+#: src/admin/screens/colors-fonts.js:511
 msgid "Back to the colours and fonts of the design"
 msgstr ""
 
-#: src/admin/screens/colors-fonts.js:522
+#: src/admin/screens/colors-fonts.js:519
 msgid "Design versions"
 msgstr ""
 
-#: src/admin/screens/colors-fonts.js:546
+#: src/admin/screens/colors-fonts.js:543
 msgid "Preview with your content"
 msgstr ""
 
