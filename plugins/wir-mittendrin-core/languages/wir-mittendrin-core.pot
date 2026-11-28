@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:34:47+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:43:54+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -46,7 +46,7 @@ msgstr ""
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
-#: src/Blocks/Blocks.php:72
+#: src/Blocks/Blocks.php:105
 msgid "Wir-mittendrin"
 msgstr ""
 
@@ -56,6 +56,133 @@ msgstr ""
 
 #: src/Admin/AdminIntegration.php:71
 msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
+msgstr ""
+
+#: src/Blocks/Blocks.php:154
+msgid "Sliders"
+msgstr ""
+
+#: src/Blocks/Blocks.php:155
+msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
+msgstr ""
+
+#: src/Blocks/Blocks.php:168
+#: src-js/blocks/slider/edit.js:149
+msgid "Visible slides on large screens"
+msgstr ""
+
+#: src/Blocks/Blocks.php:169
+#: src-js/blocks/slider/edit.js:162
+msgid "Visible slides on tablets"
+msgstr ""
+
+#: src/Blocks/Blocks.php:170
+#: src-js/blocks/slider/edit.js:175
+msgid "Visible slides on smartphones"
+msgstr ""
+
+#: src/Blocks/Blocks.php:171
+#: src-js/blocks/slider/edit.js:188
+msgid "Space between slides"
+msgstr ""
+
+#: src/Blocks/Blocks.php:172
+#: src-js/blocks/slider/edit.js:217
+msgid "Image aspect ratio"
+msgstr ""
+
+#: src/Blocks/Blocks.php:173
+#: src-js/blocks/slider/edit.js:248
+msgid "Height"
+msgstr ""
+
+#: src/Blocks/Blocks.php:174
+#: src-js/blocks/slider/edit.js:278
+msgid "Play automatically"
+msgstr ""
+
+#: src/Blocks/Blocks.php:175
+msgid "Milliseconds per slide"
+msgstr ""
+
+#: src/Blocks/Blocks.php:176
+#: src-js/blocks/slider/edit.js:333
+msgid "Duration of the transition (ms)"
+msgstr ""
+
+#: src/Blocks/Blocks.php:177
+#: src-js/blocks/slider/edit.js:312
+msgid "Transition"
+msgstr ""
+
+#: src/Blocks/Blocks.php:178
+#: src-js/blocks/slider/edit.js:346
+msgid "Start again after the last slide"
+msgstr ""
+
+#: src/Blocks/Blocks.php:179
+#: src-js/blocks/slider/edit.js:356
+msgid "Previous and next buttons"
+msgstr ""
+
+#: src/Blocks/Blocks.php:180
+#: src-js/blocks/slider/edit.js:366
+msgid "Position dots"
+msgstr ""
+
+#: src/Blocks/Blocks.php:289
+msgid "carousel"
+msgstr ""
+
+#: src/Blocks/Blocks.php:290
+msgid "Slideshow"
+msgstr ""
+
+#: src/Blocks/Blocks.php:328
+#: src-js/blocks/slider/slides-panel.js:67
+msgid "Slides"
+msgstr ""
+
+#: src/Blocks/Blocks.php:332
+msgid "slide"
+msgstr ""
+
+#. translators: 1: Nummer der Slide, 2: Anzahl.
+#: src/Blocks/Blocks.php:334
+#, php-format
+msgid "%1$d of %2$d"
+msgstr ""
+
+#: src/Blocks/Blocks.php:357
+msgid "Pause"
+msgstr ""
+
+#: src/Blocks/Blocks.php:358
+msgid "Play"
+msgstr ""
+
+#: src/Blocks/Blocks.php:362
+msgid "Previous slide"
+msgstr ""
+
+#: src/Blocks/Blocks.php:365
+msgid "Choose a slide"
+msgstr ""
+
+#. translators: %d: Nummer der Slide.
+#: src/Blocks/Blocks.php:368
+#, php-format
+msgid "Show slide %d"
+msgstr ""
+
+#: src/Blocks/Blocks.php:373
+msgid "Next slide"
+msgstr ""
+
+#. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
+#: src/Blocks/Blocks.php:377
+#, php-format
+msgid "Slide %1$d of %2$d"
 msgstr ""
 
 #. translators: 1: installed WordPress version, 2: required version.
@@ -319,6 +446,209 @@ msgstr ""
 msgid "What is counted, e.g. members"
 msgstr ""
 
+#: src-js/blocks/slide/index.js:17
+msgid "Caption (optional)"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:35
+msgid "Global setting of the website"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:41
+msgid "Individual for this slider"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:46
+msgid "Use global setting"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:118
+msgid "Add images"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:131
+msgid "Display"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:135
+msgid "Name of the slider"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:139
+msgid "Read out by screen readers, e.g. “Photos of the summer festival”."
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:196
+msgid "None"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:200
+msgid "Small"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:204
+#: src-js/blocks/slider/edit.js:261
+msgid "Medium"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:208
+msgid "Large"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:225
+msgid "Original"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:232
+msgid "Square"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:236
+msgid "Portrait 3:4"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:253
+msgid "Automatic"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:257
+msgid "Low"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:265
+msgid "High"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:273
+msgid "Behaviour"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:282
+msgid "Off by default. If switched on, a clearly visible pause button appears, playback stops on mouse-over and focus, and never runs for visitors who reduce motion."
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:295
+msgid "Seconds per slide"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:317
+msgid "Slide"
+msgstr ""
+
+#: src-js/blocks/slider/edit.js:321
+msgid "Fade (one slide at a time)"
+msgstr ""
+
+#. translators: %s: Anzahl individueller Einstellungen.
+#: src-js/blocks/slider/edit.js:374
+#, js-format
+msgid "Individual settings: %s"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:19
+msgid "Image slideshow"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:20
+msgid "Photos one after the other, with optional caption."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:34
+msgid "Hero slideshow"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:35
+msgid "Large header images with heading and button, for the top of a page."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:59
+msgid "Image and text slideshow"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:60
+msgid "Image beside text, one slide at a time."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:72
+msgid "Card carousel"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:73
+msgid "Several cards side by side that can be scrolled."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:90
+msgid "Information box carousel"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:91
+msgid "Boxes with short information, several visible at once."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:108
+msgid "Post carousel"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:109
+msgid "The latest posts, updated automatically."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:147
+msgid "Quote carousel"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:148
+msgid "Short quotes, one after the other."
+msgstr ""
+
+#: src-js/blocks/slider/index.js:160
+msgid "Testimonials"
+msgstr ""
+
+#: src-js/blocks/slider/index.js:161
+msgid "Photo, quote and name of members or partners."
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:69
+msgid "Drag to sort, or use the arrow buttons. Hidden slides stay saved but are not shown."
+msgstr ""
+
+#. translators: %d: Nummer der Slide.
+#: src-js/blocks/slider/slides-panel.js:80
+#, js-format
+msgid "Slide %d"
+msgstr ""
+
+#. translators: %s: Name der Slide.
+#: src-js/blocks/slider/slides-panel.js:103
+#, js-format
+msgid "Show %s in the editor"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:119
+msgid "hidden"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:128
+msgid "Move earlier"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:141
+msgid "Move later"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:154
+msgid "Duplicate"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:167
+msgid "Show slide"
+msgstr ""
+
+#: src-js/blocks/slider/slides-panel.js:171
+msgid "Hide slide"
+msgstr ""
+
 #: src-js/blocks/counter/block.json
 msgctxt "block title"
 msgid "Key figure"
@@ -347,4 +677,44 @@ msgstr ""
 #: src-js/blocks/counter/block.json
 msgctxt "block keyword"
 msgid "counter"
+msgstr ""
+
+#: src-js/blocks/slide/block.json
+msgctxt "block title"
+msgid "Slide"
+msgstr ""
+
+#: src-js/blocks/slide/block.json
+msgctxt "block description"
+msgid "One slide of a slider. It can contain images, text, buttons or a whole section."
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block title"
+msgid "Slider"
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block description"
+msgid "Slideshow or carousel for images, cards, quotes or posts. Accessible by keyboard, without dragging and without JavaScript; automatic playback is off by default."
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr ""
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "slides"
 msgstr ""

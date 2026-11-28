@@ -1,0 +1,41 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/slider",
+	"version": "0.5.0",
+	"title": "Slider",
+	"category": "wir-mittendrin",
+	"icon": "slides",
+	"description": "Slideshow or carousel for images, cards, quotes or posts. Accessible by keyboard, without dragging and without JavaScript; automatic playback is off by default.",
+	"keywords": [ "slideshow", "carousel", "gallery", "slides" ],
+	"textdomain": "wir-mittendrin-core",
+	"attributes": {
+		"type": { "type": "string", "default": "images" },
+		"label": { "type": "string", "default": "" },
+		"perView": { "type": "number" },
+		"perViewTablet": { "type": "number" },
+		"perViewMobile": { "type": "number" },
+		"gap": { "type": "string" },
+		"aspectRatio": { "type": "string" },
+		"height": { "type": "string" },
+		"autoplay": { "type": "boolean" },
+		"interval": { "type": "number" },
+		"duration": { "type": "number" },
+		"effect": { "type": "string" },
+		"loop": { "type": "boolean" },
+		"arrows": { "type": "boolean" },
+		"dots": { "type": "boolean" }
+	},
+	"supports": {
+		"html": false,
+		"anchor": true,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true },
+		"color": { "background": true, "text": true },
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js"
+}

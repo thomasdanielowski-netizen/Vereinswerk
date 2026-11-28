@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:34:46+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:43:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -331,6 +331,7 @@ msgstr "Einrichtung starten"
 
 #: inc/Admin/Assistant.php:220
 #: patterns/banner-bild.php:29
+#: patterns/hero-slideshow.php:30
 #: patterns/text-einleitung.php:19
 msgid "About us"
 msgstr "Über uns"
@@ -1316,103 +1317,127 @@ msgid "Invite visitors to become a member or to help, side by side."
 msgstr "Besucher nebeneinander einladen, Mitglied zu werden oder mitzuhelfen."
 
 #: inc/Editor/pattern-meta.php:46
+msgid "Present several topics at the top of the home page. Visitors switch with arrows, dots, keyboard or swiping."
+msgstr "Mehrere Themen oben auf der Startseite zeigen. Besucher wechseln mit Pfeilen, Punkten, Tastatur oder Wischen."
+
+#: inc/Editor/pattern-meta.php:47
+msgid "Show photos of an event without making the page long."
+msgstr "Fotos einer Veranstaltung zeigen, ohne die Seite lang zu machen."
+
+#: inc/Editor/pattern-meta.php:48
+msgid "Present many offers in little space."
+msgstr "Viele Angebote auf wenig Platz vorstellen."
+
+#: inc/Editor/pattern-meta.php:49
+msgid "Let several people have their say in one place."
+msgstr "Mehrere Menschen an einer Stelle zu Wort kommen lassen."
+
+#: inc/Editor/pattern-meta.php:50
+msgid "Present testimonials of members, volunteers or partners."
+msgstr "Erfahrungen von Mitgliedern, Ehrenamtlichen oder Partnern zeigen."
+
+#: inc/Editor/pattern-meta.php:51
+msgid "Show current news on the home page in little space."
+msgstr "Aktuelle Neuigkeiten auf wenig Platz auf der Startseite zeigen."
+
+#: inc/Editor/pattern-meta.php:52
 msgid "Greet visitors on the home page with a strong photo."
 msgstr "Besucher auf der Startseite mit einem starken Foto begrüßen."
 
-#: inc/Editor/pattern-meta.php:47
+#: inc/Editor/pattern-meta.php:53
 msgid "Introduce a page with a photo that tells a story."
 msgstr "Eine Seite mit einem Foto einleiten, das eine Geschichte erzählt."
 
-#: inc/Editor/pattern-meta.php:48
-#: inc/Editor/pattern-meta.php:49
+#: inc/Editor/pattern-meta.php:54
+#: inc/Editor/pattern-meta.php:55
 msgid "A calm start for pages such as “About us”."
 msgstr "Ein ruhiger Einstieg für Seiten wie „Über uns“."
 
-#: inc/Editor/pattern-meta.php:50
+#: inc/Editor/pattern-meta.php:56
 msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr "Wenn noch kein passendes Foto da ist, oder für ruhige Unterseiten."
 
-#: inc/Editor/pattern-meta.php:51
+#: inc/Editor/pattern-meta.php:57
 msgid "Show opening hours, place and contact right at the start."
 msgstr "Öffnungszeiten, Ort und Kontakt gleich zu Beginn zeigen."
 
-#: inc/Editor/pattern-meta.php:52
+#: inc/Editor/pattern-meta.php:58
 msgid "For donation campaigns or a donation page."
 msgstr "Für Spendenaktionen oder eine Spendenseite."
 
-#: inc/Editor/pattern-meta.php:53
+#: inc/Editor/pattern-meta.php:59
 msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
 msgstr "Auf ein Fest oder die Mitgliederversammlung hinweisen. Mit dem Modul „Veranstaltungen“ (später) lässt sich die Box automatisch füllen."
 
-#: inc/Editor/pattern-meta.php:54
+#: inc/Editor/pattern-meta.php:60
 msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Nimm ein kurzes, ruhiges Video ohne Ton. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:55
+#: inc/Editor/pattern-meta.php:61
 msgid "Create a pause between two text sections with a strong photo."
 msgstr "Mit einem starken Foto eine Pause zwischen zwei Textabschnitten schaffen."
 
-#: inc/Editor/pattern-meta.php:56
+#: inc/Editor/pattern-meta.php:62
 msgid "For longer texts that read better in two columns on large screens."
 msgstr "Für längere Texte, die sich auf großen Bildschirmen in zwei Spalten besser lesen."
 
-#: inc/Editor/pattern-meta.php:57
+#: inc/Editor/pattern-meta.php:63
 msgid "Explain three steps or three topics side by side."
 msgstr "Drei Schritte oder drei Themen nebeneinander erklären."
 
-#: inc/Editor/pattern-meta.php:58
+#: inc/Editor/pattern-meta.php:64
 msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr "Mitglieder, Ehrenamtliche oder Partner erzählen lassen, was ihnen der Verein bedeutet."
 
-#: inc/Editor/pattern-meta.php:59
+#: inc/Editor/pattern-meta.php:65
 msgid "Tell the history of the club or the progress of a project."
 msgstr "Die Geschichte des Vereins oder den Verlauf eines Projekts erzählen."
 
-#: inc/Editor/pattern-meta.php:60
+#: inc/Editor/pattern-meta.php:66
 msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr "Besucher zur Mitgliedschaft einladen, zum Beispiel am Ende von „Über uns“."
 
-#: inc/Editor/pattern-meta.php:61
+#: inc/Editor/pattern-meta.php:67
 msgid "Answer frequent questions about membership, donations or events."
 msgstr "Häufige Fragen zu Mitgliedschaft, Spenden oder Veranstaltungen beantworten."
 
-#: inc/Editor/pattern-meta.php:62
+#: inc/Editor/pattern-meta.php:68
 msgid "Show offers for different groups without making the page long."
 msgstr "Angebote für verschiedene Gruppen zeigen, ohne die Seite lang zu machen."
 
-#: inc/Editor/pattern-meta.php:63
+#: inc/Editor/pattern-meta.php:69
 msgid "For the contact page or the end of any page. The data update automatically."
 msgstr "Für die Kontaktseite oder das Ende jeder Seite. Die Angaben aktualisieren sich automatisch."
 
-#: inc/Editor/pattern-meta.php:64
+#: inc/Editor/pattern-meta.php:70
 msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
 msgstr "Den Weg zeigen, ohne vorab etwas von Google Maps oder OpenStreetMap zu laden."
 
-#: inc/Editor/pattern-meta.php:65
+#: inc/Editor/pattern-meta.php:71
 msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Einen kurzen Film über den Verein zeigen. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:66
+#: inc/Editor/pattern-meta.php:72
 msgid "Separate two topics on a long page."
 msgstr "Zwei Themen auf einer langen Seite voneinander trennen."
 
-#: inc/Editor/pattern-meta.php:67
+#: inc/Editor/pattern-meta.php:73
 msgid "Lead to important pages at the end of a section."
 msgstr "Am Ende eines Abschnitts zu wichtigen Seiten führen."
 
-#: inc/Editor/pattern-meta.php:68
+#: inc/Editor/pattern-meta.php:74
 msgid "Show current news on the home page."
 msgstr "Aktuelle Neuigkeiten auf der Startseite zeigen."
 
-#: inc/Editor/pattern-meta.php:70
+#: inc/Editor/pattern-meta.php:76
 msgid "A clear home page for most clubs."
 msgstr "Eine übersichtliche Startseite für die meisten Vereine."
 
-#: inc/Editor/pattern-meta.php:71
+#: inc/Editor/pattern-meta.php:77
 msgid "When there are few photos yet: a calm home page that is quickly filled."
 msgstr "Wenn es noch wenige Fotos gibt: eine ruhige Startseite, die schnell gefüllt ist."
 
-#: inc/Editor/pattern-meta.php:72
+#: inc/Editor/pattern-meta.php:78
 msgid "For clubs with a lot to tell and photos to show."
 msgstr "Für Vereine mit viel zu erzählen und Fotos zum Zeigen."
 
@@ -1628,10 +1653,12 @@ msgid "The three latest posts as cards with image, date, title and excerpt – u
 msgstr "Die drei neuesten Beiträge als Karten mit Bild, Datum, Titel und Auszug – aktualisiert sich von selbst."
 
 #: patterns/abschnitt-beitraege.php:17
+#: patterns/slider-beitraege.php:17
 msgid "Latest posts"
 msgstr "Neueste Beiträge"
 
 #: patterns/abschnitt-beitraege.php:37
+#: patterns/slider-beitraege.php:33
 msgid "No posts yet. As soon as you publish a post, it appears here."
 msgstr "Noch keine Beiträge. Sobald du einen Beitrag veröffentlichst, erscheint er hier."
 
@@ -1689,10 +1716,12 @@ msgid "Three short testimonials with photo, quote, name and role."
 msgstr "Drei kurze Erfahrungsberichte mit Foto, Zitat, Name und Rolle."
 
 #: patterns/abschnitt-erfahrungsberichte.php:17
+#: patterns/slider-erfahrungsberichte.php:17
 msgid "Testimonials"
 msgstr "Erfahrungsberichte"
 
 #: patterns/abschnitt-erfahrungsberichte.php:19
+#: patterns/slider-zitate.php:17
 msgid "Voices from the club"
 msgstr "Stimmen aus dem Verein"
 
@@ -1717,6 +1746,18 @@ msgstr "Stimmen aus dem Verein"
 #: patterns/karten-bild.php:30
 #: patterns/karten-bild.php:52
 #: patterns/karten-bild.php:74
+#: patterns/slider-bilder.php:20
+#: patterns/slider-bilder.php:30
+#: patterns/slider-bilder.php:40
+#: patterns/slider-bilder.php:50
+#: patterns/slider-erfahrungsberichte.php:21
+#: patterns/slider-erfahrungsberichte.php:35
+#: patterns/slider-erfahrungsberichte.php:49
+#: patterns/slider-karten.php:21
+#: patterns/slider-karten.php:43
+#: patterns/slider-karten.php:65
+#: patterns/slider-karten.php:87
+#: patterns/slider-karten.php:109
 #: patterns/text-bild.php:21
 msgid "Placeholder image: replace with your own photo"
 msgstr "Platzhalterbild: bitte durch ein eigenes Foto ersetzen"
@@ -2191,6 +2232,11 @@ msgid "Contact us"
 msgstr "Schreib uns"
 
 #: patterns/banner-schlicht.php:32
+#: patterns/slider-karten.php:34
+#: patterns/slider-karten.php:56
+#: patterns/slider-karten.php:78
+#: patterns/slider-karten.php:100
+#: patterns/slider-karten.php:122
 msgid "Learn more"
 msgstr "Mehr erfahren"
 
@@ -2349,11 +2395,13 @@ msgid "Garden"
 msgstr "Garten"
 
 #: patterns/box-bild.php:50
+#: patterns/hero-slideshow.php:48
 msgid "Discover the garden"
 msgstr "Garten entdecken"
 
 #: patterns/box-bild.php:61
 #: patterns/karten-bild.php:78
+#: patterns/slider-karten.php:69
 msgid "Festivals"
 msgstr "Feste"
 
@@ -2684,6 +2732,7 @@ msgid "Running · Social"
 msgstr "Läuft · Soziales"
 
 #: patterns/box-projekt.php:57
+#: patterns/slider-karten.php:113
 msgid "Neighbourhood help"
 msgstr "Nachbarschaftshilfe"
 
@@ -2845,6 +2894,7 @@ msgid "3 July"
 msgstr "3. Juli"
 
 #: patterns/box-veranstaltung.php:49
+#: patterns/slider-bilder.php:54
 msgid "Members’ meeting"
 msgstr "Mitgliederversammlung"
 
@@ -2901,26 +2951,38 @@ msgid "What others say"
 msgstr "Was andere sagen"
 
 #: patterns/box-zitat.php:28
+#: patterns/slider-erfahrungsberichte.php:26
+#: patterns/slider-zitate.php:21
 msgid "“Here I found friends after moving.”"
 msgstr "„Hier habe ich nach dem Umzug Freunde gefunden.“"
 
 #: patterns/box-zitat.php:29
+#: patterns/slider-erfahrungsberichte.php:27
+#: patterns/slider-zitate.php:22
 msgid "Member since 2021"
 msgstr "Mitglied seit 2021"
 
 #: patterns/box-zitat.php:38
+#: patterns/slider-erfahrungsberichte.php:40
+#: patterns/slider-zitate.php:29
 msgid "“The garden is my favourite place in the city.”"
 msgstr "„Der Garten ist mein Lieblingsort in der Stadt.“"
 
 #: patterns/box-zitat.php:39
+#: patterns/slider-erfahrungsberichte.php:41
+#: patterns/slider-zitate.php:30
 msgid "Volunteer"
 msgstr "Ehrenamtliche"
 
 #: patterns/box-zitat.php:48
+#: patterns/slider-erfahrungsberichte.php:54
+#: patterns/slider-zitate.php:37
 msgid "“Uncomplicated help when we needed it.”"
 msgstr "„Unkomplizierte Hilfe, als wir sie brauchten.“"
 
 #: patterns/box-zitat.php:49
+#: patterns/slider-erfahrungsberichte.php:55
+#: patterns/slider-zitate.php:38
 msgid "Family from the district"
 msgstr "Familie aus dem Viertel"
 
@@ -3102,9 +3164,53 @@ msgid "Hero: without image"
 msgstr "Hero: ohne Bild"
 
 #: patterns/hero-ohne-bild.php:19
+#: patterns/hero-slideshow.php:21
 #: patterns/hero-vollflaeche.php:19
 msgid "Together in the middle of life"
 msgstr "Gemeinsam mitten im Leben"
+
+#: patterns/hero-slideshow.php
+msgctxt "Pattern title"
+msgid "Hero: with slideshow"
+msgstr "Hero: mit Slideshow"
+
+#: patterns/hero-slideshow.php
+msgctxt "Pattern description"
+msgid "Several large header images one after the other, each with heading, text and button. Automatic playback is off by default."
+msgstr "Mehrere große Kopfbilder nacheinander, jedes mit Überschrift, Text und Schaltfläche. Automatisches Abspielen ist standardmäßig aus."
+
+#: patterns/hero-slideshow.php:17
+msgid "Hero: with slideshow"
+msgstr "Hero: mit Slideshow"
+
+#: patterns/hero-slideshow.php:17
+msgid "Topics of our club"
+msgstr "Themen unseres Vereins"
+
+#: patterns/hero-slideshow.php:25
+msgid "Meetings, help and festivals for everyone in the district."
+msgstr "Treffen, Hilfe und Feste für alle im Viertel."
+
+#: patterns/hero-slideshow.php:39
+msgid "Our community garden"
+msgstr "Unser Gemeinschaftsgarten"
+
+#: patterns/hero-slideshow.php:43
+msgid "Planting, harvesting and learning together."
+msgstr "Gemeinsam pflanzen, ernten und lernen."
+
+#: patterns/hero-slideshow.php:57
+msgid "Summer festival on 24 August"
+msgstr "Sommerfest am 24. August"
+
+#: patterns/hero-slideshow.php:61
+msgid "Music, games and good food on the market square."
+msgstr "Musik, Spiele und gutes Essen auf dem Marktplatz."
+
+#: patterns/hero-slideshow.php:66
+#: patterns/hero-veranstaltung.php:38
+msgid "All details"
+msgstr "Alle Einzelheiten"
 
 #: patterns/hero-spenden.php
 msgctxt "Pattern title"
@@ -3179,10 +3285,6 @@ msgstr "Musik, Spiele und gutes Essen"
 #: patterns/hero-veranstaltung.php:33
 msgid "2 pm · Market square · Free entry"
 msgstr "14 Uhr · Marktplatz · Eintritt frei"
-
-#: patterns/hero-veranstaltung.php:38
-msgid "All details"
-msgstr "Alle Einzelheiten"
 
 #: patterns/hero-video.php
 msgctxt "Pattern title"
@@ -3400,6 +3502,128 @@ msgstr "Mitgliedsantrag"
 #: patterns/karten-zwei.php:48
 msgid "Every donation helps – once or regularly. You will receive a donation receipt."
 msgstr "Jede Spende hilft – einmalig oder regelmäßig. Du bekommst eine Spendenbescheinigung."
+
+#: patterns/slider-beitraege.php
+msgctxt "Pattern title"
+msgid "Post carousel"
+msgstr "Beitragskarussell"
+
+#: patterns/slider-beitraege.php
+msgctxt "Pattern description"
+msgid "The six latest posts as a carousel – updates automatically."
+msgstr "Die sechs neuesten Beiträge als Karussell – aktualisiert sich von selbst."
+
+#: patterns/slider-beitraege.php:17
+msgid "Post carousel"
+msgstr "Beitragskarussell"
+
+#: patterns/slider-bilder.php
+msgctxt "Pattern title"
+msgid "Image slideshow"
+msgstr "Bild-Slideshow"
+
+#: patterns/slider-bilder.php
+msgctxt "Pattern description"
+msgid "Photos one after the other with captions."
+msgstr "Fotos nacheinander mit Bildunterschrift."
+
+#: patterns/slider-bilder.php:17
+msgid "Image slideshow"
+msgstr "Bild-Slideshow"
+
+#: patterns/slider-bilder.php:17
+msgid "Photos from club life"
+msgstr "Fotos aus dem Vereinsleben"
+
+#: patterns/slider-bilder.php:24
+msgid "Sunday café in the community centre"
+msgstr "Sonntagscafé im Gemeindezentrum"
+
+#: patterns/slider-bilder.php:34
+msgid "Harvest in the community garden"
+msgstr "Ernte im Gemeinschaftsgarten"
+
+#: patterns/slider-bilder.php:44
+msgid "Summer festival on the market square"
+msgstr "Sommerfest auf dem Marktplatz"
+
+#: patterns/slider-erfahrungsberichte.php
+msgctxt "Pattern title"
+msgid "Testimonials carousel"
+msgstr "Erfahrungsberichte als Karussell"
+
+#: patterns/slider-erfahrungsberichte.php
+msgctxt "Pattern description"
+msgid "Photo, quote and name in cards, two visible at once."
+msgstr "Foto, Zitat und Name in Karten, zwei gleichzeitig sichtbar."
+
+#: patterns/slider-erfahrungsberichte.php:17
+msgid "Testimonials carousel"
+msgstr "Erfahrungsberichte als Karussell"
+
+#: patterns/slider-karten.php
+msgctxt "Pattern title"
+msgid "Card carousel"
+msgstr "Kartenkarussell"
+
+#: patterns/slider-karten.php
+msgctxt "Pattern description"
+msgid "Several cards side by side that can be scrolled: three on large screens, two on tablets, one on smartphones."
+msgstr "Mehrere Karten nebeneinander, die sich weiterblättern lassen: drei auf großen Bildschirmen, zwei auf Tablets, eine auf Smartphones."
+
+#: patterns/slider-karten.php:17
+msgid "Card carousel"
+msgstr "Kartenkarussell"
+
+#: patterns/slider-karten.php:17
+msgid "Our offers"
+msgstr "Unsere Angebote"
+
+#: patterns/slider-karten.php:25
+msgid "Sunday café"
+msgstr "Sonntagscafé"
+
+#: patterns/slider-karten.php:29
+msgid "Cake, coffee and good conversations every Sunday."
+msgstr "Kuchen, Kaffee und gute Gespräche jeden Sonntag."
+
+#: patterns/slider-karten.php:47
+msgid "Garden group"
+msgstr "Gartengruppe"
+
+#: patterns/slider-karten.php:51
+msgid "Planting and harvesting together, no experience needed."
+msgstr "Gemeinsam pflanzen und ernten, ohne Vorkenntnisse."
+
+#: patterns/slider-karten.php:73
+msgid "From the summer festival to the Christmas market."
+msgstr "Vom Sommerfest bis zum Weihnachtsmarkt."
+
+#: patterns/slider-karten.php:91
+msgid "Homework help"
+msgstr "Hausaufgabenhilfe"
+
+#: patterns/slider-karten.php:95
+msgid "Volunteers help pupils every Monday."
+msgstr "Ehrenamtliche helfen montags Schülerinnen und Schülern."
+
+#: patterns/slider-karten.php:117
+msgid "Support with shopping and paperwork."
+msgstr "Unterstützung beim Einkaufen und bei Formularen."
+
+#: patterns/slider-zitate.php
+msgctxt "Pattern title"
+msgid "Quote carousel"
+msgstr "Zitatkarussell"
+
+#: patterns/slider-zitate.php
+msgctxt "Pattern description"
+msgid "Short quotes one after the other."
+msgstr "Kurze Zitate nacheinander."
+
+#: patterns/slider-zitate.php:17
+msgid "Quote carousel"
+msgstr "Zitatkarussell"
 
 #: patterns/startseite-ausfuehrlich.php
 msgctxt "Pattern title"

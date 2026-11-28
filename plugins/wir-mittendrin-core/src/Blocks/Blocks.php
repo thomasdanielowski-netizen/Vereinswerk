@@ -7,6 +7,8 @@
 
 namespace WirMittendrin\Core\Blocks;
 
+use WirMittendrin\Kernel\V1\Kernel;
+
 defined( 'ABSPATH' ) || exit;
 
 /**
@@ -21,6 +23,30 @@ final class Blocks {
 
 	public const CATEGORY = 'wir-mittendrin';
 
+	/** Bereich der globalen Slider-Standards (E06.08). */
+	public const SLIDER_SECTION = 'slider';
+
+	/**
+	 * Rückfallwerte des Sliders (wie `src-js/blocks/slider/state.js`; A12.37: Autoplay aus).
+	 *
+	 * @var array<string,mixed>
+	 */
+	public const SLIDER_FALLBACK = array(
+		'perView'       => 1,
+		'perViewTablet' => 1,
+		'perViewMobile' => 1,
+		'gap'           => '1.5rem',
+		'aspectRatio'   => '',
+		'height'        => '',
+		'autoplay'      => false,
+		'interval'      => 6000,
+		'duration'      => 450,
+		'effect'        => 'slide',
+		'loop'          => true,
+		'arrows'        => true,
+		'dots'          => true,
+	);
+
 	/**
 	 * Hooks.
 	 */
@@ -28,6 +54,9 @@ final class Blocks {
 		add_action( 'init', array( self::class, 'register_blocks' ) );
 		add_filter( 'block_categories_all', array( self::class, 'category' ) );
 		add_filter( 'render_block_wir-mittendrin/counter', array( self::class, 'counter_motion' ) );
+		add_filter( 'render_block_wir-mittendrin/slider', array( self::class, 'render_slider' ), 10, 2 );
+		add_filter( 'render_block_wir-mittendrin/slide', array( self::class, 'render_slide' ), 10, 2 );
+		add_action( 'wir_mittendrin_kernel_loaded', array( self::class, 'register_settings' ) );
 	}
 
 	/**
@@ -52,6 +81,10 @@ final class Blocks {
 			$name   = 'wir-mittendrin/' . $folder;
 			$handle = generate_block_asset_handle( $name, 'editorScript' );
 			wp_set_script_translations( $handle, 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages' );
+		}
+		$slider = generate_block_asset_handle( 'wir-mittendrin/slider', 'editorScript' );
+		if ( wp_script_is( $slider, 'registered' ) ) {
+			wp_add_inline_script( $slider, 'window.wirMittendrinSlider = ' . wp_json_encode( array( 'defaults' => self::slider_globals() ) ) . ';', 'before' );
 		}
 	}
 
@@ -103,5 +136,245 @@ final class Blocks {
 			$tags->remove_attribute( 'data-wp-init' );
 		}
 		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Globale Slider-Standards in der Einstellungs-Registry (E06.08; Bildschirm in Gestalten).
+	 *
+	 * @param Kernel $kernel Kern.
+	 */
+	public static function register_settings( Kernel $kernel ): void {
+		$registry = $kernel->registry;
+		if ( $registry->has_section( self::SLIDER_SECTION ) ) {
+			return;
+		}
+		$registry->register_section(
+			self::SLIDER_SECTION,
+			array(
+				'label'       => __( 'Sliders', 'wir-mittendrin-core' ),
+				'description' => __( 'Standard settings for all slideshows and carousels. Each slider can deviate individually.', 'wir-mittendrin-core' ),
+				'capability'  => 'edit_theme_options',
+				'owner'       => 'plugin',
+				'area'        => 'design',
+			)
+		);
+		$int  = static fn( int $min, int $max ): array => array(
+			'type'    => 'integer',
+			'minimum' => $min,
+			'maximum' => $max,
+		);
+		$enum = static fn( array $values ): array => array( 'enum' => $values );
+		$defs = array(
+			'perView'       => array( 'integer', __( 'Visible slides on large screens', 'wir-mittendrin-core' ), $int( 1, 5 ) ),
+			'perViewTablet' => array( 'integer', __( 'Visible slides on tablets', 'wir-mittendrin-core' ), $int( 1, 3 ) ),
+			'perViewMobile' => array( 'integer', __( 'Visible slides on smartphones', 'wir-mittendrin-core' ), $int( 1, 2 ) ),
+			'gap'           => array( 'string', __( 'Space between slides', 'wir-mittendrin-core' ), $enum( array( '0', '1rem', '1.5rem', '2.5rem' ) ) ),
+			'aspectRatio'   => array( 'string', __( 'Image aspect ratio', 'wir-mittendrin-core' ), $enum( array( '', '16/9', '3/2', '4/3', '1', '3/4' ) ) ),
+			'height'        => array( 'string', __( 'Height', 'wir-mittendrin-core' ), $enum( array( '', '40vh', '60vh', '80vh' ) ) ),
+			'autoplay'      => array( 'boolean', __( 'Play automatically', 'wir-mittendrin-core' ), array() ),
+			'interval'      => array( 'integer', __( 'Milliseconds per slide', 'wir-mittendrin-core' ), $int( 3000, 15000 ) ),
+			'duration'      => array( 'integer', __( 'Duration of the transition (ms)', 'wir-mittendrin-core' ), $int( 200, 1200 ) ),
+			'effect'        => array( 'string', __( 'Transition', 'wir-mittendrin-core' ), $enum( array( 'slide', 'fade' ) ) ),
+			'loop'          => array( 'boolean', __( 'Start again after the last slide', 'wir-mittendrin-core' ), array() ),
+			'arrows'        => array( 'boolean', __( 'Previous and next buttons', 'wir-mittendrin-core' ), array() ),
+			'dots'          => array( 'boolean', __( 'Position dots', 'wir-mittendrin-core' ), array() ),
+		);
+		foreach ( $defs as $key => list( $type, $label, $schema ) ) {
+			$registry->register(
+				self::SLIDER_SECTION,
+				self::setting_key( $key ),
+				array(
+					'type'     => $type,
+					'default'  => self::SLIDER_FALLBACK[ $key ],
+					'label'    => $label,
+					'keywords' => array( 'slider', 'slideshow', 'carousel' ),
+					'schema'   => $schema,
+				)
+			);
+		}
+	}
+
+	/**
+	 * Schlüssel in der Registry (Kleinbuchstaben mit Unterstrich): `perView` → `per_view`.
+	 *
+	 * @param string $attribute Block-Attribut.
+	 */
+	public static function setting_key( string $attribute ): string {
+		return strtolower( (string) preg_replace( '/([A-Z])/', '_$1', $attribute ) );
+	}
+
+	/**
+	 * Veröffentlichte globale Slider-Standards (mit den Namen der Block-Attribute).
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function slider_globals(): array {
+		try {
+			$values = (array) Kernel::instance()->store->published( self::SLIDER_SECTION );
+		} catch ( \Throwable $e ) {
+			$values = array();
+		}
+		$out = self::SLIDER_FALLBACK;
+		foreach ( array_keys( self::SLIDER_FALLBACK ) as $key ) {
+			if ( array_key_exists( self::setting_key( $key ), $values ) ) {
+				$out[ $key ] = $values[ self::setting_key( $key ) ];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Wirksame Einstellungen eines Sliders: Block vor global vor Rückfall.
+	 *
+	 * @param array<string,mixed> $attrs Block-Attribute.
+	 * @return array<string,mixed>
+	 */
+	public static function slider_settings( array $attrs ): array {
+		$out = self::slider_globals();
+		foreach ( self::SLIDER_FALLBACK as $key => $fallback ) {
+			if ( array_key_exists( $key, $attrs ) && null !== $attrs[ $key ] ) {
+				$out[ $key ] = is_bool( $fallback ) ? (bool) $attrs[ $key ] : ( is_int( $fallback ) ? (int) $attrs[ $key ] : (string) $attrs[ $key ] );
+			}
+		}
+		$out['perView']       = max( 1, min( 5, (int) $out['perView'] ) );
+		$out['perViewTablet'] = max( 1, min( 3, (int) $out['perViewTablet'] ) );
+		$out['perViewMobile'] = max( 1, min( 2, (int) $out['perViewMobile'] ) );
+		$out['effect']        = in_array( $out['effect'], array( 'slide', 'fade' ), true ) ? $out['effect'] : 'slide';
+		if ( ! self::motion_allowed() ) {
+			$out['autoplay'] = false;
+			$out['effect']   = 'slide';
+		}
+		return $out;
+	}
+
+	/**
+	 * Ausgeblendete Slides nicht ausgeben.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function render_slide( string $content, array $block ): string {
+		return empty( $block['attrs']['isHidden'] ) ? $content : '';
+	}
+
+	/**
+	 * Slider ausgeben: ARIA-Angaben (WAI-ARIA-Karussellmuster), wirksame Einstellungen und
+	 * Bedienelemente in der Sprache der Webseite. Ohne JavaScript bleibt eine bedienbare Liste.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function render_slider( string $content, array $block ): string {
+		$attrs    = is_array( $block['attrs'] ?? null ) ? $block['attrs'] : array();
+		$settings = self::slider_settings( $attrs );
+		$is_slide = static fn( \WP_HTML_Tag_Processor $t ): bool => (bool) ( $t->has_class( 'wp-block-wir-mittendrin-slide' ) || $t->has_class( 'wp-block-post' ) );
+
+		$count = 0;
+		$scan  = new \WP_HTML_Tag_Processor( $content );
+		while ( $scan->next_tag() ) {
+			if ( $is_slide( $scan ) ) {
+				++$count;
+			}
+		}
+		if ( 0 === $count ) {
+			return $content;
+		}
+
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag() ) {
+			return $content;
+		}
+		$label = trim( (string) ( $attrs['label'] ?? '' ) );
+		$tags->set_attribute( 'role', 'region' );
+		$tags->set_attribute( 'aria-roledescription', __( 'carousel', 'wir-mittendrin-core' ) );
+		$tags->set_attribute( 'aria-label', '' !== $label ? $label : __( 'Slideshow', 'wir-mittendrin-core' ) );
+		$tags->set_attribute( 'data-wp-interactive', 'wir-mittendrin/slider' );
+		$tags->set_attribute( 'data-wp-init', 'callbacks.init' );
+		$tags->set_attribute(
+			'data-wm-settings',
+			(string) wp_json_encode(
+				array(
+					'autoplay' => $settings['autoplay'],
+					'interval' => $settings['interval'],
+					'effect'   => $settings['effect'],
+					'loop'     => $settings['loop'],
+				)
+			)
+		);
+		$vars = array(
+			'--wm-per-view'        => (string) $settings['perView'],
+			'--wm-per-view-tablet' => (string) $settings['perViewTablet'],
+			'--wm-per-view-mobile' => (string) $settings['perViewMobile'],
+			'--wm-gap'             => (string) $settings['gap'],
+			'--wm-duration'        => $settings['duration'] . 'ms',
+		);
+		if ( '' !== $settings['aspectRatio'] ) {
+			$vars['--wm-ratio'] = (string) $settings['aspectRatio'];
+		}
+		if ( '' !== $settings['height'] ) {
+			$vars['--wm-height'] = (string) $settings['height'];
+		}
+		$style = rtrim( (string) $tags->get_attribute( 'style' ), '; ' );
+		foreach ( $vars as $name => $value ) {
+			$style .= ( '' === $style ? '' : ';' ) . $name . ':' . preg_replace( '/[^a-z0-9.\/%-]/i', '', $value );
+		}
+		$tags->set_attribute( 'style', $style );
+
+		$index = 0;
+		while ( $tags->next_tag() ) {
+			if ( $tags->has_class( 'wp-block-wir-mittendrin-slider__track' ) ) {
+				// Scrollbarer Bereich: per Tastatur erreichbar (auch ohne JavaScript).
+				$tags->set_attribute( 'tabindex', '0' );
+				$tags->set_attribute( 'aria-label', __( 'Slides', 'wir-mittendrin-core' ) );
+			} elseif ( $is_slide( $tags ) ) {
+				++$index;
+				$tags->set_attribute( 'role', 'group' );
+				$tags->set_attribute( 'aria-roledescription', __( 'slide', 'wir-mittendrin-core' ) );
+				/* translators: 1: Nummer der Slide, 2: Anzahl. */
+				$tags->set_attribute( 'aria-label', sprintf( __( '%1$d of %2$d', 'wir-mittendrin-core' ), $index, $count ) );
+			}
+		}
+		$html = $tags->get_updated_html();
+		$pos  = strrpos( $html, '</div>' );
+		if ( false === $pos ) {
+			return $html;
+		}
+		return substr_replace( $html, self::slider_controls( $settings, $count ), $pos, 0 );
+	}
+
+	/**
+	 * Bedienelemente (ohne JavaScript verborgen).
+	 *
+	 * @param array<string,mixed> $settings Einstellungen.
+	 * @param int                 $count    Slides.
+	 */
+	private static function slider_controls( array $settings, int $count ): string {
+		$arrow = static fn( string $d ): string => '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="' . $d . '"/></svg>';
+		$out   = '<div class="wp-block-wir-mittendrin-slider__controls" hidden>';
+		if ( $settings['autoplay'] ) {
+			$out .= sprintf(
+				'<button type="button" class="wp-block-wir-mittendrin-slider__pause" aria-pressed="false" data-label-pause="%1$s" data-label-play="%2$s">%1$s</button>',
+				esc_attr__( 'Pause', 'wir-mittendrin-core' ),
+				esc_attr__( 'Play', 'wir-mittendrin-core' )
+			);
+		}
+		if ( $settings['arrows'] ) {
+			$out .= sprintf( '<button type="button" class="wp-block-wir-mittendrin-slider__prev" aria-label="%s">%s</button>', esc_attr__( 'Previous slide', 'wir-mittendrin-core' ), $arrow( 'M14.6 7 9.6 12l5 5-1.1 1.1L7.4 12l6.1-6.1z' ) );
+		}
+		if ( $settings['dots'] && $count > 1 ) {
+			$out .= '<div class="wp-block-wir-mittendrin-slider__dots" role="group" aria-label="' . esc_attr__( 'Choose a slide', 'wir-mittendrin-core' ) . '">';
+			for ( $i = 1; $i <= $count; $i++ ) {
+				/* translators: %d: Nummer der Slide. */
+				$out .= '<button type="button" class="wp-block-wir-mittendrin-slider__dot" aria-label="' . esc_attr( sprintf( __( 'Show slide %d', 'wir-mittendrin-core' ), $i ) ) . '"' . ( 1 === $i ? ' aria-current="true"' : '' ) . '></button>';
+			}
+			$out .= '</div>';
+		}
+		if ( $settings['arrows'] ) {
+			$out .= sprintf( '<button type="button" class="wp-block-wir-mittendrin-slider__next" aria-label="%s">%s</button>', esc_attr__( 'Next slide', 'wir-mittendrin-core' ), $arrow( 'M9.4 17l5-5-5-5 1.1-1.1 6.1 6.1-6.1 6.1z' ) );
+		}
+		$out .= '</div>';
+		/* translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt. */
+		$out .= '<div class="wp-block-wir-mittendrin-slider__live" aria-live="polite" aria-atomic="true" data-template="' . esc_attr__( 'Slide %1$d of %2$d', 'wir-mittendrin-core' ) . '"></div>';
+		return $out;
 	}
 }
