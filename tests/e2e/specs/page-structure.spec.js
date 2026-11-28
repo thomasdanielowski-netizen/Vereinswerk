@@ -60,6 +60,10 @@ test.describe( 'Seitenaufbau', () => {
 			.getByRole( 'button', { name: 'Hide on the website' } )
 			.click();
 		await expect( items.nth( 0 ) ).toContainText( 'Hidden' );
+		// Im Editor-Bereich deutlich markiert (Stylesheet im iframe geladen).
+		const hiddenBlock = editor.canvas.locator( '.is-vw-hidden' );
+		await expect( hiddenBlock ).toHaveCount( 1 );
+		await expect( hiddenBlock ).toHaveCSS( 'opacity', '0.5' );
 
 		// Löschen nur nach Bestätigung; „Keep section“ bricht ab.
 		await items.nth( 3 ).getByRole( 'button', { name: 'Delete' } ).click();

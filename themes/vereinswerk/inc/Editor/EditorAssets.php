@@ -22,6 +22,17 @@ final class EditorAssets {
 	 */
 	public static function register(): void {
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue' ) );
+		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_canvas' ) );
+	}
+
+	/**
+	 * Markierungen im Editor-Rahmen (iframe); nur im Admin, nie im Frontend.
+	 */
+	public static function enqueue_canvas(): void {
+		if ( ! is_admin() ) {
+			return;
+		}
+		wp_enqueue_style( 'vereinswerk-editor-canvas', Theme::url( 'assets/css/editor-canvas.css' ), array(), VEREINSWERK_THEME_VERSION );
 	}
 
 	/**
