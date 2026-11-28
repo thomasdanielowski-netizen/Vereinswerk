@@ -1,6 +1,6 @@
 # Testkatalog Vereinswerk
 
-Stand: 28.11.2026 · Projektphase: 3 (Ergebnisse der Phase 3 im Abschnitt „Ergebnisse Phase 3“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
+Stand: 28.11.2026 · Projektphase: 4a (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“ und „Ergebnisse Phase 4a“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
 Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](../projekt/anforderungsmatrix.md) · [Entwicklungsplan](../entwicklungsplan.md) · Protokolle: `docs/tests/manuell.md`, `docs/tests/nutzertests/`, `docs/tests/performance.md` (entstehen ab Phase 2)
 
@@ -704,3 +704,17 @@ CI-Lauf siehe Phasenbericht 3 (Branch `claude/phase-3-design-system`). Emulierte
 | `T-PERF-FONTS` | Playwright-Zählung: ≤ 2 Familien, ≤ 4 WOFF2-Dateien, lokal; Lighthouse CI folgt (Phase 9) |
 | `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** – Bewertung durch den Auftraggeber anhand Phasenbericht 3; Selbsteinschätzung im Bericht |
 | E2E in Firefox und WebKit | alle E2E-Tests (16) zusätzlich in Firefox und WebKit (Playwright-Engines, emuliert; ersetzt nicht T-MAN-BROWSER) |
+
+## Ergebnisse Phase 4a (28.11.2026)
+
+Geprüft wurde der klickbare Entwurf (`docs/ux/entwurf/`, Beispieldaten), nicht das Produkt. CI-Job „ux“ siehe Phasenbericht 4a (Branch `claude/phase-4a-ux-entwuerfe`). Alle Prüfungen laufen emuliert in Chromium. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-A11Y-ADMIN` | **Vorprüfung am Entwurf**: axe (keine „serious“/„critical“) auf 14 Bildschirmen × Einsteiger/Experte × 1440/1024/768/390 px (112 Prüfungen, tests/ux). Der Nachweis am Produkt folgt in 4b. |
+| `T-VIS-ADMIN` | Referenz für 4b: 56 Bildschirmfotos der Entwürfe (14 Bildschirme, beide Modi, 1440/768 px) in docs/berichte/phase-4a/. Der Pixelvergleich am Produkt folgt in 4b. |
+| `T-MAN-UX-REVIEW` | **nicht durchgeführt** – Selbstprüfung mit der Einsteiger-Checkliste (docs/ux/einsteiger-checkliste.md); die Bewertung durch den Auftraggeber steht aus (Freigabe der Entwürfe). |
+| Tastaturabläufe Entwurf | 7 Abläufe in tests/ux: Designwechsel mit Dialog und Rückgängig, Assistent komplett, Abschnitt ausblenden/verschieben und Rückgängig, Vorlage einfügen, Farbset als Entwurf und Veröffentlichen, Rollen, Suche (emuliert) |
+| Überlauf und Konsolenfehler Entwurf | kein horizontaler Überlauf und keine Konsolenfehler in allen 112 Kombinationen aus Bildschirm, Modus und Breite |
+| Logik der Bedienbausteine | Vitest tests/js/admin-ui.test.js (Kontrastampel, Suche mit Synonymen und Umlauten, Entwurfstext) |
+| Informeller Nutzertest | **nicht durchgeführt** – Testleitfaden und Protokollvorlage liegen in docs/ux/ bereit; Protokolle gehören nach docs/tests/nutzertests/ |
