@@ -9,13 +9,14 @@
 	},
 	"workspaces": [
 		"themes/vereinswerk",
-		"plugins/vereinswerk-core"
+		"plugins/vereinswerk-core",
+		"packages/admin-ui"
 	],
 	"scripts": {
 		"build": "npm run build --workspaces --if-present",
 		"start": "npm run start --workspaces --if-present",
-		"lint:js": "wp-scripts lint-js themes/vereinswerk/src themes/vereinswerk/assets/js tests/e2e tests/visual tests/js tools packages/contrast",
-		"lint:css": "wp-scripts lint-style \"themes/vereinswerk/**/*.{css,scss}\" \"!**/build/**\" \"!**/node_modules/**\"",
+		"lint:js": "wp-scripts lint-js themes/vereinswerk/src themes/vereinswerk/assets/js tests/e2e tests/visual tests/js tools packages/contrast packages/admin-ui/src prototypes/admin/src tests/ux",
+		"lint:css": "wp-scripts lint-style \"themes/vereinswerk/**/*.{css,scss}\" \"packages/admin-ui/src/**/*.scss\" \"prototypes/admin/src/**/*.scss\" \"!**/build/**\" \"!**/node_modules/**\"",
 		"test:js": "wp-scripts test-unit-js tests/js",
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js --project chromium",
 		"test:e2e:all": "playwright test --config tests/e2e/playwright.config.js",
@@ -33,7 +34,9 @@
 		"seed:review": "node tools/local-env/seed-review-site.mjs",
 		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:contrast && npm run check:backlog",
 		"zip": "npm run build && node tools/build-zip.mjs",
-		"i18n": "node tools/i18n/build.mjs"
+		"i18n": "node tools/i18n/build.mjs",
+		"build:ux": "node tools/ux/build.mjs",
+		"start:ux": "npx http-server docs/ux/entwurf -p 8890 -c-1 || python3 -m http.server 8890 -d docs/ux/entwurf"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",

@@ -1,0 +1,17 @@
+{
+	"name": "@vereinswerk/admin-ui",
+	"version": "0.3.0-dev",
+	"private": true,
+	"description": "Bedienbausteine und Admin-Designsystem der Vereinswerk-Verwaltung auf Basis von @wordpress/components (ADR-026).",
+	"license": "GPL-2.0-or-later",
+	"main": "src/index.js",
+	"sideEffects": [
+		"*.scss"
+	],
+	"dependencies": {
+		"@wordpress/components": "45.0.0",
+		"@wordpress/compose": "9.2.0",
+		"@wordpress/element": "10.2.0",
+		"@wordpress/icons": "21.0.0"
+	}
+}
