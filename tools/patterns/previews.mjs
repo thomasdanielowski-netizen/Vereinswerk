@@ -49,7 +49,7 @@ foreach ( ${ JSON.stringify( patterns.map( ( p ) => p.slug ) )
 	$id = wp_insert_post( array(
 		'post_type' => 'page', 'post_status' => 'publish', 'post_title' => 'wm-preview-' . $slug,
 		'post_name' => 'wm-preview-' . $slug, 'page_template' => 'page-ohne-titel',
-		'post_content' => \\WirMittendrin\\Theme\\Editor\\PatternLibrary::content( 'wir-mittendrin/' . $slug ),
+		'post_content' => wp_slash( \\WirMittendrin\\Theme\\Editor\\PatternLibrary::content( 'wir-mittendrin/' . $slug ) ),
 		'meta_input' => array( '_wm_preview' => 1 ),
 	) );
 	$out[ $slug ] = get_permalink( $id );
@@ -83,6 +83,7 @@ try {
 		const png = join( tmp, `${ p.slug }.png` );
 		await page.screenshot( {
 			path: png,
+			fullPage: true,
 			clip: { x: 0, y: box.y, width: 1280, height },
 		} );
 		execFileSync( 'python3', [

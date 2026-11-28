@@ -43,6 +43,8 @@
 	}
 
 	&__button {
+		align-items: center;
+		display: inline-flex;
 		flex: 0 0 auto;
 		min-height: 44px;
 	}
