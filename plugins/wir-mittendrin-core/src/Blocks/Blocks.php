@@ -328,6 +328,10 @@ final class Blocks {
 				// Scrollbarer Bereich: per Tastatur erreichbar (auch ohne JavaScript).
 				$tags->set_attribute( 'tabindex', '0' );
 				$tags->set_attribute( 'aria-label', __( 'Slides', 'wir-mittendrin-core' ) );
+			} elseif ( $tags->has_class( 'wp-block-post-template' ) ) {
+				// Beitragskarussell: Die Liste wird zur reinen Spur, die Einträge sind Slides
+				// (Rolle „group“ nach dem Karussell-Muster). Sonst enthielte die Liste keine Listeneinträge.
+				$tags->set_attribute( 'role', 'none' );
 			} elseif ( $is_slide( $tags ) ) {
 				++$index;
 				$tags->set_attribute( 'role', 'group' );

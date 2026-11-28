@@ -112,5 +112,6 @@ class SliderTest extends WP_UnitTestCase {
 		$html = do_blocks( '<!-- wp:wir-mittendrin/slider {"type":"posts"} --><div class="wp-block-wir-mittendrin-slider is-type-posts"><div class="wp-block-wir-mittendrin-slider__track"><!-- wp:query {"query":{"perPage":2,"postType":"post","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query --></div></div><!-- /wp:wir-mittendrin/slider -->' );
 		$this->assertStringContainsString( 'aria-label="1 of 2"', $html );
 		$this->assertStringContainsString( 'aria-label="2 of 2"', $html );
+		$this->assertMatchesRegularExpression( '/<ul[^>]*class="wp-block-post-template[^"]*"[^>]*role="none"|<ul[^>]*role="none"[^>]*class="wp-block-post-template/', $html, 'Die Liste ist nur die Spur (axe „list“).' );
 	}
 }

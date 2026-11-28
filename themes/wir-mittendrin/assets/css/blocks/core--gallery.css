@@ -99,3 +99,22 @@
 	outline: 3px solid var(--wp--preset--color--focus);
 	outline-offset: 2px;
 }
+
+/*
+ * Bildunterschriften auf schmalen Bildschirmen unter dem Bild statt darüber:
+ * Core legt sie mit begrenzter Höhe und eigenem Scrollbereich auf das Bild;
+ * auf schmalen Kacheln wird der Text dann abgeschnitten (axe:
+ * scrollable-region-focusable).
+ */
+@media (max-width: 600px) {
+
+	.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+		background: none;
+		color: inherit;
+		max-height: none;
+		overflow: visible;
+		padding: 0.25rem 0 0;
+		position: static;
+		text-shadow: none;
+	}
+}
