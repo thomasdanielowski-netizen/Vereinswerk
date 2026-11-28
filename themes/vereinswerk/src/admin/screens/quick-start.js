@@ -227,9 +227,9 @@ const layoutOptions = ( library, category ) =>
 			description: i.description,
 		} ) );
 
-function FrontPageFlow() {
+function FrontPageFlow( { preset } ) {
 	const { library, error } = useLibrary();
-	const [ layout, setLayout ] = useState( '' );
+	const [ layout, setLayout ] = useState( preset );
 	if ( error ) {
 		return <LoadError message={ error } />;
 	}
@@ -282,11 +282,11 @@ function FrontPageFlow() {
 	);
 }
 
-function PageFlow() {
+function PageFlow( { preset } ) {
 	const { can } = useApp();
 	const { library, error } = useLibrary();
 	const [ title, setTitle ] = useState( '' );
-	const [ layout, setLayout ] = useState( '' );
+	const [ layout, setLayout ] = useState( preset );
 	const [ menu, setMenu ] = useState( true );
 	if ( error ) {
 		return <LoadError message={ error } />;
@@ -612,8 +612,11 @@ const FLOWS = {
 
 export default function QuickStart( { route } ) {
 	const { can } = useApp();
-	const id = route.split( '/' )[ 2 ] ?? '';
+	const [ , , id = '', layout = '' ] = route.split( '/' );
 	const allowed = flows( can ).some( ( f ) => f.id === id );
 	const Component = allowed ? FLOWS[ id ] : null;
-	return Component ? <Component /> : <Choose />;
+	const preset = /^[a-z0-9-]+$/.test( layout )
+		? `vereinswerk/${ layout }`
+		: '';
+	return Component ? <Component preset={ preset } /> : <Choose />;
 }

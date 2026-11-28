@@ -296,3 +296,20 @@
 .vw-tour p {
 	margin: 0 32px 16px;
 }
+
+.vw-prepublish__list {
+	margin: 0;
+	padding-left: 1.2em;
+
+	li {
+		margin-bottom: 8px;
+	}
+
+	.components-button {
+		margin-left: 4px;
+	}
+}
+
+.vw-prepublish__ok {
+	color: #00733a;
+}

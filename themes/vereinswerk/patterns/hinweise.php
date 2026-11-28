@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo wp_json_encode( __( 'Notices', 'vereinswerk' ) ); ?>},"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-abschnitt-hell"><!-- wp:group {"className":"is-style-hinweis-info","layout":{"type":"constrained"}} -->
 <div class="wp-block-group is-style-hinweis-info"><!-- wp:paragraph -->
 <p><?php echo wp_kses_post( __( '<strong>Note:</strong> The office is closed between Christmas and New Year.', 'vereinswerk' ) ); ?></p>

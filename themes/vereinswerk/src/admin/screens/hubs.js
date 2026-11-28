@@ -171,6 +171,24 @@ export function DesignHub() {
 						),
 						route: '/gestalten/boxen',
 					},
+					{
+						id: 'home-page',
+						title: __( 'Home page', 'vereinswerk' ),
+						text: __(
+							'Sections of the home page in the page structure',
+							'vereinswerk'
+						),
+						route: '/gestalten/startseite',
+					},
+					{
+						id: 'page-layouts',
+						title: __( 'Page layouts', 'vereinswerk' ),
+						text: __(
+							'Ready-made sections and home pages',
+							'vereinswerk'
+						),
+						route: '/gestalten/seitenlayouts',
+					},
 					...( isExpert
 						? [
 								{

@@ -305,7 +305,7 @@ final class Assistant {
 		$logo      = (int) get_option( 'site_logo' );
 		$front     = $page_on ? get_post( $page_on ) : null;
 		$blogname  = (string) get_option( 'blogname' );
-		$org_draft = $org ? array() !== $org->draft( 'organization' ) : false;
+		$org_draft = $org ? ! empty( $org->draft( 'organization' )['changes'] ) : false;
 		return array(
 			'name'              => (string) ( $values['name'] ?? '' ) !== '' ? (string) $values['name'] : $blogname,
 			'description'       => (string) ( $values['description'] ?? '' ) !== '' ? (string) $values['description'] : (string) get_option( 'blogdescription' ),
@@ -583,7 +583,7 @@ final class Assistant {
 		if ( array() === $changes ) {
 			return array();
 		}
-		$had_draft = array() !== $store->draft( 'organization' );
+		$had_draft = ! empty( $store->draft( 'organization' )['changes'] );
 		try {
 			$etag = $store->save_draft( 'organization', $changes, $store->etag( 'organization' ) );
 			if ( $had_draft ) {

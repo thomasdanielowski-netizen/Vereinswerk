@@ -224,9 +224,21 @@ final class AdminShell {
 			),
 			'drafts'          => AdminRestController::drafts(),
 			'setup'           => $can['manage'] ? Assistant::progress() : null,
+			'frontPageEdit'   => self::front_page_structure_url(),
 			'can'             => $can,
 			'version'         => VEREINSWERK_THEME_VERSION,
 		);
+	}
+
+	/**
+	 * Startseite im Seitenaufbau öffnen (nur mit statischer Startseite, E01.16, E02.11).
+	 */
+	private static function front_page_structure_url(): string {
+		$front = (int) get_option( 'page_on_front' );
+		if ( 'page' !== get_option( 'show_on_front' ) || ! $front || ! current_user_can( 'edit_post', $front ) ) {
+			return '';
+		}
+		return add_query_arg( 'vw_panel', 'seitenaufbau', (string) get_edit_post_link( $front, 'raw' ) );
 	}
 
 	/**

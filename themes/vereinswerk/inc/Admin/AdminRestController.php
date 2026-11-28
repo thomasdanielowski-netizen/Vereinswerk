@@ -170,7 +170,7 @@ final class AdminRestController {
 						),
 					);
 				}
-			}
+			}//end foreach
 			$styles[] = array(
 				'style'      => $name,
 				'label'      => $label,

@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo wp_json_encode( __( 'Quote', 'vereinswerk' ) ); ?>},"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-abschnitt-hell"><!-- wp:quote -->
 <blockquote class="wp-block-quote"><!-- wp:paragraph -->
 <p><?php echo esc_html__( '“I can be myself here. And on Thursdays I cook for everyone.”', 'vereinswerk' ); ?></p>

@@ -1,0 +1,295 @@
+/**
+ * Prüfungen vor dem Veröffentlichen (Plan §9, A29.25–27, A14.31/32, Phase 4b-2).
+ *
+ * Reine Funktionen über den Blockbaum: Sie liefern Hinweise, blockieren aber nie. Texte
+ * werden in der Oberfläche übersetzt; hier stehen nur Kennungen und Zahlen.
+ */
+import { AA, contrast } from '../../../../packages/contrast/index.js';
+
+export const PLACEHOLDER_PATH = '/assets/images/vorlagen/';
+export const LONG_PARAGRAPH_WORDS = 120;
+
+const IMAGE_BLOCKS = [ 'core/image', 'core/media-text' ];
+
+/**
+ * Alle Blöcke in Dokumentreihenfolge (Tiefensuche).
+ *
+ * @param {Array} blocks Blöcke.
+ * @return {Array} Flache Liste.
+ */
+export function flatten( blocks = [] ) {
+	const out = [];
+	const walk = ( list ) =>
+		list.forEach( ( block ) => {
+			out.push( block );
+			walk( block.innerBlocks ?? [] );
+		} );
+	walk( blocks );
+	return out;
+}
+
+/**
+ * Sichtbarer Text eines Rich-Text-Werts (ohne Tags).
+ *
+ * @param {*} value Wert (String oder RichTextData).
+ */
+export function plainText( value ) {
+	return String( value ?? '' )
+		.replace( /<[^>]*>/g, ' ' )
+		.replace( /&nbsp;/g, ' ' )
+		.replace( /\s+/g, ' ' )
+		.trim();
+}
+
+/**
+ * Bildadresse und Alternativtext eines Bild-Blocks.
+ *
+ * @param {Object} block Block.
+ */
+function imageOf( block ) {
+	if ( block.name === 'core/media-text' ) {
+		return block.attributes.mediaType === 'image'
+			? { url: block.attributes.mediaUrl, alt: block.attributes.mediaAlt }
+			: null;
+	}
+	return { url: block.attributes.url, alt: block.attributes.alt };
+}
+
+/**
+ * Bilder ohne Alternativtext (A14.32).
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function missingAlt( blocks ) {
+	return flatten( blocks )
+		.filter( ( b ) => IMAGE_BLOCKS.includes( b.name ) )
+		.filter( ( b ) => {
+			const image = imageOf( b );
+			return image?.url && ! String( image.alt ?? '' ).trim();
+		} )
+		.map( ( b ) => ( { type: 'alt', clientId: b.clientId } ) );
+}
+
+/**
+ * Platzhalterbilder aus Vorlagen, die noch nicht ersetzt wurden.
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function placeholderImages( blocks ) {
+	return flatten( blocks )
+		.filter( ( b ) => {
+			if ( b.name === 'core/cover' ) {
+				return String( b.attributes.url ?? '' ).includes(
+					PLACEHOLDER_PATH
+				);
+			}
+			return (
+				IMAGE_BLOCKS.includes( b.name ) &&
+				String( imageOf( b )?.url ?? '' ).includes( PLACEHOLDER_PATH )
+			);
+		} )
+		.map( ( b ) => ( { type: 'placeholder', clientId: b.clientId } ) );
+}
+
+/**
+ * Überschriftenhierarchie (A29.25): übersprungene Ebenen, weitere Hauptüberschriften,
+ * leere Überschriften.
+ *
+ * @param {Array}   blocks    Blöcke.
+ * @param {boolean} titleIsH1 Der Seitentitel ist bereits die Hauptüberschrift (H1).
+ */
+export function headingIssues( blocks, titleIsH1 = true ) {
+	const issues = [];
+	let previous = titleIsH1 ? 1 : 0;
+	let h1 = titleIsH1 ? 1 : 0;
+	flatten( blocks )
+		.filter( ( b ) => b.name === 'core/heading' )
+		.forEach( ( b ) => {
+			if ( ! plainText( b.attributes.content ) ) {
+				issues.push( { type: 'heading-empty', clientId: b.clientId } );
+				return;
+			}
+			const level = Number( b.attributes.level ?? 2 );
+			if ( level === 1 ) {
+				h1++;
+				if ( h1 > 1 ) {
+					issues.push( {
+						type: 'heading-h1',
+						clientId: b.clientId,
+					} );
+				}
+			}
+			if ( previous > 0 && level > previous + 1 ) {
+				issues.push( {
+					type: 'heading-skip',
+					clientId: b.clientId,
+					from: previous,
+					to: level,
+				} );
+			}
+			previous = level;
+		} );
+	return issues;
+}
+
+/**
+ * Links in einem Rich-Text-Wert.
+ *
+ * @param {*} value Wert.
+ * @return {string[]} Ziele ('' für Links ohne Ziel).
+ */
+export function linksIn( value ) {
+	const html = String( value ?? '' );
+	const out = [];
+	const re = /<a\b([^>]*)>/gi;
+	let match;
+	while ( ( match = re.exec( html ) ) ) {
+		const href = match[ 1 ].match( /href\s*=\s*"([^"]*)"/i );
+		out.push( href ? href[ 1 ].trim() : '' );
+	}
+	return out;
+}
+
+const isEmptyTarget = ( url ) => {
+	const value = String( url ?? '' ).trim();
+	return value === '' || value === '#';
+};
+
+/**
+ * Links und Buttons ohne Ziel sowie Links auf PDF-Dateien (A29.27).
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function linkIssues( blocks ) {
+	const issues = [];
+	flatten( blocks ).forEach( ( b ) => {
+		const targets = [];
+		if ( b.name === 'core/button' ) {
+			targets.push( b.attributes.url ?? '' );
+		}
+		if ( b.name === 'core/file' ) {
+			targets.push( b.attributes.href ?? '' );
+		}
+		[ 'content', 'text', 'citation' ].forEach( ( key ) => {
+			if (
+				b.attributes?.[ key ] !== undefined &&
+				b.name !== 'core/button'
+			) {
+				targets.push( ...linksIn( b.attributes[ key ] ) );
+			}
+		} );
+		if ( targets.some( isEmptyTarget ) ) {
+			issues.push( { type: 'link-empty', clientId: b.clientId } );
+		}
+		if ( targets.some( ( t ) => /\.pdf(\?|#|$)/i.test( t ) ) ) {
+			issues.push( { type: 'pdf', clientId: b.clientId } );
+		}
+	} );
+	return issues;
+}
+
+/**
+ * Farbe eines Blocks auflösen (eigener Wert oder Palette).
+ *
+ * @param {Object} attributes Attribute.
+ * @param {string} kind       'text' oder 'background'.
+ * @param {Object} palette    Slug => Farbe.
+ */
+function colorOf( attributes, kind, palette ) {
+	const custom = attributes.style?.color?.[ kind ];
+	if ( custom && ! String( custom ).startsWith( 'var:' ) ) {
+		return custom;
+	}
+	const slug =
+		kind === 'text' ? attributes.textColor : attributes.backgroundColor;
+	if ( slug && palette[ slug ] ) {
+		return palette[ slug ];
+	}
+	if ( custom && String( custom ).startsWith( 'var:preset|color|' ) ) {
+		return palette[ String( custom ).split( '|' ).pop() ] ?? null;
+	}
+	return null;
+}
+
+/**
+ * Schwacher Kontrast eigener Text-/Hintergrundfarben (nur dort, wo beide am Block gesetzt sind).
+ *
+ * @param {Array}  blocks  Blöcke.
+ * @param {Object} palette Slug => Farbe.
+ */
+export function contrastIssues( blocks, palette = {} ) {
+	return flatten( blocks )
+		.map( ( b ) => {
+			const fg = colorOf( b.attributes ?? {}, 'text', palette );
+			const bg = colorOf( b.attributes ?? {}, 'background', palette );
+			if ( ! fg || ! bg ) {
+				return null;
+			}
+			const ratio = contrast( fg, bg );
+			return ratio !== null && ratio < AA.text
+				? { type: 'contrast', clientId: b.clientId, ratio }
+				: null;
+		} )
+		.filter( Boolean );
+}
+
+/**
+ * Sehr lange Absätze (Hinweis zur verständlichen Textgestaltung, A29.26).
+ *
+ * @param {Array}  blocks Blöcke.
+ * @param {number} words  Grenze.
+ */
+export function longParagraphs( blocks, words = LONG_PARAGRAPH_WORDS ) {
+	return flatten( blocks )
+		.filter( ( b ) => b.name === 'core/paragraph' )
+		.filter(
+			( b ) =>
+				plainText( b.attributes.content ).split( ' ' ).filter( Boolean )
+					.length > words
+		)
+		.map( ( b ) => ( { type: 'long-text', clientId: b.clientId } ) );
+}
+
+/**
+ * Alle Prüfungen.
+ *
+ * @param {Array}  blocks  Blöcke.
+ * @param {Object} options { titleIsH1, palette }.
+ */
+export function runChecks( blocks, options = {} ) {
+	return [
+		...missingAlt( blocks ),
+		...placeholderImages( blocks ),
+		...headingIssues( blocks, options.titleIsH1 ?? true ),
+		...linkIssues( blocks ),
+		...contrastIssues( blocks, options.palette ?? {} ),
+		...longParagraphs( blocks ),
+	];
+}
+
+/**
+ * Hinweise zu einem Bild (A14.31): Dateigröße, Breite für die Verwendung, Format.
+ *
+ * @param {Object} media { filesize, width, mime }.
+ * @param {string} align Ausrichtung des Blocks ('full', 'wide', …).
+ * @return {string[]} Kennungen: 'large-file', 'too-small', 'png-photo'.
+ */
+export function imageHints( media, align = '' ) {
+	if ( ! media ) {
+		return [];
+	}
+	const hints = [];
+	const size = Number( media.filesize ?? 0 );
+	const width = Number( media.width ?? 0 );
+	if ( size > 1024 * 1024 ) {
+		hints.push( 'large-file' );
+	}
+	const needed = { full: 1600, wide: 1200 }[ align ] ?? 0;
+	if ( needed && width && width < needed ) {
+		hints.push( 'too-small' );
+	}
+	if ( media.mime === 'image/png' && size > 500 * 1024 ) {
+		hints.push( 'png-photo' );
+	}
+	return hints;
+}

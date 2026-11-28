@@ -54,15 +54,17 @@ final class EditorAssets {
 			'vereinswerk-editor',
 			'window.vereinswerkEditor = ' . wp_json_encode(
 				array(
-					'mode'      => $mode,
-					'openPanel' => isset( $_GET['vw_panel'] ) ? sanitize_key( wp_unslash( $_GET['vw_panel'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
-					'style'     => isset( $_GET['vw_style'] ) ? sanitize_key( wp_unslash( $_GET['vw_style'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
-					'tour'      => isset( $_GET['vw_tour'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
-					'adminUrl'  => admin_url( '/' ),
-					'boxesUrl'  => current_user_can( 'edit_theme_options' ) ? admin_url( 'admin.php?page=vereinswerk#/gestalten/boxen' ) : '',
-					'helpUrl'   => admin_url( 'admin.php?page=vereinswerk#/hilfe' ),
-					'library'   => PatternLibrary::editor_data(),
-					'usage'     => self::style_usage(),
+					'mode'        => $mode,
+					'openPanel'   => isset( $_GET['vw_panel'] ) ? sanitize_key( wp_unslash( $_GET['vw_panel'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'style'       => isset( $_GET['vw_style'] ) ? sanitize_key( wp_unslash( $_GET['vw_style'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'tour'        => isset( $_GET['vw_tour'] ), // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige-Steuerung.
+					'adminUrl'    => admin_url( '/' ),
+					'boxesUrl'    => current_user_can( 'edit_theme_options' ) ? admin_url( 'admin.php?page=vereinswerk#/gestalten/boxen' ) : '',
+					'helpUrl'     => admin_url( 'admin.php?page=vereinswerk#/hilfe' ),
+					'library'     => PatternLibrary::editor_data(),
+					'usage'       => self::style_usage(),
+					'siteEditor'  => self::site_editor_drafts(),
+					'frontPageId' => 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0,
 				)
 			) . ';',
 			'before'
@@ -80,10 +82,27 @@ final class EditorAssets {
 		}
 		$out = array();
 		foreach ( (array) ( UsageIndex::summary()['styles'] ?? array() ) as $key => $entry ) {
-			$style = substr( (string) $key, (int) strrpos( (string) $key, '/' ) + 1 );
+			$style                     = substr( (string) $key, (int) strrpos( (string) $key, '/' ) + 1 );
 			$out[ $style ]['elements'] = ( $out[ $style ]['elements'] ?? 0 ) + (int) ( $entry['count'] ?? 0 );
 			$out[ $style ]['pages']    = max( $out[ $style ]['pages'] ?? 0, (int) ( $entry['posts'] ?? 0 ) );
 		}
 		return $out;
+	}
+
+	/**
+	 * Im Website-Editor: offene Vereinswerk-Entwürfe (Q1.05). Sonst null.
+	 *
+	 * @return array{drafts: int, url: string}|null
+	 */
+	public static function site_editor_drafts(): ?array {
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( null === $screen || 'site-editor' !== $screen->id ) {
+			return null;
+		}
+		$drafts = \Vereinswerk\Theme\Admin\AdminRestController::drafts();
+		return array(
+			'drafts' => (int) $drafts['total'],
+			'url'    => admin_url( 'admin.php?page=vereinswerk#/gestalten/farben' ),
+		);
 	}
 }

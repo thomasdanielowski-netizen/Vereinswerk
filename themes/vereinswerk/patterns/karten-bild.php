@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo wp_json_encode( __( 'Three cards with image', 'vereinswerk' ) ); ?>},"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-abschnitt-hell"><!-- wp:heading {"textAlign":"center","className":"is-style-markenwort"} -->
 <h2 class="wp-block-heading has-text-align-center is-style-markenwort"><?php echo wp_kses_post( __( 'What we do <strong>together</strong>', 'vereinswerk' ) ); ?></h2>
 <!-- /wp:heading -->

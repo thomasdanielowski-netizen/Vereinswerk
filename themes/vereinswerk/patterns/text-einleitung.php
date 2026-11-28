@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo wp_json_encode( __( 'Introduction text in two columns', 'vereinswerk' ) ); ?>},"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-abschnitt-hell"><!-- wp:heading -->
 <h2 class="wp-block-heading"><?php echo esc_html__( 'About us', 'vereinswerk' ); ?></h2>
 <!-- /wp:heading -->

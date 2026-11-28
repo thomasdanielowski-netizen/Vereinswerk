@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>","dimRatio":0,"minHeight":520,"minHeightUnit":"px","align":"full","className":"vw-hero is-style-welle-unten","layout":{"type":"constrained"}} -->
+<!-- wp:cover {"metadata":{"name":<?php echo wp_json_encode( __( 'Banner with wave', 'vereinswerk' ) ); ?>},"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>","dimRatio":0,"minHeight":520,"minHeightUnit":"px","align":"full","className":"vw-hero is-style-welle-unten","layout":{"type":"constrained"}} -->
 <div class="wp-block-cover alignfull vw-hero is-style-welle-unten" style="min-height:520px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
 <div class="wp-block-group alignwide"><!-- wp:heading {"level":1} -->
 <h1 class="wp-block-heading"><?php echo esc_html__( 'Welcome to our club', 'vereinswerk' ); ?></h1>

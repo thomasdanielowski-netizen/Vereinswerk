@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:cover {"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>","dimRatio":0,"minHeight":560,"minHeightUnit":"px","align":"full","className":"vw-hero","layout":{"type":"constrained"}} -->
+<!-- wp:cover {"metadata":{"name":<?php echo wp_json_encode( __( 'Banner with image', 'vereinswerk' ) ); ?>},"url":"<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>","dimRatio":0,"minHeight":560,"minHeightUnit":"px","align":"full","className":"vw-hero","layout":{"type":"constrained"}} -->
 <div class="wp-block-cover alignfull vw-hero" style="min-height:560px"><span aria-hidden="true" class="wp-block-cover__background has-background-dim-0 has-background-dim"></span><img class="wp-block-cover__image-background" alt="" src="<?php echo esc_url( get_theme_file_uri( 'assets/images/vorlagen/banner.jpg' ) ); ?>" data-object-fit="cover"/><div class="wp-block-cover__inner-container"><!-- wp:group {"align":"wide","layout":{"type":"constrained","contentSize":"760px","justifyContent":"left"}} -->
 <div class="wp-block-group alignwide"><!-- wp:heading {"level":1,"className":"is-style-markenwort","fontSize":"display"} -->
 <h1 class="wp-block-heading is-style-markenwort has-display-font-size"><?php echo wp_kses_post( __( 'Together <strong>in the middle</strong> of life', 'vereinswerk' ) ); ?></h1>

@@ -1477,3 +1477,23 @@
 		}
 	}
 }
+
+/* Seitenlayouts (Phase 4b-2) */
+.vw-layouts__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		border-top: 1px solid var(--vwa-border);
+		display: flex;
+		gap: var(--vwa-space-3);
+		justify-content: space-between;
+		padding: var(--vwa-space-3) 0;
+
+		p {
+			margin: 4px 0 0;
+		}
+	}
+}

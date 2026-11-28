@@ -14,7 +14,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:group {"align":"full","className":"is-style-abschnitt-akzent","layout":{"type":"constrained"}} -->
+<!-- wp:group {"metadata":{"name":<?php echo wp_json_encode( __( 'Call to take part', 'vereinswerk' ) ); ?>},"align":"full","className":"is-style-abschnitt-akzent","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull is-style-abschnitt-akzent"><!-- wp:heading {"textAlign":"center"} -->
 <h2 class="wp-block-heading has-text-align-center"><?php echo esc_html__( 'Become part of our community', 'vereinswerk' ); ?></h2>
 <!-- /wp:heading -->

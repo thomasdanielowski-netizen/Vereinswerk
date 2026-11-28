@@ -34,6 +34,7 @@ import Tools from './screens/tools';
 import Help from './screens/help';
 import Assistant from './screens/assistant';
 import QuickStart from './screens/quick-start';
+import { HomePage, PageLayouts } from './screens/page-layouts';
 
 const SCREENS = {
 	'/': Cockpit,
@@ -45,6 +46,8 @@ const SCREENS = {
 	'/gestalten/fussbereich': FooterSettings,
 	'/gestalten/navigation': Navigation,
 	'/gestalten/boxen': Boxes,
+	'/gestalten/startseite': HomePage,
+	'/gestalten/seitenlayouts': PageLayouts,
 	'/verwalten': ManageHub,
 	'/verwalten/vereinsdaten': Organization,
 	'/verwalten/module': Modules,

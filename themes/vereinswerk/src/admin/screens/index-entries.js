@@ -43,6 +43,14 @@ export const NAV = () => [
 				path: '/gestalten/boxen',
 				label: __( 'Boxes and sections', 'vereinswerk' ),
 			},
+			{
+				path: '/gestalten/startseite',
+				label: __( 'Home page', 'vereinswerk' ),
+			},
+			{
+				path: '/gestalten/seitenlayouts',
+				label: __( 'Page layouts', 'vereinswerk' ),
+			},
 		],
 	},
 	{
@@ -76,6 +84,55 @@ export const NAV = () => [
  * Bildschirme mit Synonymen.
  */
 export const SCREEN_INDEX = () => [
+	{
+		id: 'screen-home-page',
+		task: 'design',
+		route: '/gestalten/startseite',
+		label: __( 'Home page', 'vereinswerk' ),
+		area: __( 'Design the website', 'vereinswerk' ),
+		keywords: [
+			__(
+				'start page, front page, first page, sections, page structure, banner',
+				'vereinswerk'
+			),
+		],
+	},
+	{
+		id: 'screen-page-layouts',
+		task: 'design',
+		route: '/gestalten/seitenlayouts',
+		label: __( 'Page layouts', 'vereinswerk' ),
+		area: __( 'Design the website', 'vereinswerk' ),
+		keywords: [
+			__(
+				'templates, patterns, sections, layout, ready-made, page template',
+				'vereinswerk'
+			),
+		],
+	},
+	{
+		id: 'screen-assistant',
+		task: 'manage',
+		route: '/assistent',
+		label: __( 'Setup assistant', 'vereinswerk' ),
+		area: __( 'Overview', 'vereinswerk' ),
+		keywords: [
+			__( 'set up, first steps, wizard, start, setup', 'vereinswerk' ),
+		],
+	},
+	{
+		id: 'screen-quick-start',
+		task: 'content',
+		route: '/schnellstart',
+		label: __( 'Quick start', 'vereinswerk' ),
+		area: __( 'Overview', 'vereinswerk' ),
+		keywords: [
+			__(
+				'new page, new post, create, write, add to menu',
+				'vereinswerk'
+			),
+		],
+	},
 	{
 		id: 'screen-designs',
 		task: 'design',

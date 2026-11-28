@@ -233,43 +233,10 @@ final class PatternLibrary {
 		if ( '' !== $file && preg_match( '#^[a-z0-9-]+$#', substr( $name, 12 ) ) && is_readable( $file ) ) {
 			ob_start();
 			include $file;
-			$content = (string) ob_get_clean();
-			if ( ! str_contains( $content, '<!-- wp:pattern ' ) ) {
-				$header  = get_file_data( $file, array( 'title' => 'Title' ) );
-				$content = self::name_section( $content, translate_with_gettext_context( (string) $header['title'], 'Pattern title', 'vereinswerk' ) );
-			}
-			return self::expand( $content, $depth );
+			return self::expand( (string) ob_get_clean(), $depth );
 		}
 		$pattern = WP_Block_Patterns_Registry::get_instance()->get_registered( $name );
 		return null === $pattern ? '' : self::expand( (string) $pattern['content'], $depth );
-	}
-
-	/**
-	 * Dem ersten Block eines Abschnitts einen Namen geben (`metadata.name`), damit der
-	 * Seitenaufbau „Drei Karten mit Bild“ statt „Gruppe“ zeigt.
-	 *
-	 * @param string $content Blockinhalt.
-	 * @param string $title   Name.
-	 */
-	public static function name_section( string $content, string $title ): string {
-		if ( '' === $title ) {
-			return $content;
-		}
-		return (string) preg_replace_callback(
-			'#<!-- wp:([a-z0-9/-]+)( (\{.*?\}))? (/?)-->#s',
-			static function ( array $m ) use ( $title ): string {
-				$attrs = isset( $m[3] ) && '' !== $m[3] ? json_decode( $m[3], true ) : array();
-				$attrs = is_array( $attrs ) ? $attrs : array();
-				if ( isset( $attrs['metadata']['name'] ) ) {
-					return $m[0];
-				}
-				$attrs['metadata']         = isset( $attrs['metadata'] ) && is_array( $attrs['metadata'] ) ? $attrs['metadata'] : array();
-				$attrs['metadata']['name'] = $title;
-				return '<!-- wp:' . $m[1] . ' ' . serialize_block_attributes( $attrs ) . ' ' . $m[4] . '-->';
-			},
-			$content,
-			1
-		);
 	}
 
 	/**

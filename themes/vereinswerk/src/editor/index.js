@@ -31,6 +31,7 @@ import { layout } from '@wordpress/icons';
 import { registerPlugin } from '@wordpress/plugins';
 import { detectOverrides, resetOverride, styleOf } from './inheritance';
 import PageStructure from './page-structure';
+import './prepublish';
 import { isHidden } from './summary';
 import './editor.scss';
 
@@ -416,4 +417,28 @@ registerPlugin( 'vereinswerk-tour', {
 			</>
 		);
 	},
+} );
+
+/* Q1.05: Hinweis im Website-Editor, wenn in Vereinswerk ein unveröffentlichter Entwurf liegt. */
+domReady( () => {
+	const info = config.siteEditor;
+	if ( ! info || ! info.drafts ) {
+		return;
+	}
+	dispatch( noticesStore ).createWarningNotice(
+		__(
+			'There are unpublished changes in Vereinswerk. Changes made here and the Vereinswerk draft can affect the same properties – publish or discard the draft in Vereinswerk first.',
+			'vereinswerk'
+		),
+		{
+			id: 'vereinswerk-draft',
+			isDismissible: true,
+			actions: [
+				{
+					label: __( 'Open Vereinswerk', 'vereinswerk' ),
+					url: info.url,
+				},
+			],
+		}
+	);
 } );
