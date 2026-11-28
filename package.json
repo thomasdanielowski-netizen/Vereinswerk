@@ -36,7 +36,8 @@
 		"zip": "npm run build && node tools/build-zip.mjs",
 		"i18n": "node tools/i18n/build.mjs",
 		"build:ux": "node tools/ux/build.mjs",
-		"start:ux": "npx http-server docs/ux/entwurf -p 8890 -c-1 || python3 -m http.server 8890 -d docs/ux/entwurf"
+		"start:ux": "npx http-server docs/ux/entwurf -p 8890 -c-1 || python3 -m http.server 8890 -d docs/ux/entwurf",
+		"test:ux": "playwright test --config tests/ux/playwright.config.js"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "4.14.1",

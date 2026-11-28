@@ -450,3 +450,40 @@
 		}
 	}
 }
+
+.vwa-notices {
+	display: flex;
+	flex-direction: column;
+	gap: var(--vwa-space-2);
+}
+
+.vwa-notice {
+	align-items: center;
+	background: #1e1e1e;
+	border-radius: var(--vwa-radius-sm);
+	box-shadow: var(--vwa-shadow-lg);
+	color: #fff;
+	display: flex;
+	gap: var(--vwa-space-3);
+	padding: var(--vwa-space-3) var(--vwa-space-2) var(--vwa-space-3) var(--vwa-space-4);
+
+	&__text {
+		flex: 1;
+		margin: 0;
+	}
+
+	&__action.components-button.is-link,
+	&__close.components-button {
+		color: #fff;
+	}
+
+	&__action.components-button.is-link {
+		font-weight: 600;
+	}
+
+	&__close.components-button:focus-visible,
+	&__action.components-button:focus-visible {
+		outline: 2px solid #fff;
+		outline-offset: 2px;
+	}
+}

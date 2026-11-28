@@ -1,10 +1,14 @@
 /**
  * App-Hülle der Vereinswerk-Verwaltung (Entwurf Phase 4a, Q4).
  */
-import { Button, SearchControl, SnackbarList } from '@wordpress/components';
+import { Button, SearchControl } from '@wordpress/components';
 import { useMemo, useState } from '@wordpress/element';
 import { external, seen } from '@wordpress/icons';
-import { SegmentedControl, searchSettings } from '@vereinswerk/admin-ui';
+import {
+	Notices,
+	SegmentedControl,
+	searchSettings,
+} from '@vereinswerk/admin-ui';
 import { DESIGNS, ORG, SEARCH_INDEX } from './data';
 import { go, useRoute, useStore } from './store';
 import Cockpit from './screens/cockpit';
@@ -337,7 +341,7 @@ export default function App() {
 				</>
 			) }
 			<div className="vw-snackbars">
-				<SnackbarList notices={ notices } onRemove={ dismiss } />
+				<Notices notices={ notices } onRemove={ dismiss } />
 			</div>
 		</div>
 	);

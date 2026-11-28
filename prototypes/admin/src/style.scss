@@ -853,8 +853,7 @@ body {
 		margin: 0 0 8px;
 
 		span {
-			color: var(--p-accent);
-			filter: brightness(0.75);
+			color: var(--p-accent-text);
 		}
 	}
 
@@ -1011,6 +1010,24 @@ body {
 	margin-bottom: var(--vwa-space-4);
 	width: 100%;
 
+	@media (max-width: 600px) {
+
+		thead {
+			display: none;
+		}
+
+		tr {
+			border-bottom: 1px solid var(--vwa-border);
+			display: grid;
+			padding: var(--vwa-space-2) 0;
+		}
+
+		td {
+			border: 0;
+			padding: 2px 0;
+		}
+	}
+
 	th,
 	td {
 		border-bottom: 1px solid var(--vwa-border);
@@ -1042,6 +1059,7 @@ body {
 		background: #fff;
 		border-bottom: 1px solid var(--vwa-border);
 		display: flex;
+		flex-wrap: wrap;
 		gap: var(--vwa-space-2);
 		padding: var(--vwa-space-2) var(--vwa-space-3);
 	}
@@ -1713,8 +1731,8 @@ body {
 .vw-snackbars {
 	bottom: var(--vwa-space-4);
 	left: 50%;
-	max-width: min(640px, calc(100vw - 32px));
 	position: fixed;
 	transform: translateX(-50%);
+	width: min(640px, calc(100vw - 32px));
 	z-index: 1000;
 }

@@ -62,7 +62,10 @@ export default function EditorFrame( {
 				</Button>
 			</div>
 			<div className="vw-editor__body">
+				{ /* Scrollbarer Bereich muss per Tastatur erreichbar sein (axe: scrollable-region-focusable). */ }
+				{  }
 				<div
+					tabIndex={ 0 }
 					className="vw-editor__canvas"
 					role="region"
 					aria-label="Seiteninhalt (nachgebildet)"

@@ -56,6 +56,7 @@ function SitePreview( { values } ) {
 			style={ {
 				'--p-primary': values.primary,
 				'--p-accent': values.accent,
+				'--p-accent-text': values.accentText,
 				'--p-bg': values.background,
 				'--p-text': values.text,
 				'--p-button': values.button,
@@ -122,6 +123,7 @@ export default function ColorsFonts() {
 			accent: set.colors[ 2 ],
 			button: set.colors[ 2 ],
 			text: set.colors[ 3 ],
+			accentText: set.accentText,
 		} );
 	};
 

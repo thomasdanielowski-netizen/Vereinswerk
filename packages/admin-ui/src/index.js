@@ -7,6 +7,7 @@ export { default as ColorField, ContrastLight } from './components/color-field';
 export { default as ChoiceTiles } from './components/choice-tiles';
 export { default as ConfirmDialog } from './components/confirm-dialog';
 export { default as SegmentedControl } from './components/segmented-control';
+export { default as Notices } from './components/notices';
 export {
 	Advanced,
 	EmptyState,
