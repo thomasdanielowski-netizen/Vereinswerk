@@ -60,7 +60,7 @@
 | Pakete | reproduzierbar gebaut (zwei Bauläufe, gleiche Prüfsummen) |
 | CI Lauf 46154130468 | abgebrochen durch neuen Push; vorher zwei Befunde: Kernel-Kopie nicht synchron (Formatierung, behoben) und Theme Check: `Update URI` unzulässig (entfernt, siehe oben) |
 | CI Baseline-Lauf | Lauf **46154893212** (Commit `50c4d8d`, `[visual-baseline]`): **alle 16 Jobs grün**, darunter E2E Chromium/Firefox/WebKit und Paketbau mit Theme Check und Plugin Check. Neue Baseline: 64 Verwaltungsaufnahmen geändert (Name in der Kopfzeile, 16 Bildschirme × 2 Modi × 2 Breiten); Aufnahmen der Webseiten unverändert (eine Aufnahme mit Abweichungen nur in der Kantenglättung, unter der Prüfschwelle, nicht übernommen) |
-| CI Prüflauf | Lauf gegen die übernommene Baseline: Ergebnis im Nachtrag |
+| CI Prüflauf | Lauf **46155750146** (Commit `8cb1612`) gegen die übernommene Baseline: **alle 16 Jobs grün** |
 
 **Visuelle Baseline:** Die Aufnahmen der Verwaltung zeigen den Namen in Menü und Kopfzeile und werden deshalb in der CI neu erzeugt (`[visual-baseline]`) und übernommen.
 
@@ -87,5 +87,5 @@
 
 1. ~~Schreibweise~~ **bestätigt** (Freigabe 9: „Schreibweise passt“).
 2. Soll das GitHub-Repository ebenfalls umbenannt werden (machst du in den GitHub-Einstellungen)?
-3. **Schutz vor fremden Updates (ADR-030 Nr. 4):** Sollen Theme und Plugin später außerhalb von wordpress.org verteilt werden (dann `Update URI` mit einer begründeten Ausnahme bei Theme Check / Plugin Check) oder über das Verzeichnis? Mein Vorschlag: mit dem Update-Weg in Phase 9 entscheiden; bis dahin bleibt alles prüffrei.
+3. ~~Schutz vor fremden Updates~~ **entschieden** (Freigabe 10): `Update URI` nach ADR-004 mit genau einer zugelassenen Meldung bei Theme Check und Plugin Check; umgesetzt mit Phase 5a.
 4. ~~Freigabe von 4b-2~~ **erteilt** (Freigabe 9).

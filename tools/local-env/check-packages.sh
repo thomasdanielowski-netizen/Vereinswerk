@@ -36,17 +36,24 @@ wp plugin install "$PLUGIN_ZIP" --activate
 wp plugin activate theme-check plugin-check > /dev/null
 
 echo "=== Theme Check ($(basename "$THEME_ZIP"))"
-wp theme-check run wir-mittendrin | tee "$REPORT/theme-check.txt"
+wp theme-check run wir-mittendrin | tee "$REPORT/theme-check.txt" || true
 echo "=== Plugin Check ($(basename "$PLUGIN_ZIP"))"
 wp plugin check wir-mittendrin-core --format=csv | tee "$REPORT/plugin-check.csv" || true
 
 echo "=== PHP-Fehlerprotokoll"
 if [ -s "$DIR/debug.log" ]; then cat "$DIR/debug.log"; exit 1; else echo "keine Einträge"; fi
 
-if grep -q "^REQUIRED" "$REPORT/theme-check.txt"; then
+# Einzige zugelassene Meldung: der Header „Update URI“. Er ist für Pakete außerhalb von
+# wordpress.org gedacht – genau unser Vertriebsweg (ADR-004, Freigabe 10, A03.01/A03.28).
+# Alle anderen Pflichtverstöße und Fehler brechen ab.
+UPDATE_URI_THEME='^REQUIRED[[:space:]]+Update URI: is found from your style.css header'
+UPDATE_URI_PLUGIN=',ERROR,plugin_updater_detected,.*Use of the Update URI header'
+if grep "^REQUIRED" "$REPORT/theme-check.txt" | grep -Evq "$UPDATE_URI_THEME"; then
 	echo "✗ Theme Check meldet Pflichtverstöße."; exit 1
 fi
-if grep -q ",ERROR," "$REPORT/plugin-check.csv"; then
+if grep ",ERROR," "$REPORT/plugin-check.csv" | grep -Evq "$UPDATE_URI_PLUGIN"; then
 	echo "✗ Plugin Check meldet Fehler."; exit 1
 fi
-echo "✓ Pakete installiert; Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler."
+grep -Eq "$UPDATE_URI_THEME" "$REPORT/theme-check.txt" && echo "ℹ Zugelassen: Theme Check meldet „Update URI“ (ADR-004, Freigabe 10)."
+grep -Eq "$UPDATE_URI_PLUGIN" "$REPORT/plugin-check.csv" && echo "ℹ Zugelassen: Plugin Check meldet „Update URI“ (ADR-004, Freigabe 10)."
+echo "✓ Pakete installiert; Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (außer der zugelassenen Meldung zu „Update URI“)."

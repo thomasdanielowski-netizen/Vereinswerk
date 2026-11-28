@@ -410,3 +410,14 @@ Wortlaut der Freigabe: „Schreibweise passt, 4b-2 freigegeben“.
 | Teilphase 4b-2 | freigegeben; die in 4b-2 umgesetzten Backlog-Einträge (78) sind damit abgenommen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; die Nutzertest-Runde 1 steht weiter aus (Status „nicht durchgeführt“) |
 | ADR-028, ADR-029 | entschieden (bisher vorgeschlagen; Bestätigung mit der Freigabe von 4b-2 vorgesehen) |
 | Offen, nicht entschieden | Umbenennung des GitHub-Repositorys; Schutz vor fremden Updates und Verteilungsweg (ADR-030 Nr. 4, mit Phase 9); Termin und Teilnehmende der Nutzertest-Runde 1; Planung von Phase 5 |
+
+## Freigabe 10 – Plan Phase 5 (28.11.2026)
+
+Wortlaut: „plane Phase 5“; dazu die Auswahl auf die Planungsfragen. Plan Phase 5 (Teilphase 5a im Detail, 5b als Skizze) freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Schnitt | Phase 5 in **zwei Teilphasen** mit eigenem Bericht, eigenen ZIPs und eigener Freigabe: **5a Bausteine** (Abschnittsoptionen, 18 Boxentypen mit Varianten, 10 Hero-Layouts, Abschnittsmuster, Slider/Karussell, Galerien inkl. P2-Varianten, Kennzahl, Animationen, Bildfokus Desktop/Smartphone, Experteneinstellungen aus Freigabe 8); **5b Ganze Seiten und Abnahme** (27 Seitenvorlagen, 6 Startseiten, Templates, Blog, FAQ/Downloads, Mitgliedschaft/Spende als statische Seiten, statische Vorschaubilder, Abnahme in 4 Designs × 4 Breiten) |
+| Darstellungen von Modulinhalten | **mit den Modulen in Phase 6.** Phase 5 liefert die allgemeinen Bausteine (Karte, Raster, Karussell), Phase 6 bindet sie an echte Daten. Auf Phase 6 umgestellt (46 Einträge, jeweils mit Begründung): A18.23–30, A20.19–26, A21.16–20, A22.09–13, A12.08, A12.10–12, A24.10, A10.17, A10.19–23, A10.28, A10.36, A09.07–10, A09.13, A09.14, A09.18. Keine Abschwächung, nur andere Phase. Projekt-, Veranstaltungs-, Personen- und Partnerbox (A13) entstehen in 5a mit manuellem Inhalt |
+| `Update URI` | **jetzt setzen** nach ADR-004 (eigener Vertrieb über GitHub Releases). Die Paketprüfung lässt genau die eine Meldung zu diesem Header bei Theme Check und Plugin Check zu; alle anderen Pflichtfehler und echter Updater-Code bleiben gesperrt. Abnahmekriterien von A03.01 und A03.28 entsprechend ergänzt. ADR-030 Nr. 4 korrigiert: Der Vertriebsweg war mit ADR-004 bereits entschieden |
+| Phase 5a | beginnt nach Plan auf Branch `claude/phase-5a-bausteine`; Version am Ende 0.5.0 |

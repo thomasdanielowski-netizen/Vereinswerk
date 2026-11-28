@@ -52,11 +52,11 @@ Wildcard-Verweise in anderen Dokumenten (z. B. ADRs) bedeuten: `T-VIS-SITE-*` = 
 | A15: A15.01–A15.32 | 32 | Kopfbereich und Navigation | Theme (Template Parts header-\*); Theme (Template Parts top-bar); Theme (Template Parts, Organisationskern); Theme+Plugin (Core-Breadcrumbs-Block seit 7.0 mit Styling, JSON-LD im SEO-Modul) | 3, 4b, 5 | T-E2E-HEADER, T-VIS-HEADER-FOOTER, T-A11Y-CONTRAST, T-USER-02, T-A11Y-FOCUS, T-A11Y-NAV, T-E2E-BREADCRUMBS, T-E2E-NAV-MOBILE, T-A11Y-TARGET-SIZE, T-A11Y-KEYBOARD, T-VIS-RESPONSIVE | 25× geplant · 7× automatisiert – bestanden |
 | A16: A16.01–A16.24 | 24 | Fußbereich | Theme (Template Parts footer-\*); Theme (Template Parts, Organisationskern); Theme+Plugin (Template Parts, Modul Partner) | 3, 4b, 5 | T-E2E-FOOTER, T-VIS-HEADER-FOOTER, T-A11Y-KEYBOARD | 17× geplant · 7× automatisiert – bestanden |
 | A17: A17.01–A17.37 | 37 | Farben, Typografie und globale Gestaltung | Theme (theme.json, Global Styles); Theme (Kontrast-Validator packages/contrast, Admin-Shell) | 3, 4b, 5 | T-E2E-GLOBAL-STYLES, T-USER-03, T-UNIT-TOKENS, T-UNIT-PATTERN-LINT, T-VIS-DESIGNS, T-UNIT-CONTRAST, T-VIS-RESPONSIVE, T-E2E-NO-EXTERNAL, T-UNIT-LICENSE-REGISTER, T-E2E-ANIMATION | 36× geplant · 1× automatisiert – bestanden |
-| A18: A18.01–A18.32 | 32 | Förderprojekte | Plugin (Modul Projekte); Theme+Plugin (Patterns, Modul Projekte); Theme+Plugin (Templates archive-vw_project, Modul Projekte); Plugin (wir-mittendrin/query-filter); Theme+Plugin (Templates single-vw_project, Modul Projekte); Plugin (wir-mittendrin/progress) | 5, 6 | T-UNIT-CPT-PROJECT, T-E2E-MODULES, T-E2E-PROJECT, T-VIS-ARCHIVES, T-A11Y-KEYBOARD, T-UNIT-PROGRESS, T-USER-04 | 32× geplant |
+| A18: A18.01–A18.32 | 32 | Förderprojekte | Plugin (Modul Projekte); Theme+Plugin (Patterns, Modul Projekte); Theme+Plugin (Templates archive-vw_project, Modul Projekte); Plugin (wir-mittendrin/query-filter); Theme+Plugin (Templates single-vw_project, Modul Projekte); Plugin (wir-mittendrin/progress) | 6 | T-UNIT-CPT-PROJECT, T-E2E-MODULES, T-E2E-PROJECT, T-VIS-ARCHIVES, T-A11Y-KEYBOARD, T-UNIT-PROGRESS, T-USER-04 | 32× geplant |
 | A19: A19.01–A19.19 | 19 | Aktuelles, Blog und Neuigkeiten | Prozess; Theme (Templates, Patterns: Aktuelles); Theme+Plugin (Patterns, Query Loop); Plugin (wir-mittendrin/query-filter); Plugin (wir-mittendrin/slider) | 5 | T-MAN-CODE-REVIEW, T-VIS-ARCHIVES, T-E2E-POSTS, T-PERF-QUERIES, T-USER-06 | 19× geplant |
-| A20: A20.01–A20.30 | 30 | Veranstaltungen | Plugin (Modul Veranstaltungen); Plugin (wir-mittendrin/event-calendar); Theme+Plugin (Patterns, wir-mittendrin/event-list); Plugin (wir-mittendrin/slider); Theme+Plugin (Templates single-vw_event, Modul Veranstaltungen); Plugin (wir-mittendrin/event-ics) | 5, 6 | T-UNIT-CPT-EVENT, T-E2E-MODULES, T-E2E-EVENT, T-UNIT-EVENT-RECURRENCE, T-E2E-EVENT-CALENDAR, T-A11Y-KEYBOARD, T-VIS-ARCHIVES, T-UNIT-EVENT-ICS, T-UNIT-HOOKS-DOC, T-MAN-PLUGIN-COMPAT | 30× geplant |
-| A21: A21.01–A21.21 | 21 | Team, Vorstand und Ansprechpartner | Plugin (Modul Personen); Theme+Plugin (Patterns, Modul Personen); Theme+Plugin (Templates single-vw_person, Modul Personen) | 5, 6 | T-UNIT-CPT-PERSON, T-E2E-PERSON, T-E2E-MODULES, T-SEC-PERSON-DATA, T-VIS-ARCHIVES | 21× geplant |
-| A22: A22.01–A22.14 | 14 | Partner, Sponsoren und Unterstützer | Plugin (Modul Partner); Theme+Plugin (Patterns, Modul Partner) | 5, 6 | T-UNIT-CPT-PARTNER, T-E2E-MODULES, T-E2E-PARTNER, T-VIS-ARCHIVES, T-VIS-LOGOS | 14× geplant |
+| A20: A20.01–A20.30 | 30 | Veranstaltungen | Plugin (Modul Veranstaltungen); Plugin (wir-mittendrin/event-calendar); Theme+Plugin (Patterns, wir-mittendrin/event-list); Plugin (wir-mittendrin/slider); Theme+Plugin (Templates single-vw_event, Modul Veranstaltungen); Plugin (wir-mittendrin/event-ics) | 6 | T-UNIT-CPT-EVENT, T-E2E-MODULES, T-E2E-EVENT, T-UNIT-EVENT-RECURRENCE, T-E2E-EVENT-CALENDAR, T-A11Y-KEYBOARD, T-VIS-ARCHIVES, T-UNIT-EVENT-ICS, T-UNIT-HOOKS-DOC, T-MAN-PLUGIN-COMPAT | 30× geplant |
+| A21: A21.01–A21.21 | 21 | Team, Vorstand und Ansprechpartner | Plugin (Modul Personen); Theme+Plugin (Patterns, Modul Personen); Theme+Plugin (Templates single-vw_person, Modul Personen) | 6 | T-UNIT-CPT-PERSON, T-E2E-PERSON, T-E2E-MODULES, T-SEC-PERSON-DATA, T-VIS-ARCHIVES | 21× geplant |
+| A22: A22.01–A22.14 | 14 | Partner, Sponsoren und Unterstützer | Plugin (Modul Partner); Theme+Plugin (Patterns, Modul Partner) | 6 | T-UNIT-CPT-PARTNER, T-E2E-MODULES, T-E2E-PARTNER, T-VIS-ARCHIVES, T-VIS-LOGOS | 14× geplant |
 | A23: A23.01–A23.17 | 17 | Spenden und Unterstützung | Theme+Plugin (Patterns, wir-mittendrin/donation); Plugin (Modul Spenden, wir-mittendrin/donation); Plugin (wir-mittendrin/donation, Organisationskern) | 5, 6 | T-VIS-PATTERNS, T-E2E-DONATION, T-A11Y-KEYBOARD, T-UNIT-DONATION, T-MAN-TEXT-REVIEW, T-SEC-PAYMENT, T-UNIT-HOOKS-DOC, T-MAN-PLUGIN-COMPAT | 17× geplant |
 | A24: A24.01–A24.13 | 13 | Mitgliedschaft | Theme+Plugin (Patterns, Modul Mitgliedschaft); Plugin (Modul Mitgliedschaft); Plugin (wir-mittendrin/membership-tiers); Plugin (wir-mittendrin/downloads); Plugin (Modul Formulare); Plugin (Modul Formulare, Modul Mitgliedschaft); Prozess | 5, 6 | T-VIS-PATTERNS, T-E2E-MEMBERSHIP, T-UNIT-MEMBERSHIP, T-MAN-CODE-REVIEW, T-UNIT-HOOKS-DOC | 13× geplant |
 | A25: A25.01–A25.36 | 36 | Kontakt und Formulare | Plugin (Modul Formulare, wir-mittendrin/form) | 6 | T-E2E-FORM-SUBMIT, T-E2E-MODULES, T-E2E-FORM-BUILDER, T-UNIT-FORM-VALIDATION, T-A11Y-FORMS, T-MAN-UX-REVIEW, T-UNIT-FORM-SPAM, T-SEC-FORMS, T-SEC-NONCE-CSRF, T-E2E-FORM-CACHE, T-UNIT-FORM-RATELIMIT, T-UNIT-MAIL-HEADER, T-UNIT-FORM-RETENTION, T-UNIT-CRYPTO-KEYRING, T-E2E-NO-EXTERNAL, T-E2E-PLUGIN-COMPAT | 36× geplant |
@@ -306,16 +306,18 @@ Zuordnung jeder Einzelkomponente (Namen gemäß Plan §4–§12, z. B. Design-Ma
 | Phase | Anforderungen (Phase genannt) | davon erste Phase | P1 / P2 / P3 (erste Phase) |
 |---|---|---|---|
 | 1 | 36 | 36 | 36 / 0 / 0 |
-| 1b | 86 | 86 | 86 / 0 / 0 |
-| 2 | 167 | 162 | 162 / 0 / 0 |
-| 3 | 321 | 240 | 240 / 0 / 0 |
-| 4a | 87 | 15 | 15 / 0 / 0 |
-| 4b | 457 | 284 | 284 / 0 / 0 |
-| 5 | 475 | 353 | 346 / 7 / 0 |
-| 6 | 414 | 195 | 193 / 1 / 1 |
-| 7 | 147 | 54 | 54 / 0 / 0 |
-| 8 | 224 | 69 | 69 / 0 / 0 |
+| 1b | 85 | 85 | 85 / 0 / 0 |
+| 2 | 158 | 153 | 153 / 0 / 0 |
+| 3 | 318 | 237 | 237 / 0 / 0 |
+| 4a | 74 | 2 | 2 / 0 / 0 |
+| 4b | 403 | 272 | 272 / 0 / 0 |
+| 5 | 462 | 318 | 312 / 6 / 0 |
+| 6 | 415 | 240 | 237 / 2 / 1 |
+| 7 | 135 | 44 | 44 / 0 / 0 |
+| 8 | 211 | 69 | 69 / 0 / 0 |
 | 9 | 121 | 68 | 67 / 0 / 1 |
+
+Stand: Freigabe 10 (28.11.2026), aus dem Backlog neu berechnet (Phasenangaben „a–b“ zählen jede Phase dazwischen). Die vorige Fassung dieser Tabelle war nach den Phasenverschiebungen aus Freigabe 8 nicht nachgezogen worden.
 
 ## 8. P2-Umfang (Verschiebung nach 1.1 nur mit Abstimmung)
 

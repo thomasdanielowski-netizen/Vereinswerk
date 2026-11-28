@@ -6,6 +6,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Header `Update URI` in Theme und Plugin (eigener Vertrieb nach ADR-004): WordPress fragt für diese Pakete nicht bei wordpress.org nach Updates; die Paketprüfung lässt genau diese eine Meldung von Theme Check und Plugin Check zu (Freigabe 10)
+
 ## [0.4.1] – 28.11.2026 (Umbenennung; Funktionsumfang wie 0.4.0; nicht für den Produktivbetrieb)
 
 ### Changed

@@ -4,6 +4,7 @@
  * Plugin URI:        https://github.com/thomasdanielowski-netizen/Vereinswerk
  * Description:       Companion plugin for the Wir-mittendrin theme: projects, events, team, partners, donations, membership and privacy-friendly forms. Content stays available when the theme is changed.
  * Version:           0.4.1
+ * Update URI:        https://github.com/thomasdanielowski-netizen/Vereinswerk
  * Requires at least: 7.1
  * Requires PHP:      8.3
  * Author:            Wir-mittendrin-Projekt

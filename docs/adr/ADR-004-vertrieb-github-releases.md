@@ -35,6 +35,11 @@
 - Keine automatische Sichtbarkeit im wordpress.org-Verzeichnis.
 - Theme Check und Plugin Check werden trotzdem als Qualitätswerkzeug eingesetzt (Plan 13, 20).
 
+## Fortschreibung 28.11.2026 (Freigabe 10)
+
+- `Update URI` ist ab 0.5.0 in Theme und Plugin gesetzt (ADR-030 Nr. 4).
+- Theme Check und Plugin Check melden den Header als Pflichtfehler; die Paketprüfung lässt genau diese eine Meldung zu. A03.01 und A03.28 sind um diese Ausnahme ergänzt.
+
 ## Offene Punkte und Validierung
 
 - Release-Prozess, Schlüsselrotation und Kompromittierungsablauf in `docs/entwickler/release.md` (Phase 9).

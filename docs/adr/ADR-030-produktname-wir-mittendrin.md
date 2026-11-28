@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (28.11.2026, Vorgabe des Auftraggebers); Nr. 4 offen |
+| Status | **entschieden** (28.11.2026, Vorgabe des Auftraggebers; Schreibweise bestätigt mit Freigabe 9; Nr. 4 entschieden mit Freigabe 10) |
 | Datum | 28.11.2026 |
 | Entscheider | Auftraggeber |
 | Betrifft | gesamtes Repository: Theme, Begleitplugin, Kernel, Admin-App, Tests, Werkzeuge, Dokumentation |
@@ -36,12 +36,14 @@
    - die Adresse des GitHub-Repositorys (`…/Vereinswerk`), solange es nicht umbenannt wird
    - der Wortlaut des Projektauftrags (Original, mit Nachtrag)
    - historische Angaben, die den alten Namen als Entscheidung festhalten (A01.02, dieses ADR)
-4. **Schutz vor fremden Updates – offen, zur Entscheidung:**
-   - Der Header `Update URI` würde WordPress daran hindern, für unsere Kurznamen bei wordpress.org nach Updates zu fragen.
-   - Theme Check meldet ihn aber als Pflichtfehler („nur für Themes außerhalb des Verzeichnisses“), Plugin Check ebenso. Das widerspricht den Abnahmekriterien von **A03.01** („Theme Check ohne Fehler“) und **A03.28** („Plugin Check ohne Fehler“).
-   - Deshalb ist der Header **nicht** gesetzt. Ein erster Versuch in diesem Schritt fiel in der CI am Theme Check durch und wurde zurückgenommen.
-   - Bis zur Entscheidung gilt: Die Kurznamen sind derzeit im Verzeichnis frei (Nr. 5), das Risiko besteht nur, wenn dort später jemand denselben Kurznamen anmeldet.
-   - Entscheidung mit dem Update-Weg in Phase 9 (ADR-018): entweder Verteilung außerhalb von wordpress.org mit `Update URI` (dann gelten A03.01/A03.28 mit dieser einen Ausnahme), oder Verteilung über das Verzeichnis (dann sichern die eigenen, dort registrierten Kurznamen ab).
+4. **Schutz vor fremden Updates (Freigabe 10):**
+   - Theme und Plugin tragen den Header `Update URI` mit der Repository-Adresse. WordPress fragt für diese Pakete deshalb nicht bei wordpress.org nach Updates.
+   - Grundlage ist **ADR-004** (entschieden): Vertrieb über GitHub Releases mit eigenem Update-Kanal über `Update URI`. Theme Check und Plugin Check dienen dort ausdrücklich als Qualitätswerkzeug.
+   - **Korrektur:** In der ersten Fassung dieses ADR stand, der Vertriebsweg sei offen. Das war falsch; ADR-004 hatte ihn bereits entschieden.
+   - Theme Check und Plugin Check melden den Header als Pflichtfehler, weil er nur für Pakete außerhalb des Verzeichnisses gedacht ist – also genau für unseren Weg. Die Paketprüfung (`tools/local-env/check-packages.sh`) lässt **genau diese eine Meldung** zu; jede andere Pflichtmeldung und echter Updater-Code bleiben gesperrt.
+   - A03.01 und A03.28 sind um diese begründete Ausnahme ergänzt (Vorgabe des Auftraggebers, Freigabe 10).
+   - Ein erster Versuch ohne diese Ausnahme war am 28.11.2026 in der CI am Theme Check gescheitert und zunächst zurückgenommen worden.
+   - Die eigentliche Update-Prüfung (Filter `update_themes_{hostname}` / `update_plugins_{hostname}`, signierte Manifeste) folgt in Phase 9 (ADR-018).
 5. **Verfügbarkeit (Stand 28.11.2026):**
    - `wir-mittendrin` und `wir-mittendrin-core` sind im Plugin- und im Theme-Verzeichnis von wordpress.org nicht vergeben.
    - Die Suche nach „mittendrin“ liefert dort keine Treffer.
@@ -53,7 +55,7 @@
 
 | Alternative | Bewertung |
 |---|---|
-| Name behalten, nur `Update URI` ergänzen | verworfen: Verwechslung mit dem vorhandenen Plugin bleibt; zudem Konflikt mit A03.01/A03.28 (Nr. 4) |
+| Name behalten, nur `Update URI` ergänzen | verworfen: Verwechslung mit dem vorhandenen Plugin bleibt |
 | Nur sichtbaren Namen ändern, interne Kurznamen behalten | verworfen: Text-Domain, Ordner und Kurznamen sind in WordPress sichtbar (Sprachpakete, Update-Prüfung, Plugin-Liste) |
 | Umbenennung später (nach Phase 5) | verworfen: Jede weitere Phase vergrößert den Aufwand; Nutzertest-Runde 1 soll mit dem endgültigen Namen laufen |
 | Migration alter Einstellungen | nicht nötig: keine produktiven Installationen |
@@ -61,7 +63,7 @@
 ## Konsequenzen
 
 **Positiv**
-- Kein Namenskonflikt mit dem vorhandenen Plugin; die neuen Kurznamen sind im Verzeichnis frei.
+- Kein Namenskonflikt mit dem vorhandenen Plugin; die neuen Kurznamen sind im Verzeichnis frei, und `Update URI` verhindert fremde Updates.
 - Nutzertest-Runde 1 und Phase 5 laufen mit dem endgültigen Namen.
 
 **Negativ / Risiken**
@@ -81,4 +83,4 @@
 ## Verweise
 
 - A01.02, Projektauftrag (Nachtrag)
-- ADR-018 (Updates), Entwicklungsplan Abschnitt „Updates“
+- ADR-004 (Vertrieb), ADR-018 (Updates), Entwicklungsplan Abschnitt „Updates“
