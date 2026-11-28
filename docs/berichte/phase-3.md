@@ -5,7 +5,7 @@
 | Phase | 3 – Design-System (Plan Abschnitt 22; Umsetzungsplan Phase 3) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-3-design-system` (von `claude/phase-2-fundament`) |
-| Stand | siehe Abschnitt 9; CI-Nachweis siehe Abschnitt 4 |
+| Stand | Commit `04254dc` (Code und Baseline) + Abschlusscommit dieses Berichts; CI grün (Lauf 46128105098, 15/15 Jobs) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe für Phase 4 | **ausstehend** |
 
@@ -137,7 +137,7 @@ Danach http://localhost:8889 aufrufen. Das Design wechselst du unter Vereinswerk
   - visuelle Prüfung (129)
   - Installationspakete mit Theme Check und Plugin Check
   - wp-env mit MariaDB (Vorschau)
-- **Abschluss-Lauf** mit übernommener Baseline (Pixelvergleich gegen die CI-Baseline): siehe Nachtrag unten.
+- **Abschluss-Lauf 46128105098** (`04254dc`, mit übernommener Baseline; der Pixelvergleich lief gegen die CI-Baseline): **alle 15 Jobs grün.** [Lauf ansehen](https://github.com/thomasdanielowski-netizen/Vereinswerk/actions/runs/46128105098)
 
 ### Bewertungsbogen (ADR-023) – Selbsteinschätzung durch Claude
 
@@ -246,4 +246,5 @@ Teststatus „automatisiert – bestanden“: 82 Einträge.
 | `7270f25`, `f2c9c3f` | Varianten-Prüfung, 320 px, H1/Schriftbudget, Doku |
 | `b3b6103` | Version 0.2.0, Übersetzungen, Backlog/Testkatalog, stabile visuelle Tests |
 | `b938348` | Kopfbereich misst seine Höhe (Menü-Umbruch über dem Banner), Phasenbericht |
-| (folgende) | Übernahme der CI-Baseline; Nachtrag mit dem Abschluss-Lauf |
+| `04254dc` | visuelle Baseline aus der CI übernommen (Lauf 46127465127) |
+| (folgender) | Nachweis des Abschluss-Laufs in diesem Bericht |
