@@ -136,6 +136,76 @@ final class QuickStart {
 		return self::result( $id );
 	}
 
+	/** Darstellungen der ersten Bildergalerie (A07.24). */
+	public const GALLERY_LAYOUTS = array( 'raster', 'kacheln', 'masonry', 'collage', 'waagerecht', 'slideshow' );
+
+	/**
+	 * Seite mit Bildergalerie aus der Mediathek (A07.24, Phase 5a): Titel, Bilder, Darstellung.
+	 *
+	 * @param array<string,mixed> $input title, ids, layout.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public static function gallery( array $input ) {
+		$title = sanitize_text_field( (string) ( $input['title'] ?? '' ) );
+		if ( '' === $title ) {
+			return new WP_Error( 'wir_mittendrin_missing_title', __( 'Please enter a title.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$ids = array_values( array_filter( array_map( 'absint', (array) ( $input['ids'] ?? array() ) ), 'wp_attachment_is_image' ) );
+		if ( array() === $ids ) {
+			return new WP_Error( 'wir_mittendrin_missing_images', __( 'Please choose at least one image.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$layout = (string) ( $input['layout'] ?? 'raster' );
+		$layout = in_array( $layout, self::GALLERY_LAYOUTS, true ) ? $layout : 'raster';
+		if ( 'slideshow' === $layout && ! \WP_Block_Type_Registry::get_instance()->is_registered( 'wir-mittendrin/slider' ) ) {
+			$layout = 'raster';
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => 'page',
+				'post_status'  => 'draft',
+				'post_title'   => $title,
+				'post_content' => wp_slash( self::gallery_content( $ids, $layout ) ),
+				'meta_input'   => array( Assistant::PAGE_META => 1 ),
+			),
+			true
+		);
+		return is_wp_error( $id ) ? $id : self::result( $id );
+	}
+
+	/**
+	 * Blockmarkup der Galerie bzw. Slideshow (gleich dem, was der Editor speichert).
+	 *
+	 * @param int[]  $ids    Bilder.
+	 * @param string $layout Darstellung.
+	 */
+	public static function gallery_content( array $ids, string $layout ): string {
+		$image = static function ( int $id, bool $lightbox ): string {
+			$attrs = array(
+				'id'              => $id,
+				'sizeSlug'        => 'large',
+				'linkDestination' => 'none',
+			);
+			if ( $lightbox ) {
+				$attrs['lightbox'] = array( 'enabled' => true );
+			}
+			$url = (string) wp_get_attachment_image_url( $id, 'large' );
+			$alt = (string) get_post_meta( $id, '_wp_attachment_image_alt', true );
+			return '<!-- wp:image ' . wp_json_encode( $attrs ) . " -->\n" . '<figure class="wp-block-image size-large"><img src="' . esc_url( $url ) . '" alt="' . esc_attr( $alt ) . '" class="wp-image-' . $id . '"/></figure>' . "\n<!-- /wp:image -->";
+		};
+		if ( 'slideshow' === $layout ) {
+			$slides = array_map( static fn( int $id ): string => "<!-- wp:wir-mittendrin/slide -->\n<div class=\"wp-block-wir-mittendrin-slide\">" . $image( $id, false ) . "</div>\n<!-- /wp:wir-mittendrin/slide -->", $ids );
+			return "<!-- wp:wir-mittendrin/slider {\"type\":\"images\",\"align\":\"wide\"} -->\n<div class=\"wp-block-wir-mittendrin-slider alignwide is-type-images\"><div class=\"wp-block-wir-mittendrin-slider__track\">" . implode( "\n\n", $slides ) . "</div></div>\n<!-- /wp:wir-mittendrin/slider -->";
+		}
+		$attrs = array( 'linkTo' => 'none' );
+		$class = 'wp-block-gallery has-nested-images columns-default is-cropped';
+		if ( 'raster' !== $layout ) {
+			$attrs['className'] = 'is-style-' . $layout;
+			$class             .= ' is-style-' . $layout;
+		}
+		$images = array_map( static fn( int $id ): string => $image( $id, true ), $ids );
+		return '<!-- wp:gallery ' . wp_json_encode( $attrs ) . " -->\n" . '<figure class="' . esc_attr( $class ) . '">' . implode( "\n\n", $images ) . "</figure>\n<!-- /wp:gallery -->";
+	}
+
 	/**
 	 * Seiten ans Menü anhängen (in der gewählten Reihenfolge).
 	 *
@@ -247,6 +317,7 @@ final class QuickStart {
 			'seite'      => array( array( self::class, 'page' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) ),
 			'beitrag'    => array( array( self::class, 'post' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_posts' ) ),
 			'navigation' => array( array( self::class, 'navigation' ), static fn(): bool => Capabilities::can( 'design' ) ),
+			'galerie'    => array( array( self::class, 'gallery' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) && current_user_can( 'upload_files' ) ),
 		);
 		foreach ( $routes as $name => [ $callback, $permission ] ) {
 			register_rest_route(

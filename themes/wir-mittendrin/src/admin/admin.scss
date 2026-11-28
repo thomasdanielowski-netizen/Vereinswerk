@@ -1497,3 +1497,21 @@
 		}
 	}
 }
+
+/* Schnellstart Galerie: gewählte Fotos als Miniaturen. */
+.vw-thumbs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	img {
+		border-radius: 4px;
+		display: block;
+		height: 64px;
+		object-fit: cover;
+		width: 64px;
+	}
+}

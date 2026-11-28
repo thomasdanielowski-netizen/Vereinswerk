@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:43:53+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:52:39+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -57,7 +57,7 @@ msgid "Change"
 msgstr ""
 
 #: packages/admin-ui/src/components/confirm-dialog.js:27
-#: src/admin/screens/quick-start.js:75
+#: src/admin/screens/quick-start.js:83
 #: src/common/confirm-dialog.js:30
 #: src/editor/page-structure.js:133
 msgid "Cancel"
@@ -431,7 +431,7 @@ msgid "The new pages were added to your menu. They appear there as soon as they 
 msgstr ""
 
 #: inc/Admin/Assistant.php:713
-#: inc/Admin/QuickStart.php:188
+#: inc/Admin/QuickStart.php:258
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr ""
@@ -638,10 +638,15 @@ msgstr ""
 
 #: inc/Admin/QuickStart.php:92
 #: inc/Admin/QuickStart.php:115
+#: inc/Admin/QuickStart.php:151
 msgid "Please enter a title."
 msgstr ""
 
-#: inc/Admin/QuickStart.php:149
+#: inc/Admin/QuickStart.php:155
+msgid "Please choose at least one image."
+msgstr ""
+
+#: inc/Admin/QuickStart.php:219
 msgid "Please choose at least one page."
 msgstr ""
 
@@ -688,6 +693,26 @@ msgstr ""
 #: inc/Design/BlockStyles.php:117
 #: inc/Design/BlockStyles.php:123
 msgid "Wave at the bottom"
+msgstr ""
+
+#: inc/Design/BlockStyles.php:130
+#: src/admin/screens/quick-start.js:648
+msgid "Uniform tiles"
+msgstr ""
+
+#: inc/Design/BlockStyles.php:134
+#: src/admin/screens/quick-start.js:653
+msgid "Masonry"
+msgstr ""
+
+#: inc/Design/BlockStyles.php:138
+#: src/admin/screens/quick-start.js:661
+msgid "Collage"
+msgstr ""
+
+#: inc/Design/BlockStyles.php:142
+#: src/admin/screens/quick-start.js:669
+msgid "Horizontal row"
 msgstr ""
 
 #: inc/Design/DesignManager.php:328
@@ -1183,6 +1208,10 @@ msgstr ""
 msgid "The original colours of the design"
 msgstr ""
 
+#: inc/Design/Media.php:42
+msgid "Image gallery – scroll sideways for more images"
+msgstr ""
+
 #: inc/Editor/pattern-meta.php:12
 msgid "Greet visitors on the home page and lead them to the most important pages."
 msgstr ""
@@ -1340,103 +1369,139 @@ msgid "Show current news on the home page in little space."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:52
-msgid "Greet visitors on the home page with a strong photo."
+msgid "Show photos of an event or a project."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:53
-msgid "Introduce a page with a photo that tells a story."
+msgid "When photos have different formats but should look uniform."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:54
+msgid "Show portrait and landscape photos together without cropping them."
+msgstr ""
+
 #: inc/Editor/pattern-meta.php:55
-msgid "A calm start for pages such as “About us”."
+msgid "Lively start into a photo page or a festival report."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:56
-msgid "When there is no suitable photo yet, or for calm subpages."
+msgid "Many photos in little height, e.g. on the home page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:57
-msgid "Show opening hours, place and contact right at the start."
+msgid "Present one photo in detail, e.g. a project result."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:58
-msgid "For donation campaigns or a donation page."
+msgid "Show what a project has changed."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:59
-msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
+msgid "Many photos from different events on one page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:60
-msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "Show results in a lively way, e.g. on the home page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:61
-msgid "Create a pause between two text sections with a strong photo."
+msgid "Greet visitors on the home page with a strong photo."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:62
-msgid "For longer texts that read better in two columns on large screens."
+msgid "Introduce a page with a photo that tells a story."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:63
-msgid "Explain three steps or three topics side by side."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:64
-msgid "Let members, volunteers or partners tell what the club means to them."
+msgid "A calm start for pages such as “About us”."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:65
-msgid "Tell the history of the club or the progress of a project."
+msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:66
-msgid "Invite visitors to become members, for example at the end of “About us”."
+msgid "Show opening hours, place and contact right at the start."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:67
-msgid "Answer frequent questions about membership, donations or events."
+msgid "For donation campaigns or a donation page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:68
-msgid "Show offers for different groups without making the page long."
+msgid "Draw attention to a festival or the annual meeting. With the events module (later) the box can be filled automatically."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:69
-msgid "For the contact page or the end of any page. The data update automatically."
+msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:70
-msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
+msgid "Create a pause between two text sections with a strong photo."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:71
-msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "For longer texts that read better in two columns on large screens."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:72
-msgid "Separate two topics on a long page."
+msgid "Explain three steps or three topics side by side."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:73
-msgid "Lead to important pages at the end of a section."
+msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:74
-msgid "Show current news on the home page."
+msgid "Tell the history of the club or the progress of a project."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:75
+msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:76
-msgid "A clear home page for most clubs."
+msgid "Answer frequent questions about membership, donations or events."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:77
-msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgid "Show offers for different groups without making the page long."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:78
+msgid "For the contact page or the end of any page. The data update automatically."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:79
+msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:80
+msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:81
+msgid "Separate two topics on a long page."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:82
+msgid "Lead to important pages at the end of a section."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:83
+msgid "Show current news on the home page."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:85
+msgid "A clear home page for most clubs."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:86
+msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:87
 msgid "For clubs with a lot to tell and photos to show."
 msgstr ""
 
@@ -1740,6 +1805,43 @@ msgstr ""
 #: patterns/box-projekt.php:25
 #: patterns/box-projekt.php:49
 #: patterns/box-projekt.php:73
+#: patterns/galerie-collage.php:24
+#: patterns/galerie-collage.php:28
+#: patterns/galerie-collage.php:32
+#: patterns/galerie-collage.php:36
+#: patterns/galerie-collage.php:40
+#: patterns/galerie-collage.php:44
+#: patterns/galerie-einzelbild.php:25
+#: patterns/galerie-filter.php:25
+#: patterns/galerie-filter.php:29
+#: patterns/galerie-filter.php:33
+#: patterns/galerie-filter.php:37
+#: patterns/galerie-filter.php:41
+#: patterns/galerie-filter.php:45
+#: patterns/galerie-kacheln.php:24
+#: patterns/galerie-kacheln.php:28
+#: patterns/galerie-kacheln.php:32
+#: patterns/galerie-kacheln.php:36
+#: patterns/galerie-kacheln.php:40
+#: patterns/galerie-kacheln.php:44
+#: patterns/galerie-masonry.php:24
+#: patterns/galerie-masonry.php:28
+#: patterns/galerie-masonry.php:32
+#: patterns/galerie-masonry.php:36
+#: patterns/galerie-masonry.php:40
+#: patterns/galerie-masonry.php:44
+#: patterns/galerie-raster.php:24
+#: patterns/galerie-raster.php:28
+#: patterns/galerie-raster.php:32
+#: patterns/galerie-raster.php:36
+#: patterns/galerie-raster.php:40
+#: patterns/galerie-raster.php:44
+#: patterns/galerie-waagerecht.php:24
+#: patterns/galerie-waagerecht.php:28
+#: patterns/galerie-waagerecht.php:32
+#: patterns/galerie-waagerecht.php:36
+#: patterns/galerie-waagerecht.php:40
+#: patterns/galerie-waagerecht.php:44
 #: patterns/hero-bild-links.php:18
 #: patterns/hero-bild-rechts.php:34
 #: patterns/karten-bild.php:30
@@ -2687,6 +2789,9 @@ msgid "Treasurer"
 msgstr ""
 
 #: patterns/box-person.php:73
+#: patterns/galerie-filter.php:37
+#: patterns/galerie-raster.php:36
+#: patterns/galerie-waagerecht.php:36
 msgid "Volunteers"
 msgstr ""
 
@@ -2745,6 +2850,9 @@ msgstr ""
 
 #: patterns/box-projekt.php:81
 #: patterns/box-veranstaltung.php:69
+#: patterns/galerie-filter.php:33
+#: patterns/galerie-raster.php:32
+#: patterns/galerie-waagerecht.php:32
 msgid "Summer festival"
 msgstr ""
 
@@ -2789,11 +2897,13 @@ msgid "Statistics boxes"
 msgstr ""
 
 #: patterns/box-statistik.php:19
+#: patterns/zahlen-hochzaehlen.php:19
 msgid "Our year in numbers"
 msgstr ""
 
 #: patterns/box-statistik.php:31
 #: patterns/zahlen-dunkel.php:29
+#: patterns/zahlen-hochzaehlen.php:25
 msgid "members"
 msgstr ""
 
@@ -2806,11 +2916,13 @@ msgid "3,100"
 msgstr ""
 
 #: patterns/box-statistik.php:55
+#: patterns/zahlen-hochzaehlen.php:37
 msgid "hours of volunteering"
 msgstr ""
 
 #: patterns/box-statistik.php:67
 #: patterns/zahlen-hell.php:29
+#: patterns/zahlen-hochzaehlen.php:43
 msgid "projects"
 msgstr ""
 
@@ -2893,6 +3005,9 @@ msgid "3 July"
 msgstr ""
 
 #: patterns/box-veranstaltung.php:49
+#: patterns/galerie-filter.php:41
+#: patterns/galerie-raster.php:40
+#: patterns/galerie-waagerecht.php:40
 #: patterns/slider-bilder.php:54
 msgid "Members’ meeting"
 msgstr ""
@@ -3039,6 +3154,180 @@ msgstr ""
 #: patterns/footer-umfangreich.php
 msgctxt "Pattern title"
 msgid "Footer: extensive (organisation, contact, navigation, bank details)"
+msgstr ""
+
+#: patterns/galerie-collage.php
+msgctxt "Pattern title"
+msgid "Gallery: collage"
+msgstr ""
+
+#: patterns/galerie-collage.php
+msgctxt "Pattern description"
+msgid "One large photo with smaller ones around it."
+msgstr ""
+
+#: patterns/galerie-collage.php:17
+msgid "Gallery: collage"
+msgstr ""
+
+#: patterns/galerie-collage.php:19
+#: patterns/galerie-kacheln.php:19
+#: patterns/galerie-masonry.php:19
+#: patterns/galerie-raster.php:19
+#: patterns/galerie-waagerecht.php:19
+msgid "Impressions"
+msgstr ""
+
+#: patterns/galerie-einzelbild.php
+msgctxt "Pattern title"
+msgid "Single image with description"
+msgstr ""
+
+#: patterns/galerie-einzelbild.php
+msgctxt "Pattern description"
+msgid "One large photo beside a description; a click opens the large view."
+msgstr ""
+
+#: patterns/galerie-einzelbild.php:17
+msgid "Single image with description"
+msgstr ""
+
+#: patterns/galerie-einzelbild.php:19
+msgid "Picture of the month"
+msgstr ""
+
+#: patterns/galerie-einzelbild.php:31
+msgid "The first harvest"
+msgstr ""
+
+#: patterns/galerie-einzelbild.php:35
+msgid "In September the garden group harvested more than 40 kilograms of vegetables – and shared it with the neighbourhood."
+msgstr ""
+
+#: patterns/galerie-einzelbild.php:39
+msgid "Photo: name of the photographer"
+msgstr ""
+
+#: patterns/galerie-filter.php
+msgctxt "Pattern title"
+msgid "Gallery with filter"
+msgstr ""
+
+#: patterns/galerie-filter.php
+msgctxt "Pattern description"
+msgid "A gallery whose photos can be filtered by image category. Needs the companion plugin; assign the categories in the media library."
+msgstr ""
+
+#: patterns/galerie-filter.php:17
+msgid "Gallery with filter"
+msgstr ""
+
+#: patterns/galerie-filter.php:19
+msgid "Photo archive"
+msgstr ""
+
+#: patterns/galerie-filter.php:25
+#: patterns/galerie-raster.php:24
+#: patterns/galerie-waagerecht.php:24
+#: patterns/slider-karten.php:25
+msgid "Sunday café"
+msgstr ""
+
+#: patterns/galerie-filter.php:29
+#: patterns/galerie-raster.php:28
+#: patterns/galerie-waagerecht.php:28
+#: patterns/slider-karten.php:47
+msgid "Garden group"
+msgstr ""
+
+#: patterns/galerie-filter.php:45
+#: patterns/galerie-raster.php:44
+#: patterns/galerie-waagerecht.php:44
+msgid "Harvest"
+msgstr ""
+
+#: patterns/galerie-kacheln.php
+msgctxt "Pattern title"
+msgid "Gallery: uniform tiles"
+msgstr ""
+
+#: patterns/galerie-kacheln.php
+msgctxt "Pattern description"
+msgid "Square tiles of the same size, calm and tidy."
+msgstr ""
+
+#: patterns/galerie-kacheln.php:17
+msgid "Gallery: uniform tiles"
+msgstr ""
+
+#: patterns/galerie-masonry.php
+msgctxt "Pattern title"
+msgid "Gallery: masonry"
+msgstr ""
+
+#: patterns/galerie-masonry.php
+msgctxt "Pattern description"
+msgid "Photos in columns, each in its own format, without cropping."
+msgstr ""
+
+#: patterns/galerie-masonry.php:17
+msgid "Gallery: masonry"
+msgstr ""
+
+#: patterns/galerie-raster.php
+msgctxt "Pattern title"
+msgid "Gallery: classic grid"
+msgstr ""
+
+#: patterns/galerie-raster.php
+msgctxt "Pattern description"
+msgid "Photos in a grid with captions; a click opens the large view."
+msgstr ""
+
+#: patterns/galerie-raster.php:17
+msgid "Gallery: classic grid"
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php
+msgctxt "Pattern title"
+msgid "Before and after comparison"
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php
+msgctxt "Pattern description"
+msgid "Two images on top of each other with a slider, e.g. before and after a renovation. Needs the companion plugin."
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php:17
+msgid "Before and after comparison"
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php:19
+msgid "What has changed"
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php:22
+#: patterns/galerie-vorher-nachher.php:23
+msgid "Placeholder image: the place before the change"
+msgstr ""
+
+#: patterns/galerie-vorher-nachher.php:22
+#: patterns/galerie-vorher-nachher.php:23
+msgid "Placeholder image: the place after the change"
+msgstr ""
+
+#: patterns/galerie-waagerecht.php
+msgctxt "Pattern title"
+msgid "Gallery: horizontal row"
+msgstr ""
+
+#: patterns/galerie-waagerecht.php
+msgctxt "Pattern description"
+msgid "Photos side by side in a row that can be swiped or scrolled with the keyboard."
+msgstr ""
+
+#: patterns/galerie-waagerecht.php:17
+msgid "Gallery: horizontal row"
 msgstr ""
 
 #: patterns/header-auto.php
@@ -3578,16 +3867,8 @@ msgstr ""
 msgid "Our offers"
 msgstr ""
 
-#: patterns/slider-karten.php:25
-msgid "Sunday café"
-msgstr ""
-
 #: patterns/slider-karten.php:29
 msgid "Cake, coffee and good conversations every Sunday."
-msgstr ""
-
-#: patterns/slider-karten.php:47
-msgid "Garden group"
 msgstr ""
 
 #: patterns/slider-karten.php:51
@@ -3774,6 +4055,24 @@ msgstr ""
 msgid "locations"
 msgstr ""
 
+#: patterns/zahlen-hochzaehlen.php
+msgctxt "Pattern title"
+msgid "Key figures that count up"
+msgstr ""
+
+#: patterns/zahlen-hochzaehlen.php
+msgctxt "Pattern description"
+msgid "Four large numbers that count up gently when they come into view – only for visitors who allow motion. Needs the companion plugin."
+msgstr ""
+
+#: patterns/zahlen-hochzaehlen.php:17
+msgid "Key figures that count up"
+msgstr ""
+
+#: patterns/zahlen-hochzaehlen.php:31
+msgid "events per year"
+msgstr ""
+
 #: patterns/zitat.php
 msgctxt "Pattern title"
 msgid "Quote"
@@ -3940,15 +4239,15 @@ msgstr[1] ""
 msgid "Use this image"
 msgstr ""
 
-#: src/admin/components/media-picker.js:55
+#: src/admin/components/media-picker.js:86
 msgid "Replace image"
 msgstr ""
 
-#: src/admin/components/media-picker.js:56
+#: src/admin/components/media-picker.js:87
 msgid "Choose image"
 msgstr ""
 
-#: src/admin/components/media-picker.js:64
+#: src/admin/components/media-picker.js:95
 msgid "Remove"
 msgstr ""
 
@@ -4139,7 +4438,7 @@ msgstr ""
 
 #: src/admin/screens/assistant.js:30
 #: src/admin/screens/hubs.js:71
-#: src/admin/screens/quick-start.js:528
+#: src/admin/screens/quick-start.js:536
 msgid "Pages"
 msgstr ""
 
@@ -4447,13 +4746,13 @@ msgstr ""
 
 #. translators: 1: current step, 2: number of steps.
 #: src/admin/screens/assistant.js:929
-#: src/admin/screens/quick-start.js:86
+#: src/admin/screens/quick-start.js:94
 #, js-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
 #: src/admin/screens/assistant.js:949
-#: src/admin/screens/quick-start.js:104
+#: src/admin/screens/quick-start.js:112
 msgid "Back"
 msgstr ""
 
@@ -4462,7 +4761,7 @@ msgid "Skip"
 msgstr ""
 
 #: src/admin/screens/assistant.js:966
-#: src/admin/screens/quick-start.js:196
+#: src/admin/screens/quick-start.js:204
 msgid "Next"
 msgstr ""
 
@@ -4730,7 +5029,7 @@ msgstr ""
 #: src/admin/screens/cockpit.js:251
 #: src/admin/screens/help.js:186
 #: src/admin/screens/index-entries.js:127
-#: src/admin/screens/quick-start.js:72
+#: src/admin/screens/quick-start.js:80
 msgid "Quick start"
 msgstr ""
 
@@ -5176,6 +5475,7 @@ msgstr ""
 
 #: src/admin/screens/footer-settings.js:87
 #: src/admin/screens/header-settings.js:320
+#: src/admin/screens/quick-start.js:773
 msgid "Layout"
 msgstr ""
 
@@ -5811,7 +6111,7 @@ msgid "the header of all pages"
 msgstr ""
 
 #: src/admin/screens/navigation.js:404
-#: src/admin/screens/quick-start.js:187
+#: src/admin/screens/quick-start.js:195
 msgid "Save menu"
 msgstr ""
 
@@ -5937,157 +6237,233 @@ msgid "For news, reports and announcements."
 msgstr ""
 
 #: src/admin/screens/quick-start.js:55
-msgid "Add pages to the menu"
+msgid "My first image gallery"
 msgstr ""
 
 #: src/admin/screens/quick-start.js:56
+msgid "Choose photos and a layout – a page with your gallery is created."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:63
+msgid "Add pages to the menu"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:64
 msgid "Choose pages and put them in order."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:118
+#: src/admin/screens/quick-start.js:126
 msgid "What would you like to do?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:159
+#: src/admin/screens/quick-start.js:167
 msgid "The menu was saved."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:188
+#: src/admin/screens/quick-start.js:196
 msgid "Create draft and open"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:246
+#: src/admin/screens/quick-start.js:254
 msgid "Choose a layout"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:249
+#: src/admin/screens/quick-start.js:257
 msgid "Layout of the home page"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:262
+#: src/admin/screens/quick-start.js:270
 msgid "Ready to go"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:266
+#: src/admin/screens/quick-start.js:274
 msgid "We now create the home page as a draft and open it in the editor. Replace the sample texts and images with your own."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:272
+#: src/admin/screens/quick-start.js:280
 msgid "As soon as you publish the page, it becomes the home page of your website. Your current home page stays and can be chosen again at any time."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:300
+#: src/admin/screens/quick-start.js:308
 msgid "Empty page"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:301
+#: src/admin/screens/quick-start.js:309
 msgid "Start with a blank page and add sections yourself."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:315
+#: src/admin/screens/quick-start.js:323
 msgid "What is the page called?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:320
+#: src/admin/screens/quick-start.js:328
+#: src/admin/screens/quick-start.js:699
 msgid "Title of the page"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:321
+#: src/admin/screens/quick-start.js:329
 msgid "For example “Our projects” or “Opening hours”."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:331
+#: src/admin/screens/quick-start.js:339
 msgid "How should the page start?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:334
+#: src/admin/screens/quick-start.js:342
 msgid "First section"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:346
+#: src/admin/screens/quick-start.js:354
 msgid "Show it in the menu?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:351
+#: src/admin/screens/quick-start.js:359
 msgid "Add the page to the menu"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:355
+#: src/admin/screens/quick-start.js:363
 msgid "The menu entry appears as soon as the page is published."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:395
+#: src/admin/screens/quick-start.js:403
 msgid "What is the post about?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:400
+#: src/admin/screens/quick-start.js:408
 msgid "Title of the post"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:404
+#: src/admin/screens/quick-start.js:412
 msgid "Short and concrete, for example “Summer festival on 12 July”."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:414
+#: src/admin/screens/quick-start.js:422
 msgid "Add a picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:418
+#: src/admin/screens/quick-start.js:426
 msgid "Choose picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:423
+#: src/admin/screens/quick-start.js:431
 msgid "Selected picture"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:433
+#: src/admin/screens/quick-start.js:441
 msgid "Optional. The picture appears in the news overview and at the top of the post."
 msgstr ""
 
-#: src/admin/screens/quick-start.js:442
+#: src/admin/screens/quick-start.js:450
 msgid "Choose a category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:446
+#: src/admin/screens/quick-start.js:454
 msgid "Category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:452
+#: src/admin/screens/quick-start.js:460
 msgid "No category"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:512
+#: src/admin/screens/quick-start.js:520
 msgid "Which pages should be added?"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:520
+#: src/admin/screens/quick-start.js:528
 msgid "All pages are already in the menu."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:538
+#: src/admin/screens/quick-start.js:546
 #, js-format
 msgid "%s (draft – appears after publishing)"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:563
+#: src/admin/screens/quick-start.js:571
 msgid "Put them in order"
 msgstr ""
 
-#: src/admin/screens/quick-start.js:567
+#: src/admin/screens/quick-start.js:575
 msgid "The new entries are added at the end of the menu in this order."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:580
+#: src/admin/screens/quick-start.js:588
 #, js-format
 msgid "Move “%s” up"
 msgstr ""
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:597
+#: src/admin/screens/quick-start.js:605
 #, js-format
 msgid "Move “%s” down"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:640
+msgid "Grid"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:641
+msgid "Photos in even rows; a click opens the large view."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:649
+msgid "Square tiles, calm and tidy."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:654
+msgid "Each photo in its own format, without cropping."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:662
+msgid "One large photo with smaller ones around it."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:670
+msgid "Photos side by side, to swipe through."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:677
+msgid "Slideshow"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:678
+msgid "One photo at a time with arrows and dots."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:694
+msgid "What is the gallery about?"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:703
+msgid "For example “Summer festival 2026” or “Our garden”."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:713
+#: src/admin/screens/quick-start.js:721
+msgid "Choose photos"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:727
+msgid "Change selection"
+msgstr ""
+
+#: src/admin/screens/quick-start.js:728
+msgid "Choose photos from the media library"
+msgstr ""
+
+#. translators: %d: Anzahl der gewählten Fotos.
+#: src/admin/screens/quick-start.js:738
+#, js-format
+msgid "%d photos chosen."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:758
+msgid "Tip: give each photo a short alternative text in the media library, and the name of the photographer under “Photo credit”."
+msgstr ""
+
+#: src/admin/screens/quick-start.js:767
+msgid "How should the photos be shown?"
 msgstr ""
 
 #: src/admin/screens/tools.js:62

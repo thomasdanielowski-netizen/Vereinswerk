@@ -56,6 +56,8 @@ final class Blocks {
 		add_filter( 'render_block_wir-mittendrin/counter', array( self::class, 'counter_motion' ) );
 		add_filter( 'render_block_wir-mittendrin/slider', array( self::class, 'render_slider' ), 10, 2 );
 		add_filter( 'render_block_wir-mittendrin/slide', array( self::class, 'render_slide' ), 10, 2 );
+		add_filter( 'render_block_wir-mittendrin/before-after', array( self::class, 'render_before_after' ) );
+		add_filter( 'render_block_wir-mittendrin/gallery-filter', array( self::class, 'render_gallery_filter' ) );
 		add_action( 'wir_mittendrin_kernel_loaded', array( self::class, 'register_settings' ) );
 	}
 
@@ -376,5 +378,90 @@ final class Blocks {
 		/* translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt. */
 		$out .= '<div class="wp-block-wir-mittendrin-slider__live" aria-live="polite" aria-atomic="true" data-template="' . esc_attr__( 'Slide %1$d of %2$d', 'wir-mittendrin-core' ) . '"></div>';
 		return $out;
+	}
+
+	/**
+	 * Vorher-Nachher: Standardbeschriftungen in der Sprache der Webseite und Regler (ohne
+	 * JavaScript verborgen).
+	 *
+	 * @param string $content HTML.
+	 */
+	public static function render_before_after( string $content ): string {
+		$labels  = array( __( 'Before', 'wir-mittendrin-core' ), __( 'After', 'wir-mittendrin-core' ) );
+		$i       = 0;
+		$content = (string) preg_replace_callback(
+			'#<span class="wp-block-wir-mittendrin-before-after__label"></span>#',
+			static function () use ( &$i, $labels ): string {
+				$label = $labels[ min( $i++, 1 ) ];
+				return '<span class="wp-block-wir-mittendrin-before-after__label">' . esc_html( $label ) . '</span>';
+			},
+			$content
+		);
+		$tags    = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag() ) {
+			return $content;
+		}
+		$tags->set_attribute( 'data-wp-interactive', 'wir-mittendrin/before-after' );
+		$tags->set_attribute( 'data-wp-init', 'callbacks.init' );
+		$style    = (string) $tags->get_attribute( 'style' );
+		$position = preg_match( '/--wm-position:\s*(\d+)%/', $style, $m ) ? (int) $m[1] : 50;
+		$html     = $tags->get_updated_html();
+		$range    = sprintf(
+			'<input type="range" class="wp-block-wir-mittendrin-before-after__range" min="0" max="100" value="%1$d" aria-label="%2$s" data-valuetext="%3$s" hidden>',
+			$position,
+			esc_attr__( 'Comparison: move to show more of the first or the second image', 'wir-mittendrin-core' ),
+			/* translators: %s: Anteil des ersten Bildes in Prozent. */
+			esc_attr__( '%s % of the first image', 'wir-mittendrin-core' )
+		);
+		$pos = strrpos( $html, '</div>' );
+		return false === $pos ? $html : substr_replace( $html, $range, $pos, 0 );
+	}
+
+	/**
+	 * Galerie mit Filter: Kategorien je Bild und Filterleiste (ohne JavaScript verborgen).
+	 *
+	 * @param string $content HTML.
+	 */
+	public static function render_gallery_filter( string $content ): string {
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		if ( ! $tags->next_tag() ) {
+			return $content;
+		}
+		$tags->set_attribute( 'data-wp-interactive', 'wir-mittendrin/gallery-filter' );
+		$tags->set_attribute( 'data-wp-init', 'callbacks.init' );
+		$all    = array();
+		$figure = false;
+		while ( $tags->next_tag() ) {
+			if ( 'FIGURE' === $tags->get_tag() && $tags->has_class( 'wp-block-image' ) ) {
+				$figure = true;
+				$tags->set_bookmark( 'figure' );
+				continue;
+			}
+			if ( $figure && 'IMG' === $tags->get_tag() ) {
+				$figure = false;
+				$id     = preg_match( '/wp-image-(\d+)/', (string) $tags->get_attribute( 'class' ), $m ) ? (int) $m[1] : 0;
+				$cats   = $id ? \WirMittendrin\Core\Media\Media::categories( $id ) : array();
+				$all    = array_merge( $all, $cats );
+				if ( array() !== $cats && $tags->seek( 'figure' ) ) {
+					$tags->set_attribute( 'data-wm-cats', implode( ' ', array_keys( $cats ) ) );
+					$tags->next_tag( array( 'tag_name' => 'img' ) );
+				}
+			}
+		}
+		$html = $tags->get_updated_html();
+		if ( array() === $all ) {
+			return $html;
+		}
+		asort( $all );
+		$bar  = '<div class="wp-block-wir-mittendrin-gallery-filter__filters" role="group" aria-label="' . esc_attr__( 'Filter images', 'wir-mittendrin-core' ) . '" hidden>';
+		$bar .= '<button type="button" aria-pressed="true" data-filter="">' . esc_html__( 'All', 'wir-mittendrin-core' ) . '</button>';
+		foreach ( $all as $slug => $name ) {
+			$bar .= '<button type="button" aria-pressed="false" data-filter="' . esc_attr( $slug ) . '">' . esc_html( $name ) . '</button>';
+		}
+		$bar .= '</div>';
+		/* translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt. */
+		$bar  .= '<div class="wp-block-wir-mittendrin-gallery-filter__live" aria-live="polite" data-template="' . esc_attr__( '%d images shown', 'wir-mittendrin-core' ) . '"></div>';
+		$start = strpos( $html, '>' );
+		return false === $start ? $html : substr_replace( $html, $bar, $start + 1, 0 );
 	}
 }

@@ -105,6 +105,9 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 					viewport,
 					deviceScaleFactor: 1,
 					locale: 'de-DE',
+					// Ruhige, reproduzierbare Aufnahmen: keine Animationen, kein Hochzählen,
+					// kein weiches Scrollen (Phase 5a).
+					reducedMotion: 'reduce',
 				} );
 				const page = await context.newPage();
 				const external = [];

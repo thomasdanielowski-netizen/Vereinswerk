@@ -9,6 +9,7 @@ namespace WirMittendrin\Core;
 
 use WirMittendrin\Core\Admin\AdminIntegration;
 use WirMittendrin\Core\Blocks\Blocks;
+use WirMittendrin\Core\Media\Media;
 use WirMittendrin\Core\Modules\ModuleRegistry;
 use WirMittendrin\Kernel\V1\Kernel;
 
@@ -32,6 +33,7 @@ final class Plugin {
 		);
 		AdminIntegration::register();
 		Blocks::register();
+		Media::register();
 	}
 
 	/**

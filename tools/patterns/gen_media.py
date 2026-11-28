@@ -106,5 +106,105 @@ write('beitraege', 'Post carousel', 'Beitragskarussell', 'The six latest posts a
           + '\n<!-- /wp:query-no-results --></div>\n<!-- /wp:query -->'],
           ('Post carousel', 'Beitragskarussell'), ('Latest posts', 'Neueste Beiträge'), {'perView': 3, 'perViewTablet': 2}), **SLIDE)
 
+# ---------------------------------------------------------------------------------------------
+# Galerien (A14) und Kennzahlen mit Hochzählen (A10.26, A27.06)
+# ---------------------------------------------------------------------------------------------
+GAL = dict(category='wir-mittendrin-medien', prefix='galerie-', note='Galerie der Vorlagenbibliothek (Phase 5a, A14).')
+PHOTOS = [('gemeinschaft.jpg', 'Sunday café', 'Sonntagscafé'), ('garten.jpg', 'Garden group', 'Gartengruppe'), ('fest.jpg', 'Summer festival', 'Sommerfest'),
+          ('hochformat.jpg', 'Volunteers', 'Ehrenamtliche'), ('banner.jpg', 'Members’ meeting', 'Mitgliederversammlung'), ('garten.jpg', 'Harvest', 'Ernte')]
+
+
+def gimg(f, cap=None):
+    alt = ta('Placeholder image: replace with your own photo', 'Platzhalterbild: durch ein eigenes Foto ersetzen')
+    fc = f'<figcaption class="wp-element-caption">{cap}</figcaption>' if cap else ''
+    return ('<!-- wp:image {"lightbox":{"enabled":true},"sizeSlug":"large","linkDestination":"none"} -->\n'
+            f'<figure class="wp-block-image size-large"><img src="{IMG.format(f=f)}" alt="{alt}"/>{fc}</figure>\n<!-- /wp:image -->')
+
+
+def gallery(style=None, cols=3, captions=True, n=6, align='wide'):
+    a = {'columns': cols, 'linkTo': 'none'}
+    if style:
+        a['className'] = f'is-style-{style}'
+    if align:
+        a['align'] = align
+    cls = 'wp-block-gallery' + (f' align{align}' if align else '') + f' has-nested-images columns-{cols} is-cropped' + (f' is-style-{style}' if style else '')
+    imgs = [gimg(f, t(c, cd) if captions else None) for f, c, cd in PHOTOS[:n]]
+    return f'<!-- wp:gallery {attrs(a)} -->\n<figure class="{cls}">' + '\n\n'.join(imgs) + '</figure>\n<!-- /wp:gallery -->'
+
+
+def gsection(name, head, body):
+    a = '{"metadata":{"name":' + tj(*name) + '},"align":"full","className":"is-style-abschnitt-hell","layout":{"type":"constrained"}}'
+    return (f'<!-- wp:group {a} -->\n<div class="wp-block-group alignfull is-style-abschnitt-hell">' + h(t(*head), 2, align='wide') + '\n\n' + body
+            + '</div>\n<!-- /wp:group -->')
+
+
+for slug, style, title, title_de, desc, desc_de, use, use_de, cols, caps in [
+    ('raster', None, 'Gallery: classic grid', 'Galerie: klassisches Raster', 'Photos in a grid with captions; a click opens the large view.', 'Fotos im Raster mit Bildunterschrift; ein Klick öffnet die große Ansicht.',
+     'Show photos of an event or a project.', 'Fotos einer Veranstaltung oder eines Projekts zeigen.', 3, True),
+    ('kacheln', 'kacheln', 'Gallery: uniform tiles', 'Galerie: einheitliche Kacheln', 'Square tiles of the same size, calm and tidy.', 'Quadratische Kacheln gleicher Größe, ruhig und aufgeräumt.',
+     'When photos have different formats but should look uniform.', 'Wenn Fotos unterschiedliche Formate haben, aber einheitlich wirken sollen.', 4, False),
+    ('masonry', 'masonry', 'Gallery: masonry', 'Galerie: Masonry', 'Photos in columns, each in its own format, without cropping.', 'Fotos in Spalten, jedes im eigenen Format, ohne Zuschnitt.',
+     'Show portrait and landscape photos together without cropping them.', 'Hoch- und Querformate gemeinsam zeigen, ohne sie zuzuschneiden.', 3, False),
+    ('collage', 'collage', 'Gallery: collage', 'Galerie: Collage', 'One large photo with smaller ones around it.', 'Ein großes Foto mit kleineren darum herum.',
+     'Lively start into a photo page or a festival report.', 'Lebendiger Einstieg in eine Fotoseite oder einen Festbericht.', 4, False),
+    ('waagerecht', 'waagerecht', 'Gallery: horizontal row', 'Galerie: waagerechte Reihe', 'Photos side by side in a row that can be swiped or scrolled with the keyboard.', 'Fotos nebeneinander in einer Reihe, die sich wischen oder mit der Tastatur scrollen lässt.',
+     'Many photos in little height, e.g. on the home page.', 'Viele Fotos auf wenig Höhe, etwa auf der Startseite.', 3, True)]:
+    write(slug, title, title_de, desc, desc_de, ['gallery', 'photos', 'images', slug], ['Galerie', 'Fotos', 'Bilder', slug], use, use_de,
+          gsection((title, title_de), ('Impressions', 'Eindrücke'), gallery(style, cols, caps)), **GAL)
+
+# Einzelbild mit Beschreibung (A14.09)
+write('einzelbild', 'Single image with description', 'Einzelbild mit Beschreibung', 'One large photo beside a description; a click opens the large view.', 'Ein großes Foto neben einer Beschreibung; ein Klick öffnet die große Ansicht.',
+      ['image', 'photo', 'description'], ['Bild', 'Foto', 'Beschreibung'],
+      'Present one photo in detail, e.g. a project result.', 'Ein Foto ausführlich vorstellen, zum Beispiel ein Projektergebnis.',
+      gsection(('Single image with description', 'Einzelbild mit Beschreibung'), ('Picture of the month', 'Bild des Monats'),
+               '<!-- wp:columns {"verticalAlignment":"center","align":"wide"} -->\n<div class="wp-block-columns alignwide are-vertically-aligned-center"><!-- wp:column {"verticalAlignment":"center","width":"60%"} -->\n'
+               '<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:60%">' + gimg('garten.jpg') + '</div>\n<!-- /wp:column -->\n\n'
+               '<!-- wp:column {"verticalAlignment":"center","width":"40%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:40%">'
+               + h(t('The first harvest', 'Die erste Ernte')) + '\n\n' + p(t('In September the garden group harvested more than 40 kilograms of vegetables – and shared it with the neighbourhood.', 'Im September hat die Gartengruppe mehr als 40 Kilogramm Gemüse geerntet – und mit der Nachbarschaft geteilt.'))
+               + '\n\n' + p(t('Photo: name of the photographer', 'Foto: Name der Fotografin oder des Fotografen'), 'wm-box__meta', 'small') + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->'), **GAL)
+
+# Vorher-Nachher (A14.10, P2) und Galerie mit Filter (A14.11/12, P2) – Plugin
+ba_alt1 = 'Placeholder image: the place before the change'
+ba_alt2 = 'Placeholder image: the place after the change'
+DE[ba_alt1] = 'Platzhalterbild: der Ort vor der Veränderung'
+DE[ba_alt2] = 'Platzhalterbild: der Ort nach der Veränderung'
+ba_json = ('{"beforeUrl":"' + IMG.format(f='fest.jpg') + '","beforeAlt":' + f"<?php echo wp_json_encode( __( '{ba_alt1}', 'wir-mittendrin' ) ); ?>"
+           + ',"afterUrl":"' + IMG.format(f='garten.jpg') + '","afterAlt":' + f"<?php echo wp_json_encode( __( '{ba_alt2}', 'wir-mittendrin' ) ); ?>" + ',"align":"wide"}')
+ba_html = ('<figure class="wp-block-wir-mittendrin-before-after alignwide" style="--wm-position:50%"><div class="wp-block-wir-mittendrin-before-after__images">'
+           '<div class="wp-block-wir-mittendrin-before-after__item wp-block-wir-mittendrin-before-after__before"><img src="' + IMG.format(f='fest.jpg') + '" alt="' + ta(ba_alt1, DE[ba_alt1]) + '"/><span class="wp-block-wir-mittendrin-before-after__label"></span></div>'
+           '<div class="wp-block-wir-mittendrin-before-after__item wp-block-wir-mittendrin-before-after__after"><img src="' + IMG.format(f='garten.jpg') + '" alt="' + ta(ba_alt2, DE[ba_alt2]) + '"/><span class="wp-block-wir-mittendrin-before-after__label"></span></div></div></figure>')
+write('vorher-nachher', 'Before and after comparison', 'Vorher-Nachher-Vergleich', 'Two images on top of each other with a slider, e.g. before and after a renovation. Needs the companion plugin.',
+      'Zwei Bilder übereinander mit Schieberegler, zum Beispiel vor und nach einer Renovierung. Braucht das Begleitplugin.',
+      ['before after', 'comparison', 'renovation', 'project'], ['Vorher Nachher', 'Vergleich', 'Renovierung', 'Projekt'],
+      'Show what a project has changed.', 'Zeigen, was ein Projekt verändert hat.',
+      gsection(('Before and after comparison', 'Vorher-Nachher-Vergleich'), ('What has changed', 'Was sich verändert hat'),
+               f'<!-- wp:wir-mittendrin/before-after {ba_json} -->\n{ba_html}\n<!-- /wp:wir-mittendrin/before-after -->'), **GAL)
+write('filter', 'Gallery with filter', 'Galerie mit Filter', 'A gallery whose photos can be filtered by image category. Needs the companion plugin; assign the categories in the media library.',
+      'Eine Galerie, deren Fotos sich nach Bildkategorie filtern lassen. Braucht das Begleitplugin; die Kategorien vergibst du in der Mediathek.',
+      ['gallery', 'filter', 'categories', 'photos'], ['Galerie', 'Filter', 'Kategorien', 'Fotos'],
+      'Many photos from different events on one page.', 'Viele Fotos verschiedener Veranstaltungen auf einer Seite.',
+      gsection(('Gallery with filter', 'Galerie mit Filter'), ('Photo archive', 'Fotoarchiv'),
+               '<!-- wp:wir-mittendrin/gallery-filter {"align":"wide"} -->\n<div class="wp-block-wir-mittendrin-gallery-filter alignwide">' + gallery(None, 3, True, 6, None)
+               + '</div>\n<!-- /wp:wir-mittendrin/gallery-filter -->'), **GAL)
+
+# Kennzahlen mit Hochzählen (A10.26, A27.06) – Plugin
+FIG = [('250', '+', 'members', 'Mitglieder'), ('48', '', 'events per year', 'Veranstaltungen im Jahr'), ('850', '', 'hours of volunteering', 'Stunden Ehrenamt'), ('12', '', 'projects', 'Projekte')]
+counters = []
+for v, suf, l, ld in FIG:
+    vd = {'3,100': '3.100'}.get(v, v)
+    val = t(v, vd) if v != vd else v
+    jsonv = (f"<?php echo wp_json_encode( __( '{v}', 'wir-mittendrin' ) ); ?>" if v != vd else f'"{v}"')
+    a = '{"value":' + jsonv + (f',"suffix":"{suf}"' if suf else '') + '}'
+    counters.append(f'<!-- wp:wir-mittendrin/counter {a} -->\n<div class="wp-block-wir-mittendrin-counter" data-wp-interactive="wir-mittendrin/counter" data-wp-init="callbacks.init" data-value="{val}">'
+                    f'<p class="wp-block-wir-mittendrin-counter__number">{suf and ""}<span class="wp-block-wir-mittendrin-counter__value">{val}</span>{suf}</p>'
+                    f'<p class="wp-block-wir-mittendrin-counter__label">{t(l, ld)}</p></div>\n<!-- /wp:wir-mittendrin/counter -->')
+write('hochzaehlen', 'Key figures that count up', 'Kennzahlen mit Hochzählen', 'Four large numbers that count up gently when they come into view – only for visitors who allow motion. Needs the companion plugin.',
+      'Vier große Zahlen, die sanft hochzählen, sobald sie sichtbar werden – nur für Besucher, die Bewegung zulassen. Braucht das Begleitplugin.',
+      ['numbers', 'statistics', 'counter', 'figures'], ['Zahlen', 'Statistik', 'Zähler', 'Kennzahlen'],
+      'Show results in a lively way, e.g. on the home page.', 'Ergebnisse lebendig zeigen, zum Beispiel auf der Startseite.',
+      gsection(('Key figures that count up', 'Kennzahlen mit Hochzählen'), ('Our year in numbers', 'Unser Jahr in Zahlen'),
+               grid([card([c], 'karte-rahmen') for c in counters], cols=4, minw='12rem')),
+      category='wir-mittendrin-zahlen', prefix='zahlen-', note='Kennzahlen der Vorlagenbibliothek (Phase 5a, A10.26); braucht das Begleitplugin.')
+
 dump('media')
 print(len(META), 'Vorlagen,', len(DE), 'Texte')

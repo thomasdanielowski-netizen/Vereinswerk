@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T15:43:54+00:00\n"
+"POT-Creation-Date: 2026-11-28T15:52:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -47,7 +47,7 @@ msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
-#: src/Blocks/Blocks.php:105
+#: src/Blocks/Blocks.php:107
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -59,132 +59,166 @@ msgstr "Du darfst diesen Bereich nicht öffnen."
 msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
 msgstr "Wir-mittendrin Core ist aktiv. Die vollständige Verwaltung gibt es zusammen mit dem Wir-mittendrin-Theme; mit anderen Themes kannst du die Inhaltsfunktionen und Blöcke des Plugins im normalen WordPress-Editor nutzen."
 
-#: src/Blocks/Blocks.php:154
+#: src/Blocks/Blocks.php:156
 msgid "Sliders"
 msgstr "Slider"
 
-#: src/Blocks/Blocks.php:155
+#: src/Blocks/Blocks.php:157
 msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
 msgstr "Standardeinstellungen für alle Slideshows und Karussells. Jeder Slider kann einzeln abweichen."
 
-#: src/Blocks/Blocks.php:168
+#: src/Blocks/Blocks.php:170
 #: src-js/blocks/slider/edit.js:149
 msgid "Visible slides on large screens"
 msgstr "Sichtbare Slides auf großen Bildschirmen"
 
-#: src/Blocks/Blocks.php:169
+#: src/Blocks/Blocks.php:171
 #: src-js/blocks/slider/edit.js:162
 msgid "Visible slides on tablets"
 msgstr "Sichtbare Slides auf Tablets"
 
-#: src/Blocks/Blocks.php:170
+#: src/Blocks/Blocks.php:172
 #: src-js/blocks/slider/edit.js:175
 msgid "Visible slides on smartphones"
 msgstr "Sichtbare Slides auf Smartphones"
 
-#: src/Blocks/Blocks.php:171
+#: src/Blocks/Blocks.php:173
 #: src-js/blocks/slider/edit.js:188
 msgid "Space between slides"
 msgstr "Abstand zwischen den Slides"
 
-#: src/Blocks/Blocks.php:172
+#: src/Blocks/Blocks.php:174
 #: src-js/blocks/slider/edit.js:217
 msgid "Image aspect ratio"
 msgstr "Seitenverhältnis der Bilder"
 
-#: src/Blocks/Blocks.php:173
+#: src/Blocks/Blocks.php:175
 #: src-js/blocks/slider/edit.js:248
 msgid "Height"
 msgstr "Höhe"
 
-#: src/Blocks/Blocks.php:174
+#: src/Blocks/Blocks.php:176
 #: src-js/blocks/slider/edit.js:278
 msgid "Play automatically"
 msgstr "Automatisch abspielen"
 
-#: src/Blocks/Blocks.php:175
+#: src/Blocks/Blocks.php:177
 msgid "Milliseconds per slide"
 msgstr "Millisekunden pro Slide"
 
-#: src/Blocks/Blocks.php:176
+#: src/Blocks/Blocks.php:178
 #: src-js/blocks/slider/edit.js:333
 msgid "Duration of the transition (ms)"
 msgstr "Dauer des Übergangs (ms)"
 
-#: src/Blocks/Blocks.php:177
+#: src/Blocks/Blocks.php:179
 #: src-js/blocks/slider/edit.js:312
 msgid "Transition"
 msgstr "Übergang"
 
-#: src/Blocks/Blocks.php:178
+#: src/Blocks/Blocks.php:180
 #: src-js/blocks/slider/edit.js:346
 msgid "Start again after the last slide"
 msgstr "Nach der letzten Slide von vorn beginnen"
 
-#: src/Blocks/Blocks.php:179
+#: src/Blocks/Blocks.php:181
 #: src-js/blocks/slider/edit.js:356
 msgid "Previous and next buttons"
 msgstr "Schaltflächen „Zurück“ und „Weiter“"
 
-#: src/Blocks/Blocks.php:180
+#: src/Blocks/Blocks.php:182
 #: src-js/blocks/slider/edit.js:366
 msgid "Position dots"
 msgstr "Positionspunkte"
 
-#: src/Blocks/Blocks.php:289
+#: src/Blocks/Blocks.php:291
 msgid "carousel"
 msgstr "Karussell"
 
-#: src/Blocks/Blocks.php:290
+#: src/Blocks/Blocks.php:292
 msgid "Slideshow"
 msgstr "Slideshow"
 
-#: src/Blocks/Blocks.php:328
+#: src/Blocks/Blocks.php:330
 #: src-js/blocks/slider/slides-panel.js:67
 msgid "Slides"
 msgstr "Slides"
 
-#: src/Blocks/Blocks.php:332
+#: src/Blocks/Blocks.php:334
 msgid "slide"
 msgstr "Folie"
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:334
+#: src/Blocks/Blocks.php:336
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/Blocks/Blocks.php:357
+#: src/Blocks/Blocks.php:359
 msgid "Pause"
 msgstr "Pause"
 
-#: src/Blocks/Blocks.php:358
+#: src/Blocks/Blocks.php:360
 msgid "Play"
 msgstr "Abspielen"
 
-#: src/Blocks/Blocks.php:362
+#: src/Blocks/Blocks.php:364
 msgid "Previous slide"
 msgstr "Vorherige Folie"
 
-#: src/Blocks/Blocks.php:365
+#: src/Blocks/Blocks.php:367
 msgid "Choose a slide"
 msgstr "Folie wählen"
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:368
+#: src/Blocks/Blocks.php:370
 #, php-format
 msgid "Show slide %d"
 msgstr "Folie %d zeigen"
 
-#: src/Blocks/Blocks.php:373
+#: src/Blocks/Blocks.php:375
 msgid "Next slide"
 msgstr "Nächste Folie"
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:377
+#: src/Blocks/Blocks.php:379
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Folie %1$d von %2$d"
+
+#: src/Blocks/Blocks.php:390
+#: src-js/blocks/before-after/index.js:60
+msgid "Before"
+msgstr "Vorher"
+
+#: src/Blocks/Blocks.php:390
+#: src-js/blocks/before-after/index.js:61
+msgid "After"
+msgstr "Nachher"
+
+#: src/Blocks/Blocks.php:412
+msgid "Comparison: move to show more of the first or the second image"
+msgstr "Vergleich: verschieben, um mehr vom ersten oder vom zweiten Bild zu zeigen"
+
+#. translators: %s: Anteil des ersten Bildes in Prozent.
+#: src/Blocks/Blocks.php:414
+#, php-format
+msgid "%s % of the first image"
+msgstr "%s % vom ersten Bild"
+
+#: src/Blocks/Blocks.php:456
+msgid "Filter images"
+msgstr "Bilder filtern"
+
+#: src/Blocks/Blocks.php:457
+msgid "All"
+msgstr "Alle"
+
+#. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
+#: src/Blocks/Blocks.php:463
+#, php-format
+msgid "%d images shown"
+msgstr "%d Bilder angezeigt"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: src/kernel/Compat/Requirements.php:39
@@ -339,6 +373,32 @@ msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert 
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
 
+#: src/Media/Media.php:40
+msgid "Image categories"
+msgstr "Bildkategorien"
+
+#: src/Media/Media.php:41
+msgid "Image category"
+msgstr "Bildkategorie"
+
+#: src/Media/Media.php:42
+msgid "Add image category"
+msgstr "Bildkategorie hinzufügen"
+
+#: src/Media/Media.php:78
+msgid "Photo credit"
+msgstr "Urheber"
+
+#: src/Media/Media.php:81
+msgid "Name of the photographer or source, e.g. “Anna Muster” or “Pixabay”. Shown below the image."
+msgstr "Name der Fotografin, des Fotografen oder der Quelle, z. B. „Anna Muster“ oder „Pixabay“. Erscheint unter dem Bild."
+
+#. translators: %s: Name der Fotografin, des Fotografen oder der Quelle.
+#: src/Media/Media.php:116
+#, php-format
+msgid "Photo: %s"
+msgstr "Foto: %s"
+
 #: src/Modules/ModuleRegistry.php:39
 msgid "Funded projects"
 msgstr "Förderprojekte"
@@ -407,6 +467,34 @@ msgstr "Downloadlisten mit Dateityp, Größe und Datum."
 msgid "Switch the functions of Wir-mittendrin Core on or off. Switching a module off hides it but never deletes its content."
 msgstr "Schalte die Funktionen von Wir-mittendrin Core ein oder aus. Ein ausgeschaltetes Modul wird ausgeblendet, seine Inhalte werden aber nie gelöscht."
 
+#: src-js/blocks/before-after/index.js:44
+msgid "Replace image"
+msgstr "Bild ersetzen"
+
+#: src-js/blocks/before-after/index.js:65
+msgid "Comparison"
+msgstr "Vergleich"
+
+#: src-js/blocks/before-after/index.js:69
+msgid "Label of the first image"
+msgstr "Beschriftung des ersten Bildes"
+
+#: src-js/blocks/before-after/index.js:82
+msgid "Label of the second image"
+msgstr "Beschriftung des zweiten Bildes"
+
+#: src-js/blocks/before-after/index.js:93
+msgid "Alternative text of the first image"
+msgstr "Alternativtext des ersten Bildes"
+
+#: src-js/blocks/before-after/index.js:103
+msgid "Alternative text of the second image"
+msgstr "Alternativtext des zweiten Bildes"
+
+#: src-js/blocks/before-after/index.js:113
+msgid "Starting position (%)"
+msgstr "Startposition (%)"
+
 #: src-js/blocks/counter/edit.js:19
 msgid "Key figure"
 msgstr "Kennzahl"
@@ -446,6 +534,14 @@ msgstr "Diese Angabe ist keine ganze Zahl und wird deshalb ohne Hochzählen ange
 #: src-js/blocks/counter/edit.js:96
 msgid "What is counted, e.g. members"
 msgstr "Was wird gezählt, z. B. Mitglieder"
+
+#: src-js/blocks/gallery-filter/index.js:25
+msgid "Filter"
+msgstr "Filter"
+
+#: src-js/blocks/gallery-filter/index.js:27
+msgid "The filter buttons are created from the image categories. Assign one or more categories to each image in the media library (field “Image categories”). Images without a category are only shown under “All”."
+msgstr "Die Filter-Schaltflächen entstehen aus den Bildkategorien. Gib jedem Bild in der Mediathek eine oder mehrere Kategorien (Feld „Bildkategorien“). Bilder ohne Kategorie erscheinen nur unter „Alle“."
 
 #: src-js/blocks/slide/index.js:17
 msgid "Caption (optional)"
@@ -650,6 +746,37 @@ msgstr "Slide zeigen"
 msgid "Hide slide"
 msgstr "Slide ausblenden"
 
+#: src-js/blocks/before-after/block.json
+msgctxt "block title"
+msgid "Before and after"
+msgstr "Vorher-Nachher"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block description"
+msgid "Compare two images, e.g. before and after a renovation. Operable with mouse, finger and keyboard; without JavaScript both images are shown one below the other."
+msgstr "Zwei Bilder vergleichen, zum Beispiel vor und nach einer Renovierung. Mit Maus, Finger und Tastatur bedienbar; ohne JavaScript stehen beide Bilder untereinander."
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "comparison"
+msgstr "Vergleich"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "before"
+msgstr "vorher"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "after"
+msgstr "nachher"
+
+#: src-js/blocks/before-after/block.json
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block keyword"
+msgid "images"
+msgstr "Bilder"
+
 #: src-js/blocks/counter/block.json
 msgctxt "block title"
 msgid "Key figure"
@@ -680,6 +807,32 @@ msgctxt "block keyword"
 msgid "counter"
 msgstr "Zähler"
 
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block title"
+msgid "Gallery with filter"
+msgstr "Galerie mit Filter"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block description"
+msgid "A gallery whose images can be filtered by image category. Assign categories in the media library; without JavaScript all images are shown."
+msgstr "Eine Galerie, deren Bilder sich nach Bildkategorie filtern lassen. Die Kategorien vergibst du in der Mediathek; ohne JavaScript sind alle Bilder sichtbar."
+
+#: src-js/blocks/gallery-filter/block.json
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "Galerie"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block keyword"
+msgid "filter"
+msgstr "Filter"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr "Kategorien"
+
 #: src-js/blocks/slide/block.json
 msgctxt "block title"
 msgid "Slide"
@@ -709,11 +862,6 @@ msgstr "Slideshow"
 msgctxt "block keyword"
 msgid "carousel"
 msgstr "Karussell"
-
-#: src-js/blocks/slider/block.json
-msgctxt "block keyword"
-msgid "gallery"
-msgstr "Galerie"
 
 #: src-js/blocks/slider/block.json
 msgctxt "block keyword"

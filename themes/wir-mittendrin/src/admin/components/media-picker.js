@@ -32,6 +32,37 @@ export function openMedia( title, onSelect ) {
 	frame.open();
 }
 
+/**
+ * Mehrere Bilder aus der Mediathek wählen (Schnellstart Galerie, A07.24).
+ *
+ * @param {string}   title    Titel des Dialogs.
+ * @param {Function} onSelect Erhält [{ id, url, alt }].
+ */
+export function openMediaMultiple( title, onSelect ) {
+	if ( ! window.wp?.media ) {
+		return;
+	}
+	const frame = window.wp.media( {
+		title,
+		library: { type: 'image' },
+		multiple: 'add',
+	} );
+	frame.on( 'select', () => {
+		onSelect(
+			frame
+				.state()
+				.get( 'selection' )
+				.toJSON()
+				.map( ( item ) => ( {
+					id: item.id,
+					url: item.sizes?.thumbnail?.url || item.url,
+					alt: item.alt || '',
+				} ) )
+		);
+	} );
+	frame.open();
+}
+
 export default function MediaPicker( {
 	label,
 	imageUrl,

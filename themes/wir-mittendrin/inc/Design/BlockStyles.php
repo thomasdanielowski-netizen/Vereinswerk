@@ -123,6 +123,25 @@ final class BlockStyles {
 					'label' => __( 'Wave at the bottom', 'wir-mittendrin' ),
 				),
 			),
+			// Galerievarianten (A14.02–06, Phase 5a); Gestaltung in assets/css/blocks/core--gallery.css.
+			'core/gallery'   => array(
+				array(
+					'name'  => 'kacheln',
+					'label' => __( 'Uniform tiles', 'wir-mittendrin' ),
+				),
+				array(
+					'name'  => 'masonry',
+					'label' => __( 'Masonry', 'wir-mittendrin' ),
+				),
+				array(
+					'name'  => 'collage',
+					'label' => __( 'Collage', 'wir-mittendrin' ),
+				),
+				array(
+					'name'  => 'waagerecht',
+					'label' => __( 'Horizontal row', 'wir-mittendrin' ),
+				),
+			),
 		);
 	}
 

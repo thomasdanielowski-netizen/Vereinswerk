@@ -16,7 +16,7 @@ import { ChoiceTiles } from '@wir-mittendrin/admin-ui';
 import { api, errorText } from '../api';
 import { useApp } from '../context';
 import { go } from '../router';
-import MediaPicker from '../components/media-picker';
+import MediaPicker, { openMediaMultiple } from '../components/media-picker';
 import { LoadError, Loading } from '../components/screen-states';
 
 /**
@@ -47,6 +47,14 @@ export const flows = ( can ) =>
 			title: __( 'Write a post', 'wir-mittendrin' ),
 			description: __(
 				'For news, reports and announcements.',
+				'wir-mittendrin'
+			),
+		},
+		can.content && {
+			id: 'galerie',
+			title: __( 'My first image gallery', 'wir-mittendrin' ),
+			description: __(
+				'Choose photos and a layout – a page with your gallery is created.',
 				'wir-mittendrin'
 			),
 		},
@@ -618,10 +626,169 @@ function NavigationFlow() {
 	);
 }
 
+/**
+ * Schnellstart „Meine erste Bildergalerie“ (A07.24): Titel, Bilder, Darstellung.
+ */
+function GalleryFlow() {
+	const { config } = useApp();
+	const [ title, setTitle ] = useState( '' );
+	const [ images, setImages ] = useState( [] );
+	const [ layout, setLayout ] = useState( 'raster' );
+	const options = [
+		{
+			value: 'raster',
+			label: __( 'Grid', 'wir-mittendrin' ),
+			description: __(
+				'Photos in even rows; a click opens the large view.',
+				'wir-mittendrin'
+			),
+		},
+		{
+			value: 'kacheln',
+			label: __( 'Uniform tiles', 'wir-mittendrin' ),
+			description: __( 'Square tiles, calm and tidy.', 'wir-mittendrin' ),
+		},
+		{
+			value: 'masonry',
+			label: __( 'Masonry', 'wir-mittendrin' ),
+			description: __(
+				'Each photo in its own format, without cropping.',
+				'wir-mittendrin'
+			),
+		},
+		{
+			value: 'collage',
+			label: __( 'Collage', 'wir-mittendrin' ),
+			description: __(
+				'One large photo with smaller ones around it.',
+				'wir-mittendrin'
+			),
+		},
+		{
+			value: 'waagerecht',
+			label: __( 'Horizontal row', 'wir-mittendrin' ),
+			description: __(
+				'Photos side by side, to swipe through.',
+				'wir-mittendrin'
+			),
+		},
+		config.pluginActive && {
+			value: 'slideshow',
+			label: __( 'Slideshow', 'wir-mittendrin' ),
+			description: __(
+				'One photo at a time with arrows and dots.',
+				'wir-mittendrin'
+			),
+		},
+	].filter( Boolean );
+	return (
+		<Flow
+			type="galerie"
+			data={ () => ( {
+				title,
+				ids: images.map( ( i ) => i.id ),
+				layout,
+			} ) }
+			steps={ [
+				{
+					title: __( 'What is the gallery about?', 'wir-mittendrin' ),
+					valid: title.trim() !== '',
+					body: (
+						<TextControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Title of the page',
+								'wir-mittendrin'
+							) }
+							help={ __(
+								'For example “Summer festival 2026” or “Our garden”.',
+								'wir-mittendrin'
+							) }
+							value={ title }
+							onChange={ setTitle }
+						/>
+					),
+				},
+				{
+					title: __( 'Choose photos', 'wir-mittendrin' ),
+					valid: images.length > 0,
+					body: (
+						<div className="vw-stack">
+							<Button
+								variant="secondary"
+								onClick={ () =>
+									openMediaMultiple(
+										__( 'Choose photos', 'wir-mittendrin' ),
+										setImages
+									)
+								}
+							>
+								{ images.length
+									? __( 'Change selection', 'wir-mittendrin' )
+									: __(
+											'Choose photos from the media library',
+											'wir-mittendrin'
+										) }
+							</Button>
+							{ images.length > 0 && (
+								<>
+									<p>
+										{ sprintf(
+											/* translators: %d: Anzahl der gewählten Fotos. */
+											__(
+												'%d photos chosen.',
+												'wir-mittendrin'
+											),
+											images.length
+										) }
+									</p>
+									<ul className="vw-thumbs">
+										{ images.map( ( i ) => (
+											<li key={ i.id }>
+												<img
+													src={ i.url }
+													alt={ i.alt }
+												/>
+											</li>
+										) ) }
+									</ul>
+								</>
+							) }
+							<p className="vw-muted">
+								{ __(
+									'Tip: give each photo a short alternative text in the media library, and the name of the photographer under “Photo credit”.',
+									'wir-mittendrin'
+								) }
+							</p>
+						</div>
+					),
+				},
+				{
+					title: __(
+						'How should the photos be shown?',
+						'wir-mittendrin'
+					),
+					body: (
+						<ChoiceTiles
+							label={ __( 'Layout', 'wir-mittendrin' ) }
+							columns={ 3 }
+							size="small"
+							value={ layout }
+							onChange={ setLayout }
+							options={ options }
+						/>
+					),
+				},
+			] }
+		/>
+	);
+}
+
 const FLOWS = {
 	startseite: FrontPageFlow,
 	seite: PageFlow,
 	beitrag: PostFlow,
+	galerie: GalleryFlow,
 	navigation: NavigationFlow,
 };
 

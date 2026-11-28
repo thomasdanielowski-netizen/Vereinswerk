@@ -1,0 +1,21 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/gallery-filter",
+	"version": "0.5.0",
+	"title": "Gallery with filter",
+	"category": "wir-mittendrin",
+	"icon": "filter",
+	"description": "A gallery whose images can be filtered by image category. Assign categories in the media library; without JavaScript all images are shown.",
+	"keywords": [ "gallery", "filter", "categories", "images" ],
+	"textdomain": "wir-mittendrin-core",
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ] },
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js"
+}
