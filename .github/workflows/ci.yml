@@ -99,8 +99,12 @@ jobs:
       - run: composer test
 
   e2e:
-    name: E2E (Playwright, Chromium)
+    name: E2E (Playwright, ${{ matrix.browser }})
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [ chromium, firefox, webkit ]
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
@@ -108,10 +112,10 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
       - run: npm run build
       - run: npm run env:start
-      - run: npm run test:e2e -- --trace off
+      - run: npx playwright test --config tests/e2e/playwright.config.js --project ${{ matrix.browser }} --trace off
       - name: Keine PHP-Meldungen aus Vereinswerk-Code
         if: always()
         run: |
@@ -123,7 +127,28 @@ jobs:
           fi
       - uses: actions/upload-artifact@v4
         if: failure()
-        with: { name: e2e-ergebnisse, path: test-results/ }
+        with:
+          name: e2e-ergebnisse-${{ matrix.browser }}
+          path: test-results/
+
+  visual:
+    name: Visuelle Prüfung der Designs (4 Designs × 6 Seiten × 4 Breiten)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run env:start
+      - name: Überlauf, externe Anfragen, axe und Pixelvergleich (Toleranz 1 %)
+        run: npx playwright test --config tests/visual/playwright.config.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: designs-ganzseiten, path: test-results/visual/ }
 
   packages:
     name: Installationspakete, Theme Check, Plugin Check

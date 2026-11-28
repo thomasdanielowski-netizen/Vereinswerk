@@ -24,6 +24,10 @@ async function resetOrganization( requestUtils ) {
 }
 
 test.describe( 'Vereinswerk-Verwaltung', () => {
+	test.beforeEach( async ( { requestUtils } ) => {
+		await resetOrganization( requestUtils );
+	} );
+
 	test.afterEach( async ( { requestUtils } ) => {
 		await resetOrganization( requestUtils );
 		await requestUtils.rest( {
@@ -119,8 +123,10 @@ test.describe( 'Vereinswerk-Verwaltung', () => {
 	} ) => {
 		await admin.visitAdminPage( 'admin.php', 'page=vereinswerk-design' );
 		const card = page
-			.locator( '.components-card' )
-			.filter( { hasText: 'Klarheit' } );
+			.locator( '.vw-designs__grid > .components-card' )
+			.filter( {
+				has: page.getByText( 'Klarheit', { exact: true } ),
+			} );
 		await card.getByRole( 'button', { name: 'Use this design' } ).click();
 		const dialog = page.getByRole( 'dialog' );
 		await expect( dialog ).toContainText(

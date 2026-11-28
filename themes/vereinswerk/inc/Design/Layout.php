@@ -265,7 +265,7 @@ final class Layout {
 		$class = 'outline' === $style ? ' is-style-outline' : '';
 		$attrs = 'outline' === $style ? array( 'className' => 'is-style-outline' ) : array();
 		return '<!-- wp:buttons {"className":"vw-header-button"} --><div class="wp-block-buttons vw-header-button">'
-			. '<!-- wp:button ' . wp_json_encode( $attrs ) . ' --><div class="wp-block-button' . $class . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></div><!-- /wp:button -->'
+			. '<!-- wp:button ' . ( array() === $attrs ? '' : wp_json_encode( $attrs ) . ' ' ) . '--><div class="wp-block-button' . $class . '"><a class="wp-block-button__link wp-element-button" href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a></div><!-- /wp:button -->'
 			. '</div><!-- /wp:buttons -->';
 	}
 

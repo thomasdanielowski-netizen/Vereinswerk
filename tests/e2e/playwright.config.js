@@ -35,5 +35,20 @@ module.exports = defineConfig( {
 				viewport: { width: 1440, height: 900 },
 			},
 		},
+		// Phase 3: zusätzlich Firefox und WebKit (Safari-Engine), in CI als eigene Jobs.
+		{
+			name: 'firefox',
+			use: {
+				...devices[ 'Desktop Firefox' ],
+				viewport: { width: 1440, height: 900 },
+			},
+		},
+		{
+			name: 'webkit',
+			use: {
+				...devices[ 'Desktop Safari' ],
+				viewport: { width: 1440, height: 900 },
+			},
+		},
 	],
 } );

@@ -82,6 +82,11 @@
 
 .vw-footer--klassisch .vw-footer-nav .wp-block-navigation-item {
 	display: list-item;
+	list-style: disc;
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation-item::marker {
+	color: #fff;
 }
 
 .vw-footer--klassisch .vw-footer-legal {
