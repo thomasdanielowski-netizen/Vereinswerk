@@ -65,12 +65,22 @@ async function setLayoutOptions( utils, options ) {
  * @param {import('@playwright/test').Page} page Seite.
  */
 async function settle( page ) {
+	// Übergänge abschalten: Prüfungen dürfen nicht mitten in einer Animation laufen.
+	await page.addStyleTag( {
+		content:
+			'*,*::before,*::after{transition:none!important;animation:none!important}',
+	} );
 	await page.evaluate( async () => {
 		for ( let y = 0; y < document.body.scrollHeight; y += 500 ) {
 			window.scrollTo( 0, y );
 			await new Promise( ( r ) => setTimeout( r, 40 ) );
 		}
 		window.scrollTo( 0, 0 );
+		await new Promise( ( r ) =>
+			window.requestAnimationFrame( () =>
+				window.requestAnimationFrame( r )
+			)
+		);
 		await Promise.all(
 			[ ...document.images ].map( ( img ) =>
 				img.complete

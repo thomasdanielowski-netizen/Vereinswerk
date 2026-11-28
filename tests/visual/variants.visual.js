@@ -78,6 +78,10 @@ async function check( browser, name ) {
 		} );
 		const page = await context.newPage();
 		await page.goto( '/', { waitUntil: 'networkidle' } );
+		await page.addStyleTag( {
+			content:
+				'*,*::before,*::after{transition:none!important;animation:none!important}',
+		} );
 		const overflow = await page.evaluate(
 			() => document.documentElement.scrollWidth - window.innerWidth
 		);

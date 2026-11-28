@@ -6,6 +6,27 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.2.0] – 28.11.2026 (Entwicklungsstand Phase 3, nicht für den Produktivbetrieb)
+
+### Added
+- Vier vollständige Designs in `designs/<slug>/`: Gemeinschaft, Lebensfreude, Klarheit, Tradition – Wir mittendrin (je `theme.json`, Manifest `design.json`, `design.css`); Tradition mit Option „Originalfarbe“
+- Token-Modell: 22 Farben mit festen Namen (neu `primary-strong`, `accent-strong`), Flächen-Schemata, Karten-, Hinweis-, Banner-, Fokus-, Typo- und Form-Tokens
+- Komponentenbibliothek: 11 Section Styles (Abschnitte, Karten, Hinweise), Block-Styles (Button „Text“, Bildstile, Liste „Punkte in Markenfarbe“, Absatz „Zwei Spalten“/„Großer Text“/„Markenwort“, Überschrift „Markenwort“, Trenner „Welle“, „Welle unten“), Block-CSS nur bei Verwendung
+- 7 Kopf- und 7 Fußbereich-Varianten als Patterns, Auswahl pro Design über den Einstellungsbereich „Kopf- und Fußbereich“; fixierter bzw. transparenter Kopfbereich mit kleinem Skript
+- Schriften lokal (google/fonts, fester Commit): Figtree, Nunito Sans, Fraunces, Inter, Atkinson Hyperlegible Next, Open Sans; Preload der Hauptschrift
+- Vereinsdaten-Bindungen: abgeleitete Schlüssel (Adresse, E-Mail- und Telefon-Link, Copyright, Datenschutz-Link, IBAN/BIC mit Bezeichnung)
+- Kontrastprüfung `packages/contrast` + `tools/check-contrast.mjs` (WCAG 2.2 AA, 240 Paare, CI blockierend), Bericht `docs/designs/kontrast.md`
+- Bewertungsseite mit eigenen Platzhalterbildern (`npm run seed:review`), visuelle Prüfung `tests/visual/` (120 Seitenaufnahmen + alle Kopf-/Fußbereich-Varianten), E2E zusätzlich in Firefox und WebKit
+- ADR-025 Design-System; Entwicklerhandbuch „Design-Tokens und Designs“; Steckbriefe der Designs
+
+### Changed
+- Design-Manager: Werkswerte über die Theme-Ebene (Theme-Updates erreichen aktive Designs, keine doppelten Paletten); Snapshots enthalten Layout-Einstellungen und angepasste Kopf-/Fußbereiche (ADR-005)
+- Gemeinschaft: Nunito Sans statt Source Sans 3 (Reserved Font Name, ADR-010)
+- Templates: Beitragslisten als Karten, Fußbereich bleibt auf kurzen Seiten unten
+
+### Fixed
+- Leere Vereinsdaten erzeugen keine leeren Absätze mehr im Fußbereich (Befund Phase 2)
+
 ## [0.1.0] – 28.11.2026 (Entwicklungsstand Phase 2, nicht für den Produktivbetrieb)
 
 ### Added

@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Vereinswerk Core 0.1.0\n"
+"Project-Id-Version: Vereinswerk Core 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vereinswerk-core\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T06:49:09+00:00\n"
+"POT-Creation-Date: 2026-11-28T08:32:01+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk-core\n"
@@ -71,7 +71,7 @@ msgid "Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your 
 msgstr "Dein Server nutzt PHP %1$s, Vereinswerk benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
 #: src/kernel/Organization/Organization.php:43
-#: src/kernel/Organization/Organization.php:177
+#: src/kernel/Organization/Organization.php:178
 msgid "Organisation details"
 msgstr "Vereinsdaten"
 
@@ -143,13 +143,17 @@ msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler gepr�
 msgid "BIC"
 msgstr "BIC"
 
-#: src/kernel/Organization/Organization.php:120
+#: src/kernel/Organization/Organization.php:121
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
 
-#: src/kernel/Organization/Organization.php:134
+#: src/kernel/Organization/Organization.php:135
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
+
+#: src/kernel/Organization/Organization.php:237
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
 
 #: src/kernel/Settings/RestController.php:116
 msgid "This settings area does not exist."

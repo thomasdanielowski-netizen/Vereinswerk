@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Vereinswerk 0.1.0\n"
+"Project-Id-Version: Vereinswerk 0.2.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/vereinswerk\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T06:49:08+00:00\n"
+"POT-Creation-Date: 2026-11-28T08:32:00+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -66,18 +66,114 @@ msgstr "Du darfst diesen Bereich nicht öffnen."
 msgid "The Vereinswerk administration needs JavaScript."
 msgstr "Die Vereinswerk-Verwaltung benötigt JavaScript."
 
-#: inc/Design/DesignManager.php:140
-#: inc/Design/DesignManager.php:182
+#: inc/Design/BlockStyles.php:39
+msgid "Text"
+msgstr "Text"
+
+#: inc/Design/BlockStyles.php:59
+#: src/editor/index.js:110
+msgid "Rounded corners"
+msgstr "Abgerundete Ecken"
+
+#: inc/Design/BlockStyles.php:64
+msgid "Offset shadow"
+msgstr "Versetzter Schatten"
+
+#: inc/Design/BlockStyles.php:72
+msgid "Square edges"
+msgstr "Eckig"
+
+#: inc/Design/BlockStyles.php:79
+msgid "Brand bullets"
+msgstr "Punkte in Markenfarbe"
+
+#: inc/Design/BlockStyles.php:85
+msgid "Two columns"
+msgstr "Zwei Spalten"
+
+#: inc/Design/BlockStyles.php:89
+msgid "Large text"
+msgstr "Großer Text"
+
+#: inc/Design/BlockStyles.php:99
+#: inc/Design/BlockStyles.php:105
+msgid "Brand word"
+msgstr "Markenwort"
+
+#: inc/Design/BlockStyles.php:111
+msgid "Wave"
+msgstr "Welle"
+
+#: inc/Design/BlockStyles.php:117
+#: inc/Design/BlockStyles.php:123
+msgid "Wave at the bottom"
+msgstr "Welle unten"
+
+#: inc/Design/DesignManager.php:326
+#: inc/Design/DesignManager.php:386
 msgid "This design does not exist."
 msgstr "Dieses Design gibt es nicht."
 
-#: inc/Design/DesignManager.php:247
+#: inc/Design/DesignManager.php:452
 msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
 msgstr "Einige Eigenschaften aus deinem Entwurf wurden inzwischen geändert (zum Beispiel im Website-Editor). Damit diese Änderungen nicht überschrieben werden, wurde nichts veröffentlicht. Sieh dir beide Fassungen an und entscheide, welche gelten soll."
 
-#: inc/Design/DesignManager.php:464
+#: inc/Design/DesignManager.php:670
 msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
+
+#: inc/Design/Layout.php:58
+msgid "Header and footer"
+msgstr "Kopf- und Fußbereich"
+
+#: inc/Design/Layout.php:59
+msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
+msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
+
+#: inc/Design/Layout.php:71
+msgid "Header layout"
+msgstr "Aufbau des Kopfbereichs"
+
+#: inc/Design/Layout.php:72
+#: inc/Design/Layout.php:84
+msgid "Leave empty to use the layout recommended by the design."
+msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
+
+#: inc/Design/Layout.php:83
+msgid "Footer layout"
+msgstr "Aufbau des Fußbereichs"
+
+#: inc/Design/Layout.php:95
+msgid "Highlighted button in the header: label"
+msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
+
+#: inc/Design/Layout.php:96
+msgid "For example “Donate now”. The button is only shown if a target page is set."
+msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
+
+#: inc/Design/Layout.php:107
+msgid "Highlighted button in the header: target"
+msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
+
+#: inc/Design/Layout.php:108
+msgid "Address of the page the button leads to, for example /donate/."
+msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
+
+#: inc/Design/Layout.php:119
+msgid "Design options"
+msgstr "Design-Optionen"
+
+#: inc/Design/Layout.php:120
+msgid "Optional variants offered by the active design, for example the original colour."
+msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
+
+#: inc/Design/Layout.php:222
+msgid "Vereinswerk: header and footer"
+msgstr "Vereinswerk: Kopf- und Fußbereich"
+
+#: inc/Design/Layout.php:264
+msgid "Donate now"
+msgstr "Jetzt spenden"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: inc/kernel/Compat/Requirements.php:39
@@ -92,7 +188,7 @@ msgid "Your server uses PHP %1$s, but Vereinswerk needs at least PHP %2$s. Your 
 msgstr "Dein Server nutzt PHP %1$s, Vereinswerk benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
 #: inc/kernel/Organization/Organization.php:43
-#: inc/kernel/Organization/Organization.php:177
+#: inc/kernel/Organization/Organization.php:178
 #: src/admin/index.js:95
 msgid "Organisation details"
 msgstr "Vereinsdaten"
@@ -165,13 +261,17 @@ msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler gepr�
 msgid "BIC"
 msgstr "BIC"
 
-#: inc/kernel/Organization/Organization.php:120
+#: inc/kernel/Organization/Organization.php:121
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
 
-#: inc/kernel/Organization/Organization.php:134
+#: inc/kernel/Organization/Organization.php:135
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
+
+#: inc/kernel/Organization/Organization.php:237
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
 
 #: inc/kernel/Settings/RestController.php:116
 msgid "This settings area does not exist."
@@ -225,6 +325,104 @@ msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert 
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
 
+#: patterns/footer-1sp.php
+msgctxt "Pattern title"
+msgid "Footer: one column, centred"
+msgstr "Fußbereich: einspaltig, zentriert"
+
+#: patterns/footer-2sp.php
+msgctxt "Pattern title"
+msgid "Footer: two columns"
+msgstr "Fußbereich: zwei Spalten"
+
+#: patterns/footer-2sp.php:26
+#: patterns/footer-3sp.php:26
+#: patterns/footer-4sp.php:26
+#: patterns/footer-umfangreich.php:27
+msgid "Contact"
+msgstr "Kontakt"
+
+#: patterns/footer-3sp.php
+msgctxt "Pattern title"
+msgid "Footer: three columns"
+msgstr "Fußbereich: drei Spalten"
+
+#: patterns/footer-3sp.php:35
+#: patterns/footer-4sp.php:35
+#: patterns/footer-umfangreich.php:36
+msgid "Navigation"
+msgstr "Navigation"
+
+#: patterns/footer-4sp.php
+msgctxt "Pattern title"
+msgid "Footer: four columns"
+msgstr "Fußbereich: vier Spalten"
+
+#: patterns/footer-4sp.php:41
+#: patterns/footer-umfangreich.php:42
+msgid "Bank details"
+msgstr "Bankverbindung"
+
+#: patterns/footer-auto.php
+msgctxt "Pattern title"
+msgid "Footer (layout of the design)"
+msgstr "Fußbereich (Aufbau des Designs)"
+
+#: patterns/footer-klassisch.php
+msgctxt "Pattern title"
+msgid "Footer: classic with wave"
+msgstr "Fußbereich: klassisch mit Welle"
+
+#: patterns/footer-kompakt.php
+msgctxt "Pattern title"
+msgid "Footer: compact, one row"
+msgstr "Fußbereich: kompakt, einzeilig"
+
+#: patterns/footer-umfangreich.php
+msgctxt "Pattern title"
+msgid "Footer: extensive (organisation, contact, navigation, bank details)"
+msgstr "Fußbereich: umfangreich (Verein, Kontakt, Navigation, Bankverbindung)"
+
+#: patterns/header-auto.php
+msgctxt "Pattern title"
+msgid "Header (layout of the design)"
+msgstr "Kopfbereich (Aufbau des Designs)"
+
+#: patterns/header-geteilt.php
+msgctxt "Pattern title"
+msgid "Header: menu left, logo centred, button right"
+msgstr "Kopfbereich: Menü links, Logo mittig, Button rechts"
+
+#: patterns/header-klassisch.php
+msgctxt "Pattern title"
+msgid "Header: classic (transparent at the top, white and compact when scrolling)"
+msgstr "Kopfbereich: klassisch (oben transparent, beim Scrollen weiß und kompakt)"
+
+#: patterns/header-kompakt.php
+msgctxt "Pattern title"
+msgid "Header: compact"
+msgstr "Kopfbereich: kompakt"
+
+#: patterns/header-links.php
+msgctxt "Pattern title"
+msgid "Header: logo left, menu right"
+msgstr "Kopfbereich: Logo links, Menü rechts"
+
+#: patterns/header-transparent.php
+msgctxt "Pattern title"
+msgid "Header: transparent over the banner, solid when scrolling"
+msgstr "Kopfbereich: transparent über dem Banner, beim Scrollen deckend"
+
+#: patterns/header-zentriert.php
+msgctxt "Pattern title"
+msgid "Header: centred"
+msgstr "Kopfbereich: zentriert"
+
+#: patterns/header-zweizeilig.php
+msgctxt "Pattern title"
+msgid "Header: two rows with info bar"
+msgstr "Kopfbereich: zweizeilig mit Infoleiste"
+
 #: patterns/hidden-404.php
 msgctxt "Pattern title"
 msgid "404 content"
@@ -242,6 +440,15 @@ msgstr "Die gesuchte Seite gibt es nicht (mehr). Nutze die Suche oder geh zur St
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
+
+#: patterns/hidden-home-title.php
+msgctxt "Pattern title"
+msgid "Posts page title"
+msgstr "Titel der Beitragsübersicht"
+
+#: patterns/hidden-home-title.php:16
+msgid "News"
+msgstr "Aktuelles"
 
 #: patterns/hidden-no-results.php
 msgctxt "Pattern title"
@@ -414,10 +621,6 @@ msgstr "Innenabstand"
 msgid "Outer spacing"
 msgstr "Außenabstand"
 
-#: src/editor/index.js:110
-msgid "Rounded corners"
-msgstr "Abgerundete Ecken"
-
 #: src/editor/index.js:111
 msgid "Border"
 msgstr "Rahmen"
@@ -582,191 +785,393 @@ msgstr "Abschnitte dieser Seite"
 msgid "Add section"
 msgstr "Abschnitt hinzufügen"
 
+#: designs/gemeinschaft/theme.json
+msgctxt "Style variation name"
+msgid "Gemeinschaft"
+msgstr "Gemeinschaft"
+
+#: designs/gemeinschaft/theme.json
+msgctxt "Style variation description"
+msgid "Warm, human and welcoming: cream surfaces, dark blue headings, orange accents, rounded cards."
+msgstr "Warm, menschlich und einladend: Cremeflächen, dunkelblaue Überschriften, orange Akzente, abgerundete Karten."
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
-#: styles/gemeinschaft.json
-#: styles/klarheit.json
 msgctxt "Color name"
 msgid "Primary"
 msgstr "Hauptfarbe"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Color name"
+msgid "Primary (text variant)"
+msgstr "Hauptfarbe (Textvariante)"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Secondary"
 msgstr "Zweitfarbe"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
-#: styles/gemeinschaft.json
-#: styles/klarheit.json
 msgctxt "Color name"
 msgid "Accent"
 msgstr "Akzentfarbe"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Color name"
+msgid "Accent (text variant)"
+msgstr "Akzentfarbe (Textvariante)"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Background"
 msgstr "Hintergrund"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
-#: styles/gemeinschaft.json
-#: styles/klarheit.json
 msgctxt "Color name"
 msgid "Alternative background"
 msgstr "Alternativer Hintergrund"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Surface (cards and boxes)"
 msgstr "Fläche (Karten und Boxen)"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Text"
 msgstr "Text"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Headings"
 msgstr "Überschriften"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Links"
 msgstr "Links"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Button background"
 msgstr "Schaltfläche Hintergrund"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Button text"
 msgstr "Schaltfläche Text"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Borders"
 msgstr "Rahmen"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Header background"
 msgstr "Kopfbereich Hintergrund"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Header text"
 msgstr "Kopfbereich Text"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Footer background"
 msgstr "Fußbereich Hintergrund"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Footer text"
 msgstr "Fußbereich Text"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Success"
 msgstr "Erfolg"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Warning"
 msgstr "Warnung"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Error"
 msgstr "Fehler"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Color name"
 msgid "Focus indicator"
 msgstr "Fokusmarkierung"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font family name"
 msgid "Body text"
 msgstr "Fließtext"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font family name"
 msgid "Headings"
 msgstr "Überschriften"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font size name"
 msgid "Small"
 msgstr "Klein"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font size name"
 msgid "Normal"
 msgstr "Normal"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font size name"
 msgid "Large"
 msgstr "Groß"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font size name"
 msgid "Very large"
 msgstr "Sehr groß"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Font size name"
 msgid "Huge"
 msgstr "Riesig"
 
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Font size name"
+msgid "Banner heading"
+msgstr "Banner-Überschrift"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Shadow name"
+msgid "Card"
+msgstr "Karte"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Shadow name"
+msgid "Raised"
+msgstr "Erhöht"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Shadow name"
+msgid "Header"
+msgstr "Kopfbereich"
+
+#: designs/gemeinschaft/theme.json
+#: designs/klarheit/theme.json
+#: designs/lebensfreude/theme.json
+#: designs/tradition/theme.json
+#: theme.json
+msgctxt "Shadow name"
+msgid "Offset (image)"
+msgstr "Versetzt (Bild)"
+
+#: designs/klarheit/theme.json
+msgctxt "Style variation name"
+msgid "Klarheit"
+msgstr "Klarheit"
+
+#: designs/klarheit/theme.json
+msgctxt "Style variation description"
+msgid "Calm, minimal and highly legible: white space, clear lines, strong blue, unmistakable yellow focus."
+msgstr "Ruhig, minimal und sehr gut lesbar: Weißraum, klare Linien, kräftiges Blau, unübersehbarer gelber Fokus."
+
+#: designs/lebensfreude/theme.json
+msgctxt "Style variation name"
+msgid "Lebensfreude"
+msgstr "Lebensfreude"
+
+#: designs/lebensfreude/theme.json
+msgctxt "Style variation description"
+msgid "Emotional and image-led: large photos, expressive serif headings, coral accents on warm off-white."
+msgstr "Emotional und bildstark: große Fotos, ausdrucksstarke Serifen-Überschriften, Korallakzente auf warmem Off-White."
+
+#: designs/tradition/theme.json
+msgctxt "Style variation name"
+msgid "Tradition – Wir mittendrin"
+msgstr "Tradition – Wir mittendrin"
+
+#: designs/tradition/theme.json
+msgctxt "Style variation description"
+msgid "The familiar look of the existing Wir mittendrin website: white space, orange brand colour, peach waves and soft shapes."
+msgstr "Das vertraute Erscheinungsbild der bisherigen Website von Wir mittendrin: viel Weißraum, orange Markenfarbe, Pfirsich-Wellen und weiche Formen."
+
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "XS"
 msgstr "XS"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "S"
 msgstr "S"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "M"
 msgstr "M"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "L"
 msgstr "L"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "XL"
 msgstr "XL"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "2XL"
 msgstr "2XL"
 
+#: designs/tradition/theme.json
 #: theme.json
 msgctxt "Space size name"
 msgid "3XL"
 msgstr "3XL"
-
-#: theme.json
-msgctxt "Shadow name"
-msgid "Soft"
-msgstr "Weich"
-
-#: theme.json
-msgctxt "Shadow name"
-msgid "Medium"
-msgstr "Mittel"
 
 #: theme.json
 msgctxt "Template part name"
@@ -778,19 +1183,58 @@ msgctxt "Template part name"
 msgid "Footer"
 msgstr "Fußbereich"
 
-#: styles/gemeinschaft.json
+#: styles/sections/abschnitt-akzent.json
 msgctxt "Style variation name"
-msgid "Gemeinschaft"
-msgstr "Gemeinschaft"
+msgid "Section: accent"
+msgstr "Abschnitt: Akzent"
 
-#: styles/gemeinschaft.json
-#: styles/klarheit.json
-msgctxt "Style variation description"
-msgid "Draft (Phase 2 stub for the design-switch spike). Complete design follows in Phase 3."
-msgstr "Entwurf (Platzhalter aus Phase 2 für den Designwechsel-Prototyp). Das vollständige Design folgt in Phase 3."
-
-#: styles/klarheit.json
+#: styles/sections/abschnitt-alternativ.json
 msgctxt "Style variation name"
-msgid "Klarheit"
+msgid "Section: alternative"
+msgstr "Abschnitt: alternativ"
 
-msgstr "Klarheit"
+#: styles/sections/abschnitt-dunkel.json
+msgctxt "Style variation name"
+msgid "Section: dark"
+msgstr "Abschnitt: dunkel"
+
+#: styles/sections/abschnitt-hell.json
+msgctxt "Style variation name"
+msgid "Section: light"
+msgstr "Abschnitt: hell"
+
+#: styles/sections/hinweis-erfolg.json
+msgctxt "Style variation name"
+msgid "Notice: success"
+msgstr "Hinweis: Erfolg"
+
+#: styles/sections/hinweis-info.json
+msgctxt "Style variation name"
+msgid "Notice: information"
+msgstr "Hinweis: Information"
+
+#: styles/sections/hinweis-warnung.json
+msgctxt "Style variation name"
+msgid "Notice: warning"
+msgstr "Hinweis: Warnung"
+
+#: styles/sections/karte-flaeche.json
+msgctxt "Style variation name"
+msgid "Card: tinted"
+msgstr "Karte: Fläche"
+
+#: styles/sections/karte-rahmen.json
+msgctxt "Style variation name"
+msgid "Card: outlined"
+msgstr "Karte: Rahmen"
+
+#: styles/sections/karte-schatten.json
+msgctxt "Style variation name"
+msgid "Card: elevated"
+msgstr "Karte: Schatten"
+
+#: styles/sections/karte.json
+msgctxt "Style variation name"
+msgid "Card"
+
+msgstr "Karte"

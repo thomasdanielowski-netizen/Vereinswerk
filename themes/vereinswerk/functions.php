@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VEREINSWERK_THEME_VERSION', '0.1.0' );
+define( 'VEREINSWERK_THEME_VERSION', '0.2.0' );
 
 require_once __DIR__ . '/inc/kernel/loader.php';
 require_once __DIR__ . '/inc/autoload.php';

@@ -1,6 +1,6 @@
 # Testkatalog Vereinswerk
 
-Stand: 27.11.2026 · Projektphase: 1b · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
+Stand: 28.11.2026 · Projektphase: 3 (Ergebnisse der Phase 3 im Abschnitt „Ergebnisse Phase 3“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
 Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](../projekt/anforderungsmatrix.md) · [Entwicklungsplan](../entwicklungsplan.md) · Protokolle: `docs/tests/manuell.md`, `docs/tests/nutzertests/`, `docs/tests/performance.md` (entstehen ab Phase 2)
 
@@ -8,7 +8,7 @@ Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](..
 
 Der Testkatalog beschreibt **alle Test-IDs**, die im Backlog und in der Anforderungsmatrix als Abnahmetests verwendet werden: Kurzbeschreibung, Art (automatisiert / manuell / Nutzertest), Werkzeug, Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird, aktueller Status und die zugeordneten Anforderungen. Die 21 Nutzerszenarien sind in Abschnitt 5 vollständig ausformuliert.
 
-Zum Stand 27.11.2026 ist **kein Test durchgeführt**; alle Tests haben den Status „geplant“. Es existiert noch kein Programmcode (Phase 1b).
+Seit Phase 2 werden Tests durchgeführt. Dieser Katalog definiert die Tests (Spalte „Status“ = Definitionsstand); der Teststatus je Anforderung steht im Backlog, die Nachweise (CI-Lauf) im jeweiligen Phasenbericht und im Abschnitt „Ergebnisse Phase 3“.
 
 ## 2. Ehrliche Statuskennzeichnung (verbindlich, Plan §20 und Ergänzung 11)
 
@@ -17,7 +17,7 @@ Jeder Test trägt in Backlog, Katalog und Phasenberichten **genau einen** Status
 | Status | Pflichtangaben |
 |---|---|
 | geplant | – |
-| automatisiert – bestanden | CI-Lauf bzw. Commit-Hash |
+| geplant | CI-Lauf bzw. Commit-Hash |
 | automatisiert – fehlgeschlagen | CI-Lauf bzw. Commit-Hash, Verweis auf Fehler/Backlog |
 | manuell – bestanden | Person (ggf. Pseudonym), Datum, Gerät/Browser/Hilfstechnik |
 | manuell – fehlgeschlagen | Person, Datum, Gerät/Browser/Hilfstechnik, Befund |
@@ -684,3 +684,23 @@ Gemeinsame Rahmenbedingungen für alle Szenarien:
 |---|---|
 | 27.11.2026 | Erstanlage: alle im Backlog und in der Anforderungsmatrix verwendeten Test-IDs, Nutzerszenarien T-USER-01 … T-USER-21 ausformuliert; Status aller Tests „geplant“ |
 | 28.11.2026 | T-USER-22 „Galerie erstellen“ ergänzt (Zustimmung Auftraggeber 28.11.2026, schließt OE-05) |
+
+## Ergebnisse Phase 3 (28.11.2026)
+
+CI-Lauf RUNID (Branch `claude/phase-3-design-system`). Emulierte Viewports; echte Geräte, Browser-Handtests und Hilfstechnik sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-CONTRAST` | Vitest contrast.test.js + tools/check-contrast.mjs (240 Paare) |
+| `T-UNIT-TOKENS` | tools/check-theme-json.mjs (Schema, 22 Farb-Slugs, Schriften, Manifest) |
+| `T-E2E-NO-EXTERNAL` | tests/visual (alle Seiten × Designs × Breiten) + frontend.spec.js |
+| `T-E2E-DESIGN-SWITCH` | design-system.spec.js: alle 12 gerichteten Wechsel, angepasster Kopfbereich; admin.spec.js |
+| `T-A11Y-TEMPLATES` | axe auf 6 Templates × 4 Designs × 4 Breiten; weitere Templates mit den Modulen |
+| `T-A11Y-CONTRAST` | axe color-contrast auf gerenderten Seiten + Kontrastprüfung der Tokens; Text auf Fotos prüft axe nicht (Editor-Warnung Phase 5) |
+| `T-A11Y-HEADINGS` | Sprunglink, genau eine H1, main-Landmark auf allen Seitentypen × Designs |
+| `T-VIS-DESIGNS` | 4 Designs + Option × 6 Seitentypen × 4 Breiten (tests/visual) |
+| `T-VIS-HEADER-FOOTER` | alle 7 + 7 Varianten × 4 Designs bei 1440/390 px (Überlauf, axe); Pixelvergleich nur Standardvarianten |
+| `T-VIS-RESPONSIVE` | Überlauf 320/390/768/1024/1440 px, alle Designs und Seitentypen |
+| `T-PERF-FONTS` | Playwright-Zählung: ≤ 2 Familien, ≤ 4 WOFF2-Dateien, lokal; Lighthouse CI folgt (Phase 9) |
+| `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** – Bewertung durch den Auftraggeber anhand Phasenbericht 3; Selbsteinschätzung im Bericht |
+| E2E in Firefox und WebKit | alle E2E-Tests (16) zusätzlich in Firefox und WebKit (Playwright-Engines, emuliert; ersetzt nicht T-MAN-BROWSER) |

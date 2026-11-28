@@ -162,7 +162,7 @@ jobs:
         if: env.UPDATE_BASELINE == 'true'
         run: npx playwright test --config tests/visual/playwright.config.js --update-snapshots all
       - uses: actions/upload-artifact@v4
-        if: env.UPDATE_BASELINE == 'true'
+        if: always() && env.UPDATE_BASELINE == 'true'
         with: { name: visuelle-baseline, path: tests/visual/__snapshots__/ }
       - uses: actions/upload-artifact@v4
         if: always()
