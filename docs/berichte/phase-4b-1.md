@@ -146,7 +146,8 @@ Alle 22 Aufnahmen: `docs/berichte/phase-4b-1/`.
 | Vitest lokal | **31 / 31 bestanden** |
 | E2E Chromium lokal | **36 / 36 bestanden**; Rundreise, Dialog und Warnung zusätzlich in Firefox und WebKit lokal grün |
 | axe/Überlauf Verwaltung | **120 / 120** ohne schwere Verstöße und ohne Überlauf |
-| CI | Lauf **46141801597** (Commit `f5f1260`): erzeugt die visuelle Baseline neu; Ergebnis und abschließender Prüflauf siehe Abschlusscommit dieses Berichts |
+| CI Baseline | Lauf **46141801597** (Commit `f5f1260`): **alle Jobs grün**; visuelle Baseline neu erzeugt (56 neue Verwaltungsaufnahmen; 4 geänderte: `klarheit-404-*`, gewollt, weil „Nach oben“ jetzt in der Fußbereichsfläche steht) |
+| CI Prüflauf | Lauf gegen die übernommene Baseline: Ergebnis steht im Nachtrag am Ende dieses Abschnitts |
 
 **Abgleich mit den freigegebenen Entwürfen (T-VIS-ADMIN, Seite an Seite):**
 
@@ -255,4 +256,4 @@ Alle 22 Aufnahmen: `docs/berichte/phase-4b-1/`.
 | `6d57fca` | Verwaltungs-App (alle Bildschirme, Übersetzung) |
 | `b233914` | Tests (E2E, axe, Rundreise, visuell), ADR-027, Schnittstellen, Testinstallation |
 | `f5f1260` | Version 0.3.0, Befunde behoben, Backlog, Referenzpfade, Beispielinhalte, Bildschirmfotos |
-| (dieser) | Baseline, Phasenbericht 4b-1 |
+| (dieser) | Baseline aus CI-Lauf 46141801597, Phasenbericht 4b-1 |
