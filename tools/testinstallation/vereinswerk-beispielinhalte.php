@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Vereinswerk – Beispielinhalte und Startzustand (nur Testinstallation)
  * Description:       Legt die Beispielinhalte des fiktiven „Beispielverein Sonnenseite e. V.“ an und stellt für Nutzertests einen definierten Startzustand her („Leer“ oder „Beispielverein“, Werkzeuge › Vereinswerk-Startzustand). Nur für Testinstallationen – überschreibt Titel, Logo und Vereinsdaten der Seite.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 7.1
  * Requires PHP:      8.3
  * Author:            Vereinswerk-Projekt

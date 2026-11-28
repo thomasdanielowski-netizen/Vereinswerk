@@ -1,5 +1,6 @@
 /**
- * T-VIS-ADMIN (Phase 4b-1): Bildschirme der Verwaltung visuell, beide Modi, 1440/768 px, deutsch.
+ * T-VIS-ADMIN (Phase 4b-1, ergänzt in 4b-2 um Startseite, Seitenlayouts, Assistent und Schnellstart):
+ * Bildschirme der Verwaltung visuell, beide Modi, 1440/768 px, deutsch.
  * Referenz für Abweichungen sind die freigegebenen Entwürfe (docs/berichte/phase-4a/); der
  * Pixelvergleich läuft gegen die in der CI erzeugte Baseline (ADR-023). Veränderliche Angaben
  * (Datum, Zähler, Listen) sind maskiert. Ganzseiten-Aufnahmen: test-results/visual/admin/.
@@ -23,6 +24,11 @@ const SCREENS = [
 	[ 'einstellungen', '/verwalten/einstellungen' ],
 	[ 'werkzeuge', '/verwalten/werkzeuge' ],
 	[ 'hilfe', '/hilfe' ],
+	// Phase 4b-2
+	[ 'startseite', '/gestalten/startseite' ],
+	[ 'seitenlayouts', '/gestalten/seitenlayouts' ],
+	[ 'assistent', '/assistent' ],
+	[ 'schnellstart', '/schnellstart' ],
 ];
 const SHOTS = path.join( __dirname, '../../test-results/visual/admin' );
 
@@ -78,7 +84,7 @@ test.describe( 'Verwaltung (T-VIS-ADMIN)', () => {
 						`/wp-admin/admin.php?page=vereinswerk#${ route }`
 					);
 					await page
-						.locator( '.vw-app .vw-main h1' )
+						.locator( '.vw-app #vw-main h1' )
 						.first()
 						.waitFor();
 					await page.waitForLoadState( 'networkidle' );
