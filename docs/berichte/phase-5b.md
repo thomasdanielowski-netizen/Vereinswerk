@@ -5,7 +5,7 @@
 | Phase | 5b – zweiter Teil des Seitenbaukastens und Abschluss von Phase 5 (Plan §12, §22, §9.1–9.3, §15, §16; Plan „Teilphase 5b“ mit Freigabe 11) |
 | Zeitraum | 28.11.2026 |
 | Branch | `claude/phase-5b-seiten` (von `claude/phase-5a-bausteine`) |
-| Stand | Version **0.6.0**; CI grün (Abschnitt 4) |
+| Stand | Version **0.6.0**; CI grün (Prüflauf 46194857033, Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 5b | ausstehend |
 
@@ -116,11 +116,12 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | Vitest lokal | **76 / 76 bestanden** |
 | E2E lokal | Gesamtlauf in Chromium, Firefox und WebKit: 240 / 241, danach der eine WebKit-Fehler behoben (Abschnitt 5) und der Test in allen drei Engines grün |
 | Abnahme lokal | T-VIS-PAGE-TEMPLATES in 4 Designs: nach den Korrekturen aus Abschnitt 5 ohne Befund; T-VIS-PATTERNS, T-VIS-DESIGNS, T-VIS-ADMIN grün |
+| Paketprüfung lokal | Theme- und Plugin-Check nur mit der zugelassenen `Update URI`-Meldung; in der ZIP-Installation mit deutscher Webseite erscheinen Plugin- und Theme-Texte sowie die Namen der neuen Templates auf Deutsch; Theme-ZIP 1,9 MB, reproduzierbar (gleiche Prüfsummen bei zweitem Bau) |
 | CI 1 (Baseline) | Lauf **46186265636** (Commit `49ae82d`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der Referenzbilder fiel auf, dass „Was wir tun“ in einer 5a-Vorlage zu „Was wir machen“ geworden war (zwei Generatoren übersetzten denselben englischen Text verschieden, Abschnitt 5); Baseline deshalb nicht übernommen. |
 | CI 2 (Baseline) | Lauf **46188690126** (Commit `c4174bc`, `[visual-baseline]`): **alle 16 Jobs grün**; daraus zunächst die Baseline übernommen (196 neue Referenzbilder für Seiten, Startseiten, Archive und neue Abschnitte; 286 geänderte, durchgesehen: neuer Menüpunkt „Beiträge“ in der Verwaltung, 404 mit Suche und Link zur Startseite, Karten-Vorlagen im Raster, sonst Verschiebungen um 1 px durch die Schriftdarstellung im CI-Bild). |
 | CI 3 (Prüflauf) | Lauf **46191014133** (Commit `fc15505`): 15 von 16 Jobs grün. Rot: visuelle Prüfung – Abschnittsaufnahmen in Lebensfreude wichen ab, weil der fixierte Kopfbereich je nach Scrollposition über dem Abschnitt lag (Testablauf, keine Produktänderung). Test korrigiert. |
 | CI 4 (Baseline) | Lauf **46192992112** (Commit `653b38b`, `[visual-baseline]`): **alle 16 Jobs grün**; 59 Referenzbilder geändert (Lebensfreude und Tradition ohne überdeckenden Kopfbereich, sonst < 0,1 %), durchgesehen und übernommen. |
-| CI 5 (Prüflauf) | <!-- Prüflauf --> |
+| CI 5 (Prüflauf) | Lauf **46194857033** (Commit `a5e4ce7`): **alle 16 Jobs grün** – PHPUnit (PHP 8.3/8.4/8.5), PHPCS/PHPStan (PHP 8.3–8.6), E2E Chromium/Firefox/WebKit, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, visuelle Prüfung gegen die übernommene Baseline (Designs, Vorlagen, Seiten und Archive, Verwaltung), UX-Entwurf, Projektprüfungen mit Vorschaubild-Prüfung, MariaDB-Vorschau. |
 
 ---
 
@@ -199,4 +200,5 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | `e4c5dfb` | Backlog fortgeschrieben, Bericht |
 | `fc15505` | Baseline aus Lauf 46188690126, Bildschirmfotos aus der CI |
 | `653b38b` | visuelle Prüfung: Kopfbereich im Fluss |
-| <!-- letzter --> | Baseline aus Lauf 46192992112, Bericht |
+| `a5e4ce7` | Baseline aus Lauf 46192992112, Bericht |
+| (dieser) | Bericht abgeschlossen |
