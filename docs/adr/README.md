@@ -25,13 +25,13 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-017 | Schlüsselverwaltung für Formulardaten (Umschlagverschlüsselung, `wp_salt` verworfen) | vorgeschlagen | [ADR-017-schluesselverwaltung-formulardaten.md](ADR-017-schluesselverwaltung-formulardaten.md) |
 | ADR-018 | Updates mit Ed25519-signierten Manifesten und Paketen | entschieden für die Prüfung (Spike S5); Signierung Phase 9 | [ADR-018-updates-signierte-manifeste.md](ADR-018-updates-signierte-manifeste.md) |
 | ADR-019 | Vererbung globaler und individueller Gestaltung | entschieden (Spike S4) | [ADR-019-vererbung-gestaltung.md](ADR-019-vererbung-gestaltung.md) |
-| ADR-020 | Informationsarchitektur der Administrationsoberfläche (inkl. Q4, Q5) | bestätigt; Q4/Q5 in Phase 4a als Entwurf zur Freigabe | [ADR-020-admin-informationsarchitektur.md](ADR-020-admin-informationsarchitektur.md) |
+| ADR-020 | Informationsarchitektur der Administrationsoberfläche (inkl. Q4, Q5) | bestätigt; Q4/Q5 mit den UX-Entwürfen freigegeben (Freigabe 6) | [ADR-020-admin-informationsarchitektur.md](ADR-020-admin-informationsarchitektur.md) |
 | ADR-021 | Sicheres Entfernen von Demoinhalten (Q2) | vorgeschlagen | [ADR-021-demo-entfernung-fingerabdruck.md](ADR-021-demo-entfernung-fingerabdruck.md) |
 | ADR-022 | Gleichzeitige Bearbeitung, optimistisches Sperren (Q3) | entschieden für Einstellungen (Spike S6) | [ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md](ADR-022-gleichzeitige-bearbeitung-optimistisches-sperren.md) |
 | ADR-023 | Designabnahme an vollständigen Webseiten (Q6) | angewendet in Phase 3 (Baseline erster Bildschirm, Ganzseiten als Artefakt) | [ADR-023-designabnahme-vollstaendige-webseiten.md](ADR-023-designabnahme-vollstaendige-webseiten.md) |
 | ADR-024 | Test- und Entwicklungsumgebung (lokal SQLite, CI-Matrix, wp-env/MariaDB als Vorschau) | entschieden (Phase 2) | [ADR-024-test-und-entwicklungsumgebung.md](ADR-024-test-und-entwicklungsumgebung.md) |
 | ADR-025 | Design-System: Tokens, Section Styles, Kopf-/Fußbereich-Varianten, Kontrast als Build-Regel | entschieden, bestätigt 28.11.2026 | [ADR-025-design-system.md](ADR-025-design-system.md) |
-| ADR-026 | Admin-Designsystem und Bedienbausteine (`packages/admin-ui`, eigene Meldungen statt Snackbar) | vorgeschlagen (Phase 4a) | [ADR-026-admin-designsystem-bausteine.md](ADR-026-admin-designsystem-bausteine.md) |
+| ADR-026 | Admin-Designsystem und Bedienbausteine (`packages/admin-ui`, eigene Meldungen statt Snackbar) | entschieden (Freigabe 6) | [ADR-026-admin-designsystem-bausteine.md](ADR-026-admin-designsystem-bausteine.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

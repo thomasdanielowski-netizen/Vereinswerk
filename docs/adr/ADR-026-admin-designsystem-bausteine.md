@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Phase 4a, 28.11.2026); Freigabe mit den UX-Entwürfen |
+| Status | **entschieden** (vorgeschlagen in Phase 4a; mit der Freigabe der UX-Entwürfe am 28.11.2026 bestätigt, Freigabe 6) |
 | Datum | 28.11.2026 |
 | Entscheider | Auftraggeber (Freigabe der Entwürfe) / Projektteam |
 | Betrifft | `packages/admin-ui/`, Theme-Verwaltung (`themes/vereinswerk/src/admin/`, Phase 4b), Plugin-Bereiche |

@@ -363,3 +363,15 @@ Auswahl des Auftraggebers auf die Fragen zum Phasenbericht 3:
 | Tradition A16 | angenommen: `#A34709` für orange Texte, Links und das Markenwort im Fließtext |
 | Designwechsel | nur über Vereinswerk → Webseite gestalten; keine Auswahl unter „Stile durchsuchen“ im Website-Editor (ADR-025) |
 | Phase 4a | Plan freigegeben. UX-Entwürfe mit `@wordpress/components` und Beispieldaten; Ablage als privates Artifact auf claude.ai und im Repository; Testleitfaden für 2–3 Personen wird mitgeliefert |
+
+## Freigabe 6 – UX-Entwürfe und Beginn Phase 4b (28.11.2026)
+
+Wortlaut: „Entwürfe freigegeben, Nutzertest erst am Produkt in 4b“ (Phasenbericht 4a).
+
+| Punkt | Entscheidung |
+|---|---|
+| UX-Entwürfe (Q4, Q5, E05.13) | freigegeben (Artifact und `docs/ux/entwurf/`, Stand Commit `60415db`). Sie sind die Referenz für die Umsetzung und für T-VIS-ADMIN in 4b. Ein ausgefüllter Bewertungsbogen (T-MAN-UX-REVIEW) liegt nicht vor. |
+| Informeller Nutzertest | nicht am Entwurf; der erste Test mit 2–3 Personen findet am Produkt in Phase 4b statt (Testleitfaden `docs/ux/testleitfaden.md`, auf das Produkt angepasst) |
+| Kopfbereich nur bis 6 Einstellungen, weitere nur im Expertenmodus | nicht gesondert beantwortet; gilt mit der Freigabe der Entwürfe, wie dort gezeigt |
+| Eigener Meldungsbaustein `Notices` statt Snackbar (ADR-026) | nicht gesondert beantwortet; gilt mit der Freigabe der Entwürfe, wie dort gezeigt |
+| Phase 4b | beginnt; der Umsetzungsplan wird zur Freigabe vorgelegt |

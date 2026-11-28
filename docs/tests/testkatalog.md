@@ -713,8 +713,8 @@ Geprüft wurde der klickbare Entwurf (`docs/ux/entwurf/`, Beispieldaten), nicht 
 |---|---|
 | `T-A11Y-ADMIN` | **Vorprüfung am Entwurf**: axe (keine „serious“/„critical“) auf 14 Bildschirmen × Einsteiger/Experte × 1440/1024/768/390 px (112 Prüfungen, tests/ux). Der Nachweis am Produkt folgt in 4b. |
 | `T-VIS-ADMIN` | Referenz für 4b: 56 Bildschirmfotos der Entwürfe (14 Bildschirme, beide Modi, 1440/768 px) in docs/berichte/phase-4a/. Der Pixelvergleich am Produkt folgt in 4b. |
-| `T-MAN-UX-REVIEW` | **nicht durchgeführt** – Selbstprüfung mit der Einsteiger-Checkliste (docs/ux/einsteiger-checkliste.md); die Bewertung durch den Auftraggeber steht aus (Freigabe der Entwürfe). |
+| `T-MAN-UX-REVIEW` | **nicht durchgeführt** – Selbstprüfung mit der Einsteiger-Checkliste (docs/ux/einsteiger-checkliste.md); Entwürfe vom Auftraggeber am 28.11.2026 freigegeben (Freigabe 6), ohne ausgefüllten Bewertungsbogen. |
 | Tastaturabläufe Entwurf | 7 Abläufe in tests/ux: Designwechsel mit Dialog und Rückgängig, Assistent komplett, Abschnitt ausblenden/verschieben und Rückgängig, Vorlage einfügen, Farbset als Entwurf und Veröffentlichen, Rollen, Suche (emuliert) |
 | Überlauf und Konsolenfehler Entwurf | kein horizontaler Überlauf und keine Konsolenfehler in allen 112 Kombinationen aus Bildschirm, Modus und Breite |
 | Logik der Bedienbausteine | Vitest tests/js/admin-ui.test.js (Kontrastampel, Suche mit Synonymen und Umlauten, Entwurfstext) |
-| Informeller Nutzertest | **nicht durchgeführt** – Testleitfaden und Protokollvorlage liegen in docs/ux/ bereit; Protokolle gehören nach docs/tests/nutzertests/ |
+| Informeller Nutzertest | **nicht durchgeführt** – Entscheidung des Auftraggebers am 28.11.2026: erst am Produkt in 4b. Testleitfaden und Protokollvorlage liegen in docs/ux/ bereit; Protokolle gehören nach docs/tests/nutzertests/ |

@@ -1,6 +1,6 @@
 # Projekt-Backlog Vereinswerk
 
-Stand: 28.11.2026 · Projektphase: 4a (UX-Entwürfe; Phasen 1–3 abgenommen; Übersicht in Abschnitt 4 aus den Einträgen neu berechnet) · Pflege gemäß Entwicklungsplan Abschnitt 27.1 (`docs/entwicklungsplan.md`)
+Stand: 28.11.2026 · Projektphase: 4b (Bedienoberfläche; Phasen 1–3 und Entwürfe 4a abgenommen; Übersicht in Abschnitt 4 aus den Einträgen neu berechnet) · Pflege gemäß Entwicklungsplan Abschnitt 27.1 (`docs/entwicklungsplan.md`)
 
 Verwandte Dokumente: [Projektauftrag](projektauftrag.md) · [Ergänzungen und Freigaben](ergaenzungen-freigaben.md) · [Anforderungsmatrix](anforderungsmatrix.md) · [Testkatalog](../tests/testkatalog.md) · [Architekturentscheidungen](../adr/README.md) · [Entwicklungsplan](../entwicklungsplan.md)
 
@@ -164,7 +164,7 @@ Kurzverweise auf Module in der Spalte „Abhängigkeiten“ zeigen auf die jewei
 | E02 | Administrationsoberfläche nach Benutzeraufgaben | 29 | 29 / 0 / 0 | 29× offen | 29× geplant |
 | E03 | Hochwertige visuelle Vorlagenbibliothek | 14 | 14 / 0 / 0 | 14× offen | 14× geplant |
 | E04 | Globale und individuelle Einstellungen (Vererbung) | 15 | 15 / 0 / 0 | 14× offen · 1× in Arbeit | 14× geplant · 1× automatisiert – bestanden |
-| E05 | Bedienkomfort und Fehlbedienungsschutz | 14 | 14 / 0 / 0 | 12× offen · 2× umgesetzt | 14× geplant |
+| E05 | Bedienkomfort und Fehlbedienungsschutz | 14 | 14 / 0 / 0 | 12× offen · 2× abgenommen | 14× geplant |
 | E06 | Slideshow, Galerien und Boxen | 11 | 11 / 0 / 0 | 11× offen | 11× geplant |
 | E07 | Sicherheit und Formulardaten | 14 | 14 / 0 / 0 | 13× offen · 1× abgenommen | 13× geplant · 1× – |
 | E08 | Updates und Wiederherstellung | 12 | 12 / 0 / 0 | 7× offen · 5× in Arbeit | 8× geplant · 4× automatisiert – bestanden |
@@ -175,10 +175,10 @@ Kurzverweise auf Module in der Spalte „Abhängigkeiten“ zeigen auf die jewei
 | Q1 | Entwurfsebene kollidiert nicht mit dem Site Editor | 5 | 5 / 0 / 0 | 1× offen · 4× in Arbeit | 1× geplant · 4× automatisiert – bestanden |
 | Q2 | Demo entfernen löscht nichts Produktives | 6 | 6 / 0 / 0 | 6× offen | 6× geplant |
 | Q3 | Gleichzeitige Bearbeitung ohne stilles Überschreiben | 6 | 6 / 0 / 0 | 3× offen · 2× in Arbeit · 1× abgenommen | 3× geplant · 2× automatisiert – bestanden · 1× – |
-| Q4 | Administration als eigenständige Premium-Anwendung | 6 | 6 / 0 / 0 | 5× in Arbeit · 1× umgesetzt | 6× geplant |
+| Q4 | Administration als eigenständige Premium-Anwendung | 6 | 6 / 0 / 0 | 5× in Arbeit · 1× abgenommen | 6× geplant |
 | Q5 | Einsteigermodus konsequent für Laien | 8 | 8 / 0 / 0 | 1× offen · 7× in Arbeit | 8× geplant |
 | Q6 | Designbewertung an vollständigen Webseiten | 7 | 7 / 0 / 0 | 6× offen · 1× abgenommen | 7× geplant |
-| **Summe** | | **1562** | 1552 / 8 / 2 | 1279× offen · 69× in Arbeit · 3× umgesetzt · 211× abgenommen | 1370× geplant · 82× automatisiert – bestanden · 110× – |
+| **Summe** | | **1562** | 1552 / 8 / 2 | 1279× offen · 69× in Arbeit · 214× abgenommen | 1370× geplant · 82× automatisiert – bestanden · 110× – |
 
 ## 5. Anforderungen aus dem Projektauftrag (A01–A47)
 
@@ -1966,8 +1966,8 @@ Quelle: Ergänzung 5 (Freigabe 1) · 14 Einträge
 | E05.10 | Klare Unterscheidung zwischen Entwurf und veröffentlichter Änderung | P1 | 4b | Theme (Einstellungs-Registry, Entwurfsebene) | – | Statusband „unveröffentlichter Entwurf (n Änderungen)“ | T-E2E-DRAFT-PUBLISH, T-UNIT-REGISTRY-DRAFT | geplant | offen | – |
 | E05.11 | Sichere Vorschau umfangreicher Designänderungen vor deren Veröffentlichung | P1 | 4b | Theme (Design-Manager) | ADR-005 | Design- und globale Änderungen in Vorschau prüfbar, öffentliche Seite unverändert bis „Veröffentlichen“ | T-E2E-DESIGN-PREVIEW, T-SEC-PREVIEW, T-USER-21 | geplant | offen | – |
 | E05.12 | Oberfläche optisch auf dem Niveau eines Premium-Produkts | P1 | 4b | Theme (packages/admin-ui, Admin-Shell) | Q4 | Abnahme der Entwürfe in Phase 4a; visuelle Regression der Admin-App | T-VIS-ADMIN, T-MAN-UX-REVIEW | geplant | offen | – |
-| E05.13 | Visuelle Entwürfe der wichtigsten Bereiche vor der endgültigen Implementierung | P1 | 4a | Doku (docs/ux/) | – | Klickbare HTML-Entwürfe (Cockpit, Designs, Farben/Schriften, Seitenaufbau, Bibliothek, Assistent, Slideshow, Einstellungsseite) freigegeben | T-MAN-UX-REVIEW | geplant | umgesetzt | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; T-MAN-UX-REVIEW (Freigabe) steht aus |
-| E05.14 | Dokumentierte Benutzerführung | P1 | 4a | Doku (docs/ux/) | – | Benutzerflüsse, Gestaltungsrichtlinien und Abgleich mit Nutzerszenarien in docs/ux/ | T-MAN-UX-REVIEW | geplant | umgesetzt | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; T-MAN-UX-REVIEW (Freigabe) steht aus |
+| E05.13 | Visuelle Entwürfe der wichtigsten Bereiche vor der endgültigen Implementierung | P1 | 4a | Doku (docs/ux/) | – | Klickbare HTML-Entwürfe (Cockpit, Designs, Farben/Schriften, Seitenaufbau, Bibliothek, Assistent, Slideshow, Einstellungsseite) freigegeben | T-MAN-UX-REVIEW | geplant | abgenommen | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; Entwürfe freigegeben am 28.11.2026 (Freigabe 6), ohne ausgefüllten Bewertungsbogen T-MAN-UX-REVIEW |
+| E05.14 | Dokumentierte Benutzerführung | P1 | 4a | Doku (docs/ux/) | – | Benutzerflüsse, Gestaltungsrichtlinien und Abgleich mit Nutzerszenarien in docs/ux/ | T-MAN-UX-REVIEW | geplant | abgenommen | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; Entwürfe freigegeben am 28.11.2026 (Freigabe 6), ohne ausgefüllten Bewertungsbogen T-MAN-UX-REVIEW |
 
 ### E06 – Slideshow, Galerien und Boxen
 
@@ -2178,7 +2178,7 @@ Quelle: Qualitätspunkt Q4 (Freigabe 2, Plan §28) · 6 Einträge
 | Q4.03 | Eigenes Admin-Designsystem (Typografie, Abstände, Farben, Zustände, Mikroanimationen mit Reduced Motion, Illustrationen für leere Zustände) | P1 | 4a, 4b | Theme (Admin-Shell, packages/admin-ui) | ADR-020 | Gestaltungsrichtlinien dokumentiert und in allen App-Bildschirmen angewendet; axe ohne Verstöße | T-VIS-ADMIN, T-A11Y-ADMIN | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
 | Q4.04 | Basis @wordpress/components für Barrierefreiheit und Core-Updates | P1 | 4a, 4b | Theme (Admin-Shell, packages/admin-ui) | ADR-020 | UI ausschließlich aus @wordpress/components + packages/admin-ui; kein eigenes UI-Framework | T-A11Y-ADMIN, T-MAN-CODE-REVIEW | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
 | Q4.05 | WP-Admin-Menüleiste bleibt erreichbar; Hinweise anderer Plugins in eigenem Hinweisbereich | P1 | 4a, 4b | Theme (Admin-Shell, packages/admin-ui) | ADR-020 | Admin-Leiste sichtbar; fremde admin_notices erscheinen im Hinweisbereich statt im Layout | T-E2E-ADMIN-NAV | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
-| Q4.06 | Abnahme der Qualität in Phase 4a anhand der Entwürfe | P1 | 4a | Doku (docs/ux/) | ADR-020 | Entwürfe vom Auftraggeber freigegeben, bevor 4b beginnt | T-MAN-UX-REVIEW | geplant | umgesetzt | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; T-MAN-UX-REVIEW (Freigabe) steht aus |
+| Q4.06 | Abnahme der Qualität in Phase 4a anhand der Entwürfe | P1 | 4a | Doku (docs/ux/) | ADR-020 | Entwürfe vom Auftraggeber freigegeben, bevor 4b beginnt | T-MAN-UX-REVIEW | geplant | abgenommen | Phase 4a: geliefert in docs/ux/ (Entwurf docs/ux/entwurf, privates Artifact); Entwurfsprüfung tests/ux automatisiert (emuliert) bestanden; Entwürfe freigegeben am 28.11.2026 (Freigabe 6), ohne ausgefüllten Bewertungsbogen T-MAN-UX-REVIEW |
 
 ### Q5 – Einsteigermodus konsequent für Laien
 
@@ -2193,7 +2193,7 @@ Quelle: Qualitätspunkt Q5 (Freigabe 2, Plan §28) · 8 Einträge
 | Q5.05 | Keine Einheiten (px/rem) und keine Fachbegriffe | P1 | 4a, 4b, 8 | Theme (Einsteigermodus) | ADR-020, ADR-013 | „Keine Einheiten (px/rem) und keine Fachbegriffe“ umgesetzt und per Review/Nutzertest belegt | T-MAN-UX-REVIEW, T-MAN-TEXT-REVIEW | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
 | Q5.06 | Jede Aktion umkehrbar | P1 | 4a, 4b, 8 | Theme (Einsteigermodus) | ADR-020, ADR-013 | „Jede Aktion umkehrbar“ umgesetzt und per Review/Nutzertest belegt | T-E2E-REVISIONS, T-MAN-UX-REVIEW | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
 | Q5.07 | Prüfung über eine Einsteiger-Checkliste pro Bildschirm im UX-Review | P1 | 4a, 4b | Theme (Einsteigermodus) | ADR-020, ADR-013 | „Prüfung über eine Einsteiger-Checkliste pro Bildschirm im UX-Review“ umgesetzt und per Review/Nutzertest belegt | T-MAN-UX-REVIEW | geplant | in Arbeit | Phase 4a: im klickbaren Entwurf gezeigt und mit tests/ux (emuliert) geprüft; Umsetzung im Produkt in 4b |
-| Q5.08 | Prüfung über Messwerte der Nutzertests (Fehlklicks, Hilfebedarf) | P1 | 4b, 6, 8 | Prozess (Nutzertests) | ADR-020, ADR-013 | „Prüfung über Messwerte der Nutzertests (Fehlklicks, Hilfebedarf)“ umgesetzt und per Review/Nutzertest belegt | T-USER-01, T-USER-13, T-USER-16, T-USER-18, T-USER-20 | geplant | offen | Reale Testpersonen erforderlich; von Claude nicht durchführbar |
+| Q5.08 | Prüfung über Messwerte der Nutzertests (Fehlklicks, Hilfebedarf) | P1 | 4b, 6, 8 | Prozess (Nutzertests) | ADR-020, ADR-013 | „Prüfung über Messwerte der Nutzertests (Fehlklicks, Hilfebedarf)“ umgesetzt und per Review/Nutzertest belegt | T-USER-01, T-USER-13, T-USER-16, T-USER-18, T-USER-20 | geplant | offen | Reale Testpersonen erforderlich; von Claude nicht durchführbar; erster informeller Test mit 2–3 Personen am Produkt in 4b (Freigabe 6) |
 
 ### Q6 – Designbewertung an vollständigen Webseiten
 

@@ -8,7 +8,7 @@
 | Stand | Commit `60415db` (Entwurf, Tests, Doku) + Abschlusscommit dieses Berichts; CI siehe Abschnitt 4 |
 | Verfasst von | Claude (Projektteam) |
 | Klickbarer Entwurf | privates Artifact: <https://claude.ai/artifact/AnWD5doeqDBXKzEPmqUV9E> · im Repository: `docs/ux/entwurf/` (lokal: `npm run start:ux`) |
-| Freigabe der Entwürfe (Beginn 4b) | **ausstehend** |
+| Freigabe der Entwürfe (Beginn 4b) | **erteilt am 28.11.2026**; Nutzertest erst am Produkt in 4b (siehe `docs/projekt/ergaenzungen-freigaben.md`, Freigabe 6) |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und/oder in der CI).
 > - **Emuliert:** alle Prüfungen der Entwürfe (Chromium in Playwright, Bildschirmbreiten 1440/1024/768/390 px, Tastaturbedienung per Skript).

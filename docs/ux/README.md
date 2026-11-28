@@ -1,6 +1,6 @@
 # UX-Entwürfe der Verwaltung (Phase 4a)
 
-Stand: 28.11.2026 · Freigabe der Entwürfe durch den Auftraggeber: **ausstehend** (Voraussetzung für Phase 4b).
+Stand: 28.11.2026 · Freigabe der Entwürfe durch den Auftraggeber: **erteilt am 28.11.2026** (Freigabe 6). Sie sind die Referenz für Phase 4b; der erste Nutzertest erfolgt am Produkt in 4b.
 
 | Dokument | Inhalt |
 |---|---|

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **bestätigt** (Aufgabenbereiche, ein Ort pro Einstellung); Q4 und Q5 in Phase 4a als **Entwurf zur Freigabe** konkretisiert |
+| Status | **bestätigt** (Aufgabenbereiche, ein Ort pro Einstellung); Q4 und Q5 in Phase 4a konkretisiert und mit den UX-Entwürfen am 28.11.2026 **freigegeben** (Freigabe 6) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (Admin-Shell), Plugin (eingehängte Bereiche), `packages/admin-ui` |
