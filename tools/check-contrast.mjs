@@ -193,6 +193,14 @@ function pairs( data ) {
 		);
 		list[ list.length - 1 ].under = under;
 	}
+	// Kontur-Button im Banner (Tradition: Textvariante der Akzentfarbe, sonst Bildtext).
+	add(
+		'Banner: Kontur-Button auf Bildschleier (Bild mittel)',
+		data.settings?.custom?.[ 'on-image' ]?.outline ?? C( 'on-image--text' ),
+		C( 'on-image--scrim' ),
+		'button'
+	);
+	list[ list.length - 1 ].under = '#808080';
 	return list;
 }
 

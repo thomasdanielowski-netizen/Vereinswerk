@@ -117,3 +117,10 @@
 		--wp--custom--card--radius: 20px;
 	}
 }
+
+/* Kontur-Button im Banner orange wie im Original
+   (große, fette Schrift: ≥ 3 : 1). */
+.wp-block-cover.vw-hero {
+	--vw-outline-color: var(--wp--custom--on-image--outline);
+	--vw-outline-border: var(--wp--preset--color--primary);
+}

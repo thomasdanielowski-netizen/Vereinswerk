@@ -89,12 +89,36 @@
 - **Im Spike gefundener und behobener Fehler:** Fehlte im Ausgangsstand ein ganzer Teilbaum (z. B. `styles`), meldete der Pfadvergleich den Teilbaum pauschal als geändert. Das löste falsche Konflikte aus. Jetzt wird blattgenau verglichen; ein Regressionstest ist vorhanden.
 
 **Grenzen und offene Punkte:**
-- Template Parts (Header/Footer), die im Site Editor frei bearbeitet wurden, sind noch **nicht** Teil der Snapshots. Das folgt mit den Header-/Footer-Varianten in Phase 3/4b, mit eigenem Test.
-- Die Stub-Variationen „Gemeinschaft“ und „Klarheit“ dienen nur dem Spike. Die vollständigen Designs folgen in Phase 3.
+- ~~Template Parts sind noch nicht Teil der Snapshots~~ → erledigt in Phase 3 (siehe unten).
+- ~~Stub-Variationen~~ → ersetzt durch vier vollständige Designs in Phase 3.
 - Zusammenführungsoberfläche bei Konflikten: Phase 4b (UX-Entwurf in 4a).
+
+## Fortschreibung Phase 3 (28.11.2026)
+
+**1. Werkswerte in der Theme-Ebene statt in den Benutzerdaten**
+- **Befund:** Bisher schrieb ein Wechsel die vollständigen Werte des Zieldesigns in den Beitrag `wp_global_styles`. Das hatte drei Folgen:
+  - Spätere Verbesserungen eines Designs durch Theme-Updates erreichen bestehende Installationen nie, weil die alten Werte in den Benutzerdaten stehen.
+  - Paletten erscheinen im Editor doppelt (als Theme- und als eigene Farben).
+  - Snapshots enthalten mehr als die eigenen Anpassungen.
+- **Entscheidung:** Der Design-Manager blendet die Werkswerte des wirksamen Designs über `wp_theme_json_data_theme` in die Theme-Ebene ein. `wp_global_styles` enthält nur noch echte Anpassungen. Ein Design ohne Snapshot startet mit leeren Benutzerdaten, und „Zurücksetzen“ leert sie.
+- **Vorschau:** Sie setzt das wirksame Design für die Anfrage. Vor `init` gibt es keine Vorschau, weil der angemeldete Nutzer dann noch nicht verlässlich feststeht. Die Cache-Gruppe `theme_json` wird in Vorschau-Anfragen nicht persistent geteilt, damit ein Objekt-Cache weder die Vorschau ausliefert noch die Vorschau den veröffentlichten Stand zeigt.
+- **Designs** liegen in `designs/<slug>/` statt in `styles/` (ADR-025).
+- **Migration:** nicht nötig, da 0.1.0 nicht veröffentlicht wurde.
+
+**2. Snapshots um Layout und Template Parts erweitert (offener Punkt aus Phase 2 erledigt)**
+- **Inhalt des Snapshots:**
+  - Benutzerdaten
+  - Werte des Registry-Bereichs `layout`, also Kopf-/Fußbereich-Variante und Design-Optionen. Der Kopfbereich-Button (Beschriftung, Ziel) ist Inhalt und wechselt mit.
+  - Im Site Editor angepasste Template Parts der Bereiche Kopf und Fuß
+- **Beim Wechsel** wandern die angepassten Parts des bisherigen Designs in den Papierkorb, denn sie sind im Snapshot gesichert. Die des Zieldesigns werden neu angelegt; ohne Snapshot gelten die Theme-Dateien.
+- **„Zurücksetzen“** setzt auch angepasste Kopf-/Fußbereiche zurück, behält aber die Auswahl unter „Kopf- und Fußbereich“.
+- **Tests:**
+  - PHPUnit `DesignSystemTest` (Template Parts, Layout pro Design, Optionen, Zurücksetzen)
+  - E2E `design-system.spec.js` (alle 12 gerichteten Wechsel, angepasster Kopfbereich gehört zu seinem Design)
 
 ## Verweise
 
+- ADR-025 (Design-System)
 - Plan Abschnitte 8.1, 8.2, 10.1, 22 (Phase 2, 4b), 28 (Q1)
 - Projektauftrag Abschnitte 4, 35; Ergänzungen E5, E9; Qualitätspunkt Q1
 - Verwandt: ADR-001, ADR-019, ADR-020, ADR-022

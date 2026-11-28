@@ -347,7 +347,8 @@
 			"on-image": {
 				"text": "#323232",
 				"scrim": "rgb(255 255 255 / 0.6)",
-				"brandword": "var(--wp--preset--color--accent-strong)"
+				"brandword": "var(--wp--preset--color--accent-strong)",
+				"outline": "var(--wp--preset--color--accent-strong)"
 			},
 			"decor": {
 				"soft": "#F58334"

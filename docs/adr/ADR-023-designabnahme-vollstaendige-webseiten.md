@@ -44,6 +44,24 @@
 - Phase 7/8: Abnahme `T-VIS-SITE-*`, `T-MAN-DESIGN-REVIEW`.
 - Ablage der Bewertungsbögen: im Plan nicht festgelegt (Vorschlag `docs/tests/`, offen).
 
+## Anwendung in Phase 3 (28.11.2026)
+
+- **Demo-Seite:** `tests/fixtures/review-site/` mit 6 Seitentypen: Start, Inhaltsseite, Beitragsübersicht, Beitrag, Suche, 404. Weitere Seitentypen folgen mit den Modulen (Phase 5–7).
+  - Seed: `npm run seed:review` (idempotent).
+  - Bilder: eigene, sichtbar gekennzeichnete Platzhalter (CC0, `tools/fixtures/make-placeholders.py`).
+- **Automatisch (`tests/visual/`, CI-Job `visual`):**
+  - Umfang: 4 Designs + Tradition „Originalfarbe“ × 6 Seiten × 4 Breiten = 120 Aufnahmen.
+  - Je Aufnahme geprüft: kein horizontaler Überlauf, keine externen Anfragen, axe ohne schwere Verstöße (bei 1440 und 390 px).
+  - Pixelvergleich mit Toleranz 1 %.
+- **Abweichung vom Plan – Baseline nur für den ersten Bildschirm:**
+  - Ganzseiten-PNGs aller Aufnahmen hätten rund 80 MB im Repository belegt.
+  - Der Pixelvergleich nutzt deshalb den ersten Bildschirm je Seite (Baseline 15 MB in `tests/visual/__snapshots__/`).
+  - Die Ganzseiten-Aufnahmen (JPEG) entstehen bei jedem Lauf und liegen als CI-Artefakt `designs-ganzseiten` vor.
+  - Eine Auswahl liegt im Phasenbericht (`docs/berichte/phase-3/`).
+  - Weichen lokale und CI-Darstellung ab, gilt die in der CI erzeugte Baseline.
+- **Ablage der Bewertungsbögen:** im jeweiligen Phasenbericht (offener Punkt damit entschieden).
+- **Tradition:** Vergleich des ersten Bildschirms mit der Referenz bei 1440 und 390 px (`docs/berichte/phase-3/tradition-vergleich-*.jpg`). Ganzseiten-Vergleiche sind erst mit dem Demo-Set „Tradition“ sinnvoll, das die Inhalte der Referenz nachbildet (Phase 5/7).
+
 ## Verweise
 
 - Plan Abschnitte 8.3, 8.4, 20, 22 (Phase 3, 7, 8), 23, 28 (Q6)
