@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.5.0
+Stable tag: 0.6.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,6 +16,9 @@ Adds structured content for clubs and associations: projects, events, team and b
 Development status: 0.1.0 (Phase 2 – technical foundation). Not intended for production use yet.
 
 == Changelog ==
+
+= 0.6.0 =
+* Downloads block with format, size, date and description from the media library; large slide preview.
 
 = 0.5.0 =
 * Blocks: slider/carousel with slides, before-and-after, gallery filter and counter. Content is saved as plain HTML and stays visible without the plugin. Image categories and photo credits in the media library.

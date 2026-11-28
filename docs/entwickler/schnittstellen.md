@@ -1,4 +1,4 @@
-# Schnittstellen (Stand Phase 4b-2)
+# Schnittstellen (Stand Phase 5b)
 
 ## REST (`/wp-json/wir-mittendrin/v1/…`)
 
@@ -133,6 +133,14 @@ Abgeleitete Schlüssel (Phase 3): `postal_city`, `address`, `email_link` (`mailt
 | `button_style` | string | `''`, `rund`, `eckig`, `kontur` → `vw-buttons-*` |
 | `image_style` | string | `''`, `abgerundet`, `eckig`, `schatten` → `vw-images-*` (nur Bilder im Inhalt) |
 | `links_underlined` | bool | Links in Texten unterstreichen (Standard an) → `vw-links-underlined` |
+| `blog_layout` | string | `''` (Karten), `liste`, `magazin` → `vw-blog-*` (Phase 5b, `Blog`) |
+| `blog_filter`, `blog_author`, `blog_related`, `blog_latest` | bool | Kategorien-Filter über der Übersicht, Autor am Beitrag, ähnliche (Abfrage 91) und neueste Beiträge (Abfrage 92) unter dem Beitrag |
+| `mobile_nav` | string | `''` (vollflächig), `seitlich` → `vw-mnav-*` (Phase 5b, `MobileNav`) |
+| `mobile_nav_collapse` | bool | aufklappbare Untermenüs im geöffneten Menü (`vw-mnav-collapse`, Skript `assets/js/mobile-nav.js`) |
+| `footer_show_<element>` | bool | Elemente des Fußbereichs: `description`, `address`, `contact`, `nav`, `bank`, `legal`, `copyright` (Standard an, aus → `vw-fh-*`); `hours`, `social`, `donation`, `newsletter`, `partners` (Standard aus, Zeile `.vw-footer-extras`) |
+| `footer_show_logo` | string | `''` (wie Variante), `an`, `aus` |
+| `footer_donation_text`, `footer_newsletter_url` | string | Text der Spendeninformation, Adresse der Newsletter-Anmeldung |
+| `footer_partner_logos` | int[] | Anhang-IDs der Partnerlogos (höchstens 12) |
 
 Ab Phase 5a; Modus (Einsteiger/Experte) je Schlüssel steht in der Registry (`mode`).
 
@@ -143,6 +151,8 @@ Alle Werte gehören zum Design und werden vom Design-Manager pro Design gesicher
 | Bereich › Schlüssel | Eigentümer | Bedeutung |
 |---|---|---|
 | `organization` › `logo_compact` | Theme | Anhang-ID des kompakten Logos (Smartphone, verkleinerter Kopfbereich) |
+| `organization` › `logo_dark` | Theme | Anhang-ID des Logos für dunkle Hintergründe (Fußbereich, transparenter Kopfbereich), Phase 5b |
+| `organization` › `opening_hours` | Theme | Öffnungszeiten (mehrzeilig), Phase 5b |
 | `admin` › `mode_editor`, `mode_author`, `mode_contributor` | Theme | feste Modus-Vorgabe je Rolle (`''`, `beginner`, `expert`); Administratoren wählen immer selbst |
 
 ## Design-Manifest (`designs/<slug>/design.json`, Phase 4b)
@@ -163,6 +173,11 @@ Texte sind englische Quelltexte; nach Änderungen `node tools/gen-manifest-strin
 - Startseiten-Aufbauten verweisen mit `core/pattern` auf Abschnitte; `PatternLibrary::content()` löst die Verweise für serverseitig angelegte Seiten auf.
 - Bilder sind eigene Platzhalter in `assets/images/vorlagen/` (CC0, mit Hinweis „Platzhalter“). Die Prüfung vor dem Veröffentlichen erkennt nicht ersetzte Platzhalter.
 - Ab Phase 5a weitere Kategorien `-boxen`, `-informationen`, `-medien`, `-beitraege`, `-elemente`. Muster mit Blöcken des Begleitplugins sind ohne Plugin gesperrt (`reason: plugin`, ADR-031).
+- Ab Phase 5b (ADR-033): Kategorien `-seiten` (ganze Seiten) und `-faq-downloads`. Ganze Seiten bestehen aus `core/pattern`-Verweisen; die Sperre prüft den aufgelösten Inhalt. Generatoren in `tools/patterns/` (`gen_*.py`, danach `apply.py`).
+- Einträge von `/wir-mittendrin/v1/library` haben zusätzlich `template` (Seiten-Template der Vorlage, Zuordnung in `inc/Editor/pattern-templates.php`) und `preview` (URL des statischen Vorschaubilds `assets/previews/<slug>.webp`).
+- Vorschaubilder: `node tools/patterns/previews.mjs [slug …]` erzeugt sie in der lokalen Umgebung; `node tools/patterns/check-previews.mjs` (CI, `npm run check`) prüft Vollständigkeit, Prüfsumme der Quelldateien (`manifest.json`) und Budget 2 MB.
+- Werte aus den Vereinsdaten (`Layout::bound()`) tragen die Klasse `vw-bound-<schlüssel>`.
+- Klassen für Platzhalter: `wm-placeholder` (Text in eckigen Klammern wird vor dem Veröffentlichen gemeldet), `wm-legal-note`; Block „Downloads“ mit `id: 0` bzw. `url: "#"` gilt als Beispieleintrag.
 
 ## Einstellungsbereiche `effects` (Theme) und `slider` (Plugin), Phase 5a
 
@@ -186,6 +201,7 @@ Registry-Schlüssel sind `snake_case`, die Block-Attribute `camelCase` (`Blocks:
 | `wir-mittendrin/before-after` | `beforeId`, `beforeUrl`, `beforeAlt`, `afterId`, `afterUrl`, `afterAlt`, `beforeLabel`, `afterLabel`, `position` | beide Bilder untereinander |
 | `wir-mittendrin/gallery-filter` | – (umschließt `core/gallery`; Kategorien aus `wm_media_category`) | normale Galerie |
 | `wir-mittendrin/counter` | `value`, `prefix`, `suffix`, `label`, `animate` | Zahl als Text |
+| `wir-mittendrin/downloads` (5b) | `files` (`[{id,url,title}]`), `showTitle`, `showFormat`, `showSize`, `showDate`, `showDescription`, `showButton` | Liste von Links |
 
 Die Server-Ausgabe ergänzt ARIA-Angaben, Bedienelemente und übersetzte Texte (`render_block_wir-mittendrin/*`). Medien: Taxonomie `wm_media_category` (REST `wp/v2/wm_media_category`), Metafeld `_wir_mittendrin_credit` (Urheberangabe, in der Bildunterschrift ausgegeben).
 
@@ -199,3 +215,10 @@ Die Server-Ausgabe ergänzt ARIA-Angaben, Bedienelemente und übersetzte Texte (
 
 Box-Varianten (A13.20–33) sind Klassen: `wm-box--round`, `wm-box--square`, `wm-box--media-side`, `wm-box--media-behind`, `wm-box--avatar`, `wm-box--icon-side`; Kartenraster `wm-cards` (gleich hohe Boxen mit Subgrid) und `wm-cards--natural` (freie Höhe).
 
+## Templates und Vererbung (Phase 5b)
+
+- Eigene Templates (`theme.json` › `customTemplates`): `page-ohne-titel`, `page-breit`, `page-schmal` (Seiten), `single-ohne-titelbild` (Beiträge). Archive: `home`, `archive`, `category`, `tag`, `author`, `date`, `search`, `index` nutzen die Vorlage `hidden-post-loop` (Klasse `vw-overview`).
+- Zeigt die Startseite die neuesten Beiträge, entfernt `Blog::front_page_hierarchy()` `front-page.html` aus der Template-Hierarchie (Filter `frontpage_template_hierarchy`).
+- Vererbungsanzeige im Editor (`src/editor/inheritance.js`): zusätzlich `buttonStyle` (Pfad `className~is-style-`, nur `core/button`) und `slider` (Attribute des Sliders, nur `wir-mittendrin/slider`); blockbezogene Eigenschaften in `OVERRIDE_BLOCKS`.
+- `edit_css` gilt nur im Expertenmodus (`map_meta_cap`, `EditorAssets::expert_css_only()`); der Bereich „Erweitert“ ist im Einsteigermodus ausgeblendet.
+- Editor-Konfiguration `window.wirMittendrinEditor.canUnlock`: Layoutschutz im Einsteigermodus nur mit `edit_theme_options` abschaltbar.

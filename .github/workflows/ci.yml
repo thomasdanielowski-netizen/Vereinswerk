@@ -140,7 +140,7 @@ jobs:
           path: test-results/
 
   visual:
-    name: Visuelle Prüfung der Designs (4 Designs × 6 Seiten × 4 Breiten)
+    name: Visuelle Prüfung (Designs, Vorlagen, Seiten und Archive, Verwaltung)
     runs-on: ubuntu-latest
     env:
       # Neu erzeugen: „Run workflow“ mit update_baseline oder „[visual-baseline]“ in der Commit-Nachricht.

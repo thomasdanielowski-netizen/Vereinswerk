@@ -43,8 +43,15 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 		const patterns = await utils.rest( {
 			path: '/wp/v2/block-patterns/patterns',
 		} );
+		// Ganze Seiten und Startseiten prüft pages.visual.js (T-VIS-PAGE-TEMPLATES).
 		const sections = library.items.filter(
-			( i ) => ! i.categories.includes( 'wir-mittendrin-startseiten' )
+			( i ) =>
+				! i.categories.some( ( c ) =>
+					[
+						'wir-mittendrin-startseiten',
+						'wir-mittendrin-seiten',
+					].includes( c )
+				)
 		);
 		slugs = sections.map( ( i ) => i.name.split( '/' )[ 1 ] );
 		// Jeder Abschnitt in einer eigenen Gruppe mit Kennung, damit er einzeln geprüft werden kann.
@@ -160,15 +167,31 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 					severe,
 					`axe ${ design } ${ viewport.width }px`
 				).toEqual( [] );
-				await page.screenshot( {
-					path: path.join(
-						SHOTS,
-						`${ design }-${ viewport.width }.jpg`
-					),
-					type: 'jpeg',
-					quality: 60,
-					fullPage: true,
-				} );
+				// Ganzseiten-Aufnahme für die Sichtprüfung bei 1440 px, in Teilen von höchstens
+				// 12 000 px: die Seite mit über 90 Abschnitten ist für die Bildkodierung von Chromium
+				// sonst zu hoch.
+				if ( viewport.width === 1440 ) {
+					const total = await page.evaluate(
+						() => document.documentElement.scrollHeight
+					);
+					for ( let y = 0, n = 1; y < total; y += 12000, n++ ) {
+						await page.screenshot( {
+							path: path.join(
+								SHOTS,
+								`${ design }-${ viewport.width }-${ n }.jpg`
+							),
+							type: 'jpeg',
+							quality: 60,
+							fullPage: true,
+							clip: {
+								x: 0,
+								y,
+								width: viewport.width,
+								height: Math.min( 12000, total - y ),
+							},
+						} );
+					}
+				}
 				if ( viewport.width === 390 ) {
 					for ( const slug of slugs ) {
 						await expect

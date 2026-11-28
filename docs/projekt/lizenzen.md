@@ -1,6 +1,6 @@
 # Lizenzregister
 
-Stand: 28.11.2026 · Status: **in Pflege** (Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
+Stand: 28.11.2026 · Status: **in Pflege** (Phase 5b: Vorschaubilder ergänzt; Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
 
 ## Regeln
 
@@ -87,6 +87,8 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 | Platzhalterbilder der Vorlagen `themes/wir-mittendrin/assets/images/vorlagen/*.jpg` (banner, fest, garten, gemeinschaft, hochformat) | Phase 4b-2 | CC0 (selbst erstellt aus den Platzhaltern der Bewertungsseite, abstrakte Formen) | ja | abgeleitet aus `tests/fixtures/review-site/media/` (`tools/fixtures/make-placeholders.py`); die Prüfung vor dem Veröffentlichen erkennt sie als Platzhalter | **ausgeliefert** |
 | Partner-Logos `vorlagen/logo-1.svg` … `logo-3.svg` und Kartenbild `vorlagen/karte.svg` | Phase 5a | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet: einfache Formen und Text „Logo“ bzw. stilisierte Karte ohne echte Geodaten) | ja | eigene SVG-Pfade, keine Übernahme fremder Logos oder Kartendienste | **ausgeliefert** |
 | Vorlagenvideo `themes/wir-mittendrin/assets/videos/vorlage.mp4` (52 KB, ohne Ton) und Standbild `vorlagen/video-poster.jpg` | Phase 5a | CC0 (selbst erzeugt) | ja | mit FFmpeg aus synthetischen Quellen (`lavfi`, Farbverläufe und Formen) erzeugt, H.264; Standbild = Bild bei Sekunde 2; kein fremdes Material | **ausgeliefert** |
+| Vorschaubilder der Vorlagen `themes/wir-mittendrin/assets/previews/*.webp` (113 Dateien, 0,55 MB) und `manifest.json` | Phase 5b | GPL-2.0-or-later (Teil des Themes) | ja | Bildschirmfotos der eigenen Vorlagen im Design „Gemeinschaft“, erzeugt mit `tools/patterns/previews.mjs`; enthalten nur die oben genannten eigenen Platzhalterbilder, eigene Schriften (OFL, siehe oben) und Beispieltexte | **ausgeliefert** |
+| Test-PDF `tests/fixtures/files/satzung.pdf` (193 Byte) | Phase 5b | CC0 (selbst erstellt, leere Seite) | ja | minimale PDF-Datei für die E2E-Tests des Blocks „Downloads“; nur Testdaten, nicht im Produkt | **vorhanden** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

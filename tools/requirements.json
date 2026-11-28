@@ -15,8 +15,8 @@
   },
   "themeJsonVersion": 3,
   "packages": {
-    "theme": { "slug": "wir-mittendrin", "version": "0.5.0" },
-    "plugin": { "slug": "wir-mittendrin-core", "version": "0.5.0" },
-    "kernel": { "version": "0.5.0" }
+    "theme": { "slug": "wir-mittendrin", "version": "0.6.0" },
+    "plugin": { "slug": "wir-mittendrin-core", "version": "0.6.0" },
+    "kernel": { "version": "0.6.0" }
   }
 }

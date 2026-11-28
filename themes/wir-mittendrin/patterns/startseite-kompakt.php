@@ -15,7 +15,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<!-- wp:pattern {"slug":"wir-mittendrin/banner-schlicht"} /-->
+<!-- wp:pattern {"slug":"wir-mittendrin/hero-ohne-bild"} /-->
 
 <!-- wp:pattern {"slug":"wir-mittendrin/karten-text"} /-->
 

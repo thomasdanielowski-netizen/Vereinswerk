@@ -6,6 +6,36 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.6.0] – 28.11.2026 (Entwicklungsstand Phase 5b „Ganze Seiten“, Abschluss Phase 5, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Added
+- Neue Kategorie „Seiten“ in der Vorlagenbibliothek: 17 ganze Seiten (Über uns, Vereinsgeschichte, Unsere Ziele, Aktuelles, Blog, Mitglied werden, Spenden, Freunde und Förderer, Kontakt, Bildergalerie, Fragen und Antworten, Downloads, Tätigkeitsberichte, Impressum, Datenschutz, Leichte Sprache, Landingpage), zusammengesetzt aus Abschnitten (ADR-033)
+- Fünf neue Startseiten (emotional, Projekte, Spenden, Information, Gemeinschaft) – zusammen acht Aufbauten
+- Neue Abschnitte: Seiteneinstieg mit Bild, Vorteile, Mitgliedschaftsarten, Mitgliedsbeiträge (Tabelle), Bankverbindung, Impressum und Datenschutz als gekennzeichnete Vorlage („keine Rechtsberatung“), Leichte Sprache, Beiträge als Liste und als Magazin, Kategorien als Filter, Suche und Hilfe, fünf Download-Abschnitte (Satzung, Anträge, Jahresberichte, Broschüren, Presse); Kategorie „FAQ & Downloads“
+- Statisches Vorschaubild für jede der 113 Vorlagen in der Bibliothek und im Schnellstart (die große Vorschau zeigt weiter das aktive Design)
+- Templates „Seite ohne Titel“, „Breite Seite“, „Schmale Seite“, „Beitrag ohne Titelbild“, Kategorie, Schlagwort, Autor, Datum; die Landingpage bringt „Seite ohne Titel“ mit
+- „Webseite gestalten › Beiträge“: Übersicht als Karten, Liste oder Magazin, Kategorien als Filter, Autor, ähnliche und neueste Beiträge unter einem Beitrag; hervorgehobene Beiträge mit Hinweis; Beitragsnavigation
+- Block „Downloads“ im Begleitplugin: Dateien aus der Mediathek mit Format, Größe, Datum und Beschreibung, jede Angabe einzeln abschaltbar; ohne Plugin bleibt eine Linkliste
+- Mobile Navigation: vollflächig oder seitlich einfahrend, eigene Gestaltung, aufklappbare Untermenüs
+- Logo für dunkle Hintergründe; Öffnungszeiten in den Vereinsdaten
+- Fußbereich: Elemente einzeln ein- und ausblendbar, zusätzlich Öffnungszeiten, Social Media, Spendeninformationen mit Schaltfläche, Newsletter-Link und Partnerlogos; Spaltenreihenfolge auch per Ziehen
+- Prüfung vor dem Veröffentlichen erkennt nicht ersetzte Textplatzhalter und Beispieleinträge in Downloadlisten
+- Große Vorschau einer Slide (Computer/Smartphone); Vererbungsanzeige für Button-Stil und Slider-Einstellungen
+- Zahleneinstellungen mit Bereich als Schieberegler mit Zahlenfeld
+
+### Changed
+- Einsteigermodus: Der Bereich „Erweitert“ (CSS-Klassen, HTML-Anker) ist ausgeblendet; eigenes CSS gibt es nur im Expertenmodus
+- Redakteure können den Layoutschutz im Einsteigermodus nicht abschalten
+- Schnellstart „Unterseite“ und Einrichtungsassistent nutzen die neuen Seitenvorlagen
+- Karten-Vorlagen aus 0.4.0 nutzen das Kartenraster (gleich hohe Karten)
+- Startseite „kompakt“ beginnt mit einem Kopfbereich mit Hauptüberschrift
+- Hero mit Informationskarten, Spendenaufruf und Veranstaltungshinweis: Kartenüberschriften als H2 (keine übersprungene Ebene)
+
+### Fixed
+- Zeigt die Startseite die neuesten Beiträge, erscheint wieder die Beitragsübersicht (bisher nur ein Beitrag)
+- Vorlagen aus dem Theme wurden seit der Umbenennung aus dem Zwischenspeicher statt aus der Datei gelesen (Texte teils in der falschen Sprache)
+- Tabellen auf schmalen Bildschirmen: waagerecht scrollbar und per Tastatur erreichbar
+
 ## [0.5.0] – 28.11.2026 (Entwicklungsstand Phase 5a „Bausteine“, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added

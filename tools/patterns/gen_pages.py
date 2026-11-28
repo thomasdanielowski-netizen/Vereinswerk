@@ -210,7 +210,7 @@ write('leichte-sprache', 'Easy-to-read text', 'Text in Leichter Sprache', 'Short
 # Beitragsübersichten als Liste und Magazin (A19.15–17)
 LIST_TPL = ('<!-- wp:post-template {"className":"wm-post-list"} -->\n'
             + columns([[('<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3"} /-->')],
-                       ['<!-- wp:post-date /-->', '<!-- wp:post-title {"isLink":true,"level":3} /-->', '<!-- wp:post-excerpt {"excerptLength":30} /-->']], align=None)
+                       ['<!-- wp:post-date /-->', '<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->', '<!-- wp:post-excerpt {"excerptLength":30} /-->']], align=None)
             + '\n<!-- /wp:post-template -->')
 NO_POSTS = ('<!-- wp:query-no-results -->\n' + p(t('No posts yet. As soon as you publish a post, it appears here.', 'Noch keine Beiträge. Sobald du einen Beitrag veröffentlichst, erscheint er hier.'))
             + '\n<!-- /wp:query-no-results -->')

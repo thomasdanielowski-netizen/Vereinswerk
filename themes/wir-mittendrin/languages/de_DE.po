@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.5.0\n"
+"Project-Id-Version: Wir-mittendrin 0.6.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T19:08:25+00:00\n"
+"POT-Creation-Date: 2026-11-28T20:24:03+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -79,12 +79,12 @@ msgid "Close message"
 msgstr "Meldung schließen"
 
 #: packages/admin-ui/src/components/small.js:29
-#: src/admin/screens/footer-settings.js:361
+#: src/admin/screens/footer-settings.js:363
 msgid "Visible"
 msgstr "Sichtbar"
 
 #: packages/admin-ui/src/components/small.js:30
-#: src/admin/screens/footer-settings.js:362
+#: src/admin/screens/footer-settings.js:364
 #: src/editor/page-structure.js:270
 msgid "Hidden"
 msgstr "Ausgeblendet"
@@ -112,7 +112,7 @@ msgid "Visible on:"
 msgstr "Sichtbar auf:"
 
 #: packages/admin-ui/src/components/small.js:97
-#: src/admin/screens/footer-settings.js:418
+#: src/admin/screens/footer-settings.js:420
 #: src/editor/prepublish.js:153
 msgid "Show"
 msgstr "Zeigen"
@@ -283,7 +283,7 @@ msgstr "Inhalte pflegen"
 #: src/admin/screens/fine-tuning.js:325
 #: src/admin/screens/fine-tuning.js:364
 #: src/admin/screens/fine-tuning.js:411
-#: src/admin/screens/footer-settings.js:294
+#: src/admin/screens/footer-settings.js:296
 #: src/admin/screens/header-settings.js:193
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
@@ -355,7 +355,7 @@ msgid "News"
 msgstr "Aktuelles"
 
 #: inc/Admin/Assistant.php:230
-#: inc/Design/FooterElements.php:259
+#: inc/Design/FooterElements.php:258
 #: patterns/abschnitt-schaltflaechen.php:24
 #: patterns/karten-zwei.php:39
 msgid "Donate"
@@ -715,22 +715,22 @@ msgid "Wave at the bottom"
 msgstr "Welle unten"
 
 #: inc/Design/BlockStyles.php:130
-#: src/admin/screens/quick-start.js:651
+#: src/admin/screens/quick-start.js:652
 msgid "Uniform tiles"
 msgstr "Einheitliche Kacheln"
 
 #: inc/Design/BlockStyles.php:134
-#: src/admin/screens/quick-start.js:656
+#: src/admin/screens/quick-start.js:657
 msgid "Masonry"
 msgstr "Masonry"
 
 #: inc/Design/BlockStyles.php:138
-#: src/admin/screens/quick-start.js:664
+#: src/admin/screens/quick-start.js:665
 msgid "Collage"
 msgstr "Collage"
 
 #: inc/Design/BlockStyles.php:142
-#: src/admin/screens/quick-start.js:672
+#: src/admin/screens/quick-start.js:673
 msgid "Horizontal row"
 msgstr "Waagerechte Reihe"
 
@@ -921,7 +921,7 @@ msgstr "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können 
 
 #: inc/Design/FooterElements.php:129
 #: inc/Design/FooterElements.php:153
-#: inc/Design/FooterElements.php:235
+#: inc/Design/FooterElements.php:234
 #: patterns/box-info.php:27
 #: patterns/hero-infokarten.php:27
 #: patterns/karten-text.php:25
@@ -1007,29 +1007,29 @@ msgstr "Text und Schaltfläche darunter; die Bankverbindung kann zusätzlich ers
 msgid "Newsletter link"
 msgstr "Newsletter-Link"
 
-#: inc/Design/FooterElements.php:251
-#: inc/Design/Layout.php:783
+#: inc/Design/FooterElements.php:250
+#: inc/Design/Layout.php:781
 #: src/admin/screens/organization.js:36
 msgid "Social media"
 msgstr "Social Media"
 
-#: inc/Design/FooterElements.php:258
-#: inc/Design/Layout.php:547
+#: inc/Design/FooterElements.php:257
+#: inc/Design/Layout.php:545
 #: patterns/banner-bild.php:33
 #: patterns/hero-spenden.php:32
 #: patterns/karten-zwei.php:48
 msgid "Donate now"
 msgstr "Jetzt spenden"
 
-#: inc/Design/FooterElements.php:270
+#: inc/Design/FooterElements.php:269
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: inc/Design/FooterElements.php:270
+#: inc/Design/FooterElements.php:269
 msgid "Subscribe to the newsletter"
 msgstr "Newsletter abonnieren"
 
-#: inc/Design/FooterElements.php:281
+#: inc/Design/FooterElements.php:280
 #: patterns/box-partner.php:19
 msgid "Our partners"
 msgstr "Unsere Partner"
@@ -1291,15 +1291,15 @@ msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
+#: inc/Design/Layout.php:691
 #: inc/Design/Layout.php:693
-#: inc/Design/Layout.php:695
 #: patterns/abschnitt-suche-hilfe.php:19
 #: patterns/hidden-404.php:20
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
 
-#: inc/Design/Layout.php:698
+#: inc/Design/Layout.php:696
 msgid "Search …"
 msgstr "Suchen …"
 
@@ -2106,7 +2106,7 @@ msgstr "Startseiten"
 #: inc/Editor/PatternLibrary.php:66
 #: src/admin/screens/assistant.js:30
 #: src/admin/screens/hubs.js:71
-#: src/admin/screens/quick-start.js:539
+#: src/admin/screens/quick-start.js:540
 msgid "Pages"
 msgstr "Seiten"
 
@@ -5800,7 +5800,7 @@ msgstr "Aktuell"
 
 #: src/admin/screens/assistant.js:88
 #: src/admin/screens/designs.js:245
-#: src/admin/screens/footer-settings.js:351
+#: src/admin/screens/footer-settings.js:353
 msgid "Recommended"
 msgstr "Empfohlen"
 
@@ -7077,91 +7077,91 @@ msgstr "Spalte %d"
 
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
-#: src/admin/screens/footer-settings.js:235
-#: src/admin/screens/quick-start.js:591
+#: src/admin/screens/footer-settings.js:237
+#: src/admin/screens/quick-start.js:592
 #, js-format
 msgid "Move “%s” up"
 msgstr "„%s“ nach oben verschieben"
 
-#: src/admin/screens/footer-settings.js:240
+#: src/admin/screens/footer-settings.js:242
 msgid "Up"
 msgstr "Nach oben"
 
 #. translators: %s: column of the footer.
 #. translators: %s: page title.
-#: src/admin/screens/footer-settings.js:249
-#: src/admin/screens/quick-start.js:608
+#: src/admin/screens/footer-settings.js:251
+#: src/admin/screens/quick-start.js:609
 #, js-format
 msgid "Move “%s” down"
 msgstr "„%s“ nach unten verschieben"
 
-#: src/admin/screens/footer-settings.js:254
+#: src/admin/screens/footer-settings.js:256
 msgid "Down"
 msgstr "Nach unten"
 
-#: src/admin/screens/footer-settings.js:295
+#: src/admin/screens/footer-settings.js:297
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
 #: src/admin/screens/index-entries.js:200
 msgid "Footer"
 msgstr "Fußbereich"
 
-#: src/admin/screens/footer-settings.js:296
+#: src/admin/screens/footer-settings.js:298
 msgid "Layout of the area at the bottom of every page. Contact details come from the organisation details."
 msgstr "Aufbau des Bereichs unten auf jeder Seite. Die Kontaktangaben kommen aus den Vereinsdaten."
 
-#: src/admin/screens/footer-settings.js:303
+#: src/admin/screens/footer-settings.js:305
 msgid "How the footer is arranged and whether there is a link back to the top."
 msgstr "Wie der Fußbereich aufgebaut ist und ob es einen Link zurück nach oben gibt."
 
-#: src/admin/screens/footer-settings.js:307
+#: src/admin/screens/footer-settings.js:309
 msgid "The footer changes on all pages at the same time."
 msgstr "Der Fußbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/footer-settings.js:311
+#: src/admin/screens/footer-settings.js:313
 msgid "The layout recommended by the design."
 msgstr "Der vom Design empfohlene Aufbau."
 
-#: src/admin/screens/footer-settings.js:315
+#: src/admin/screens/footer-settings.js:317
 msgid "At the very bottom of every page."
 msgstr "Ganz unten auf jeder Seite."
 
-#: src/admin/screens/footer-settings.js:319
+#: src/admin/screens/footer-settings.js:321
 msgid "“Discard changes” or “Restore default”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
-#: src/admin/screens/footer-settings.js:326
+#: src/admin/screens/footer-settings.js:328
 #: src/admin/screens/header-settings.js:360
-#: src/admin/screens/quick-start.js:776
+#: src/admin/screens/quick-start.js:777
 msgid "Layout"
 msgstr "Aufbau"
 
-#: src/admin/screens/footer-settings.js:335
+#: src/admin/screens/footer-settings.js:337
 msgid "Layout of the footer"
 msgstr "Aufbau des Fußbereichs"
 
-#: src/admin/screens/footer-settings.js:359
+#: src/admin/screens/footer-settings.js:361
 msgid "Link “Back to top”"
 msgstr "Link „Nach oben“"
 
-#: src/admin/screens/footer-settings.js:376
+#: src/admin/screens/footer-settings.js:378
 msgid "all pages, at the bottom"
 msgstr "allen Seiten, ganz unten"
 
-#: src/admin/screens/footer-settings.js:382
+#: src/admin/screens/footer-settings.js:384
 msgid "Elements in the footer"
 msgstr "Elemente im Fußbereich"
 
-#: src/admin/screens/footer-settings.js:385
+#: src/admin/screens/footer-settings.js:387
 msgid "Switch individual elements on or off. Contents such as address, opening hours and social media come from the organisation details."
 msgstr "Schalte einzelne Elemente ein oder aus. Inhalte wie Adresse, Öffnungszeiten und Social Media kommen aus den Vereinsdaten."
 
-#: src/admin/screens/footer-settings.js:417
+#: src/admin/screens/footer-settings.js:419
 #: src/admin/screens/header-settings.js:484
 msgid "As in the layout"
 msgstr "Wie im Aufbau"
 
-#: src/admin/screens/footer-settings.js:419
+#: src/admin/screens/footer-settings.js:421
 msgid "Hide"
 msgstr "Ausblenden"
 
@@ -7982,193 +7982,193 @@ msgstr "Das Menü wurde gespeichert."
 msgid "Create draft and open"
 msgstr "Entwurf anlegen und öffnen"
 
-#: src/admin/screens/quick-start.js:254
+#: src/admin/screens/quick-start.js:255
 msgid "Choose a layout"
 msgstr "Aufbau wählen"
 
-#: src/admin/screens/quick-start.js:257
+#: src/admin/screens/quick-start.js:258
 msgid "Layout of the home page"
 msgstr "Aufbau der Startseite"
 
-#: src/admin/screens/quick-start.js:270
+#: src/admin/screens/quick-start.js:271
 msgid "Ready to go"
 msgstr "Bereit"
 
-#: src/admin/screens/quick-start.js:274
+#: src/admin/screens/quick-start.js:275
 msgid "We now create the home page as a draft and open it in the editor. Replace the sample texts and images with your own."
 msgstr "Wir legen die Startseite jetzt als Entwurf an und öffnen sie im Editor. Ersetze die Beispieltexte und -bilder durch eigene."
 
-#: src/admin/screens/quick-start.js:280
+#: src/admin/screens/quick-start.js:281
 msgid "As soon as you publish the page, it becomes the home page of your website. Your current home page stays and can be chosen again at any time."
 msgstr "Sobald du die Seite veröffentlichst, wird sie zur Startseite deiner Webseite. Die bisherige Startseite bleibt erhalten und kann jederzeit wieder gewählt werden."
 
-#: src/admin/screens/quick-start.js:308
+#: src/admin/screens/quick-start.js:309
 msgid "Empty page"
 msgstr "Leere Seite"
 
-#: src/admin/screens/quick-start.js:309
+#: src/admin/screens/quick-start.js:310
 msgid "Start with a blank page and add sections yourself from the template library."
 msgstr "Mit einer leeren Seite beginnen und Abschnitte selbst aus der Vorlagenbibliothek hinzufügen."
 
-#: src/admin/screens/quick-start.js:326
+#: src/admin/screens/quick-start.js:327
 msgid "What is the page called?"
 msgstr "Wie heißt die Seite?"
 
-#: src/admin/screens/quick-start.js:331
-#: src/admin/screens/quick-start.js:702
+#: src/admin/screens/quick-start.js:332
+#: src/admin/screens/quick-start.js:703
 msgid "Title of the page"
 msgstr "Titel der Seite"
 
-#: src/admin/screens/quick-start.js:332
+#: src/admin/screens/quick-start.js:333
 msgid "For example “Our projects” or “Opening hours”."
 msgstr "Zum Beispiel „Unsere Projekte“ oder „Öffnungszeiten“."
 
-#: src/admin/screens/quick-start.js:342
+#: src/admin/screens/quick-start.js:343
 msgid "Choose a page template"
 msgstr "Seitenvorlage wählen"
 
-#: src/admin/screens/quick-start.js:345
+#: src/admin/screens/quick-start.js:346
 msgid "Page template"
 msgstr "Seitenvorlage"
 
-#: src/admin/screens/quick-start.js:357
+#: src/admin/screens/quick-start.js:358
 msgid "Show it in the menu?"
 msgstr "Im Menü zeigen?"
 
-#: src/admin/screens/quick-start.js:362
+#: src/admin/screens/quick-start.js:363
 msgid "Add the page to the menu"
 msgstr "Die Seite ins Menü aufnehmen"
 
-#: src/admin/screens/quick-start.js:366
+#: src/admin/screens/quick-start.js:367
 msgid "The menu entry appears as soon as the page is published."
 msgstr "Der Menüpunkt erscheint, sobald die Seite veröffentlicht ist."
 
-#: src/admin/screens/quick-start.js:406
+#: src/admin/screens/quick-start.js:407
 msgid "What is the post about?"
 msgstr "Worum geht es im Beitrag?"
 
-#: src/admin/screens/quick-start.js:411
+#: src/admin/screens/quick-start.js:412
 msgid "Title of the post"
 msgstr "Titel des Beitrags"
 
-#: src/admin/screens/quick-start.js:415
+#: src/admin/screens/quick-start.js:416
 msgid "Short and concrete, for example “Summer festival on 12 July”."
 msgstr "Kurz und konkret, zum Beispiel „Sommerfest am 12. Juli“."
 
-#: src/admin/screens/quick-start.js:425
+#: src/admin/screens/quick-start.js:426
 msgid "Add a picture"
 msgstr "Bild hinzufügen"
 
-#: src/admin/screens/quick-start.js:429
+#: src/admin/screens/quick-start.js:430
 msgid "Choose picture"
 msgstr "Bild auswählen"
 
-#: src/admin/screens/quick-start.js:434
+#: src/admin/screens/quick-start.js:435
 msgid "Selected picture"
 msgstr "Ausgewähltes Bild"
 
-#: src/admin/screens/quick-start.js:444
+#: src/admin/screens/quick-start.js:445
 msgid "Optional. The picture appears in the news overview and at the top of the post."
 msgstr "Freiwillig. Das Bild erscheint in der Übersicht der Neuigkeiten und oben im Beitrag."
 
-#: src/admin/screens/quick-start.js:453
+#: src/admin/screens/quick-start.js:454
 msgid "Choose a category"
 msgstr "Kategorie wählen"
 
-#: src/admin/screens/quick-start.js:457
+#: src/admin/screens/quick-start.js:458
 msgid "Category"
 msgstr "Kategorie"
 
-#: src/admin/screens/quick-start.js:463
+#: src/admin/screens/quick-start.js:464
 msgid "No category"
 msgstr "Keine Kategorie"
 
-#: src/admin/screens/quick-start.js:523
+#: src/admin/screens/quick-start.js:524
 msgid "Which pages should be added?"
 msgstr "Welche Seiten sollen dazukommen?"
 
-#: src/admin/screens/quick-start.js:531
+#: src/admin/screens/quick-start.js:532
 msgid "All pages are already in the menu."
 msgstr "Alle Seiten sind schon im Menü."
 
 #. translators: %s: page title.
-#: src/admin/screens/quick-start.js:549
+#: src/admin/screens/quick-start.js:550
 #, js-format
 msgid "%s (draft – appears after publishing)"
 msgstr "%s (Entwurf – erscheint nach dem Veröffentlichen)"
 
-#: src/admin/screens/quick-start.js:574
+#: src/admin/screens/quick-start.js:575
 msgid "Put them in order"
 msgstr "Reihenfolge festlegen"
 
-#: src/admin/screens/quick-start.js:578
+#: src/admin/screens/quick-start.js:579
 msgid "The new entries are added at the end of the menu in this order."
 msgstr "Die neuen Einträge kommen in dieser Reihenfolge ans Ende des Menüs."
 
-#: src/admin/screens/quick-start.js:643
+#: src/admin/screens/quick-start.js:644
 msgid "Grid"
 msgstr "Raster"
 
-#: src/admin/screens/quick-start.js:644
+#: src/admin/screens/quick-start.js:645
 msgid "Photos in even rows; a click opens the large view."
 msgstr "Fotos in gleichmäßigen Reihen; ein Klick öffnet die große Ansicht."
 
-#: src/admin/screens/quick-start.js:652
+#: src/admin/screens/quick-start.js:653
 msgid "Square tiles, calm and tidy."
 msgstr "Quadratische Kacheln, ruhig und aufgeräumt."
 
-#: src/admin/screens/quick-start.js:657
+#: src/admin/screens/quick-start.js:658
 msgid "Each photo in its own format, without cropping."
 msgstr "Jedes Foto im eigenen Format, ohne Zuschnitt."
 
-#: src/admin/screens/quick-start.js:665
+#: src/admin/screens/quick-start.js:666
 msgid "One large photo with smaller ones around it."
 msgstr "Ein großes Foto mit kleineren darum herum."
 
-#: src/admin/screens/quick-start.js:673
+#: src/admin/screens/quick-start.js:674
 msgid "Photos side by side, to swipe through."
 msgstr "Fotos nebeneinander zum Durchwischen."
 
-#: src/admin/screens/quick-start.js:680
+#: src/admin/screens/quick-start.js:681
 msgid "Slideshow"
 msgstr "Slideshow"
 
-#: src/admin/screens/quick-start.js:681
+#: src/admin/screens/quick-start.js:682
 msgid "One photo at a time with arrows and dots."
 msgstr "Ein Foto nach dem anderen, mit Pfeilen und Punkten."
 
-#: src/admin/screens/quick-start.js:697
+#: src/admin/screens/quick-start.js:698
 msgid "What is the gallery about?"
 msgstr "Worum geht es in der Galerie?"
 
-#: src/admin/screens/quick-start.js:706
+#: src/admin/screens/quick-start.js:707
 msgid "For example “Summer festival 2026” or “Our garden”."
 msgstr "Zum Beispiel „Sommerfest 2026“ oder „Unser Garten“."
 
-#: src/admin/screens/quick-start.js:716
-#: src/admin/screens/quick-start.js:724
+#: src/admin/screens/quick-start.js:717
+#: src/admin/screens/quick-start.js:725
 msgid "Choose photos"
 msgstr "Fotos wählen"
 
-#: src/admin/screens/quick-start.js:730
+#: src/admin/screens/quick-start.js:731
 msgid "Change selection"
 msgstr "Auswahl ändern"
 
-#: src/admin/screens/quick-start.js:731
+#: src/admin/screens/quick-start.js:732
 msgid "Choose photos from the media library"
 msgstr "Fotos aus der Mediathek wählen"
 
 #. translators: %d: Anzahl der gewählten Fotos.
-#: src/admin/screens/quick-start.js:741
+#: src/admin/screens/quick-start.js:742
 #, js-format
 msgid "%d photos chosen."
 msgstr "%d Fotos gewählt."
 
-#: src/admin/screens/quick-start.js:761
+#: src/admin/screens/quick-start.js:762
 msgid "Tip: give each photo a short alternative text in the media library, and the name of the photographer under “Photo credit”."
 msgstr "Tipp: Gib jedem Foto in der Mediathek einen kurzen Alternativtext und unter „Urheber“ den Namen der Fotografin oder des Fotografen."
 
-#: src/admin/screens/quick-start.js:770
+#: src/admin/screens/quick-start.js:771
 msgid "How should the photos be shown?"
 msgstr "Wie sollen die Fotos gezeigt werden?"
 
@@ -8580,17 +8580,17 @@ msgid "No template matches. Try a different word or choose “All”."
 msgstr "Keine Vorlage passt. Versuche ein anderes Wort oder wähle „Alle“."
 
 #. translators: %s: template name.
-#: src/editor/library.js:413
+#: src/editor/library.js:428
 #, js-format
 msgid "Insert “%s”"
 msgstr "„%s“ einfügen"
 
-#: src/editor/library.js:420
+#: src/editor/library.js:435
 msgid "Insert"
 msgstr "Einfügen"
 
 #. translators: %s: template name.
-#: src/editor/library.js:437
+#: src/editor/library.js:452
 #, js-format
 msgid "Favourite: %s"
 msgstr "Favorit: %s"

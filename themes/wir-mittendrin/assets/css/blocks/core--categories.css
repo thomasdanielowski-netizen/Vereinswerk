@@ -34,4 +34,7 @@
 	background: var(--wp--preset--color--button-bg);
 	border-color: var(--wp--preset--color--button-bg);
 	color: var(--wp--preset--color--button-text);
+
+	/* Fett wie Buttons: deren Farben sind für fette Schrift geprüft. */
+	font-weight: 700;
 }

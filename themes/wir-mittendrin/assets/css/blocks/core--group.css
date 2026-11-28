@@ -221,10 +221,18 @@
 	margin-right: 0 !important;
 }
 
-/* Lange Wörter (z. B. Vereinsnamen) brechen um statt aus der Karte zu ragen. */
+/*
+ * Lange Wörter (z. B. Vereinsnamen) brechen um statt aus der Karte zu ragen.
+ * „anywhere“ senkt auch die Mindestbreite, damit Karten im Raster ohne
+ * Silbentrennung (WebKit unter Linux) nicht breiter werden als ihre Spalte.
+ */
 .wp-block-group[class*="is-style-karte"] :is(h2, h3, h4, p) {
 	hyphens: auto;
-	overflow-wrap: break-word;
+	overflow-wrap: anywhere;
+}
+
+.wm-cards > .wp-block-group[class*="is-style-karte"] {
+	min-width: 0;
 }
 
 /* Zeitleiste (A10.27): senkrechte Linie mit Punkten, Jahr hervorgehoben. */

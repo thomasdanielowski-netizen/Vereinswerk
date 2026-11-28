@@ -25,7 +25,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:column -->
 <div class="wp-block-column"><!-- wp:post-date /-->
 
-<!-- wp:post-title {"isLink":true,"level":3} /-->
+<!-- wp:post-title {"isLink":true,"level":2,"fontSize":"large"} /-->
 
 <!-- wp:post-excerpt {"excerptLength":30} /--></div>
 <!-- /wp:column --></div>
