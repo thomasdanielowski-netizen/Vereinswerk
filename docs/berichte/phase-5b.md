@@ -117,8 +117,10 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | E2E lokal | Gesamtlauf in Chromium, Firefox und WebKit: 240 / 241, danach der eine WebKit-Fehler behoben (Abschnitt 5) und der Test in allen drei Engines grün |
 | Abnahme lokal | T-VIS-PAGE-TEMPLATES in 4 Designs: nach den Korrekturen aus Abschnitt 5 ohne Befund; T-VIS-PATTERNS, T-VIS-DESIGNS, T-VIS-ADMIN grün |
 | CI 1 (Baseline) | Lauf **46186265636** (Commit `49ae82d`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der Referenzbilder fiel auf, dass „Was wir tun“ in einer 5a-Vorlage zu „Was wir machen“ geworden war (zwei Generatoren übersetzten denselben englischen Text verschieden, Abschnitt 5); Baseline deshalb nicht übernommen. |
-| CI 2 (Baseline) | Lauf **46188690126** (Commit `c4174bc`, `[visual-baseline]`): **alle 16 Jobs grün**; daraus die Baseline übernommen (196 neue Referenzbilder für Seiten, Startseiten, Archive und neue Abschnitte; 286 geänderte, durchgesehen: neuer Menüpunkt „Beiträge“ in der Verwaltung, 404 mit Suche und Link zur Startseite, Karten-Vorlagen im Raster, sonst Verschiebungen um 1 px durch die Schriftdarstellung im CI-Bild). |
-| CI 3 (Prüflauf) | <!-- Prüflauf --> |
+| CI 2 (Baseline) | Lauf **46188690126** (Commit `c4174bc`, `[visual-baseline]`): **alle 16 Jobs grün**; daraus zunächst die Baseline übernommen (196 neue Referenzbilder für Seiten, Startseiten, Archive und neue Abschnitte; 286 geänderte, durchgesehen: neuer Menüpunkt „Beiträge“ in der Verwaltung, 404 mit Suche und Link zur Startseite, Karten-Vorlagen im Raster, sonst Verschiebungen um 1 px durch die Schriftdarstellung im CI-Bild). |
+| CI 3 (Prüflauf) | Lauf **46191014133** (Commit `fc15505`): 15 von 16 Jobs grün. Rot: visuelle Prüfung – Abschnittsaufnahmen in Lebensfreude wichen ab, weil der fixierte Kopfbereich je nach Scrollposition über dem Abschnitt lag (Testablauf, keine Produktänderung). Test korrigiert. |
+| CI 4 (Baseline) | Lauf **46192992112** (Commit `653b38b`, `[visual-baseline]`): **alle 16 Jobs grün**; 59 Referenzbilder geändert (Lebensfreude und Tradition ohne überdeckenden Kopfbereich, sonst < 0,1 %), durchgesehen und übernommen. |
+| CI 5 (Prüflauf) | <!-- Prüflauf --> |
 
 ---
 
@@ -136,6 +138,7 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | Karten-Vorlage mit sehr langem Wort: Bild ragte in WebKit aus der Karte (keine Silbentrennung unter Linux) | E2E WebKit | behoben |
 | Titelbild „Spendenaufruf“: Karte „Spendenkonto“ wurde auf volle Spaltenhöhe gestreckt | Durchsicht der Bildschirmfotos | behoben |
 | Ganzseiten-Aufnahme der Vorlagengalerie zu hoch für Chromium (nur Testwerkzeug) | visueller Lauf | behoben (in Teilen) |
+| Fixierter Kopfbereich überdeckte Abschnittsaufnahmen, Ergebnis hing von der Scrollposition ab (nur Testwerkzeug) | CI-Prüflauf 46191014133 | behoben |
 | Darstellung „Liste“: Bild stand über statt neben dem Text (der Kartenstil überschrieb das Raster) | Sichtprüfung während der Entwicklung | behoben |
 
 ---
@@ -194,4 +197,6 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | `49ae82d` | Abnahmetests, Version 0.6.0, ADR-033, Doku |
 | `c4174bc` | Übersetzungskonflikte, Spendenkonto-Karte, Vorschaubilder mit Beispieldaten |
 | `e4c5dfb` | Backlog fortgeschrieben, Bericht |
-| <!-- letzter --> | Baseline aus Lauf 46188690126, Bericht |
+| `fc15505` | Baseline aus Lauf 46188690126, Bildschirmfotos aus der CI |
+| `653b38b` | visuelle Prüfung: Kopfbereich im Fluss |
+| <!-- letzter --> | Baseline aus Lauf 46192992112, Bericht |
