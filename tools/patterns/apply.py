@@ -16,11 +16,19 @@ MUSTER_FILE = f'{ROOT}/tools/i18n/translations_de_5a_muster.py'
 BEGIN = '\t// Generiert von tools/patterns/apply.py – nicht von Hand ändern.\n'
 END = '\t// Ende generiert.\n'
 
-meta, de = [], {}
+meta, de, source = [], {}, {}
+conflicts = []
 for f in sorted(glob.glob(f'{ROOT}/.local/patterns-*.json')):
     data = json.load(open(f))
     meta += [(m[0], m[1], m[2] if len(m) > 2 else {}) for m in data['meta']]
-    de.update(data['de'])
+    name = os.path.basename(f)[9:-5]
+    for k, v in data['de'].items():
+        # Gleicher englischer Text, andere Übersetzung in einem anderen Generator: es gilt der
+        # zuletzt gelesene (alphabetisch). Melden, damit niemand Wortlaut unbemerkt ändert.
+        if k in de and de[k] != v:
+            conflicts.append(f'{k!r}: {source[k]} „{de[k]}“ / {name} „{v}“')
+        de[k] = v
+        source[k] = name
 
 
 def q(s):
@@ -68,3 +76,7 @@ out += [f'    {json.dumps(k, ensure_ascii=False)}: {json.dumps(v, ensure_ascii=F
 out.append('}')
 open(MUSTER_FILE, 'w').write('\n'.join(out) + '\n')
 print(f'{len(meta)} Vorlagen, {len(new)} neue Texte; vorhandener Wortlaut behalten für: {kept}')
+if conflicts:
+    print('Hinweis – unterschiedliche Übersetzungen desselben Texts (es gilt der letzte):')
+    for c in conflicts:
+        print('  ' + c)

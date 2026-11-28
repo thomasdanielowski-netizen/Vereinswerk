@@ -27,7 +27,40 @@
 
 ## 1. Umgesetzte Funktionen
 
-<!-- Bildschirmfotos folgen -->
+### 1.1 Seiten, Startseiten und Blog (Bildschirmfotos, Beispielverein, 1440 px, emuliert in Chromium)
+
+| | |
+|---|---|
+| ![Mitglied werden, Gemeinschaft](phase-5b/01-seite-mitglied-werden-gemeinschaft.jpg) | ![Startseite Spenden, Lebensfreude](phase-5b/02-startseite-spenden-lebensfreude.jpg) |
+| ![Startseite Projekte, Klarheit](phase-5b/03-startseite-projekte-klarheit.jpg) | ![Impressum (Vorlage), Tradition](phase-5b/04-seite-impressum-tradition.jpg) |
+| ![Beitragsübersicht Magazin, Gemeinschaft](phase-5b/05-blog-magazin-gemeinschaft.jpg) | ![Beitragsübersicht Liste, Klarheit](phase-5b/06-blog-liste-klarheit.jpg) |
+| ![Beitrag mit ähnlichen Beiträgen, Tradition](phase-5b/07-beitrag-tradition.jpg) | ![Leichte Sprache, Lebensfreude](phase-5b/08-leichte-sprache-lebensfreude.jpg) |
+| ![Downloads, Klarheit](phase-5b/09-seite-downloads-klarheit.jpg) | ![Startseite Gemeinschaft, Tradition](phase-5b/10-startseite-gemeinschaft-tradition.jpg) |
+
+Hinweis: Die Aufnahmen 02 und 05–07 stammen aus dem lokalen Abnahmelauf vor zwei kleinen Korrekturen (Spendenkonto-Karte im Titelbild in voller Spaltenhöhe; Bilder unter „Stimmen“ noch nicht geladen, weil die Aufnahme ohne Scrollen entstand) – beides ist behoben (Abschnitt 5).
+
+### 1.2 Verwaltung, Editor und mobile Navigation
+
+| | |
+|---|---|
+| ![Vorlagenbibliothek, Kategorie Seiten mit Vorschaubildern](phase-5b/24-bibliothek-seiten.jpg) | ![Schnellstart: Seitenvorlage wählen](phase-5b/23-schnellstart-seitenvorlage.jpg) |
+| ![Webseite gestalten › Beiträge](phase-5b/20-verwaltung-beitraege.jpg) | ![Fußbereich: Elemente](phase-5b/21-verwaltung-fussbereich-elemente.jpg) |
+| ![Kopfbereich: Menü auf Smartphones](phase-5b/22-verwaltung-mobile-navigation.jpg) | ![Mobile Navigation mit aufgeklapptem Untermenü, 390 px](phase-5b/25-mobile-navigation-390.jpg) |
+
+**Was neu ist, im Überblick:**
+
+| Bereich | Umfang |
+|---|---|
+| Vorlagenbibliothek | 113 Vorlagen (vorher 74): 17 ganze Seiten, 8 Startseiten, 88 Abschnitte; neue Kategorien „Seiten“ und „FAQ & Downloads“; Vorschaubild je Vorlage |
+| Seitenvorlagen | Über uns, Vereinsgeschichte, Unsere Ziele, Aktuelles, Blog, Mitglied werden, Spenden, Freunde und Förderer, Kontakt, Bildergalerie, Fragen und Antworten, Downloads, Tätigkeitsberichte, Impressum, Datenschutz, Leichte Sprache, Landingpage; Suchergebnisse und 404 als Templates |
+| Startseiten | klassisch, kompakt, ausführlich (4b-2), emotional, Projekte, Spenden, Information, Gemeinschaft |
+| Templates | Seite ohne Titel, breite Seite, schmale Seite, Beitrag ohne Titelbild, Kategorie, Schlagwort, Autor, Datum (neben Seite, Beitrag, Startseite, Übersicht, Archiv, Suche, 404) |
+| Blog | Karten, Liste, Magazin; Kategorien als Filter; Autor; ähnliche und neueste Beiträge; hervorgehobene Beiträge; Beitragsnavigation |
+| Downloads | Block mit Angaben aus der Mediathek, fünf Abschnitte (Satzung, Anträge, Jahresberichte, Broschüren, Presse) |
+| Schnellstart und Assistent | „Unterseite“ bietet die Seitenvorlagen an; der Assistent legt Über uns, Aktuelles, Spenden, Kontakt, Impressum und Datenschutz aus den Vorlagen an |
+| Kopf und Navigation | Menü auf Smartphones vollflächig oder seitlich, Untermenüs aufklappbar; Logo für dunkle Hintergründe |
+| Fußbereich | 7 feste und 5 zusätzliche Elemente einzeln schaltbar, Spalten per Ziehen |
+| Editor | Prüfung auf Text- und Download-Platzhalter, große Slide-Vorschau, Vererbung Button-Stil/Slider, „Erweitert“ nur im Expertenmodus, Layoutschutz für Redakteure |
 
 ### 1.3 Serverseite und Schnittstellen
 
@@ -59,4 +92,85 @@
 
 ---
 
-<!-- Abschnitte 3–9 folgen nach den CI-Läufen -->
+## 3. Durchgeführte Tests
+
+| Test | Umfang | Art |
+|---|---|---|
+| PHPUnit | 140 Tests (neu: `PageTemplatesTest` 6, `BlogTest` 9, `DownloadsTest` 4, `FooterNavTest` 7; `AssistantTest` erweitert) | automatisiert |
+| Vitest | 76 Tests (neu: Text- und Download-Platzhalter, Vererbung Button-Stil/Slider) | automatisiert |
+| E2E neu (Chromium, Firefox, WebKit) | `seiten.spec.js` mit 8 Tests (× 3 Engines): Seitenvorlage über die Bibliothek, Beitragsübersicht/Autor/ähnliche Beiträge, Downloads, Fußbereich-Elemente, „Erweitert“ im Einsteigermodus und Schieberegler mit Zahlenfeld, Layoutschutz als Redakteur, mobile Navigation vollflächig und seitlich (Tastatur, Untermenü, Escape, Fokus, Zielgröße, Überlauf) | automatisiert, emuliert |
+| E2E angepasst | `quick-start` (Seitenvorlage, Landingpage mit Template) | automatisiert, emuliert |
+| T-VIS-PAGE-TEMPLATES / -STARTPAGES / -ARCHIVES | 25 Seiten und Startseiten + 7 Archivansichten × 4 Designs × 5 Breiten (1440/1024/768/390/320): Überlauf, fremde Hosts; axe bei 1440 und 390; genau eine H1 und keine Ebenensprünge; Pixelvergleich 390 px | automatisiert, emuliert |
+| T-VIS-PATTERNS | 88 Abschnitte × 4 Designs (ohne ganze Seiten) | automatisiert, emuliert |
+| Vorschaubilder | 113 vorhanden und aktuell, 0,58 MB (Budget 2 MB); Theme-ZIP 1,9 MB (Ziel < 3 MB) | automatisiert, gemessen |
+| Bestehende Prüfungen | Lint, PHPCS, PHPStan, Kontrast, Theme- und Plugin-Check, Paketbau, UX-Entwurf, Projektprüfungen | automatisiert |
+| Screenreader, echte Geräte, Designbewertung, Nutzertests | – | **nicht durchgeführt** |
+
+---
+
+## 4. Testergebnisse
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit lokal | **140 / 140 bestanden** |
+| Vitest lokal | **76 / 76 bestanden** |
+| E2E lokal | Gesamtlauf in Chromium, Firefox und WebKit: 240 / 241, danach der eine WebKit-Fehler behoben (Abschnitt 5) und der Test in allen drei Engines grün |
+| Abnahme lokal | T-VIS-PAGE-TEMPLATES in 4 Designs: nach den Korrekturen aus Abschnitt 5 ohne Befund; T-VIS-PATTERNS, T-VIS-DESIGNS, T-VIS-ADMIN grün |
+<!-- CI -->
+
+---
+
+## 5. Gefundene und behobene Fehler
+
+| Fehler | Fundstelle | Status |
+|---|---|---|
+| **Seit 4b-2:** Zeigt die Startseite „die neuesten Beiträge“, erschien nur ein einzelner Beitrag (WordPress nutzte `front-page.html`) | Sichtprüfung lokal | behoben (Template-Hierarchie), PHPUnit |
+| **Seit der Umbenennung (0.4.1):** Vorlagen aus dem Theme wurden nie aus der Datei gelesen, sondern aus dem Zwischenspeicher (falsche Länge des Präfixes) – Texte konnten in der falschen Sprache erscheinen | Code-Durchsicht | behoben |
+| Hero mit Infokarten, Spendenaufruf, Veranstaltungshinweis: H3 direkt nach H1 (Ebenensprung) | neue Überschriftenprüfung | behoben (H2 in Kartengröße) |
+| Startseite „kompakt“ (4b-2) hatte keine Hauptüberschrift | T-VIS-PAGE-TEMPLATES | behoben (Kopfbereich ohne Bild) |
+| Beitragsliste: Beitragstitel als H3 direkt nach dem Seitentitel | T-VIS-PAGE-TEMPLATES | behoben (H2) |
+| Aktive Kategorie im Filter: Kontrast 3,25 : 1 in Tradition | axe in der Abnahme | behoben (fett wie Buttons) |
+| Karten-Vorlage mit sehr langem Wort: Bild ragte in WebKit aus der Karte (keine Silbentrennung unter Linux) | E2E WebKit | behoben |
+| Titelbild „Spendenaufruf“: Karte „Spendenkonto“ wurde auf volle Spaltenhöhe gestreckt | Durchsicht der Bildschirmfotos | behoben |
+| Ganzseiten-Aufnahme der Vorlagengalerie zu hoch für Chromium (nur Testwerkzeug) | visueller Lauf | behoben (in Teilen) |
+| Darstellung „Liste“: Bild stand über statt neben dem Text (der Kartenstil überschrieb das Raster) | Sichtprüfung während der Entwicklung | behoben |
+
+---
+
+## 6. Verbleibende Einschränkungen
+
+- **Nicht in Phase 5** (wie mit Freigabe 10 vereinbart): sieben Seitenvorlagen, die Module brauchen (Vorstand, Team, Förderprojekte, Projekt- und Veranstaltungsseiten, Kalender, Partner) → Phase 6; Formulare (Kontakt, Mitgliedsantrag), Spendenblock und QR-Code, Partnerlogos aus einer Partnerliste → Phase 6.
+- **Abweichungen:**
+  - Kategorien-Filter als Links statt eines eigenen Blocks `wir-mittendrin/query-filter` (A19.14): ohne JavaScript, zugänglich, nutzt die Archive. Filter mehrerer Kriterien zugleich gibt es damit nicht.
+  - Startseiten: acht statt sechs Aufbauten (die drei aus 4b-2 bleiben).
+  - Die Vorschaubilder zeigen immer das Design „Gemeinschaft“ und deutsche Beispieltexte; die große Vorschau zeigt das aktive Design.
+- **Noch offen in Phase 5, Entscheidung nötig:**
+  - A06.15 „Erweiterte responsive Einstellungen“ im Expertenmodus: Core 7.1 bietet sie; ob sie im Einsteigermodus ausgeblendet sind, ist nicht eigens geprüft.
+  - A27.08 Parallax (P2): nicht umgesetzt.
+- **Nicht automatisiert prüfbar:** Screenreader, echte Smartphones und Tablets, Designbewertung, Prüfung der Leichten Sprache durch Betroffene, Nutzertests.
+- **Rechtstexte:** Impressum und Datenschutz sind Vorlagen mit Platzhaltern, keine Rechtsberatung.
+
+---
+
+## 7. Offene Anforderungen
+
+<!-- Backlog -->
+
+---
+
+## 8. Nächste Schritte (nach deiner Freigabe)
+
+1. **Phase 6 planen** (Module): Veranstaltungen, Projekte, Personen/Team, Partner, Formulare, Spenden; die sieben modulabhängigen Seitenvorlagen.
+2. Nutzertest-Runde 1 kann parallel laufen; die Seitenvorlagen eignen sich für Aufgabe „Eine Seite anlegen“.
+
+**Bitte prüfen und entscheiden:**
+1. **Freigabe von 5b und damit Phase 5:** Probier Schnellstart „Unterseite“ und „Startseite“, die Beitragsübersicht und das Menü auf dem Smartphone auf deiner Testinstallation aus (ZIP-Pakete 0.6.0 schicke ich mit diesem Bericht).
+2. **ADR-033:** Einverstanden mit ganzen Seiten aus Abschnitten, Beitragsdarstellung über Klassen und statischen Vorschaubildern?
+3. **Abweichung A19.14:** Reicht der Kategorien-Filter als Links, oder soll in Phase 6 ein Filterblock (mehrere Kriterien, ohne Neuladen) dazukommen?
+4. **A06.15 und A27.08:** Vorschlag: A06.15 in Phase 7 (Feinschliff) prüfen; Parallax (P2) weglassen, solange niemand ihn braucht – beides nur mit deiner Zustimmung.
+
+---
+
+## 9. Git-Commits (Branch `claude/phase-5b-seiten`)
+
+<!-- Commits -->

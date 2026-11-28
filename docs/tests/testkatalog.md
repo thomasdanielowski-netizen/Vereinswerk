@@ -750,3 +750,23 @@ Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Läufe 461
 | `T-E2E-QUICKSTART` | fünfter Ablauf „Meine erste Bildergalerie“: Titel, Mehrfachauswahl aus der Mediathek, Darstellung, Entwurf im Editor |
 | `T-A11Y-ADMIN`, `T-VIS-ADMIN` | vier neue Bildschirme (Schrift und Layout, Bewegung und Slider, Mobile Darstellung, Barrierefreiheit) in beiden Modi und vier Breiten |
 | `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** |
+
+## Ergebnisse Phase 5b (28.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.6.0), lokal und in der CI (Lauf-IDs im Bericht 5b, Abschnitt 4). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-VIS-PAGE-TEMPLATES`, `T-VIS-STARTPAGES`, `T-VIS-ARCHIVES`, `T-A11Y-HEADINGS` | 17 Seitenvorlagen, 8 Startseiten und 7 Archivansichten (Karten, Liste, Magazin, Kategorie, Suche, 404, Beitrag) in 4 Designs × 1440/1024/768/390/320 px: kein Überlauf, keine fremden Hosts; axe ohne „serious“/„critical“ bei 1440 und 390 px; genau eine H1 und keine übersprungenen Ebenen; Pixelvergleich 390 px (tests/visual/pages.visual.js) |
+| `T-E2E-PATTERNS-INSERT`, `T-E2E-LIBRARY` | ganze Seite „Mitglied werden“ über die Bibliothek eingefügt, Verweise aufgelöst; Übersicht mit statischem Vorschaubild |
+| `T-E2E-QUICKSTART` | Unterseite mit Seitenvorlage; Landingpage mit Template „Seite ohne Titel“ |
+| `T-E2E-POSTS` | Darstellung „Liste“ in der Verwaltung veröffentlicht, Kategorie-Archiv in der Liste, Autor am Beitrag, zwei ähnliche Beiträge, benannte Beitragsnavigation; PHPUnit BlogTest (Abfragen, Schalter, hervorgehobene Beiträge, Startseite mit neuesten Beiträgen) |
+| `T-E2E-DOWNLOADS` | Format und Beschreibung aus der Mediathek, Schaltfläche mit Namen „Download: Satzung (PDF …)“ und `download`; Angaben abgeschaltet, Titel als Link; PHPUnit DownloadsTest |
+| `T-E2E-NAV-MOBILE` | 390 px, vollflächig und seitlich: Öffnen per Tastatur, Untermenü per Tastatur auf und zu (`aria-expanded`), Zielgröße ≥ 44 px, kein Überlauf, Escape schließt, Fokus zurück auf die Menü-Schaltfläche – in Chromium, Firefox und WebKit |
+| `T-E2E-FOOTER` | Öffnungszeiten aus den Vereinsdaten im Fußbereich, Copyright ausgeblendet; PHPUnit FooterNavTest (Klassen, Zusatzzeile, Logo für dunkle Hintergründe) |
+| `T-E2E-LOCKING` (Nutzertest T-USER-19 steht aus) | Redakteur im Einsteigermodus: kein Schalter für den Layoutschutz, Abschnitt im Modus „contentOnly“ |
+| `T-E2E-BEGINNER-EDITOR`, `T-E2E-MODE-SWITCH` | Bereich „Erweitert“ im Einsteigermodus ausgeblendet; Schieberegler mit Zahlenfeld (Bewegung und Slider) |
+| `T-E2E-EXPERT-CSS`, `T-SEC-CAPS` | `edit_css` im Einsteigermodus verweigert, im Expertenmodus erlaubt (PHPUnit FooterNavTest) |
+| `T-PERF-QUERIES` | ähnliche und neueste Beiträge: je eine Abfrage ohne Seitenzählung, aktueller Beitrag ausgeschlossen (PHPUnit BlogTest) |
+| Vorschaubilder (ohne eigene Test-ID) | 113 Bilder vorhanden und aktuell, 0,58 MB; CI `check-previews` |
+| `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW`, Leichte Sprache durch Betroffene | **nicht durchgeführt** |

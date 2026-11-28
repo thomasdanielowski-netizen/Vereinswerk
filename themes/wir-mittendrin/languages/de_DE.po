@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T20:24:03+00:00\n"
+"POT-Creation-Date: 2026-11-28T20:52:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -3023,7 +3023,7 @@ msgstr "Wir sind ein Verein. Viele Menschen sind Mitglied. Wir helfen uns gegens
 #: patterns/abschnitt-leichte-sprache.php:49
 #: patterns/box-text.php:35
 msgid "What we do"
-msgstr "Was wir machen"
+msgstr "Was wir tun"
 
 #: patterns/abschnitt-leichte-sprache.php:53
 msgid "We meet every week. We cook together. We celebrate festivals."

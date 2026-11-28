@@ -27,6 +27,11 @@
 	height: 100%;
 }
 
+/* Einzelne Karten im Titelbild (z. B. Spendenkonto) behalten ihre Höhe. */
+.wp-block-cover .wp-block-column > [class*="is-style-karte"]:only-child {
+	height: auto;
+}
+
 .wp-block-group[class*="is-style-karte"] > .wp-block-buttons:last-child {
 	margin-top: auto;
 	padding-top: var(--wp--preset--spacing--30);

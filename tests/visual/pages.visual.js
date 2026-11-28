@@ -251,6 +251,20 @@ test.describe( 'Seiten, Startseiten und Archive (T-VIS-PAGE-TEMPLATES)', () => {
 						expect.soft( severe, `axe ${ where }` ).toEqual( [] );
 					}
 					if ( width === 1440 ) {
+						// Bilder mit „loading=lazy“ laden, bevor die Ganzseiten-Aufnahme entsteht.
+						await page.evaluate( async () => {
+							for (
+								let y = 0;
+								y < document.body.scrollHeight;
+								y += 700
+							) {
+								window.scrollTo( 0, y );
+								await new Promise( ( r ) =>
+									setTimeout( r, 30 )
+								);
+							}
+							window.scrollTo( 0, 0 );
+						} );
 						if ( design === 'gemeinschaft' ) {
 							const h = await headings( page );
 							expect
