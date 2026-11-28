@@ -1,8 +1,8 @@
-# Testinstallation (Phase 4b-1)
+# Testinstallation (Phase 4b-2)
 
 Mit dieser Anleitung probierst du Vereinswerk auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Vereinswerk ist noch in Entwicklung (Version 0.3.0); die Verwaltung ist fertig für den Test, Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Vereinswerk ist noch in Entwicklung (Version 0.4.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek und Editor-Hilfen sind bereit für den Test. Projekte, Veranstaltungen, Formulare und weitere Module folgen in späteren Phasen.
 
 ## 1. Voraussetzungen
 
@@ -20,9 +20,9 @@ Eine Testseite bekommst du zum Beispiel so:
 
 | Datei | Inhalt |
 |---|---|
-| `vereinswerk-0.3.0.zip` | Theme „Vereinswerk“ (Designs, Verwaltung) |
-| `vereinswerk-core-0.3.0.zip` | Begleitplugin „Vereinswerk Core“ (Module; in dieser Phase nur der Schalter „Module“) |
-| `vereinswerk-beispielinhalte-0.3.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten (siehe Schritt 4) |
+| `vereinswerk-0.4.0.zip` | Theme „Vereinswerk“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
+| `vereinswerk-core-0.4.0.zip` | Begleitplugin „Vereinswerk Core“ (Module; in dieser Phase nur der Schalter „Module“) |
+| `vereinswerk-beispielinhalte-0.4.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
@@ -30,8 +30,8 @@ So kommst du an die Dateien:
 
 ## 3. Installieren
 
-1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `vereinswerk-0.3.0.zip` › Jetzt installieren › **Aktivieren**.
-2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-core-0.3.0.zip` › Jetzt installieren › **Aktivieren**.
+1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `vereinswerk-0.4.0.zip` › Jetzt installieren › **Aktivieren**. Bei einer Aktualisierung von 0.3.0 bietet WordPress „Aktuelle Version durch hochgeladene ersetzen“ an.
+2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-core-0.4.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
 3. **Sprache:** Einstellungen › Allgemein › Sprache der Website: **Deutsch** (die Verwaltung spricht dich mit „du“ an). Unter Benutzer › Profil sollte die Sprache „Website-Sprache“ oder „Deutsch“ sein.
 
 Danach findest du links im WordPress-Menü den Eintrag **„Vereinswerk“**.
@@ -40,9 +40,9 @@ Danach findest du links im WordPress-Menü den Eintrag **„Vereinswerk“**.
 
 Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-beispielinhalte-0.3.0.zip` › Jetzt installieren › **Aktivieren**.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `vereinswerk-beispielinhalte-0.4.0.zip` › Jetzt installieren › **Aktivieren**.
 2. Einmal auf „Vereinswerk“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
-3. Das Hilfs-Plugin danach deaktivieren und löschen – es wird nicht mehr gebraucht.
+3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Vereinswerk-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
 
 > **Achtung:** Das Hilfs-Plugin überschreibt Titel, Untertitel, Logo und Vereinsdaten der Seite und entfernt die WordPress-Beispielseiten („Hallo Welt“, „Beispiel-Seite“). Deshalb nur auf einer Testseite verwenden.
 
@@ -58,8 +58,13 @@ Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beis
 | Vereinsdaten eintragen | Webseite verwalten › Vereinsdaten |
 | Zwischen Einsteiger und Experte wechseln | Schalter oben rechts |
 | Eine Einstellung suchen, z. B. „Logo größer“ | Suchfeld oben |
+| Die Webseite mit dem Assistenten einrichten (am besten im Zustand „Leer“) | Übersicht › „Einrichtung starten“ |
+| Eine Seite oder einen Beitrag über den Schnellstart anlegen | Übersicht › „Schnellstart“ |
+| Einen Abschnitt aus der Vorlagenbibliothek einfügen, verschieben, ausblenden | Übersicht › „Startseite bearbeiten“ › Seitenaufbau rechts |
+| Hinweise vor dem Veröffentlichen ansehen (z. B. Bild ohne Beschreibung) | im Editor › „Veröffentlichen“ |
+| Eine frühere Version einer Seite zurückholen | Seitenaufbau › „Eine frühere Version wiederherstellen“ |
 
-Wenn du eine Person ohne Vorkenntnisse zuschauen lässt: Der Leitfaden für den Nutzertest folgt mit Phase 4b-2 (`docs/ux/testleitfaden.md` wird dann auf das Produkt angepasst).
+Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden der Nutzertest-Runde 1](../ux/testleitfaden.md) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
 
 ## 6. Wieder entfernen
 

@@ -1,12 +1,12 @@
 # Testkatalog Vereinswerk
 
-Stand: 28.11.2026 · Projektphase: 4a (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“ und „Ergebnisse Phase 4a“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
+Stand: 28.11.2026 · Projektphase: 4b-2 (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“, „Ergebnisse Phase 4a“ und „Ergebnisse Phase 4b“) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
 Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](../projekt/anforderungsmatrix.md) · [Entwicklungsplan](../entwicklungsplan.md) · Protokolle: `docs/tests/manuell.md`, `docs/tests/nutzertests/`, `docs/tests/performance.md` (entstehen ab Phase 2)
 
 ## 1. Zweck
 
-Der Testkatalog beschreibt **alle Test-IDs**, die im Backlog und in der Anforderungsmatrix als Abnahmetests verwendet werden: Kurzbeschreibung, Art (automatisiert / manuell / Nutzertest), Werkzeug, Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird, aktueller Status und die zugeordneten Anforderungen. Die 21 Nutzerszenarien sind in Abschnitt 5 vollständig ausformuliert.
+Der Testkatalog beschreibt **alle Test-IDs**, die im Backlog und in der Anforderungsmatrix als Abnahmetests verwendet werden: Kurzbeschreibung, Art (automatisiert / manuell / Nutzertest), Werkzeug, Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird, aktueller Status und die zugeordneten Anforderungen. Die 22 Nutzerszenarien sind in Abschnitt 5 vollständig ausformuliert.
 
 Seit Phase 2 werden Tests durchgeführt. Dieser Katalog definiert die Tests (Spalte „Status“ = Definitionsstand); der Teststatus je Anforderung steht im Backlog, die Nachweise (CI-Lauf) im jeweiligen Phasenbericht und im Abschnitt „Ergebnisse Phase 3“.
 
@@ -147,9 +147,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-MODE-SWITCH | Umschalten Einsteiger/Experte blendet Optionen ein/aus, ohne Werte zu löschen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.51, A06.01, A06.12–A06.18, A06.20–A06.22, A44.25 |
 | T-E2E-BEGINNER-EDITOR | Einsteigermodus im Editor: kuratierter Inserter, nur Paletten/Presets, max. 5–7 Optionen, Werte bleiben gerendert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A06.03–A06.10, A10.55, Q5.03 |
 | T-E2E-EXPERT-CSS | Individuelles CSS nur für edit_css; Speicherung über Global Styles | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A06.19 |
-| T-E2E-WIZARD | Einrichtungsassistent: 13 Schritte, Fortschritt, Überspringen, Fortsetzen, Ergebnis gespeichert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.36, A04.88, A07.01–A07.15, A07.17–A07.18, A37.20, A41.18, A43.04, A44.24, E05.08 |
+| T-E2E-WIZARD | Einrichtungsassistent: 9 Bildschirme mit allen 13 Punkten aus A07.03–15 (Freigabe 8), Fortschritt, Überspringen, Fortsetzen, Ergebnis gespeichert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.36, A04.88, A07.01–A07.15, A07.17–A07.18, A37.20, A41.18, A43.04, A44.24, E05.08 |
 | T-E2E-WIZARD-NO-OVERWRITE | Assistent mit vorhandenen Seiten/Menüs/Startseite: Rückfrage, nichts überschrieben, Seiten als Entwurf | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A07.10–A07.11, A07.19, E01.16 |
-| T-E2E-QUICKSTART | Alle 10 Schnellstart-Assistenten führen in 2–4 Schritten zu einem Entwurf im Editor | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A07.20–A07.30, A44.23 |
+| T-E2E-QUICKSTART | Schnellstart-Abläufe führen in 2–4 Schritten zu einem Entwurf im Editor; Phase 4b: Startseite, Unterseite, Beitrag, Navigation; Galerie folgt in Phase 5, Projekt, Veranstaltung, Vorstand, Spende und Kontakt in Phase 6 | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 5, 6 | geplant | A07.20–A07.30, A44.23 |
 | T-E2E-COCKPIT | Cockpit: Kacheln, Zähler, Listen, „Fehlt noch“, Systemhinweise, Schnellaktionen, abschaltbar, Hinweise ausblendbar | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A08.01–A08.23, A44.22, E02.27 |
 | T-E2E-LIBRARY | Vorlagenbibliothek: Kategorien, Suche, Favoriten, Zuletzt verwendet, Meine Vorlagen, Detailvorschau, Einfügen, fehlendes Modul | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A03.39, A06.07, A06.09, A09.01–A09.02, E03.01–E03.14 |
 | T-E2E-PAGE-STRUCTURE | Seitenaufbau: Liste, Vorschau, Zusammenfassung, Bearbeiten, Verschieben (Maus/Tastatur), Duplizieren, Ausblenden, Löschen, Als Vorlage, Hinzufügen; Undo/Revision | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A10.01–A10.02, A10.42–A10.45, E01.01–E01.14 |
@@ -320,7 +320,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-MAN-RELEASE | Release-Checkliste: SemVer, Changelog, Release-Notes, signiertes Manifest, Installationstest | manuell | Release-Checkliste (docs/entwickler/release.md) | 9 | geplant | A44.56–A44.57, A45.04–A45.06 |
 | T-MAN-PHASE-REPORT | Phasenbericht vollständig (9 Abschnitte) mit ehrlicher Teststatus-Kennzeichnung; Freigabe durch Auftraggeber | manuell | Vorlage docs/berichte/vorlage-phasenbericht.md | 2 | geplant | A43.44, A44.12, A44.45, A44.51, A44.59, A46.01, A46.36–A46.37, E01.15, E11.11–E11.13 |
 
-### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 21 Tests
+### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 22 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|

@@ -150,3 +150,51 @@ test.describe( 'Editor-Hilfen', () => {
 		);
 	} );
 } );
+
+test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
+	test.afterEach( async ( { requestUtils } ) => {
+		await requestUtils.deleteAllPages();
+	} );
+
+	test( 'Abschnitte sind nur inhaltlich bearbeitbar, ohne Datenänderung; abschaltbar', async ( {
+		admin,
+		page,
+		requestUtils,
+	} ) => {
+		await requestUtils.rest( {
+			path: '/wp/v2/users/me',
+			method: 'POST',
+			data: { meta: { vereinswerk_mode: 'beginner' } },
+		} );
+		const created = await createPage(
+			requestUtils,
+			'Schutz',
+			'<!-- wp:group {"layout":{"type":"constrained"}} --><div class="wp-block-group"><!-- wp:paragraph --><p>Text</p><!-- /wp:paragraph --></div><!-- /wp:group -->'
+		);
+		await admin.visitAdminPage(
+			'post.php',
+			`post=${ created.id }&action=edit&vw_panel=seitenaufbau`
+		);
+		const mode = () =>
+			page.evaluate( () => {
+				const store = window.wp.data.select( 'core/block-editor' );
+				return store.getBlockEditingMode( store.getBlockOrder()[ 0 ] );
+			} );
+		await expect.poll( mode ).toBe( 'contentOnly' );
+		const protect = page.getByLabel( 'Protect the layout of sections' );
+		await expect( protect ).toBeChecked();
+		await protect.uncheck();
+		await expect.poll( mode ).toBe( 'default' );
+		await protect.check();
+		await expect.poll( mode ).toBe( 'contentOnly' );
+		// Schutz an/aus ändert den Inhalt nicht: der Beitrag gilt weiter als unverändert.
+		const dirty = await page.evaluate( () =>
+			window.wp.data.select( 'core/editor' ).isEditedPostDirty()
+		);
+		expect( dirty ).toBe( false );
+		const content = await page.evaluate( () =>
+			window.wp.data.select( 'core/editor' ).getEditedPostContent()
+		);
+		expect( content ).not.toContain( 'templateLock' );
+	} );
+} );

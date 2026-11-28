@@ -80,6 +80,17 @@
 - Die Miniatur-Vorschauen sind im Prototyp zu klein und teils leer (Skalierung von `BlockPreview`). Gestaltung und Performance (Lazy Rendering) folgen in Phase 4b.
 - Bezeichnungen der Abschnitte aus der Vorlagenbibliothek (Phase 5).
 
+## Fortschreibung Phase 4b-2 (28.11.2026)
+
+- **„Abschnitt hinzufügen“** öffnet die eigene Vorlagenbibliothek (ADR-029) statt des Core-Inserters; eingefügt wird unter dem gewählten Abschnitt.
+- **Neue Aktionen je Abschnitt:**
+  - „Als Vorlage speichern“: unsynchronisierter `wp_block`, erscheint unter „Meine Vorlagen“
+  - Einstieg „Eine frühere Version wiederherstellen“ (Revisionen)
+- **Layoutschutz im Einsteigermodus** über den Bearbeitungsmodus des Editors (`contentOnly`), ohne Datenänderung, abschaltbar (A06.10).
+- **Öffnen:** Im Einsteigermodus öffnet sich der Seitenaufbau bei Seiten jetzt zuverlässig – erst, wenn der Editor den Beitragstyp kennt (vorher zu früh geprüft).
+- **Abschnittsnamen** kommen aus `metadata.name` der Vorlagen.
+- **Offen:** Die Miniaturen der Abschnitte bleiben klein; die Bibliothek rendert ihre Vorschauen erst, wenn sie sichtbar werden.
+
 ## Verweise
 
 - Plan Abschnitte 9, 9.1, 9.2, 20, 22 (Phase 2, 4b)

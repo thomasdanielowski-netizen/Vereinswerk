@@ -36,6 +36,10 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 			'/verwalten/werkzeuge': 'Tools',
 			'/hilfe': 'How can we help?',
 			'/inhalte': 'What would you like to edit?',
+			// Phase 4b-2
+			'/gestalten/startseite': 'Home page',
+			'/gestalten/seitenlayouts': 'Page layouts',
+			'/schnellstart': 'What would you like to do?',
 		};
 		for ( const [ route, heading ] of Object.entries( routes ) ) {
 			await page.goto(
@@ -44,6 +48,20 @@ test.describe( 'Verwaltung: Hülle und Navigation', () => {
 			await expect(
 				page.getByRole( 'heading', { level: 1, name: heading } )
 			).toBeVisible();
+		}
+		// Assistent (setzt am gespeicherten Schritt fort).
+		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/assistent' );
+		await expect(
+			page.getByRole( 'navigation', { name: 'Setup steps' } )
+		).toBeVisible();
+		// Unterpunkte der Gestaltung (Phase 4b-2).
+		await page.goto( '/wp-admin/admin.php?page=vereinswerk#/gestalten' );
+		for ( const label of [ 'Home page', 'Page layouts' ] ) {
+			await expect(
+				page
+					.getByRole( 'navigation', { name: 'Vereinswerk' } )
+					.getByRole( 'link', { name: label, exact: true } )
+			).toHaveCount( 1 );
 		}
 		// WordPress-Menü bleibt erreichbar (eingeklappt), Admin-Leiste sichtbar.
 		await expect( page.locator( '#adminmenu' ) ).toBeVisible();

@@ -63,6 +63,12 @@
 - Anzeige „betrifft N Elemente auf M Seiten“ auf den globalen Einstellungsseiten: Phase 4b.
 - Eigenschaften eigener Vereinswerk-Komponenten (Slider, Karten): Phase 5/6.
 
+## Fortschreibung Phase 4b-2 (28.11.2026)
+
+- Das Panel „Gestaltung dieses Elements“ zeigt bei Elementen mit einem gemeinsamen Stil „Elemente mit diesem Stil: N (auf M Seiten)“ aus dem Verwendungsindex und verlinkt zu „Webseite gestalten › Boxen“ (E04.15).
+- Der Sprung aus „Boxen“ zu einer Seite mit eigener Gestaltung wählt das betroffene Element aus (`vw_panel=gestaltung&vw_style=…`); vorher öffnete er nur die Seite.
+- Die überschreibbaren Eigenschaften (9, `OVERRIDE_PATHS`) bleiben unverändert; Slider- und weitere Kartenwerte folgen in Phase 5/6.
+
 ## Verweise
 
 - Plan Abschnitte 9.3, 12 (Ergänzung 6), 22, 24

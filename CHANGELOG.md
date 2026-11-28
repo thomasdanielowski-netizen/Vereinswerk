@@ -6,6 +6,28 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] – 28.11.2026 (Entwicklungsstand Phase 4b-2, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Added
+- Einrichtungsassistent mit neun Bildschirmen (alle 13 Punkte aus A07): überspringbar, später fortsetzbar, erneut startbar; nichts wird überschrieben, neue Seiten als Entwurf, vorher automatische Sicherung; Inhalte in der Sprache der Webseite (ADR-028)
+- Schnellstart: Startseite, Unterseite, Beitrag, Navigation in 2–4 Schritten bis zum Entwurf im Editor; einmalige Einführung im Editor
+- Vorlagenbibliothek im Editor: 15 Abschnitte und 3 Startseiten in allen vier Designs, Kategorien, Suche, Favoriten, zuletzt verwendet, eigene Vorlagen, große Vorschau für Computer/Tablet/Smartphone, Hinweis bei fehlendem Modul (ADR-029)
+- Seitenaufbau: Einfügen unter dem gewählten Abschnitt, „Als Vorlage speichern“, „Eine frühere Version wiederherstellen“, Layoutschutz im Einsteigermodus (ohne Datenänderung)
+- Hinweise vor dem Veröffentlichen (Bildbeschreibungen, Platzhalterbilder, Überschriften, Links ohne Ziel, PDF, Kontrast, lange Absätze) und Bildhinweise am Bild-Block – blockieren nie
+- Vererbung: „Elemente mit diesem Stil: N (auf M Seiten)“ im Editor; der Link aus „Boxen“ wählt das Element aus
+- Webseite gestalten › Startseite und › Seitenlayouts; Hinweis im Website-Editor bei offenem Vereinswerk-Entwurf (Q1.05)
+- Nutzertest-Runde 1 vorbereitet: Leitfaden, Protokollbogen, Referenzpfade für 14 Szenarien (E2E-geprüft), Startzustands-Werkzeug im Hilfs-Plugin
+- REST: `/setup`, `/setup/restart`, `/setup/finish`, `/quickstart/*`, `/library`; Filter `vereinswerk_pattern_library`; Aktion `vereinswerk_setup_finished`
+
+### Fixed
+- Seitenaufbau öffnete sich im Einsteigermodus nicht zuverlässig
+- Der Link aus „Boxen“ zu einer Seite mit eigener Gestaltung wählte das Element nicht aus
+- Seitenlayouts: sichtbarer Text ist Teil des zugänglichen Namens
+
+### Changed
+- Experteneinstellungen (Typografie, Layoutwerte, weitere Kopfbereich-Optionen, Reihenfolge im Fußbereich, Expertenmodus im Editor) nach Phase 5 verschoben (Freigabe 8)
+- Im Einsteigermodus erscheint im Editor keine allgemeine WordPress-Begrüßung mehr
+
 ## [0.3.0] – 28.11.2026 (Entwicklungsstand Phase 4b-1, freigegeben am 28.11.2026; nicht für den Produktivbetrieb)
 
 ### Added

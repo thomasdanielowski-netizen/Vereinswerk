@@ -1,4 +1,4 @@
-# Schnittstellen (Stand Phase 4b-1)
+# Schnittstellen (Stand Phase 4b-2)
 
 ## REST (`/wp-json/vereinswerk/v1/…`)
 
@@ -27,12 +27,25 @@ Alle Antworten mit vertraulichen Daten senden `Cache-Control: private, no-store`
 | `/cockpit` | GET | Aufgabe `overview` (`edit_posts`) | Übersicht: Zähler, letzte Inhalte, Entwürfe, Einrichtung, „Fehlt noch“ (Systemhinweise nur für die Verwaltung) |
 | `/cockpit/preferences` | POST | dto. | ausgeblendete Hinweise und Bereiche (Benutzer-Meta `vereinswerk_cockpit`) |
 | `/drafts` | GET | dto. | unveröffentlichte Entwürfe, die der Benutzer veröffentlichen darf |
-| `/usage` | GET | Aufgabe `design` | Verwendung der Kartenstile und Seiten mit eigenen Abweichungen (nur lesend) |
+| `/usage` | GET | Aufgabe `design` | Verwendung der Kartenstile und Seiten mit eigenen Abweichungen (nur lesend); `editUrl` mit `vw_panel=gestaltung&vw_style=…` |
+| `/setup` | GET / POST | Aufgabe `manage` | Einrichtungsassistent: Zustand, Schritte, Stand der Webseite (Vorbelegung, vorhandene Seiten, Menü, Startseite); POST speichert nur den Zustand (Phase 4b-2, ADR-028) |
+| `/setup/restart` | POST | dto. | Assistent erneut starten (Fortschritt zurück, Webseite unverändert) |
+| `/setup/finish` | POST | `manage` + `edit_theme_options` + `publish_pages` | Abschließen: Sicherung, dann Übernahme; Ergebnis je Schritt (`report`) |
+| `/quickstart/startseite` | POST | `manage` + `publish_pages` | neue Startseite als Entwurf (`layout`); wird beim Veröffentlichen zur Startseite |
+| `/quickstart/seite` | POST | `content` + `edit_pages` | Unterseite als Entwurf (`title`, `layout`, `addToMenu`) |
+| `/quickstart/beitrag` | POST | `content` + `edit_posts` | Beitrag als Entwurf (`title`, `image`, `category`) |
+| `/quickstart/navigation` | POST | Aufgabe `design` | Seiten in der gewählten Reihenfolge ans Menü anhängen (`ids`) |
+| `/quickstart/pages` | GET | dto. | Seiten mit Kennzeichen „schon im Menü“ |
+| `/library` | GET | `edit_posts` | Vorlagenbibliothek: Kategorien und Einträge (ohne Inhalt) |
 
 Zusätzlich:
 - Benutzer-Meta `vereinswerk_mode` über `/wp/v2/users/me`.
 - Heartbeat-Schlüssel `vereinswerk_editing` (Bildschirm) → Antwort: andere Personen auf demselben Bildschirm (weiche Sperre, ADR-027).
 - Mediathek-Filter `upload.php?mode=list&vw_missing_alt=1` (Bilder ohne Alternativtext).
+- Benutzer-Meta `vereinswerk_library` (`favorites`, `recent`) über `/wp/v2/users/me` (Vorlagenbibliothek).
+- Editor-Parameter: `vw_panel=seitenaufbau` (Seitenaufbau öffnen), `vw_panel=gestaltung&vw_style=<stil>` (Element mit eigener Gestaltung auswählen), `vw_tour=1` (Einführung nach einem Schnellstart).
+- Editor-Einstellungen (Preferences, Bereich `vereinswerk`): `protectLayout`, `tourDone`, `tourShow`.
+- Option `vereinswerk_setup` (Zustand des Assistenten); Post-Meta `_vereinswerk_setup_page` (vom Assistenten oder Schnellstart angelegt), `_vereinswerk_front_candidate` (wird beim Veröffentlichen zur Startseite).
 
 ## Actions
 
@@ -42,6 +55,7 @@ Zusätzlich:
 | `vereinswerk_settings_published` | `string $section, array $changes` | Entwurf veröffentlicht |
 | `vereinswerk_design_switched` | `string $design, string $previous` | Design gewechselt |
 | `vereinswerk_admin_shell_registered` | – | Verwaltungsbereich des Themes registriert |
+| `vereinswerk_setup_finished` | `array $report` | Einrichtungsassistent abgeschlossen (Ergebnis je Schritt) |
 
 ## Filter
 
@@ -56,6 +70,7 @@ Zusätzlich:
 | `vereinswerk_cockpit_checks` | weitere Prüfungen der Übersicht (`id`, `group`, `status`, `title`, `description`, `action`) |
 | `vereinswerk_smtp_signs` | Klassen/Konstanten, an denen ein Maildienst erkannt wird (Systemhinweis) |
 | `vereinswerk_beginner_blocks` | erlaubte Blöcke im Einsteigermodus |
+| `vereinswerk_pattern_library` | Einträge der Vorlagenbibliothek ergänzen oder ändern (`name`, `title`, `description`, `categories`, `keywords`, `use`, `module`, `available`, `reason`, `postTypes`); Kategorien `vereinswerk-*` |
 | `vereinswerk_update_trusted_keys` | öffentliche Update-Schlüssel (Tests, Schlüsselrotation) |
 | `vereinswerk_disable_emoji_loader` | Emoji-Lader wieder zulassen (Standard: aus) |
 
@@ -120,3 +135,11 @@ Zusätzlich zu Phase 3:
 - Optionen mit `sample` (`foreground`, `background`) für die Kontrastanzeige
 
 Texte sind englische Quelltexte; nach Änderungen `node tools/gen-manifest-strings.mjs` ausführen (CI prüft mit `--check`).
+
+## Vorlagen (Phase 4b-2, ADR-029)
+
+- Theme-Muster in `themes/vereinswerk/patterns/`, Kategorien `vereinswerk-banner`, `-text-bild`, `-karten`, `-zahlen`, `-hinweise`, `-aufrufe`, `-startseiten`.
+- Jeder Abschnitt setzt `metadata.name` (übersetzbar).
+- Einsatzbeispiel und benötigtes Modul stehen in `inc/Editor/pattern-meta.php`.
+- Startseiten-Aufbauten verweisen mit `core/pattern` auf Abschnitte; `PatternLibrary::content()` löst die Verweise für serverseitig angelegte Seiten auf.
+- Bilder sind eigene Platzhalter in `assets/images/vorlagen/` (CC0, mit Hinweis „Platzhalter“). Die Prüfung vor dem Veröffentlichen erkennt nicht ersetzte Platzhalter.
