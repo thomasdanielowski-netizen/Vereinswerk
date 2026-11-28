@@ -385,3 +385,15 @@ Auswahl des Auftraggebers auf die Planungsfragen zu Phase 4b; Plan 4b-1 freigege
 | Schnitt | Phase 4b wird in zwei Teilphasen mit eigenem Bericht und eigener Freigabe umgesetzt: **4b-1** Verwaltung in wp-admin (App-Hülle, Übersicht, Designs, Farben und Schriften, Kopf-/Fußbereich, Navigation, Boxen, Verwalten, Modi, Hilfe, Übersetzung); **4b-2** Einrichtungsassistent, Schnellstart, Seitenaufbau, Vorlagenbibliothek, Vererbungsanzeige im Editor, Editor-Hilfen, Vorbereitung Nutzertest-Runde 1 |
 | Nutzertest-Runde 1 | Claude bereitet Leitfaden, Startzustand, Soll-Schrittzahlen (OE-08) und Protokolle vor. Die Runde bleibt „nicht durchgeführt“, bis ausgefüllte Protokolle vorliegen; Phase 5 kann parallel beginnen |
 | Prüfumgebung | eigene Testinstallation des Auftraggebers (nicht die Live-Seite); geliefert werden ZIP-Pakete, Installationsanleitung und Beispielinhalte |
+
+## Freigabe 8 – Teilphase 4b-1 und Plan 4b-2 (28.11.2026)
+
+Wortlaut: „4b-1 freigegeben, ADR-027 einverstanden, plane 4b-2“ (Phasenbericht 4b-1); dazu die Auswahl auf die Planungsfragen zu 4b-2. Plan 4b-2 freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 4b-1 | freigegeben; die in 4b-1 umgesetzten Backlog-Einträge sind damit abgenommen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; die Nutzertest-Runde 1 steht weiter aus |
+| ADR-027 | entschieden (React-Kontext statt zentralem Store, weiche statt harter Sperre) |
+| Offene Experteneinstellungen aus dem Bericht 4b-1 | **nach Phase 5 verschoben** (mit dem Seitenbaukasten, wo jede Gestaltung in allen vier Designs visuell abgenommen wird): A17.20–24, A17.27–30, A17.34, A17.35, A17.37 (Typografie, Layoutwerte, Button-/Bildstil, reduzierte Animation), A15.12, A15.13, A15.15–19, A15.22 (weitere Kopfbereich-Optionen), A16.23 (Reihenfolge Fußbereich), A06.13–21 (Expertenmodus im Editor), A05.21, A05.22, E02.17 (Bereiche „Mobile Darstellung“ und „Barrierefreiheit“). Keine Abschwächung, nur andere Phase |
+| Einrichtungsassistent | **9 Bildschirme** wie im freigegebenen Entwurf 4a; alle 13 Punkte aus A07.03–15 werden darin abgedeckt (Name und Beschreibung, Farben und Schrift jeweils gemeinsam; Beispielinhalte als Option im Schritt „Seiten“; Vorschau in der Zusammenfassung). T-E2E-WIZARD prüft die 13 Punkte |
+| Phase 4b-2 | beginnt nach Plan: Einrichtungsassistent, Schnellstart (Startseite, Unterseite, Beitrag, Navigation), Vorlagenbibliothek und Seitenaufbau, Vererbung im Editor, Editor-Hilfen, Vorbereitung der Nutzertest-Runde 1 |

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Phase 4b-1, 28.11.2026); Bestätigung mit der Freigabe von 4b-1 |
+| Status | **entschieden** (Freigabe 8, 28.11.2026; vorgeschlagen in Phase 4b-1) |
 | Datum | 28.11.2026 |
 | Entscheider | Projektteam |
 | Betrifft | `themes/vereinswerk/src/admin/`, `themes/vereinswerk/inc/Admin/`, `inc/Design/DesignRestController.php`, `packages/kernel-php/src/Settings/` |

@@ -32,7 +32,7 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-024 | Test- und Entwicklungsumgebung (lokal SQLite, CI-Matrix, wp-env/MariaDB als Vorschau) | entschieden (Phase 2) | [ADR-024-test-und-entwicklungsumgebung.md](ADR-024-test-und-entwicklungsumgebung.md) |
 | ADR-025 | Design-System: Tokens, Section Styles, Kopf-/Fußbereich-Varianten, Kontrast als Build-Regel | entschieden, bestätigt 28.11.2026 | [ADR-025-design-system.md](ADR-025-design-system.md) |
 | ADR-026 | Admin-Designsystem und Bedienbausteine (`packages/admin-ui`, eigene Meldungen statt Snackbar) | entschieden (Freigabe 6) | [ADR-026-admin-designsystem-bausteine.md](ADR-026-admin-designsystem-bausteine.md) |
-| ADR-027 | Architektur der Verwaltungs-App (Routen, Rechte-Matrix, Entwürfe, Konflikte, weiche Sperre, Hinweisbereich, Sicherungen) | vorgeschlagen (Phase 4b-1) | [ADR-027-verwaltungs-app-architektur.md](ADR-027-verwaltungs-app-architektur.md) |
+| ADR-027 | Architektur der Verwaltungs-App (Routen, Rechte-Matrix, Entwürfe, Konflikte, weiche Sperre, Hinweisbereich, Sicherungen) | entschieden (Freigabe 8) | [ADR-027-verwaltungs-app-architektur.md](ADR-027-verwaltungs-app-architektur.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

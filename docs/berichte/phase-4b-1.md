@@ -8,7 +8,7 @@
 | Stand | Version **0.3.0**; CI grün (Lauf 46142502926) |
 | Verfasst von | Claude (Projektteam) |
 | Referenz | freigegebene UX-Entwürfe aus Phase 4a (Freigabe 6), `docs/berichte/phase-4a/` |
-| Freigabe von 4b-1 | **ausstehend** |
+| Freigabe von 4b-1 | **erteilt** am 28.11.2026 (Freigabe 8: „4b-1 freigegeben, ADR-027 einverstanden, plane 4b-2“) |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und in der CI).
 > - **Emuliert:** Bildschirmbreiten, Browser-Engines Chromium, Firefox und WebKit in Playwright, Tastaturbedienung per Skript.

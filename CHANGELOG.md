@@ -6,7 +6,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
-## [0.3.0] – 28.11.2026 (Entwicklungsstand Phase 4b-1, nicht für den Produktivbetrieb)
+## [0.3.0] – 28.11.2026 (Entwicklungsstand Phase 4b-1, freigegeben am 28.11.2026; nicht für den Produktivbetrieb)
 
 ### Added
 - Verwaltung „Vereinswerk“ in wp-admin nach den freigegebenen Entwürfen (ADR-027): App-Hülle mit Kopfzeile (Logo, Design-Status, Suche mit Synonymen, Einsteiger/Experte, Vorschau, „Alles veröffentlichen“ mit Zusammenfassung), Navigation nach Rechten, Hinweisbereich für WordPress und andere Plugins, Warnung bei ungespeicherten Änderungen
