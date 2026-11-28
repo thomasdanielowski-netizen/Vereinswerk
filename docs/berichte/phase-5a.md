@@ -7,7 +7,7 @@
 | Branch | `claude/phase-5a-bausteine` (von `claude/umbenennung-wir-mittendrin`) |
 | Stand | Version **0.5.0**; CI grün (Lauf 46172839231, Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
-| Freigabe von 5a | **ausstehend** |
+| Freigabe von 5a | **erteilt** am 28.11.2026 (Freigabe 11: „5a freigegeben, plane Phase 5b“) |
 
 > **Teststatus:** „Bestanden“ steht nur dort, wo ein Test tatsächlich gelaufen ist (lokal und in der CI).
 > - **Emuliert:** Bildschirmbreiten, Geräte und 400 % Zoom (als 320 px) in Playwright (Chromium, Firefox, WebKit), Tastatur per Skript.

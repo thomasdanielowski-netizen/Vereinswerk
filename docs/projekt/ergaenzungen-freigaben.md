@@ -421,3 +421,17 @@ Wortlaut: „plane Phase 5“; dazu die Auswahl auf die Planungsfragen. Plan Pha
 | Darstellungen von Modulinhalten | **mit den Modulen in Phase 6.** Phase 5 liefert die allgemeinen Bausteine (Karte, Raster, Karussell), Phase 6 bindet sie an echte Daten. Auf Phase 6 umgestellt (46 Einträge, jeweils mit Begründung): A18.23–30, A20.19–26, A21.16–20, A22.09–13, A12.08, A12.10–12, A24.10, A10.17, A10.19–23, A10.28, A10.36, A09.07–10, A09.13, A09.14, A09.18. Keine Abschwächung, nur andere Phase. Projekt-, Veranstaltungs-, Personen- und Partnerbox (A13) entstehen in 5a mit manuellem Inhalt |
 | `Update URI` | **jetzt setzen** nach ADR-004 (eigener Vertrieb über GitHub Releases). Die Paketprüfung lässt genau die eine Meldung zu diesem Header bei Theme Check und Plugin Check zu; alle anderen Pflichtfehler und echter Updater-Code bleiben gesperrt. Abnahmekriterien von A03.01 und A03.28 entsprechend ergänzt. ADR-030 Nr. 4 korrigiert: Der Vertriebsweg war mit ADR-004 bereits entschieden |
 | Phase 5a | beginnt nach Plan auf Branch `claude/phase-5a-bausteine`; Version am Ende 0.5.0 |
+
+## Freigabe 11 – Teilphase 5a und Plan 5b (28.11.2026)
+
+Wortlaut: „5a freigegeben, plane Phase 5b“; dazu die Auswahl auf die Planungsfragen. Plan 5b freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 5a | freigegeben; die in 5a umgesetzten Backlog-Einträge (254) sind damit abgenommen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; Screenreader-Tests, echte Geräte und Designbewertung stehen weiter aus |
+| ADR-031, ADR-032 | **entschieden** (vier eigene Blöcke, statisch gespeichert; Bildfokus und Animation als Erweiterung der Core-Blöcke) |
+| Abweichung Experteneinstellungen | bestätigt: über die Wir-mittendrin-Einstellungen (Entwurf, Vorschau, pro Design) statt über die Global Styles des Website-Editors |
+| Vorschaubilder der Vorlagen | **ein statisches Bild je Vorlage** (WebP, im Design Gemeinschaft, Budget ≤ 2 MB im Theme); die große Vorschau bleibt live im aktiven Design |
+| Restpunkte | **alle in Teilphase 5b**: mobile Navigation A15.23–32, zweites Logo A15.10, Fußbereich-Elemente A16.09–22, Schieberegler mit Zahlenfeld A05.38, Vererbung E04.10/12 (bisher Phase „3, 4b“ bzw. „4b“, jetzt „5“) sowie die offenen Punkte aus 5a |
+| Downloads | eigener Block `wir-mittendrin/downloads` im Begleitplugin; gespeichert als einfache Linkliste, Angaben aus der Mediathek ergänzt der Server (ADR-031) |
+| Phase 5b | beginnt nach Plan auf Branch `claude/phase-5b-seiten`; Version am Ende 0.6.0 |

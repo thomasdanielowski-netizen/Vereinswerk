@@ -310,14 +310,14 @@ Zuordnung jeder Einzelkomponente (Namen gemäß Plan §4–§12, z. B. Design-Ma
 | 2 | 158 | 153 | 153 / 0 / 0 |
 | 3 | 318 | 237 | 237 / 0 / 0 |
 | 4a | 74 | 2 | 2 / 0 / 0 |
-| 4b | 403 | 272 | 272 / 0 / 0 |
-| 5 | 462 | 318 | 312 / 6 / 0 |
+| 4b | 375 | 269 | 269 / 0 / 0 |
+| 5 | 490 | 321 | 315 / 6 / 0 |
 | 6 | 415 | 240 | 237 / 2 / 1 |
 | 7 | 135 | 44 | 44 / 0 / 0 |
 | 8 | 211 | 69 | 69 / 0 / 0 |
 | 9 | 121 | 68 | 67 / 0 / 1 |
 
-Stand: Freigabe 10 (28.11.2026), aus dem Backlog neu berechnet (Phasenangaben „a–b“ zählen jede Phase dazwischen). Die vorige Fassung dieser Tabelle war nach den Phasenverschiebungen aus Freigabe 8 nicht nachgezogen worden.
+Stand: Freigabe 11 (28.11.2026), aus dem Backlog neu berechnet (Einträge A und E; Phasenangaben „a–b“ zählen jede Phase dazwischen); 28 Restpunkte aus 4b nach Phase 5 verschoben.
 
 ## 8. P2-Umfang (Verschiebung nach 1.1 nur mit Abstimmung)
 
