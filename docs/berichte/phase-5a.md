@@ -28,7 +28,7 @@
 - **Bildfokus für Smartphones** und eigenes Smartphone-Bild an Titelbild, Bild und Medien-Text; **dezente Animationen** je Element, global abschaltbar, auf Smartphones aus, bei reduzierter Bewegung immer aus (ADR-032).
 - **Experteneinstellungen** (aus Freigabe 8): Schrift und Layout, Bewegung und Slider, Mobile Darstellung, Barrierefreiheit; Kopfbereich mit Vereinsname, Untertitel, Infoleiste, Suche, Brotkrumen; Reihenfolge der Spalten im Fußbereich.
 - **Medien:** Urheberangabe in der Mediathek (erscheint in der Bildunterschrift), Bildkategorien, Schnellstart **„Meine erste Bildergalerie“**.
-- **Zehn Fehler** durch die neuen Tests und Prüfungen gefunden und behoben, darunter drei aus früheren Phasen (Abschnitt 5).
+- **Elf Fehler** durch die neuen Tests und Prüfungen gefunden und behoben, darunter drei aus früheren Phasen (Abschnitt 5).
 
 ---
 
@@ -138,8 +138,9 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 | axe/Überlauf Vorlagen lokal | 71 Abschnitte × 4 Designs × 2 Breiten **ohne Befund** (nach den Korrekturen aus Abschnitt 5) |
 | CI 1 | Lauf **46165547217** (Commit `8f9e2fa`, `[visual-baseline]`): 15 von 16 Jobs grün, E2E in allen drei Engines grün. Rot: visuelle Prüfung, weil axe im Beitragskarussell einen Fehler fand (Abschnitt 5); die übrigen drei Designs liefen deshalb nicht mehr. |
 | CI 2 | Lauf **46167236014** (Commit `63143f5`, `[visual-baseline]`): **alle 16 Jobs grün**. Baseline nicht übernommen, weil danach noch Silbentrennung und Übersetzungen dazukamen. |
-| CI 3 (Baseline) | Lauf **{B}** (Commit `5e217df`, `[visual-baseline]`): {B_RESULT} |
-| CI 4 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
+| CI 3 | Lauf **46169187281** (Commit `5e217df`, `[visual-baseline]`): **alle 16 Jobs grün**. Bei der Durchsicht der neuen Referenzbilder fiel auf, dass „Links immer unterstreichen“ auch den Namen im Kopfbereich und das Menü im Fußbereich unterstrich (Abschnitt 5); Baseline deshalb nicht übernommen. |
+| CI 4 (Baseline) | Lauf **{B}** (Commit `{BC}`, `[visual-baseline]`): {B_RESULT} |
+| CI 5 (Prüflauf) | Lauf **{C}**: {C_RESULT} |
 
 ---
 
@@ -156,6 +157,7 @@ Alle Vorlagen in allen vier Designs (Ganzseiten, 1440 und 390 px) liegen als CI-
 | **Aus 4b-1:** Texte des Begleitplugins erschienen auf Englisch (z. B. „Before/After“, Beschriftungen der Einstellungen): Die Übersetzung wurde zu spät geladen. In einer echten ZIP-Installation mit deutscher Webseite nachgestellt (alter Stand englisch, neuer Stand deutsch) | Bildschirmfotos für diesen Bericht | behoben, PHPUnit |
 | **Aus 4b-1:** Vorschau unter „Farben und Schriften“ hatte im Design Tradition zu wenig Kontrast | axe lokal (Design Tradition aktiv) | behoben |
 | **Aus 4b-1:** Vorschaubilder der Fußbereich-Varianten füllten ihre Kachel nicht | Sichtprüfung | behoben |
+| „Links in Texten immer unterstreichen“ (standardmäßig an) unterstrich auch den Namen im Kopfbereich und Menüs im Fußbereich – in allen Designs | Durchsicht der neuen Referenzbilder | behoben (nur Seiten- und Beitragsinhalt) |
 | Paketprüfung lokal: installierte bei mehreren Versionen in `dist/` das älteste Paket (in der CI ohne Wirkung, dort liegt nur das aktuelle) | Handprüfung | behoben (neueste Version) |
 
 Außerdem an den Tests: Bibliothekstests an die gewachsene Bibliothek angepasst; Lightbox-Test wartet auf den Fokus im Dialog; E2E unabhängig von der Sprache der Webseite.

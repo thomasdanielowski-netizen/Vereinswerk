@@ -717,8 +717,12 @@ body.vw-images-schatten :where(.entry-content, .wp-block-post-content) .wp-block
 	box-shadow: 0 8px 24px rgb(0 0 0 / 0.16);
 }
 
-/* Links im Fließtext immer unterstrichen (Barrierefreiheit). */
-body.vw-links-underlined :where(p, li, td, figcaption) a:not(.wp-element-button) {
+/*
+ * Links im Fließtext immer unterstrichen (Barrierefreiheit): nur im Seiten- und
+ * Beitragsinhalt, nicht in Menüs oder beim Namen im Kopfbereich.
+ */
+body.vw-links-underlined :where(.wp-block-post-content, .wp-block-comment-content)
+:where(p, li, td, figcaption) a:not(.wp-element-button) {
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
 }
