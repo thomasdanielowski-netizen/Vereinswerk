@@ -8,6 +8,8 @@
 namespace Vereinswerk\Theme\Admin;
 
 use Vereinswerk\Kernel\V1\Editor\UsageIndex;
+use Vereinswerk\Kernel\V1\Kernel;
+use Vereinswerk\Theme\Design\DesignManager;
 use WP_REST_Request;
 use WP_REST_Response;
 use WP_REST_Server;
@@ -69,6 +71,15 @@ final class AdminRestController {
 		);
 		register_rest_route(
 			'vereinswerk/v1',
+			'/drafts',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => static fn() => self::no_store( self::drafts() ),
+				'permission_callback' => static fn() => Capabilities::can( 'overview' ),
+			)
+		);
+		register_rest_route(
+			'vereinswerk/v1',
 			'/usage',
 			array(
 				'methods'             => WP_REST_Server::READABLE,
@@ -87,6 +98,35 @@ final class AdminRestController {
 		$response = new WP_REST_Response( $data );
 		$response->header( 'Cache-Control', 'private, no-store' );
 		return $response;
+	}
+
+	/**
+	 * Unveröffentlichte Entwürfe, die der Benutzer veröffentlichen darf (Statusband der Kopfzeile).
+	 *
+	 * @return array{total: int, design: int, sections: array<string,int>}
+	 */
+	public static function drafts(): array {
+		$sections = array();
+		try {
+			$kernel = Kernel::instance();
+			foreach ( $kernel->registry->sections() as $id => $section ) {
+				if ( ! current_user_can( (string) $section['capability'] ) ) {
+					continue;
+				}
+				$count = count( (array) ( $kernel->store->draft( (string) $id )['changes'] ?? array() ) );
+				if ( $count > 0 ) {
+					$sections[ (string) $id ] = $count;
+				}
+			}
+		} catch ( \LogicException $e ) {
+			$sections = array();
+		}
+		$design = Capabilities::can( 'design' ) ? count( (array) ( DesignManager::state()['draft']['changes'] ?? array() ) ) : 0;
+		return array(
+			'total'    => $design + array_sum( $sections ),
+			'design'   => $design,
+			'sections' => $sections,
+		);
 	}
 
 	/**

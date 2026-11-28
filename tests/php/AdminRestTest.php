@@ -312,4 +312,116 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 		$this->assertStringContainsString( 'vw_panel=gestaltung', $cards['karte-rahmen']['overridden'][0]['editUrl'] );
 		$this->assertSame( array(), $cards['karte']['overridden'] );
 	}
+
+	public function test_role_mode_is_fixed_for_editors_but_not_for_administrators(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$store = \Vereinswerk\Kernel\V1\Kernel::instance()->store;
+		$etag  = $store->save_draft( 'admin', array( 'mode_editor' => 'expert' ), $store->etag( 'admin' ) );
+		$store->publish( 'admin', $etag );
+		$this->assertSame( 'expert', \Vereinswerk\Kernel\V1\Editor\UserMode::get( $this->users['editor'] ) );
+		$this->assertSame( 'beginner', \Vereinswerk\Kernel\V1\Editor\UserMode::get( $this->users['author'] ) );
+		$this->assertSame( 'beginner', \Vereinswerk\Kernel\V1\Editor\UserMode::get( $this->users['administrator'] ) );
+		wp_set_current_user( $this->users['editor'] );
+		$this->assertTrue( AdminShell::bootstrap()['user']['modeFixed'] );
+		$this->assertSame( 403, $this->request( 'GET', '/settings/admin' )->get_status(), 'nur Verwaltung' );
+	}
+
+	public function test_drafts_counts_only_what_the_user_may_publish(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$store = \Vereinswerk\Kernel\V1\Kernel::instance()->store;
+		$store->save_draft( 'organization', array( 'name' => 'Beispielverein' ), $store->etag( 'organization' ) );
+		DesignManager::save_draft( array( 'styles.color.text' => '#222222' ) );
+		$drafts = $this->request( 'GET', '/drafts' )->get_data();
+		$this->assertSame( 2, $drafts['total'] );
+		$this->assertSame( 1, $drafts['sections']['organization'] );
+		$this->assertSame( 1, $drafts['design'] );
+		wp_set_current_user( $this->users['editor'] );
+		$this->assertSame( 0, $this->request( 'GET', '/drafts' )->get_data()['total'] );
+	}
+
+	public function test_editing_lock_reports_other_people_on_the_same_screen(): void {
+		$this->assertSame( array(), \Vereinswerk\Theme\Admin\EditingLock::touch( 'gestalten-farben', $this->users['administrator'] ) );
+		$others = \Vereinswerk\Theme\Admin\EditingLock::touch( 'gestalten-farben', $this->users['editor'] );
+		$this->assertCount( 1, $others );
+		$this->assertSame( get_userdata( $this->users['administrator'] )->display_name, $others[0]['name'] );
+		$this->assertSame( array(), \Vereinswerk\Theme\Admin\EditingLock::touch( 'verwalten', $this->users['editor'] ) );
+		wp_set_current_user( $this->users['subscriber'] );
+		$this->assertSame( array(), \Vereinswerk\Theme\Admin\EditingLock::received( array(), array( 'vereinswerk_editing' => 'x' ) ) );
+	}
+
+	/**
+	 * T-UNIT-BACKUP-SETTINGS: Sicherung landet beim Wiederherstellen im Entwurf, nicht sofort live.
+	 */
+	public function test_settings_backup_restores_into_draft(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$store = \Vereinswerk\Kernel\V1\Kernel::instance()->store;
+		$store->publish( 'organization', $store->save_draft( 'organization', array( 'name' => 'Erster Name' ), $store->etag( 'organization' ) ) );
+		$store->publish( 'organization', $store->save_draft( 'organization', array( 'name' => 'Zweiter Name' ), $store->etag( 'organization' ) ) );
+
+		$list = rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/vereinswerk/v1/settings/organization/backups' ) )->get_data();
+		$this->assertSame( 0, $list[0]['index'] );
+		$this->assertArrayNotHasKey( 'values', $list[0] );
+
+		$request = new WP_REST_Request( 'POST', '/vereinswerk/v1/settings/organization/restore' );
+		$request->set_header( 'If-Match', '"' . $store->etag( 'organization' ) . '"' );
+		$request->set_param( 'index', 0 );
+		$this->assertSame( 200, rest_get_server()->dispatch( $request )->get_status() );
+		$this->assertSame( 'Zweiter Name', $store->get( 'organization', 'name' ), 'veröffentlicht bleibt unverändert' );
+		$this->assertSame( 'Erster Name', $store->effective( 'organization', true )['name'] );
+
+		$missing = new WP_REST_Request( 'POST', '/vereinswerk/v1/settings/organization/restore' );
+		$missing->set_header( 'If-Match', '"' . $store->etag( 'organization' ) . '"' );
+		$missing->set_param( 'index', 9 );
+		$this->assertSame( 404, rest_get_server()->dispatch( $missing )->get_status() );
+	}
+
+	public function test_layout_settings_become_body_classes_and_footer_link(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$store = \Vereinswerk\Kernel\V1\Kernel::instance()->store;
+		$store->publish(
+			'layout',
+			$store->save_draft(
+				'layout',
+				array(
+					'logo_size'       => 'large',
+					'card_radius'     => 'eckig',
+					'footer_top_link' => true,
+				),
+				$store->etag( 'layout' )
+			)
+		);
+		$classes = \Vereinswerk\Theme\Design\Layout::body_class( array() );
+		$this->assertContains( 'vw-logo-large', $classes );
+		$this->assertContains( 'vw-card-radius-eckig', $classes );
+		$this->assertStringNotContainsString( 'vw-cards-', implode( ' ', $classes ) );
+
+		$footer = \Vereinswerk\Theme\Design\Layout::footer_top_link(
+			'<footer class="wp-block-template-part"><p>x</p></footer>',
+			array(
+				'attrs' => array(
+					'slug'    => 'footer',
+					'tagName' => 'footer',
+				),
+			)
+		);
+		$this->assertStringContainsString( 'class="vw-to-top"', $footer );
+		$this->assertStringEndsWith( '</p></footer>', $footer );
+		$header = \Vereinswerk\Theme\Design\Layout::footer_top_link( '<header></header>', array( 'attrs' => array( 'slug' => 'header' ) ) );
+		$this->assertSame( '<header></header>', $header );
+
+		$store->publish( 'layout', $store->save_draft( 'layout', array( 'footer_top_link' => false ), $store->etag( 'layout' ) ) );
+		$this->assertStringNotContainsString( 'vw-to-top', \Vereinswerk\Theme\Design\Layout::footer_top_link( '<footer></footer>', array( 'attrs' => array( 'slug' => 'footer' ) ) ) );
+	}
+
+	public function test_compact_logo_is_added_to_the_site_logo(): void {
+		wp_set_current_user( $this->users['administrator'] );
+		$logo = self::factory()->attachment->create_upload_object( DIR_TESTDATA . '/images/canola.jpg' );
+		$html = '<div class="wp-block-site-logo"><a href="/"><img src="logo.png" alt="Logo"></a></div>';
+		$this->assertSame( $html, \Vereinswerk\Theme\Design\Layout::compact_logo( $html, array() ) );
+		$store = \Vereinswerk\Kernel\V1\Kernel::instance()->store;
+		$store->publish( 'organization', $store->save_draft( 'organization', array( 'logo_compact' => $logo ), $store->etag( 'organization' ) ) );
+		$out = \Vereinswerk\Theme\Design\Layout::compact_logo( $html, array() );
+		$this->assertStringContainsString( 'vw-logo-compact', $out );
+		$this->assertStringContainsString( 'alt=""', $out );
+	}
 }

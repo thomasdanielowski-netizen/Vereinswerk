@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:57:10+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:05:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk-core\n"
@@ -154,20 +154,24 @@ msgstr ""
 msgid "Privacy policy"
 msgstr ""
 
-#: src/kernel/Settings/RestController.php:116
+#: src/kernel/Settings/RestController.php:142
 msgid "This settings area does not exist."
 msgstr ""
 
-#: src/kernel/Settings/RestController.php:192
+#: src/kernel/Settings/RestController.php:236
+msgid "This backup no longer exists."
+msgstr ""
+
+#: src/kernel/Settings/RestController.php:254
 msgid "The current state of the settings is missing. Please reload the page and try again."
 msgstr ""
 
-#: src/kernel/Settings/RestController.php:200
+#: src/kernel/Settings/RestController.php:262
 msgid "Someone else"
 msgstr ""
 
 #. translators: %s: name of the person who changed the settings.
-#: src/kernel/Settings/RestController.php:205
+#: src/kernel/Settings/RestController.php:267
 #, php-format
 msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
 msgstr ""

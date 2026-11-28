@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:57:09+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:05:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
@@ -207,21 +207,45 @@ msgstr "Block-Theme für Vereine, Fördervereine und gemeinnützige Organisation
 msgid "Vereinswerk-Projekt"
 msgstr ""
 
-#: inc/Admin/AdminRestController.php:101
+#: inc/Admin/AdminRestController.php:141
 msgid "Card"
 msgstr "Karte"
 
-#: inc/Admin/AdminRestController.php:102
+#: inc/Admin/AdminRestController.php:142
 msgid "Card: outlined"
 msgstr "Karte: Rahmen"
 
-#: inc/Admin/AdminRestController.php:103
+#: inc/Admin/AdminRestController.php:143
 msgid "Card: elevated"
 msgstr "Karte: Schatten"
 
-#: inc/Admin/AdminRestController.php:104
+#: inc/Admin/AdminRestController.php:144
 msgid "Card: tinted"
 msgstr "Karte: Fläche"
+
+#: inc/Admin/AdminSettings.php:48
+msgid "Administration"
+msgstr "Verwaltung"
+
+#: inc/Admin/AdminSettings.php:49
+msgid "How the Vereinswerk administration behaves for the people who work on the website."
+msgstr "Wie sich die Vereinswerk-Verwaltung für die Menschen verhält, die an der Webseite arbeiten."
+
+#: inc/Admin/AdminSettings.php:56
+msgid "Operating mode for editors"
+msgstr "Bedienmodus für die Redaktion"
+
+#: inc/Admin/AdminSettings.php:57
+msgid "Operating mode for authors"
+msgstr "Bedienmodus für Autorinnen und Autoren"
+
+#: inc/Admin/AdminSettings.php:58
+msgid "Operating mode for contributors"
+msgstr "Bedienmodus für Mitarbeitende"
+
+#: inc/Admin/AdminSettings.php:68
+msgid "Empty: everybody chooses for themselves. Otherwise the mode is fixed for this role. Switching never deletes anything."
+msgstr "Leer: Jede Person wählt selbst. Sonst ist der Modus für diese Rolle fest vorgegeben. Ein Wechsel löscht nie etwas."
 
 #: inc/Admin/AdminShell.php:63
 msgid "Overview"
@@ -509,6 +533,7 @@ msgid "Footer: %s"
 msgstr "Fußbereich: %s"
 
 #: inc/Design/DesignManager.php:593
+#: inc/kernel/Settings/RestController.php:236
 msgid "This backup no longer exists."
 msgstr "Diese Sicherung gibt es nicht mehr."
 
@@ -516,56 +541,116 @@ msgstr "Diese Sicherung gibt es nicht mehr."
 msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
 
-#: inc/Design/Layout.php:58
+#: inc/Design/Layout.php:62
+msgid "Back to top"
+msgstr "Nach oben"
+
+#: inc/Design/Layout.php:115
 msgid "Header and footer"
 msgstr "Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:59
+#: inc/Design/Layout.php:116
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
 
-#: inc/Design/Layout.php:71
+#: inc/Design/Layout.php:128
 msgid "Header layout"
 msgstr "Aufbau des Kopfbereichs"
 
-#: inc/Design/Layout.php:72
-#: inc/Design/Layout.php:84
+#: inc/Design/Layout.php:129
+#: inc/Design/Layout.php:141
 msgid "Leave empty to use the layout recommended by the design."
 msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
 
-#: inc/Design/Layout.php:83
+#: inc/Design/Layout.php:140
 msgid "Footer layout"
 msgstr "Aufbau des Fußbereichs"
 
-#: inc/Design/Layout.php:95
+#: inc/Design/Layout.php:152
 msgid "Highlighted button in the header: label"
 msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
 
-#: inc/Design/Layout.php:96
+#: inc/Design/Layout.php:153
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
 
-#: inc/Design/Layout.php:107
+#: inc/Design/Layout.php:164
 msgid "Highlighted button in the header: target"
 msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
 
-#: inc/Design/Layout.php:108
+#: inc/Design/Layout.php:165
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
-#: inc/Design/Layout.php:119
+#: inc/Design/Layout.php:177
+msgid "Compact logo (symbol)"
+msgstr "Kompaktes Logo (Bildzeichen)"
+
+#: inc/Design/Layout.php:178
+msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
+msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
+
+#: inc/Design/Layout.php:192
+msgid "Logo size"
+msgstr "Logo-Größe"
+
+#: inc/Design/Layout.php:193
+msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
+msgstr "Leer lassen, um die vom Design empfohlene Größe zu nutzen. Auf Smartphones erscheint das Logo etwas kleiner."
+
+#: inc/Design/Layout.php:204
+msgid "Keep the header visible when scrolling"
+msgstr "Kopfbereich beim Scrollen sichtbar halten"
+
+#: inc/Design/Layout.php:205
+msgid "Leave empty to use the behaviour of the header layout."
+msgstr "Leer lassen, um das Verhalten des gewählten Aufbaus zu nutzen."
+
+#: inc/Design/Layout.php:216
+msgid "Link “Back to top” in the footer"
+msgstr "Link „Nach oben“ im Fußbereich"
+
+#: inc/Design/Layout.php:217
+msgid "Helps visitors on long pages to get back to the menu quickly."
+msgstr "Hilft Besucherinnen und Besuchern auf langen Seiten, schnell zum Menü zurückzukommen."
+
+#: inc/Design/Layout.php:227
+msgid "Appearance of cards"
+msgstr "Aussehen der Karten"
+
+#: inc/Design/Layout.php:228
+msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
+msgstr "Gilt für alle Karten im Stil „Karte“. Leer lassen, um das Aussehen des Designs zu nutzen."
+
+#: inc/Design/Layout.php:239
+msgid "Corners of cards and boxes"
+msgstr "Ecken von Karten und Kästen"
+
+#: inc/Design/Layout.php:240
+msgid "Applies to all card styles. Leave empty to use the corners of the design."
+msgstr "Gilt für alle Kartenstile. Leer lassen, um die Ecken des Designs zu nutzen."
+
+#: inc/Design/Layout.php:251
+msgid "Inner spacing of cards"
+msgstr "Innenabstand der Karten"
+
+#: inc/Design/Layout.php:252
+msgid "Space between the edge of a card and its content."
+msgstr "Abstand zwischen dem Rand einer Karte und ihrem Inhalt."
+
+#: inc/Design/Layout.php:263
 msgid "Design options"
 msgstr "Design-Optionen"
 
-#: inc/Design/Layout.php:120
+#: inc/Design/Layout.php:264
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
 
-#: inc/Design/Layout.php:222
+#: inc/Design/Layout.php:372
 msgid "Vereinswerk: header and footer"
 msgstr "Vereinswerk: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:264
+#: inc/Design/Layout.php:414
 msgid "Donate now"
 msgstr "Jetzt spenden"
 
@@ -935,20 +1020,20 @@ msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen 
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
 
-#: inc/kernel/Settings/RestController.php:116
+#: inc/kernel/Settings/RestController.php:142
 msgid "This settings area does not exist."
 msgstr "Diesen Einstellungsbereich gibt es nicht."
 
-#: inc/kernel/Settings/RestController.php:192
+#: inc/kernel/Settings/RestController.php:254
 msgid "The current state of the settings is missing. Please reload the page and try again."
 msgstr "Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal."
 
-#: inc/kernel/Settings/RestController.php:200
+#: inc/kernel/Settings/RestController.php:262
 msgid "Someone else"
 msgstr "Jemand anderes"
 
 #. translators: %s: name of the person who changed the settings.
-#: inc/kernel/Settings/RestController.php:205
+#: inc/kernel/Settings/RestController.php:267
 #, php-format
 msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
 msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."

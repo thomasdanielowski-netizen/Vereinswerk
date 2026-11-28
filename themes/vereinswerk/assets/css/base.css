@@ -394,3 +394,131 @@ header.wp-block-template-part .vw-site-header {
 .vw-footer-wrap {
 	margin-block-start: var(--wp--preset--spacing--60);
 }
+
+/* ---------------------------------------------------------------------------
+ * Einstellungen aus „Webseite gestalten“ (Phase 4b, Registry-Bereich `layout`).
+ * Sie setzen nur Tokens bzw. Größen; ohne Auswahl gilt der Design-Standard.
+ * ------------------------------------------------------------------------- */
+body.vw-logo-small .vw-site-header .wp-block-site-logo img {
+	width: 40px;
+}
+
+body.vw-logo-medium .vw-site-header .wp-block-site-logo img {
+	width: 64px;
+}
+
+body.vw-logo-large .vw-site-header .wp-block-site-logo img {
+	width: 96px;
+}
+
+.vw-site-header .wp-block-site-logo img {
+	height: auto;
+}
+
+@media (max-width: 599px) {
+
+	body.vw-logo-large .vw-site-header .wp-block-site-logo img {
+		width: 72px;
+	}
+}
+
+/* Kompaktes Logo: Smartphone und verkleinerter Kopfbereich beim Scrollen. */
+.vw-site-header .wp-block-site-logo .vw-logo-compact {
+	display: none;
+	height: auto;
+	width: 40px;
+}
+
+@media (max-width: 599px) {
+
+	.vw-site-header
+	.wp-block-site-logo:has(.vw-logo-compact)
+	img:not(.vw-logo-compact) {
+		display: none;
+	}
+
+	.vw-site-header .wp-block-site-logo .vw-logo-compact {
+		display: block;
+	}
+}
+
+.vw-site-header.vw-is-scrolled
+.wp-block-site-logo:has(.vw-logo-compact)
+img:not(.vw-logo-compact) {
+	display: none;
+}
+
+.vw-site-header.vw-is-scrolled .wp-block-site-logo .vw-logo-compact {
+	display: block;
+}
+
+/* Kopfbereich beim Scrollen sichtbar halten bzw. bewusst nicht. */
+body.vw-sticky-on header.wp-block-template-part {
+	position: sticky;
+	top: var(--wp-admin--admin-bar--height, 0);
+	z-index: 30;
+}
+
+body.vw-sticky-off header.wp-block-template-part,
+body.vw-sticky-off header.wp-block-template-part:has(.vw-is-sticky) {
+	position: relative;
+}
+
+/* Karten: Aussehen (Stil „Karte“), Ecken, Innenabstand (alle Kartenstile). */
+body.vw-cards-flaeche {
+	--wp--custom--card--background: var(--wp--preset--color--base-alt);
+	--wp--custom--card--shadow: none;
+	--wp--custom--card--border-width: 0px;
+}
+
+body.vw-cards-rahmen {
+	--wp--custom--card--shadow: none;
+	--wp--custom--card--border-width: var(--wp--custom--border--width, 1px);
+}
+
+body.vw-cards-schatten {
+	--wp--custom--card--shadow: var(--wp--preset--shadow--card);
+	--wp--custom--card--border-width: 0px;
+}
+
+body.vw-cards-ohne {
+	--wp--custom--card--background: transparent;
+	--wp--custom--card--shadow: none;
+	--wp--custom--card--border-width: 0px;
+}
+
+body.vw-card-radius-eckig {
+	--wp--custom--card--radius: 2px;
+}
+
+body.vw-card-radius-leicht {
+	--wp--custom--card--radius: 8px;
+}
+
+body.vw-card-radius-rund {
+	--wp--custom--card--radius: 16px;
+}
+
+body.vw-card-space-kompakt {
+	--wp--custom--card--padding: var(--wp--preset--spacing--40);
+}
+
+body.vw-card-space-normal {
+	--wp--custom--card--padding: var(--wp--preset--spacing--50);
+}
+
+body.vw-card-space-grosszuegig {
+	--wp--custom--card--padding: var(--wp--preset--spacing--60);
+}
+
+/* Link „Nach oben“ am Ende des Fußbereichs. */
+.vw-to-top {
+	margin-block: var(--wp--preset--spacing--40) 0;
+	text-align: center;
+}
+
+.vw-to-top a {
+	display: inline-block;
+	min-height: 44px;
+	padding: 0.6em 1em;
+}

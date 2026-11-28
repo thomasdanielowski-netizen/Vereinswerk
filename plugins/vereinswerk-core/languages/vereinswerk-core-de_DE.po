@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:57:10+00:00\n"
+"POT-Creation-Date: 2026-11-28T11:05:29+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk-core\n"
@@ -155,20 +155,24 @@ msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: src/kernel/Settings/RestController.php:116
+#: src/kernel/Settings/RestController.php:142
 msgid "This settings area does not exist."
 msgstr "Diesen Einstellungsbereich gibt es nicht."
 
-#: src/kernel/Settings/RestController.php:192
+#: src/kernel/Settings/RestController.php:236
+msgid "This backup no longer exists."
+msgstr "Diese Sicherung gibt es nicht mehr."
+
+#: src/kernel/Settings/RestController.php:254
 msgid "The current state of the settings is missing. Please reload the page and try again."
 msgstr "Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal."
 
-#: src/kernel/Settings/RestController.php:200
+#: src/kernel/Settings/RestController.php:262
 msgid "Someone else"
 msgstr "Jemand anderes"
 
 #. translators: %s: name of the person who changed the settings.
-#: src/kernel/Settings/RestController.php:205
+#: src/kernel/Settings/RestController.php:267
 #, php-format
 msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
 msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."

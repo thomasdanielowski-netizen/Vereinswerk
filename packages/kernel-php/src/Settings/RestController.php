@@ -84,6 +84,32 @@ final class RestController {
 				),
 			)
 		);
+		register_rest_route(
+			self::NAMESPACE,
+			'/settings/(?P<section>[a-z0-9-]{2,40})/backups',
+			array(
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => array( $this, 'list_backups' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => $section_arg,
+			)
+		);
+		register_rest_route(
+			self::NAMESPACE,
+			'/settings/(?P<section>[a-z0-9-]{2,40})/restore',
+			array(
+				'methods'             => WP_REST_Server::CREATABLE,
+				'callback'            => array( $this, 'restore' ),
+				'permission_callback' => array( $this, 'can_manage' ),
+				'args'                => $section_arg + array(
+					'index' => array(
+						'type'     => 'integer',
+						'minimum'  => 0,
+						'required' => true,
+					),
+				),
+			)
+		);
 		foreach ( array( 'publish', 'discard', 'reset' ) as $action ) {
 			register_rest_route(
 				self::NAMESPACE,
@@ -174,6 +200,42 @@ final class RestController {
 		$section = (string) $request['section'];
 		$keys    = array_map( 'sanitize_key', (array) $request['keys'] );
 		return $this->guarded( $request, fn( string $etag ) => $this->store->reset( $section, $keys, $etag ) );
+	}
+
+	/**
+	 * GET: Sicherungen eines Bereichs (ohne Werte; neueste zuerst).
+	 *
+	 * @param WP_REST_Request $request Anfrage.
+	 */
+	public function list_backups( WP_REST_Request $request ): WP_REST_Response {
+		$items = array();
+		foreach ( $this->store->backups( (string) $request['section'] ) as $index => $backup ) {
+			$user    = get_userdata( (int) ( $backup['modified_by'] ?? 0 ) );
+			$items[] = array(
+				'index'      => (int) $index,
+				'revision'   => (int) ( $backup['revision'] ?? 0 ),
+				'modified'   => ! empty( $backup['modified'] ) ? mysql_to_rfc3339( (string) $backup['modified'] ) : null,
+				'modifiedBy' => $user ? $user->display_name : null,
+			);
+		}
+		$response = new WP_REST_Response( $items );
+		$response->header( 'Cache-Control', 'private, no-store' );
+		return $response;
+	}
+
+	/**
+	 * POST: Sicherung in den Entwurf übernehmen.
+	 *
+	 * @param WP_REST_Request $request Anfrage.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	public function restore( WP_REST_Request $request ) {
+		$section = (string) $request['section'];
+		$index   = (int) $request['index'];
+		if ( ! isset( $this->store->backups( $section )[ $index ] ) ) {
+			return new WP_Error( 'vereinswerk_unknown_backup', __( 'This backup no longer exists.', 'vereinswerk-kernel' ), array( 'status' => 404 ) );
+		}
+		return $this->guarded( $request, fn( string $etag ) => $this->store->restore( $section, $index, $etag ) );
 	}
 
 	/**

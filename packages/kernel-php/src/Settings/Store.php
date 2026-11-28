@@ -206,6 +206,27 @@ final class Store {
 	}
 
 	/**
+	 * Sicherung wiederherstellen: Die Werte der Sicherung landen im Entwurf (Vorschau möglich) und
+	 * werden erst mit „Veröffentlichen“ wirksam. Nichts wird ohne Bestätigung veröffentlicht.
+	 *
+	 * @param string $section       Bereich.
+	 * @param int    $index         Position in backups() (0 = neueste).
+	 * @param string $expected_etag Zuletzt gelesener Stand.
+	 * @return string Neuer ETag.
+	 *
+	 * @throws \OutOfRangeException Wenn es die Sicherung nicht gibt.
+	 */
+	public function restore( string $section, int $index, string $expected_etag ): string {
+		$backups = $this->backups( $section );
+		if ( ! isset( $backups[ $index ] ) || ! is_array( $backups[ $index ]['values'] ?? null ) ) {
+			throw new \OutOfRangeException( 'Unknown backup.' );
+		}
+		$defaults = $this->registry->defaults( $section );
+		$values   = array_merge( $defaults, array_intersect_key( $backups[ $index ]['values'], $defaults ) );
+		return $this->save_draft( $section, $values, $expected_etag );
+	}
+
+	/**
 	 * Prüft den erwarteten Stand.
 	 *
 	 * @param string $section       Bereich.

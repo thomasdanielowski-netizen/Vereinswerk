@@ -150,6 +150,7 @@ final class AdminShell {
 		$asset = Theme::asset( 'admin' );
 		wp_enqueue_script( 'vereinswerk-admin', Theme::url( 'build/admin.js' ), $asset['dependencies'], $asset['version'], true );
 		wp_set_script_translations( 'vereinswerk-admin', 'vereinswerk', Theme::path( 'languages' ) );
+		wp_enqueue_script( 'heartbeat' );
 		wp_enqueue_style( 'wp-components' );
 		if ( is_readable( Theme::path( 'build/admin.css' ) ) ) {
 			wp_enqueue_style( 'vereinswerk-admin', Theme::url( 'build/admin.css' ), array( 'wp-components' ), $asset['version'] );
@@ -213,7 +214,9 @@ final class AdminShell {
 				'id'          => (int) $user->ID,
 				'displayName' => (string) $user->display_name,
 				'mode'        => UserMode::get( (int) $user->ID ),
+				'modeFixed'   => '' !== AdminSettings::fixed_mode( (int) $user->ID ),
 			),
+			'drafts'       => AdminRestController::drafts(),
 			'can'          => $can,
 			'version'      => VEREINSWERK_THEME_VERSION,
 		);

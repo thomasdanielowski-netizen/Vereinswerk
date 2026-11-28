@@ -40,6 +40,63 @@ final class Layout {
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_scripts' ) );
 		add_filter( 'render_block_core/group', array( self::class, 'enqueue_header_script' ), 10, 2 );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
+		add_filter( 'render_block_core/template-part', array( self::class, 'footer_top_link' ), 10, 2 );
+		add_filter( 'render_block_core/site-logo', array( self::class, 'compact_logo' ), 10, 2 );
+	}
+
+	/**
+	 * Link „Nach oben“ am Ende des Fußbereichs (A16), abschaltbar unter „Fußbereich“.
+	 *
+	 * @param string              $content Ausgabe.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function footer_top_link( string $content, array $block ): string {
+		if ( 'footer' !== ( $block['attrs']['tagName'] ?? $block['attrs']['area'] ?? '' ) && 'footer' !== ( $block['attrs']['slug'] ?? '' ) ) {
+			return $content;
+		}
+		if ( empty( self::settings()['footer_top_link'] ) || str_contains( $content, 'vw-to-top' ) ) {
+			return $content;
+		}
+		$link = sprintf(
+			'<p class="vw-to-top"><a href="#">%s <span aria-hidden="true">↑</span></a></p>',
+			esc_html__( 'Back to top', 'vereinswerk' )
+		);
+		$pos  = strrpos( $content, '</footer>' );
+		return false === $pos ? $content . $link : substr_replace( $content, $link, $pos, 0 );
+	}
+
+	/**
+	 * Zweites, kompaktes Logo (Bildzeichen) für Smartphones und den verkleinerten Kopfbereich
+	 * beim Scrollen (Vereinsdaten „Kompaktes Logo“). Ohne Angabe bleibt das Hauptlogo.
+	 *
+	 * @param string              $content Ausgabe.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function compact_logo( string $content, array $block ): string {
+		unset( $block );
+		try {
+			$id = (int) Kernel::instance()->store->get( 'organization', 'logo_compact' );
+		} catch ( \Throwable $e ) {
+			$id = 0;
+		}
+		if ( $id <= 0 || '' === $content || str_contains( $content, 'vw-logo-compact' ) ) {
+			return $content;
+		}
+		$image = wp_get_attachment_image(
+			$id,
+			'thumbnail',
+			false,
+			array(
+				'class'   => 'vw-logo-compact',
+				'alt'     => '',
+				'loading' => 'eager',
+			)
+		);
+		if ( '' === $image ) {
+			return $content;
+		}
+		$pos = strrpos( $content, '</a>' );
+		return false === $pos ? $content : substr_replace( $content, $image, $pos, 0 );
 	}
 
 	/**
@@ -110,6 +167,93 @@ final class Layout {
 				'schema'   => array( 'maxLength' => 300 ),
 			)
 		);
+		if ( $registry->has_section( 'organization' ) && ! array_key_exists( 'logo_compact', $registry->defaults( 'organization' ) ) ) {
+			$registry->register(
+				'organization',
+				'logo_compact',
+				array(
+					'type'     => 'integer',
+					'default'  => 0,
+					'label'    => __( 'Compact logo (symbol)', 'vereinswerk' ),
+					'help'     => __( 'Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling.', 'vereinswerk' ),
+					'keywords' => array( 'logo', 'icon', 'symbol', 'mobile' ),
+					'owner'    => 'theme',
+					'mode'     => 'expert',
+					'schema'   => array( 'minimum' => 0 ),
+				)
+			);
+		}
+		$registry->register(
+			self::SECTION,
+			'logo_size',
+			array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Logo size', 'vereinswerk' ),
+				'help'     => __( 'Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller.', 'vereinswerk' ),
+				'keywords' => array( 'logo', 'bigger', 'smaller', 'size' ),
+				'schema'   => array( 'enum' => array( '', 'small', 'medium', 'large' ) ),
+			)
+		);
+		$registry->register(
+			self::SECTION,
+			'header_sticky',
+			array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Keep the header visible when scrolling', 'vereinswerk' ),
+				'help'     => __( 'Leave empty to use the behaviour of the header layout.', 'vereinswerk' ),
+				'keywords' => array( 'sticky', 'fixed', 'scroll', 'header' ),
+				'schema'   => array( 'enum' => array( '', 'on', 'off' ) ),
+			)
+		);
+		$registry->register(
+			self::SECTION,
+			'footer_top_link',
+			array(
+				'type'     => 'boolean',
+				'default'  => true,
+				'label'    => __( 'Link “Back to top” in the footer', 'vereinswerk' ),
+				'help'     => __( 'Helps visitors on long pages to get back to the menu quickly.', 'vereinswerk' ),
+				'keywords' => array( 'scroll to top', 'top', 'footer' ),
+			)
+		);
+		$registry->register(
+			self::SECTION,
+			'card_look',
+			array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Appearance of cards', 'vereinswerk' ),
+				'help'     => __( 'Applies to all cards in the style “Card”. Leave empty to use the look of the design.', 'vereinswerk' ),
+				'keywords' => array( 'boxes', 'cards', 'shadow', 'border' ),
+				'schema'   => array( 'enum' => array( '', 'flaeche', 'rahmen', 'schatten', 'ohne' ) ),
+			)
+		);
+		$registry->register(
+			self::SECTION,
+			'card_radius',
+			array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Corners of cards and boxes', 'vereinswerk' ),
+				'help'     => __( 'Applies to all card styles. Leave empty to use the corners of the design.', 'vereinswerk' ),
+				'keywords' => array( 'corners', 'rounded', 'radius', 'boxes' ),
+				'schema'   => array( 'enum' => array( '', 'eckig', 'leicht', 'rund' ) ),
+			)
+		);
+		$registry->register(
+			self::SECTION,
+			'card_spacing',
+			array(
+				'type'     => 'string',
+				'default'  => '',
+				'label'    => __( 'Inner spacing of cards', 'vereinswerk' ),
+				'help'     => __( 'Space between the edge of a card and its content.', 'vereinswerk' ),
+				'keywords' => array( 'padding', 'spacing', 'boxes', 'cards' ),
+				'schema'   => array( 'enum' => array( '', 'kompakt', 'normal', 'grosszuegig' ) ),
+			)
+		);
 		$registry->register(
 			self::SECTION,
 			'design_options',
@@ -142,6 +286,12 @@ final class Layout {
 			'header_button_label' => '',
 			'header_button_url'   => '',
 			'design_options'      => array(),
+			'logo_size'           => '',
+			'header_sticky'       => '',
+			'footer_top_link'     => true,
+			'card_look'           => '',
+			'card_radius'         => '',
+			'card_spacing'        => '',
 		);
 		$preview  = DesignManager::requested_preview();
 		if ( null !== $preview && DesignManager::active() !== $preview ) {
@@ -333,6 +483,20 @@ final class Layout {
 			}
 		}
 		$classes[] = 'vw-header-' . sanitize_html_class( self::header_variant() );
+		$settings  = self::settings();
+		// Einstellungen aus „Webseite gestalten“ wirken über Klassen und CSS-Variablen (base.css).
+		foreach ( array(
+			'logo_size'     => 'vw-logo-',
+			'header_sticky' => 'vw-sticky-',
+			'card_look'     => 'vw-cards-',
+			'card_radius'   => 'vw-card-radius-',
+			'card_spacing'  => 'vw-card-space-',
+		) as $key => $prefix ) {
+			$value = (string) ( $settings[ $key ] ?? '' );
+			if ( '' !== $value ) {
+				$classes[] = $prefix . sanitize_html_class( $value );
+			}
+		}
 		return $classes;
 	}
 }
