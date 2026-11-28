@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Teilphase 5b, zur Freigabe mit Bericht 5b) |
+| Status | **entschieden** (Freigabe 12, 28.11.2026; vorgeschlagen in Teilphase 5b) |
 | Datum | 28.11.2026 |
 | Betrifft | Theme `tools/patterns/gen_pages.py`, `inc/Editor/PatternLibrary.php`, `inc/Design/Blog.php`, `inc/Design/MobileNav.php`, `inc/Design/FooterElements.php`, `templates/*`, `assets/previews/`; Plugin-Block `wir-mittendrin/downloads` |
 | Bezug | ADR-001, ADR-013, ADR-019, ADR-025, ADR-029, ADR-031; A09, A19, A26, A15.10, A15.23–32, A16.09–23, A34.20/21, E03.02 |

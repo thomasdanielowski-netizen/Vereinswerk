@@ -166,7 +166,7 @@ Die Aufnahmen 01–10 stammen aus der CI (Lauf 46188690126, Ganzseiten-Aufnahmen
 | A09 (ohne die sieben Modul-Seiten), A19, A26.01/05–17, A24.01–09/12, A23.01, A15.10/23–32, A16.09–23, A28 (ohne .14/.15), A34.20/21, A44.27/28, A03.20/35, A04.16/19/46, A05.38, A06.17–19, A10.55, A29.28, E04.10/12, E06.01/02/05/11 | umgesetzt, Abnahme ausstehend (155 Einträge fortgeschrieben, CI-Lauf 46188690126) |
 | A29 (Barrierefreiheit gesamt) | automatisiert geprüft, „in Arbeit“ bis Phase 8 (Screenreader-Stichproben, Abschluss) |
 | A28.14 (Formulare), A28.15 (echte Geräte), A14.01, A27.01, A10.56, A04.40, A04.93 | in Arbeit (Formulare in Phase 6; Geräte und Designbewertung nur durch Menschen) |
-| A06.15, A27.08 | offen – Entscheidung nötig (Abschnitt 8) |
+| A06.15, A27.08 | entschieden mit Freigabe 12: A06.15 Abschluss in Phase 7, A27.08 nach 1.1 verschoben |
 | A09.07–10, A09.13/14/18 (Seiten mit Modulen), A03.29, A23/A24 (Formulare, Spendenblock) | Phase 6 |
 
 **Backlog gesamt:** 598 offen · 109 in Arbeit · 134 umgesetzt · 721 abgenommen (von 1562). Teststatus: 589 automatisiert – bestanden, 1 manuell – bestanden, 862 geplant, 110 ohne Test („–“). Für Phase 5 sind außer A06.15 und A27.08 nur Einträge offen, die mehrere Phasen umfassen (Querschnittsanforderungen bis Phase 8/9).

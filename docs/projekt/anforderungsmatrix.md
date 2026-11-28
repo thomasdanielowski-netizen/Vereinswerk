@@ -313,11 +313,11 @@ Zuordnung jeder Einzelkomponente (Namen gemäß Plan §4–§12, z. B. Design-Ma
 | 4b | 375 | 269 | 269 / 0 / 0 |
 | 5 | 490 | 321 | 315 / 6 / 0 |
 | 6 | 415 | 240 | 237 / 2 / 1 |
-| 7 | 135 | 44 | 44 / 0 / 0 |
+| 7 | 136 | 44 | 44 / 0 / 0 |
 | 8 | 211 | 69 | 69 / 0 / 0 |
 | 9 | 121 | 68 | 67 / 0 / 1 |
 
-Stand: Freigabe 11 (28.11.2026), aus dem Backlog neu berechnet (Einträge A und E; Phasenangaben „a–b“ zählen jede Phase dazwischen); 28 Restpunkte aus 4b nach Phase 5 verschoben.
+Stand: Freigabe 12 (28.11.2026), aus dem Backlog neu berechnet (Einträge A und E; Phasenangaben „a–b“ zählen jede Phase dazwischen); A06.15 auf „5, 7“ (Abschluss in Phase 7).
 
 ## 8. P2-Umfang (Verschiebung nach 1.1 nur mit Abstimmung)
 
@@ -330,7 +330,7 @@ Stand: Freigabe 11 (28.11.2026), aus dem Backlog neu berechnet (Einträge A und 
 | A14.12 | Galerievariante: Galerie mit Filterfunktion | 5 | T-E2E-GALLERY-FILTER, T-A11Y-KEYBOARD |
 | A20.19 | Darstellung: Kalenderansicht | 5, 6 | T-E2E-EVENT-CALENDAR, T-A11Y-KEYBOARD, T-VIS-ARCHIVES |
 | A25.35 | Optionale Proof-of-Work-Prüfung ohne externe Dienste | 6 | T-UNIT-FORM-SPAM, T-A11Y-FORMS |
-| A27.08 | Optionaler Effekt: Optionaler Parallax-Effekt | 5 | T-E2E-ANIMATION, T-PERF-LIGHTHOUSE |
+| A27.08 | Optionaler Effekt: Optionaler Parallax-Effekt | 5 → **verschoben → 1.1** (Freigabe 12) | T-E2E-ANIMATION, T-PERF-LIGHTHOUSE |
 
 ## 9. P3 (außerhalb des Auftragsumfangs bzw. nach 1.0)
 

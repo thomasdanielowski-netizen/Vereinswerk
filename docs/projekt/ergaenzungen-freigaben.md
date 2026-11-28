@@ -435,3 +435,18 @@ Wortlaut: „5a freigegeben, plane Phase 5b“; dazu die Auswahl auf die Planung
 | Restpunkte | **alle in Teilphase 5b**: mobile Navigation A15.23–32, zweites Logo A15.10, Fußbereich-Elemente A16.09–22, Schieberegler mit Zahlenfeld A05.38, Vererbung E04.10/12 (bisher Phase „3, 4b“ bzw. „4b“, jetzt „5“) sowie die offenen Punkte aus 5a |
 | Downloads | eigener Block `wir-mittendrin/downloads` im Begleitplugin; gespeichert als einfache Linkliste, Angaben aus der Mediathek ergänzt der Server (ADR-031) |
 | Phase 5b | beginnt nach Plan auf Branch `claude/phase-5b-seiten`; Version am Ende 0.6.0 |
+
+## Freigabe 12 – Teilphase 5b und Plan 6a (28.11.2026)
+
+Wortlaut: „5b freigegeben, plane Phase 6“; dazu die Auswahl auf die Planungsfragen. Plan 6a freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 5b | freigegeben; die in 5b umgesetzten Backlog-Einträge (134) sind damit abgenommen. Phase 5 ist abgeschlossen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; Screenreader-Tests, echte Geräte und Designbewertung stehen weiter aus |
+| ADR-033 | **entschieden** (ganze Seiten aus Abschnitten, Beitragsdarstellung über Klassen, statische Vorschaubilder); Kategorien-Filter als Links für Beiträge (A19.14) bestätigt |
+| A06.15 | erweiterte responsive Einstellungen im Expertenmodus: Abschluss in **Phase 7** (Feinschliff); Phase „5, 7“ |
+| A27.08 | Parallax (P2): **verschoben → 1.1** (Zustimmung nach Plan §22, P2) |
+| Aufteilung Phase 6 | **6a Inhaltsmodule** (Projekte, Veranstaltungen, Personen, Partner, Filter, Modul-Seitenvorlagen) und **6b** (Formulare, Spenden, Mitgliedschaft, Datenschutz-Einbettungen, SEO-Basis, Integrationen, Vorbereitung Nutzertest-Runde 2), je mit eigenem Bericht und eigener Freigabe |
+| Kalender A20.19 | serverseitig gerenderte **Monatsansicht ohne JavaScript** mit Vor/Zurück-Links (cachebar); unter 600 px automatisch als Liste |
+| Beispieldaten der Module | **ja**, im Einrichtungsassistenten und Schnellstart: 3 Projekte, 4 Termine (einer wiederkehrend), 6 Personen, 6 Partner; Bilder CC0 oder selbst erstellt; gekennzeichnet (`_wir_mittendrin_demo`), unveränderte Einträge mit einem Klick entfernbar (ADR-021) |
+| Phase 6a | beginnt nach Plan auf Branch `claude/phase-6a-module`; Version am Ende 0.7.0 |

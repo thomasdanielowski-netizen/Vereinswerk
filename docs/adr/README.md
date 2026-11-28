@@ -38,7 +38,7 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-030 | Produktname „Wir-mittendrin“ statt „Vereinswerk“ (Schreibweisen, keine Migration, `Update URI` nach ADR-004) | entschieden (28.11.2026; Freigaben 9 und 10) | [ADR-030-produktname-wir-mittendrin.md](ADR-030-produktname-wir-mittendrin.md) |
 | ADR-031 | Eigene Blöcke im Begleitplugin: statisch gespeichert, Skript-Module, Sperre ohne Plugin | entschieden (Freigabe 11) | [ADR-031-plugin-bloecke.md](ADR-031-plugin-bloecke.md) |
 | ADR-032 | Smartphone-Bildfokus und Animationen als Erweiterung von Core-Blöcken | entschieden (Freigabe 11) | [ADR-032-bildfokus-animationen.md](ADR-032-bildfokus-animationen.md) |
-| ADR-033 | Ganze Seiten als zusammengesetzte Vorlagen, Beitragsdarstellung über Klassen, statische Vorschaubilder | vorgeschlagen (Teilphase 5b) | [ADR-033-seitenvorlagen-vorschaubilder.md](ADR-033-seitenvorlagen-vorschaubilder.md) |
+| ADR-033 | Ganze Seiten als zusammengesetzte Vorlagen, Beitragsdarstellung über Klassen, statische Vorschaubilder | entschieden (Freigabe 12) | [ADR-033-seitenvorlagen-vorschaubilder.md](ADR-033-seitenvorlagen-vorschaubilder.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 
