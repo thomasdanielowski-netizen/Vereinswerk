@@ -22,19 +22,19 @@ export function ContrastLight( {
 		<p className={ `vwa-contrast vwa-contrast--${ rating.level }` }>
 			<span className="vwa-contrast__icon" aria-hidden="true" />
 			<span>
-				<strong>{ rating.label }</strong>
+				<strong>{ rating.label }</strong>{ ' ' }
 				{ against
 					? sprintf(
 							/* translators: 1: background name, 2: contrast ratio, e.g. "4,5 : 1". */
-							__( ' on %1$s · contrast %2$s', 'vereinswerk' ),
+							__( 'on %1$s · contrast %2$s', 'vereinswerk' ),
 							against,
 							rating.ratio
-					  )
+						)
 					: sprintf(
 							/* translators: %s: contrast ratio, e.g. "4,5 : 1". */
-							__( ' · contrast %s', 'vereinswerk' ),
+							__( '· contrast %s', 'vereinswerk' ),
 							rating.ratio
-					  ) }
+						) }
 			</span>
 		</p>
 	);

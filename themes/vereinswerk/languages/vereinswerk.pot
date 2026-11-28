@@ -9,32 +9,32 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T10:43:42+00:00\n"
+"POT-Creation-Date: 2026-11-28T10:46:07+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: vereinswerk\n"
 
-#: packages/admin-ui/src/components/action-bar.js:20
+#: packages/admin-ui/src/components/action-bar.js:23
 msgid "Actions"
 msgstr ""
 
-#: packages/admin-ui/src/components/action-bar.js:30
+#: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
 #: src/admin/settings-form.js:245
 msgid "Publish"
 msgstr ""
 
-#: packages/admin-ui/src/components/action-bar.js:40
+#: packages/admin-ui/src/components/action-bar.js:44
 #: src/admin/settings-form.js:252
 msgid "Save draft"
 msgstr ""
 
-#: packages/admin-ui/src/components/action-bar.js:49
+#: packages/admin-ui/src/components/action-bar.js:53
 #: src/admin/designs.js:91
 msgid "Preview"
 msgstr ""
 
-#: packages/admin-ui/src/components/action-bar.js:54
+#: packages/admin-ui/src/components/action-bar.js:58
 #: src/admin/settings-form.js:259
 msgid "Discard changes"
 msgstr ""
@@ -42,13 +42,13 @@ msgstr ""
 #. translators: 1: background name, 2: contrast ratio, e.g. "4,5 : 1".
 #: packages/admin-ui/src/components/color-field.js:29
 #, js-format
-msgid " on %1$s · contrast %2$s"
+msgid "on %1$s · contrast %2$s"
 msgstr ""
 
 #. translators: %s: contrast ratio, e.g. "4,5 : 1".
 #: packages/admin-ui/src/components/color-field.js:35
 #, js-format
-msgid " · contrast %s"
+msgid "· contrast %s"
 msgstr ""
 
 #: packages/admin-ui/src/components/color-field.js:77
@@ -72,111 +72,111 @@ msgstr ""
 msgid "Close message"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:36
+#: packages/admin-ui/src/components/small.js:29
 msgid "Visible"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:37
+#: packages/admin-ui/src/components/small.js:30
 #: src/editor/page-structure.js:152
 msgid "Hidden"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:52
+#: packages/admin-ui/src/components/small.js:45
 msgid "Default of the design"
 msgstr ""
 
 #. translators: %s: default value, e.g. "Medium".
-#: packages/admin-ui/src/components/small.js:67
+#: packages/admin-ui/src/components/small.js:60
 #, js-format
 msgid "Restore default: %s"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:70
+#: packages/admin-ui/src/components/small.js:63
 msgid "Restore default"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:90
+#: packages/admin-ui/src/components/small.js:79
 msgid "Advanced"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:103
+#: packages/admin-ui/src/components/small.js:92
 msgid "Visible on:"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:108
+#: packages/admin-ui/src/components/small.js:97
 msgid "Show"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:129
+#: packages/admin-ui/src/components/small.js:114
 #: src/editor/index.js:138
 msgid "Global"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:130
+#: packages/admin-ui/src/components/small.js:115
 #: src/editor/index.js:158
 msgid "Individual"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:134
+#: packages/admin-ui/src/components/small.js:119
 #: src/editor/index.js:176
 msgid "Use global setting"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:161
+#: packages/admin-ui/src/components/small.js:146
 msgid "What can I set here?"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:162
+#: packages/admin-ui/src/components/small.js:147
 msgid "What does a change do?"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:163
+#: packages/admin-ui/src/components/small.js:148
 msgid "What is recommended?"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:164
+#: packages/admin-ui/src/components/small.js:149
 msgid "Where do I see the change?"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:165
+#: packages/admin-ui/src/components/small.js:150
 msgid "How do I undo it?"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:168
-#: packages/admin-ui/src/components/small.js:177
+#: packages/admin-ui/src/components/small.js:155
+#: packages/admin-ui/src/components/small.js:165
 msgid "Help for this page"
 msgstr ""
 
-#: packages/admin-ui/src/components/small.js:176
+#: packages/admin-ui/src/components/small.js:164
 msgid "Hide help"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:18
+#: packages/admin-ui/src/logic.js:21
 msgid "Cannot be checked"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:22
+#: packages/admin-ui/src/logic.js:29
 msgid "Easy to read"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:29
+#: packages/admin-ui/src/logic.js:37
 msgid "Easy to read (large text)"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:34
+#: packages/admin-ui/src/logic.js:42
 msgid "Only suitable for large text"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:37
+#: packages/admin-ui/src/logic.js:48
 msgid "Hard to read"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:86
+#: packages/admin-ui/src/logic.js:98
 msgid "All changes are published."
 msgstr ""
 
 #. translators: %d: number of unpublished changes.
-#: packages/admin-ui/src/logic.js:90
+#: packages/admin-ui/src/logic.js:102
 #, js-format
 msgid "You are looking at an unpublished draft (%d change)."
 msgid_plural "You are looking at an unpublished draft (%d changes)."

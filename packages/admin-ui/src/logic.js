@@ -15,11 +15,19 @@ import { AA, contrast, formatRatio } from '../../contrast/index.js';
 export function contrastRating( foreground, background, large = false ) {
 	const ratio = contrast( foreground, background );
 	if ( ratio === null ) {
-		return { level: 'unknown', ratio: '–', label: __( 'Cannot be checked', 'vereinswerk' ) };
+		return {
+			level: 'unknown',
+			ratio: '–',
+			label: __( 'Cannot be checked', 'vereinswerk' ),
+		};
 	}
 	const text = formatRatio( ratio ).replace( '.', ',' ) + ' : 1';
 	if ( ratio >= AA.text ) {
-		return { level: 'good', ratio: text, label: __( 'Easy to read', 'vereinswerk' ) };
+		return {
+			level: 'good',
+			ratio: text,
+			label: __( 'Easy to read', 'vereinswerk' ),
+		};
 	}
 	if ( ratio >= AA.large ) {
 		return large
@@ -34,7 +42,11 @@ export function contrastRating( foreground, background, large = false ) {
 					label: __( 'Only suitable for large text', 'vereinswerk' ),
 				};
 	}
-	return { level: 'poor', ratio: text, label: __( 'Hard to read', 'vereinswerk' ) };
+	return {
+		level: 'poor',
+		ratio: text,
+		label: __( 'Hard to read', 'vereinswerk' ),
+	};
 }
 
 /**

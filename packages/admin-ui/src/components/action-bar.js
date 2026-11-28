@@ -17,7 +17,11 @@ export default function ActionBar( {
 	label,
 } ) {
 	return (
-		<div className="vwa-action-bar" role="group" aria-label={ label ?? __( 'Actions', 'vereinswerk' ) }>
+		<div
+			className="vwa-action-bar"
+			role="group"
+			aria-label={ label ?? __( 'Actions', 'vereinswerk' ) }
+		>
 			<div className="vwa-action-bar__main">
 				{ onPublish && (
 					<Button

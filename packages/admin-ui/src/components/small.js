@@ -12,14 +12,7 @@ import {
 	undo,
 } from '@wordpress/icons';
 
-export function ToggleText( {
-	label,
-	checked,
-	onChange,
-	on,
-	off,
-	help,
-} ) {
+export function ToggleText( { label, checked, onChange, on, off, help } ) {
 	return (
 		<ToggleControl
 			__nextHasNoMarginBottom
@@ -33,8 +26,8 @@ export function ToggleText( {
 						}
 					>
 						{ checked
-							? on ?? __( 'Visible', 'vereinswerk' )
-							: off ?? __( 'Hidden', 'vereinswerk' ) }
+							? ( on ?? __( 'Visible', 'vereinswerk' ) )
+							: ( off ?? __( 'Hidden', 'vereinswerk' ) ) }
 					</span>
 				</span>
 			}
@@ -66,17 +59,13 @@ export function ResetToDefault( { defaultLabel, onReset, isDefault } ) {
 						/* translators: %s: default value, e.g. "Medium". */
 						__( 'Restore default: %s', 'vereinswerk' ),
 						defaultLabel
-				  )
+					)
 				: __( 'Restore default', 'vereinswerk' ) }
 		</Button>
 	);
 }
 
-export function Advanced( {
-	children,
-	label,
-	initialOpen = false,
-} ) {
+export function Advanced( { children, label, initialOpen = false } ) {
 	const [ open, setOpen ] = useState( initialOpen );
 	return (
 		<div className={ 'vwa-advanced' + ( open ? ' is-open' : '' ) }>
@@ -112,11 +101,7 @@ export function WhereVisible( { where, onShow } ) {
 	);
 }
 
-export function InheritanceBadge( {
-	isGlobal,
-	onUseGlobal,
-	globalLabel,
-} ) {
+export function InheritanceBadge( { isGlobal, onUseGlobal, globalLabel } ) {
 	return (
 		<span className="vwa-inheritance">
 			<span
@@ -126,7 +111,7 @@ export function InheritanceBadge( {
 				}
 			>
 				{ isGlobal
-					? globalLabel ?? __( 'Global', 'vereinswerk' )
+					? ( globalLabel ?? __( 'Global', 'vereinswerk' ) )
 					: __( 'Individual', 'vereinswerk' ) }
 			</span>
 			{ ! isGlobal && onUseGlobal && (
@@ -165,7 +150,10 @@ export function HelpBlock( {
 		[ __( 'How do I undo it?', 'vereinswerk' ), undoText ],
 	].filter( ( [ , text ] ) => text );
 	return (
-		<aside className="vwa-help" aria-label={ __( 'Help for this page', 'vereinswerk' ) }>
+		<aside
+			className="vwa-help"
+			aria-label={ __( 'Help for this page', 'vereinswerk' ) }
+		>
 			<Button
 				className="vwa-help__toggle"
 				icon={ helpIcon }
