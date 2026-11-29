@@ -83,7 +83,9 @@ test.describe( 'Vorlagen in allen Designs (T-VIS-PATTERNS)', () => {
 				content,
 			},
 		} );
-		pageUrl = new URL( created.link ).pathname;
+		// Fester Kalendermonat ohne „heute“ (Veranstaltungskalender, Phase 6a): Referenzbilder
+		// hängen nicht vom Tagesdatum ab.
+		pageUrl = `${ new URL( created.link ).pathname }?wm-month=2030-06`;
 		await context.dispose();
 	} );
 

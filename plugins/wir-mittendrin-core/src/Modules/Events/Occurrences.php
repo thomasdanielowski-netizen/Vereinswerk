@@ -168,18 +168,14 @@ final class Occurrences {
 			return $found;
 		}
 		$table = self::table();
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- eigene Tabelle, eigener Cache.
 		if ( 'past' === $scope ) {
-			$sql = $wpdb->prepare(
-				"SELECT o.event_id FROM {$table} o INNER JOIN {$wpdb->posts} p ON p.ID = o.event_id AND p.post_status = 'publish' GROUP BY o.event_id HAVING MAX(o.end_utc) < %s ORDER BY MAX(o.end_utc) DESC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellennamen.
-				$now
-			);
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT o.event_id FROM %i o INNER JOIN %i p ON p.ID = o.event_id AND p.post_status = 'publish' GROUP BY o.event_id HAVING MAX(o.end_utc) < %s ORDER BY MAX(o.end_utc) DESC", $table, $wpdb->posts, $now ) );
 		} else {
-			$sql = $wpdb->prepare(
-				"SELECT o.event_id FROM {$table} o INNER JOIN {$wpdb->posts} p ON p.ID = o.event_id AND p.post_status = 'publish' WHERE o.end_utc >= %s GROUP BY o.event_id ORDER BY MIN(o.start_utc) ASC", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Tabellennamen.
-				$now
-			);
+			$ids = $wpdb->get_col( $wpdb->prepare( "SELECT o.event_id FROM %i o INNER JOIN %i p ON p.ID = o.event_id AND p.post_status = 'publish' WHERE o.end_utc >= %s GROUP BY o.event_id ORDER BY MIN(o.start_utc) ASC", $table, $wpdb->posts, $now ) );
 		}
-		$ids = array_map( 'intval', (array) $wpdb->get_col( $sql ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.NotPrepared -- vorbereitet, eigener Cache.
+		// phpcs:enable
+		$ids = array_map( 'intval', (array) $ids );
 		wp_cache_set( $key, $ids, 'wir_mittendrin', HOUR_IN_SECONDS );
 		return $ids;
 	}
@@ -196,10 +192,10 @@ final class Occurrences {
 		self::install();
 		$table = self::table();
 		$now   = ( $now ?? new DateTimeImmutable( 'now', new DateTimeZone( 'UTC' ) ) )->setTimezone( new DateTimeZone( 'UTC' ) )->format( 'Y-m-d H:i:s' );
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- eigene Tabelle.
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT start_utc, end_utc, local_date FROM {$table} WHERE event_id = %d AND end_utc >= %s ORDER BY start_utc ASC LIMIT 1", $post_id, $now ), ARRAY_A );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- eigene Tabelle.
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT start_utc, end_utc, local_date FROM %i WHERE event_id = %d AND end_utc >= %s ORDER BY start_utc ASC LIMIT 1', $table, $post_id, $now ), ARRAY_A );
 		if ( ! $row ) {
-			$row = $wpdb->get_row( $wpdb->prepare( "SELECT start_utc, end_utc, local_date FROM {$table} WHERE event_id = %d ORDER BY start_utc DESC LIMIT 1", $post_id ), ARRAY_A );
+			$row = $wpdb->get_row( $wpdb->prepare( 'SELECT start_utc, end_utc, local_date FROM %i WHERE event_id = %d ORDER BY start_utc DESC LIMIT 1', $table, $post_id ), ARRAY_A );
 		}
 		// phpcs:enable
 		return $row ? array(
@@ -219,8 +215,8 @@ final class Occurrences {
 	public static function on( int $post_id, string $date ): ?array {
 		global $wpdb;
 		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- eigene Tabelle.
-		$row = $wpdb->get_row( $wpdb->prepare( "SELECT start_utc, end_utc, local_date FROM {$table} WHERE event_id = %d AND local_date = %s LIMIT 1", $post_id, $date ), ARRAY_A );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- eigene Tabelle.
+		$row = $wpdb->get_row( $wpdb->prepare( 'SELECT start_utc, end_utc, local_date FROM %i WHERE event_id = %d AND local_date = %s LIMIT 1', $table, $post_id, $date ), ARRAY_A );
 		return $row ? array(
 			'start' => (string) $row['start_utc'],
 			'end'   => (string) $row['end_utc'],
@@ -239,8 +235,8 @@ final class Occurrences {
 		global $wpdb;
 		$table = self::table();
 		$now   = gmdate( 'Y-m-d H:i:s' );
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- eigene Tabelle.
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT start_utc, end_utc, local_date FROM {$table} WHERE event_id = %d AND end_utc >= %s ORDER BY start_utc ASC LIMIT %d", $post_id, $now, $limit ), ARRAY_A );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- eigene Tabelle.
+		$rows = (array) $wpdb->get_results( $wpdb->prepare( 'SELECT start_utc, end_utc, local_date FROM %i WHERE event_id = %d AND end_utc >= %s ORDER BY start_utc ASC LIMIT %d', $table, $post_id, $now, $limit ), ARRAY_A );
 		return array_map(
 			static fn( array $r ): array => array(
 				'start' => (string) $r['start_utc'],
@@ -263,14 +259,14 @@ final class Occurrences {
 		global $wpdb;
 		self::install();
 		$table = self::table();
-		$join  = '';
-		$args  = array( $to_utc, $from_utc );
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery -- eigene Tabelle.
 		if ( $term ) {
-			$join = " INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = o.event_id INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.term_id = %d";
-			$args = array( $term, $to_utc, $from_utc );
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT o.event_id, o.start_utc, o.end_utc, o.local_date FROM %i o INNER JOIN %i p ON p.ID = o.event_id AND p.post_status = 'publish' INNER JOIN %i tr ON tr.object_id = o.event_id INNER JOIN %i tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.term_id = %d WHERE o.start_utc < %s AND o.end_utc > %s ORDER BY o.start_utc ASC LIMIT 500", $table, $wpdb->posts, $wpdb->term_relationships, $wpdb->term_taxonomy, $term, $to_utc, $from_utc ), ARRAY_A );
+		} else {
+			$rows = $wpdb->get_results( $wpdb->prepare( "SELECT o.event_id, o.start_utc, o.end_utc, o.local_date FROM %i o INNER JOIN %i p ON p.ID = o.event_id AND p.post_status = 'publish' WHERE o.start_utc < %s AND o.end_utc > %s ORDER BY o.start_utc ASC LIMIT 500", $table, $wpdb->posts, $to_utc, $from_utc ), ARRAY_A );
 		}
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- eigene Tabelle, Platzhalter vorbereitet (Anzahl je nach Kategorie).
-		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT o.event_id, o.start_utc, o.end_utc, o.local_date FROM {$table} o INNER JOIN {$wpdb->posts} p ON p.ID = o.event_id AND p.post_status = 'publish'{$join} WHERE o.start_utc < %s AND o.end_utc > %s ORDER BY o.start_utc ASC LIMIT 500", ...$args ), ARRAY_A );
+		// phpcs:enable
+		$rows = (array) $rows;
 		return array_map(
 			static fn( array $r ): array => array(
 				'event_id' => (int) $r['event_id'],

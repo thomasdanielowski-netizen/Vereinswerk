@@ -223,7 +223,12 @@ test.describe( 'Seiten, Startseiten und Archive (T-VIS-PAGE-TEMPLATES)', () => {
 							external.push( req.url() );
 						}
 					} );
-					await page.goto( target.url, { waitUntil: 'networkidle' } );
+					// Fester Kalendermonat ohne „heute“ (Veranstaltungskalender, Phase 6a).
+					const url =
+						target.kind === 'archiv'
+							? target.url
+							: `${ target.url }?wm-month=2030-06`;
+					await page.goto( url, { waitUntil: 'networkidle' } );
 					await page.addStyleTag( {
 						content:
 							'*,*::before,*::after{transition:none!important;animation:none!important}',
