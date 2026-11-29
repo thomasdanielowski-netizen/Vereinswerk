@@ -104,7 +104,7 @@
 | UX-Tests lokal | **185 / 185 bestanden** (58 neu für die Leiste, 8 für den neuen Verwaltungsbildschirm) |
 | Lint JS/CSS | ohne Fehler |
 | `npm run check` | bestanden (Backlog mit W01–W13) |
-| CI | wird nach dem Commit dieses Berichts nachgetragen |
+| CI | Lauf 46306967172: UX-Job **fehlgeschlagen** (56 Tests, 404 und Skriptfehler: sieben gebaute WordPress-Dateien der Aufnahmen unter `build/` und `dist/` waren durch `.gitignore` nicht im Repository; lokal vorhanden). Behoben mit Ausnahmeregel in `.gitignore`, vorab in einer sauberen Kopie des Repository-Stands geprüft (185/185). Lauf 46308039796: **17 von 17 Jobs grün** |
 
 ---
 
@@ -118,6 +118,7 @@
 | Schalter „Hoher Kontrast“ im dunklen Modus weiß auf weiß | Sichtprüfung | behoben |
 | Bilder der Demos in der Aufnahme vertauscht (gleiche Dateinamen je Demo) | Sichtprüfung | behoben (Bilder je Design getrennt) |
 | Link-Schaltfläche unter der Mindest-Zielgröße (WCAG 2.5.8) | UX-Tests | behoben |
+| Gebaute WordPress-Dateien der Aufnahmen fehlten im Repository (`.gitignore`) | CI | behoben (Ausnahmeregel) |
 
 ---
 

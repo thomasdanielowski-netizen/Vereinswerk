@@ -869,4 +869,5 @@ Geprüft wurden nur die klickbaren Entwürfe (`docs/ux/werkzeugleiste/`, `docs/u
 | UX-Tests (`tests/ux/werkzeugleiste.spec.js`, `tests/ux/entwurf.spec.js`) | 185/185: Leiste in 4 Designs × 4 Varianten × 3 Breiten ohne schwere axe-Verstöße, ohne Überlauf und Skriptfehler; Tastaturablauf; Sitzung, „merken“, gesperrter Speicher, Zurücksetzen; Kontrast dunkel; Sprachfassungen; Vorlesen (lokal, nur online, online nach Rückfrage); ohne JavaScript; neuer Verwaltungsbildschirm in 4 Breiten × 2 Modi |
 | `T-UNIT-TOOLBAR-*`, `T-E2E-TOOLBAR-*`, `T-A11Y-TOOLBAR`, `T-VIS-TOOLBAR`, `T-PERF-TOOLBAR`, `T-SEC-TOOLBAR-PRIVACY` | **nicht durchgeführt** – gelten für das Produkt (7b-2); die Entwurfstests nehmen die Abläufe vorweg |
 | `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
+| CI-Job „UX-Entwürfe“ | Lauf 46306967172 fehlgeschlagen (Dateien durch `.gitignore` ausgeschlossen), nach Fix Lauf 46308039796: 17/17 Jobs grün |
 
