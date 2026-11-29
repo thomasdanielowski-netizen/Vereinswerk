@@ -51,7 +51,7 @@ final class Render {
 		}
 		$result = Handler::result( $form_id );
 		if ( $result && 'sent' === $result['status'] ) {
-			return '<div ' . $wrapper . '><div class="wm-form__success" role="status" tabindex="-1" data-wm-focus>'
+			return '<div ' . $wrapper . ' data-wp-interactive="wir-mittendrin/form"><div class="wm-form__success" role="status" tabindex="-1" data-wm-focus data-wp-init="callbacks.focus">'
 				. wpautop( esc_html( $result['message'] ) )
 				. '<p><a href="' . esc_url( remove_query_arg( 'wm-sent' ) . '#wm-form-' . $form_id ) . '">' . esc_html__( 'Send another message', 'wir-mittendrin-core' ) . '</a></p></div></div>';
 		}
@@ -74,7 +74,7 @@ final class Render {
 					$items .= '<li><a href="#' . esc_attr( self::id( $form_id, $field['name'] ) ) . '">' . esc_html( $field['label'] ) . ': ' . esc_html( $result['errors'][ $field['name'] ] ) . '</a></li>';
 				}
 			}
-			$summary = '<div class="wm-form__summary" role="alert" tabindex="-1" data-wm-focus><p><strong>' . esc_html( $result['message'] ) . '</strong></p>'
+			$summary = '<div class="wm-form__summary" role="alert" tabindex="-1" data-wm-focus data-wp-init="callbacks.focus"><p><strong>' . esc_html( $result['message'] ) . '</strong></p>'
 				. ( '' !== $items ? '<ul>' . $items . '</ul>' : '' ) . '</div>';
 		}
 		$pow     = Settings::pow_bits();

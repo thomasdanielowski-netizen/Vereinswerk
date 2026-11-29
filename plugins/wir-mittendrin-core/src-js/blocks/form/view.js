@@ -3,7 +3,12 @@
  * Token aus der Seite. Mit JavaScript: frisches, einmaliges Token beim ersten Eingeben, kurze
  * Wartezeit bei sehr schnellem Absenden, optional Proof-of-Work – danach normales Absenden.
  */
-import { store, getContext, withSyncEvent } from '@wordpress/interactivity';
+import {
+	store,
+	getContext,
+	getElement,
+	withSyncEvent,
+} from '@wordpress/interactivity';
 import { solve } from './pow';
 
 const MIN_TIME = 3200;
@@ -67,10 +72,10 @@ store( 'wir-mittendrin/form', {
 			form.submit();
 		} ),
 	},
+	callbacks: {
+		// Nach dem Absenden: Meldung bzw. Fehlerübersicht in den Fokus (auch für Screenreader).
+		focus() {
+			getElement().ref.focus();
+		},
+	},
 } );
-
-// Nach dem Absenden: Meldung bzw. Fehlerübersicht in den Fokus (auch für Screenreader).
-const focus = document.querySelector( '.wm-form [data-wm-focus]' );
-if ( focus ) {
-	focus.focus();
-}

@@ -2,6 +2,8 @@
  * Globale Vorbereitung: REST-Anmeldung, Theme aktivieren, Plugin aktiv, Testdaten bereinigen.
  * Die Admin-Oberfläche läuft im Test auf Englisch (Quellstrings), damit Hilfsfunktionen greifen.
  */
+const path = require( 'node:path' );
+const { execFileSync } = require( 'node:child_process' );
 const { request } = require( '@playwright/test' );
 const { RequestUtils } = require( '@wordpress/e2e-test-utils-playwright' );
 
@@ -21,4 +23,16 @@ module.exports = async function globalSetup( config ) {
 	} );
 	await requestUtils.deleteAllPages();
 	await requestContext.dispose();
+	// Plugins der Kompatibilitätstests (Teilphase 6b) bereitstellen, nicht aktivieren.
+	try {
+		execFileSync(
+			'node',
+			[ path.join( __dirname, '../../tools/local-env/test-plugins.mjs' ) ],
+			{ stdio: 'inherit' }
+		);
+	} catch ( error ) {
+		// Ohne Netz: Tests, die ein Plugin brauchen, werden übersprungen.
+		// eslint-disable-next-line no-console
+		console.warn( 'Testplugins nicht verfügbar:', error.message );
+	}
 };
