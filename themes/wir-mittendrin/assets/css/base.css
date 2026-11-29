@@ -176,6 +176,42 @@ mark:not(.has-inline-color) {
 	}
 }
 
+/*
+ * Systemeinstellung „mehr Kontrast“ (W05.18, Konzept §8): wirkt auch ohne
+ * Werkzeugleiste. Fokus dicker, Links unterstrichen, Ränder an Feldern und
+ * Karten.
+ */
+@media (prefers-contrast: more) {
+
+	:focus-visible {
+		outline-width: 3px !important;
+	}
+
+	:where(main) a:not(.wp-element-button, .wp-block-button__link) {
+		text-decoration: underline;
+	}
+
+	:where(input, select, textarea),
+	:where(.wp-block-post, .wm-card, [class*="is-style-karte"]) {
+		border: 2px solid currentcolor;
+	}
+}
+
+/*
+ * Kontrastdesign des Systems (forced-colors): eigene Bedienelemente behalten
+ * sichtbare Ränder in Systemfarben.
+ */
+@media (forced-colors: active) {
+
+	:where(.wp-element-button, .wp-block-button__link, [class*="slider__"] button) {
+		border: 1px solid ButtonText;
+	}
+
+	:focus-visible {
+		outline: 3px solid Highlight !important;
+	}
+}
+
 /* ---------------------------------------------------------------------------
  * Kopfbereich: fixiert und transparent über dem Banner (Varianten
  * „transparent“, „klassisch“).
@@ -268,6 +304,30 @@ header.wp-block-template-part .vw-site-header {
 	.vw-site-header .vw-header-button {
 		display: none;
 	}
+}
+
+/*
+ * Menü-Button statt Hauptmenü, wenn es nicht in eine Zeile passt (OE-11,
+ * Freigabe 16; `vw-nav-collapsed` setzt ein kleines Skript nach Messung) und
+ * ab Schriftstufe 150 % der Werkzeugleiste (Konzept §7). Der Kopf darf dann
+ * umbrechen; ohne JavaScript bleibt der Umbruch des Menüs.
+ */
+html:is([data-vw-text="150"], [data-vw-text="175"], [data-vw-text="200"]) .vw-site-header .alignwide.is-layout-flex:has(> .vw-brand) {
+	flex-wrap: wrap;
+}
+
+html:is([data-vw-text="150"], [data-vw-text="175"], [data-vw-text="200"]) .vw-site-header .wp-block-navigation__responsive-container-open:not(.always-shown),
+.vw-site-header .vw-nav-collapsed .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: flex !important;
+}
+
+html:is([data-vw-text="150"], [data-vw-text="175"], [data-vw-text="200"]) .vw-site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open),
+.vw-site-header .vw-nav-collapsed .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+	display: none !important;
+}
+
+html:is([data-vw-text="150"], [data-vw-text="175"], [data-vw-text="200"]) .vw-site-header .vw-header-button .wp-block-button__link {
+	white-space: normal;
 }
 
 /* Zweizeiliger Kopfbereich: Infoleiste + Hauptzeile. */
@@ -804,7 +864,9 @@ body.vw-card-space-grosszuegig {
 }
 
 .wm-no-motion .wm-anim,
-.wm-no-motion .wm-anim img {
+.wm-no-motion .wm-anim img,
+html[data-vw-motion="aus"] .wm-anim,
+html[data-vw-motion="aus"] .wm-anim img {
 	transition: none !important;
 	transform: none !important;
 	opacity: 1 !important;
@@ -830,17 +892,41 @@ body.vw-card-space-grosszuegig {
  * Wirken über Klassen am <body>; leere Auswahl = Werte des Designs.
  * ------------------------------------------------------------------------- */
 
-/* Schriftgröße insgesamt (A17.20): skaliert alle rem-Werte. */
+/*
+ * Schriftgröße insgesamt (A17.20) und Schriftstufe der Werkzeugleiste (W04,
+ * Konzept §7): eine Regel, Website-Standard × Wahl des Besuchers. Beide
+ * skalieren alle rem-Werte und überschreiben sich nicht.
+ */
+:root {
+	font-size: calc(var(--vw-type-base, 100%) * var(--vw-text-step, 1));
+}
+
 :root:has(body.vw-type-kompakt) {
-	font-size: 93.75%;
+	--vw-type-base: 93.75%;
 }
 
 :root:has(body.vw-type-gross) {
-	font-size: 112.5%;
+	--vw-type-base: 112.5%;
 }
 
 :root:has(body.vw-type-sehr-gross) {
-	font-size: 125%;
+	--vw-type-base: 125%;
+}
+
+html[data-vw-text="125"] {
+	--vw-text-step: 1.25;
+}
+
+html[data-vw-text="150"] {
+	--vw-text-step: 1.5;
+}
+
+html[data-vw-text="175"] {
+	--vw-text-step: 1.75;
+}
+
+html[data-vw-text="200"] {
+	--vw-text-step: 2;
 }
 
 /* Gewicht und Laufweite der Überschriften (A17.21, A17.23). */

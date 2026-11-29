@@ -33,6 +33,35 @@ final class MobileNav {
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_script' ) );
 		add_filter( 'render_block_core/navigation', array( self::class, 'render_navigation' ) );
+		add_filter( 'render_block_core/navigation', array( self::class, 'nav_fit' ), 25, 2 );
+	}
+
+	/**
+	 * Wurde das Mess-Skript schon ausgegeben?
+	 *
+	 * @var bool
+	 */
+	private static bool $fit_printed = false;
+
+	/**
+	 * Hauptmenü, das nicht in eine Zeile passt: Menü-Button statt Umbruch (OE-11, Freigabe 16).
+	 * Kleines Skript direkt nach dem Menü (kein Aufblitzen), nur für das Hauptmenü mit Overlay.
+	 *
+	 * @param string              $content HTML.
+	 * @param array<string,mixed> $block   Block.
+	 */
+	public static function nav_fit( string $content, array $block ): string {
+		if ( self::$fit_printed || is_admin() || ! str_contains( (string) ( $block['attrs']['className'] ?? '' ), 'vw-main-nav' ) || ! str_contains( $content, 'wp-block-navigation__responsive-container-open' ) ) {
+			return $content;
+		}
+		$file = Theme::path( 'assets/js/nav-fit.js' );
+		$code = is_readable( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Themes.
+		$code = trim( (string) preg_replace( array( '#/\*.*?\*/#s', '/\s*\n\s*/' ), array( '', '' ), $code ) );
+		if ( '' === $code ) {
+			return $content;
+		}
+		self::$fit_printed = true;
+		return $content . wp_get_inline_script_tag( $code );
 	}
 
 	/**

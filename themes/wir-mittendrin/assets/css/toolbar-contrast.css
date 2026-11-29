@@ -1,0 +1,246 @@
+/*
+ * Kontrastmodi der Werkzeugleiste (Konzept §8, W05). Wird erst geladen, wenn
+ * ein Modus gewählt ist. Überschreibt nur die 22 gemeinsamen Farb-Slugs – eine
+ * Palette je Modus für alle vier Designs; keine Invertierung, Bilder und
+ * Videos bleiben unverändert.
+ */
+
+html[data-vw-contrast="hell"],
+html[data-vw-contrast="hell"] body {
+	--vwc-bg: #fff;
+	--vwc-bg-alt: #f2f2f2;
+	--vwc-ink: #000;
+	--vwc-link: #0000c8;
+	--vwc-focus: #c00000;
+	--wp--preset--color--primary: #000;
+	--wp--preset--color--primary-strong: #000;
+	--wp--preset--color--secondary: #000;
+	--wp--preset--color--accent: #000;
+	--wp--preset--color--accent-strong: #000;
+	--wp--preset--color--base: #fff;
+	--wp--preset--color--base-alt: #f2f2f2;
+	--wp--preset--color--surface: #fff;
+	--wp--preset--color--text: #000;
+	--wp--preset--color--heading: #000;
+	--wp--preset--color--link: #0000c8;
+	--wp--preset--color--button-bg: #000;
+	--wp--preset--color--button-text: #fff;
+	--wp--preset--color--border: #000;
+	--wp--preset--color--header-bg: #fff;
+	--wp--preset--color--header-text: #000;
+	--wp--preset--color--footer-bg: #f2f2f2;
+	--wp--preset--color--footer-text: #000;
+	--wp--preset--color--success: #006400;
+	--wp--preset--color--warning: #6b4500;
+	--wp--preset--color--danger: #a00000;
+	--wp--preset--color--focus: #c00000;
+}
+
+html[data-vw-contrast="dunkel"],
+html[data-vw-contrast="dunkel"] body {
+	--vwc-bg: #000;
+	--vwc-bg-alt: #121212;
+	--vwc-ink: #fff;
+	--vwc-link: #9fd3ff;
+	--vwc-focus: #ffbf00;
+	--wp--preset--color--primary: #fff;
+	--wp--preset--color--primary-strong: #fff;
+	--wp--preset--color--secondary: #fff;
+	--wp--preset--color--accent: #fff;
+	--wp--preset--color--accent-strong: #fff;
+	--wp--preset--color--base: #000;
+	--wp--preset--color--base-alt: #121212;
+	--wp--preset--color--surface: #000;
+	--wp--preset--color--text: #fff;
+	--wp--preset--color--heading: #fff;
+	--wp--preset--color--link: #9fd3ff;
+	--wp--preset--color--button-bg: #fff;
+	--wp--preset--color--button-text: #000;
+	--wp--preset--color--border: #fff;
+	--wp--preset--color--header-bg: #000;
+	--wp--preset--color--header-text: #fff;
+	--wp--preset--color--footer-bg: #121212;
+	--wp--preset--color--footer-text: #fff;
+	--wp--preset--color--success: #7cfc00;
+	--wp--preset--color--warning: #ffd27f;
+	--wp--preset--color--danger: #ff8a80;
+	--wp--preset--color--focus: #ffbf00;
+}
+
+html[data-vw-contrast="gelb"],
+html[data-vw-contrast="gelb"] body {
+	--vwc-bg: #000;
+	--vwc-bg-alt: #121212;
+	--vwc-ink: #ff0;
+	--vwc-link: #ff0;
+	--vwc-focus: #0ff;
+	--wp--preset--color--primary: #ff0;
+	--wp--preset--color--primary-strong: #ff0;
+	--wp--preset--color--secondary: #ff0;
+	--wp--preset--color--accent: #ff0;
+	--wp--preset--color--accent-strong: #ff0;
+	--wp--preset--color--base: #000;
+	--wp--preset--color--base-alt: #121212;
+	--wp--preset--color--surface: #000;
+	--wp--preset--color--text: #ff0;
+	--wp--preset--color--heading: #ff0;
+	--wp--preset--color--link: #ff0;
+	--wp--preset--color--button-bg: #ff0;
+	--wp--preset--color--button-text: #000;
+	--wp--preset--color--border: #ff0;
+	--wp--preset--color--header-bg: #000;
+	--wp--preset--color--header-text: #ff0;
+	--wp--preset--color--footer-bg: #121212;
+	--wp--preset--color--footer-text: #ff0;
+	--wp--preset--color--success: #7cfc00;
+	--wp--preset--color--warning: #ffd27f;
+	--wp--preset--color--danger: #ff8a80;
+	--wp--preset--color--focus: #0ff;
+}
+
+/*
+ * Abschnitte und Kopf/Fuß setzen eigene Werte (Fokus, Schemata, Text auf
+ * Bildern): überall gleich.
+ */
+html[data-vw-contrast] * {
+	--vw-focus: var(--vwc-focus) !important;
+	--wp--custom--focus--halo: transparent !important;
+	--wp--custom--on-image--text: var(--vwc-ink) !important;
+	--wp--custom--on-image--brandword: var(--vwc-ink) !important;
+	--wp--custom--on-image--scrim: var(--vwc-bg) !important;
+	--wp--custom--header--focus: var(--vwc-focus) !important;
+	box-shadow: none !important;
+	text-shadow: none !important;
+}
+
+html[data-vw-contrast] body,
+html[data-vw-contrast] .wp-site-blocks,
+html[data-vw-contrast] :is(header, footer, main, section, .wp-block-group, .wp-block-columns, .wp-block-column):where([class*="has-"][class*="-background-color"], [class*="is-style-abschnitt"]) {
+	color: var(--vwc-ink) !important;
+	background-color: var(--vwc-bg) !important;
+	background-image: none !important;
+}
+
+html[data-vw-contrast] :is(h1, h2, h3, h4, h5, h6, p, li, dt, dd, td, th, figcaption, label, legend, blockquote, cite, .wp-block-site-title, .wp-block-navigation-item__content) {
+	color: var(--vwc-ink) !important;
+}
+
+/* Links immer unterstrichen und in der Linkfarbe des Modus. */
+html[data-vw-contrast] a:not(.wp-element-button, .wp-block-button__link) {
+	color: var(--vwc-link) !important;
+	text-decoration: underline !important;
+	text-underline-offset: 0.15em;
+}
+
+html[data-vw-contrast] .wp-block-navigation a {
+	color: var(--vwc-ink) !important;
+}
+
+html[data-vw-contrast] .wp-block-navigation .current-menu-item > a {
+	text-decoration-thickness: 0.2em !important;
+}
+
+/* Schaltflächen: Fläche plus Rand. */
+html[data-vw-contrast] :is(.wp-element-button, .wp-block-button__link) {
+	color: var(--wp--preset--color--button-text) !important;
+	background: var(--wp--preset--color--button-bg) !important;
+	border: 2px solid var(--wp--preset--color--button-bg) !important;
+}
+
+html[data-vw-contrast] .is-style-outline > .wp-block-button__link {
+	color: var(--vwc-ink) !important;
+	background: transparent !important;
+	border-color: var(--vwc-ink) !important;
+}
+
+/* Formulare. */
+html[data-vw-contrast] :is(input:not([type="checkbox"], [type="radio"]), select, textarea) {
+	color: var(--vwc-ink) !important;
+	background: var(--vwc-bg) !important;
+	border: 2px solid var(--vwc-ink) !important;
+}
+
+html[data-vw-contrast] :is(input[type="checkbox"], input[type="radio"]) {
+	accent-color: var(--vwc-ink);
+}
+
+/* Titelbilder: Foto bleibt, Text steht auf einer fast deckenden Fläche. */
+html[data-vw-contrast] .wp-block-cover__background,
+html[data-vw-contrast] .wp-block-cover .has-background-dim {
+	background-color: var(--vwc-bg) !important;
+	opacity: 0.9 !important;
+}
+
+html[data-vw-contrast] .wp-block-cover__inner-container {
+	color: var(--vwc-ink) !important;
+}
+
+/* Karten, Boxen, Slides: Rand statt Schatten. */
+html[data-vw-contrast] :is(.wp-block-post, [class*="vw-box"], [class*="is-style-karte"], .wp-block-wir-mittendrin-slider, .wm-card) {
+	border: 2px solid var(--vwc-ink) !important;
+}
+
+/* Bildunterschriften von Galerien und Slides auf deckender Fläche. */
+html[data-vw-contrast] :is(.wp-block-gallery figcaption, .wp-block-image figcaption, [class*="slider"] figcaption) {
+	color: var(--vwc-ink) !important;
+	background: var(--vwc-bg) !important;
+}
+
+/*
+ * Slider-Steuerung und Statusmeldungen: Rand, damit sie nicht nur über Farbe
+ * erkennbar sind.
+ */
+html[data-vw-contrast] :is([class*="slider__"] button, [class*="slider"] [role="tab"]) {
+	color: var(--vwc-ink) !important;
+	background: var(--vwc-bg) !important;
+	border: 2px solid var(--vwc-ink) !important;
+}
+
+html[data-vw-contrast] :is([role="status"], [role="alert"], .wm-notice, [class*="notice"]) {
+	border: 2px solid currentcolor !important;
+}
+
+/* Dekor (Wellen, Formen) ausblenden. */
+html[data-vw-contrast] :is(.is-style-welle-unten, .is-style-welle)::after,
+html[data-vw-contrast] .wp-block-separator.is-style-welle,
+html[data-vw-contrast] [class*="vw-decor"] {
+	display: none !important;
+}
+
+/* Fokus: kräftig in der Fokusfarbe des Modus. */
+html[data-vw-contrast] :focus-visible {
+	outline: 3px solid var(--vwc-focus) !important;
+	outline-offset: 2px !important;
+}
+
+/* Die Leiste selbst. */
+html[data-vw-contrast] .vwt {
+	--vwt-bg: var(--vwc-bg-alt);
+	--vwt-surface: var(--vwc-bg);
+	--vwt-ink: var(--vwc-ink);
+	--vwt-symbol: var(--vwc-ink);
+	--vwt-line: var(--vwc-ink);
+	--vwt-on: var(--vwc-ink);
+	--vwt-on-text: var(--vwc-bg);
+}
+
+/*
+ * Logo für dunkle Flächen in den dunklen Modi (Freigabe 16), falls in den
+ * Vereinsdaten hinterlegt. Das Bild selbst bleibt unverändert.
+ */
+html:is([data-vw-contrast="dunkel"], [data-vw-contrast="gelb"]) .wp-block-site-logo:has(.vw-logo-dark) img:not(.vw-logo-dark) {
+	display: none !important;
+}
+
+html:is([data-vw-contrast="dunkel"], [data-vw-contrast="gelb"]) .wp-block-site-logo .vw-logo-dark {
+	display: block !important;
+}
+
+html[data-vw-contrast] :is(.vwt-nav-item, .vwt-menu-entry) {
+	--vwt-surface: var(--vwc-bg);
+	--vwt-ink: var(--vwc-ink);
+	--vwt-symbol: var(--vwc-ink);
+	--vwt-line: var(--vwc-ink);
+	--vwt-on: var(--vwc-ink);
+	--vwt-on-text: var(--vwc-bg);
+}

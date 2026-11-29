@@ -7,6 +7,7 @@
 
 namespace WirMittendrin\Theme;
 
+use WirMittendrin\Theme\Accessibility\Toolbar;
 use WirMittendrin\Theme\Admin\AdminRestController;
 use WirMittendrin\Theme\Admin\TransferController;
 use WirMittendrin\Theme\Admin\AdminSettings;
@@ -48,6 +49,7 @@ final class Theme {
 		MobileNav::register();
 		FooterElements::register();
 		Effects::register();
+		Toolbar::register();
 		Media::register();
 		( new DesignRestController() )->register();
 		EditorAssets::register();
