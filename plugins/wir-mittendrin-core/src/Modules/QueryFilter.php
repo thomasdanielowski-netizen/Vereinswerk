@@ -34,7 +34,7 @@ final class QueryFilter {
 				static fn( \WP_Taxonomy $t ): bool => $t->public || in_array( $t->name, array( People\Module::GROUP ), true )
 			)
 		);
-		$chosen = (array) ( $attributes['taxonomies'] ?? array() );
+		$chosen   = (array) ( $attributes['taxonomies'] ?? array() );
 		if ( $chosen ) {
 			$allowed = array_values( array_filter( $allowed, static fn( \WP_Taxonomy $t ): bool => in_array( $t->name, $chosen, true ) ) );
 		}

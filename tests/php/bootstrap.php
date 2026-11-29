@@ -33,3 +33,4 @@ tests_add_filter( 'pre_option_template', static fn() => 'wir-mittendrin' );
 tests_add_filter( 'pre_option_stylesheet', static fn() => 'wir-mittendrin' );
 
 require_once $wir_mittendrin_tests_dir . '/includes/bootstrap.php';
+require_once __DIR__ . '/ModuleTestTrait.php';

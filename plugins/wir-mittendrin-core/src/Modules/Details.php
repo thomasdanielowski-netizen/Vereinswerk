@@ -141,7 +141,8 @@ final class Details {
 		switch ( $type . ':' . $field ) {
 			case Projects::TYPE . ':status':
 				$terms = get_the_terms( $post_id, Projects::STATUS );
-				return is_array( $terms ) && $terms ? '<span class="wm-badge wm-badge--' . esc_attr( $terms[0]->slug ) . '">' . esc_html( $terms[0]->name ) . '</span>' : '';
+				// Feste Status in der Sprache der Webseite (die Begriffe tragen den Namen vom Anlegen).
+				return is_array( $terms ) && $terms ? '<span class="wm-badge wm-badge--' . esc_attr( $terms[0]->slug ) . '">' . esc_html( Projects::statuses()[ $terms[0]->slug ] ?? $terms[0]->name ) . '</span>' : '';
 			case Projects::TYPE . ':period':
 				return self::period( $meta( 'wm_start_date' ), $meta( 'wm_end_date' ) );
 			case Projects::TYPE . ':category':
@@ -228,7 +229,12 @@ final class Details {
 			case People::TYPE . ':role':
 				return esc_html( $meta( 'wm_role_title' ) );
 			case People::TYPE . ':groups':
-				return self::terms( $post_id, People::GROUP, false );
+				$terms = get_the_terms( $post_id, People::GROUP );
+				$names = array();
+				foreach ( is_array( $terms ) ? $terms : array() as $term ) {
+					$names[] = esc_html( People::groups()[ $term->slug ] ?? $term->name );
+				}
+				return implode( ', ', $names );
 			case People::TYPE . ':email':
 				$c = People::public_contact( $post_id );
 				return '' !== $c['email'] ? People::email_link( $c['email'] ) : '';
@@ -238,7 +244,7 @@ final class Details {
 			case Partners::TYPE . ':website':
 				$url = Partners::link( $post_id );
 				return '' !== $url ? '<a href="' . esc_url( $url ) . '" rel="noopener">' . esc_html( (string) preg_replace( '#^www\.#', '', (string) wp_parse_url( $url, PHP_URL_HOST ) ) ) . '</a>' : '';
-		}
+		}//end switch
 		return '';
 	}
 

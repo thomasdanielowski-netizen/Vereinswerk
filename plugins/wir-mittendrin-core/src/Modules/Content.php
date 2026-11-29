@@ -23,11 +23,11 @@ final class Content {
 	 */
 	public static function register_type( string $type, array $args ): void {
 		$defaults = array(
-			'public'       => true,
-			'show_in_rest' => true,
+			'public'        => true,
+			'show_in_rest'  => true,
 			'menu_position' => 6,
-			'supports'     => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields', 'page-attributes' ),
-			'has_archive'  => false,
+			'supports'      => array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions', 'custom-fields', 'page-attributes' ),
+			'has_archive'   => false,
 			'template_lock' => false,
 		);
 		register_post_type( $type, array_merge( $defaults, Capabilities::post_type_args( $type ), $args ) );
@@ -116,7 +116,7 @@ final class Content {
 					if ( 'integer' === ( $schema['items']['type'] ?? '' ) ) {
 						return array_values( array_filter( array_map( 'absint', $items ) ) );
 					}
-					return array_values( array_filter( array_map( static fn( $v ) => is_scalar( $v ) ? sanitize_text_field( (string) $v ) : '', $items ), 'strlen' ) );
+					return array_values( array_filter( array_map( static fn( $v ) => is_scalar( $v ) ? sanitize_text_field( (string) $v ) : '', $items ), static fn( string $v ): bool => '' !== $v ) );
 				case 'object':
 					return is_array( $value ) ? $value : array();
 				default:
@@ -134,7 +134,7 @@ final class Content {
 						return in_array( $value, $schema['enum'], true ) ? $value : ( $schema['default'] ?? '' );
 					}
 					return sanitize_text_field( (string) $value );
-			}
+			}//end switch
 		};
 	}
 
@@ -190,6 +190,18 @@ final class Content {
 			},
 			10,
 			4
+		);
+		// Feste Begriffe (A18.19–22, A21.11–14) erscheinen auf der Webseite und im Editor in der
+		// aktuellen Sprache; gespeichert ist der Name aus der Sprache beim Anlegen. In der
+		// klassischen Begriffsverwaltung bleibt der gespeicherte Name sichtbar.
+		add_filter(
+			"get_{$taxonomy}",
+			static function ( $term ) use ( $terms ) {
+				if ( $term instanceof \WP_Term && isset( $terms[ $term->slug ] ) && ! is_admin() ) {
+					$term->name = $terms[ $term->slug ];
+				}
+				return $term;
+			}
 		);
 		if ( get_option( "wir_mittendrin_terms_{$taxonomy}" ) === md5( (string) wp_json_encode( $terms ) ) ) {
 			return;

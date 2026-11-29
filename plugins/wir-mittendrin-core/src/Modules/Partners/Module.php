@@ -148,7 +148,7 @@ final class Module implements ModuleInterface {
 		$name = get_the_title( $post_id );
 		$html = (string) preg_replace( '#<a\b[^>]*>(.*?)</a>#s', '$1', $content );
 		$tags = new \WP_HTML_Tag_Processor( $html );
-		if ( $tags->next_tag( 'img' ) ) {
+		if ( $tags->next_tag( array( 'tag_name' => 'img' ) ) ) {
 			$tags->set_attribute( 'alt', '' !== $url ? '' : $name );
 			$html = $tags->get_updated_html();
 		}
@@ -178,7 +178,13 @@ final class Module implements ModuleInterface {
 	 */
 	public static function archive_order( \WP_Query $query ): void {
 		if ( ! is_admin() && $query->is_main_query() && ( $query->is_post_type_archive( self::TYPE ) || $query->is_tax( self::CATEGORY ) ) ) {
-			$query->set( 'orderby', array( 'menu_order' => 'ASC', 'title' => 'ASC' ) );
+			$query->set(
+				'orderby',
+				array(
+					'menu_order' => 'ASC',
+					'title'      => 'ASC',
+				)
+			);
 			$query->set( 'posts_per_page', 100 );
 		}
 	}

@@ -165,8 +165,8 @@ final class ModuleRegistry {
 			if ( '' === $module['class'] ) {
 				continue;
 			}
-			$on       = self::enabled( $id );
-			$content  = $content || ( $on && in_array( $id, array( 'projects', 'events', 'people', 'partners' ), true ) );
+			$on      = self::enabled( $id );
+			$content = $content || ( $on && in_array( $id, array( 'projects', 'events', 'people', 'partners' ), true ) );
 			if ( ! $on ) {
 				foreach ( call_user_func( array( $module['class'], 'blocks' ) ) as $block ) {
 					$off[] = 'wir-mittendrin/' . $block;

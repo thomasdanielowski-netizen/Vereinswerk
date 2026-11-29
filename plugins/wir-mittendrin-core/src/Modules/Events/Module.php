@@ -226,8 +226,8 @@ final class Module implements ModuleInterface {
 	/**
 	 * Öffentliche Parameter (ICS-Download, Kalendermonat, vergangene Termine).
 	 *
-	 * @param list<string> $vars Variablen.
-	 * @return list<string>
+	 * @param string[] $vars Variablen.
+	 * @return string[]
 	 */
 	public static function query_vars( array $vars ): array {
 		return array_merge( $vars, array( 'wm-ics', 'wm-month', 'wm-past' ) );
@@ -293,14 +293,14 @@ final class Module implements ModuleInterface {
 	 * @return array{date:string,time:string,datetime:string}
 	 */
 	public static function when( int $post_id, array $occurrence ): array {
-		$utc     = new DateTimeZone( 'UTC' );
-		$data    = Occurrences::event_data( $post_id );
-		$tz      = Recurrence::timezone( $data['timezone'] );
-		$start   = ( new DateTimeImmutable( $occurrence['start'], $utc ) )->setTimezone( $tz );
-		$end     = ( new DateTimeImmutable( $occurrence['end'], $utc ) )->setTimezone( $tz );
-		$fmt     = (string) get_option( 'date_format', 'F j, Y' );
-		$tfmt    = (string) get_option( 'time_format', 'H:i' );
-		$day     = static fn( DateTimeImmutable $d ): string => wp_date( 'l', $d->getTimestamp(), $tz ) . ', ' . wp_date( $fmt, $d->getTimestamp(), $tz );
+		$utc   = new DateTimeZone( 'UTC' );
+		$data  = Occurrences::event_data( $post_id );
+		$tz    = Recurrence::timezone( $data['timezone'] );
+		$start = ( new DateTimeImmutable( $occurrence['start'], $utc ) )->setTimezone( $tz );
+		$end   = ( new DateTimeImmutable( $occurrence['end'], $utc ) )->setTimezone( $tz );
+		$fmt   = (string) get_option( 'date_format', 'F j, Y' );
+		$tfmt  = (string) get_option( 'time_format', 'H:i' );
+		$day   = static fn( DateTimeImmutable $d ): string => wp_date( 'l', $d->getTimestamp(), $tz ) . ', ' . wp_date( $fmt, $d->getTimestamp(), $tz );
 		if ( $data['all_day'] ) {
 			$last = $end->modify( '-1 day' );
 			$date = $last->format( 'Y-m-d' ) === $start->format( 'Y-m-d' ) ? $day( $start ) : $day( $start ) . ' – ' . $day( $last );
@@ -318,10 +318,12 @@ final class Module implements ModuleInterface {
 		if ( $tz->getName() !== wp_timezone()->getName() ) {
 			$time .= ' (' . $start->format( 'T' ) . ')';
 		}
+		// Format, damit Übersetzungen ergänzen können (Deutsch: „… Uhr“).
+		/* translators: %s: Uhrzeit(en), z. B. „19:00–21:00“. */
+		$format = _x( '%s', 'event time, e.g. 19:00–21:00 (German adds “Uhr”)', 'wir-mittendrin-core' ); // phpcs:ignore WordPress.WP.I18n.NoEmptyStrings
 		return array(
 			'date'     => $day( $start ),
-			/* translators: %s: Uhrzeit(en). */
-			'time'     => sprintf( _x( '%s', 'event time, e.g. 19:00–21:00 (German adds “Uhr”)', 'wir-mittendrin-core' ), $time ),
+			'time'     => sprintf( $format, $time ),
 			'datetime' => $start->format( 'c' ),
 		);
 	}
@@ -356,8 +358,8 @@ final class Module implements ModuleInterface {
 			'eventStatus' => 'https://schema.org/' . ( $status[ (string) get_post_meta( $post->ID, 'wm_status', true ) ] ?? 'EventScheduled' ),
 			'url'         => get_permalink( $post ),
 		);
-		$venue = (string) get_post_meta( $post->ID, 'wm_venue_name', true );
-		$addr  = (string) get_post_meta( $post->ID, 'wm_venue_address', true );
+		$venue  = (string) get_post_meta( $post->ID, 'wm_venue_name', true );
+		$addr   = (string) get_post_meta( $post->ID, 'wm_venue_address', true );
 		if ( '' !== $venue || '' !== $addr ) {
 			$data['location'] = array(
 				'@type'   => 'Place',

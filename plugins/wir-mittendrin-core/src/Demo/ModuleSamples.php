@@ -67,7 +67,7 @@ final class ModuleSamples {
 			array(
 				'post_type'      => array( 'vw_project', 'vw_event', 'vw_person', 'vw_partner' ),
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
-				'posts_per_page' => 200,
+				'posts_per_page' => 100,
 				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Verwaltung.
 				'meta_value'     => self::SET, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Verwaltung.
 				'orderby'        => 'ID',
@@ -336,7 +336,7 @@ final class ModuleSamples {
 			array( __( 'Emma Entwurf', 'wir-mittendrin-core' ), __( 'Events', 'wir-mittendrin-core' ), array( 'team' ), true, __( 'Emma plans the festivals and the regular get-togethers.', 'wir-mittendrin-core' ) ),
 			array( __( 'Finn Platzhalter', 'wir-mittendrin-core' ), __( 'Neighbourhood help', 'wir-mittendrin-core' ), array( 'ehrenamtliche' ), false, __( 'Finn helps out wherever a hand is needed.', 'wir-mittendrin-core' ) ),
 		);
-		$ids = array();
+		$ids  = array();
 		foreach ( $rows as $i => $row ) {
 			$slug  = sanitize_title( remove_accents( $row[0] ) );
 			$ids[] = self::insert(
@@ -359,7 +359,7 @@ final class ModuleSamples {
 					'terms'   => array( 'vw_person_group' => array_combine( $row[2], $row[2] ) ),
 				)
 			);
-		}
+		}//end foreach
 		return array_values( array_filter( $ids ) );
 	}
 
@@ -377,7 +377,7 @@ final class ModuleSamples {
 			array( __( 'Paper Plane Print Shop', 'wir-mittendrin-core' ), __( 'Partners', 'wir-mittendrin-core' ), false, __( 'Prints our flyers at a reduced price.', 'wir-mittendrin-core' ) ),
 			array( __( 'Sample Village Sports Club', 'wir-mittendrin-core' ), __( 'Partners', 'wir-mittendrin-core' ), false, __( 'Organises the children’s games at the summer festival with us.', 'wir-mittendrin-core' ) ),
 		);
-		$ids = array();
+		$ids  = array();
 		foreach ( $rows as $i => $row ) {
 			$ids[] = self::insert(
 				'vw_partner',
@@ -403,8 +403,8 @@ final class ModuleSamples {
 	/**
 	 * Projekte.
 	 *
-	 * @param list<int> $people   Personen.
-	 * @param list<int> $partners Partner.
+	 * @param int[] $people   Personen.
+	 * @param int[] $partners Partner.
 	 * @return list<int>
 	 */
 	private static function projects( array $people, array $partners ): array {
@@ -462,7 +462,7 @@ final class ModuleSamples {
 				),
 			),
 		);
-		$ids = array();
+		$ids  = array();
 		foreach ( $rows as $row ) {
 			$ids[] = self::insert(
 				'vw_project',
@@ -487,7 +487,7 @@ final class ModuleSamples {
 	/**
 	 * Veranstaltungen (Daten relativ zu heute, eine wöchentliche Serie, eine vergangene).
 	 *
-	 * @param list<int> $people Personen.
+	 * @param int[] $people Personen.
 	 * @return list<int>
 	 */
 	private static function events( array $people ): array {
@@ -563,7 +563,7 @@ final class ModuleSamples {
 				),
 			),
 		);
-		$ids = array();
+		$ids   = array();
 		foreach ( $rows as $row ) {
 			$ids[] = self::insert(
 				'vw_event',

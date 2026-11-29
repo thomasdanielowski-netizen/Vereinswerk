@@ -99,7 +99,7 @@ final class Occurrences {
 		$items = Recurrence::instances( $data, $from, $to );
 		$exc   = (int) get_post_meta( $post_id, 'wm_series', true ) > 0 ? 1 : 0;
 		foreach ( $items as $item ) {
-			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- eigene Tabelle.
+			$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- eigene Tabelle, Cache über last_changed.
 				self::table(),
 				array(
 					'event_id'     => $post_id,
@@ -123,7 +123,7 @@ final class Occurrences {
 	public static function delete( int $post_id ): void {
 		global $wpdb;
 		self::install();
-		$wpdb->delete( self::table(), array( 'event_id' => $post_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery -- eigene Tabelle.
+		$wpdb->delete( self::table(), array( 'event_id' => $post_id ), array( '%d' ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- eigene Tabelle.
 		wp_cache_set_last_changed( 'wir_mittendrin_occurrences' );
 	}
 
@@ -266,10 +266,10 @@ final class Occurrences {
 		$join  = '';
 		$args  = array( $to_utc, $from_utc );
 		if ( $term ) {
-			$join   = " INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = o.event_id INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.term_id = %d";
-			$args   = array( $term, $to_utc, $from_utc );
+			$join = " INNER JOIN {$wpdb->term_relationships} tr ON tr.object_id = o.event_id INNER JOIN {$wpdb->term_taxonomy} tt ON tt.term_taxonomy_id = tr.term_taxonomy_id AND tt.term_id = %d";
+			$args = array( $term, $to_utc, $from_utc );
 		}
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- eigene Tabelle, Platzhalter vorbereitet.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared,WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber -- eigene Tabelle, Platzhalter vorbereitet (Anzahl je nach Kategorie).
 		$rows = (array) $wpdb->get_results( $wpdb->prepare( "SELECT o.event_id, o.start_utc, o.end_utc, o.local_date FROM {$table} o INNER JOIN {$wpdb->posts} p ON p.ID = o.event_id AND p.post_status = 'publish'{$join} WHERE o.start_utc < %s AND o.end_utc > %s ORDER BY o.start_utc ASC LIMIT 500", ...$args ), ARRAY_A );
 		return array_map(
 			static fn( array $r ): array => array(

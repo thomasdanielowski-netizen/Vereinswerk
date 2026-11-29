@@ -60,7 +60,7 @@ final class Rest {
 			array(
 				'methods'             => 'POST',
 				'callback'            => array( self::class, 'detach' ),
-				'permission_callback' => static fn( \WP_REST_Request $r ): bool => self::can_edit( $r ) && current_user_can( 'edit_vw_events' ),
+				'permission_callback' => static fn( \WP_REST_Request $r ): bool => self::can_edit( $r ) && current_user_can( 'edit_vw_events' ), // phpcs:ignore WordPress.WP.Capabilities.Unknown -- Recht des Inhaltstyps (Modules\Capabilities).
 				'args'                => $date,
 			)
 		);
@@ -99,7 +99,7 @@ final class Rest {
 				'post_status'    => 'any',
 				'posts_per_page' => 50,
 				'meta_key'       => 'wm_series', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Bearbeitung, selten.
-				'meta_value'     => $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bearbeitung, selten.
+				'meta_value'     => (string) $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Bearbeitung, selten.
 			)
 		);
 		return new \WP_REST_Response(
@@ -151,7 +151,7 @@ final class Rest {
 	 *
 	 * @param \WP_REST_Request $request Anfrage.
 	 */
-	public static function detach( \WP_REST_Request $request ) {
+	public static function detach( \WP_REST_Request $request ): \WP_REST_Response|\WP_Error {
 		$id   = (int) $request['id'];
 		$date = (string) $request['date'];
 		if ( null === Occurrences::on( $id, $date ) ) {

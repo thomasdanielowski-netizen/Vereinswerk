@@ -63,7 +63,7 @@ final class Templates {
 					)
 				);
 			}
-		}
+		}//end foreach
 	}
 
 	/**

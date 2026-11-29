@@ -67,8 +67,8 @@ final class Query {
 		$type = (string) ( $query['post_type'] ?? 'post' );
 		$tax  = isset( $query['tax_query'] ) && is_array( $query['tax_query'] ) ? $query['tax_query'] : array();
 		if ( Events::TYPE === $type && in_array( $ctx['wmScope'] ?? '', array( 'upcoming', 'past' ), true ) ) {
-			$ids = Occurrences::event_ids( (string) $ctx['wmScope'] );
-			$in  = isset( $query['post__in'] ) && is_array( $query['post__in'] ) && $query['post__in'] ? array_values( array_intersect( $ids, array_map( 'intval', $query['post__in'] ) ) ) : $ids;
+			$ids               = Occurrences::event_ids( (string) $ctx['wmScope'] );
+			$in                = isset( $query['post__in'] ) && is_array( $query['post__in'] ) && $query['post__in'] ? array_values( array_intersect( $ids, array_map( 'intval', $query['post__in'] ) ) ) : $ids;
 			$query['post__in'] = $in ? $in : array( 0 );
 			$query['orderby']  = 'post__in';
 		}
@@ -94,9 +94,12 @@ final class Query {
 			);
 		}
 		if ( ! empty( $ctx['wmRelated'] ) && is_singular() ) {
-			$current                = (int) get_queried_object_id();
-			$query['post__not_in']  = array_merge( isset( $query['post__not_in'] ) && is_array( $query['post__not_in'] ) ? $query['post__not_in'] : array(), array( $current ) );
-			$cats                   = array( Projects\Module::TYPE => Projects\Module::CATEGORY, Events::TYPE => Events::CATEGORY );
+			$current               = (int) get_queried_object_id();
+			$query['post__not_in'] = array_merge( isset( $query['post__not_in'] ) && is_array( $query['post__not_in'] ) ? $query['post__not_in'] : array(), array( $current ) );
+			$cats                  = array(
+				Projects\Module::TYPE => Projects\Module::CATEGORY,
+				Events::TYPE          => Events::CATEGORY,
+			);
 			if ( isset( $cats[ $type ] ) ) {
 				$terms = wp_get_object_terms( $current, $cats[ $type ], array( 'fields' => 'ids' ) );
 				if ( is_array( $terms ) && $terms ) {
@@ -120,9 +123,9 @@ final class Query {
 							'terms'    => $terms,
 						);
 					}
-				}
-			}
-		}
+				}//end if
+			}//end if
+		}//end if
 		$query_id = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : 0;
 		foreach ( get_object_taxonomies( $type ) as $taxonomy ) {
 			$slug = self::selected( $taxonomy, $query_id );
@@ -156,7 +159,7 @@ final class Query {
 			$type = $tax ? (string) ( $tax->object_type[0] ?? '' ) : '';
 		}
 		$filters = array();
-		foreach ( get_object_taxonomies( is_array( $type ) ? (string) reset( $type ) : $type ) as $taxonomy ) {
+		foreach ( get_object_taxonomies( $type ) as $taxonomy ) {
 			$slug = self::selected( $taxonomy, null );
 			if ( '' !== $slug ) {
 				$filters[] = array(

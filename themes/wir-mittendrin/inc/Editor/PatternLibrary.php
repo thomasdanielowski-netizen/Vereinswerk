@@ -50,20 +50,20 @@ final class PatternLibrary {
 	 */
 	public static function categories(): array {
 		return array(
-			'wir-mittendrin-banner'        => __( 'Hero and banners', 'wir-mittendrin' ),
-			'wir-mittendrin-text-bild'     => __( 'Text and image', 'wir-mittendrin' ),
-			'wir-mittendrin-karten'        => __( 'Cards', 'wir-mittendrin' ),
-			'wir-mittendrin-boxen'         => __( 'Boxes', 'wir-mittendrin' ),
-			'wir-mittendrin-zahlen'        => __( 'Numbers', 'wir-mittendrin' ),
-			'wir-mittendrin-hinweise'      => __( 'Quotes and notices', 'wir-mittendrin' ),
-			'wir-mittendrin-aufrufe'       => __( 'Calls to action', 'wir-mittendrin' ),
-			'wir-mittendrin-informationen' => __( 'Information', 'wir-mittendrin' ),
-			'wir-mittendrin-faq-downloads' => __( 'FAQ and downloads', 'wir-mittendrin' ),
-			'wir-mittendrin-medien'        => __( 'Media', 'wir-mittendrin' ),
-			'wir-mittendrin-beitraege'     => __( 'Posts', 'wir-mittendrin' ),
-			'wir-mittendrin-elemente'      => __( 'Small elements', 'wir-mittendrin' ),
-			'wir-mittendrin-startseiten'   => __( 'Home pages', 'wir-mittendrin' ),
-			'wir-mittendrin-seiten'        => __( 'Pages', 'wir-mittendrin' ),
+			'wir-mittendrin-banner'         => __( 'Hero and banners', 'wir-mittendrin' ),
+			'wir-mittendrin-text-bild'      => __( 'Text and image', 'wir-mittendrin' ),
+			'wir-mittendrin-karten'         => __( 'Cards', 'wir-mittendrin' ),
+			'wir-mittendrin-boxen'          => __( 'Boxes', 'wir-mittendrin' ),
+			'wir-mittendrin-zahlen'         => __( 'Numbers', 'wir-mittendrin' ),
+			'wir-mittendrin-hinweise'       => __( 'Quotes and notices', 'wir-mittendrin' ),
+			'wir-mittendrin-aufrufe'        => __( 'Calls to action', 'wir-mittendrin' ),
+			'wir-mittendrin-informationen'  => __( 'Information', 'wir-mittendrin' ),
+			'wir-mittendrin-faq-downloads'  => __( 'FAQ and downloads', 'wir-mittendrin' ),
+			'wir-mittendrin-medien'         => __( 'Media', 'wir-mittendrin' ),
+			'wir-mittendrin-beitraege'      => __( 'Posts', 'wir-mittendrin' ),
+			'wir-mittendrin-elemente'       => __( 'Small elements', 'wir-mittendrin' ),
+			'wir-mittendrin-startseiten'    => __( 'Home pages', 'wir-mittendrin' ),
+			'wir-mittendrin-seiten'         => __( 'Pages', 'wir-mittendrin' ),
 			'wir-mittendrin-vereinsinhalte' => __( 'Projects, events and team', 'wir-mittendrin' ),
 		);
 	}
@@ -306,10 +306,10 @@ final class PatternLibrary {
 	 */
 	public static function module_variants(): array {
 		return array(
-			'wir-mittendrin/box-projekt'        => array( 'projects', 'wir-mittendrin/abschnitt-projekte-karten' ),
-			'wir-mittendrin/box-veranstaltung'  => array( 'events', 'wir-mittendrin/abschnitt-termine-karten' ),
-			'wir-mittendrin/box-person'         => array( 'people', 'wir-mittendrin/abschnitt-personen-kontakt' ),
-			'wir-mittendrin/box-partner'        => array( 'partners', 'wir-mittendrin/abschnitt-partner-logos' ),
+			'wir-mittendrin/box-projekt'       => array( 'projects', 'wir-mittendrin/abschnitt-projekte-karten' ),
+			'wir-mittendrin/box-veranstaltung' => array( 'events', 'wir-mittendrin/abschnitt-termine-karten' ),
+			'wir-mittendrin/box-person'        => array( 'people', 'wir-mittendrin/abschnitt-personen-kontakt' ),
+			'wir-mittendrin/box-partner'       => array( 'partners', 'wir-mittendrin/abschnitt-partner-logos' ),
 		);
 	}
 

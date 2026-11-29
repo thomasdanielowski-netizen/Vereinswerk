@@ -21,32 +21,32 @@ final class Ics {
 	/**
 	 * Kalenderdatei erzeugen.
 	 *
-	 * @param \WP_Post                                  $post       Veranstaltung.
+	 * @param \WP_Post                                   $post       Veranstaltung.
 	 * @param array{start:string,end:string,date:string} $occurrence Termin (UTC).
-	 * @param DateTimeImmutable|null                    $stamp      DTSTAMP (Tests).
+	 * @param DateTimeImmutable|null                     $stamp      DTSTAMP (Tests).
 	 */
 	public static function build( \WP_Post $post, array $occurrence, ?DateTimeImmutable $stamp = null ): string {
-		$utc     = new DateTimeZone( 'UTC' );
-		$data    = Occurrences::event_data( $post->ID );
-		$tz      = Recurrence::timezone( $data['timezone'] );
-		$start   = new DateTimeImmutable( $occurrence['start'], $utc );
-		$end     = new DateTimeImmutable( $occurrence['end'], $utc );
-		$stamp   = $stamp ?? new DateTimeImmutable( 'now', $utc );
-		$host    = (string) wp_parse_url( home_url(), PHP_URL_HOST );
-		$lines   = array(
+		$utc   = new DateTimeZone( 'UTC' );
+		$data  = Occurrences::event_data( $post->ID );
+		$tz    = Recurrence::timezone( $data['timezone'] );
+		$start = new DateTimeImmutable( $occurrence['start'], $utc );
+		$end   = new DateTimeImmutable( $occurrence['end'], $utc );
+		$stamp = $stamp ?? new DateTimeImmutable( 'now', $utc );
+		$host  = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$lines = array(
 			'BEGIN:VCALENDAR',
 			'VERSION:2.0',
 			'PRODID:-//Wir-mittendrin//Wir-mittendrin Core//DE',
 			'CALSCALE:GREGORIAN',
 			'METHOD:PUBLISH',
 		);
-		$tzid = $tz->getName();
-		$zone = ! $data['all_day'] && preg_match( '#^[A-Za-z_]+/[A-Za-z_/-]+$#', $tzid );
+		$tzid  = $tz->getName();
+		$zone  = ! $data['all_day'] && preg_match( '#^[A-Za-z_]+/[A-Za-z_/-]+$#', $tzid );
 		if ( $zone ) {
 			$lines = array_merge( $lines, self::vtimezone( $tz, $start ) );
 		}
 		$lines[] = 'BEGIN:VEVENT';
-		$lines[] = 'UID:' . 'event-' . $post->ID . '-' . $occurrence['date'] . '@' . ( '' !== $host ? $host : 'localhost' );
+		$lines[] = 'UID:event-' . $post->ID . '-' . $occurrence['date'] . '@' . ( '' !== $host ? $host : 'localhost' );
 		$lines[] = 'DTSTAMP:' . $stamp->setTimezone( $utc )->format( 'Ymd\THis\Z' );
 		if ( $data['all_day'] ) {
 			$lines[] = 'DTSTART;VALUE=DATE:' . $start->setTimezone( $tz )->format( 'Ymd' );

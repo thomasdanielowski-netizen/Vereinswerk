@@ -16,7 +16,7 @@ export const OUT = join( ROOT, 'themes/wir-mittendrin/assets/previews' );
 
 /** Kategorien der Bibliothek (PatternLibrary::categories()). */
 const LIBRARY =
-	/Categories:\s*([^\n]*wir-mittendrin-(?:banner|text-bild|karten|boxen|zahlen|hinweise|aufrufe|informationen|faq-downloads|medien|beitraege|elemente|startseiten|seiten)\b)/;
+	/Categories:\s*([^\n]*wir-mittendrin-(?:banner|text-bild|karten|boxen|zahlen|hinweise|aufrufe|informationen|faq-downloads|medien|beitraege|elemente|startseiten|seiten|vereinsinhalte)\b)/;
 
 /**
  * Vorlagen der Bibliothek (sichtbar im Inserter).

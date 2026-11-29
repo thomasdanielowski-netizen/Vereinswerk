@@ -165,11 +165,11 @@ final class Cockpit {
 					$meta  = is_array( $terms ) && $terms ? $terms[0]->name : '';
 				}
 				$items[] = array(
-					'id'       => $post->ID,
-					'title'    => get_the_title( $post ),
-					'meta'     => $meta,
-					'editUrl'  => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
-					'viewUrl'  => (string) get_permalink( $post ),
+					'id'      => $post->ID,
+					'title'   => get_the_title( $post ),
+					'meta'    => $meta,
+					'editUrl' => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+					'viewUrl' => (string) get_permalink( $post ),
 				);
 			}
 			$out[ $id ] = array(
@@ -177,7 +177,7 @@ final class Cockpit {
 				'newUrl' => current_user_can( (string) $object->cap->create_posts ) ? admin_url( 'post-new.php?post_type=' . $type ) : '',
 				'allUrl' => admin_url( 'edit.php?post_type=' . $type ),
 			);
-		}
+		}//end foreach
 		return $out;
 	}
 

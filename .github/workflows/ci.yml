@@ -97,14 +97,21 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
-        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: none, tools: composer }
+        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: "${{ matrix.php == '8.3' && 'pcov' || 'none' }}", tools: composer }
       - uses: actions/setup-node@v4
         with: { node-version-file: .nvmrc, cache: npm }
       - run: npm ci
       - run: composer install --no-interaction --no-progress
       - run: npm run build
       - run: node tools/local-env/local-env.mjs setup
-      - run: composer test
+      - if: matrix.php != '8.3'
+        run: composer test
+      # Abdeckung der Modul-Logik (Plan §22, Phase 6: mindestens 80 %), gemessen mit pcov.
+      - if: matrix.php == '8.3'
+        run: vendor/bin/phpunit --coverage-clover .local/coverage.xml && node tools/check-coverage.mjs .local/coverage.xml 80
+      - if: matrix.php == '8.3' && always()
+        uses: actions/upload-artifact@v4
+        with: { name: phpunit-abdeckung, path: .local/coverage.xml, if-no-files-found: ignore }
 
   e2e:
     name: E2E (Playwright, ${{ matrix.browser }})

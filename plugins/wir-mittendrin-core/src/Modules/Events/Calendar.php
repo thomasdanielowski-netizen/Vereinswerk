@@ -84,11 +84,11 @@ final class Calendar {
 		$cells  = array_fill( 0, $offset, '<td class="wm-calendar__pad" aria-hidden="true"></td>' );
 		$today  = ( new DateTimeImmutable( 'now', $tz ) )->format( 'Y-m-d' );
 		for ( $d = $first; $d < $next; $d = $d->modify( '+1 day' ) ) {
-			$key     = $d->format( 'Y-m-d' );
-			$items   = $days[ $key ] ?? array();
-			$class   = 'wm-calendar__day' . ( $items ? ' has-events' : '' ) . ( $key === $today ? ' is-today' : '' );
-			$label   = wp_date( 'l, ' . (string) get_option( 'date_format' ), $d->getTimestamp(), $tz );
-			$cell    = '<td class="' . esc_attr( $class ) . '"' . ( $key === $today ? ' aria-current="date"' : '' ) . '>'
+			$key   = $d->format( 'Y-m-d' );
+			$items = $days[ $key ] ?? array();
+			$class = 'wm-calendar__day' . ( $items ? ' has-events' : '' ) . ( $key === $today ? ' is-today' : '' );
+			$label = wp_date( 'l, ' . (string) get_option( 'date_format' ), $d->getTimestamp(), $tz );
+			$cell  = '<td class="' . esc_attr( $class ) . '"' . ( $key === $today ? ' aria-current="date"' : '' ) . '>'
 				. '<span class="wm-calendar__date"><span aria-hidden="true">' . esc_html( $d->format( 'j' ) ) . '</span><span class="screen-reader-text">' . esc_html( $label ) . '</span></span>';
 			if ( $items ) {
 				$cell .= '<ul class="wm-calendar__events">';
@@ -102,7 +102,8 @@ final class Calendar {
 			}
 			$cells[] = $cell . '</td>';
 		}
-		while ( count( $cells ) % 7 ) {
+		$missing = ( 7 - count( $cells ) % 7 ) % 7;
+		for ( $i = 0; $i < $missing; $i++ ) {
 			$cells[] = '<td class="wm-calendar__pad" aria-hidden="true"></td>';
 		}
 		$body = '';

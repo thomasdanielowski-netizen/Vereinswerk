@@ -47,10 +47,10 @@ final class Module implements ModuleInterface {
 	 */
 	public static function groups(): array {
 		return array(
-			'vorstand'         => __( 'Board', 'wir-mittendrin-core' ),
-			'team'             => __( 'Team', 'wir-mittendrin-core' ),
-			'ehrenamtliche'    => __( 'Volunteers', 'wir-mittendrin-core' ),
-			'ansprechpartner'  => __( 'Contact persons', 'wir-mittendrin-core' ),
+			'vorstand'        => __( 'Board', 'wir-mittendrin-core' ),
+			'team'            => __( 'Team', 'wir-mittendrin-core' ),
+			'ehrenamtliche'   => __( 'Volunteers', 'wir-mittendrin-core' ),
+			'ansprechpartner' => __( 'Contact persons', 'wir-mittendrin-core' ),
 		);
 	}
 
@@ -61,7 +61,7 @@ final class Module implements ModuleInterface {
 		Content::register_type(
 			self::TYPE,
 			array(
-				'labels'        => array(
+				'labels'              => array(
 					'name'               => __( 'People', 'wir-mittendrin-core' ),
 					'singular_name'      => __( 'Person', 'wir-mittendrin-core' ),
 					'add_new'            => __( 'Add person', 'wir-mittendrin-core' ),

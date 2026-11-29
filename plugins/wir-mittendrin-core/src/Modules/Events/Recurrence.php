@@ -20,12 +20,13 @@ defined( 'ABSPATH' ) || exit;
  *
  * Gerechnet wird in **lokaler Zeit der Veranstaltung** (IANA-Zeitzone): Ein Termin um 19 Uhr
  * bleibt über die Zeitumstellung 19 Uhr. Eine Uhrzeit, die es am Umstellungstag nicht gibt
- * (z. B. 02:30 Ende März), verschiebt PHP auf die nächste gültige Zeit (03:30). Erst danach
- * wird nach UTC umgerechnet.
+ * (z. B. 02:30 Ende März), verschiebt PHP auf die nächste gültige Zeit (03:30); eine Uhrzeit,
+ * die es Ende Oktober zweimal gibt, gilt als Winterzeit. Erst danach wird nach UTC umgerechnet.
  */
 final class Recurrence {
 
 	public const MAX_INSTANCES = 500;
+	public const MAX_OUTPUT    = 1500;
 	public const DAYS          = array( 'MO', 'TU', 'WE', 'TH', 'FR', 'SA', 'SU' );
 
 	/**
@@ -129,14 +130,14 @@ final class Recurrence {
 			return array();
 		}
 		[ $start, $end ] = $bounds;
-		$tz      = $start->getTimezone();
-		$all_day = ! empty( $event['all_day'] );
-		$rule    = self::normalize( $event['rule'] ?? array() );
-		$span    = (int) $start->setTime( 0, 0 )->diff( $end->setTime( 0, 0 ) )->format( '%r%a' );
-		$s_time  = $start->format( 'H:i' );
-		$e_time  = $end->format( 'H:i' );
-		$out     = array();
-		foreach ( self::dates( $rule, $start, $window_end->setTimezone( $tz ) ) as $date ) {
+		$tz              = $start->getTimezone();
+		$all_day         = ! empty( $event['all_day'] );
+		$rule            = self::normalize( $event['rule'] ?? array() );
+		$span            = (int) $start->setTime( 0, 0 )->diff( $end->setTime( 0, 0 ) )->format( '%r%a' );
+		$s_time          = $start->format( 'H:i' );
+		$e_time          = $end->format( 'H:i' );
+		$out             = array();
+		foreach ( self::dates( $rule, $start, $window_end->setTimezone( $tz ), $window_start->setTimezone( $tz ) ) as $date ) {
 			if ( in_array( $date, $rule['exdates'], true ) ) {
 				continue;
 			}
@@ -161,7 +162,7 @@ final class Recurrence {
 					'end'   => $e,
 				);
 			}
-		}
+		}//end foreach
 		return $out;
 	}
 
@@ -179,12 +180,16 @@ final class Recurrence {
 	/**
 	 * Termindaten (lokale Kalendertage) nach Regel, bis höchstens zum Fensterende.
 	 *
-	 * @param array<string,mixed> $rule  Regel (normalisiert).
-	 * @param DateTimeImmutable   $start Erster Termin.
-	 * @param DateTimeImmutable   $limit Fensterende.
+	 * Ohne Anzahl-Grenze beginnt die Berechnung kurz vor dem Fensterbeginn, damit auch lange
+	 * laufende Serien (z. B. ein wöchentlicher Stammtisch seit Jahren) im Fenster vollständig sind.
+	 *
+	 * @param array<string,mixed>    $rule  Regel (normalisiert).
+	 * @param DateTimeImmutable      $start Erster Termin.
+	 * @param DateTimeImmutable      $limit Fensterende.
+	 * @param DateTimeImmutable|null $from  Fensterbeginn.
 	 * @return list<string>
 	 */
-	public static function dates( array $rule, DateTimeImmutable $start, DateTimeImmutable $limit ): array {
+	public static function dates( array $rule, DateTimeImmutable $start, DateTimeImmutable $limit, ?DateTimeImmutable $from = null ): array {
 		$first = $start->format( 'Y-m-d' );
 		if ( 'none' === $rule['freq'] ) {
 			return array( $first );
@@ -195,7 +200,8 @@ final class Recurrence {
 		$day0  = $start->setTime( 0, 0 );
 		$out   = array();
 		$n     = 0;
-		for ( $step = 0; $step < 5000; $step++ ) {
+		$step0 = ( 0 === $count && null !== $from ) ? self::first_step( $rule, $day0, $from ) : 0;
+		for ( $step = $step0; $step < $step0 + 5000; $step++ ) {
 			$batch = self::step_dates( $rule, $day0, $step );
 			if ( null === $batch ) {
 				break;
@@ -209,12 +215,33 @@ final class Recurrence {
 				}
 				$out[] = $date;
 				++$n;
-				if ( ( $count && $n >= $count ) || $n >= self::MAX_INSTANCES ) {
+				if ( ( $count && $n >= $count ) || count( $out ) >= self::MAX_OUTPUT ) {
 					return $out;
 				}
 			}
 		}
 		return $out;
+	}
+
+	/**
+	 * Erster Schritt, der das Fenster erreichen kann (ein Schritt Sicherheitsabstand).
+	 *
+	 * @param array<string,mixed> $rule Regel.
+	 * @param DateTimeImmutable   $day0 Erster Tag.
+	 * @param DateTimeImmutable   $from Fensterbeginn.
+	 */
+	private static function first_step( array $rule, DateTimeImmutable $day0, DateTimeImmutable $from ): int {
+		if ( $from <= $day0 ) {
+			return 0;
+		}
+		$diff = $day0->diff( $from->setTime( 0, 0 ) );
+		$unit = match ( $rule['freq'] ) {
+			'daily'   => (int) $diff->format( '%a' ),
+			'weekly'  => intdiv( (int) $diff->format( '%a' ), 7 ),
+			'monthly' => (int) $diff->y * 12 + (int) $diff->m,
+			default   => (int) $diff->y,
+		};
+		return max( 0, intdiv( $unit, (int) $rule['interval'] ) - 1 );
 	}
 
 	/**
@@ -260,7 +287,7 @@ final class Recurrence {
 				$m = (int) $day0->format( 'n' );
 				$d = (int) $day0->format( 'j' );
 				return checkdate( $m, $d, $y ) ? array( sprintf( '%04d-%02d-%02d', $y, $m, $d ) ) : array();
-		}
+		}//end switch
 		return null;
 	}
 
@@ -311,7 +338,7 @@ final class Recurrence {
 						4 => __( 'fourth', 'wir-mittendrin-core' ),
 						5 => __( 'last', 'wir-mittendrin-core' ),
 					);
-					$name = self::weekday_name( (int) $day->format( 'N' ) - 1 );
+					$name     = self::weekday_name( (int) $day->format( 'N' ) - 1 );
 					/* translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate. */
 					$text = 1 === $n ? sprintf( __( 'Every month on the %1$s %2$s', 'wir-mittendrin-core' ), $ordinals[ $nth ], $name ) : sprintf( __( 'Every %3$d months on the %1$s %2$s', 'wir-mittendrin-core' ), $ordinals[ $nth ], $name, $n );
 				}
@@ -320,7 +347,7 @@ final class Recurrence {
 				$date = function_exists( 'wp_date' ) ? wp_date( _x( 'F j', 'yearly recurrence date', 'wir-mittendrin-core' ), $day->getTimestamp(), new DateTimeZone( 'UTC' ) ) : $day->format( 'F j' );
 				/* translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre. */
 				$text = 1 === $n ? sprintf( __( 'Every year on %1$s', 'wir-mittendrin-core' ), $date ) : sprintf( __( 'Every %2$d years on %1$s', 'wir-mittendrin-core' ), $date, $n );
-		}
+		}//end switch
 		if ( 'until' === $rule['end'] ) {
 			$until = DateTimeImmutable::createFromFormat( '!Y-m-d', $rule['until'], new DateTimeZone( 'UTC' ) );
 			if ( $until ) {

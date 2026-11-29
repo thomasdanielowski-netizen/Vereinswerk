@@ -48,10 +48,10 @@ final class Module implements ModuleInterface {
 	 */
 	public static function statuses(): array {
 		return array(
-			'geplant'          => __( 'Planned', 'wir-mittendrin-core' ),
-			'in-vorbereitung'  => __( 'In preparation', 'wir-mittendrin-core' ),
-			'laufend'          => __( 'Ongoing', 'wir-mittendrin-core' ),
-			'abgeschlossen'    => __( 'Completed', 'wir-mittendrin-core' ),
+			'geplant'         => __( 'Planned', 'wir-mittendrin-core' ),
+			'in-vorbereitung' => __( 'In preparation', 'wir-mittendrin-core' ),
+			'laufend'         => __( 'Ongoing', 'wir-mittendrin-core' ),
+			'abgeschlossen'   => __( 'Completed', 'wir-mittendrin-core' ),
 		);
 	}
 
@@ -122,31 +122,31 @@ final class Module implements ModuleInterface {
 		Content::fixed_terms( self::STATUS, self::statuses() );
 
 		$meta = array(
-			'wm_gallery'         => array(
+			'wm_gallery'        => array(
 				'type'  => 'array',
 				'items' => array( 'type' => 'integer' ),
 			),
-			'wm_start_date'      => array(
+			'wm_start_date'     => array(
 				'type'     => 'string',
 				'sanitize' => array( Content::class, 'date' ),
 			),
-			'wm_end_date'        => array(
+			'wm_end_date'       => array(
 				'type'     => 'string',
 				'sanitize' => array( Content::class, 'date' ),
 			),
-			'wm_funding_goal'    => array( 'type' => 'integer' ),
-			'wm_funding_raised'  => array( 'type' => 'integer' ),
-			'wm_currency'        => array(
+			'wm_funding_goal'   => array( 'type' => 'integer' ),
+			'wm_funding_raised' => array( 'type' => 'integer' ),
+			'wm_currency'       => array(
 				'type'    => 'string',
 				'default' => 'EUR',
 				'enum'    => array( 'EUR', 'CHF' ),
 			),
-			'wm_partners'        => array(
+			'wm_partners'       => array(
 				'type'  => 'array',
 				'items' => array( 'type' => 'integer' ),
 			),
-			'wm_contact_person'  => array( 'type' => 'integer' ),
-			'wm_links'           => array(
+			'wm_contact_person' => array( 'type' => 'integer' ),
+			'wm_links'          => array(
 				'type'     => 'array',
 				'items'    => array(
 					'type'       => 'object',
@@ -157,11 +157,11 @@ final class Module implements ModuleInterface {
 				),
 				'sanitize' => array( Content::class, 'links' ),
 			),
-			'wm_donation_url'    => array(
+			'wm_donation_url'   => array(
 				'type'   => 'string',
 				'format' => 'uri',
 			),
-			'wm_featured'        => array( 'type' => 'boolean' ),
+			'wm_featured'       => array( 'type' => 'boolean' ),
 		);
 		foreach ( $meta as $key => $schema ) {
 			Content::register_meta( self::TYPE, $key, $schema );
@@ -220,7 +220,7 @@ final class Module implements ModuleInterface {
 		if ( self::STATUS !== $taxonomy || count( $tt_ids ) < 2 ) {
 			return;
 		}
-		$new = array_values( array_diff( $tt_ids, $old_ids ) );
+		$new  = array_values( array_diff( $tt_ids, $old_ids ) );
 		$keep = $new ? end( $new ) : end( $tt_ids );
 		$term = get_term_by( 'term_taxonomy_id', (int) $keep, self::STATUS );
 		if ( $term instanceof \WP_Term ) {
