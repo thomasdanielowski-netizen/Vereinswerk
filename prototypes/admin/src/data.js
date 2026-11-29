@@ -413,6 +413,21 @@ export const SEARCH_INDEX = [
 		keywords: [ 'kasten', 'karte', 'schatten', 'ecken' ],
 	},
 	{
+		id: 'toolbar',
+		label: 'Barrierefreiheits-Werkzeugleiste für Besucher',
+		area: 'Webseite gestalten › Barrierefreiheits-Werkzeugleiste',
+		route: '/gestalten/werkzeugleiste',
+		keywords: [
+			'vorlesen',
+			'kontrast',
+			'leichte sprache',
+			'einfache sprache',
+			'schrift größer für besucher',
+			'bedienungshilfen',
+			'barrierefreiheit',
+		],
+	},
+	{
 		id: 'nav',
 		label: 'Navigation (Menü)',
 		area: 'Webseite gestalten › Navigation',

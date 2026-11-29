@@ -16,6 +16,7 @@ const SCREENS = [
 	[ 'kopfbereich', '/gestalten/kopfbereich' ],
 	[ 'boxen', '/gestalten/boxen' ],
 	[ 'navigation', '/gestalten/navigation' ],
+	[ 'werkzeugleiste', '/gestalten/werkzeugleiste' ],
 	[ 'verwalten', '/verwalten' ],
 	[ 'hilfe', '/hilfe' ],
 	[ 'assistent', '/assistent' ],

@@ -1739,3 +1739,68 @@ body {
 	width: min(640px, calc(100vw - 32px));
 	z-index: 1000;
 }
+
+/*
+ * Barrierefreiheits-Werkzeugleiste (Entwurf 7b-1): Einstellungen links, große
+ * Vorschau rechts.
+ */
+.vw-toolbar-layout {
+	align-items: start;
+	display: grid;
+	gap: var(--vwa-space-5);
+	grid-template-columns: minmax(0, 1fr) minmax(320px, 560px);
+	margin-top: var(--vwa-space-5);
+
+	@media (max-width: 1200px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__preview {
+		position: sticky;
+		top: 96px;
+	}
+}
+
+.vw-toolbar-preview {
+	display: grid;
+	gap: var(--vwa-space-3);
+
+	&__frame {
+		background: var(--vwa-surface-alt);
+		border: 1px solid var(--vwa-border);
+		border-radius: var(--vwa-radius);
+		overflow: hidden;
+		position: relative;
+
+		iframe {
+			border: 0;
+			display: block;
+			transform-origin: 0 0;
+		}
+	}
+
+	p {
+		margin: 0;
+	}
+}
+
+.vw-callout {
+	background: var(--vwa-surface-alt);
+	border-left: 4px solid var(--vwa-accent, #2c4ea8);
+	border-radius: var(--vwa-radius);
+	margin: var(--vwa-space-4) 0 0;
+	padding: var(--vwa-space-3) var(--vwa-space-4);
+}
+
+.vw-variant-scheme {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.vw-variant-notes {
+	color: var(--vwa-muted);
+	font-size: var(--vwa-text-sm);
+	margin: var(--vwa-space-3) 0 var(--vwa-space-4);
+	padding-left: 1.2em;
+}

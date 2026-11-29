@@ -1,0 +1,46 @@
+/* Absatz „Zwei Spalten“ (ab Tablet-Breite). */
+@media (min-width: 782px) {
+
+	.is-style-zwei-spalten {
+		column-count: 2;
+		column-gap: var(--wp--preset--spacing--50);
+	}
+}
+
+/* „Markenwort“: hervorgehobene Wörter (fett/markiert) in der Markenfarbe. Die
+   Textvariante
+   erfüllt 4,5 : 1 auch in Normalgröße. */
+p.is-style-markenwort :is(strong, b, mark) {
+	background: none;
+	color: var(--wp--custom--brandword--text);
+	font-weight: var(--wp--custom--brandword--weight);
+}
+
+/*
+ * Gekennzeichnete Platzhalter aus Vorlagen (A09.30): auffällig und
+ * nicht nur über Farbe erkennbar.
+ */
+.wm-placeholder {
+	background: color-mix(in srgb, currentcolor 7%, transparent);
+	border-inline-start: 0.25rem dashed currentcolor;
+	padding: 0.5em 0.75em;
+}
+
+/* Hinweis „Vorlage – keine Rechtsberatung“. */
+.wm-legal-note {
+	border: 2px solid currentcolor;
+	border-radius: var(--wp--custom--radius--small);
+	padding: 0.75em 1em;
+}
+
+/* Leichte Sprache (A29.28): große Schrift, viel Zeilenabstand. */
+.wm-easy {
+	line-height: 1.6;
+	max-width: 32em;
+}
+
+/* Kategorien als Filter (A19.14): Reihe von Links. */
+.wm-filter-label {
+	font-weight: 700;
+	margin: 0;
+}

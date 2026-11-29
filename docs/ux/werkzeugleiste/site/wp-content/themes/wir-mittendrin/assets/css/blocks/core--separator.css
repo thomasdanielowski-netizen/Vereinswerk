@@ -1,0 +1,16 @@
+/*
+ * Trenner „Welle“: eigene SVG-Form, Farbe aus dem Token --wp--custom--wave--
+ * color oder der Blockfarbe.
+ */
+.wp-block-separator.is-style-welle {
+	background-color: currentcolor;
+	border: 0;
+	height: var(--wp--custom--wave--height);
+	-webkit-mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	opacity: 1;
+}
+
+.wp-block-separator.is-style-welle:not(.has-text-color):not(.has-background) {
+	color: var(--wp--custom--wave--color);
+}

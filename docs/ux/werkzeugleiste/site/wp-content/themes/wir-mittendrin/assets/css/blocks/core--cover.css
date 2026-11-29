@@ -1,0 +1,49 @@
+/* Welle am unteren Rand eines Banners (dekorativ). */
+.wp-block-cover.is-style-welle-unten {
+	padding-bottom: calc(var(--wp--custom--wave--height) + var(--wp--preset--spacing--40));
+}
+
+.wp-block-cover.is-style-welle-unten::after {
+	background-color: var(--wp--custom--wave--color);
+	bottom: -1px;
+	content: "";
+	height: var(--wp--custom--wave--height);
+	inset-inline: 0;
+	-webkit-mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	pointer-events: none;
+	position: absolute;
+	z-index: 1;
+}
+
+/*
+ * Hintergrundvideo (A11.11, WCAG 2.2.2): bei „Bewegung reduzieren“ nicht
+ * zeigen; die Schaltfläche zum Anhalten setzt das Theme beim Rendern ein.
+ */
+@media (prefers-reduced-motion: reduce) {
+
+	.wp-block-cover__video-background {
+		display: none;
+	}
+}
+
+.wm-video-toggle {
+	background: rgb(0 0 0 / 0.65);
+	border: 2px solid #fff;
+	border-radius: 999px;
+	color: #fff;
+	cursor: pointer;
+	font: inherit;
+	font-size: var(--wp--preset--font-size--small);
+	inset-block-end: var(--wp--preset--spacing--30);
+	inset-inline-end: var(--wp--preset--spacing--30);
+	min-height: 2.75rem;
+	padding: 0.5em 1em;
+	position: absolute;
+	z-index: 2;
+}
+
+.wm-video-toggle:focus-visible {
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}

@@ -175,6 +175,11 @@ export function DesignHub() {
 							route: '/gestalten/boxen',
 						},
 						{
+							title: 'Barrierefreiheits-Werkzeugleiste',
+							text: 'Schrift, Kontrast und Vorlesen für Besucher (Entwurf 7b)',
+							route: '/gestalten/werkzeugleiste',
+						},
+						{
 							title: 'Fußbereich, Startseite, Mobile Darstellung',
 							text: 'Im Entwurf nicht ausgearbeitet; gleicher Aufbau wie „Kopfbereich“',
 						},

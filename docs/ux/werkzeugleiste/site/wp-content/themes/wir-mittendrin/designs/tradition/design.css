@@ -1,0 +1,225 @@
+/*
+ * Design „Tradition – Wir mittendrin“ (docs/designs/tradition.md, ADR-025).
+ * Wiedererkennung der bisherigen Website mit den Abweichungen A1–A16.
+ */
+
+/*
+ * Kopfbereich „klassisch“: großes Logo oben, kompakt und weiß beim Scrollen
+ * (§5).
+ */
+.vw-header--klassisch .wp-block-site-logo img {
+	height: auto;
+	transition: width var(--wp--custom--animation--duration) ease;
+	width: clamp(70px, 9vw, 140px) !important;
+}
+
+.vw-header--klassisch.vw-is-scrolled {
+	padding-block: 0;
+}
+
+.vw-header--klassisch.vw-is-scrolled .wp-block-site-logo img {
+	width: 70px !important;
+}
+
+.vw-header--klassisch .wp-block-navigation-item__content:hover {
+	color: var(--wp--preset--color--accent-strong);
+}
+
+/* Aktueller Menüpunkt: orange (Textvariante, A4) und unterstrichen. */
+.vw-header--klassisch .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--wp--preset--color--accent-strong);
+}
+
+/* Spenden-Button im Kopfbereich: Kontur-Pille, beim Überfahren gefüllt (§5). */
+.vw-header-button .is-style-outline .wp-block-button__link:hover {
+	background-color: var(--wp--preset--color--primary-strong);
+	border-color: var(--wp--preset--color--primary-strong);
+	box-shadow: 0 0 0 4px var(--wp--preset--color--accent);
+	color: #fff;
+}
+
+/*
+ * Banner (§6): Startseite 830 px ab 1000 px Breite;
+ * Unterseiten 550 / 400 / 250 px
+ * wie die Referenz (Vergleich Phase 7). Vorher galten 830 px für jedes Banner.
+ */
+.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+	min-height: 250px !important;
+}
+
+@media (min-width: 600px) {
+
+	.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+		min-height: 400px !important;
+	}
+}
+
+@media (min-width: 1000px) {
+
+	.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+		min-height: 550px !important;
+	}
+
+	.vw-main--front .wp-block-cover.vw-hero {
+		min-height: 830px !important;
+	}
+}
+
+/*
+ * Text im Banner dunkel (`text`) wie die Referenz;
+ * `on-image` (#323232) bleibt für „Text auf Bild“.
+ */
+.wp-block-cover.vw-hero {
+	color: var(--wp--preset--color--text);
+}
+
+/*
+ * Seitentitel im Unterseiten-Banner orange wie die Referenz (§6). Auf dem Bild
+ * gilt das kontrastgeprüfte Markenwort-Token (`accent-strong`, A16)
+ * statt `primary`.
+ */
+.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero h1 {
+	color: var(--wp--custom--on-image--brandword);
+}
+
+/*
+ * Kopfbereich „klassisch“ unter 1200 px kompakt mit Menü-Button
+ * wie die Referenz (§10). WordPress schaltet erst unter 600 px um;
+ * dazwischen brach das Menü zweizeilig um.
+ */
+@media (min-width: 600px) and (max-width: 1199px) {
+
+	.vw-header--klassisch .vw-main-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.vw-header--klassisch .vw-main-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+
+	.vw-has-hero .vw-site-header.vw-header--klassisch,
+	.vw-site-header.vw-header--klassisch {
+		min-height: 0;
+		padding-block: 0;
+	}
+}
+
+/* Kompakter Kopfbereich (unter 1200 px): Logo 70 px hoch wie die Referenz. */
+@media (max-width: 1199px) {
+
+	.vw-site-header.vw-header--klassisch {
+		padding-block: 0;
+	}
+
+	.vw-site-header.vw-header--klassisch .wp-block-site-logo img {
+		height: 70px;
+		width: auto;
+	}
+}
+
+/*
+ * Kontur-Buttons halbfett wie die Referenz (orange Schrift auf Weiß;
+ * A2 betrifft nur Weiß auf Orange).
+ */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	font-weight: 600;
+}
+
+/*
+ * Smartphone: schmalere Innenabstände, damit Beschriftungen
+ * einzeilig bleiben (§10).
+ */
+@media (max-width: 599px) {
+
+	:root {
+		--wp--custom--button--padding-inline: 1em;
+	}
+}
+
+/* Überschriften in Abschnitten: großzügiger Abstand wie im Original (1,5em). */
+:is(h1, h2, h3) + p {
+	margin-block-start: 1.5em;
+}
+
+/* Zitat: groß und kursiv, ohne Linie (§7). */
+.wp-block-quote {
+	padding-inline-start: 0;
+}
+
+.wp-block-quote {
+	border-inline-start: 0;
+}
+
+/* Hinweisboxen: graue Fläche mit 6-px-Leiste (§7). */
+[class*="is-style-hinweis"] {
+	border-radius: var(--wp--custom--radius--small);
+}
+
+/*
+ * Fußbereich „klassisch“ (§8): Welle in Pfirsich, drei Spalten, Menü mit
+ * weißen Punkten.
+ */
+.vw-footer--klassisch {
+	font-size: var(--wp--preset--font-size--medium);
+	padding-block: clamp(2.5rem, 6vw, 5rem);
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation__container {
+	display: block;
+	list-style: disc;
+	padding-inline-start: 1.2em;
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation-item {
+	display: list-item;
+	list-style: disc;
+}
+
+.vw-footer--klassisch .vw-footer-nav .wp-block-navigation-item::marker {
+	color: #fff;
+}
+
+.vw-footer--klassisch .vw-footer-legal {
+	border-top-color: rgb(255 255 255 / 0.4);
+	font-size: 1rem;
+}
+
+.vw-footer--klassisch .vw-footer-logo img {
+	background: #fff;
+	border-radius: 50%;
+	padding: 6px;
+}
+
+.vw-footer-wrap {
+	margin-block-start: 0;
+}
+
+.vw-footer-wrap > .vw-footer-wave {
+	color: var(--wp--preset--color--accent);
+	height: var(--wp--custom--wave--height);
+}
+
+/* Kleine Bildschirme: kleinere Radien (§10). */
+@media (max-width: 450px) {
+
+	:root {
+		--wp--custom--image--radius: 20px;
+		--wp--custom--card--radius: 20px;
+	}
+}
+
+/* Kontur-Button im Banner orange wie im Original
+   (große, fette Schrift: ≥ 3 : 1). */
+.wp-block-cover.vw-hero {
+	--vw-outline-color: var(--wp--custom--on-image--outline);
+	--vw-outline-border: var(--wp--preset--color--primary);
+}
+
+/*
+ * Orange und graue Boxen innerhalb des Inhalts mit runden Ecken wie die
+ * Referenz (§7); Abschnitte über die volle Breite bleiben eckig.
+ */
+.is-style-abschnitt-akzent:not(.alignfull),
+.is-style-abschnitt-alternativ:not(.alignfull) {
+	border-radius: var(--wp--custom--card--radius, 20px);
+}

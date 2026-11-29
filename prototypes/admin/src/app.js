@@ -22,6 +22,7 @@ import PageStructure from './screens/page-structure';
 import TemplateLibrary from './screens/template-library';
 import Slideshow from './screens/slideshow';
 import Help from './screens/help';
+import ToolbarSettings from './screens/toolbar';
 import { ContentHub, DesignHub, ManageHub } from './screens/hubs';
 
 const NAV = [
@@ -41,6 +42,10 @@ const NAV = [
 			{ path: '/gestalten/kopfbereich', label: 'Kopfbereich' },
 			{ path: '/gestalten/navigation', label: 'Navigation' },
 			{ path: '/gestalten/boxen', label: 'Boxen und Abschnitte' },
+			{
+				path: '/gestalten/werkzeugleiste',
+				label: 'Barrierefreiheits-Werkzeugleiste',
+			},
 		],
 	},
 	{ path: '/verwalten', label: 'Webseite verwalten', roles: [ 'admin' ] },
@@ -57,6 +62,7 @@ const SCREENS = {
 	'/gestalten/kopfbereich': HeaderSettings,
 	'/gestalten/navigation': Navigation,
 	'/gestalten/boxen': Boxes,
+	'/gestalten/werkzeugleiste': ToolbarSettings,
 	'/verwalten': ManageHub,
 	'/hilfe': Help,
 	'/editor/seitenaufbau': PageStructure,

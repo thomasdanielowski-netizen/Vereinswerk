@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entwurf Werkzeugleiste</title>
+<link rel="stylesheet" href="shell.css">
+</head>
+<body>
+<a class="skip" href="#vorschau">Zur Vorschau springen</a>
+<header class="head">
+	<p class="eyebrow">Wir-mittendrin · Teilphase 7b-1 · Entwurf zur Freigabe 16</p>
+	<h1>Barrierefreiheits-Werkzeugleiste für Besucher</h1>
+	<p class="lead">Die Leiste auf echten Demo-Seiten der vier Designs. Alle Hilfen wirken: Schrift, Kontrast, Abstände, Links, Bewegung, Leselinie, Vorlesen (mit den Stimmen deines Browsers), Leichte Sprache, Merken und Zurücksetzen. Es wird nichts an einen Server übertragen.</p>
+</header>
+
+<main class="layout">
+	<form class="controls" id="steuerung" aria-label="Was angezeigt wird">
+		<fieldset>
+			<legend>Design</legend>
+			<label><input type="radio" name="design" value="gemeinschaft" checked> Gemeinschaft</label>
+			<label><input type="radio" name="design" value="lebensfreude"> Lebensfreude</label>
+			<label><input type="radio" name="design" value="klarheit"> Klarheit</label>
+			<label><input type="radio" name="design" value="tradition"> Tradition</label>
+		</fieldset>
+		<fieldset>
+			<legend>Seite</legend>
+			<label><input type="radio" name="seite" value="index.html" checked> Startseite</label>
+			<label><input type="radio" name="seite" value="kontakt.html"> Kontakt (Formular)</label>
+			<label><input type="radio" name="seite" value="leichte-sprache.html"> Seite in Leichter Sprache</label>
+		</fieldset>
+		<fieldset>
+			<legend>Darstellung der Leiste</legend>
+			<label><input type="radio" name="variante" value="leiste" checked> Leiste über der Navigation <small>(Standard)</small></label>
+			<label><input type="radio" name="variante" value="navigation"> In der Navigation</label>
+			<label><input type="radio" name="variante" value="seitlich"> Seitlich aufklappbar</label>
+			<label><input type="radio" name="variante" value="symbol"> Symbol mit Menü</label>
+		</fieldset>
+		<fieldset>
+			<legend>Gerät</legend>
+			<label><input type="radio" name="geraet" value="1440" checked> Computer (1440 px)</label>
+			<label><input type="radio" name="geraet" value="768"> Tablet (768 px)</label>
+			<label><input type="radio" name="geraet" value="390"> Smartphone (390 px)</label>
+		</fieldset>
+		<fieldset>
+			<legend>Smartphone</legend>
+			<label><input type="radio" name="mobil" value="symbol" checked> Schaltfläche „Hilfen“ am Rand</label>
+			<label><input type="radio" name="mobil" value="menue"> Eintrag im Menü</label>
+		</fieldset>
+		<p class="links">
+			<a id="einzeln" href="gemeinschaft/index.html">Seite allein in neuem Tab öffnen</a>
+			<a href="../entwurf/index.html#/gestalten/werkzeugleiste">Einstellungsbereich in der Verwaltung (Entwurf)</a>
+		</p>
+		<p class="note">Hinweis: Wahlen in der Leiste gelten für alle Entwurfsseiten (wie später auf der Webseite). „Alle Einstellungen zurücksetzen“ in der Leiste stellt alles zurück.</p>
+	</form>
+
+	<section class="preview" id="vorschau" aria-labelledby="vorschau-titel" tabindex="-1">
+		<h2 id="vorschau-titel" class="sr">Vorschau</h2>
+		<p class="caption" id="beschreibung" aria-live="polite"></p>
+		<div class="frame" id="rahmen">
+			<iframe id="seite" title="Vorschau der Demo-Seite mit Werkzeugleiste" src="gemeinschaft/index.html"></iframe>
+		</div>
+	</section>
+</main>
+<script src="shell.js"></script>
+</body>
+</html>

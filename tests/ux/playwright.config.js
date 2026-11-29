@@ -1,7 +1,8 @@
 /**
- * Prüfung des klickbaren Verwaltungsentwurfs (Phase 4a): Barrierefreiheit (axe), Überlauf,
- * Tastaturabläufe, Bildschirmfotos. Der Entwurf wird zuvor mit `npm run build:ux` gebaut und
- * hier über einen statischen Server ausgeliefert.
+ * Prüfung der klickbaren Entwürfe: Verwaltung (Phase 4a, ergänzt 7b-1) und Barrierefreiheits-
+ * Werkzeugleiste (7b-1). Barrierefreiheit (axe), Überlauf, Tastaturabläufe, Bildschirmfotos.
+ * Die Entwürfe werden zuvor mit `npm run build:ux` gebaut und hier über einen statischen Server
+ * ausgeliefert (docs/ux: /entwurf/ und /werkzeugleiste/).
  */
 const { defineConfig, devices } = require( '@playwright/test' );
 
@@ -15,16 +16,16 @@ module.exports = defineConfig( {
 	retries: process.env.CI ? 1 : 0,
 	reporter: process.env.CI ? [ [ 'github' ], [ 'list' ] ] : 'list',
 	use: {
-		baseURL: `http://localhost:${ PORT }/`,
+		baseURL: `http://localhost:${ PORT }/entwurf/`,
 		trace: 'off',
 		locale: 'de-DE',
 		// Ruhige Darstellung: Meldungen ohne Einblend-Animation (stabile Klickziele).
 		contextOptions: { reducedMotion: 'reduce' },
 	},
 	webServer: {
-		command: `python3 -m http.server ${ PORT } -d docs/ux/entwurf`,
+		command: `python3 -m http.server ${ PORT } -d docs/ux`,
 		cwd: '../..',
-		url: `http://localhost:${ PORT }/`,
+		url: `http://localhost:${ PORT }/entwurf/`,
 		reuseExistingServer: ! process.env.CI,
 	},
 	projects: [ { name: 'chromium', use: { ...devices[ 'Desktop Chrome' ] } } ],
