@@ -662,6 +662,10 @@
         },
         "donations": {
             "default_purpose": "Spende Kinderkultur Beispielstadt e. V."
+        },
+        "toolbar": {
+            "enabled": true,
+            "variant": "leiste"
         }
     },
     "pages": [

@@ -664,6 +664,10 @@
         },
         "donations": {
             "default_purpose": "Spende Förderverein Bürgerstiftung Beispielstadt e. V."
+        },
+        "toolbar": {
+            "enabled": true,
+            "variant": "leiste"
         }
     },
     "pages": [

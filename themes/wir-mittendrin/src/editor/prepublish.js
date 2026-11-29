@@ -105,7 +105,7 @@ export function issueText( issue ) {
 			);
 		case 'iframe-title':
 			return __(
-				'An embedded frame in an HTML block has no title. Add title="…" with a short description, for example title="Map of our club rooms".',
+				'An embedded frame in an HTML block has no title. Add a title attribute with a short description, for example “Map of our club rooms”.',
 				'wir-mittendrin'
 			);
 		case 'card-long':

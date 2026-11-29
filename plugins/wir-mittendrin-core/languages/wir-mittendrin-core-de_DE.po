@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T15:58:16+00:00\n"
+"POT-Creation-Date: 2026-11-29T23:06:43+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -47,7 +47,7 @@ msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
-#: src/Blocks/Blocks.php:151
+#: src/Blocks/Blocks.php:152
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -59,187 +59,187 @@ msgstr "Du darfst diesen Bereich nicht öffnen."
 msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
 msgstr "Wir-mittendrin Core ist aktiv. Die vollständige Verwaltung gibt es zusammen mit dem Wir-mittendrin-Theme; mit anderen Themes kannst du die Inhaltsfunktionen und Blöcke des Plugins im normalen WordPress-Editor nutzen."
 
-#: src/Blocks/Blocks.php:200
+#: src/Blocks/Blocks.php:201
 msgid "Sliders"
 msgstr "Slider"
 
-#: src/Blocks/Blocks.php:201
+#: src/Blocks/Blocks.php:202
 msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
 msgstr "Standardeinstellungen für alle Slideshows und Karussells. Jeder Slider kann einzeln abweichen."
 
-#: src/Blocks/Blocks.php:214
+#: src/Blocks/Blocks.php:215
 #: src-js/blocks/slider/edit.js:149
 msgid "Visible slides on large screens"
 msgstr "Sichtbare Slides auf großen Bildschirmen"
 
-#: src/Blocks/Blocks.php:215
+#: src/Blocks/Blocks.php:216
 #: src-js/blocks/slider/edit.js:162
 msgid "Visible slides on tablets"
 msgstr "Sichtbare Slides auf Tablets"
 
-#: src/Blocks/Blocks.php:216
+#: src/Blocks/Blocks.php:217
 #: src-js/blocks/slider/edit.js:175
 msgid "Visible slides on smartphones"
 msgstr "Sichtbare Slides auf Smartphones"
 
-#: src/Blocks/Blocks.php:217
+#: src/Blocks/Blocks.php:218
 #: src-js/blocks/slider/edit.js:188
 msgid "Space between slides"
 msgstr "Abstand zwischen den Slides"
 
-#: src/Blocks/Blocks.php:218
+#: src/Blocks/Blocks.php:219
 #: src-js/blocks/slider/edit.js:217
 msgid "Image aspect ratio"
 msgstr "Seitenverhältnis der Bilder"
 
-#: src/Blocks/Blocks.php:219
+#: src/Blocks/Blocks.php:220
 #: src-js/blocks/slider/edit.js:248
 msgid "Height"
 msgstr "Höhe"
 
-#: src/Blocks/Blocks.php:220
+#: src/Blocks/Blocks.php:221
 #: src-js/blocks/slider/edit.js:278
 msgid "Play automatically"
 msgstr "Automatisch abspielen"
 
-#: src/Blocks/Blocks.php:221
+#: src/Blocks/Blocks.php:222
 msgid "Milliseconds per slide"
 msgstr "Millisekunden pro Slide"
 
-#: src/Blocks/Blocks.php:222
+#: src/Blocks/Blocks.php:223
 #: src-js/blocks/slider/edit.js:333
 msgid "Duration of the transition (ms)"
 msgstr "Dauer des Übergangs (ms)"
 
-#: src/Blocks/Blocks.php:223
+#: src/Blocks/Blocks.php:224
 #: src-js/blocks/slider/edit.js:312
 msgid "Transition"
 msgstr "Übergang"
 
-#: src/Blocks/Blocks.php:224
+#: src/Blocks/Blocks.php:225
 #: src-js/blocks/slider/edit.js:346
 msgid "Start again after the last slide"
 msgstr "Nach der letzten Slide von vorn beginnen"
 
-#: src/Blocks/Blocks.php:225
+#: src/Blocks/Blocks.php:226
 #: src-js/blocks/slider/edit.js:356
 msgid "Previous and next buttons"
 msgstr "Schaltflächen „Zurück“ und „Weiter“"
 
-#: src/Blocks/Blocks.php:226
+#: src/Blocks/Blocks.php:227
 #: src-js/blocks/slider/edit.js:366
 msgid "Position dots"
 msgstr "Positionspunkte"
 
-#: src/Blocks/Blocks.php:335
+#: src/Blocks/Blocks.php:336
 msgid "carousel"
 msgstr "Karussell"
 
-#: src/Blocks/Blocks.php:336
+#: src/Blocks/Blocks.php:337
 msgid "Slideshow"
 msgstr "Slideshow"
 
-#: src/Blocks/Blocks.php:374
+#: src/Blocks/Blocks.php:375
 #: src-js/blocks/slider/slides-panel.js:136
 msgid "Slides"
 msgstr "Slides"
 
-#: src/Blocks/Blocks.php:382
+#: src/Blocks/Blocks.php:383
 msgid "slide"
 msgstr "Folie"
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:384
+#: src/Blocks/Blocks.php:385
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/Blocks/Blocks.php:407
+#: src/Blocks/Blocks.php:408
 msgid "Pause"
 msgstr "Pause"
 
-#: src/Blocks/Blocks.php:408
+#: src/Blocks/Blocks.php:409
 msgid "Play"
 msgstr "Abspielen"
 
-#: src/Blocks/Blocks.php:412
+#: src/Blocks/Blocks.php:413
 msgid "Previous slide"
 msgstr "Vorherige Folie"
 
-#: src/Blocks/Blocks.php:415
+#: src/Blocks/Blocks.php:416
 msgid "Choose a slide"
 msgstr "Folie wählen"
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:418
+#: src/Blocks/Blocks.php:419
 #, php-format
 msgid "Show slide %d"
 msgstr "Folie %d zeigen"
 
-#: src/Blocks/Blocks.php:423
+#: src/Blocks/Blocks.php:424
 msgid "Next slide"
 msgstr "Nächste Folie"
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:427
+#: src/Blocks/Blocks.php:428
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Folie %1$d von %2$d"
 
-#: src/Blocks/Blocks.php:438
+#: src/Blocks/Blocks.php:439
 #: src-js/blocks/before-after/index.js:60
 msgid "Before"
 msgstr "Vorher"
 
-#: src/Blocks/Blocks.php:438
+#: src/Blocks/Blocks.php:439
 #: src-js/blocks/before-after/index.js:61
 msgid "After"
 msgstr "Nachher"
 
-#: src/Blocks/Blocks.php:460
+#: src/Blocks/Blocks.php:461
 msgid "Comparison: move to show more of the first or the second image"
 msgstr "Vergleich: verschieben, um mehr vom ersten oder vom zweiten Bild zu zeigen"
 
 #. translators: %s: Anteil des ersten Bildes in Prozent.
-#: src/Blocks/Blocks.php:462
+#: src/Blocks/Blocks.php:463
 #, php-format
 msgid "%s % of the first image"
 msgstr "%s % vom ersten Bild"
 
 #. translators: %s: Datum der letzten Änderung.
-#: src/Blocks/Blocks.php:531
+#: src/Blocks/Blocks.php:532
 #, php-format
 msgid "updated %s"
 msgstr "aktualisiert am %s"
 
 #. translators: 1: Name der Datei, 2: Format und Größe.
-#: src/Blocks/Blocks.php:557
+#: src/Blocks/Blocks.php:558
 #, php-format
 msgid "Download: %1$s (%2$s)"
 msgstr "Herunterladen: %1$s (%2$s)"
 
 #. translators: %s: Name der Datei.
-#: src/Blocks/Blocks.php:559
+#: src/Blocks/Blocks.php:560
 #, php-format
 msgid "Download: %s"
 msgstr "Herunterladen: %s"
 
-#: src/Blocks/Blocks.php:561
+#: src/Blocks/Blocks.php:562
 msgid "Download"
 msgstr "Herunterladen"
 
-#: src/Blocks/Blocks.php:602
+#: src/Blocks/Blocks.php:603
 msgid "Filter images"
 msgstr "Bilder filtern"
 
-#: src/Blocks/Blocks.php:603
+#: src/Blocks/Blocks.php:604
 #: src/Modules/QueryFilter.php:62
 #: src-js/blocks/query-filter/index.js:80
 msgid "All"
 msgstr "Alle"
 
 #. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:609
+#: src/Blocks/Blocks.php:610
 #, php-format
 msgid "%d images shown"
 msgstr "%d Bilder angezeigt"
@@ -1636,7 +1636,7 @@ msgstr "Ich habe die Datenschutzhinweise gelesen und bin einverstanden, dass mei
 
 #: src/Modules/Forms/Kinds.php:113
 msgid "Type of membership"
-msgstr "Mitgliedschaft"
+msgstr "Art der Mitgliedschaft"
 
 #: src/Modules/Forms/Kinds.php:115
 msgid "Full member"
@@ -2011,6 +2011,12 @@ msgstr "Bitte wähl ein Datum ab dem %s."
 msgid "Please choose a date on or before %s."
 msgstr "Bitte wähl ein Datum bis zum %s."
 
+#: src/Modules/LanguageVersions.php:229
+#: src-js/blocks/original-version/index.js:21
+#: src-js/blocks/original-version/index.js:33
+msgid "To the full version"
+msgstr "Zur ausführlichen Fassung"
+
 #: src/Modules/ModuleRegistry.php:39
 msgid "Funded projects"
 msgstr "Förderprojekte"
@@ -2101,7 +2107,7 @@ msgid "The entry is already at the edge of the list."
 msgstr "Der Eintrag steht schon am Rand der Liste."
 
 #: src/Modules/Partners/Module.php:52
-#: src-js/modules/index.js:108
+#: src-js/modules/index.js:109
 msgid "Partner"
 msgstr "Partner"
 
@@ -2199,7 +2205,7 @@ msgstr "Personen"
 
 #: src/Modules/People/Module.php:66
 #: src/Modules/Templates.php:36
-#: src-js/modules/index.js:98
+#: src-js/modules/index.js:99
 msgid "Person"
 msgstr "Person"
 
@@ -2364,59 +2370,75 @@ msgid_plural "Email addresses or phone numbers of %d people are published. Only 
 msgstr[0] "E-Mail-Adresse oder Telefonnummer von %d Person ist veröffentlicht. Veröffentliche sie nur mit Einverständnis."
 msgstr[1] "E-Mail-Adressen oder Telefonnummern von %d Personen sind veröffentlicht. Veröffentliche sie nur mit Einverständnis."
 
-#: src/Modules/Privacy/Checklist.php:137
+#: src/Modules/Privacy/Checklist.php:139
+msgid "Accessibility toolbar"
+msgstr "Barrierefreiheits-Werkzeugleiste"
+
+#: src/Modules/Privacy/Checklist.php:140
+msgid "The accessibility toolbar stores the choices of visitors only in their browser (for the session, or permanently only if they tick “Remember settings on this device”). Nothing is sent to the server, no cookie is set. WordPress offers suggested text for your privacy policy."
+msgstr "Die Barrierefreiheits-Werkzeugleiste speichert die Wahl der Besucher nur in deren Browser (für die Sitzung, dauerhaft nur, wenn sie „Einstellungen auf diesem Gerät merken“ anhaken). Nichts geht an den Server, es wird kein Cookie gesetzt. WordPress bietet einen Textvorschlag für deine Datenschutzerklärung."
+
+#: src/Modules/Privacy/Checklist.php:147
+msgid "Online voices for reading aloud"
+msgstr "Online-Stimmen zum Vorlesen"
+
+#: src/Modules/Privacy/Checklist.php:149
+msgid "You allow online voices. Visitors are asked first; if they agree, their browser sends the text of the page to the provider of the voice (for example Google or Microsoft). Mention this in your privacy policy."
+msgstr "Du erlaubst Online-Stimmen. Besucher werden vorher gefragt; stimmen sie zu, sendet ihr Browser den Text der Seite an den Anbieter der Stimme (zum Beispiel Google oder Microsoft). Erwähne das in deiner Datenschutzerklärung."
+
+#: src/Modules/Privacy/Checklist.php:157
 msgid "Comments"
 msgstr "Kommentare"
 
-#: src/Modules/Privacy/Checklist.php:138
+#: src/Modules/Privacy/Checklist.php:158
 msgid "Comments are switched off for new posts."
 msgstr "Kommentare sind für neue Beiträge ausgeschaltet."
 
-#: src/Modules/Privacy/Checklist.php:139
+#: src/Modules/Privacy/Checklist.php:159
 msgid "Comments are open for new posts. WordPress then stores name, email address and IP address of commenters."
 msgstr "Kommentare sind für neue Beiträge geöffnet. WordPress speichert dann Name, E-Mail-Adresse und IP-Adresse der Kommentierenden."
 
-#: src/Modules/Privacy/Checklist.php:159
+#: src/Modules/Privacy/Checklist.php:193
 msgid "Encryption not available"
 msgstr "Verschlüsselung nicht verfügbar"
 
-#: src/Modules/Privacy/Checklist.php:159
+#: src/Modules/Privacy/Checklist.php:193
 msgid "The PHP extension “sodium” is missing. Form messages are only sent by email, not stored. Ask your hosting provider."
 msgstr "Die PHP-Erweiterung „sodium“ fehlt. Formularnachrichten werden nur per E-Mail verschickt, nicht gespeichert. Frag euren Hosting-Anbieter."
 
-#: src/Modules/Privacy/Checklist.php:161
+#: src/Modules/Privacy/Checklist.php:195
 msgid "Encryption key does not match"
 msgstr "Schlüssel passt nicht"
 
-#: src/Modules/Privacy/Checklist.php:161
+#: src/Modules/Privacy/Checklist.php:195
 msgid "Stored form messages cannot be read and new ones are not stored. Restore the previous key or use the recovery key. Nothing has been deleted."
 msgstr "Gespeicherte Formularnachrichten sind nicht lesbar und neue werden nicht gespeichert. Stell den bisherigen Schlüssel wieder her oder nutze den Wiederherstellungsschlüssel. Es wurde nichts gelöscht."
 
-#: src/Modules/Privacy/Checklist.php:163
+#: src/Modules/Privacy/Checklist.php:197
 msgid "Store the encryption key in wp-config.php"
 msgstr "Schlüssel in der wp-config.php hinterlegen"
 
-#: src/Modules/Privacy/Checklist.php:163
+#: src/Modules/Privacy/Checklist.php:197
 msgid "Form messages are encrypted, but the key is stored in the database. It is safer in wp-config.php – the forms page shows how."
 msgstr "Formularnachrichten sind verschlüsselt, der Schlüssel liegt aber in der Datenbank. Sicherer ist er in der wp-config.php – wie das geht, zeigt die Seite „Formulare“."
 
-#: src/Modules/Privacy/Checklist.php:166
+#: src/Modules/Privacy/Checklist.php:200
 msgid "Create a recovery key"
 msgstr "Wiederherstellungsschlüssel erzeugen"
 
-#: src/Modules/Privacy/Checklist.php:166
+#: src/Modules/Privacy/Checklist.php:200
 msgid "Without a recovery key, stored messages cannot be read again if the encryption key is lost."
 msgstr "Ohne Wiederherstellungsschlüssel lassen sich gespeicherte Nachrichten nicht mehr lesen, wenn der Schlüssel verloren geht."
 
-#: src/Modules/Privacy/Checklist.php:171
+#: src/Modules/Privacy/Checklist.php:205
 msgid "A form message could not be sent"
 msgstr "Eine Formularnachricht konnte nicht gesendet werden"
 
-#: src/Modules/Privacy/Checklist.php:171
+#: src/Modules/Privacy/Checklist.php:205
 msgid "The last attempt to send a form message by email failed. Please check the email settings (for example with an SMTP plugin) and send a test message from the form."
 msgstr "Der letzte Versuch, eine Formularnachricht per E-Mail zu senden, ist fehlgeschlagen. Bitte prüf die E-Mail-Einstellungen (zum Beispiel mit einem SMTP-Plugin) und schick aus dem Formular eine Testnachricht."
 
-#: src/Modules/Privacy/Checklist.php:286
+#: src/Modules/Privacy/Checklist.php:320
 msgid "Open forms"
 msgstr "Formulare öffnen"
 
@@ -2593,7 +2615,7 @@ msgid "Apply filter"
 msgstr "Filtern"
 
 #: src/Modules/Seo/Seo.php:47
-#: src-js/modules/index.js:37
+#: src-js/modules/index.js:38
 msgid "Search engines"
 msgstr "Suchmaschinen"
 
@@ -2919,6 +2941,19 @@ msgstr "Felder, Empfänger und die Bestätigung stellst du im Formular selbst ei
 #: src-js/blocks/gallery-filter/index.js:27
 msgid "The filter buttons are created from the image categories. Assign one or more categories to each image in the media library (field “Image categories”). Images without a category are only shown under “All”."
 msgstr "Die Filter-Schaltflächen entstehen aus den Bildkategorien. Gib jedem Bild in der Mediathek eine oder mehrere Kategorien (Feld „Bildkategorien“). Bilder ohne Kategorie erscheinen nur unter „Alle“."
+
+#: src-js/blocks/original-version/index.js:16
+msgid "Link"
+msgstr "Link"
+
+#: src-js/blocks/original-version/index.js:20
+#: src-js/modules/projects.js:166
+msgid "Link text"
+msgstr "Linktext"
+
+#: src-js/blocks/original-version/index.js:37
+msgid "Shown only when this page is assigned as a version in plain or easy-to-read language of another page."
+msgstr "Erscheint nur, wenn diese Seite einer anderen Seite als Fassung in Einfacher oder Leichter Sprache zugeordnet ist."
 
 #: src-js/blocks/progress/index.js:35
 msgid "Empty: the project this block is in."
@@ -3416,21 +3451,37 @@ msgstr "Gespeicherte Nachrichten löschen nach (Tagen)"
 msgid "0: the default from “Manage website › Forms” (90 days)."
 msgstr "0: die Vorgabe aus „Webseite verwalten › Formulare“ (90 Tage)."
 
-#: src-js/modules/index.js:70
+#: src-js/modules/index.js:71
 msgid "Project details"
 msgstr "Projektangaben"
 
-#: src-js/modules/index.js:81
+#: src-js/modules/index.js:82
 msgid "Date and venue"
 msgstr "Termin und Ort"
 
-#: src-js/modules/index.js:88
+#: src-js/modules/index.js:89
 msgid "Repetition"
 msgstr "Wiederholung"
 
-#: src-js/modules/index.js:118
+#: src-js/modules/index.js:119
 msgid "Sending and storing"
 msgstr "Versand und Speicherung"
+
+#: src-js/modules/language-versions.js:18
+msgid "Versions in other language forms"
+msgstr "Fassungen in anderer Sprachform"
+
+#: src-js/modules/language-versions.js:24
+msgid "Visitors find these versions in the accessibility toolbar. Only published pages are shown. The version gets a link back to this page."
+msgstr "Besucher finden diese Fassungen in der Barrierefreiheits-Werkzeugleiste. Angezeigt werden nur veröffentlichte Seiten. Die Fassung bekommt einen Link zurück zu dieser Seite."
+
+#: src-js/modules/language-versions.js:32
+msgid "This page in plain language"
+msgstr "Diese Seite in Einfacher Sprache"
+
+#: src-js/modules/language-versions.js:40
+msgid "This page in easy-to-read language"
+msgstr "Diese Seite in Leichter Sprache"
 
 #: src-js/modules/people.js:18
 msgid "For example “Chair” or “Treasurer”."
@@ -3540,10 +3591,6 @@ msgstr "Beteiligte Partner"
 #: src-js/modules/projects.js:159
 msgid "External links"
 msgstr "Externe Links"
-
-#: src-js/modules/projects.js:166
-msgid "Link text"
-msgstr "Linktext"
 
 #: src-js/modules/projects.js:181
 msgid "Address (URL)"
@@ -4034,6 +4081,41 @@ msgstr "Filter"
 msgctxt "block keyword"
 msgid "categories"
 msgstr "Kategorien"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block title"
+msgid "Link to the full version"
+msgstr "Link zur ausführlichen Fassung"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block description"
+msgid "On a page in plain or easy-to-read language: link back to the full version. Appears only if this page is assigned as a version of another page."
+msgstr "Auf einer Seite in Einfacher oder Leichter Sprache: Link zurück zur ausführlichen Fassung. Erscheint nur, wenn diese Seite einer anderen Seite als Fassung zugeordnet ist."
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "easy-to-read"
+msgstr "leicht verständlich"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "plain language"
+msgstr "Einfache Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "Leichte Sprache"
+msgstr "Leichte Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "Einfache Sprache"
+msgstr "Einfache Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "back"
+msgstr "zurück"
 
 #: src-js/blocks/progress/block.json
 msgctxt "block title"

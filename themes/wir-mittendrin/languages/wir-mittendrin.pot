@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T15:58:13+00:00\n"
+"POT-Creation-Date: 2026-11-29T23:06:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -20,8 +20,8 @@ msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:157
-#: src/admin/app.js:162
+#: src/admin/app.js:159
+#: src/admin/app.js:164
 msgid "Publish"
 msgstr ""
 
@@ -30,9 +30,9 @@ msgid "Save draft"
 msgstr ""
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:301
+#: src/admin/app.js:311
 #: src/admin/screens/colors-fonts.js:529
-#: src/admin/screens/designs.js:286
+#: src/admin/screens/designs.js:271
 msgid "Preview"
 msgstr ""
 
@@ -113,7 +113,7 @@ msgstr ""
 #: packages/admin-ui/src/components/small.js:97
 #: src/admin/screens/footer-settings.js:420
 #: src/admin/screens/plugin-settings.js:188
-#: src/editor/prepublish.js:153
+#: src/editor/prepublish.js:173
 msgid "Show"
 msgstr ""
 
@@ -197,8 +197,8 @@ msgstr[1] ""
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/app.js:105
-#: src/admin/app.js:325
+#: src/admin/app.js:107
+#: src/admin/app.js:335
 msgid "Wir-mittendrin"
 msgstr ""
 
@@ -215,6 +215,640 @@ msgstr ""
 #. Author of the theme
 #: style.css
 msgid "Wir-mittendrin-Projekt"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:77
+#: src/admin/app.js:219
+#: src/admin/screens/fine-tuning.js:390
+#: src/admin/screens/hubs.js:230
+#: src/admin/screens/index-entries.js:68
+#: src/admin/screens/index-entries.js:326
+#: src/admin/screens/toolbar.js:301
+#: src/admin/screens/tools.js:42
+msgid "Accessibility toolbar"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:78
+msgid "Helps visitors adapt the website to their needs: larger text, more contrast, more spacing, reading aloud and versions in plain or easy-to-read language. The aids do not replace accessible design and are no proof of WCAG conformance."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:120
+msgid "Show the toolbar on the website"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:120
+msgid "Visitors can then change text size, contrast and spacing, have the page read aloud and find versions in plain or easy-to-read language. Off by default."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:121
+msgid "Display on computers and tablets"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:121
+msgid "Recommended: a slim bar above the navigation. Alternatively an entry in the navigation, a tab at the side or a round button."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:122
+msgid "Display on smartphones"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:122
+msgid "Recommended: an entry in the mobile menu – it never covers content. Alternatively a button at the edge of the screen."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:123
+msgid "Side for tab and button"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:123
+msgid "Applies to the tab at the side and the round button on computers."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:124
+msgid "Position of the button on smartphones"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:124
+msgid "Only when the button at the edge is chosen for smartphones."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:125
+#: inc/Accessibility/Toolbar.php:533
+msgid "Text size"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:125
+msgid "Visitors can enlarge all text in steps up to 200 %."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:126
+#: inc/Accessibility/Toolbar.php:668
+msgctxt "accessibility toolbar"
+msgid "High contrast"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:126
+msgid "Light, dark and yellow-on-black modes with tested contrast. Photos and logos stay unchanged."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:127
+msgid "More spacing"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:127
+msgid "More space between lines, letters and words – helps with dyslexia and low vision."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:128
+#: inc/Accessibility/Toolbar.php:738
+msgid "Highlight links"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:128
+msgid "Links can be highlighted or underlined."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:129
+msgid "Stop motion"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:129
+msgid "Turns off animations and automatic slideshows."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:130
+#: inc/Accessibility/Toolbar.php:745
+msgid "Reading guide"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:130
+msgid "A horizontal band follows the mouse and the keyboard focus and makes it easier to keep the line."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:131
+#: inc/Accessibility/Toolbar.php:671
+#: inc/Accessibility/Toolbar.php:759
+msgid "Read aloud"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:131
+msgid "Reads the main content with the voices of the visitor’s browser. Only voices that work on the device are used."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:132
+#: src/admin/screens/toolbar.js:422
+msgid "Plain and easy-to-read language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:132
+msgid "Shows links to versions of a page in plain or easy-to-read language, if there are any."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:133
+msgid "Offer “yellow on black”"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:133
+msgid "An additional contrast mode many people with low vision prefer."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:134
+msgid "Labels"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:134
+msgid "Symbol with text, or text only. Symbols are never shown without text."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:135
+msgid "Background colour of the bar"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:135
+msgid "Empty: colour of the design."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:136
+msgid "Text colour of the bar"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:136
+msgid "Needs a contrast of at least 4.5 : 1 to the background."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:137
+msgid "Symbol colour"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:137
+msgid "Needs a contrast of at least 3 : 1 to the background."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:138
+msgid "Size of the controls"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:138
+msgid "Controls never get smaller than 24 × 24 pixels."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:139
+msgid "Spacing in the bar"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:140
+msgid "When scrolling"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:140
+msgid "Only for the bar above the navigation: scrolls away with the page or stays at the top."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:141
+msgid "Let visitors remember their choice"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:141
+msgid "Visitors can tick “Remember settings on this device”. The choice is then stored in their browser only – never on the server, without cookies."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:142
+msgid "Allow online voices after asking"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:142
+msgid "Some browsers only offer voices that send the text to a provider. If you allow this, visitors are asked explicitly first. Off by default; the privacy checklist then lists it."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:143
+msgid "General information in plain language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:143
+msgid "Shown as “Information in plain language” on pages without their own version."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:144
+msgid "General information in easy-to-read language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:144
+msgid "Shown as “Information in easy-to-read language” on pages without their own version."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:362
+#: src/admin/screens/import-export.js:43
+msgid "on"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:363
+#: src/admin/screens/import-export.js:46
+msgid "off"
+msgstr ""
+
+#. translators: 1: Name der Hilfe, 2: Zustand „an“ oder „aus“.
+#: inc/Accessibility/Toolbar.php:365
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#. translators: %s: Schriftgröße in Prozent.
+#: inc/Accessibility/Toolbar.php:367
+#, php-format
+msgid "Text %s %%"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:368
+msgid "The text is already at its largest."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:369
+msgid "The text is already at normal size."
+msgstr ""
+
+#. translators: %s: Name des Kontrastmodus.
+#: inc/Accessibility/Toolbar.php:371
+#, php-format
+msgid "Contrast: %s"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:372
+msgid "Your settings are remembered on this device."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:373
+msgid "Your settings apply until you close the window."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:374
+msgid "All settings reset."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:375
+msgctxt "read aloud"
+msgid "Start"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:376
+msgid "Pause"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:377
+msgid "Resume"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:378
+msgid "Stop"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:379
+msgid "Previous paragraph"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:380
+msgid "Next paragraph"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:381
+msgid "Speed"
+msgstr ""
+
+#. translators: %s: Faktor, z. B. „1,25“.
+#: inc/Accessibility/Toolbar.php:383
+#, php-format
+msgid "%s×"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:384
+msgid "Voice"
+msgstr ""
+
+#. translators: %s: Name der Stimme.
+#: inc/Accessibility/Toolbar.php:386
+#, php-format
+msgid "%s (online)"
+msgstr ""
+
+#. translators: %s: Alternativtext eines Bildes.
+#: inc/Accessibility/Toolbar.php:388
+#, php-format
+msgid "Image: %s"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:389
+msgid "Reading aloud …"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:390
+msgid "Paused."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:391
+msgid "Reading aloud stopped."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:392
+msgid "Finished reading aloud."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:393
+msgid "The browser stopped reading aloud."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:394
+msgid "There is nothing to read aloud on this page."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:395
+msgid "Looking for voices …"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:396
+msgid "Your browser cannot read texts aloud."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:397
+msgid "Your browser offers no voice that reads on your device. That is why this page cannot be read aloud here. Tip: many devices have a built-in read-aloud function in their accessibility settings."
+msgstr ""
+
+#. translators: %s: Name der Online-Stimme.
+#: inc/Accessibility/Toolbar.php:399
+#, php-format
+msgid "There is no voice for this language on your device. Your browser offers an online voice (“%s”). Your browser then sends the text of the page to the provider of this voice. Do you want that?"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:400
+msgid "Yes, use the online voice"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:401
+msgid "No"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:402
+msgid "Without an online voice this page cannot be read aloud. Tip: many devices have a built-in read-aloud function in their accessibility settings."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:403
+#: inc/Accessibility/Toolbar.php:754
+msgid "On – this is how your device is set up."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:455
+#: inc/Accessibility/Toolbar.php:661
+#: inc/Accessibility/Toolbar.php:781
+msgid "Accessibility aids"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:534
+msgid "Smaller text"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:536
+msgid "Larger text"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:586
+msgid "This page in easy-to-read language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:587
+#: inc/Accessibility/Toolbar.php:596
+msgid "Easy-to-read"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:595
+msgid "Information in easy-to-read language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:604
+msgid "This page in plain language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:605
+#: inc/Accessibility/Toolbar.php:614
+msgid "Plain language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:613
+msgid "Information in plain language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:625
+msgid "To the full version"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:626
+msgid "Full version"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:679
+msgid "All aids"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:685
+msgid "Aids"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:710
+msgctxt "accessibility toolbar group"
+msgid "Text"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:714
+msgid "Standard (design)"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:715
+msgid "High contrast light"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:716
+msgid "High contrast dark"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:719
+msgid "Yellow on black"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:726
+msgid "Contrast"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:728
+msgid "Your device is currently setting the colours (contrast theme). The contrast modes are therefore hidden."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:733
+msgid "More line spacing"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:734
+msgid "More letter spacing"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:735
+msgid "More word spacing"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:741
+#: inc/Accessibility/Toolbar.php:742
+msgid "Underline links"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:741
+msgid "On – the website always underlines links."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:748
+msgid "Reading"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:752
+#: inc/Design/Effects.php:66
+#: src/admin/screens/fine-tuning.js:404
+#: src/editor/effects.js:123
+msgid "Motion"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:753
+msgid "Turn off animations and automatic slideshows"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:761
+msgid "Read page aloud"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:763
+msgid "Uses the voices of your browser. Reading aloud does not replace a screen reader."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:771
+msgid "Language"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:775
+msgid "Remember settings on this device"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:776
+msgid "Stored only in your browser, not sent to us."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:778
+msgid "Reset all settings"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:779
+msgid "These aids only change how the website looks. They do not replace a screen reader."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:782
+msgid "Close accessibility aids"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:795
+msgid "Our website offers accessibility aids for visitors (for example larger text, high contrast, reading aloud). If you switch on an aid, your choice is stored in your browser for this session (sessionStorage) so that it also applies on the next page. Only if you tick “Remember settings on this device” is it stored permanently in your browser (localStorage, key “wir-mittendrin-bedienungshilfen”). The choice is not transmitted to us, no cookie is set and no profile is created. You can delete it at any time with “Reset all settings” or in your browser settings."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:796
+msgid "Reading aloud uses the voices of your browser. We only offer voices that, according to your browser, work on your device. If we allow online voices, we ask you before such a voice is used: the browser then sends the text of the page to the provider of the voice."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:797
+msgid "Suggested text, not legal advice. Please check and adapt it."
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:798
+msgid "Wir-mittendrin accessibility aids"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:119
+msgid "Open toolbar settings"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:137
+msgid "The aids are no proof that the website meets the WCAG – that needs the checks in the editor and tests with real people."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:143
+msgid "Accessibility aids for visitors are off"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:144
+msgid "With one click visitors get a toolbar for larger text, more contrast, more spacing and reading aloud."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:149
+msgid "text size"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:150
+msgid "contrast"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:151
+msgid "spacing"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:152
+msgid "links"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:153
+msgid "motion"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:154
+msgid "reading guide"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:155
+msgid "reading aloud"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:156
+msgid "plain and easy-to-read language"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:163
+msgid "Accessibility aids for visitors"
+msgstr ""
+
+#. translators: %s: list of active functions.
+#: inc/Accessibility/ToolbarChecks.php:165
+#, php-format
+msgid "The toolbar is on with: %s."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:175
+msgid "No version in plain or easy-to-read language yet"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:176
+msgid "The toolbar can link to versions in plain or easy-to-read language, but none exists yet. Create a page from the template “Plain-language page” or “Easy-to-read page” and assign it – or switch the function off."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:186
+msgid "Colours of the toolbar are hard to see"
+msgstr ""
+
+#. translators: 1: contrast of text, 2: contrast of symbols.
+#: inc/Accessibility/ToolbarChecks.php:189
+#, php-format
+msgid "Text %1$s : 1 (needed: 4.5 : 1), symbols %2$s : 1 (needed: 3 : 1). Choose stronger colours or use the colours of the design."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:200
+msgid "Reading aloud depends on the browser"
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:202
+msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar asks before an online voice is used."
+msgstr ""
+
+#: inc/Accessibility/ToolbarChecks.php:203
+msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar shows a note instead – for example in some browsers on Linux."
 msgstr ""
 
 #: inc/Admin/AdminRestController.php:141
@@ -259,10 +893,10 @@ msgstr ""
 
 #: inc/Admin/AdminShell.php:63
 #: src/admin/screens/cockpit.js:261
-#: src/admin/screens/fine-tuning.js:447
+#: src/admin/screens/fine-tuning.js:459
 #: src/admin/screens/index-entries.js:11
-#: src/admin/screens/index-entries.js:162
-#: src/admin/screens/index-entries.js:172
+#: src/admin/screens/index-entries.js:166
+#: src/admin/screens/index-entries.js:176
 msgid "Overview"
 msgstr ""
 
@@ -277,53 +911,55 @@ msgstr ""
 #: src/admin/screens/boxes.js:177
 #: src/admin/screens/cockpit.js:238
 #: src/admin/screens/colors-fonts.js:342
-#: src/admin/screens/designs.js:195
+#: src/admin/screens/designs.js:180
 #: src/admin/screens/fine-tuning.js:188
 #: src/admin/screens/fine-tuning.js:276
 #: src/admin/screens/fine-tuning.js:325
 #: src/admin/screens/fine-tuning.js:364
-#: src/admin/screens/fine-tuning.js:411
+#: src/admin/screens/fine-tuning.js:423
 #: src/admin/screens/footer-settings.js:296
 #: src/admin/screens/header-settings.js:193
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
-#: src/admin/screens/index-entries.js:136
-#: src/admin/screens/index-entries.js:149
-#: src/admin/screens/index-entries.js:185
-#: src/admin/screens/index-entries.js:198
-#: src/admin/screens/index-entries.js:225
-#: src/admin/screens/index-entries.js:238
-#: src/admin/screens/index-entries.js:248
-#: src/admin/screens/index-entries.js:261
-#: src/admin/screens/index-entries.js:274
-#: src/admin/screens/index-entries.js:287
-#: src/admin/screens/index-entries.js:300
-#: src/admin/screens/index-entries.js:310
+#: src/admin/screens/index-entries.js:140
+#: src/admin/screens/index-entries.js:153
+#: src/admin/screens/index-entries.js:189
+#: src/admin/screens/index-entries.js:202
+#: src/admin/screens/index-entries.js:229
+#: src/admin/screens/index-entries.js:242
+#: src/admin/screens/index-entries.js:252
+#: src/admin/screens/index-entries.js:265
+#: src/admin/screens/index-entries.js:278
+#: src/admin/screens/index-entries.js:291
+#: src/admin/screens/index-entries.js:304
+#: src/admin/screens/index-entries.js:314
+#: src/admin/screens/index-entries.js:327
 #: src/admin/screens/navigation.js:152
 #: src/admin/screens/page-layouts.js:22
 #: src/admin/screens/page-layouts.js:145
+#: src/admin/screens/toolbar.js:300
 msgid "Design the website"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:75
 #: src/admin/screens/admin-settings.js:30
 #: src/admin/screens/cockpit.js:248
-#: src/admin/screens/hubs.js:273
-#: src/admin/screens/import-export.js:561
-#: src/admin/screens/index-entries.js:78
-#: src/admin/screens/index-entries.js:323
-#: src/admin/screens/index-entries.js:346
+#: src/admin/screens/hubs.js:282
+#: src/admin/screens/import-export.js:568
+#: src/admin/screens/index-entries.js:82
+#: src/admin/screens/index-entries.js:340
+#: src/admin/screens/index-entries.js:363
 #: src/admin/screens/modules.js:43
-#: src/admin/screens/organization.js:111
+#: src/admin/screens/organization.js:85
 #: src/admin/screens/plugin-settings.js:56
-#: src/admin/screens/tools.js:404
+#: src/admin/screens/tools.js:409
 msgid "Manage the website"
 msgstr ""
 
 #: inc/Admin/AdminShell.php:79
 #: src/admin/screens/help.js:168
-#: src/admin/screens/index-entries.js:124
-#: src/admin/screens/index-entries.js:360
+#: src/admin/screens/index-entries.js:128
+#: src/admin/screens/index-entries.js:377
 msgid "Help"
 msgstr ""
 
@@ -377,7 +1013,7 @@ msgstr ""
 #: patterns/footer-4sp.php:26
 #: patterns/footer-umfangreich.php:27
 #: src/admin/screens/assistant.js:29
-#: src/admin/screens/organization.js:28
+#: src/admin/screens/organization.js:27
 #: src/admin/screens/quick-start-modules.js:349
 msgid "Contact"
 msgstr ""
@@ -510,7 +1146,7 @@ msgid "Register of associations: [district court and register number]"
 msgstr ""
 
 #: inc/Admin/Cockpit.php:232
-#: src/admin/screens/organization.js:81
+#: src/admin/hooks/use-page-options.js:26
 msgid "(no title)"
 msgstr ""
 
@@ -684,7 +1320,7 @@ msgstr ""
 
 #: inc/Admin/PatternTransfer.php:77
 #: src/admin/screens/import-export.js:29
-#: src/admin/screens/import-export.js:184
+#: src/admin/screens/import-export.js:191
 msgid "Own patterns"
 msgstr ""
 
@@ -745,7 +1381,7 @@ msgid "The donations module is switched off."
 msgstr ""
 
 #: inc/Admin/TransferController.php:174
-#: src/admin/app.js:242
+#: src/admin/app.js:252
 #: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:172
 #: src/admin/screens/header-settings.js:254
@@ -754,8 +1390,8 @@ msgstr ""
 #: src/admin/screens/help.js:61
 #: src/admin/screens/help.js:86
 #: src/admin/screens/import-export.js:28
-#: src/admin/screens/import-export.js:144
-#: src/admin/screens/import-export.js:148
+#: src/admin/screens/import-export.js:151
+#: src/admin/screens/import-export.js:155
 msgid "Design"
 msgstr ""
 
@@ -922,11 +1558,11 @@ msgid "Forms and module settings"
 msgstr ""
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:181
+#: src/admin/app.js:183
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
 #: src/admin/screens/index-entries.js:28
-#: src/admin/screens/index-entries.js:197
+#: src/admin/screens/index-entries.js:201
 msgid "Colours and fonts"
 msgstr ""
 
@@ -975,12 +1611,6 @@ msgstr ""
 
 #: inc/Design/DesignManager.php:1013
 msgid "The design settings could not be saved."
-msgstr ""
-
-#: inc/Design/Effects.php:66
-#: src/admin/screens/fine-tuning.js:392
-#: src/editor/effects.js:123
-msgid "Motion"
 msgstr ""
 
 #: inc/Design/Effects.php:67
@@ -1051,7 +1681,7 @@ msgstr ""
 #: patterns/box-info.php:27
 #: patterns/hero-infokarten.php:27
 #: patterns/karten-text.php:25
-#: src/admin/screens/organization.js:33
+#: src/admin/screens/organization.js:32
 msgid "Opening hours"
 msgstr ""
 
@@ -1070,7 +1700,7 @@ msgid "The description from the organisation details."
 msgstr ""
 
 #: inc/Design/FooterElements.php:148
-#: src/admin/screens/organization.js:23
+#: src/admin/screens/organization.js:22
 msgid "Address"
 msgstr ""
 
@@ -1085,7 +1715,7 @@ msgstr ""
 #: src/admin/screens/assistant.js:31
 #: src/admin/screens/hubs.js:167
 #: src/admin/screens/index-entries.js:40
-#: src/admin/screens/index-entries.js:237
+#: src/admin/screens/index-entries.js:241
 #: src/admin/screens/navigation.js:153
 msgid "Navigation"
 msgstr ""
@@ -1136,7 +1766,7 @@ msgstr ""
 
 #: inc/Design/FooterElements.php:251
 #: inc/Design/Layout.php:793
-#: src/admin/screens/organization.js:38
+#: src/admin/screens/organization.js:37
 msgid "Social media"
 msgstr ""
 
@@ -1668,6 +2298,7 @@ msgstr ""
 #: inc/Design/Manifest.php:61
 #: src/admin/screens/boxes.js:357
 #: src/admin/screens/fine-tuning.js:57
+#: src/admin/screens/toolbar.js:89
 msgid "Compact"
 msgstr ""
 
@@ -1715,25 +2346,25 @@ msgstr ""
 msgid "Image gallery – scroll sideways for more images"
 msgstr ""
 
-#: inc/Design/MobileNav.php:54
+#: inc/Design/MobileNav.php:83
 #: src/admin/screens/header-settings.js:551
 msgid "Menu on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:55
+#: inc/Design/MobileNav.php:84
 msgid "How the menu opens after tapping the menu button. The menu on computers stays unchanged."
 msgstr ""
 
-#: inc/Design/MobileNav.php:67
+#: inc/Design/MobileNav.php:96
 msgid "Fold submenus on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:68
+#: inc/Design/MobileNav.php:97
 msgid "Submenus open with an arrow button. Switched off, all entries are shown one below the other."
 msgstr ""
 
 #. translators: %s: Name des Menüpunkts.
-#: inc/Design/MobileNav.php:122
+#: inc/Design/MobileNav.php:151
 #, php-format
 msgid "Submenu of %s"
 msgstr ""
@@ -2116,215 +2747,223 @@ msgid "Explain the most important things about your club in easy-to-read languag
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:219
-msgid "For a news page where texts matter more than pictures."
+msgid "Explain your club in plain language – for everyone who prefers short, clear texts."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:220
-msgid "Highlight the most important news, for example on the home page."
+msgid "For a news page where texts matter more than pictures."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:221
-msgid "Above a list of posts so that visitors can choose a topic."
+msgid "Highlight the most important news, for example on the home page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:222
-msgid "On the error page and the search results: help visitors find their way."
+msgid "Above a list of posts so that visitors can choose a topic."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:223
+msgid "On the error page and the search results: help visitors find their way."
+msgstr ""
+
 #: inc/Editor/pattern-meta.php:224
 #: inc/Editor/pattern-meta.php:225
 #: inc/Editor/pattern-meta.php:226
 #: inc/Editor/pattern-meta.php:227
+#: inc/Editor/pattern-meta.php:228
 msgid "Replace the sample entries with your own files from the media library."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:228
+#: inc/Editor/pattern-meta.php:229
 msgid "Introduce your club as a whole."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:229
+#: inc/Editor/pattern-meta.php:230
 msgid "Tell how your club came about."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:230
+#: inc/Editor/pattern-meta.php:231
 msgid "Explain what your club wants to achieve."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:231
+#: inc/Editor/pattern-meta.php:232
 msgid "A page with all news from the club."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:232
+#: inc/Editor/pattern-meta.php:233
 msgid "For clubs that write regularly."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:233
+#: inc/Editor/pattern-meta.php:234
 msgid "Everything people need to know before joining."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:234
+#: inc/Editor/pattern-meta.php:235
 msgid "Ask for donations and show what they make possible."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:235
+#: inc/Editor/pattern-meta.php:236
 msgid "Thank the people and companies who support you."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:236
+#: inc/Editor/pattern-meta.php:237
 msgid "Show how people can reach you. A contact form follows with the forms module."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:237
+#: inc/Editor/pattern-meta.php:238
 msgid "Show photos of festivals, projects or the club rooms."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:238
+#: inc/Editor/pattern-meta.php:239
 msgid "Answer the questions you are asked again and again."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:239
+#: inc/Editor/pattern-meta.php:240
 msgid "Offer forms and documents in one place."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:240
+#: inc/Editor/pattern-meta.php:241
 msgid "Report transparently on your work."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:241
+#: inc/Editor/pattern-meta.php:242
 msgid "The mandatory legal notice of your website."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:242
+#: inc/Editor/pattern-meta.php:243
 msgid "The privacy policy of your website."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:243
+#: inc/Editor/pattern-meta.php:244
 msgid "Make your club understandable for everyone."
 msgstr ""
 
-#: inc/Editor/pattern-meta.php:244
-msgid "For a campaign, an event or an appeal. The page uses the template without page title."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:245
-msgid "When you have strong photos and stories."
+msgid "A version of a page in plain language. Assign it to the original page in the editor."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:246
-msgid "When your work consists of several projects."
+msgid "For a campaign, an event or an appeal. The page uses the template without page title."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:247
-msgid "When donations are the most important goal of the website."
+msgid "When you have strong photos and stories."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:248
-msgid "For counselling services and clubs that mainly inform."
+msgid "When your work consists of several projects."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:249
-msgid "For clubs with many meetings and events."
+msgid "When donations are the most important goal of the website."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:250
-msgid "Greet visitors on the home page with a strong photo."
+msgid "For counselling services and clubs that mainly inform."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:251
-msgid "Introduce a page with a photo that tells a story."
+msgid "For clubs with many meetings and events."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:252
+msgid "Greet visitors on the home page with a strong photo."
+msgstr ""
+
 #: inc/Editor/pattern-meta.php:253
-msgid "A calm start for pages such as “About us”."
+msgid "Introduce a page with a photo that tells a story."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:254
-msgid "When there is no suitable photo yet, or for calm subpages."
-msgstr ""
-
 #: inc/Editor/pattern-meta.php:255
-msgid "Show opening hours, place and contact right at the start."
+msgid "A calm start for pages such as “About us”."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:256
-msgid "For donation campaigns or a donation page."
+msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:257
-msgid "Draw attention to a festival or the annual meeting. With the events module, use the section “Featured event” for a date that updates itself."
+msgid "Show opening hours, place and contact right at the start."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:258
-msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "For donation campaigns or a donation page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:259
-msgid "Create a pause between two text sections with a strong photo."
+msgid "Draw attention to a festival or the annual meeting. With the events module, use the section “Featured event” for a date that updates itself."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:260
-msgid "For longer texts that read better in two columns on large screens."
+msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:261
-msgid "Explain three steps or three topics side by side."
+msgid "Create a pause between two text sections with a strong photo."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:262
-msgid "Let members, volunteers or partners tell what the club means to them."
+msgid "For longer texts that read better in two columns on large screens."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:263
-msgid "Tell the history of the club or the progress of a project."
+msgid "Explain three steps or three topics side by side."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:264
-msgid "Invite visitors to become members, for example at the end of “About us”."
+msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:265
-msgid "Answer frequent questions about membership, donations or events."
+msgid "Tell the history of the club or the progress of a project."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:266
-msgid "Show offers for different groups without making the page long."
+msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:267
-msgid "For the contact page or the end of any page. The data update automatically."
+msgid "Answer frequent questions about membership, donations or events."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:268
-msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
+msgid "Show offers for different groups without making the page long."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:269
-msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
+msgid "For the contact page or the end of any page. The data update automatically."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:270
-msgid "Separate two topics on a long page."
+msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:271
-msgid "Lead to important pages at the end of a section."
+msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:272
-msgid "Show current news on the home page."
+msgid "Separate two topics on a long page."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:273
+msgid "Lead to important pages at the end of a section."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:274
-msgid "A clear home page for most clubs."
-msgstr ""
-
-#: inc/Editor/pattern-meta.php:275
-msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgid "Show current news on the home page."
 msgstr ""
 
 #: inc/Editor/pattern-meta.php:276
+msgid "A clear home page for most clubs."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:277
+msgid "When there are few photos yet: a calm home page that is quickly filled."
+msgstr ""
+
+#: inc/Editor/pattern-meta.php:278
 msgid "For clubs with a lot to tell and photos to show."
 msgstr ""
 
@@ -2370,11 +3009,11 @@ msgid "Media"
 msgstr ""
 
 #: inc/Editor/PatternLibrary.php:63
-#: src/admin/screens/fine-tuning.js:412
+#: src/admin/screens/fine-tuning.js:424
 #: src/admin/screens/hubs.js:81
 #: src/admin/screens/hubs.js:194
 #: src/admin/screens/index-entries.js:52
-#: src/admin/screens/index-entries.js:260
+#: src/admin/screens/index-entries.js:264
 msgid "Posts"
 msgstr ""
 
@@ -2411,11 +3050,11 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:43
 #: inc/kernel/Organization/Organization.php:241
-#: src/admin/app.js:194
-#: src/admin/screens/hubs.js:284
-#: src/admin/screens/index-entries.js:83
-#: src/admin/screens/index-entries.js:322
-#: src/admin/screens/organization.js:112
+#: src/admin/app.js:196
+#: src/admin/screens/hubs.js:293
+#: src/admin/screens/index-entries.js:87
+#: src/admin/screens/index-entries.js:339
+#: src/admin/screens/organization.js:86
 #: src/admin/screens/tools.js:31
 msgid "Organisation details"
 msgstr ""
@@ -3095,6 +3734,52 @@ msgstr ""
 #: patterns/abschnitt-ehrenamt-formular.php:19
 #: patterns/hero-infokarten.php:51
 msgid "Join in"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php
+msgctxt "Pattern title"
+msgid "Plain-language text"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php
+msgctxt "Pattern description"
+msgid "Short sentences, clear headings and an explanation box for difficult words."
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:17
+msgid "Plain-language text"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:19
+msgid "Tip: short sentences with one statement each, explain technical terms, use active verbs. Plain language is a little more demanding than Easy Language."
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:23
+msgid "What our club does"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:27
+msgid "Our club brings people in the neighbourhood together. We organise meetings, festivals and help in everyday life. Anyone can take part."
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:31
+msgid "How you can take part"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:35
+msgid "Come to one of our meetings. You do not have to register. If you want to become a member, we will explain the next steps to you."
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:38
+msgid "Explanation"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:40
+msgid "Explained: What is a club?"
+msgstr ""
+
+#: patterns/abschnitt-einfache-sprache.php:44
+msgid "A club is a group of people with a common goal. The members decide together what the club does."
 msgstr ""
 
 #: patterns/abschnitt-einstieg-bild.php
@@ -6033,6 +6718,16 @@ msgctxt "Pattern description"
 msgid "Documents for download such as statutes, application form and reports."
 msgstr ""
 
+#: patterns/seite-einfache-sprache.php
+msgctxt "Pattern title"
+msgid "Page: Plain-language page"
+msgstr ""
+
+#: patterns/seite-einfache-sprache.php
+msgctxt "Pattern description"
+msgid "The most important things about your club in plain language."
+msgstr ""
+
 #: patterns/seite-faq.php
 msgctxt "Pattern title"
 msgid "Page: Questions and answers"
@@ -6577,132 +7272,132 @@ msgstr ""
 msgid "Member of the club"
 msgstr ""
 
-#: src/admin/app.js:131
+#: src/admin/app.js:133
 #: src/admin/hooks/use-designs.js:214
 #: src/admin/hooks/use-section.js:149
 msgid "Published. The changes are now visible on your website."
 msgstr ""
 
-#: src/admin/app.js:161
+#: src/admin/app.js:163
 msgid "Publish all changes?"
 msgstr ""
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:169
+#: src/admin/app.js:171
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/app.js:186
+#: src/admin/app.js:188
 #: src/admin/screens/tools.js:26
 msgid "Header, footer and boxes"
 msgstr ""
 
-#: src/admin/app.js:201
-#: src/admin/screens/hubs.js:295
-#: src/admin/screens/index-entries.js:87
+#: src/admin/app.js:203
+#: src/admin/screens/hubs.js:304
+#: src/admin/screens/index-entries.js:91
 #: src/admin/screens/modules.js:46
-#: src/admin/screens/tools.js:48
+#: src/admin/screens/tools.js:53
 msgid "Modules"
 msgstr ""
 
-#: src/admin/app.js:204
+#: src/admin/app.js:206
 #: src/admin/screens/admin-settings.js:31
-#: src/admin/screens/hubs.js:345
+#: src/admin/screens/hubs.js:354
 #: src/admin/screens/import-export.js:27
 #: src/admin/screens/import-export.js:103
-#: src/admin/screens/index-entries.js:112
+#: src/admin/screens/index-entries.js:116
 #: src/admin/screens/tools.js:34
 msgid "Settings"
 msgstr ""
 
-#: src/admin/app.js:207
-#: src/admin/screens/hubs.js:304
-#: src/admin/screens/index-entries.js:92
-#: src/admin/screens/tools.js:54
+#: src/admin/app.js:209
+#: src/admin/screens/hubs.js:313
+#: src/admin/screens/index-entries.js:96
+#: src/admin/screens/tools.js:59
 msgid "Forms"
 msgstr ""
 
-#: src/admin/app.js:210
-#: src/admin/screens/hubs.js:313
-#: src/admin/screens/index-entries.js:97
-#: src/admin/screens/tools.js:60
+#: src/admin/app.js:212
+#: src/admin/screens/hubs.js:322
+#: src/admin/screens/index-entries.js:101
+#: src/admin/screens/tools.js:65
 msgid "Donations"
 msgstr ""
 
-#: src/admin/app.js:213
-#: src/admin/screens/hubs.js:322
-#: src/admin/screens/index-entries.js:102
-#: src/admin/screens/tools.js:66
+#: src/admin/app.js:215
+#: src/admin/screens/hubs.js:331
+#: src/admin/screens/index-entries.js:106
+#: src/admin/screens/tools.js:71
 msgid "Privacy"
 msgstr ""
 
-#: src/admin/app.js:217
-#: src/admin/screens/hubs.js:331
-#: src/admin/screens/index-entries.js:107
-#: src/admin/screens/tools.js:72
+#: src/admin/app.js:227
+#: src/admin/screens/hubs.js:340
+#: src/admin/screens/index-entries.js:111
+#: src/admin/screens/tools.js:77
 msgid "Search engines"
 msgstr ""
 
-#: src/admin/app.js:222
+#: src/admin/app.js:232
 msgid "Earlier versions remain available under “Tools”."
 msgstr ""
 
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:256
+#: src/admin/app.js:266
 #, js-format
 msgid "Draft: %d"
 msgstr ""
 
-#: src/admin/app.js:259
+#: src/admin/app.js:269
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr ""
 
-#: src/admin/app.js:268
+#: src/admin/app.js:278
 msgid "Expert mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:272
+#: src/admin/app.js:282
 msgid "Beginner mode (set by the administration)"
 msgstr ""
 
-#: src/admin/app.js:279
+#: src/admin/app.js:289
 msgid "Operating mode"
 msgstr ""
 
-#: src/admin/app.js:283
+#: src/admin/app.js:293
 msgid "Beginner"
 msgstr ""
 
-#: src/admin/app.js:287
+#: src/admin/app.js:297
 msgid "Expert"
 msgstr ""
 
-#: src/admin/app.js:311
+#: src/admin/app.js:321
 #: src/admin/screens/assistant.js:154
 msgid "View website"
 msgstr ""
 
-#: src/admin/app.js:468
+#: src/admin/app.js:478
 msgid "Skip to content"
 msgstr ""
 
-#: src/admin/app.js:483
+#: src/admin/app.js:493
 msgid "Leave without saving?"
 msgstr ""
 
-#: src/admin/app.js:484
+#: src/admin/app.js:494
 msgid "Leave page"
 msgstr ""
 
-#: src/admin/app.js:485
+#: src/admin/app.js:495
 msgid "Stay here"
 msgstr ""
 
-#: src/admin/app.js:491
+#: src/admin/app.js:501
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr ""
 
@@ -6822,6 +7517,27 @@ msgstr ""
 msgid "The images are deleted for good. Pages you later restore from the trash will then show no images."
 msgstr ""
 
+#: src/admin/components/device-preview.js:11
+#: src/admin/screens/header-settings.js:594
+#: src/editor/library.js:32
+msgid "Computer"
+msgstr ""
+
+#: src/admin/components/device-preview.js:12
+#: src/editor/library.js:33
+msgid "Tablet"
+msgstr ""
+
+#: src/admin/components/device-preview.js:13
+#: src/editor/library.js:34
+msgid "Smartphone"
+msgstr ""
+
+#: src/admin/components/device-preview.js:58
+#: src/admin/screens/designs.js:37
+msgid "Device"
+msgstr ""
+
 #. translators: %s: names of other people.
 #: src/admin/components/editing-notice.js:36
 #, js-format
@@ -6920,7 +7636,7 @@ msgid "Your unpublished changes on this page will be removed. The published stat
 msgstr ""
 
 #: src/admin/components/section-actions.js:132
-#: src/admin/screens/designs.js:433
+#: src/admin/screens/designs.js:418
 msgid "Reset"
 msgstr ""
 
@@ -6929,13 +7645,13 @@ msgid "All settings on this page go back to the default of the design. This is s
 msgstr ""
 
 #: src/admin/components/settings-fields.js:41
-#: src/admin/screens/designs.js:348
+#: src/admin/screens/designs.js:333
 #: src/admin/screens/header-settings.js:491
 msgid "On"
 msgstr ""
 
 #: src/admin/components/settings-fields.js:42
-#: src/admin/screens/designs.js:349
+#: src/admin/screens/designs.js:334
 #: src/admin/screens/header-settings.js:495
 #: src/admin/screens/plugin-settings.js:446
 msgid "Off"
@@ -6993,6 +7709,12 @@ msgstr ""
 msgid "The draft was discarded. The published design applies again."
 msgstr ""
 
+#. translators: %s: page title.
+#: src/admin/hooks/use-page-options.js:32
+#, js-format
+msgid "%s (draft – appears once published)"
+msgstr ""
+
 #: src/admin/hooks/use-section.js:163
 msgid "The draft was discarded. The published state applies again."
 msgstr ""
@@ -7044,9 +7766,9 @@ msgid "Colours and font"
 msgstr ""
 
 #: src/admin/screens/assistant.js:32
-#: src/admin/screens/hubs.js:230
-#: src/admin/screens/index-entries.js:68
-#: src/admin/screens/index-entries.js:135
+#: src/admin/screens/hubs.js:239
+#: src/admin/screens/index-entries.js:72
+#: src/admin/screens/index-entries.js:139
 #: src/admin/screens/page-layouts.js:23
 msgid "Home page"
 msgstr ""
@@ -7060,8 +7782,9 @@ msgid "Current"
 msgstr ""
 
 #: src/admin/screens/assistant.js:88
-#: src/admin/screens/designs.js:245
+#: src/admin/screens/designs.js:230
 #: src/admin/screens/footer-settings.js:353
+#: src/admin/screens/toolbar.js:31
 msgid "Recommended"
 msgstr ""
 
@@ -7312,67 +8035,75 @@ msgstr ""
 msgid "stays unchanged"
 msgstr ""
 
-#: src/admin/screens/assistant.js:828
+#: src/admin/screens/assistant.js:821
+msgid "Tip: switch on the accessibility toolbar for visitors afterwards – larger text, more contrast and reading aloud with one click."
+msgstr ""
+
+#: src/admin/screens/assistant.js:826
+msgid "Switch on accessibility aids for visitors"
+msgstr ""
+
+#: src/admin/screens/assistant.js:840
 msgid "Preview the design"
 msgstr ""
 
-#: src/admin/screens/assistant.js:835
+#: src/admin/screens/assistant.js:847
 msgid "Also add the demo content of this design (sample club with all kinds of pages, removable at any time)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:844
+#: src/admin/screens/assistant.js:856
 msgid "Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later."
 msgstr ""
 
-#: src/admin/screens/assistant.js:866
+#: src/admin/screens/assistant.js:878
 #: src/admin/screens/cockpit.js:334
 msgid "Setup"
 msgstr ""
 
-#: src/admin/screens/assistant.js:869
+#: src/admin/screens/assistant.js:881
 msgid "Continue later"
 msgstr ""
 
-#: src/admin/screens/assistant.js:875
+#: src/admin/screens/assistant.js:887
 msgid "Setup steps"
 msgstr ""
 
-#: src/admin/screens/assistant.js:903
+#: src/admin/screens/assistant.js:915
 msgid "(done)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:908
+#: src/admin/screens/assistant.js:920
 msgid "(skipped)"
 msgstr ""
 
-#: src/admin/screens/assistant.js:929
+#: src/admin/screens/assistant.js:941
 #: src/admin/screens/cockpit.js:355
 msgid "Setup progress"
 msgstr ""
 
 #. translators: 1: current step, 2: number of steps.
-#: src/admin/screens/assistant.js:940
+#: src/admin/screens/assistant.js:952
 #: src/admin/screens/quick-start.js:136
 #, js-format
 msgid "Step %1$d of %2$d"
 msgstr ""
 
-#: src/admin/screens/assistant.js:960
+#: src/admin/screens/assistant.js:972
 #: src/admin/screens/quick-start.js:154
 msgid "Back"
 msgstr ""
 
-#: src/admin/screens/assistant.js:969
-#: src/admin/screens/import-export.js:290
+#: src/admin/screens/assistant.js:981
+#: src/admin/screens/import-export.js:297
 msgid "Skip"
 msgstr ""
 
-#: src/admin/screens/assistant.js:977
+#: src/admin/screens/assistant.js:989
 #: src/admin/screens/quick-start.js:249
 msgid "Next"
 msgstr ""
 
-#: src/admin/screens/assistant.js:986
+#: src/admin/screens/assistant.js:998
 msgid "Finish setup"
 msgstr ""
 
@@ -7441,7 +8172,7 @@ msgid "Action"
 msgstr ""
 
 #: src/admin/screens/boxes.js:128
-#: src/admin/screens/tools.js:364
+#: src/admin/screens/tools.js:369
 msgid "Open page"
 msgstr ""
 
@@ -7467,7 +8198,7 @@ msgstr ""
 #: src/admin/screens/boxes.js:178
 #: src/admin/screens/hubs.js:176
 #: src/admin/screens/index-entries.js:44
-#: src/admin/screens/index-entries.js:247
+#: src/admin/screens/index-entries.js:251
 msgid "Boxes and sections"
 msgstr ""
 
@@ -7564,6 +8295,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:46
 #: src/admin/screens/fine-tuning.js:51
 #: src/admin/screens/fine-tuning.js:58
+#: src/admin/screens/toolbar.js:90
 msgid "Normal"
 msgstr ""
 
@@ -7645,7 +8377,7 @@ msgstr ""
 
 #: src/admin/screens/cockpit.js:295
 #: src/admin/screens/help.js:186
-#: src/admin/screens/index-entries.js:171
+#: src/admin/screens/index-entries.js:175
 #: src/admin/screens/quick-start.js:122
 msgid "Quick start"
 msgstr ""
@@ -7835,8 +8567,8 @@ msgstr ""
 #: src/admin/screens/colors-fonts.js:191
 #: src/admin/screens/colors-fonts.js:200
 #: src/admin/screens/plugin-settings.js:371
-#: src/admin/screens/tools.js:128
-#: src/admin/screens/tools.js:140
+#: src/admin/screens/tools.js:133
+#: src/admin/screens/tools.js:145
 msgid "Restore"
 msgstr ""
 
@@ -7914,180 +8646,160 @@ msgstr ""
 msgid "Preview with your content"
 msgstr ""
 
-#: src/admin/screens/designs.js:25
-#: src/admin/screens/header-settings.js:594
-#: src/editor/library.js:32
-msgid "Computer"
-msgstr ""
-
-#: src/admin/screens/designs.js:26
-#: src/editor/library.js:33
-msgid "Tablet"
-msgstr ""
-
-#: src/admin/screens/designs.js:27
-#: src/editor/library.js:34
-msgid "Smartphone"
-msgstr ""
-
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:36
+#: src/admin/screens/designs.js:29
 #, js-format
 msgid "Preview: %s"
 msgstr ""
 
-#: src/admin/screens/designs.js:45
-msgid "Device"
-msgstr ""
-
-#: src/admin/screens/designs.js:51
-msgid "With your own content. The preview does not change your website."
-msgstr ""
-
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:61
+#: src/admin/screens/designs.js:41
 #, js-format
 msgid "Your website in the design %s"
 msgstr ""
 
-#: src/admin/screens/designs.js:69
+#: src/admin/screens/designs.js:46
+msgid "With your own content. The preview does not change your website."
+msgstr ""
+
+#: src/admin/screens/designs.js:54
 msgid "Close"
 msgstr ""
 
-#: src/admin/screens/designs.js:73
+#: src/admin/screens/designs.js:58
 msgid "Use this design"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:86
+#: src/admin/screens/designs.js:71
 #, js-format
 msgid "Switch to “%s”?"
 msgstr ""
 
-#: src/admin/screens/designs.js:89
+#: src/admin/screens/designs.js:74
 msgid "Switch design"
 msgstr ""
 
-#: src/admin/screens/designs.js:100
+#: src/admin/screens/designs.js:85
 msgid "Stays the same"
 msgstr ""
 
-#: src/admin/screens/designs.js:109
+#: src/admin/screens/designs.js:94
 msgid "Changes"
 msgstr ""
 
 #. translators: 1: design name, 2: date.
-#: src/admin/screens/designs.js:121
+#: src/admin/screens/designs.js:106
 #, js-format
 msgid "Your earlier changes in “%1$s” will be restored (saved on %2$s)."
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:130
+#: src/admin/screens/designs.js:115
 #, js-format
 msgid "“%s” starts with its default values."
 msgstr ""
 
 #. translators: %s: current design name.
-#: src/admin/screens/designs.js:138
+#: src/admin/screens/designs.js:123
 #, js-format
 msgid "Your changes in “%s” remain saved."
 msgstr ""
 
-#: src/admin/screens/designs.js:196
+#: src/admin/screens/designs.js:181
 #: src/admin/screens/hubs.js:129
 #: src/admin/screens/index-entries.js:24
-#: src/admin/screens/index-entries.js:184
+#: src/admin/screens/index-entries.js:188
 msgid "Designs"
 msgstr ""
 
-#: src/admin/screens/designs.js:197
+#: src/admin/screens/designs.js:182
 msgid "A design defines colours, fonts, shapes, header and footer. Your content stays unchanged when you switch."
 msgstr ""
 
-#: src/admin/screens/designs.js:204
+#: src/admin/screens/designs.js:189
 msgid "You choose one of the design worlds for your whole website."
 msgstr ""
 
-#: src/admin/screens/designs.js:208
+#: src/admin/screens/designs.js:193
 msgid "Colours, fonts, shapes, header and footer change. Texts, images, pages and menus stay the same."
 msgstr ""
 
-#: src/admin/screens/designs.js:212
+#: src/admin/screens/designs.js:197
 msgid "“Gemeinschaft” suits most organisations. Look at every design in the preview first."
 msgstr ""
 
-#: src/admin/screens/designs.js:216
+#: src/admin/screens/designs.js:201
 msgid "On all pages of your website."
 msgstr ""
 
-#: src/admin/screens/designs.js:220
+#: src/admin/screens/designs.js:205
 msgid "Right after switching with “Undo”, or later by choosing the previous design again. Your changes are kept for each design."
 msgstr ""
 
-#: src/admin/screens/designs.js:240
+#: src/admin/screens/designs.js:225
 msgid "Active"
 msgstr ""
 
-#: src/admin/screens/designs.js:256
+#: src/admin/screens/designs.js:241
 msgid "Suitable for:"
 msgstr ""
 
 #. translators: %s: date.
-#: src/admin/screens/designs.js:268
+#: src/admin/screens/designs.js:253
 #, js-format
 msgid "Your earlier changes are saved (%s)."
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:282
+#: src/admin/screens/designs.js:267
 #, js-format
 msgid "Preview of %s"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:298
+#: src/admin/screens/designs.js:283
 #, js-format
 msgid "Use %s"
 msgstr ""
 
-#: src/admin/screens/designs.js:302
+#: src/admin/screens/designs.js:287
 msgid "Use"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:319
+#: src/admin/screens/designs.js:304
 #, js-format
 msgid "Settings of “%s”"
 msgstr ""
 
-#: src/admin/screens/designs.js:326
+#: src/admin/screens/designs.js:311
 msgid "This design has no additional options."
 msgstr ""
 
-#: src/admin/screens/designs.js:334
+#: src/admin/screens/designs.js:319
 msgid "This design offers additional options in expert mode."
 msgstr ""
 
-#: src/admin/screens/designs.js:365
+#: src/admin/screens/designs.js:350
 msgid "the option colour"
 msgstr ""
 
-#: src/admin/screens/designs.js:383
+#: src/admin/screens/designs.js:368
 msgid "Adjust colours and fonts"
 msgstr ""
 
-#: src/admin/screens/designs.js:395
+#: src/admin/screens/designs.js:380
 msgid "Reset design"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/designs.js:430
+#: src/admin/screens/designs.js:415
 #, js-format
 msgid "Reset “%s”?"
 msgstr ""
 
-#: src/admin/screens/designs.js:442
+#: src/admin/screens/designs.js:427
 msgid "Your colour, font and header changes in this design go back to the default. Content, menus and images stay unchanged. A backup is created automatically first."
 msgstr ""
 
@@ -8144,6 +8856,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:41
 #: src/admin/screens/fine-tuning.js:47
 #: src/admin/screens/fine-tuning.js:52
+#: src/admin/screens/toolbar.js:91
 msgid "Wide"
 msgstr ""
 
@@ -8217,7 +8930,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:189
 #: src/admin/screens/hubs.js:185
 #: src/admin/screens/index-entries.js:48
-#: src/admin/screens/index-entries.js:273
+#: src/admin/screens/index-entries.js:277
 msgid "Fonts and layout"
 msgstr ""
 
@@ -8252,7 +8965,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:277
 #: src/admin/screens/hubs.js:203
 #: src/admin/screens/index-entries.js:56
-#: src/admin/screens/index-entries.js:286
+#: src/admin/screens/index-entries.js:290
 msgid "Motion and sliders"
 msgstr ""
 
@@ -8279,7 +8992,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:326
 #: src/admin/screens/hubs.js:212
 #: src/admin/screens/index-entries.js:60
-#: src/admin/screens/index-entries.js:299
+#: src/admin/screens/index-entries.js:303
 msgid "Mobile view"
 msgstr ""
 
@@ -8302,7 +9015,7 @@ msgstr ""
 #: src/admin/screens/fine-tuning.js:365
 #: src/admin/screens/hubs.js:221
 #: src/admin/screens/index-entries.js:64
-#: src/admin/screens/index-entries.js:309
+#: src/admin/screens/index-entries.js:313
 msgid "Accessibility"
 msgstr ""
 
@@ -8318,39 +9031,43 @@ msgstr ""
 msgid "Before publishing a page, the editor also points out missing alternative texts and skipped heading levels."
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:386
+#: src/admin/screens/fine-tuning.js:382
+msgid "These settings apply to everyone. With the accessibility toolbar, visitors can additionally adapt the website for themselves."
+msgstr ""
+
+#: src/admin/screens/fine-tuning.js:398
 msgid "Readability"
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:413
+#: src/admin/screens/fine-tuning.js:425
 msgid "How news and posts are shown: as cards, as a list or as a magazine, with or without author and related posts."
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:419
+#: src/admin/screens/fine-tuning.js:431
 msgid "The overview of all posts, the category and tag pages, the archive and the search results, as well as the area below a post."
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:423
+#: src/admin/screens/fine-tuning.js:435
 msgid "Every post appears automatically in the chosen layout – you only write the text and choose a picture."
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:435
+#: src/admin/screens/fine-tuning.js:447
 msgid "Open the post overview"
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:451
+#: src/admin/screens/fine-tuning.js:463
 msgid "Cards (standard)"
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:452
+#: src/admin/screens/fine-tuning.js:464
 msgid "List with picture next to the text"
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:456
+#: src/admin/screens/fine-tuning.js:468
 msgid "Magazine: latest post large"
 msgstr ""
 
-#: src/admin/screens/fine-tuning.js:465
+#: src/admin/screens/fine-tuning.js:477
 msgid "Single post"
 msgstr ""
 
@@ -8403,7 +9120,7 @@ msgstr ""
 #: src/admin/screens/footer-settings.js:297
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
-#: src/admin/screens/index-entries.js:224
+#: src/admin/screens/index-entries.js:228
 msgid "Footer"
 msgstr ""
 
@@ -8486,7 +9203,7 @@ msgstr ""
 #: src/admin/screens/header-settings.js:194
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
-#: src/admin/screens/index-entries.js:212
+#: src/admin/screens/index-entries.js:216
 msgid "Header"
 msgstr ""
 
@@ -8763,7 +9480,7 @@ msgid "Go there"
 msgstr ""
 
 #: src/admin/screens/help.js:248
-#: src/admin/screens/index-entries.js:359
+#: src/admin/screens/index-entries.js:376
 msgid "Beginner and expert mode"
 msgstr ""
 
@@ -8860,105 +9577,101 @@ msgid "Readability, links and motion"
 msgstr ""
 
 #: src/admin/screens/hubs.js:231
+msgid "Text size, contrast and reading aloud for visitors"
+msgstr ""
+
+#: src/admin/screens/hubs.js:240
 msgid "Sections of the home page in the page structure"
 msgstr ""
 
-#: src/admin/screens/hubs.js:239
-#: src/admin/screens/index-entries.js:72
-#: src/admin/screens/index-entries.js:148
+#: src/admin/screens/hubs.js:248
+#: src/admin/screens/index-entries.js:76
+#: src/admin/screens/index-entries.js:152
 #: src/admin/screens/page-layouts.js:146
 msgid "Page layouts"
 msgstr ""
 
-#: src/admin/screens/hubs.js:240
+#: src/admin/screens/hubs.js:249
 msgid "Ready-made sections and home pages"
 msgstr ""
 
-#: src/admin/screens/hubs.js:250
+#: src/admin/screens/hubs.js:259
 msgid "Site Editor (WordPress)"
 msgstr ""
 
-#: src/admin/screens/hubs.js:254
+#: src/admin/screens/hubs.js:263
 msgid "Templates and template parts in detail"
 msgstr ""
 
-#: src/admin/screens/hubs.js:274
+#: src/admin/screens/hubs.js:283
 msgid "Settings of your website"
 msgstr ""
 
-#: src/admin/screens/hubs.js:275
+#: src/admin/screens/hubs.js:284
 msgid "Organisation details, functions, forms, donations, privacy, search engines and backups."
 msgstr ""
 
-#: src/admin/screens/hubs.js:285
+#: src/admin/screens/hubs.js:294
 msgid "Name, address, contact and bank details"
 msgstr ""
 
-#: src/admin/screens/hubs.js:296
+#: src/admin/screens/hubs.js:305
 msgid "Switch functions on or off without losing content"
 msgstr ""
 
-#: src/admin/screens/hubs.js:305
+#: src/admin/screens/hubs.js:314
 msgid "Recipients, spam protection and stored messages"
 msgstr ""
 
-#: src/admin/screens/hubs.js:314
+#: src/admin/screens/hubs.js:323
 msgid "Purpose of payment, PayPal, notes on receipts"
 msgstr ""
 
-#: src/admin/screens/hubs.js:323
+#: src/admin/screens/hubs.js:332
 msgid "Embedded videos and maps, privacy checklist"
 msgstr ""
 
-#: src/admin/screens/hubs.js:335
+#: src/admin/screens/hubs.js:344
 msgid "Descriptions and preview pictures"
 msgstr ""
 
-#: src/admin/screens/hubs.js:346
+#: src/admin/screens/hubs.js:355
 msgid "Operating mode for the roles of your team"
 msgstr ""
 
-#: src/admin/screens/hubs.js:354
-#: src/admin/screens/index-entries.js:116
-#: src/admin/screens/index-entries.js:336
-#: src/admin/screens/tools.js:405
+#: src/admin/screens/hubs.js:363
+#: src/admin/screens/index-entries.js:120
+#: src/admin/screens/index-entries.js:353
+#: src/admin/screens/tools.js:410
 msgid "Tools"
 msgstr ""
 
-#: src/admin/screens/hubs.js:355
-#: src/admin/screens/index-entries.js:335
+#: src/admin/screens/hubs.js:364
+#: src/admin/screens/index-entries.js:352
 msgid "Backups and earlier versions"
 msgstr ""
 
-#: src/admin/screens/hubs.js:363
-#: src/admin/screens/import-export.js:562
-#: src/admin/screens/index-entries.js:120
-#: src/admin/screens/index-entries.js:345
+#: src/admin/screens/hubs.js:372
+#: src/admin/screens/import-export.js:569
+#: src/admin/screens/index-entries.js:124
+#: src/admin/screens/index-entries.js:362
 msgid "Import and export"
 msgstr ""
 
-#: src/admin/screens/hubs.js:364
+#: src/admin/screens/hubs.js:373
 msgid "Transfer settings, a design or patterns"
 msgstr ""
 
-#: src/admin/screens/hubs.js:372
+#: src/admin/screens/hubs.js:381
 msgid "Privacy (WordPress)"
 msgstr ""
 
-#: src/admin/screens/hubs.js:373
+#: src/admin/screens/hubs.js:382
 msgid "Page with your privacy policy"
 msgstr ""
 
 #: src/admin/screens/import-export.js:40
 msgid "(empty)"
-msgstr ""
-
-#: src/admin/screens/import-export.js:43
-msgid "on"
-msgstr ""
-
-#: src/admin/screens/import-export.js:46
-msgid "off"
 msgstr ""
 
 #: src/admin/screens/import-export.js:94
@@ -8969,244 +9682,248 @@ msgstr ""
 msgid "Saves a file on your computer. It contains no pages, posts, images or messages – only the chosen settings."
 msgstr ""
 
-#: src/admin/screens/import-export.js:139
+#: src/admin/screens/import-export.js:146
 msgid "Export settings"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/import-export.js:155
+#: src/admin/screens/import-export.js:162
 #, js-format
 msgid "%s (active)"
 msgstr ""
 
-#: src/admin/screens/import-export.js:163
+#: src/admin/screens/import-export.js:170
 msgid "Colours, fonts, header and footer of this design, including your adjustments."
 msgstr ""
 
-#: src/admin/screens/import-export.js:179
+#: src/admin/screens/import-export.js:186
 msgid "Export design"
 msgstr ""
 
 #. translators: %d: number of patterns.
-#: src/admin/screens/import-export.js:189
+#: src/admin/screens/import-export.js:196
 #, js-format
 msgid "%d own pattern."
 msgid_plural "%d own patterns."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/screens/import-export.js:197
+#: src/admin/screens/import-export.js:204
 msgid "There are no own patterns yet."
 msgstr ""
 
-#: src/admin/screens/import-export.js:208
+#: src/admin/screens/import-export.js:215
 msgid "Export patterns"
 msgstr ""
 
-#: src/admin/screens/import-export.js:225
+#: src/admin/screens/import-export.js:232
 msgid "(name exists – added as a copy)"
 msgstr ""
 
-#: src/admin/screens/import-export.js:242
+#: src/admin/screens/import-export.js:249
 msgid "No changes."
 msgstr ""
 
-#: src/admin/screens/import-export.js:250
+#: src/admin/screens/import-export.js:257
 msgid "Setting"
 msgstr ""
 
-#: src/admin/screens/import-export.js:254
+#: src/admin/screens/import-export.js:261
 msgid "Now"
 msgstr ""
 
-#: src/admin/screens/import-export.js:257
+#: src/admin/screens/import-export.js:264
 msgid "From the file"
 msgstr ""
 
-#: src/admin/screens/import-export.js:286
+#: src/admin/screens/import-export.js:293
 msgid "Apply"
 msgstr ""
 
-#: src/admin/screens/import-export.js:288
+#: src/admin/screens/import-export.js:295
 msgid "Merge"
 msgstr ""
 
-#: src/admin/screens/import-export.js:294
+#: src/admin/screens/import-export.js:301
 msgid "cannot be imported"
 msgstr ""
 
-#: src/admin/screens/import-export.js:296
+#: src/admin/screens/import-export.js:303
 msgid "already identical"
 msgstr ""
 
 #. translators: %s: area name.
-#: src/admin/screens/import-export.js:308
+#: src/admin/screens/import-export.js:315
 #, js-format
 msgid "What should happen with “%s”?"
 msgstr ""
 
-#: src/admin/screens/import-export.js:334
+#: src/admin/screens/import-export.js:341
 msgid "Show changes (only values you have not changed here)"
 msgstr ""
 
-#: src/admin/screens/import-export.js:338
+#: src/admin/screens/import-export.js:345
 msgid "Show changes"
 msgstr ""
 
-#: src/admin/screens/import-export.js:409
+#: src/admin/screens/import-export.js:416
 msgid "Import finished. The previous state was backed up."
 msgstr ""
 
-#: src/admin/screens/import-export.js:415
+#: src/admin/screens/import-export.js:422
 msgid "Restore earlier state"
 msgstr ""
 
-#: src/admin/screens/import-export.js:433
-#: src/admin/screens/import-export.js:528
-#: src/admin/screens/tools.js:291
+#: src/admin/screens/import-export.js:440
+#: src/admin/screens/import-export.js:535
+#: src/admin/screens/tools.js:296
 msgid "Import"
 msgstr ""
 
-#: src/admin/screens/import-export.js:436
+#: src/admin/screens/import-export.js:443
 msgid "Choose an export file of Wir-mittendrin. You first see what would change – nothing is changed before you confirm."
 msgstr ""
 
-#: src/admin/screens/import-export.js:442
+#: src/admin/screens/import-export.js:449
 msgid "Export file (.json)"
 msgstr ""
 
 #. translators: 1: kind of file, 2: product version, 3: date.
-#: src/admin/screens/import-export.js:462
+#: src/admin/screens/import-export.js:469
 #, js-format
 msgid "%1$s · created with Wir-mittendrin %2$s · %3$s"
 msgstr ""
 
-#: src/admin/screens/import-export.js:498
-#: src/admin/screens/tools.js:278
+#: src/admin/screens/import-export.js:505
+#: src/admin/screens/tools.js:283
 msgid "Import…"
 msgstr ""
 
-#: src/admin/screens/import-export.js:505
+#: src/admin/screens/import-export.js:512
 msgid "Result"
 msgstr ""
 
-#: src/admin/screens/import-export.js:527
+#: src/admin/screens/import-export.js:534
 msgid "Import now?"
 msgstr ""
 
 #. translators: %d: number of areas.
-#: src/admin/screens/import-export.js:535
+#: src/admin/screens/import-export.js:542
 #, js-format
 msgid "%d area will be changed. The current state is backed up first and can be restored under “Tools”."
 msgid_plural "%d areas will be changed. The current state is backed up first and can be restored under “Tools”."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/admin/screens/import-export.js:563
+#: src/admin/screens/import-export.js:570
 msgid "Save settings, a design or your own patterns as a file and use them on another Wir-mittendrin website."
 msgstr ""
 
-#: src/admin/screens/import-export.js:569
+#: src/admin/screens/import-export.js:576
 msgid "Transfer settings between two websites, for example from a test website to the real one."
 msgstr ""
 
-#: src/admin/screens/import-export.js:573
+#: src/admin/screens/import-export.js:580
 msgid "Only the areas you choose change. Pages, posts, images and messages are not part of the file."
 msgstr ""
 
-#: src/admin/screens/import-export.js:577
+#: src/admin/screens/import-export.js:584
 msgid "Use “Merge” if you have already adjusted this website: then only values you have not changed yet are taken over."
 msgstr ""
 
-#: src/admin/screens/import-export.js:581
+#: src/admin/screens/import-export.js:588
 msgid "Depending on the area: organisation details, header and footer, colours or modules."
 msgstr ""
 
-#: src/admin/screens/import-export.js:585
+#: src/admin/screens/import-export.js:592
 msgid "Before every import the current state is backed up. Restore it under “Tools”."
 msgstr ""
 
-#: src/admin/screens/index-entries.js:138
+#: src/admin/screens/index-entries.js:142
 msgid "start page, front page, first page, sections, page structure, banner"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:151
+#: src/admin/screens/index-entries.js:155
 msgid "templates, patterns, sections, layout, ready-made, page template"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:161
+#: src/admin/screens/index-entries.js:165
 msgid "Setup assistant"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:164
+#: src/admin/screens/index-entries.js:168
 msgid "set up, first steps, wizard, start, setup"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:174
+#: src/admin/screens/index-entries.js:178
 msgid "new page, new post, create, write, add to menu"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:187
+#: src/admin/screens/index-entries.js:191
 msgid "change design, look, appearance, theme, style, switch design"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:200
+#: src/admin/screens/index-entries.js:204
 msgid "colour, main colour, background, font, typeface, text size, readable"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:211
+#: src/admin/screens/index-entries.js:215
 msgid "Logo and logo size"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:214
+#: src/admin/screens/index-entries.js:218
 msgid "bigger logo, smaller logo, logo size, header, top of the page, donate button"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:227
+#: src/admin/screens/index-entries.js:231
 msgid "bottom of the page, imprint link, back to top"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:240
+#: src/admin/screens/index-entries.js:244
 msgid "menu, menu item, submenu, order of pages"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:250
+#: src/admin/screens/index-entries.js:254
 msgid "cards, boxes, shadow, corners, rounded, spacing"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:263
+#: src/admin/screens/index-entries.js:267
 msgid "blog, news, cards, list, magazine, author, related posts"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:276
+#: src/admin/screens/index-entries.js:280
 msgid "font size, line height, bold, width, spacing, buttons, images"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:289
+#: src/admin/screens/index-entries.js:293
 msgid "animation, slider, slideshow, carousel, autoplay"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:302
+#: src/admin/screens/index-entries.js:306
 msgid "smartphone, tablet, mobile, small screen"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:312
+#: src/admin/screens/index-entries.js:316
 msgid "accessible, barrier-free, readability, contrast, reduce motion"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:325
+#: src/admin/screens/index-entries.js:329
+msgid "read aloud, contrast, easy-to-read language, plain language, larger text for visitors, toolbar, aids"
+msgstr ""
+
+#: src/admin/screens/index-entries.js:342
 msgid "address, email, phone, bank account, iban, contact"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:338
+#: src/admin/screens/index-entries.js:355
 msgid "backup, restore, undo, earlier version"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:348
+#: src/admin/screens/index-entries.js:365
 msgid "export, import, file, transfer, move, copy settings, another website"
 msgstr ""
 
-#: src/admin/screens/index-entries.js:362
+#: src/admin/screens/index-entries.js:379
 msgid "more settings, all options, simple view"
 msgstr ""
 
@@ -9385,45 +10102,39 @@ msgstr ""
 msgid "The menu stays as it is on your website."
 msgstr ""
 
-#: src/admin/screens/organization.js:18
+#: src/admin/screens/organization.js:17
 msgid "Name and description"
 msgstr ""
 
-#: src/admin/screens/organization.js:48
+#: src/admin/screens/organization.js:47
 msgid "Bank details for donations"
 msgstr ""
 
-#: src/admin/screens/organization.js:53
+#: src/admin/screens/organization.js:52
 msgid "Legal"
 msgstr ""
 
-#: src/admin/screens/organization.js:73
+#: src/admin/screens/organization.js:64
 msgid "Automatic: the published page with the address /impressum/"
 msgstr ""
 
-#. translators: %s: page title.
-#: src/admin/screens/organization.js:87
-#, js-format
-msgid "%s (draft – appears once published)"
-msgstr ""
-
-#: src/admin/screens/organization.js:117
+#: src/admin/screens/organization.js:91
 msgid "Name, address, contact and bank details of your organisation."
 msgstr ""
 
-#: src/admin/screens/organization.js:121
+#: src/admin/screens/organization.js:95
 msgid "The details appear automatically wherever they are used on your website."
 msgstr ""
 
-#: src/admin/screens/organization.js:125
+#: src/admin/screens/organization.js:99
 msgid "Use general contact addresses rather than personal ones."
 msgstr ""
 
-#: src/admin/screens/organization.js:129
+#: src/admin/screens/organization.js:103
 msgid "In the header and footer, in contact sections and on the donation page."
 msgstr ""
 
-#: src/admin/screens/organization.js:133
+#: src/admin/screens/organization.js:107
 msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
 msgstr ""
 
@@ -10165,143 +10876,331 @@ msgstr ""
 msgid "How should the photos be shown?"
 msgstr ""
 
+#: src/admin/screens/toolbar.js:30
+msgid "Bar above the navigation"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:32
+msgid "Discreet at the very top; text size, contrast and reading aloud directly at hand."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:39
+msgid "In the navigation"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:40
+msgid "A button “Accessibility aids” next to the menu."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:47
+msgid "Tab at the side"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:48
+msgid "A tab at the edge; the panel slides in from the side."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:55
+msgid "Round button"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:56
+msgid "A button in the bottom corner opens the panel."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:65
+msgid "Entry in the mobile menu (recommended)"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:66
+msgid "Button “Aids” at the edge of the screen"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:72
+msgid "Right"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:73
+msgid "Left"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:76
+msgid "Bottom right"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:77
+msgid "Bottom left"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:80
+msgid "Symbol and text"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:81
+msgid "Text only"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:84
+msgid "Small (36 px)"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:85
+msgid "Medium (44 px, default)"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:86
+msgid "Large (52 px)"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:94
+msgid "Scrolls away with the page"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:95
+msgid "Stays visible at the top"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:224
+msgid "Currently: colour of the design."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:241
+msgid "Use the colour of the design"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:252
+msgid "– none –"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:302
+msgid "Helps visitors adapt the website to their needs: larger text, more contrast, more spacing, reading aloud."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:308
+msgid "A toolbar for visitors of your website. Each person only sets what helps them."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:312
+msgid "The choice only applies in the browser of that person. Your website and your settings under “Accessibility” stay as they are."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:316
+msgid "The bar above the navigation with all functions; on smartphones the entry in the menu."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:320
+msgid "On all pages; in the header or at the edge, depending on the display."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:324
+msgid "Switch “Show the toolbar” off. Visitors can undo their choice at any time with “Reset all settings”."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:330
+msgid "The aids do not replace accessible design and are no proof that the website meets the WCAG."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:342
+msgid "Toolbar"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:356
+msgid "Display"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:397
+msgid "Functions"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:428
+msgid "The toolbar only shows a link if a version exists. You assign versions of single pages in the editor (“Versions in other language forms”). Here you choose general information pages. The page templates “Plain-language page” and “Easy-to-read page” help to get started."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:449
+msgid "Storing in the browser"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:464
+msgid "Look"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:478
+#: src/admin/screens/toolbar.js:489
+msgid "background of the bar"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:505
+msgid "Colours, size, spacing and position are in expert mode. In beginner mode the toolbar takes colours and shapes from your design."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:517
+msgid "Preview of the toolbar"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:526
+#: src/editor/library.js:144
+msgid "Preview on"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:527
+msgid "Preview of the website with the toolbar (draft)"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:533
+msgid "The preview shows the draft and the toolbar even while it is still switched off. Try it out in the preview."
+msgstr ""
+
+#: src/admin/screens/toolbar.js:544
+msgid "Publish with weak contrast?"
+msgstr ""
+
+#: src/admin/screens/toolbar.js:548
+msgid "Publish anyway"
+msgstr ""
+
+#. translators: 1: contrast of text, 2: contrast of symbols.
+#: src/admin/screens/toolbar.js:558
+#, js-format
+msgid "The colours of the toolbar are hard to see for some people: text %1$s (needed: 4.5 : 1), symbols %2$s (needed: 3 : 1). The overview will point this out until it is fixed."
+msgstr ""
+
 #: src/admin/screens/tools.js:37
 msgid "Animations and effects"
 msgstr ""
 
-#: src/admin/screens/tools.js:42
+#: src/admin/screens/tools.js:47
 msgid "Sliders"
 msgstr ""
 
-#: src/admin/screens/tools.js:98
+#: src/admin/screens/tools.js:103
 msgid "No design backups yet. A backup is created automatically before a design is reset or imported."
 msgstr ""
 
-#: src/admin/screens/tools.js:107
+#: src/admin/screens/tools.js:112
 msgid "before restoring"
 msgstr ""
 
-#: src/admin/screens/tools.js:108
+#: src/admin/screens/tools.js:113
 msgid "before an import"
 msgstr ""
 
-#: src/admin/screens/tools.js:109
+#: src/admin/screens/tools.js:114
 msgid "before importing demo content"
 msgstr ""
 
-#: src/admin/screens/tools.js:110
+#: src/admin/screens/tools.js:115
 msgid "before resetting"
 msgstr ""
 
 #. translators: %s: design name.
-#: src/admin/screens/tools.js:137
+#: src/admin/screens/tools.js:142
 #, js-format
 msgid "Restore the backup of “%s”?"
 msgstr ""
 
-#: src/admin/screens/tools.js:150
+#: src/admin/screens/tools.js:155
 msgid "The backup was restored. The previous state was backed up as well."
 msgstr ""
 
-#: src/admin/screens/tools.js:163
+#: src/admin/screens/tools.js:168
 msgid "Colours, fonts, header and footer of this design go back to the state of the backup. Content stays unchanged. The current state is backed up first."
 msgstr ""
 
-#: src/admin/screens/tools.js:199
+#: src/admin/screens/tools.js:204
 msgid "No demo websites are available."
 msgstr ""
 
 #. translators: %d: number of pages.
-#: src/admin/screens/tools.js:215
+#: src/admin/screens/tools.js:220
 #, js-format
 msgid "Demo website created with %d pages. Look at it on the website."
 msgstr ""
 
 #. translators: 1: number of entries, 2: changed entries.
-#: src/admin/screens/tools.js:250
+#: src/admin/screens/tools.js:255
 #, js-format
 msgid "Imported: %1$d entries, %2$d of them changed by you."
 msgstr ""
 
-#: src/admin/screens/tools.js:263
+#: src/admin/screens/tools.js:268
 msgid "Remove…"
 msgstr ""
 
 #. translators: %s: name of the demo website.
-#: src/admin/screens/tools.js:288
+#: src/admin/screens/tools.js:293
 #, js-format
 msgid "Import the demo website “%s”?"
 msgstr ""
 
-#: src/admin/screens/tools.js:296
+#: src/admin/screens/tools.js:301
 msgid "Pages, posts, projects, events, people, partners and pictures of a sample club are added. Nothing you have made is overwritten: pages with an address that already exists are skipped, and only empty organisation details are filled."
 msgstr ""
 
-#: src/admin/screens/tools.js:302
+#: src/admin/screens/tools.js:307
 msgid "Everything is marked as demo content and can be removed again here. Content you change is kept."
 msgstr ""
 
-#: src/admin/screens/tools.js:310
+#: src/admin/screens/tools.js:315
 msgid "Switch to the matching design (your current design is saved and comes back when you remove the demo)"
 msgstr ""
 
-#: src/admin/screens/tools.js:338
+#: src/admin/screens/tools.js:343
 msgid "No backups yet."
 msgstr ""
 
-#: src/admin/screens/tools.js:357
+#: src/admin/screens/tools.js:362
 msgid "The backup was loaded as a draft. Check it and publish it to make it visible."
 msgstr ""
 
-#: src/admin/screens/tools.js:388
+#: src/admin/screens/tools.js:393
 msgid "Load as draft"
 msgstr ""
 
-#: src/admin/screens/tools.js:406
+#: src/admin/screens/tools.js:411
 msgid "Backups and earlier versions of your settings."
 msgstr ""
 
-#: src/admin/screens/tools.js:412
+#: src/admin/screens/tools.js:417
 msgid "Return to an earlier state of your design or settings."
 msgstr ""
 
-#: src/admin/screens/tools.js:416
+#: src/admin/screens/tools.js:421
 msgid "Only the chosen area goes back. Content such as pages and images is never affected."
 msgstr ""
 
-#: src/admin/screens/tools.js:420
+#: src/admin/screens/tools.js:425
 msgid "Use the newest backup that still looked right."
 msgstr ""
 
-#: src/admin/screens/tools.js:424
+#: src/admin/screens/tools.js:429
 msgid "Depending on the area: header, footer, colours or organisation details."
 msgstr ""
 
-#: src/admin/screens/tools.js:428
+#: src/admin/screens/tools.js:433
 msgid "Before restoring, the current state is backed up as well."
 msgstr ""
 
-#: src/admin/screens/tools.js:439
+#: src/admin/screens/tools.js:444
 msgid "Design backups"
 msgstr ""
 
-#: src/admin/screens/tools.js:447
+#: src/admin/screens/tools.js:452
 msgid "Demo websites"
 msgstr ""
 
-#: src/admin/screens/tools.js:450
+#: src/admin/screens/tools.js:455
 msgid "A complete sample club for each design – to try things out, for training and to compare the designs."
 msgstr ""
 
-#: src/admin/screens/tools.js:475
+#: src/admin/screens/tools.js:480
 msgid "Nothing to restore"
 msgstr ""
 
-#: src/admin/screens/tools.js:477
+#: src/admin/screens/tools.js:482
 msgid "There are no backups you may restore."
 msgstr ""
 
-#: src/admin/screens/tools.js:484
+#: src/admin/screens/tools.js:489
 msgid "Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar."
 msgstr ""
 
@@ -10567,10 +11466,6 @@ msgstr ""
 
 #: src/editor/library.js:139
 msgid "Good for:"
-msgstr ""
-
-#: src/editor/library.js:144
-msgid "Preview on"
 msgstr ""
 
 #: src/editor/library.js:157
@@ -10859,34 +11754,50 @@ msgid "A paragraph is very long. Short paragraphs with one idea each are easier 
 msgstr ""
 
 #: src/editor/prepublish.js:92
+msgid "An area has a fixed height in pixels. With larger text (accessibility toolbar or browser zoom) the text in it may not fit – better use a minimum height or no height at all."
+msgstr ""
+
+#: src/editor/prepublish.js:97
+msgid "A button has no text. Screen readers then only announce “button” – write what happens on click."
+msgstr ""
+
+#: src/editor/prepublish.js:102
+msgid "A link has no visible text (for example an image without description). Screen readers cannot say where it leads – add a text or describe the image."
+msgstr ""
+
+#: src/editor/prepublish.js:107
+msgid "An embedded frame in an HTML block has no title. Add a title attribute with a short description, for example “Map of our club rooms”."
+msgstr ""
+
+#: src/editor/prepublish.js:112
 msgid "This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page."
 msgstr ""
 
-#: src/editor/prepublish.js:122
+#: src/editor/prepublish.js:142
 msgid "Before publishing"
 msgstr ""
 
-#: src/editor/prepublish.js:128
+#: src/editor/prepublish.js:148
 msgid "Everything looks good: images have descriptions, headings are in order and links lead somewhere."
 msgstr ""
 
-#: src/editor/prepublish.js:136
+#: src/editor/prepublish.js:156
 msgid "A few hints – you can publish anyway and fix them later."
 msgstr ""
 
-#: src/editor/prepublish.js:170
+#: src/editor/prepublish.js:190
 msgid "This image file is large and makes the page load slowly, especially on smartphones. Recommended: a JPG or WebP file under 500 KB."
 msgstr ""
 
-#: src/editor/prepublish.js:174
+#: src/editor/prepublish.js:194
 msgid "This image is small for this width and may look blurry. Recommended: at least 1600 pixels wide for full width, 1200 pixels for wide."
 msgstr ""
 
-#: src/editor/prepublish.js:178
+#: src/editor/prepublish.js:198
 msgid "Photos are usually much smaller as JPG or WebP than as PNG."
 msgstr ""
 
-#: src/editor/prepublish.js:213
+#: src/editor/prepublish.js:233
 msgid "Image hints"
 msgstr ""
 

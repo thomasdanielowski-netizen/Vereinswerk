@@ -123,7 +123,7 @@ final class Toolbar {
 			'position'        => $enum( __( 'Side for tab and button', 'wir-mittendrin' ), __( 'Applies to the tab at the side and the round button on computers.', 'wir-mittendrin' ), array( 'rechts', 'links' ), 'rechts', 'expert', array( 'position', 'left', 'right' ) ),
 			'mobile_position' => $enum( __( 'Position of the button on smartphones', 'wir-mittendrin' ), __( 'Only when the button at the edge is chosen for smartphones.', 'wir-mittendrin' ), array( 'unten-rechts', 'unten-links' ), 'unten-rechts', 'expert', array( 'position', 'smartphone' ) ),
 			'f_text'          => $bool( __( 'Text size', 'wir-mittendrin' ), __( 'Visitors can enlarge all text in steps up to 200 %.', 'wir-mittendrin' ), true, 'beginner', array( 'text size', 'font size', 'zoom' ) ),
-			'f_contrast'      => $bool( __( 'High contrast', 'wir-mittendrin' ), __( 'Light, dark and yellow-on-black modes with tested contrast. Photos and logos stay unchanged.', 'wir-mittendrin' ), true, 'beginner', array( 'contrast', 'dark mode', 'colours' ) ),
+			'f_contrast'      => $bool( _x( 'High contrast', 'accessibility toolbar', 'wir-mittendrin' ), __( 'Light, dark and yellow-on-black modes with tested contrast. Photos and logos stay unchanged.', 'wir-mittendrin' ), true, 'beginner', array( 'contrast', 'dark mode', 'colours' ) ),
 			'f_spacing'       => $bool( __( 'More spacing', 'wir-mittendrin' ), __( 'More space between lines, letters and words – helps with dyslexia and low vision.', 'wir-mittendrin' ), true, 'beginner', array( 'spacing', 'line height', 'dyslexia' ) ),
 			'f_links'         => $bool( __( 'Highlight links', 'wir-mittendrin' ), __( 'Links can be highlighted or underlined.', 'wir-mittendrin' ), true, 'beginner', array( 'links', 'underline' ) ),
 			'f_motion'        => $bool( __( 'Stop motion', 'wir-mittendrin' ), __( 'Turns off animations and automatic slideshows.', 'wir-mittendrin' ), true, 'beginner', array( 'animation', 'motion', 'slideshow' ) ),
@@ -372,7 +372,7 @@ final class Toolbar {
 			'remembered'   => __( 'Your settings are remembered on this device.', 'wir-mittendrin' ),
 			'session'      => __( 'Your settings apply until you close the window.', 'wir-mittendrin' ),
 			'reset'        => __( 'All settings reset.', 'wir-mittendrin' ),
-			'start'        => __( 'Start', 'wir-mittendrin' ),
+			'start'        => _x( 'Start', 'read aloud', 'wir-mittendrin' ),
 			'pause'        => __( 'Pause', 'wir-mittendrin' ),
 			'resume'       => __( 'Resume', 'wir-mittendrin' ),
 			'stop'         => __( 'Stop', 'wir-mittendrin' ),
@@ -665,7 +665,7 @@ final class Toolbar {
 				$quick .= self::font_controls( true );
 			}
 			if ( $has( 'contrast' ) ) {
-				$quick .= self::switch_button( __( 'High contrast', 'wir-mittendrin' ), 'contrast-quick' );
+				$quick .= self::switch_button( _x( 'High contrast', 'accessibility toolbar', 'wir-mittendrin' ), 'contrast-quick' );
 			}
 			if ( $has( 'speech' ) ) {
 				$quick .= '<button type="button" class="vwt-button" data-vwt-speech-quick>' . self::icon( 'speak' ) . '<span>' . esc_html__( 'Read aloud', 'wir-mittendrin' ) . '</span></button>';
@@ -707,7 +707,7 @@ final class Toolbar {
 		$has  = static fn( string $f ): bool => in_array( $f, $features, true );
 		$body = '';
 		if ( $has( 'text' ) ) {
-			$body .= self::group( __( 'Text', 'wir-mittendrin' ), self::font_controls( false ) );
+			$body .= self::group( _x( 'Text', 'accessibility toolbar group', 'wir-mittendrin' ), self::font_controls( false ) );
 		}
 		if ( $has( 'contrast' ) ) {
 			$modes = array(

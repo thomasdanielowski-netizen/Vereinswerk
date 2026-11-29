@@ -253,3 +253,8 @@ for _k, _v in PHASE7.items():
 from translations_de_5a_muster import MUSTER  # noqa: E402
 
 DE.update(MUSTER)
+
+from translations_de_7b import PHASE7B  # noqa: E402
+
+for _k, _v in PHASE7B.items():
+    DE.setdefault(_k, _v)

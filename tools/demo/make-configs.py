@@ -254,6 +254,8 @@ def config(set_id, c):
                 },
                 "layout": {"header_button_label": "Spenden", "header_button_url": "{{page:spenden}}"},
                 "donations": {"default_purpose": "Spende " + c["club"]},
+                # Barrierefreiheits-Werkzeugleiste: Demos zeigen sie eingeschaltet (Teil-Freigabe 15, Freigabe 16).
+                "toolbar": {"enabled": True, "variant": "leiste"},
             },
         },
         "images": {k: k for k in ("banner", "fest", "garten", "gemeinschaft", "hochformat", "video-poster")},
