@@ -1,0 +1,49 @@
+# Bewertungsbogen Design „Lebensfreude“ (ADR-023)
+
+| | |
+|---|---|
+| Demo-Webseite | Kinderkultur Beispielstadt e. V. |
+| Bilder | Fotos aus dem WordPress-Fotoverzeichnis (CC0) |
+| Stand | 29.11.2026, Version 0.9.0 (in Arbeit) |
+| Bewertung durch | Auftraggeber (offen) – vorausgefüllt von Claude, **emuliert** |
+
+## Bewertung
+
+Skala: ++ sehr gut · + gut · o ausreichend · – nachbessern. Spalte „Vorschlag“ von Claude nach Sichtprüfung der Ganzseiten-Bilder (emuliert); **„Bewertung“ trägst du ein.**
+
+| Kriterium | Beobachtung (Claude) | Vorschlag | Bewertung | Anmerkung |
+|---|---|---|---|---|
+| Gesamteindruck / eigene Designwelt | bildstark und lebendig: Serifen-Überschriften, Koralle, dunkler Kopf- und Fußbereich; klar anders als Gemeinschaft | + | | |
+| Konsistenz | einheitlich; Startseiten-Banner mit Bühnenfoto setzt den Ton | + | | |
+| Typografie | Serifen geben Charakter, Fließtext gut lesbar | ++ | | |
+| Farben / Kontrast | AA geprüft; Koralle auf Weiß nur für Buttons in fetter Schrift | ++ | | |
+| Abstände | luftig; Galerie dicht und abwechslungsreich | + | | |
+| Bilder | Instrumente, Masken, Stifte, Marionette – ohne Gesichter, passend zum Thema | + | | |
+| Mobile (390 px) | gut; Hochformatbilder werden lang | + | | |
+| Kopf- und Fußbereich | dunkle Leiste mit Koralle-Button, Fußbereich dunkel | + | | |
+
+**Gesamturteil:** ☐ abgenommen ☐ abgenommen mit Auflagen ☐ nachbessern
+
+## In der Abnahme gefunden und behoben
+
+- Vorlagen-Zitate („Donnerstags koche ich …“) und „Arbeit im Viertel“ passten nicht zur Kinderkultur (behoben: eigene Texte)
+- „Bild des Monats“ mit Gartentext (behoben)
+- Marionette als Porträt in den Zitat-Karten (behoben)
+
+## Offen bzw. zur Entscheidung
+
+- „Hello world!“ in „Aktuelles“ (siehe oben)
+
+## Automatische Prüfung (emuliert, Chromium, 29.11.2026)
+
+`tests/visual/demo-sites.visual.js`, lokaler Lauf auf einer frischen Installation (WordPress 7.1.5, SQLite):
+
+| Prüfung | Ergebnis |
+|---|---|
+| 19 Seitentypen × 4 Breiten (1440/1024/768/390 px): Status, kein Überlauf, keine fremden Hosts, keine kaputten Bilder | bestanden (76 Aufnahmen) |
+| axe (WCAG 2.2 AA, schwere Verstöße), genau eine H1, keine übersprungenen Ebenen – bei 1440 und 390 px | bestanden |
+| Startseite ist die statische Demo-Startseite | bestanden |
+| Entfernen: nichts bleibt stehen, keine Demo-Inhalte übrig | bestanden |
+| Pixelvergleich erster Bildschirm | Baseline entsteht in der CI (`[visual-baseline]`), lokal nicht maßgeblich |
+
+Ganzseiten-Bilder: CI-Artefakt „demo-ganzseiten“ bzw. lokal `test-results/visual/demo/{set}-{seite}-{breite}.jpg`.

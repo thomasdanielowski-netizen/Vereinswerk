@@ -79,7 +79,7 @@ Die Inhalte entstehen aus den Seitenvorlagen des Themes; die Texte der Beispielv
 | 2. Fotos auswählen | IDs in `PICKS` von `tools/demo/fetch-media.mjs` eintragen, `node tools/demo/fetch-media.mjs` | Originale in `.local/demo-media/`, Quelle und Lizenz in `tools/demo/sets/{set}.credits.json` |
 | 3. Bild ansehen, Text schreiben | `title` und `alt` je Bild in der credits-Datei von Hand eintragen – passend zu dem, was das Foto zeigt, nicht zur Vorlage; bei Bedarf `crop: [x, y]` | – |
 | 4. Umwandeln | `python3 tools/demo/convert-media.py` | `demo/{set}/medien/*.webp`, `LIZENZEN.md`; Abbruch ohne Alternativtext oder über Budget |
-| 5. Platzhalter | `python3 tools/demo/placeholders.py <set> <design> …` | Logo, Tradition-Bilder |
+| 5. Platzhalter | `python3 tools/demo/placeholders.py tradition tradition --clubs` (Beschriftungen aus `clubs.py`); einzeln: `… <set> <design> key:Beschriftung[:BxH]` | Logo, Tradition-Bilder |
 | 6. Dokumente | `python3 tools/demo/make-pdfs.py` | `demo/_shared/dokumente/*.pdf` |
 | 7. Konfiguration | `python3 tools/demo/make-configs.py` | `tools/demo/sets/{set}.json` |
 | 8. Inhalte | `WPDIR=.local/wordpress php tools/demo/build-sets.php` | `demo/{set}/manifest.json`, `content/*.html`; Abbruch bei übrig gebliebenen Hinweistexten, fehlenden Zuordnungen oder Medien |

@@ -8,6 +8,7 @@ Designs nur dort, wo kein passendes CC0-Foto gefunden wurde.
 
 Aufruf:
     python3 tools/demo/placeholders.py <set> <design> key:Beschriftung[:BxH] …
+    python3 tools/demo/placeholders.py <set> <design> --clubs   (alle Bilder des Vereins aus clubs.py)
 
 Ausgabe: plugins/wir-mittendrin-core/demo/<set>/medien/<key>.webp
 """
@@ -61,9 +62,12 @@ def make(path, label, size, colors, seed):
     sizes = [draw.textbbox((0, 0), text, font=f) for text, f in lines]
     box_w = max(b[2] - b[0] for b in sizes) + scale * 2
     box_h = sum(b[3] - b[1] for b in sizes) + scale * 2
-    # Unten rechts: Überschriften auf Bannern liegen meist links oder in der Mitte.
+    # Rechts: Überschriften auf Bannern liegen meist links oder in der Mitte. Bei breiten Bannern
+    # in halber Höhe – unten liegt oft eine Welle, oben der Kopfbereich (Ganzseiten-Abnahme Phase 7).
     margin = scale
     x0, y0 = w - box_w - margin, h - box_h - margin
+    if w / h >= 1.6:
+        y0 = int(h * 0.55 - box_h / 2)
     draw.rounded_rectangle((x0, y0, x0 + box_w, y0 + box_h), radius=scale // 2, fill=(255, 255, 255))
     y = y0 + scale
     for (text, f), b in zip(lines, sizes):
@@ -94,7 +98,16 @@ def main():
     colors = palette(design)
     out = os.path.join(ROOT, "plugins/wir-mittendrin-core/demo", set_id, "medien")
     os.makedirs(out, exist_ok=True)
-    for spec in sys.argv[3:]:
+    specs = sys.argv[3:]
+    if specs == ["--clubs"]:
+        # Beschriftung = Titel des Bildes in clubs.py; Formate wie die Fotos der anderen Sets.
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from clubs import CLUBS  # noqa: E402
+        club = CLUBS[set_id]
+        sizes = {"banner": "1600x900", "hochformat": "900x1350", "haus": "1400x1000"}
+        specs = [f"{k}:{title}:{sizes.get(k, '1200x900')}" for k, (title, _) in club["photos"].items()]
+        specs.append("logo:" + "".join(w[0] for w in club["club"].split()[:3] if w[0].isupper())[:2])
+    for spec in specs:
         parts = spec.split(":")
         key, label = parts[0], parts[1]
         if key == "logo":
