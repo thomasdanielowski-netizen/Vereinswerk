@@ -239,6 +239,12 @@ from translations_de_6a import PHASE6A  # noqa: E402
 
 DE.update(PHASE6A)
 
+from translations_de_6b import PHASE6B  # noqa: E402
+
+for _k, _v in PHASE6B.items():
+    # Vorhandenen Wortlaut älterer Phasen nicht überschreiben (einheitliche Begriffe).
+    DE.setdefault(_k, _v)
+
 from translations_de_5a_muster import MUSTER  # noqa: E402
 
 DE.update(MUSTER)
