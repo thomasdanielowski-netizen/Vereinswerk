@@ -815,3 +815,23 @@ Geprüft am Produkt (Theme und Plugin 0.8.0), lokal (PHP 8.3, SQLite) und in CI-
 | `T-E2E-FOOTER` | seiten.spec.js „Impressum-Link automatisch und gewählt“: veröffentlichte Seite /impressum/ erscheint als „Impressum“ im Fußbereich; andere Seite in den Vereinsdaten gewählt und veröffentlicht → Link zeigt dorthin; Schalter „Rechtliche Links“ blendet ihn aus |
 | `T-E2E-FOOTER` (Unit-Anteil) | PHPUnit ImprintLinkTest (7): ohne Seite und bei Entwurf kein Link; automatische Erkennung; gewählte Seite hat Vorrang; Bereinigung (nur vorhandene Seiten); Filter; alle Fußbereich-Varianten mit Impressum vor Datenschutz; Zusatzzeile vor der Rechtszeile; Cockpit mit derselben Erkennung |
 
+
+## Ergebnisse Phase 7 (29.11.2026)
+
+Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und im CI-Lauf __CI_RUN__. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-EXPORT-FORMAT`, `T-SEC-IMPORT` | PHPUnit TransferTest: Hülle mit Format, `schema_version`, Generator und sha256-Prüfsumme; beschädigte, fremde, zu große und zu tief verschachtelte Dateien abgelehnt, nur `json_decode` (serialisierte Objekte bleiben Text); Muster werden nur hinzugefügt, nie überschrieben, Inhalt bereinigt |
+| `T-UNIT-BACKUP-SETTINGS` | PHPUnit TransferTest: Übernehmen, Zusammenführen und Überspringen je Bereich; Sicherung vor dem Import und Wiederherstellung; Verweise (Bilder, Seiten) werden nie übertragen; offene Entwürfe blockieren; jedes ID-Feld als Verweis gekennzeichnet |
+| `T-E2E-IMPORT-EXPORT` | import-export.spec.js: Einstellungen exportieren, ändern, mit Vorschau zurückholen; fremde oder veränderte Dateien abgelehnt |
+| `T-UNIT-DEMO-FINGERPRINT`, `T-UNIT-DEMO-USAGE` | PHPUnit DemoTest (6): markierte Inhalte mit aufgelösten Links, nichts Vorhandenes überschrieben, Fingerabdruck erkennt Änderungen (alte Hashes gelten weiter), Verwendungsprüfung findet jede Art von Verweis, Entfernen in Schritten mit Wiederherstellung des Zustands, REST-Rechte und Bestätigung |
+| `T-E2E-DEMO-REMOVE` | demo.spec.js: Vorschau, Papierkorb, Übernehmen, Bilder erst nach Bestätigung |
+| `T-E2E-DEMO-IMPORT` | `tools/demo/check.mjs` (Protokoll `docs/berichte/phase-7/demo-check.txt`): alle vier Sets ohne Hinweise importiert, jeder Inhalt mit Blöcken im Editor gültig (24/24 bzw. 25/25), nach dem Entfernen keine Reste – nur die beim Import angelegten Sicherungen ändern sich |
+| `T-VIS-SITE-GEMEINSCHAFT`, `-LEBENSFREUDE`, `-KLARHEIT`, `-TRADITION` | demo-sites.visual.js (eigener CI-Job „Demo-Webseiten“, frische Installation): je Set 19 Seitentypen × 1440/1024/768/390 px (Status, Überlauf, fremde Hosts, kaputte Bilder, statische Startseite), bei 1440/390 px axe, eine H1, Ebenen und Pixelvergleich (Datumsangaben abgedeckt); danach Entfernen ohne Reste. Lokal 4 × 76 Aufnahmen bestanden; Baseline aus der CI |
+| `T-MAN-DESIGN-REVIEW` | Bewertungsbögen `docs/designs/abnahme/` von Claude vorausgefüllt (Sichtprüfung der Ganzseiten-Bilder, emuliert); **Bewertung durch den Auftraggeber offen** |
+| Vergleich Tradition ↔ Referenz (A04.61, ohne eigene Test-ID) | `tools/migration/wir-mittendrin/compare.mjs`: 9 Referenzseiten × 4 Breiten, 16 Messpunkte, ±2 px bzw. Farben exakt; 354 → 32 Abweichungen, alle erklärt (`docs/designs/tradition.md` §13a) |
+| `T-E2E-MODE-SWITCH` (A06.15) | PHPUnit KernelFeaturesTest `test_responsive_and_state_editing_only_in_expert_mode`: im Einsteigermodus `responsiveEditingEnabled` und `blockStatesEditingEnabled` aus, im Expertenmodus WordPress-Standard; gespeicherte Werte je Gerät wirken weiter im Frontend |
+| `T-UNIT-EVENT-RECURRENCE` (Nachtrag Zeitangabe) | PHPUnit EventsTest `test_when_adds_uhr_only_for_24_hour_format`: „Uhr“ nur beim 24-Stunden-Format (vorher „3:00 pm Uhr“) |
+| Statische Prüfungen | `npm run check` (Systemvoraussetzungen, Kernel, theme.json, Vorschaubilder, Manifest-Texte, Kontrast, Backlog), lint:js, lint:css, PHPCS (0 Fehler), PHPStan (0 Fehler), PHPUnit 290 Tests, Vitest 87 Tests, E2E Chromium 106 Tests |
+| `T-USER-*` (Runde 1 und 2), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` (Bewertung) | **nicht durchgeführt** – Unterlagen auf 0.9.0 gebracht |
