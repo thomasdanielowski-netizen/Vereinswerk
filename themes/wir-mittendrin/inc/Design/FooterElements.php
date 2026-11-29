@@ -148,7 +148,7 @@ final class FooterElements {
 			'contact'     => array( __( 'Phone and e-mail', 'wir-mittendrin' ), '' ),
 			'nav'         => array( __( 'Navigation', 'wir-mittendrin' ), __( 'The menu in the footer.', 'wir-mittendrin' ) ),
 			'bank'        => array( __( 'Bank details', 'wir-mittendrin' ), '' ),
-			'legal'       => array( __( 'Legal links', 'wir-mittendrin' ), __( 'Link to the privacy policy. Hide it only if the links are in the footer menu.', 'wir-mittendrin' ) ),
+			'legal'       => array( __( 'Legal links', 'wir-mittendrin' ), __( 'Links to the legal notice and the privacy policy. Hide them only if both are in the footer menu.', 'wir-mittendrin' ) ),
 			'copyright'   => array( __( 'Copyright notice', 'wir-mittendrin' ), '' ),
 			'hours'       => array( __( 'Opening hours', 'wir-mittendrin' ), __( 'Entered under Manage website › Organisation details.', 'wir-mittendrin' ) ),
 			'social'      => array( __( 'Social media links', 'wir-mittendrin' ), __( 'Entered under Manage website › Organisation details.', 'wir-mittendrin' ) ),
@@ -204,10 +204,10 @@ final class FooterElements {
 		if ( '' === $extras ) {
 			return $content;
 		}
-		foreach ( array( '<hr class="wp-block-separator', '<div class="wp-block-group alignwide vw-footer-legal', '<div class="wp-block-group vw-footer-legal' ) as $marker ) {
-			$pos = strpos( $content, $marker );
-			if ( false !== $pos ) {
-				return substr_replace( $content, $extras, $pos, 0 );
+		// Vor dem Trenner bzw. der Rechtszeile einfügen (nicht vor der inneren Gruppe der Links).
+		foreach ( array( '/<hr class="wp-block-separator/', '/<div class="wp-block-group(?: alignwide)? vw-footer-legal[ "]/' ) as $marker ) {
+			if ( preg_match( $marker, $content, $match, PREG_OFFSET_CAPTURE ) ) {
+				return substr_replace( $content, $extras, (int) $match[0][1], 0 );
 			}
 		}
 		$end = strrpos( $content, '</footer>' );

@@ -133,6 +133,13 @@ final class Organization {
 			'bank_name'        => $text( __( 'Bank', 'wir-mittendrin' ), '', 120 ),
 			'iban'             => $text( __( 'IBAN', 'wir-mittendrin' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin' ), 42 ),
 			'bic'              => $text( __( 'BIC', 'wir-mittendrin' ), '', 11 ),
+			'imprint_page'     => array(
+				'type'    => 'integer',
+				'default' => 0,
+				'label'   => __( 'Legal notice page', 'wir-mittendrin' ),
+				'help'    => __( 'Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/.', 'wir-mittendrin' ),
+				'schema'  => array( 'minimum' => 0 ),
+			),
 		);
 		foreach ( $fields as $key => $args ) {
 			$registry->register( self::SECTION, $key, $args );
@@ -155,6 +162,12 @@ final class Organization {
 			return $values;
 		}
 		foreach ( $values as $key => $value ) {
+			if ( 'imprint_page' === $key ) {
+				// Nur vorhandene Seiten; sonst automatisch (0).
+				$id             = absint( $value );
+				$values[ $key ] = $id && 'page' === get_post_type( $id ) ? $id : 0;
+				continue;
+			}
 			$values[ $key ] = sanitize_text_field( (string) $value );
 		}
 		if ( isset( $values['iban'] ) && '' !== $values['iban'] ) {
@@ -234,11 +247,46 @@ final class Organization {
 	 * - `phone_link`: Telefonnummer als `tel:`-Link
 	 * - `copyright`: „© Jahr Name“ (Jahr zur Laufzeit, auch in gespeicherten Template Parts aktuell)
 	 * - `privacy_link`: Link zur Datenschutzerklärung (WordPress-Einstellung), falls veröffentlicht
+	 * - `imprint_link`: Link zum Impressum (gewählte Seite oder /impressum/), falls veröffentlicht
 	 * - `iban_line`, `bic_line`: „IBAN DE12 3456 …“ bzw. „BIC …“ mit Bezeichnung
 	 *
 	 * @var string[]
 	 */
-	public const DERIVED_KEYS = array( 'postal_city', 'address', 'email_link', 'phone_link', 'copyright', 'privacy_link', 'iban_line', 'bic_line' );
+	public const DERIVED_KEYS = array( 'postal_city', 'address', 'email_link', 'phone_link', 'copyright', 'privacy_link', 'imprint_link', 'iban_line', 'bic_line' );
+
+	/**
+	 * Übliche Adressen einer Impressum-Seite (wie Einrichtungsassistent und Cockpit).
+	 *
+	 * @var string[]
+	 */
+	public const IMPRINT_SLUGS = array( 'impressum', 'imprint', 'legal-notice' );
+
+	/**
+	 * Adresse des Impressums: gewählte Seite, sonst die veröffentlichte Seite /impressum/
+	 * (bzw. /imprint/, /legal-notice/). Leer, solange keine veröffentlicht ist.
+	 */
+	public static function imprint_url(): string {
+		$url = '';
+		$id  = null === self::$store ? 0 : absint( self::$store->get( self::SECTION, 'imprint_page' ) );
+		if ( $id && 'page' === get_post_type( $id ) && 'publish' === get_post_status( $id ) ) {
+			$url = (string) get_permalink( $id );
+		}
+		if ( '' === $url ) {
+			foreach ( self::IMPRINT_SLUGS as $slug ) {
+				$page = get_page_by_path( $slug );
+				if ( $page instanceof \WP_Post && 'publish' === $page->post_status ) {
+					$url = (string) get_permalink( $page );
+					break;
+				}
+			}
+		}
+		/**
+		 * Adresse des Impressums (z. B. eine Seite eines anderen Plugins oder eine externe Adresse).
+		 *
+		 * @param string $url Adresse oder leer.
+		 */
+		return (string) apply_filters( 'wir_mittendrin_imprint_url', $url );
+	}
 
 	/**
 	 * Wert für eine Bindung (veröffentlichter Stand, maskiert). Leere Werte ergeben null.
@@ -279,6 +327,9 @@ final class Organization {
 			case 'privacy_link':
 				$url = get_privacy_policy_url();
 				return '' === $url ? null : sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Privacy policy', 'wir-mittendrin' ) );
+			case 'imprint_link':
+				$url = self::imprint_url();
+				return '' === $url ? null : sprintf( '<a href="%s">%s</a>', esc_url( $url ), esc_html__( 'Legal notice', 'wir-mittendrin' ) );
 		}//end switch
 		$value = $get( $key );
 		return $html( esc_html( $value ) );

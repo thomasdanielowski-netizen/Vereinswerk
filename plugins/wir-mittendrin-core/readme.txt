@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Companion plugin for the Wir-mittendrin theme.
 
 Adds structured content for clubs and associations: projects, events, team and board, partners, donations, membership and privacy-friendly forms. Content is kept when the theme is changed. Works with other block themes, too.
 
-Development status: 0.8.0 (Phase 6 – modules). Not intended for production use yet.
+Development status: 0.8.1 (Phase 6 – modules). Not intended for production use yet.
 
 == Copyright ==
 
@@ -25,6 +25,9 @@ Bundled libraries (folder lib/, namespace prefixed with WirMittendrin\Core\Vendo
 * DASPRiD Enum 1.0.7, (C) Ben Scholzen, BSD-2-Clause, https://github.com/DASPRiD/Enum
 
 == Changelog ==
+
+= 0.8.1 =
+* Fix: the footer now links the legal notice (Impressum) next to the privacy policy; the page is detected automatically or chosen in the organisation details.
 
 = 0.8.0 =
 * Forms built from field blocks (contact, membership enquiry, membership application, event enquiry, volunteering, custom): sending with and without JavaScript, works with page caches, spam protection without external services (token, honeypot, minimum time, rate limit, optional proof of work), optional encrypted storage with automatic deletion and key management (rotation, recovery key, WP-CLI), privacy export and erasure. Donation box with bank details and EPC QR code (GiroCode), no payment data. Embedded videos and maps only after a click (or via a consent plugin). Basic search engine information when no SEO plugin is active. Detection of SEO, consent, cache, translation and SMTP plugins.

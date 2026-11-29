@@ -2,7 +2,9 @@
  * Vereinsdaten (A05, Kernel-Bereich `organization`): Name, Adresse, Kontakt, Bankverbindung.
  * Sie erscheinen im Kopf- und Fußbereich, bei Kontaktangaben und im Spendenbereich.
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
+import { useEffect, useState } from '@wordpress/element';
+import apiFetch from '@wordpress/api-fetch';
 import { HelpBlock, PageHeader } from '@wir-mittendrin/admin-ui';
 import useSection from '../hooks/use-section';
 import { LoadError, Loading } from '../components/screen-states';
@@ -46,10 +48,55 @@ const GROUPS = () => [
 		title: __( 'Bank details for donations', 'wir-mittendrin' ),
 		names: [ 'account_holder', 'bank_name', 'iban', 'bic' ],
 	},
+	{
+		id: 'legal',
+		title: __( 'Legal', 'wir-mittendrin' ),
+		names: [ 'imprint_page' ],
+	},
 ];
+
+/**
+ * Auswahl für die Impressum-Seite: „Automatisch“ und alle Seiten (Entwürfe gekennzeichnet).
+ *
+ * @return {Object} Wert => Bezeichnung.
+ */
+function useImprintOptions() {
+	const [ pages, setPages ] = useState( [] );
+	useEffect( () => {
+		apiFetch( {
+			path: '/wp/v2/pages?per_page=100&status=publish,draft,private&orderby=title&order=asc&_fields=id,title,status',
+		} )
+			.then( setPages )
+			.catch( () => setPages( [] ) );
+	}, [] );
+	const options = {
+		0: __(
+			'Automatic: the published page with the address /impressum/',
+			'wir-mittendrin'
+		),
+	};
+	for ( const page of pages ) {
+		const title =
+			page.title?.rendered?.replace( /<[^>]+>/g, '' ) ||
+			__( '(no title)', 'wir-mittendrin' );
+		options[ page.id ] =
+			page.status === 'publish'
+				? title
+				: sprintf(
+						/* translators: %s: page title. */
+						__(
+							'%s (draft – appears once published)',
+							'wir-mittendrin'
+						),
+						title
+					);
+	}
+	return options;
+}
 
 export default function Organization() {
 	const section = useSection( 'organization' );
+	const imprintOptions = useImprintOptions();
 	if ( section.error ) {
 		return (
 			<LoadError message={ section.error } onRetry={ section.reload } />
@@ -105,6 +152,7 @@ export default function Organization() {
 						names={ group.names }
 						state={ section }
 						multiline={ [ 'description', 'opening_hours' ] }
+						options={ { imprint_page: imprintOptions } }
 					/>
 				</section>
 			) ) }

@@ -390,7 +390,10 @@ async function run() {
 		// Verschiedene Zuschnitte desselben Originals unterscheiden sich nur in der Kennung: kurz behalten.
 		const name = decodeURIComponent( path.basename( src ) )
 			.replace( /^csm_/, '' )
-			.replace( /_([0-9a-f]{10})(\.\w+)$/, ( m, hash, ext ) => `-${ hash.slice( 0, 6 ) }${ ext }` );
+			.replace(
+				/_([0-9a-f]{10})(\.\w+)$/,
+				( m, hash, ext ) => `-${ hash.slice( 0, 6 ) }${ ext }`
+			);
 		const target = path.join( OUT, 'medien', name );
 		const buf =
 			OFFLINE && fs.existsSync( target )
@@ -401,29 +404,47 @@ async function run() {
 		result.media[ src ] = name;
 	}
 
-	// Logo: SVG aus dem öffentlichen Theme-Ordner, als PNG (WordPress nimmt standardmäßig kein SVG an).
-	const svg = OFFLINE
-		? fs.readFileSync( path.join( OUT, 'medien', 'logo.svg' ) )
-		: await get( BASE + LOGO );
-	fs.writeFileSync( path.join( OUT, 'medien', 'logo.svg' ), svg );
-	note( 'medien/logo.svg', BASE + LOGO, svg );
-	const logoPage = await browser.newPage( { deviceScaleFactor: 1 } );
-	await logoPage.setContent(
-		`<html><body style="margin:0;background:transparent">${ svg.toString() }</body></html>`
-	);
-	const el = logoPage.locator( 'svg' ).first();
-	await logoPage.evaluate( () => {
-		const s = document.querySelector( 'svg' );
-		const vb = s.viewBox.baseVal;
-		const w = 800;
-		s.setAttribute( 'width', w );
-		s.setAttribute( 'height', Math.round( ( w * vb.height ) / vb.width ) );
-	} );
-	await el.screenshot( {
-		path: path.join( OUT, 'medien', 'logo.png' ),
-		omitBackground: true,
-	} );
-	result.media[ LOGO ] = 'logo.png';
+	// Logo und Bildzeichen: SVG aus dem öffentlichen Theme-Ordner, als PNG (WordPress nimmt
+	// standardmäßig kein SVG an). Das Bildzeichen nutzt die Seite im dunklen Fußbereich.
+	for ( const [ src, base, width ] of [
+		[ LOGO, 'logo', 800 ],
+		[ LOGO.replace( 'logo.svg', 'logo-icon.svg' ), 'logo-icon', 400 ],
+	] ) {
+		const svg = OFFLINE
+			? fs.readFileSync( path.join( OUT, 'medien', `${ base }.svg` ) )
+			: await get( BASE + src );
+		fs.writeFileSync( path.join( OUT, 'medien', `${ base }.svg` ), svg );
+		note( `medien/${ base }.svg`, BASE + src, svg );
+		const logoPage = await browser.newPage( { deviceScaleFactor: 1 } );
+		await logoPage.setContent(
+			`<html><body style="margin:0;background:transparent">${ svg.toString() }</body></html>`
+		);
+		await logoPage.evaluate( ( w ) => {
+			const s = document.querySelector( 'svg' );
+			if ( ! s.getAttribute( 'viewBox' ) ) {
+				// Ohne viewBox (z. B. logo-icon.svg) aus Breite und Höhe ableiten.
+				s.setAttribute(
+					'viewBox',
+					`0 0 ${ parseFloat( s.getAttribute( 'width' ) ) } ${ parseFloat( s.getAttribute( 'height' ) ) }`
+				);
+			}
+			const vb = s.viewBox.baseVal;
+			s.setAttribute( 'width', w );
+			s.setAttribute(
+				'height',
+				Math.round( ( w * vb.height ) / vb.width )
+			);
+		}, width );
+		await logoPage
+			.locator( 'svg' )
+			.first()
+			.screenshot( {
+				path: path.join( OUT, 'medien', `${ base }.png` ),
+				omitBackground: true,
+			} );
+		await logoPage.close();
+		result.media[ src ] = `${ base }.png`;
+	}
 	await browser.close();
 
 	fs.writeFileSync(

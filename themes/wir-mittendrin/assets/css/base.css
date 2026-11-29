@@ -494,6 +494,12 @@ header.wp-block-template-part .vw-site-header {
 	margin: 0;
 }
 
+/* Impressum und Datenschutz nebeneinander, rechts vom Copyright. */
+.vw-footer-legal .vw-footer-legal-links {
+	column-gap: var(--wp--preset--spacing--40);
+	row-gap: var(--wp--preset--spacing--20);
+}
+
 .vw-footer-wrap > .vw-footer-wave {
 	margin-block: 0 -1px;
 }
@@ -604,7 +610,7 @@ img:not(.vw-logo-compact) {
 .vw-fh-nav .vw-site-footer .vw-footer-nav,
 .vw-fh-nav .vw-site-footer .wp-block-column:has(> .vw-footer-nav),
 .vw-fh-bank .vw-site-footer .wp-block-column:has(> .vw-bound-iban_line),
-.vw-fh-legal .vw-site-footer .vw-bound-privacy_link,
+.vw-fh-legal .vw-site-footer :is(.vw-bound-privacy_link, .vw-bound-imprint_link),
 .vw-fh-copyright .vw-site-footer .vw-bound-copyright,
 .vw-fh-logo .vw-site-footer .vw-footer-logo,
 .vw-fh-address.vw-fh-contact .vw-site-footer .wp-block-column:has(> .vw-bound-street) {

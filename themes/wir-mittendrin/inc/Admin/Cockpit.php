@@ -309,14 +309,8 @@ final class Cockpit {
 	 * @return array<string,mixed>
 	 */
 	private static function check_imprint(): array {
-		$found = false;
-		foreach ( array( 'impressum', 'imprint', 'legal-notice' ) as $slug ) {
-			$page = get_page_by_path( $slug );
-			if ( $page && 'publish' === $page->post_status ) {
-				$found = true;
-				break;
-			}
-		}
+		// Dieselbe Erkennung wie der Link im Fußbereich (gewählte Seite oder /impressum/).
+		$found = '' !== \WirMittendrin\Kernel\V1\Organization\Organization::imprint_url();
 		return self::item(
 			'imprint',
 			'setup',

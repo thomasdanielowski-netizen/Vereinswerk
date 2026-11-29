@@ -656,6 +656,7 @@ def main():
     if alt_missing:
         review.append(f'Alternativtexte: {len(alt_missing)} Bilder hatten auf der alten Seite keinen Alternativtext; hier steht ein Vorschlag mit „(Alternativtext bitte prüfen)“.')
     used_media.setdefault('logo.png', {'alt': 'Logo von Wir mittendrin e. V.', 'review': False})
+    used_media.setdefault('logo-icon.png', {'alt': 'Bildzeichen von Wir mittendrin e. V.', 'review': False})
     site['media'] = used_media
     site['review'] = review
     site['source'] = {'url': data['quelle'], 'fetched': data['abgerufen']}

@@ -7,7 +7,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WIR_MITTENDRIN_THEME_VERSION', '0.8.0' );
+define( 'WIR_MITTENDRIN_THEME_VERSION', '0.8.1' );
 
 require_once __DIR__ . '/inc/kernel/loader.php';
 require_once __DIR__ . '/inc/autoload.php';

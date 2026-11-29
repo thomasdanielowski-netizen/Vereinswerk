@@ -257,6 +257,10 @@ function wir_mittendrin_import_import(): array {
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $id );
 		}
+		if ( 'impressum' === $page['slug'] ) {
+			// Link „Impressum“ im Fußbereich (Vereinsdaten › Rechtliches, ab Theme 0.8.1).
+			$site['organization']['imprint_page'] = $id;
+		}
 		if ( ! empty( $page['privacy'] ) ) {
 			update_option( 'wp_page_for_privacy_policy', $id );
 		}
@@ -332,6 +336,10 @@ function wir_mittendrin_import_import(): array {
 	update_option( 'blogdescription', $site['tagline'] );
 	if ( isset( $map['media']['logo.png'] ) ) {
 		update_option( 'site_logo', $map['media']['logo.png']['id'] );
+	}
+	if ( isset( $map['media']['logo-icon.png'] ) ) {
+		// Bildzeichen für dunkle Flächen (Fußbereich), wie auf der bisherigen Seite.
+		$site['organization']['logo_dark'] = $map['media']['logo-icon.png']['id'];
 	}
 	if ( '' === (string) get_option( 'permalink_structure' ) ) {
 		update_option( 'permalink_structure', '/%postname%/' );

@@ -517,4 +517,13 @@ PHASE6B = {
     "Project updated.": "Projekt aktualisiert.",
     "Project reverted to draft.": "Projekt ist wieder ein Entwurf.",
     "Project scheduled.": "Projekt geplant.",
+    "Legal notice page": "Seite für das Impressum",
+    "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/.":
+        "Wird im Fußbereich neben der Datenschutzerklärung verlinkt. Automatisch: die veröffentlichte Seite mit der Adresse /impressum/.",
+    "Legal": "Rechtliches",
+    "Automatic: the published page with the address /impressum/": "Automatisch: die veröffentlichte Seite mit der Adresse /impressum/",
+    "%s (draft – appears once published)": "%s (Entwurf – erscheint erst nach dem Veröffentlichen)",
+    "(no title)": "(ohne Titel)",
+    "Links to the legal notice and the privacy policy. Hide them only if both are in the footer menu.":
+        "Links zum Impressum und zur Datenschutzerklärung. Blende sie nur aus, wenn beide im Fußbereich-Menü stehen.",
 }

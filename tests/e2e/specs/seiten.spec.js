@@ -9,7 +9,12 @@
 const path = require( 'node:path' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const { createPage, setMode } = require( './helpers' );
-const { ensureUser, loginAs, resetSection } = require( './admin-helpers' );
+const {
+	ensureUser,
+	loginAs,
+	openApp,
+	resetSection,
+} = require( './admin-helpers' );
 
 const FILES = path.join( __dirname, '../../fixtures/files' );
 
@@ -243,6 +248,84 @@ test.describe( 'Seiten und Blog (Phase 5b)', () => {
 		await expect( footer.locator( '.vw-bound-copyright' ) ).toBeHidden();
 		await visitor.close();
 		await publish( requestUtils, 'organization', { opening_hours: '' } );
+	} );
+
+	test( 'Fußbereich: Impressum-Link automatisch und gewählt (A16.15)', async ( {
+		requestUtils,
+		browser,
+		page,
+	} ) => {
+		const imprint = await requestUtils.rest( {
+			path: '/wp/v2/pages',
+			method: 'POST',
+			data: { title: 'Impressum', slug: 'impressum', status: 'publish' },
+		} );
+		const other = await requestUtils.rest( {
+			path: '/wp/v2/pages',
+			method: 'POST',
+			data: {
+				title: 'Rechtliche Angaben',
+				slug: 'rechtliche-angaben',
+				status: 'publish',
+			},
+		} );
+		const visitor = await browser.newContext( {
+			storageState: { cookies: [], origins: [] },
+		} );
+		const front = await visitor.newPage();
+		const link = front
+			.locator( 'footer.wp-block-template-part' )
+			.locator( '.vw-bound-imprint_link a' );
+		try {
+			// Automatisch: die Seite /impressum/, vor der Datenschutzerklärung.
+			await front.goto( '/' );
+			await expect( link ).toHaveText( 'Impressum' );
+			await expect( link ).toHaveAttribute(
+				'href',
+				new RegExp( '/impressum/$' )
+			);
+
+			// In den Vereinsdaten eine andere Seite wählen und veröffentlichen.
+			await openApp( page, '/verwalten/vereinsdaten' );
+			await page
+				.getByLabel( 'Legal notice page' )
+				.selectOption( String( other.id ) );
+			await expect(
+				page.getByText( 'Draft saved automatically.' )
+			).toBeVisible( { timeout: 10_000 } );
+			await page
+				.getByRole( 'group', { name: 'Actions' } )
+				.getByRole( 'button', { name: 'Publish' } )
+				.click();
+			await expect(
+				page.getByTestId( 'notice' ).filter( { hasText: 'Published.' } )
+			).toBeVisible();
+			await front.goto( '/' );
+			await expect( link ).toHaveAttribute(
+				'href',
+				new RegExp( '/rechtliche-angaben/$' )
+			);
+
+			// Schalter „Rechtliche Links“ blendet beide aus.
+			await publish( requestUtils, 'layout', {
+				footer_show_legal: false,
+			} );
+			await front.goto( '/' );
+			await expect( link ).toBeHidden();
+		} finally {
+			await visitor.close();
+			await publish( requestUtils, 'layout', {
+				footer_show_legal: true,
+			} );
+			await publish( requestUtils, 'organization', { imprint_page: 0 } );
+			for ( const id of [ imprint.id, other.id ] ) {
+				await requestUtils.rest( {
+					path: `/wp/v2/pages/${ id }`,
+					method: 'DELETE',
+					params: { force: true },
+				} );
+			}
+		}
 	} );
 
 	test( 'Einsteigermodus: „Erweitert“ ausgeblendet, Schieberegler mit Zahlenfeld (A06.17, A05.38)', async ( {

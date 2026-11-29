@@ -51,12 +51,17 @@ export function SettingField( { section, name, state, options, multiline } ) {
 			<SelectControl
 				{ ...common }
 				__next40pxDefaultSize
-				value={ value ?? '' }
+				value={ String( value ?? '' ) }
 				options={ Object.entries( list ).map( ( [ v, label ] ) => ( {
 					value: v,
 					label,
 				} ) ) }
-				onChange={ ( v ) => state.change( name, v ) }
+				onChange={ ( v ) =>
+					state.change(
+						name,
+						meta.type === 'integer' ? parseInt( v || '0', 10 ) : v
+					)
+				}
 			/>
 		);
 	} else if (

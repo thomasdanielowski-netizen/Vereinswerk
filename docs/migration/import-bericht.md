@@ -5,7 +5,7 @@
 | Stand | 29.11.2026 |
 | Anlass | Wunsch des Auftraggebers: „die Seite www.wir-mittendrin.de analysieren und die Seiten zum Import zum Testen zur Verfügung stellen“ |
 | Entscheidungen | Import-Plugin statt WXR-Datei; Fotos und PDFs von der Live-Seite; Inhalte neu strukturiert mit den Wir-mittendrin-Bausteinen; Vorgriff auf Phase 7 (Freigabe 6b bleibt offen) |
-| Paket | `dist/wir-mittendrin-import-wir-mittendrin-0.8.0.zip` (nur für Testinstallationen; nicht Teil der Theme- und Plugin-Pakete) |
+| Paket | `dist/wir-mittendrin-import-wir-mittendrin-0.8.1.zip` (nur für Testinstallationen; nicht Teil der Theme- und Plugin-Pakete) |
 | Werkzeuge | `tools/migration/wir-mittendrin/` – `extract.mjs` (lesend erfassen), `build.py` (Zuordnung und Paketbau), `plugin/` (Import-Plugin), `check.mjs` (Prüflauf) |
 
 > **Teststatus:** Alle Prüfungen liefen automatisiert in Chromium mit nachgebildeten Bildschirmbreiten („emuliert“), auf einer frischen Testinstallation (WordPress 7.1.5, SQLite, Theme und Core 0.8.0 aus den ZIP-Paketen). Keine echten Geräte, keine Screenreader, keine Tests mit Menschen. Die Abnahme der Inhalte durch den Verein steht aus.
@@ -41,7 +41,7 @@
 | Impressum, Datenschutz | unverändert übernommen, mit sichtbarem Hinweis zur Aktualisierung |
 | Sitemap-Seite | entfällt (WordPress-Sitemap) |
 
-Ebenfalls übernommen: Titel und Untertitel der Seite, Logo (SVG der Live-Seite als PNG), Vereinsdaten (Anschrift, E-Mail, Bankverbindung), Spendeneinstellungen (PayPal, Hinweis Spendenbescheinigung), Hauptmenü wie auf der Live-Seite und Schaltfläche „Jetzt spenden“ im Kopfbereich. Die Adressen (Slugs) bleiben gleich, Weiterleitungen sind für Seiten nicht nötig (`url-mapping.csv`). Projekte liegen neu unter `/projekte/…`.
+Ebenfalls übernommen: Titel und Untertitel der Seite, Logo und Bildzeichen (SVG der Live-Seite als PNG; das Bildzeichen erscheint im dunklen Fußbereich), Vereinsdaten (Anschrift, E-Mail, Bankverbindung, Impressum-Seite), Spendeneinstellungen (PayPal, Hinweis Spendenbescheinigung), Hauptmenü wie auf der Live-Seite und Schaltfläche „Jetzt spenden“ im Kopfbereich. Die Adressen (Slugs) bleiben gleich, Weiterleitungen sind für Seiten nicht nötig (`url-mapping.csv`). Projekte liegen neu unter `/projekte/…`.
 
 ## 3. Prüfergebnis (`check.mjs`, emuliert)
 
@@ -68,6 +68,7 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo (SVG der Live-Seite 
 | Erneuter Import legte eine geänderte Seite doppelt an | behoben (geänderte Inhalte werden übernommen) |
 | PayPal-Knopf doppelt; Überschrift „Mitglied werden“ doppelt; Menü brach um | behoben |
 | 5 px Überlauf bei 390 px durch eine lange URL | behoben (Umbruchstellen) |
+| Logo im Fußbereich im Kreis abgeschnitten (Logo mit Schriftzug) | behoben: Bildzeichen der alten Seite (`logo-icon.svg`) als Logo für dunkle Flächen, wie im bisherigen Fußbereich |
 
 ## 4. Bitte prüfen (steht auch im Plugin)
 
@@ -86,7 +87,7 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo (SVG der Live-Seite 
 
 | Befund | Bewertung | Vorschlag |
 |---|---|---|
-| Kein Fußbereich-Layout verlinkt das **Impressum** (es gibt nur `privacy_link` für die Datenschutzerklärung). Die alte Seite verlinkt es im Fuß. | wichtig für Vereinsseiten in Deutschland (Impressum leicht erkennbar, keine Rechtsberatung) | Bindung `imprint_link` mit Einstellung „Impressum-Seite“ (analog Datenschutz), in allen Fußbereich-Varianten; Einrichtungsassistent fragt die Seite ab. Nach deiner Freigabe umsetzen. |
+| Kein Fußbereich-Layout verlinkt das **Impressum** (es gab nur `privacy_link` für die Datenschutzerklärung). Die alte Seite verlinkt es im Fuß. | wichtig für Vereinsseiten in Deutschland (keine Rechtsberatung) | **behoben in 0.8.1:** Bindung `imprint_link` in allen Fußbereich-Varianten, Seite unter Vereinsdaten › Rechtliches wählbar (sonst automatisch /impressum/); das Importpaket trägt die importierte Impressum-Seite ein |
 | Lange URLs als Linktext brechen nicht um (5 px Überlauf bei 390 px auf der Datenschutzseite). | klein | im Import gelöst (`<wbr>`); im Theme `overflow-wrap: anywhere` für Links in Fließtexten |
 
 ## 6. Abweichungen zur alten Seite (bewusst)
