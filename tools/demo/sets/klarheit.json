@@ -687,7 +687,13 @@
 		"e1",
 		"e2"
 	],
-	"replace": {},
+	"replace": {
+		"Donnerstags koche ich für alle – und habe viele Freunde gefunden.": "Als Lesepatin sehe ich jede Woche, wie viel ein Nachmittag bewirkt.",
+		"Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Dank der Stiftung hat unser Schulhof wieder Bäume.",
+		"Anna, Ehrenamtliche": "Helga, Lesepatin",
+		"Murat, Vater": "Jonas, Schüler",
+		"im Viertel": "in Beispielstadt"
+	},
 	"links": {
 		"Jetzt beantragen": "{{page:kontakt}}",
 		"Jetzt Mitglied werden": "{{page:mitmachen}}",

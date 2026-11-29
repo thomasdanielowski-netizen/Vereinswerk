@@ -177,6 +177,17 @@ foreach ( $files as $file ) {
 			static fn( array $m ): string => 'src="{{img:' . $m[1] . '}}"' . $m[2] . 'alt="' . esc_attr( (string) ( $manifest['media'][ $m[1] ]['alt'] ?? '' ) ) . '"',
 			$html
 		);
+		// Erfahrungsberichte (Karten mit Porträt): statt des Hochformat-Fotos die gezeichneten
+		// Personen des Sets, reihum; das Porträt ist Schmuck (Name steht im Text), daher alt="".
+		$person = 0;
+		$html   = (string) preg_replace_callback(
+			'~(<!-- wp:group \{"className":"[^"]*wm-box--avatar[^"]*".*?)\{\{img:[a-z0-9-]+\}\}"(\s+)alt="[^"]*"~s',
+			static function ( array $m ) use ( &$person ): string {
+				$key = 'person-' . ( ( $person++ % 6 ) + 1 );
+				return $m[1] . '{{img:' . $key . '}}"' . $m[2] . 'alt=""';
+			},
+			$html
+		);
 		// Adressen dieser Installation → Platzhalter.
 		$html = (string) preg_replace_callback(
 			'~' . preg_quote( $home, '~' ) . '/([a-z0-9-]+)/?(?=["#?])~',

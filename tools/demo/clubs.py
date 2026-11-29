@@ -377,3 +377,24 @@ CLUBS = {
         ],
     },
 }
+
+# Texte aus den allgemeinen Vorlagen (Erfahrungsberichte, Mitgliedsaufruf), die auf mehreren Seiten
+# vorkommen: je Verein passend ersetzen (Ganzseiten-Abnahme Phase 7 – vorher standen bei der
+# Kinderkultur „Donnerstags koche ich …“ und „Arbeit im Viertel“).
+CLUBS["lebensfreude"]["replace_all"] = {
+    "Donnerstags koche ich für alle – und habe viele Freunde gefunden.": "Beim Theaterspielen habe ich mich zum ersten Mal getraut, laut zu sein.",
+    "Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Die Musikwerkstatt ist der Lieblingstag meiner Tochter.",
+    "Anna, Ehrenamtliche": "Lea, 11 Jahre",
+    "im Viertel": "für Kinder und Jugendliche",
+}
+CLUBS["klarheit"]["replace_all"] = {
+    "Donnerstags koche ich für alle – und habe viele Freunde gefunden.": "Als Lesepatin sehe ich jede Woche, wie viel ein Nachmittag bewirkt.",
+    "Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Dank der Stiftung hat unser Schulhof wieder Bäume.",
+    "Anna, Ehrenamtliche": "Helga, Lesepatin",
+    "Murat, Vater": "Jonas, Schüler",
+    "im Viertel": "in Beispielstadt",
+}
+CLUBS["tradition"]["replace_all"] = {
+    "Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Seit unsere Tochter im Haus wohnt, ist sie viel selbstständiger geworden.",
+    "im Viertel": "im Haus Beispielhof",
+}

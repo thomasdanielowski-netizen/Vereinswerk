@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
 const require = createRequire( import.meta.url );
-const { chromium } = require( 'playwright' );
+const { chromium } = require( '@playwright/test' );
 
 const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
@@ -32,7 +32,10 @@ const SETS = process.argv.slice( 3 ).length
 	? process.argv.slice( 3 )
 	: [ 'gemeinschaft', 'lebensfreude', 'klarheit', 'tradition' ];
 // Änderungen, die gewollt sind: Sicherungen vor dem Import (A36.05) und Design-Schnappschüsse.
-const EXPECTED = /^(wir_mittendrin_settings_backups|wir_mittendrin_.*backup|wir_mittendrin_design.*|_wir_mittendrin_.*backup)/;
+const EXPECTED =
+	/^(wir_mittendrin_settings_backups|wir_mittendrin_.*backup|wir_mittendrin_design.*|_wir_mittendrin_.*backup)/;
+// Inhalte, die als Sicherung entstehen dürfen: Revisionen der Design-Stile (Designwechsel).
+const EXPECTED_POSTS = /^revision:wp_global_styles$/;
 
 function snapshot( set = '' ) {
 	return JSON.parse(
@@ -54,7 +57,7 @@ function diff( before, after ) {
 	] );
 	for ( const k of keys ) {
 		if ( ( before.posts[ k ] || 0 ) !== ( after.posts[ k ] || 0 ) ) {
-			out.unexpected.push(
+			( EXPECTED_POSTS.test( k ) ? out.expected : out.unexpected ).push(
 				`Inhalte ${ k }: ${ before.posts[ k ] || 0 } → ${
 					after.posts[ k ] || 0
 				}`
@@ -99,7 +102,9 @@ await page.fill( '#user_pass', 'password' );
 await page.click( '#wp-submit' );
 await page.waitForURL( /wp-admin/ );
 const nonce = await (
-	await page.request.get( `${ BASE }/wp-admin/admin-ajax.php?action=rest-nonce` )
+	await page.request.get(
+		`${ BASE }/wp-admin/admin-ajax.php?action=rest-nonce`
+	)
 ).text();
 const api = async ( route, method = 'GET', data ) => {
 	const res = await page.request.fetch(
@@ -108,7 +113,9 @@ const api = async ( route, method = 'GET', data ) => {
 	);
 	const body = await res.json().catch( () => ( {} ) );
 	if ( ! res.ok() ) {
-		throw new Error( `${ method } ${ route }: ${ res.status() } ${ JSON.stringify( body ) }` );
+		throw new Error(
+			`${ method } ${ route }: ${ res.status() } ${ JSON.stringify( body ) }`
+		);
 	}
 	return body;
 };
@@ -155,7 +162,9 @@ for ( const set of SETS ) {
 		} );
 		if ( bad.length ) {
 			failures++;
-			console.log( `  ✗ ${ item.type } ${ item.id }: ungültig ${ bad.join( ', ' ) }` );
+			console.log(
+				`  ✗ ${ item.type } ${ item.id }: ungültig ${ bad.join( ', ' ) }`
+			);
 		} else {
 			valid++;
 		}
@@ -164,7 +173,9 @@ for ( const set of SETS ) {
 	const preview = await api( `/wir-mittendrin/v1/demo/${ set }/removal` );
 	if ( preview.kept.length ) {
 		failures++;
-		console.log( `  ✗ bleibt stehen: ${ preview.kept.map( ( k ) => k.title ).join( ', ' ) }` );
+		console.log(
+			`  ✗ bleibt stehen: ${ preview.kept.map( ( k ) => k.title ).join( ', ' ) }`
+		);
 	}
 	await api( `/wir-mittendrin/v1/demo/${ set }/remove`, 'POST' );
 	await api( `/wir-mittendrin/v1/demo/${ set }/remove-media`, 'POST', {
@@ -175,14 +186,16 @@ for ( const set of SETS ) {
 		'php',
 		[
 			'-r',
-			`define('WP_USE_THEMES', false); require getenv('WPDIR') . '/wp-load.php'; foreach ( get_posts( array( 'post_type' => 'any', 'post_status' => 'trash', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) { wp_delete_post( $id, true ); }`,
+			`define('WP_USE_THEMES', false); require getenv('WPDIR') . '/wp-load.php'; foreach ( get_posts( array( 'post_type' => array_values( get_post_types() ), 'post_status' => 'trash', 'numberposts' => -1, 'fields' => 'ids' ) ) as $id ) { wp_delete_post( $id, true ); }`,
 		],
 		{ env: process.env }
 	);
 	const changes = diff( before, snapshot() );
 	if ( changes.unexpected.length ) {
 		failures++;
-		changes.unexpected.forEach( ( c ) => console.log( `  ✗ Rest: ${ c }` ) );
+		changes.unexpected.forEach( ( c ) =>
+			console.log( `  ✗ Rest: ${ c }` )
+		);
 	} else {
 		console.log( 'Entfernen: keine Reste' );
 	}
@@ -191,5 +204,7 @@ for ( const set of SETS ) {
 	);
 }
 await browser.close();
-console.log( failures ? `\n✗ ${ failures } Befunde` : '\n✓ alle Sets ohne Befund' );
+console.log(
+	failures ? `\n✗ ${ failures } Befunde` : '\n✓ alle Sets ohne Befund'
+);
 process.exit( failures ? 1 : 0 );

@@ -125,9 +125,13 @@
  * lesbar (Phase 7, Demo-Prüfung). Kräftigerer Verlauf, etwas
  * größere Schrift; die Farbe bleibt Weiß.
  */
-.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
-	background: linear-gradient(0deg, #000c, #0008 55%, #0000);
-	font-size: var(--wp--preset--font-size--small, 0.875rem);
-	padding-top: 1.5em;
-	text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+@media (min-width: 601px) {
+
+	/* Nur, solange die Unterschrift auf dem Bild liegt (darunter: siehe oben). */
+	.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+		background: linear-gradient(0deg, #000c, #0008 55%, #0000);
+		font-size: var(--wp--preset--font-size--small, 0.875rem);
+		padding-top: 1.5em;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+	}
 }

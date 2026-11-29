@@ -27,13 +27,24 @@ foreach ( $wpdb->get_results( "SELECT option_name, option_value FROM {$wpdb->opt
 	if ( preg_match( $volatile, $row['option_name'] ) ) {
 		continue;
 	}
-	$options[ $row['option_name'] ] = md5( (string) $row['option_value'] );
+	$value = maybe_unserialize( $row['option_value'] );
+	// Einstellungsbereiche: nur Werte bzw. offene Änderungen vergleichen, nicht Revision und Zeitstempel.
+	if ( is_array( $value ) && str_starts_with( $row['option_name'], 'wir_mittendrin_settings_' ) ) {
+		$value = $value['values'] ?? $value;
+	} elseif ( is_array( $value ) && str_starts_with( $row['option_name'], 'wir_mittendrin_draft_' ) ) {
+		$value = $value['changes'] ?? $value;
+	}
+	$options[ $row['option_name'] ] = md5( (string) wp_json_encode( $value ) );
 }
 ksort( $options );
 
 $posts = array();
-foreach ( $wpdb->get_results( "SELECT post_type, post_status, COUNT(*) AS n FROM {$wpdb->posts} GROUP BY post_type, post_status", ARRAY_A ) as $row ) {
+foreach ( $wpdb->get_results( "SELECT post_type, post_status, COUNT(*) AS n FROM {$wpdb->posts} WHERE post_type <> 'revision' GROUP BY post_type, post_status", ARRAY_A ) as $row ) {
 	$posts[ $row['post_type'] . '/' . $row['post_status'] ] = (int) $row['n'];
+}
+// Revisionen nach dem Typ des Beitrags, zu dem sie gehören (Design-Stile werden beim Wechsel gesichert).
+foreach ( $wpdb->get_results( "SELECT p.post_type AS parent, COUNT(*) AS n FROM {$wpdb->posts} r LEFT JOIN {$wpdb->posts} p ON p.ID = r.post_parent WHERE r.post_type = 'revision' GROUP BY p.post_type", ARRAY_A ) as $row ) {
+	$posts[ 'revision:' . ( $row['parent'] ?? 'verwaist' ) ] = (int) $row['n'];
 }
 ksort( $posts );
 

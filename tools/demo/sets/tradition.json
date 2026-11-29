@@ -687,7 +687,10 @@
 		"e1",
 		"e2"
 	],
-	"replace": {},
+	"replace": {
+		"Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Seit unsere Tochter im Haus wohnt, ist sie viel selbstständiger geworden.",
+		"im Viertel": "im Haus Beispielhof"
+	},
 	"links": {
 		"Jetzt beantragen": "{{page:kontakt}}",
 		"Jetzt Mitglied werden": "{{page:mitmachen}}",
