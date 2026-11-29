@@ -17,7 +17,9 @@ for i,b in enumerate(blocks):
     mid=re.search(r'^msgid ((?:".*"\n?)+)',b,re.M)
     if not mid: res.append(b); continue
     key=''.join(re.findall(r'"(.*)"',mid.group(1)))
-    tr=DE.get(key)
+    ctx=re.search(r'^msgctxt "(.*)"',b,re.M)
+    # Übersetzung mit Kontext („Kontext\x04Text“) hat Vorrang vor der ohne Kontext.
+    tr=DE.get(ctx.group(1)+'\x04'+key, DE.get(key)) if ctx else DE.get(key)
     lines=[l for l in b.split('\n') if not l.startswith('msgstr')]
     if 'msgid_plural' in b:
         if isinstance(tr,tuple):

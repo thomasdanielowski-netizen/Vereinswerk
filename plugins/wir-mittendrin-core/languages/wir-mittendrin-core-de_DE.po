@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T20:52:04+00:00\n"
+"POT-Creation-Date: 2026-11-29T00:31:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -47,7 +47,7 @@ msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
 
 #: src/Admin/AdminIntegration.php:53
 #: src/Admin/AdminIntegration.php:54
-#: src/Blocks/Blocks.php:108
+#: src/Blocks/Blocks.php:148
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -59,188 +59,503 @@ msgstr "Du darfst diesen Bereich nicht öffnen."
 msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
 msgstr "Wir-mittendrin Core ist aktiv. Die vollständige Verwaltung gibt es zusammen mit dem Wir-mittendrin-Theme; mit anderen Themes kannst du die Inhaltsfunktionen und Blöcke des Plugins im normalen WordPress-Editor nutzen."
 
-#: src/Blocks/Blocks.php:157
+#: src/Blocks/Blocks.php:197
 msgid "Sliders"
 msgstr "Slider"
 
-#: src/Blocks/Blocks.php:158
+#: src/Blocks/Blocks.php:198
 msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
 msgstr "Standardeinstellungen für alle Slideshows und Karussells. Jeder Slider kann einzeln abweichen."
 
-#: src/Blocks/Blocks.php:171
+#: src/Blocks/Blocks.php:211
 #: src-js/blocks/slider/edit.js:149
 msgid "Visible slides on large screens"
 msgstr "Sichtbare Slides auf großen Bildschirmen"
 
-#: src/Blocks/Blocks.php:172
+#: src/Blocks/Blocks.php:212
 #: src-js/blocks/slider/edit.js:162
 msgid "Visible slides on tablets"
 msgstr "Sichtbare Slides auf Tablets"
 
-#: src/Blocks/Blocks.php:173
+#: src/Blocks/Blocks.php:213
 #: src-js/blocks/slider/edit.js:175
 msgid "Visible slides on smartphones"
 msgstr "Sichtbare Slides auf Smartphones"
 
-#: src/Blocks/Blocks.php:174
+#: src/Blocks/Blocks.php:214
 #: src-js/blocks/slider/edit.js:188
 msgid "Space between slides"
 msgstr "Abstand zwischen den Slides"
 
-#: src/Blocks/Blocks.php:175
+#: src/Blocks/Blocks.php:215
 #: src-js/blocks/slider/edit.js:217
 msgid "Image aspect ratio"
 msgstr "Seitenverhältnis der Bilder"
 
-#: src/Blocks/Blocks.php:176
+#: src/Blocks/Blocks.php:216
 #: src-js/blocks/slider/edit.js:248
 msgid "Height"
 msgstr "Höhe"
 
-#: src/Blocks/Blocks.php:177
+#: src/Blocks/Blocks.php:217
 #: src-js/blocks/slider/edit.js:278
 msgid "Play automatically"
 msgstr "Automatisch abspielen"
 
-#: src/Blocks/Blocks.php:178
+#: src/Blocks/Blocks.php:218
 msgid "Milliseconds per slide"
 msgstr "Millisekunden pro Slide"
 
-#: src/Blocks/Blocks.php:179
+#: src/Blocks/Blocks.php:219
 #: src-js/blocks/slider/edit.js:333
 msgid "Duration of the transition (ms)"
 msgstr "Dauer des Übergangs (ms)"
 
-#: src/Blocks/Blocks.php:180
+#: src/Blocks/Blocks.php:220
 #: src-js/blocks/slider/edit.js:312
 msgid "Transition"
 msgstr "Übergang"
 
-#: src/Blocks/Blocks.php:181
+#: src/Blocks/Blocks.php:221
 #: src-js/blocks/slider/edit.js:346
 msgid "Start again after the last slide"
 msgstr "Nach der letzten Slide von vorn beginnen"
 
-#: src/Blocks/Blocks.php:182
+#: src/Blocks/Blocks.php:222
 #: src-js/blocks/slider/edit.js:356
 msgid "Previous and next buttons"
 msgstr "Schaltflächen „Zurück“ und „Weiter“"
 
-#: src/Blocks/Blocks.php:183
+#: src/Blocks/Blocks.php:223
 #: src-js/blocks/slider/edit.js:366
 msgid "Position dots"
 msgstr "Positionspunkte"
 
-#: src/Blocks/Blocks.php:292
+#: src/Blocks/Blocks.php:332
 msgid "carousel"
 msgstr "Karussell"
 
-#: src/Blocks/Blocks.php:293
+#: src/Blocks/Blocks.php:333
 msgid "Slideshow"
 msgstr "Slideshow"
 
-#: src/Blocks/Blocks.php:331
+#: src/Blocks/Blocks.php:371
 #: src-js/blocks/slider/slides-panel.js:136
 msgid "Slides"
 msgstr "Slides"
 
-#: src/Blocks/Blocks.php:339
+#: src/Blocks/Blocks.php:379
 msgid "slide"
 msgstr "Folie"
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:341
+#: src/Blocks/Blocks.php:381
 #, php-format
 msgid "%1$d of %2$d"
 msgstr "%1$d von %2$d"
 
-#: src/Blocks/Blocks.php:364
+#: src/Blocks/Blocks.php:404
 msgid "Pause"
 msgstr "Pause"
 
-#: src/Blocks/Blocks.php:365
+#: src/Blocks/Blocks.php:405
 msgid "Play"
 msgstr "Abspielen"
 
-#: src/Blocks/Blocks.php:369
+#: src/Blocks/Blocks.php:409
 msgid "Previous slide"
 msgstr "Vorherige Folie"
 
-#: src/Blocks/Blocks.php:372
+#: src/Blocks/Blocks.php:412
 msgid "Choose a slide"
 msgstr "Folie wählen"
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:375
+#: src/Blocks/Blocks.php:415
 #, php-format
 msgid "Show slide %d"
 msgstr "Folie %d zeigen"
 
-#: src/Blocks/Blocks.php:380
+#: src/Blocks/Blocks.php:420
 msgid "Next slide"
 msgstr "Nächste Folie"
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:384
+#: src/Blocks/Blocks.php:424
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr "Folie %1$d von %2$d"
 
-#: src/Blocks/Blocks.php:395
+#: src/Blocks/Blocks.php:435
 #: src-js/blocks/before-after/index.js:60
 msgid "Before"
 msgstr "Vorher"
 
-#: src/Blocks/Blocks.php:395
+#: src/Blocks/Blocks.php:435
 #: src-js/blocks/before-after/index.js:61
 msgid "After"
 msgstr "Nachher"
 
-#: src/Blocks/Blocks.php:417
+#: src/Blocks/Blocks.php:457
 msgid "Comparison: move to show more of the first or the second image"
 msgstr "Vergleich: verschieben, um mehr vom ersten oder vom zweiten Bild zu zeigen"
 
 #. translators: %s: Anteil des ersten Bildes in Prozent.
-#: src/Blocks/Blocks.php:419
+#: src/Blocks/Blocks.php:459
 #, php-format
 msgid "%s % of the first image"
 msgstr "%s % vom ersten Bild"
 
 #. translators: %s: Datum der letzten Änderung.
-#: src/Blocks/Blocks.php:488
+#: src/Blocks/Blocks.php:528
 #, php-format
 msgid "updated %s"
 msgstr "aktualisiert am %s"
 
 #. translators: 1: Name der Datei, 2: Format und Größe.
-#: src/Blocks/Blocks.php:514
+#: src/Blocks/Blocks.php:554
 #, php-format
 msgid "Download: %1$s (%2$s)"
 msgstr "Herunterladen: %1$s (%2$s)"
 
 #. translators: %s: Name der Datei.
-#: src/Blocks/Blocks.php:516
+#: src/Blocks/Blocks.php:556
 #, php-format
 msgid "Download: %s"
 msgstr "Herunterladen: %s"
 
-#: src/Blocks/Blocks.php:518
+#: src/Blocks/Blocks.php:558
 msgid "Download"
 msgstr "Herunterladen"
 
-#: src/Blocks/Blocks.php:559
+#: src/Blocks/Blocks.php:599
 msgid "Filter images"
 msgstr "Bilder filtern"
 
-#: src/Blocks/Blocks.php:560
+#: src/Blocks/Blocks.php:600
+#: src/Modules/QueryFilter.php:62
+#: src-js/blocks/query-filter/index.js:80
 msgid "All"
 msgstr "Alle"
 
 #. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:566
+#: src/Blocks/Blocks.php:606
 #, php-format
 msgid "%d images shown"
 msgstr "%d Bilder angezeigt"
+
+#: src/Demo/ModuleSamples.php:321
+msgid "Anna Beispiel"
+msgstr "Anna Beispiel"
+
+#: src/Demo/ModuleSamples.php:321
+msgid "Chair"
+msgstr "Vorsitz"
+
+#: src/Demo/ModuleSamples.php:321
+msgid "Anna has been leading the club since 2019 and is the first point of contact for partners and the press."
+msgstr "Anna leitet den Verein seit 2019 und ist erste Ansprechpartnerin für Partner und Presse."
+
+#: src/Demo/ModuleSamples.php:322
+msgid "Ben Muster"
+msgstr "Ben Muster"
+
+#: src/Demo/ModuleSamples.php:322
+msgid "Deputy chair"
+msgstr "Stellvertretender Vorsitz"
+
+#: src/Demo/ModuleSamples.php:322
+msgid "Ben looks after the projects and the volunteers."
+msgstr "Ben kümmert sich um die Projekte und die Ehrenamtlichen."
+
+#: src/Demo/ModuleSamples.php:323
+msgid "Clara Probe"
+msgstr "Clara Probe"
+
+#: src/Demo/ModuleSamples.php:323
+msgid "Treasurer"
+msgstr "Kasse"
+
+#: src/Demo/ModuleSamples.php:323
+msgid "Clara keeps an eye on the money and answers questions about donations and membership fees."
+msgstr "Clara behält die Finanzen im Blick und beantwortet Fragen zu Spenden und Mitgliedsbeiträgen."
+
+#: src/Demo/ModuleSamples.php:324
+msgid "David Vorlage"
+msgstr "David Vorlage"
+
+#: src/Demo/ModuleSamples.php:324
+msgid "Garden project"
+msgstr "Gartenprojekt"
+
+#: src/Demo/ModuleSamples.php:324
+msgid "David coordinates the school garden together with the pupils."
+msgstr "David koordiniert den Schulgarten gemeinsam mit den Schülerinnen und Schülern."
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Emma Entwurf"
+msgstr "Emma Entwurf"
+
+#: src/Demo/ModuleSamples.php:325
+#: src/Modules/Events/Module.php:67
+#: src/Modules/Events/Module.php:78
+#: src/Modules/Events/Module.php:79
+#: src/Modules/ModuleRegistry.php:44
+#: src/Modules/Templates.php:35
+msgid "Events"
+msgstr "Veranstaltungen"
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Emma plans the festivals and the regular get-togethers."
+msgstr "Emma plant die Feste und die regelmäßigen Treffen."
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Finn Platzhalter"
+msgstr "Finn Platzhalter"
+
+#: src/Demo/ModuleSamples.php:326
+#: src/Demo/ModuleSamples.php:426
+msgid "Neighbourhood help"
+msgstr "Nachbarschaftshilfe"
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Finn helps out wherever a hand is needed."
+msgstr "Finn packt mit an, wo eine helfende Hand gebraucht wird."
+
+#. translators: %s: Name.
+#: src/Demo/ModuleSamples.php:339
+#, php-format
+msgid "Sample picture for %s (no real person)"
+msgstr "Beispielbild für %s (keine echte Person)"
+
+#: src/Demo/ModuleSamples.php:362
+msgid "Bakery Example"
+msgstr "Bäckerei Beispiel"
+
+#: src/Demo/ModuleSamples.php:362
+#: src/Demo/ModuleSamples.php:363
+#: src/Demo/ModuleSamples.php:364
+msgid "Sponsors"
+msgstr "Sponsoren"
+
+#: src/Demo/ModuleSamples.php:362
+msgid "Provides bread and cakes for our festivals."
+msgstr "Liefert Brot und Kuchen für unsere Feste."
+
+#: src/Demo/ModuleSamples.php:363
+msgid "Sample Savings Bank"
+msgstr "Musterbank"
+
+#: src/Demo/ModuleSamples.php:363
+msgid "Supports the school garden with a donation."
+msgstr "Unterstützt den Schulgarten mit einer Spende."
+
+#: src/Demo/ModuleSamples.php:364
+msgid "Sample Town Utilities"
+msgstr "Stadtwerke Musterstadt"
+
+#: src/Demo/ModuleSamples.php:364
+msgid "Pays the water for the garden."
+msgstr "Übernimmt das Wasser für den Garten."
+
+#: src/Demo/ModuleSamples.php:365
+msgid "Greenfinch Garden Centre"
+msgstr "Gartencenter Grünfink"
+
+#: src/Demo/ModuleSamples.php:365
+#: src/Demo/ModuleSamples.php:366
+#: src/Demo/ModuleSamples.php:367
+#: src/Modules/Details.php:54
+#: src/Modules/Partners/Module.php:51
+#: src/Modules/Partners/Module.php:62
+#: src-js/blocks/details/fields.js:41
+msgid "Partners"
+msgstr "Partner"
+
+#: src/Demo/ModuleSamples.php:365
+msgid "Advises us on plants and seeds."
+msgstr "Berät uns bei Pflanzen und Saatgut."
+
+#: src/Demo/ModuleSamples.php:366
+msgid "Paper Plane Print Shop"
+msgstr "Druckerei Papierflieger"
+
+#: src/Demo/ModuleSamples.php:366
+msgid "Prints our flyers at a reduced price."
+msgstr "Druckt unsere Flyer zum Sonderpreis."
+
+#: src/Demo/ModuleSamples.php:367
+msgid "Sample Village Sports Club"
+msgstr "Sportverein Beispielhausen"
+
+#: src/Demo/ModuleSamples.php:367
+msgid "Organises the children’s games at the summer festival with us."
+msgstr "Organisiert mit uns die Kinderspiele beim Sommerfest."
+
+#. translators: %s: Name.
+#: src/Demo/ModuleSamples.php:379
+#, php-format
+msgid "Sample logo of %s"
+msgstr "Beispiel-Logo von %s"
+
+#: src/Demo/ModuleSamples.php:403
+#: src/Demo/ModuleSamples.php:551
+msgid "School garden"
+msgstr "Schulgarten"
+
+#: src/Demo/ModuleSamples.php:404
+msgid "Pupils plant a garden and learn where food comes from."
+msgstr "Schülerinnen und Schüler legen einen Garten an und lernen, woher Essen kommt."
+
+#: src/Demo/ModuleSamples.php:405
+msgid "Together with the primary school we are creating a garden with raised beds, a herb spiral and a small greenhouse. The children sow, water and harvest – and cook together at the end of the season."
+msgstr "Gemeinsam mit der Grundschule legen wir einen Garten mit Hochbeeten, einer Kräuterspirale und einem kleinen Gewächshaus an. Die Kinder säen, gießen und ernten – und kochen am Ende der Saison zusammen."
+
+#: src/Demo/ModuleSamples.php:407
+msgid "Environment"
+msgstr "Umwelt"
+
+#: src/Demo/ModuleSamples.php:418
+msgid "Report in the local newspaper"
+msgstr "Bericht in der Lokalzeitung"
+
+#: src/Demo/ModuleSamples.php:427
+msgid "Volunteers help older neighbours with shopping and small errands."
+msgstr "Ehrenamtliche helfen älteren Nachbarinnen und Nachbarn beim Einkaufen und bei kleinen Erledigungen."
+
+#: src/Demo/ModuleSamples.php:428
+msgid "Our volunteers go shopping, accompany people to the doctor or simply come by for a chat. Anyone who needs help or wants to help can contact us."
+msgstr "Unsere Ehrenamtlichen gehen einkaufen, begleiten zum Arzt oder kommen einfach auf einen Plausch vorbei. Wer Hilfe braucht oder helfen möchte, meldet sich bei uns."
+
+#: src/Demo/ModuleSamples.php:430
+msgid "Social"
+msgstr "Soziales"
+
+#: src/Demo/ModuleSamples.php:438
+msgid "Playground on Linden Street"
+msgstr "Spielplatz Lindenweg"
+
+#: src/Demo/ModuleSamples.php:439
+msgid "A new, accessible playground for the neighbourhood."
+msgstr "Ein neuer, barrierefreier Spielplatz für das Viertel."
+
+#: src/Demo/ModuleSamples.php:440
+msgid "The old playground is to be replaced by a new one that children with and without disabilities can use together. Planning is under way with the town."
+msgstr "Der alte Spielplatz soll einem neuen weichen, den Kinder mit und ohne Behinderung gemeinsam nutzen können. Die Planung mit der Stadt läuft."
+
+#: src/Demo/ModuleSamples.php:442
+msgid "Children and young people"
+msgstr "Kinder und Jugendliche"
+
+#. translators: %s: Projekt.
+#: src/Demo/ModuleSamples.php:464
+#, php-format
+msgid "Sample picture for the project “%s”"
+msgstr "Beispielbild für das Projekt „%s“"
+
+#: src/Demo/ModuleSamples.php:491
+msgid "Summer festival"
+msgstr "Sommerfest"
+
+#: src/Demo/ModuleSamples.php:492
+msgid "Music, games for children, cake and a lot of good company."
+msgstr "Musik, Spiele für Kinder, Kuchen und viel gute Gesellschaft."
+
+#: src/Demo/ModuleSamples.php:493
+msgid "Our big summer festival on the meadow behind the club house. There is live music, a children’s programme and a cake buffet. Everyone is welcome."
+msgstr "Unser großes Sommerfest auf der Wiese hinter dem Vereinsheim. Es gibt Livemusik, ein Kinderprogramm und ein Kuchenbuffet. Alle sind willkommen."
+
+#: src/Demo/ModuleSamples.php:495
+msgid "Festivals"
+msgstr "Feste"
+
+#: src/Demo/ModuleSamples.php:499
+msgid "Meadow behind the club house"
+msgstr "Wiese hinter dem Vereinsheim"
+
+#: src/Demo/ModuleSamples.php:500
+#: src/Demo/ModuleSamples.php:517
+#: src/Demo/ModuleSamples.php:537
+msgid ""
+"Sample Street 1\n"
+"12345 Sample Town"
+msgstr "Musterstraße 1\n12345 Musterstadt"
+
+#: src/Demo/ModuleSamples.php:501
+msgid "Free admission"
+msgstr "Eintritt frei"
+
+#: src/Demo/ModuleSamples.php:502
+msgid "No registration needed. If you would like to bring a cake, please let us know."
+msgstr "Keine Anmeldung nötig. Wenn du einen Kuchen mitbringen möchtest, sag uns bitte Bescheid."
+
+#: src/Demo/ModuleSamples.php:508
+msgid "Open get-together"
+msgstr "Offener Stammtisch"
+
+#: src/Demo/ModuleSamples.php:509
+msgid "Every Tuesday evening: meet, talk, plan."
+msgstr "Jeden Dienstagabend: treffen, reden, planen."
+
+#: src/Demo/ModuleSamples.php:510
+msgid "Members and everyone interested meet every Tuesday in the club house. No registration, just drop by."
+msgstr "Mitglieder und alle Interessierten treffen sich jeden Dienstag im Vereinsheim. Ohne Anmeldung, komm einfach vorbei."
+
+#: src/Demo/ModuleSamples.php:512
+#: src/Demo/ModuleSamples.php:532
+msgid "Meetings"
+msgstr "Treffen"
+
+#: src/Demo/ModuleSamples.php:516
+#: src/Demo/ModuleSamples.php:536
+msgid "Club house"
+msgstr "Vereinsheim"
+
+#: src/Demo/ModuleSamples.php:518
+msgid "Free"
+msgstr "Kostenlos"
+
+#: src/Demo/ModuleSamples.php:528
+msgid "Annual general meeting"
+msgstr "Mitgliederversammlung"
+
+#: src/Demo/ModuleSamples.php:529
+msgid "Review of the year, report of the board, elections."
+msgstr "Jahresrückblick, Bericht des Vorstands, Wahlen."
+
+#: src/Demo/ModuleSamples.php:530
+msgid "All members are cordially invited. The agenda will be sent by email two weeks in advance."
+msgstr "Alle Mitglieder sind herzlich eingeladen. Die Tagesordnung kommt zwei Wochen vorher per E-Mail."
+
+#: src/Demo/ModuleSamples.php:538
+msgid "Only members are entitled to vote."
+msgstr "Stimmberechtigt sind nur Mitglieder."
+
+#: src/Demo/ModuleSamples.php:543
+msgid "Autumn clean-up in the school garden"
+msgstr "Herbstputz im Schulgarten"
+
+#: src/Demo/ModuleSamples.php:544
+msgid "We prepared the beds for the winter together."
+msgstr "Gemeinsam haben wir die Beete winterfest gemacht."
+
+#: src/Demo/ModuleSamples.php:545
+msgid "Thank you to the 25 helpers who came along!"
+msgstr "Danke an die 25 Helferinnen und Helfer, die mitgemacht haben!"
+
+#: src/Demo/ModuleSamples.php:547
+#: src/Modules/Projects/Module.php:66
+#: src/Modules/Projects/Module.php:77
+#: src/Modules/Projects/Module.php:78
+#: src/Modules/Templates.php:34
+msgid "Projects"
+msgstr "Projekte"
+
+#. translators: %s: Veranstaltung.
+#: src/Demo/ModuleSamples.php:565
+#, php-format
+msgid "Sample picture for “%s”"
+msgstr "Beispielbild für „%s“"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: src/kernel/Compat/Requirements.php:39
@@ -292,6 +607,7 @@ msgid "City"
 msgstr "Ort"
 
 #: src/kernel/Organization/Organization.php:68
+#: src-js/modules/people.js:28
 msgid "Email address"
 msgstr "E-Mail-Adresse"
 
@@ -300,6 +616,7 @@ msgid "Public contact address. Use a general address rather than a personal one.
 msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine persönliche Adresse."
 
 #: src/kernel/Organization/Organization.php:87
+#: src-js/modules/people.js:56
 msgid "Phone number"
 msgstr "Telefonnummer"
 
@@ -444,6 +761,414 @@ msgstr "Name der Fotografin, des Fotografen oder der Quelle, z. B. „Anna Muste
 msgid "Photo: %s"
 msgstr "Foto: %s"
 
+#: src/Modules/Details.php:50
+#: src/Modules/Projects/Module.php:112
+#: src-js/blocks/details/fields.js:37
+#: src-js/modules/events.js:105
+#: src-js/modules/projects.js:49
+msgid "Status"
+msgstr "Status"
+
+#: src/Modules/Details.php:51
+#: src-js/blocks/details/fields.js:38
+msgid "Period"
+msgstr "Zeitraum"
+
+#: src/Modules/Details.php:52
+#: src-js/blocks/details/fields.js:39
+#: src-js/blocks/event-calendar/index.js:32
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/Modules/Details.php:53
+#: src-js/blocks/details/fields.js:40
+msgid "Funding"
+msgstr "Finanzierung"
+
+#: src/Modules/Details.php:55
+#: src-js/blocks/details/fields.js:42
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/Modules/Details.php:56
+#: src-js/blocks/details/fields.js:43
+msgid "Links"
+msgstr "Links"
+
+#: src/Modules/Details.php:57
+#: src-js/blocks/details/fields.js:44
+msgid "Donate"
+msgstr "Spenden"
+
+#: src/Modules/Details.php:58
+#: src-js/blocks/details/fields.js:45
+msgid "Pictures"
+msgstr "Bilder"
+
+#: src/Modules/Details.php:59
+#: src-js/blocks/details/fields.js:46
+#: src-js/modules/events.js:43
+msgid "Date"
+msgstr "Datum"
+
+#: src/Modules/Details.php:60
+#: src-js/blocks/details/fields.js:47
+#: src-js/modules/events.js:52
+msgid "Time"
+msgstr "Uhrzeit"
+
+#: src/Modules/Details.php:61
+#: src-js/blocks/details/fields.js:48
+msgid "Repeats"
+msgstr "Wiederholung"
+
+#: src/Modules/Details.php:62
+#: src-js/blocks/details/fields.js:49
+#: src-js/modules/events.js:131
+msgid "Venue"
+msgstr "Ort"
+
+#: src/Modules/Details.php:63
+#: src-js/blocks/details/fields.js:50
+#: src-js/modules/events.js:137
+msgid "Address"
+msgstr "Adresse"
+
+#: src/Modules/Details.php:64
+#: src-js/blocks/details/fields.js:51
+#: src-js/modules/events.js:143
+msgid "Organiser"
+msgstr "Veranstalter"
+
+#: src/Modules/Details.php:65
+#: src-js/blocks/details/fields.js:52
+#: src-js/modules/events.js:156
+msgid "Cost"
+msgstr "Kosten"
+
+#: src/Modules/Details.php:66
+#: src-js/blocks/details/fields.js:53
+msgid "Places"
+msgstr "Plätze"
+
+#: src/Modules/Details.php:67
+#: src-js/blocks/details/fields.js:54
+msgid "Registration"
+msgstr "Anmeldung"
+
+#: src/Modules/Details.php:68
+#: src-js/blocks/details/fields.js:55
+#: src-js/blocks/event-calendar/index.js:28
+msgid "Calendar"
+msgstr "Kalender"
+
+#: src/Modules/Details.php:69
+#: src-js/blocks/details/fields.js:56
+#: src-js/modules/people.js:17
+msgid "Role"
+msgstr "Funktion"
+
+#: src/Modules/Details.php:70
+#: src/Modules/People/Module.php:99
+#: src-js/blocks/details/fields.js:57
+msgid "Group"
+msgstr "Gruppe"
+
+#: src/Modules/Details.php:71
+#: src-js/blocks/details/fields.js:58
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/Modules/Details.php:72
+#: src-js/blocks/details/fields.js:59
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/Modules/Details.php:73
+#: src-js/blocks/details/fields.js:60
+#: src-js/modules/people.js:102
+msgid "Website"
+msgstr "Webseite"
+
+#. translators: 1: gesammelter Betrag, 2: Ziel.
+#: src/Modules/Details.php:156
+#: src/Modules/Projects/Progress.php:41
+#, php-format
+msgid "%1$s of %2$s raised"
+msgstr "%1$s von %2$s gesammelt"
+
+#: src/Modules/Details.php:178
+msgid "Donate to this project"
+msgstr "Für dieses Projekt spenden"
+
+#: src/Modules/Details.php:219
+msgid "Register"
+msgstr "Zur Anmeldung"
+
+#: src/Modules/Details.php:227
+msgid "Add to calendar (ICS)"
+msgstr "In den Kalender übernehmen (ICS)"
+
+#. translators: %s: Datum.
+#: src/Modules/Details.php:259
+#, php-format
+msgid "since %s"
+msgstr "seit %s"
+
+#. translators: %s: Datum.
+#: src/Modules/Details.php:262
+#, php-format
+msgid "until %s"
+msgstr "bis %s"
+
+#: src/Modules/Events/Calendar.php:68
+msgid "Change month"
+msgstr "Monat wechseln"
+
+#. translators: %s: Monat und Jahr.
+#: src/Modules/Events/Calendar.php:70
+#, php-format
+msgid "Previous month: %s"
+msgstr "Voriger Monat: %s"
+
+#: src/Modules/Events/Calendar.php:71
+msgid "Today"
+msgstr "Heute"
+
+#. translators: %s: Monat und Jahr.
+#: src/Modules/Events/Calendar.php:73
+#, php-format
+msgid "Next month: %s"
+msgstr "Nächster Monat: %s"
+
+#: src/Modules/Events/Calendar.php:112
+msgid "No events this month."
+msgstr "In diesem Monat keine Veranstaltungen."
+
+#: src/Modules/Events/Module.php:52
+#: src-js/modules/events.js:110
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: src/Modules/Events/Module.php:53
+#: src-js/modules/events.js:114
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: src/Modules/Events/Module.php:54
+#: src-js/modules/events.js:118
+msgid "Postponed"
+msgstr "Verschoben"
+
+#: src/Modules/Events/Module.php:55
+#: src-js/modules/events.js:122
+msgid "Fully booked"
+msgstr "Ausgebucht"
+
+#: src/Modules/Events/Module.php:68
+#: src/Modules/Templates.php:35
+msgid "Event"
+msgstr "Veranstaltung"
+
+#: src/Modules/Events/Module.php:69
+#: src/Modules/Events/Module.php:70
+msgid "Add event"
+msgstr "Veranstaltung anlegen"
+
+#: src/Modules/Events/Module.php:71
+msgid "Edit event"
+msgstr "Veranstaltung bearbeiten"
+
+#: src/Modules/Events/Module.php:72
+msgid "New event"
+msgstr "Neue Veranstaltung"
+
+#: src/Modules/Events/Module.php:73
+msgid "View event"
+msgstr "Veranstaltung ansehen"
+
+#: src/Modules/Events/Module.php:74
+msgid "Search events"
+msgstr "Veranstaltungen durchsuchen"
+
+#: src/Modules/Events/Module.php:75
+msgid "No events yet."
+msgstr "Noch keine Veranstaltungen."
+
+#: src/Modules/Events/Module.php:76
+msgid "No events in the trash."
+msgstr "Keine Veranstaltungen im Papierkorb."
+
+#: src/Modules/Events/Module.php:77
+#: src-js/blocks/event-calendar/index.js:37
+msgid "All events"
+msgstr "Alle Veranstaltungen"
+
+#: src/Modules/Events/Module.php:82
+#: src/Modules/Events/Module.php:84
+msgctxt "URL slug of the event archive"
+msgid "events"
+msgstr "veranstaltungen"
+
+#: src/Modules/Events/Module.php:88
+msgid "Describe the event: programme, who it is for, what to bring."
+msgstr "Beschreibe die Veranstaltung: Programm, für wen sie ist, was man mitbringen sollte."
+
+#: src/Modules/Events/Module.php:98
+msgid "Event categories"
+msgstr "Veranstaltungskategorien"
+
+#: src/Modules/Events/Module.php:99
+msgid "Event category"
+msgstr "Veranstaltungskategorie"
+
+#: src/Modules/Events/Module.php:100
+#: src/Modules/Partners/Module.php:86
+#: src/Modules/Projects/Module.php:97
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/Modules/Events/Module.php:103
+msgctxt "URL slug"
+msgid "event-category"
+msgstr "veranstaltungskategorie"
+
+#: src/Modules/Events/Module.php:309
+msgid "All day"
+msgstr "Ganztägig"
+
+#. translators: %s: Uhrzeit(en).
+#: src/Modules/Events/Module.php:324
+#, php-format
+msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
+msgid "%s"
+msgstr "%s Uhr"
+
+#. translators: %d: Anzahl Tage.
+#: src/Modules/Events/Recurrence.php:293
+#: src-js/modules/recurrence.js:117
+msgid "Every day"
+msgstr "Jeden Tag"
+
+#. translators: %d: Anzahl Tage.
+#: src/Modules/Events/Recurrence.php:293
+#: src-js/modules/recurrence.js:120
+#, php-format,js-format
+msgid "Every %d days"
+msgstr "Alle %d Tage"
+
+#. translators: 1: Wochentage, 2: Anzahl Wochen.
+#. translators: %s: Wochentage.
+#: src/Modules/Events/Recurrence.php:299
+#: src-js/modules/recurrence.js:137
+#, php-format,js-format
+msgid "Every week on %s"
+msgstr "Jede Woche am %s"
+
+#. translators: 1: Wochentage, 2: Anzahl Wochen.
+#: src/Modules/Events/Recurrence.php:299
+#: src-js/modules/recurrence.js:142
+#, php-format,js-format
+msgid "Every %2$d weeks on %1$s"
+msgstr "Alle %2$d Wochen am %1$s"
+
+#. translators: 1: Tag des Monats, 2: Anzahl Monate.
+#. translators: %1$d: Tag des Monats.
+#: src/Modules/Events/Recurrence.php:304
+#: src-js/modules/recurrence.js:151
+#, php-format,js-format
+msgid "Every month on day %1$d"
+msgstr "Jeden Monat am %1$d."
+
+#. translators: 1: Tag des Monats, 2: Anzahl Monate.
+#: src/Modules/Events/Recurrence.php:304
+#: src-js/modules/recurrence.js:156
+#, php-format,js-format
+msgid "Every %2$d months on day %1$d"
+msgstr "Alle %2$d Monate am %1$d."
+
+#: src/Modules/Events/Recurrence.php:308
+#: src-js/modules/recurrence.js:166
+msgid "first"
+msgstr "ersten"
+
+#: src/Modules/Events/Recurrence.php:309
+#: src-js/modules/recurrence.js:167
+msgid "second"
+msgstr "zweiten"
+
+#: src/Modules/Events/Recurrence.php:310
+#: src-js/modules/recurrence.js:168
+msgid "third"
+msgstr "dritten"
+
+#: src/Modules/Events/Recurrence.php:311
+#: src-js/modules/recurrence.js:169
+msgid "fourth"
+msgstr "vierten"
+
+#: src/Modules/Events/Recurrence.php:312
+#: src-js/modules/recurrence.js:170
+msgid "last"
+msgstr "letzten"
+
+#. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
+#. translators: 1: Ordnungszahl, 2: Wochentag.
+#: src/Modules/Events/Recurrence.php:316
+#: src-js/modules/recurrence.js:178
+#, php-format,js-format
+msgid "Every month on the %1$s %2$s"
+msgstr "Jeden Monat am %1$s %2$s"
+
+#. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
+#. translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate.
+#: src/Modules/Events/Recurrence.php:316
+#: src-js/modules/recurrence.js:184
+#, php-format,js-format
+msgid "Every %3$d months on the %1$s %2$s"
+msgstr "Alle %3$d Monate am %1$s %2$s"
+
+#: src/Modules/Events/Recurrence.php:320
+msgctxt "yearly recurrence date"
+msgid "F j"
+msgstr "j. F"
+
+#. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
+#. translators: %1$s: Datum.
+#: src/Modules/Events/Recurrence.php:322
+#: src-js/modules/recurrence.js:200
+#, php-format,js-format
+msgid "Every year on %1$s"
+msgstr "Jedes Jahr am %1$s"
+
+#. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
+#. translators: 1: Datum, 2: Anzahl Jahre.
+#: src/Modules/Events/Recurrence.php:322
+#: src-js/modules/recurrence.js:205
+#, php-format,js-format
+msgid "Every %2$d years on %1$s"
+msgstr "Alle %2$d Jahre am %1$s"
+
+#. translators: 1: Regel, 2: Enddatum.
+#: src/Modules/Events/Recurrence.php:328
+#: src-js/modules/recurrence.js:213
+#, php-format,js-format
+msgid "%1$s, until %2$s"
+msgstr "%1$s, bis %2$s"
+
+#. translators: 1: Regel, 2: Anzahl Termine.
+#: src/Modules/Events/Recurrence.php:332
+#: src-js/modules/recurrence.js:220
+#, php-format,js-format
+msgid "%1$s, %2$d time"
+msgid_plural "%1$s, %2$d times"
+msgstr[0] "%1$s, %2$d-mal"
+msgstr[1] "%1$s, %2$d-mal"
+
+#: src/Modules/Events/Rest.php:158
+msgid "There is no date on this day."
+msgstr "An diesem Tag gibt es keinen Termin."
+
 #: src/Modules/ModuleRegistry.php:39
 msgid "Funded projects"
 msgstr "Förderprojekte"
@@ -451,10 +1176,6 @@ msgstr "Förderprojekte"
 #: src/Modules/ModuleRegistry.php:40
 msgid "Present the projects your organisation supports, with status, pictures and optional funding progress."
 msgstr "Stelle die Projekte vor, die dein Verein unterstützt – mit Status, Bildern und optionalem Finanzierungsstand."
-
-#: src/Modules/ModuleRegistry.php:44
-msgid "Events"
-msgstr "Veranstaltungen"
 
 #: src/Modules/ModuleRegistry.php:45
 msgid "Publish dates with calendar, list and calendar download (ICS)."
@@ -469,6 +1190,8 @@ msgid "Show board members, team and contact persons. Contact details are only sh
 msgstr "Zeige Vorstand, Team und Ansprechpersonen. Kontaktdaten erscheinen nur, wenn du das erlaubst."
 
 #: src/Modules/ModuleRegistry.php:54
+#: src/Modules/Partners/Module.php:61
+#: src/Modules/Templates.php:37
 msgid "Partners and sponsors"
 msgstr "Partner und Sponsoren"
 
@@ -512,6 +1235,298 @@ msgstr "Downloadlisten mit Dateityp, Größe und Datum."
 #: src/Modules/ModuleRegistry.php:93
 msgid "Switch the functions of Wir-mittendrin Core on or off. Switching a module off hides it but never deletes its content."
 msgstr "Schalte die Funktionen von Wir-mittendrin Core ein oder aus. Ein ausgeschaltetes Modul wird ausgeblendet, seine Inhalte werden aber nie gelöscht."
+
+#: src/Modules/Partners/Module.php:52
+#: src-js/modules/index.js:60
+msgid "Partner"
+msgstr "Partner"
+
+#: src/Modules/Partners/Module.php:53
+#: src/Modules/Partners/Module.php:54
+msgid "Add partner"
+msgstr "Partner hinzufügen"
+
+#: src/Modules/Partners/Module.php:55
+msgid "Edit partner"
+msgstr "Partner bearbeiten"
+
+#: src/Modules/Partners/Module.php:56
+msgid "New partner"
+msgstr "Neuer Partner"
+
+#: src/Modules/Partners/Module.php:57
+msgid "Search partners"
+msgstr "Partner durchsuchen"
+
+#: src/Modules/Partners/Module.php:58
+msgid "No partners yet."
+msgstr "Noch keine Partner."
+
+#: src/Modules/Partners/Module.php:59
+msgid "No partners in the trash."
+msgstr "Keine Partner im Papierkorb."
+
+#: src/Modules/Partners/Module.php:60
+msgid "All partners"
+msgstr "Alle Partner"
+
+#: src/Modules/Partners/Module.php:63
+msgid "Logo"
+msgstr "Logo"
+
+#: src/Modules/Partners/Module.php:64
+msgid "Set logo"
+msgstr "Logo festlegen"
+
+#: src/Modules/Partners/Module.php:67
+#: src/Modules/Partners/Module.php:70
+msgctxt "URL slug of the partner overview"
+msgid "partners"
+msgstr "partner"
+
+#: src/Modules/Partners/Module.php:74
+msgid "Optional: a short description of the partner and how they support you."
+msgstr "Optional: eine kurze Beschreibung des Partners und wie er euch unterstützt."
+
+#: src/Modules/Partners/Module.php:84
+msgid "Partner categories"
+msgstr "Partnerkategorien"
+
+#: src/Modules/Partners/Module.php:85
+msgid "Partner category"
+msgstr "Partnerkategorie"
+
+#: src/Modules/Partners/Module.php:89
+msgctxt "URL slug"
+msgid "partner-category"
+msgstr "partnerkategorie"
+
+#. translators: %s: Name des Partners.
+#: src/Modules/Partners/Module.php:159
+#, php-format
+msgid "Website of %s"
+msgstr "Webseite von %s"
+
+#: src/Modules/People/Module.php:50
+msgid "Board"
+msgstr "Vorstand"
+
+#: src/Modules/People/Module.php:51
+#: src/Modules/People/Module.php:76
+msgid "Team"
+msgstr "Team"
+
+#: src/Modules/People/Module.php:52
+msgid "Volunteers"
+msgstr "Ehrenamtliche"
+
+#: src/Modules/People/Module.php:53
+msgid "Contact persons"
+msgstr "Ansprechpersonen"
+
+#: src/Modules/People/Module.php:65
+msgid "People"
+msgstr "Personen"
+
+#: src/Modules/People/Module.php:66
+#: src/Modules/Templates.php:36
+#: src-js/modules/index.js:50
+msgid "Person"
+msgstr "Person"
+
+#: src/Modules/People/Module.php:67
+#: src/Modules/People/Module.php:68
+msgid "Add person"
+msgstr "Person hinzufügen"
+
+#: src/Modules/People/Module.php:69
+msgid "Edit person"
+msgstr "Person bearbeiten"
+
+#: src/Modules/People/Module.php:70
+msgid "New person"
+msgstr "Neue Person"
+
+#: src/Modules/People/Module.php:71
+msgid "View person"
+msgstr "Person ansehen"
+
+#: src/Modules/People/Module.php:72
+msgid "Search people"
+msgstr "Personen durchsuchen"
+
+#: src/Modules/People/Module.php:73
+msgid "No people yet."
+msgstr "Noch keine Personen."
+
+#: src/Modules/People/Module.php:74
+msgid "No people in the trash."
+msgstr "Keine Personen im Papierkorb."
+
+#: src/Modules/People/Module.php:75
+msgid "All people"
+msgstr "Alle Personen"
+
+#: src/Modules/People/Module.php:77
+msgid "Photo"
+msgstr "Foto"
+
+#: src/Modules/People/Module.php:78
+msgid "Set photo"
+msgstr "Foto festlegen"
+
+#: src/Modules/People/Module.php:84
+msgctxt "URL slug"
+msgid "person"
+msgstr "person"
+
+#: src/Modules/People/Module.php:88
+msgid "Optional: a few sentences about the person (only shown on the detail page)."
+msgstr "Optional: ein paar Sätze über die Person (nur auf der eigenen Seite sichtbar)."
+
+#: src/Modules/People/Module.php:98
+msgid "Groups"
+msgstr "Gruppen"
+
+#: src/Modules/Projects/Module.php:51
+msgid "Planned"
+msgstr "Geplant"
+
+#: src/Modules/Projects/Module.php:52
+msgid "In preparation"
+msgstr "In Vorbereitung"
+
+#: src/Modules/Projects/Module.php:53
+msgid "Ongoing"
+msgstr "Laufend"
+
+#: src/Modules/Projects/Module.php:54
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: src/Modules/Projects/Module.php:67
+#: src/Modules/Templates.php:34
+#: src-js/blocks/progress/index.js:30
+#: src-js/blocks/progress/index.js:34
+msgid "Project"
+msgstr "Projekt"
+
+#: src/Modules/Projects/Module.php:68
+#: src/Modules/Projects/Module.php:69
+msgid "Add project"
+msgstr "Projekt hinzufügen"
+
+#: src/Modules/Projects/Module.php:70
+msgid "Edit project"
+msgstr "Projekt bearbeiten"
+
+#: src/Modules/Projects/Module.php:71
+msgid "New project"
+msgstr "Neues Projekt"
+
+#: src/Modules/Projects/Module.php:72
+msgid "View project"
+msgstr "Projekt ansehen"
+
+#: src/Modules/Projects/Module.php:73
+msgid "Search projects"
+msgstr "Projekte durchsuchen"
+
+#: src/Modules/Projects/Module.php:74
+msgid "No projects yet."
+msgstr "Noch keine Projekte."
+
+#: src/Modules/Projects/Module.php:75
+msgid "No projects in the trash."
+msgstr "Keine Projekte im Papierkorb."
+
+#: src/Modules/Projects/Module.php:76
+msgid "All projects"
+msgstr "Alle Projekte"
+
+#: src/Modules/Projects/Module.php:81
+#: src/Modules/Projects/Module.php:83
+msgctxt "URL slug of the project archive"
+msgid "projects"
+msgstr "projekte"
+
+#: src/Modules/Projects/Module.php:95
+msgid "Project categories"
+msgstr "Projektkategorien"
+
+#: src/Modules/Projects/Module.php:96
+msgid "Project category"
+msgstr "Projektkategorie"
+
+#: src/Modules/Projects/Module.php:100
+msgctxt "URL slug"
+msgid "project-category"
+msgstr "projektkategorie"
+
+#: src/Modules/Projects/Module.php:110
+#: src/Modules/Projects/Module.php:111
+msgid "Project status"
+msgstr "Projektstatus"
+
+#: src/Modules/Projects/Module.php:117
+msgctxt "URL slug"
+msgid "project-status"
+msgstr "projektstatus"
+
+#: src/Modules/Projects/Module.php:182
+msgid "Describe the project: what is it about, who benefits, how can people help?"
+msgstr "Beschreibe das Projekt: Worum geht es, wer profitiert, wie kann man helfen?"
+
+#. translators: %d: Prozent.
+#: src/Modules/Projects/Progress.php:43
+#, php-format
+msgid "%d %%"
+msgstr "%d %%"
+
+#: src/Modules/Projects/Progress.php:44
+#: src-js/blocks/progress/index.js:52
+msgid "Funding progress"
+msgstr "Finanzierungsstand"
+
+#: src/Modules/QueryFilter.php:81
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#: src/Modules/QueryFilter.php:83
+#: src-js/blocks/gallery-filter/index.js:25
+#: src-js/blocks/query-filter/index.js:44
+#: src-js/blocks/query-filter/index.js:61
+msgid "Filter"
+msgstr "Filter"
+
+#: src/Modules/QueryFilter.php:85
+#: src-js/blocks/query-filter/index.js:91
+msgid "Apply filter"
+msgstr "Filtern"
+
+#. translators: %s: Inhaltstyp.
+#: src/Modules/Templates.php:48
+#, php-format
+msgid "Single: %s"
+msgstr "Einzelseite: %s"
+
+#: src/Modules/Templates.php:49
+msgid "Detail page provided by Wir-mittendrin Core."
+msgstr "Detailseite aus Wir-mittendrin Core."
+
+#. translators: %s: Inhaltstyp.
+#: src/Modules/Templates.php:60
+#, php-format
+msgid "Archive: %s"
+msgstr "Übersicht: %s"
+
+#: src/Modules/Templates.php:61
+msgid "Overview provided by Wir-mittendrin Core."
+msgstr "Übersicht aus Wir-mittendrin Core."
+
+#: src/Modules/Templates.php:103
+msgid "Nothing here yet."
+msgstr "Hier gibt es noch nichts."
 
 #: src-js/blocks/before-after/index.js:44
 msgid "Replace image"
@@ -581,6 +1596,32 @@ msgstr "Diese Angabe ist keine ganze Zahl und wird deshalb ohne Hochzählen ange
 msgid "What is counted, e.g. members"
 msgstr "Was wird gezählt, z. B. Mitglieder"
 
+#: src-js/blocks/details/index.js:37
+#: src-js/blocks/details/index.js:89
+#: src-js/blocks/downloads/index.js:56
+msgid "Details"
+msgstr "Details"
+
+#: src-js/blocks/details/index.js:41
+msgid "Layout"
+msgstr "Aufbau"
+
+#: src-js/blocks/details/index.js:46
+msgid "List with labels"
+msgstr "Liste mit Beschriftungen"
+
+#: src-js/blocks/details/index.js:53
+msgid "One line (for cards)"
+msgstr "Eine Zeile (für Karten)"
+
+#: src-js/blocks/details/index.js:79
+msgid "No details entered yet. Fill them in on the right side of the editor of this entry."
+msgstr "Noch keine Angaben eingetragen. Fülle sie rechts im Editor dieses Eintrags aus."
+
+#: src-js/blocks/details/index.js:90
+msgid "Use this block in a project, event, person or partner, or inside a query loop showing them."
+msgstr "Nutze diesen Block in einem Projekt, einer Veranstaltung, einer Person oder einem Partner – oder in einem Abfrage-Loop, der sie zeigt."
+
 #: src-js/blocks/downloads/index.js:41
 msgid "Show document title"
 msgstr "Dokumenttitel zeigen"
@@ -605,10 +1646,6 @@ msgstr "Beschreibung aus der Mediathek zeigen"
 msgid "Show “Download” button"
 msgstr "Schaltfläche „Herunterladen“ zeigen"
 
-#: src-js/blocks/downloads/index.js:56
-msgid "Details"
-msgstr "Details"
-
 #: src-js/blocks/downloads/index.js:67
 msgid "Format, size, date and description are taken from the media library and always stay up to date."
 msgstr "Format, Größe, Datum und Beschreibung kommen aus der Mediathek und sind immer aktuell."
@@ -632,6 +1669,8 @@ msgid "Move down"
 msgstr "Nach unten"
 
 #: src-js/blocks/downloads/index.js:153
+#: src-js/modules/controls.js:149
+#: src-js/modules/controls.js:157
 msgid "Remove"
 msgstr "Entfernen"
 
@@ -639,13 +1678,33 @@ msgstr "Entfernen"
 msgid "Add files"
 msgstr "Dateien hinzufügen"
 
-#: src-js/blocks/gallery-filter/index.js:25
-msgid "Filter"
-msgstr "Filter"
+#: src-js/blocks/event-calendar/index.js:54
+msgid "Heading level of the month"
+msgstr "Überschriftenebene des Monats"
 
 #: src-js/blocks/gallery-filter/index.js:27
 msgid "The filter buttons are created from the image categories. Assign one or more categories to each image in the media library (field “Image categories”). Images without a category are only shown under “All”."
 msgstr "Die Filter-Schaltflächen entstehen aus den Bildkategorien. Gib jedem Bild in der Mediathek eine oder mehrere Kategorien (Feld „Bildkategorien“). Bilder ohne Kategorie erscheinen nur unter „Alle“."
+
+#: src-js/blocks/progress/index.js:35
+msgid "Empty: the project this block is in."
+msgstr "Leer: das Projekt, in dem der Block steht."
+
+#: src-js/blocks/progress/index.js:51
+msgid "Label"
+msgstr "Beschriftung"
+
+#: src-js/blocks/progress/index.js:67
+msgid "No funding goal entered for this project, so nothing is shown on the website."
+msgstr "Für dieses Projekt ist kein Finanzierungsziel eingetragen, deshalb erscheint auf der Webseite nichts."
+
+#: src-js/blocks/query-filter/index.js:57
+msgid "Name for screen readers"
+msgstr "Name für Screenreader"
+
+#: src-js/blocks/query-filter/index.js:96
+msgid "This content type has no categories to filter by."
+msgstr "Dieser Inhaltstyp hat keine Kategorien, nach denen gefiltert werden kann."
 
 #: src-js/blocks/slide/index.js:17
 msgid "Caption (optional)"
@@ -872,6 +1931,407 @@ msgstr "Slide zeigen"
 msgid "Hide slide"
 msgstr "Slide ausblenden"
 
+#: src-js/modules/controls.js:166
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: src-js/modules/events.js:69
+msgid "All-day event"
+msgstr "Ganztägige Veranstaltung"
+
+#: src-js/modules/events.js:75
+msgid "Start"
+msgstr "Beginn"
+
+#: src-js/modules/events.js:82
+msgid "End"
+msgstr "Ende"
+
+#: src-js/modules/events.js:93
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#: src-js/modules/events.js:94
+msgid "Empty: the time zone of the website. Summer and winter time are taken into account automatically."
+msgstr "Leer: die Zeitzone der Webseite. Sommer- und Winterzeit werden automatisch berücksichtigt."
+
+#: src-js/modules/events.js:150
+#: src-js/modules/projects.js:144
+msgid "Contact person"
+msgstr "Ansprechperson"
+
+#: src-js/modules/events.js:157
+msgid "For example “free” or “5 €, members free”."
+msgstr "Zum Beispiel „kostenlos“ oder „5 €, Mitglieder frei“."
+
+#: src-js/modules/events.js:166
+msgid "Registration information"
+msgstr "Hinweise zur Anmeldung"
+
+#: src-js/modules/events.js:176
+msgid "External registration link"
+msgstr "Externer Anmeldelink"
+
+#: src-js/modules/events.js:185
+msgid "Limited places (information only)"
+msgstr "Begrenzte Plätze (nur als Hinweis)"
+
+#: src-js/modules/events.js:189
+msgid "For example “max. 20 people”. Registrations are not counted."
+msgstr "Zum Beispiel „max. 20 Personen“. Anmeldungen werden nicht gezählt."
+
+#: src-js/modules/events.js:198
+msgid "Highlight this event"
+msgstr "Diese Veranstaltung hervorheben"
+
+#: src-js/modules/events.js:250
+msgid "This date was detached from a series. Changes here only affect this date."
+msgstr "Dieser Termin wurde aus einer Serie gelöst. Änderungen hier gelten nur für diesen Termin."
+
+#: src-js/modules/events.js:259
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: src-js/modules/events.js:264
+msgid "Does not repeat"
+msgstr "Keine Wiederholung"
+
+#: src-js/modules/events.js:268
+msgid "Daily"
+msgstr "Täglich"
+
+#: src-js/modules/events.js:272
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+#: src-js/modules/events.js:276
+msgid "Monthly"
+msgstr "Monatlich"
+
+#: src-js/modules/events.js:280
+msgid "Yearly"
+msgstr "Jährlich"
+
+#: src-js/modules/events.js:293
+msgid "Every … (interval)"
+msgstr "Alle … (Abstand)"
+
+#: src-js/modules/events.js:297
+msgid "1 = every time, 2 = every second time …"
+msgstr "1 = jedes Mal, 2 = jedes zweite Mal …"
+
+#: src-js/modules/events.js:307
+msgid "On these days"
+msgstr "An diesen Tagen"
+
+#: src-js/modules/events.js:332
+msgid "On which day"
+msgstr "An welchem Tag"
+
+#: src-js/modules/events.js:340
+msgid "Same day of the month"
+msgstr "Am selben Tag des Monats"
+
+#: src-js/modules/events.js:347
+msgid "Same weekday (e.g. 2nd Tuesday)"
+msgstr "Am selben Wochentag (z. B. 2. Dienstag)"
+
+#: src-js/modules/events.js:354
+msgid "Last such weekday of the month"
+msgstr "Am letzten solchen Wochentag des Monats"
+
+#: src-js/modules/events.js:366
+msgid "Ends"
+msgstr "Endet"
+
+#: src-js/modules/events.js:376
+msgid "Never"
+msgstr "Nie"
+
+#: src-js/modules/events.js:380
+msgid "On a date"
+msgstr "An einem Datum"
+
+#: src-js/modules/events.js:384
+msgid "After a number of dates"
+msgstr "Nach einer Anzahl von Terminen"
+
+#: src-js/modules/events.js:407
+msgid "Last possible date"
+msgstr "Letztmöglicher Termin"
+
+#: src-js/modules/events.js:428
+msgid "Number of dates"
+msgstr "Anzahl der Termine"
+
+#: src-js/modules/events.js:438
+msgid "In words:"
+msgstr "In Worten:"
+
+#: src-js/modules/events.js:441
+msgid "Please enter a start date first."
+msgstr "Bitte trag zuerst einen Beginn ein."
+
+#: src-js/modules/events.js:451
+msgid "Cancelled dates"
+msgstr "Ausfallende Termine"
+
+#: src-js/modules/events.js:468
+msgid "Take place again"
+msgstr "Doch stattfinden lassen"
+
+#: src-js/modules/events.js:481
+msgid "Next dates"
+msgstr "Nächste Termine"
+
+#: src-js/modules/events.js:485
+msgid "Save first to see changed dates here."
+msgstr "Speichere zuerst, um geänderte Termine hier zu sehen."
+
+#. translators: %s: Termin.
+#: src-js/modules/events.js:502
+#, js-format
+msgid "Cancel the date %s"
+msgstr "Termin %s ausfallen lassen"
+
+#: src-js/modules/events.js:512
+msgid "Cancel date"
+msgstr "Ausfallen lassen"
+
+#. translators: %s: Termin.
+#: src-js/modules/events.js:523
+#, js-format
+msgid "Edit the date %s separately"
+msgstr "Termin %s einzeln bearbeiten"
+
+#: src-js/modules/events.js:533
+msgid "Edit separately"
+msgstr "Einzeln bearbeiten"
+
+#: src-js/modules/events.js:546
+msgid "The date is now a separate event (draft)."
+msgstr "Der Termin ist jetzt eine eigene Veranstaltung (Entwurf)."
+
+#: src-js/modules/events.js:551
+msgid "Open it"
+msgstr "Öffnen"
+
+#: src-js/modules/events.js:558
+msgid "Separately edited dates"
+msgstr "Einzeln bearbeitete Termine"
+
+#: src-js/modules/index.js:22
+msgid "Project details"
+msgstr "Projektangaben"
+
+#: src-js/modules/index.js:33
+msgid "Date and venue"
+msgstr "Termin und Ort"
+
+#: src-js/modules/index.js:40
+msgid "Repetition"
+msgstr "Wiederholung"
+
+#: src-js/modules/people.js:18
+msgid "For example “Chair” or “Treasurer”."
+msgstr "Zum Beispiel „Vorsitz“ oder „Kasse“."
+
+#: src-js/modules/people.js:32
+msgid "This does not look like an email address."
+msgstr "Das sieht nicht nach einer E-Mail-Adresse aus."
+
+#: src-js/modules/people.js:42
+msgid "Show email address on the website"
+msgstr "E-Mail-Adresse auf der Webseite zeigen"
+
+#: src-js/modules/people.js:46
+#: src-js/modules/people.js:66
+msgid "Only switch on if the person has agreed."
+msgstr "Nur einschalten, wenn die Person einverstanden ist."
+
+#: src-js/modules/people.js:62
+msgid "Show phone number on the website"
+msgstr "Telefonnummer auf der Webseite zeigen"
+
+#: src-js/modules/people.js:75
+msgid "Own page for this person"
+msgstr "Eigene Seite für diese Person"
+
+#: src-js/modules/people.js:79
+msgid "Off: the person only appears in team overviews."
+msgstr "Aus: Die Person erscheint nur in Teamübersichten."
+
+#: src-js/modules/people.js:85
+msgid "Photo: “Set photo” in the sidebar. Order: “Order” under page attributes or by dragging in the list."
+msgstr "Foto: „Foto festlegen“ in der Seitenleiste. Reihenfolge: „Reihenfolge“ unter den Seiten-Attributen oder per Ziehen in der Liste."
+
+#: src-js/modules/people.js:108
+msgid "Link logo to the website"
+msgstr "Logo mit der Webseite verlinken"
+
+#: src-js/modules/people.js:117
+msgid "Highlight this partner"
+msgstr "Diesen Partner hervorheben"
+
+#: src-js/modules/people.js:118
+msgid "For example main sponsors: shown larger and first."
+msgstr "Zum Beispiel Hauptsponsoren: größer und zuerst gezeigt."
+
+#: src-js/modules/people.js:124
+msgid "Logo: “Set logo” in the sidebar. Logos of different sizes are shown evenly."
+msgstr "Logo: „Logo festlegen“ in der Seitenleiste. Logos unterschiedlicher Größe erscheinen gleichmäßig."
+
+#: src-js/modules/projects.js:67
+msgid "Start date"
+msgstr "Beginn"
+
+#: src-js/modules/projects.js:74
+msgid "End date"
+msgstr "Ende"
+
+#: src-js/modules/projects.js:75
+msgid "Optional."
+msgstr "Optional."
+
+#: src-js/modules/projects.js:79
+msgid "The end date is before the start date."
+msgstr "Das Ende liegt vor dem Beginn."
+
+#: src-js/modules/projects.js:89
+msgid "Funding goal in euros (optional)"
+msgstr "Finanzierungsziel in Euro (optional)"
+
+#: src-js/modules/projects.js:93
+msgid "Only with a goal does a progress bar appear. Enter real figures only."
+msgstr "Nur mit einem Ziel erscheint ein Fortschrittsbalken. Trag nur echte Zahlen ein."
+
+#: src-js/modules/projects.js:102
+msgid "Already raised in euros (optional)"
+msgstr "Bereits gesammelt in Euro (optional)"
+
+#: src-js/modules/projects.js:109
+msgid "More than the goal has been raised. The bar shows 100 %, the text shows the real amount."
+msgstr "Es wurde mehr als das Ziel gesammelt. Der Balken zeigt 100 %, der Text den echten Betrag."
+
+#: src-js/modules/projects.js:120
+msgid "Donation link for this project"
+msgstr "Spendenlink für dieses Projekt"
+
+#: src-js/modules/projects.js:124
+msgid "For example your donation page or an external donation platform."
+msgstr "Zum Beispiel eure Spendenseite oder eine externe Spendenplattform."
+
+#: src-js/modules/projects.js:133
+msgid "Highlight this project"
+msgstr "Dieses Projekt hervorheben"
+
+#: src-js/modules/projects.js:134
+msgid "Highlighted projects appear in the large “featured project” areas."
+msgstr "Hervorgehobene Projekte erscheinen in den großen Bereichen „Hervorgehobenes Projekt“."
+
+#: src-js/modules/projects.js:145
+msgid "From “Team”. Contact details only appear if they are released there."
+msgstr "Aus „Team“. Kontaktdaten erscheinen nur, wenn sie dort freigegeben sind."
+
+#: src-js/modules/projects.js:155
+msgid "Partners involved"
+msgstr "Beteiligte Partner"
+
+#: src-js/modules/projects.js:159
+msgid "External links"
+msgstr "Externe Links"
+
+#: src-js/modules/projects.js:166
+msgid "Link text"
+msgstr "Linktext"
+
+#: src-js/modules/projects.js:181
+msgid "Address (URL)"
+msgstr "Adresse (URL)"
+
+#: src-js/modules/projects.js:206
+msgid "Remove link"
+msgstr "Link entfernen"
+
+#: src-js/modules/projects.js:216
+msgid "Add link"
+msgstr "Link hinzufügen"
+
+#: src-js/modules/projects.js:222
+msgid "Picture gallery"
+msgstr "Bildergalerie"
+
+#. translators: %d: Anzahl Bilder.
+#: src-js/modules/projects.js:227
+msgid "pictures"
+msgstr "Bilder"
+
+#: src-js/modules/projects.js:228
+msgid "No pictures yet."
+msgstr "Noch keine Bilder."
+
+#: src-js/modules/projects.js:244
+msgid "Edit gallery"
+msgstr "Galerie bearbeiten"
+
+#: src-js/modules/projects.js:248
+msgid "Choose pictures"
+msgstr "Bilder auswählen"
+
+#: src-js/modules/recurrence.js:10
+msgid "Monday"
+msgstr "Montag"
+
+#: src-js/modules/recurrence.js:11
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#: src-js/modules/recurrence.js:12
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#: src-js/modules/recurrence.js:13
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#: src-js/modules/recurrence.js:14
+msgid "Friday"
+msgstr "Freitag"
+
+#: src-js/modules/recurrence.js:15
+msgid "Saturday"
+msgstr "Samstag"
+
+#: src-js/modules/recurrence.js:16
+msgid "Sunday"
+msgstr "Sonntag"
+
+#. translators: 1: Aufzählung, 2: letzter Eintrag.
+#: src-js/modules/recurrence.js:131
+#, js-format
+msgid "%1$s and %2$s"
+msgstr "%1$s und %2$s"
+
+#: src-js/modules/recurrence.js:245
+msgid "Please enter a start date, otherwise the event will not appear in lists and the calendar."
+msgstr "Bitte trag einen Beginn ein, sonst erscheint die Veranstaltung nicht in Listen und im Kalender."
+
+#: src-js/modules/recurrence.js:257
+msgid "The end is before the start."
+msgstr "Das Ende liegt vor dem Beginn."
+
+#: src-js/modules/recurrence.js:267
+msgid "The repetition ends before the first date."
+msgstr "Die Wiederholung endet vor dem ersten Termin."
+
+#: src-js/modules/recurrence.js:275
+msgid "Please enter how many times it repeats."
+msgstr "Bitte trag ein, wie oft sie sich wiederholt."
+
+#: src-js/modules/recurrence.js:286
+msgid "The registration link should start with https://."
+msgstr "Der Anmeldelink sollte mit https:// beginnen."
+
 #: src-js/blocks/before-after/block.json
 msgctxt "block title"
 msgid "Before and after"
@@ -933,6 +2393,47 @@ msgctxt "block keyword"
 msgid "counter"
 msgstr "Zähler"
 
+#: src-js/blocks/details/block.json
+msgctxt "block title"
+msgid "Details"
+msgstr "Details"
+
+#: src-js/blocks/details/block.json
+msgctxt "block description"
+msgid "Shows the details of a project, event, person or partner, for example date, venue, status or contact. Empty details are left out."
+msgstr "Zeigt die Angaben eines Projekts, einer Veranstaltung, einer Person oder eines Partners, zum Beispiel Datum, Ort, Status oder Kontakt. Leere Angaben entfallen."
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "details"
+msgstr "Angaben"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "facts"
+msgstr "Fakten"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "date"
+msgstr "Termin"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "venue"
+msgstr "Ort"
+
+#: src-js/blocks/details/block.json
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "status"
+msgstr "Status"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr "Kontakt"
+
 #: src-js/blocks/downloads/block.json
 msgctxt "block title"
 msgid "Downloads"
@@ -973,6 +2474,36 @@ msgctxt "block keyword"
 msgid "form"
 msgstr "Formular"
 
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block title"
+msgid "Event calendar"
+msgstr "Veranstaltungskalender"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block description"
+msgid "Month view of your events. Works without JavaScript; on small screens only the days with events are listed."
+msgstr "Monatsansicht eurer Veranstaltungen. Funktioniert ohne JavaScript; auf kleinen Bildschirmen stehen nur die Tage mit Terminen untereinander."
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr "Kalender"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "events"
+msgstr "Veranstaltungen"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "month"
+msgstr "Monat"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "dates"
+msgstr "Termine"
+
 #: src-js/blocks/gallery-filter/block.json
 msgctxt "block title"
 msgid "Gallery with filter"
@@ -990,6 +2521,7 @@ msgid "gallery"
 msgstr "Galerie"
 
 #: src-js/blocks/gallery-filter/block.json
+#: src-js/blocks/query-filter/block.json
 msgctxt "block keyword"
 msgid "filter"
 msgstr "Filter"
@@ -998,6 +2530,61 @@ msgstr "Filter"
 msgctxt "block keyword"
 msgid "categories"
 msgstr "Kategorien"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block title"
+msgid "Funding progress"
+msgstr "Finanzierungsstand"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block description"
+msgid "Shows how much of a project’s funding goal has been raised. Only real figures from the project are shown; without a goal nothing appears."
+msgstr "Zeigt, wie viel vom Finanzierungsziel eines Projekts gesammelt ist. Es erscheinen nur echte Zahlen aus dem Projekt; ohne Ziel erscheint nichts."
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr "Fortschritt"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "funding"
+msgstr "Förderung"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "Spende"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "goal"
+msgstr "Ziel"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "project"
+msgstr "Projekt"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block title"
+msgid "Filter"
+msgstr "Filter"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block description"
+msgid "Lets visitors filter the entries of the query loop it is in, for example by category or status. Works without JavaScript."
+msgstr "Lässt Besucher die Einträge des Abfrage-Loops filtern, in dem der Block steht, zum Beispiel nach Kategorie oder Status. Funktioniert ohne JavaScript."
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "category"
+msgstr "Kategorie"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "query"
+msgstr "Abfrage"
 
 #: src-js/blocks/slide/block.json
 msgctxt "block title"

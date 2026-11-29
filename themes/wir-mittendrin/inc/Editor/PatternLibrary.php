@@ -298,6 +298,35 @@ final class PatternLibrary {
 	}
 
 	/**
+	 * Statische Boxen aus Phase 5 und ihre modulgebundenen Gegenstücke (Phase 6a). In ganzen
+	 * Seiten (Assistent, Schnellstart, Bibliothek) wird bei eingeschaltetem Modul die automatisch
+	 * gefüllte Fassung verwendet, damit neue Einträge von selbst erscheinen (A18.32).
+	 *
+	 * @return array<string,array{0:string,1:string}> Vorlage => [Modul, Ersatz].
+	 */
+	public static function module_variants(): array {
+		return array(
+			'wir-mittendrin/box-projekt'        => array( 'projects', 'wir-mittendrin/abschnitt-projekte-karten' ),
+			'wir-mittendrin/box-veranstaltung'  => array( 'events', 'wir-mittendrin/abschnitt-termine-karten' ),
+			'wir-mittendrin/box-person'         => array( 'people', 'wir-mittendrin/abschnitt-personen-kontakt' ),
+			'wir-mittendrin/box-partner'        => array( 'partners', 'wir-mittendrin/abschnitt-partner-logos' ),
+		);
+	}
+
+	/**
+	 * Modulgebundene Fassung einer Vorlage, falls das Modul eingeschaltet ist.
+	 *
+	 * @param string $name Vorlagenname.
+	 */
+	public static function bound_to_module( string $name ): string {
+		$map = self::module_variants();
+		if ( isset( $map[ $name ] ) && defined( 'WIR_MITTENDRIN_CORE_VERSION' ) && self::module_enabled( $map[ $name ][0] ) ) {
+			return $map[ $name ][1];
+		}
+		return $name;
+	}
+
+	/**
 	 * Verweise auf Vorlagen in einem Inhalt auflösen.
 	 *
 	 * @param string $content Blockinhalt.
@@ -309,7 +338,7 @@ final class PatternLibrary {
 			static function ( array $m ) use ( $depth ): string {
 				$attrs = json_decode( $m[1], true );
 				$slug  = is_array( $attrs ) && isset( $attrs['slug'] ) ? (string) $attrs['slug'] : '';
-				return '' === $slug ? '' : self::content( $slug, $depth + 1 );
+				return '' === $slug ? '' : self::content( self::bound_to_module( $slug ), $depth + 1 );
 			},
 			$content
 		);

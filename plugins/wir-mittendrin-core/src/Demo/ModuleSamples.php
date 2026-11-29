@@ -147,6 +147,12 @@ final class ModuleSamples {
 		if ( self::posts() ) {
 			return array( 'created' => 0 ) + self::status();
 		}
+		// Inhalte in der Sprache der Webseite, nicht in der Sprache der Verwaltung der Person.
+		$switched = switch_to_locale( get_locale() );
+		if ( $switched ) {
+			unload_textdomain( 'wir-mittendrin-core' );
+			load_textdomain( 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . get_locale() . '.mo' );
+		}
 		$on      = ModuleRegistry::active();
 		$created = array();
 		$people  = isset( $on['people'] ) ? self::people() : array();
@@ -161,6 +167,11 @@ final class ModuleSamples {
 		foreach ( $created as $id ) {
 			clean_post_cache( $id );
 			update_post_meta( $id, self::HASH, self::fingerprint( get_post( $id ) ) );
+		}
+		if ( $switched ) {
+			restore_previous_locale();
+			unload_textdomain( 'wir-mittendrin-core' );
+			load_textdomain( 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . determine_locale() . '.mo' );
 		}
 		return array( 'created' => count( $created ) ) + self::status();
 	}

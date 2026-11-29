@@ -317,11 +317,11 @@ write('personen-liste', 'Team as a list', 'Team als Liste', 'People one below th
       plain_section(('Team as a list', 'Team als Liste'), head('Who we are', 'Wer wir sind') + [
           mquery('vw_person', [template_list(PERSON_ROW, 'wm-entry-list'), NO_PEOPLE], 83, **PEOPLE_Q)]), **sec('people'))
 write('personen-kontakt', 'Contact persons', 'Ansprechpersonen', 'Compact contact cards of the people in the group “Contact persons”.',
-      'Kompakte Kontaktkarten der Personen in der Gruppe „Ansprechpartner“.',
+      'Kompakte Kontaktkarten der Personen in der Gruppe „Ansprechpersonen“.',
       ['contact', 'contact persons', 'people'], ['Kontakt', 'Ansprechpersonen', 'Personen'],
       'On the contact page or below a project.', 'Auf der Kontaktseite oder unter einem Projekt.',
       plain_section(('Contact persons', 'Ansprechpersonen'), head('Your contact persons', 'Deine Ansprechpersonen') + [
-          mquery('vw_person', [template_grid(PERSON_CONTACT, 3, '18rem', 'wm-contact-grid'), no_results('No contact persons yet. Add people to the group “Contact persons”.', 'Noch keine Ansprechpersonen. Ordne Personen der Gruppe „Ansprechpartner“ zu.')],
+          mquery('vw_person', [template_grid(PERSON_CONTACT, 3, '18rem', 'wm-contact-grid'), no_results('No contact persons yet. Add people to the group “Contact persons”.', 'Noch keine Ansprechpersonen. Ordne Personen der Gruppe „Ansprechpersonen“ zu.')],
                  84, extra={'wmGroup': 'ansprechpartner'}, **PEOPLE_Q)]), **sec('people'))
 write('personen-karussell', 'Team carousel', 'Teamkarussell', 'The people of your team as a carousel.',
       'Die Personen eures Teams als Karussell.',

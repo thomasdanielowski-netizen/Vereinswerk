@@ -79,7 +79,7 @@ write('bild-text', 'Image and text boxes', 'Bild-Text-Boxen', 'Two boxes with th
 # 9 Projektbox
 write('projekt', 'Project boxes', 'Projektboxen', 'Three project boxes with image, status, text and link.', 'Drei Projektboxen mit Bild, Stand, Text und Link.',
       ['projects', 'funding', 'boxes'], ['Projekte', 'Förderung', 'Boxen'],
-      'Present current projects. With the projects module (later) they can be filled automatically.', 'Aktuelle Projekte vorstellen. Mit dem Modul „Projekte“ (später) lassen sie sich automatisch füllen.',
+      'Present current projects. In complete pages created with the projects module switched on, the automatic project overview is used instead.', 'Aktuelle Projekte vorstellen. In ganzen Seiten, die bei eingeschaltetem Modul „Projekte“ entstehen, steht stattdessen die automatische Projektübersicht.',
       section('Project boxes', 'Projektboxen', 'Current projects', 'Aktuelle Projekte', '', '',
               grid([card([img(f), p(t(st, std), 'wm-box__meta', 'small'), h(t(ti, tid)), p(t(tx, txd)), LINK('To the project', 'Zum Projekt')], 'karte-schatten')
                     for f, st, std, ti, tid, tx, txd in [('garten.jpg', 'Running · Environment', 'Läuft · Umwelt', 'School garden', 'Schulgarten', 'Pupils plant a garden and learn where food comes from.', 'Schülerinnen und Schüler legen einen Garten an und lernen, woher Essen kommt.'),
@@ -89,7 +89,7 @@ write('projekt', 'Project boxes', 'Projektboxen', 'Three project boxes with imag
 # 10 Veranstaltungsbox
 write('veranstaltung', 'Event boxes', 'Veranstaltungsboxen', 'Three event boxes with date, title, place and link.', 'Drei Veranstaltungsboxen mit Datum, Titel, Ort und Link.',
       ['events', 'dates', 'calendar', 'boxes'], ['Veranstaltungen', 'Termine', 'Kalender', 'Boxen'],
-      'Announce upcoming events. With the events module (later) they can be filled automatically.', 'Kommende Termine ankündigen. Mit dem Modul „Veranstaltungen“ (später) lassen sie sich automatisch füllen.',
+      'Announce upcoming events. In complete pages created with the events module switched on, the automatic list of dates is used instead.', 'Kommende Termine ankündigen. In ganzen Seiten, die bei eingeschaltetem Modul „Veranstaltungen“ entstehen, steht stattdessen die automatische Terminliste.',
       section('Event boxes', 'Veranstaltungsboxen', 'Upcoming events', 'Nächste Termine', '', '',
               grid([card([p(t(d, dd), 'wm-box__date', 'large'), h(t(ti, tid)), p(t(pl, pld), 'wm-box__meta', 'small'), LINK('Details', 'Details')], 'karte-rahmen')
                     for d, dd, ti, tid, pl, pld in [('12 June', '12. Juni', 'Garden day', 'Gartentag', '10 am · Community garden', '10 Uhr · Gemeinschaftsgarten'),
@@ -99,7 +99,7 @@ write('veranstaltung', 'Event boxes', 'Veranstaltungsboxen', 'Three event boxes 
 # 11 Personenbox
 write('person', 'Person boxes', 'Personenboxen', 'Three person boxes with photo, name, role and contact.', 'Drei Personenboxen mit Foto, Name, Aufgabe und Kontakt.',
       ['team', 'board', 'contact person', 'boxes'], ['Team', 'Vorstand', 'Ansprechperson', 'Boxen'],
-      'Introduce contact persons or the board. With the team module (later) they can be filled automatically.', 'Ansprechpersonen oder den Vorstand vorstellen. Mit dem Modul „Team“ (später) lassen sie sich automatisch füllen.',
+      'Introduce contact persons or the board. In complete pages created with the team module switched on, the automatic contact cards are used instead.', 'Ansprechpersonen oder den Vorstand vorstellen. In ganzen Seiten, die bei eingeschaltetem Modul „Team“ entstehen, stehen stattdessen die automatischen Kontaktkarten.',
       section('Person boxes', 'Personenboxen', 'Your contact persons', 'Deine Ansprechpersonen', '', '',
               grid([card([img('hochformat.jpg', '1'), h(t(n, nd)), p(t(r, rd), 'wm-box__meta'), LINK('Write an e-mail', 'E-Mail schreiben')], 'karte', ['wm-box--avatar'])
                     for n, nd, r, rd in [('Name Surname', 'Vorname Nachname', 'Chair', 'Vorsitz'),
@@ -153,7 +153,7 @@ write('statistik', 'Statistics boxes', 'Statistikboxen', 'Four boxes with a larg
 # 17 Partnerbox
 write('partner', 'Partner boxes', 'Partnerboxen', 'Three partner boxes with logo, name, short text and link.', 'Drei Partnerboxen mit Logo, Name, kurzem Text und Link.',
       ['partners', 'sponsors', 'logos', 'supporters'], ['Partner', 'Sponsoren', 'Logos', 'Förderer'],
-      'Thank partners and sponsors. With the partners module (later) they can be filled automatically.', 'Partnern und Sponsoren danken. Mit dem Modul „Partner“ (später) lassen sie sich automatisch füllen.',
+      'Thank partners and sponsors. In complete pages created with the partners module switched on, the automatic logo grid is used instead.', 'Partnern und Sponsoren danken. In ganzen Seiten, die bei eingeschaltetem Modul „Partner“ entstehen, steht stattdessen das automatische Logoraster.',
       section('Partner boxes', 'Partnerboxen', 'Our partners', 'Unsere Partner', '', '',
               grid([card([logo(i), h(t(n, nd)), p(t(x, xd)), LINK('Visit website', 'Zur Website')], 'karte-rahmen', ['wm-box--square'])
                     for i, n, nd, x, xd in [(1, 'Partner organisation', 'Partnerorganisation', 'Supports our youth work since 2019.', 'Unterstützt unsere Jugendarbeit seit 2019.'),

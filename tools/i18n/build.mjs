@@ -44,7 +44,11 @@ const PACKAGES = [
 		domain: 'wir-mittendrin-core',
 		po: 'languages/wir-mittendrin-core-de_DE.po',
 		// Je Block ein Editor-Skript (ADR-031): src-js/blocks/<name>/ → build/blocks/<name>/index.js.
-		entries: blockEntries( 'plugins/wir-mittendrin-core' ),
+		entries: {
+			...blockEntries( 'plugins/wir-mittendrin-core' ),
+			// Seitenleisten-Panels der Inhaltsmodule (Phase 6a).
+			'src-js/modules/': 'build/modules/index.js',
+		},
 	},
 ];
 
