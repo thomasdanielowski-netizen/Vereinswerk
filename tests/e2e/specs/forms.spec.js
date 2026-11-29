@@ -438,6 +438,16 @@ test.describe( 'Formulare (Teilphase 6b)', () => {
 		);
 		try {
 			await admin.editPost( form.id );
+			await page.waitForFunction(
+				() =>
+					window.wp.data.select( 'core/block-editor' ).getBlocks()
+						.length > 0
+			);
+			const before = await page.evaluate( () =>
+				window.wp.data
+					.select( 'core/block-editor' )
+					.getClientIdsWithDescendants()
+			);
 			// Feld über die Blockauswahl einfügen (Variante „Phone number“).
 			await page
 				.getByRole( 'button', { name: /Block Inserter|Add block/ } )
@@ -450,6 +460,24 @@ test.describe( 'Formulare (Teilphase 6b)', () => {
 				.getByRole( 'option', { name: 'Phone number' } )
 				.first()
 				.click();
+			// Den neuen Block ausdrücklich auswählen: In Firefox war er nach dem Einfügen
+			// gelegentlich noch nicht ausgewählt, dann fehlte das Feld „Label“ (CI-Lauf 46289355775).
+			// Das Kontaktformular hat schon Felder; gewählt wird der Block, der vorher nicht da war.
+			await page.waitForFunction(
+				( known ) =>
+					window.wp.data
+						.select( 'core/block-editor' )
+						.getClientIdsWithDescendants()
+						.some( ( id ) => ! known.includes( id ) ),
+				before
+			);
+			await page.evaluate( ( known ) => {
+				const { select, dispatch } = window.wp.data;
+				const id = select( 'core/block-editor' )
+					.getClientIdsWithDescendants()
+					.find( ( clientId ) => ! known.includes( clientId ) );
+				dispatch( 'core/block-editor' ).selectBlock( id );
+			}, before );
 			await editor.openDocumentSettingsSidebar();
 			await page
 				.getByRole( 'region', { name: 'Editor settings' } )
