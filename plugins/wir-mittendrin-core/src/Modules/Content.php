@@ -215,6 +215,48 @@ final class Content {
 	}
 
 	/**
+	 * URL-Teil in der Sprache der **Webseite** (nicht der Sprache der angemeldeten Person):
+	 * Permalinks müssen für alle gleich sein, sonst führen Links aus der Verwaltung ins Leere.
+	 *
+	 * @param string $text    Englischer URL-Teil.
+	 * @param string $context Übersetzungskontext.
+	 */
+	public static function slug( string $text, string $context ): string {
+		static $mo = array();
+		$locale = get_locale();
+		if ( determine_locale() === $locale ) {
+			return _x( $text, $context, 'wir-mittendrin-core' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralContext -- feste URL-Teile, für make-pot in translatable_slugs() aufgeführt.
+		}
+		if ( ! isset( $mo[ $locale ] ) ) {
+			$mo[ $locale ] = new \MO();
+			$file          = dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . $locale . '.mo';
+			if ( is_readable( $file ) ) {
+				$mo[ $locale ]->import_from_file( $file );
+			}
+		}
+		return (string) $mo[ $locale ]->translate( $text, $context );
+	}
+
+	/**
+	 * Alle URL-Teile als übersetzbare Texte (damit make-pot sie erfasst; Content::slug()
+	 * übersetzt sie zur Laufzeit in der Sprache der Webseite).
+	 *
+	 * @return list<string>
+	 */
+	public static function translatable_slugs(): array {
+		return array(
+			_x( 'projects', 'URL slug of the project archive', 'wir-mittendrin-core' ),
+			_x( 'events', 'URL slug of the event archive', 'wir-mittendrin-core' ),
+			_x( 'partners', 'URL slug of the partner overview', 'wir-mittendrin-core' ),
+			_x( 'person', 'URL slug', 'wir-mittendrin-core' ),
+			_x( 'project-category', 'URL slug', 'wir-mittendrin-core' ),
+			_x( 'project-status', 'URL slug', 'wir-mittendrin-core' ),
+			_x( 'event-category', 'URL slug', 'wir-mittendrin-core' ),
+			_x( 'partner-category', 'URL slug', 'wir-mittendrin-core' ),
+		);
+	}
+
+	/**
 	 * Teaser auf Wortgrenze kürzen (Plan §12: nie Titel oder Pflichtangaben).
 	 *
 	 * @param string $text  Text.

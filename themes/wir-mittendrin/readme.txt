@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.6.0
+Stable tag: 0.7.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -21,6 +21,9 @@ Wir-mittendrin, (C) 2026 Wir-mittendrin-Projekt.
 Wir-mittendrin is distributed under the terms of the GNU GPL v2 or later.
 
 == Changelog ==
+
+= 0.7.0 =
+* Content modules: page templates for board, team, projects, event calendar and partners, sections for projects, dates, people and partners, detail pages and overviews; project and event cards in the overview; quick start for the first project, event and board member.
 
 = 0.6.0 =
 * Whole pages: 17 page templates and eight home page layouts in the template library, preview images for all 113 templates, post overview as cards, list or magazine, new templates (page without title, wide, narrow, archives), mobile navigation, footer elements.

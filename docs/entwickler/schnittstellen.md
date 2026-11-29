@@ -222,3 +222,68 @@ Box-Varianten (A13.20–33) sind Klassen: `wm-box--round`, `wm-box--square`, `wm
 - Vererbungsanzeige im Editor (`src/editor/inheritance.js`): zusätzlich `buttonStyle` (Pfad `className~is-style-`, nur `core/button`) und `slider` (Attribute des Sliders, nur `wir-mittendrin/slider`); blockbezogene Eigenschaften in `OVERRIDE_BLOCKS`.
 - `edit_css` gilt nur im Expertenmodus (`map_meta_cap`, `EditorAssets::expert_css_only()`); der Bereich „Erweitert“ ist im Einsteigermodus ausgeblendet.
 - Editor-Konfiguration `window.wirMittendrinEditor.canUnlock`: Layoutschutz im Einsteigermodus nur mit `edit_theme_options` abschaltbar.
+
+## Inhaltsmodule (Phase 6a, ADR-034, ADR-007)
+
+### Inhaltstypen und Taxonomien
+
+| Typ | Archiv (URL-Teil in der Sprache der Webseite) | Taxonomien | Rechte (`capability_type`) |
+|---|---|---|---|
+| `vw_project` | `projects` → `projekte` | `vw_project_category`, `vw_project_status` (fest: `geplant`, `in-vorbereitung`, `laufend`, `abgeschlossen`; ein Status je Projekt) | `vw_project` / `vw_projects` |
+| `vw_event` | `events` → `veranstaltungen` | `vw_event_category` | `vw_event` / `vw_events` |
+| `vw_person` | – (Einzelseite nur mit `wm_detail_page`) | `vw_person_group` (fest: `vorstand`, `team`, `ehrenamtliche`, `ansprechpartner`; weitere frei; nicht öffentlich) | `vw_person` / `vw_people` |
+| `vw_partner` | `partners` → `partner` (Einzelseiten leiten zur Übersicht) | `vw_partner_category` | `vw_partner` / `vw_partners` |
+
+Alle Typen: `show_in_rest`, Revisionen, Auszug, Beitragsbild, `menu_order`. Rechte wie bei Beiträgen (Administrator und Redakteur alles, Autor eigene inkl. Veröffentlichen, Mitarbeiter eigene Entwürfe); verteilt bei Aktivierung (Option `wir_mittendrin_core_caps`).
+
+### Metadaten (REST `meta`, schreibbar nur mit `edit_post`)
+
+- **Projekt:** `wm_gallery` (int[]), `wm_start_date`, `wm_end_date` (Y-m-d), `wm_funding_goal`, `wm_funding_raised` (Cent), `wm_currency` (`EUR`|`CHF`), `wm_partners` (int[]), `wm_contact_person` (int), `wm_links` ([{label,url}], max. 20), `wm_donation_url`, `wm_featured`.
+- **Veranstaltung:** `wm_start`, `wm_end` (`Y-m-d` oder `Y-m-dTH:i`, lokale Zeit), `wm_all_day`, `wm_timezone` (IANA, leer = Webseite), `wm_venue_name`, `wm_venue_address`, `wm_organizer`, `wm_contact_person`, `wm_cost`, `wm_registration_info`, `wm_registration_url`, `wm_capacity_info`, `wm_status` (`scheduled`|`cancelled`|`postponed`|`soldout`), `wm_featured`, `wm_recurrence` ({`freq`: none|daily|weekly|monthly|yearly, `interval` 1–99, `byday` [MO…SU], `monthly`: day|weekday|last, `end`: never|until|count, `until`, `count` ≤ 500, `exdates` [Y-m-d]}), `wm_series`, `wm_series_date` (abgelöster Termin).
+- **Person:** `wm_role_title`, `wm_email`, `wm_phone`, `wm_publish_email`, `wm_publish_phone` (Standard aus), `wm_detail_page`. Öffentliche REST-Antworten enthalten E-Mail/Telefon nur, wenn freigegeben.
+- **Partner:** `wm_url`, `wm_link_enabled` (Standard an), `wm_featured`.
+
+### Termin-Tabelle `{prefix}vw_event_occurrences`
+
+`id`, `event_id`, `start_utc`, `end_utc`, `local_date`, `is_exception` (abgelöster Termin). Neu berechnet nach jedem Speichern (`wp_after_insert_post`), beim Papierkorb/Löschen entfernt; wiederholte Veranstaltungen 24 Monate zurück und voraus, Cron `wir_mittendrin_extend_occurrences` täglich. Lesen: `Occurrences::event_ids( 'upcoming'|'past' )`, `next()`, `on()`, `between()`.
+
+### REST
+
+| Route | Methode | Recht | Zweck |
+|---|---|---|---|
+| `/events/{id}/occurrences` | GET | `edit_post` | kommende Termine mit Klartext, Ausnahmen, abgelöste Termine |
+| `/events/{id}/skip` | POST `{date}` | `edit_post` | Termin ausfallen lassen (Ausnahmedatum) |
+| `/events/{id}/detach` | POST `{date}` | `edit_post` + `edit_vw_events` | Termin als eigene Veranstaltung (Entwurf) |
+| `/samples` | GET/POST/DELETE | `manage_options` | Beispielinhalte: Stand, anlegen, unveränderte entfernen |
+
+Kalenderdatei: `<Permalink der Veranstaltung>?wm-ics=<Y-m-d>` (bzw. `=1` für den nächsten Termin), `text/calendar` mit `VTIMEZONE`.
+
+### Abfrage-Loop (Attribut `query` von `core/query`)
+
+| Schlüssel | Wirkung |
+|---|---|
+| `wmScope`: `upcoming`\|`past` | Veranstaltungen nach nächstem bzw. letztem Termin (aus der Termin-Tabelle) |
+| `wmFeatured`: `true` | nur hervorgehobene Einträge |
+| `wmStatus`: [Slugs] | Projektstatus |
+| `wmGroup`: Slug | Personengruppe |
+| `wmRelated`: `true` | auf Detailseiten: ohne den aktuellen Eintrag, bei Projekten gleiche Kategorie |
+
+Filter-Parameter (Block „Filter“): `wm-q{queryId}-{taxonomie}` im Abfrage-Loop, `wm-{taxonomie}` in Archiven (Unterstriche als Bindestriche). Kalendermonat: `wm-month=JJJJ-MM`; vergangene Veranstaltungen im Archiv: `wm-past=1`.
+
+### Blöcke (dynamisch)
+
+| Block | Attribute | Hinweis |
+|---|---|---|
+| `wir-mittendrin/details` | `fields` (siehe `Details::fields()`), `layout` (`list`\|`inline`) | Kontext `postId`/`postType`; `gallery` nur, wenn gewählt |
+| `wir-mittendrin/progress` | `projectId`, `label` | ohne Ziel keine Ausgabe |
+| `wir-mittendrin/event-calendar` | `category`, `headingLevel` | ohne JavaScript; einmal je Seite |
+| `wir-mittendrin/query-filter` | `taxonomies`, `label` | nur innerhalb `core/query` |
+
+Ausgeschaltete Module: Blöcke nicht registriert (`ModuleRegistry::disabled_blocks()`), gespeicherte dynamische Blöcke geben nichts aus; Downloads bleiben als Linkliste.
+
+### Erweiterungspunkte
+
+- Filter `wir_mittendrin_event_registration_providers` (`$providers`, `$post_id`): Einträge `[ 'id', 'label', 'render' => callable( int $post_id ): string ]` erscheinen unter „Anmeldung“ (A20.30; kein eigenes Ticketsystem).
+- Filter `wir_mittendrin_cockpit_data` (Theme): Daten der Übersicht ergänzen.
+- `PatternLibrary::module_variants()`: statische Boxen → modulgebundene Abschnitte in ganzen Seiten.
+- Beispieldaten: Meta `_wir_mittendrin_demo = modules-v1`, Fingerabdruck `_wir_mittendrin_demo_hash` (Beiträge, Begriffe, Medien).

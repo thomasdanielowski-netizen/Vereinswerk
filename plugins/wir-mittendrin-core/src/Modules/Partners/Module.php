@@ -64,10 +64,10 @@ final class Module implements ModuleInterface {
 					'set_featured_image' => __( 'Set logo', 'wir-mittendrin-core' ),
 				),
 				'menu_icon'           => 'dashicons-awards',
-				'has_archive'         => _x( 'partners', 'URL slug of the partner overview', 'wir-mittendrin-core' ),
+				'has_archive'         => Content::slug( 'partners', 'URL slug of the partner overview' ),
 				'exclude_from_search' => true,
 				'rewrite'             => array(
-					'slug'       => _x( 'partners', 'URL slug of the partner overview', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'partners', 'URL slug of the partner overview' ),
 					'with_front' => false,
 				),
 				'template'            => array(
@@ -86,7 +86,7 @@ final class Module implements ModuleInterface {
 					'menu_name'     => __( 'Categories', 'wir-mittendrin-core' ),
 				),
 				'rewrite' => array(
-					'slug'       => _x( 'partner-category', 'URL slug', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'partner-category', 'URL slug' ),
 					'with_front' => false,
 				),
 			)

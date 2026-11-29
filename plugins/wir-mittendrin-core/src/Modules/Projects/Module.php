@@ -78,9 +78,9 @@ final class Module implements ModuleInterface {
 					'menu_name'          => __( 'Projects', 'wir-mittendrin-core' ),
 				),
 				'menu_icon'     => 'dashicons-heart',
-				'has_archive'   => _x( 'projects', 'URL slug of the project archive', 'wir-mittendrin-core' ),
+				'has_archive'   => Content::slug( 'projects', 'URL slug of the project archive' ),
 				'rewrite'       => array(
-					'slug'       => _x( 'projects', 'URL slug of the project archive', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'projects', 'URL slug of the project archive' ),
 					'with_front' => false,
 				),
 				'template'      => self::template(),
@@ -97,7 +97,7 @@ final class Module implements ModuleInterface {
 					'menu_name'     => __( 'Categories', 'wir-mittendrin-core' ),
 				),
 				'rewrite' => array(
-					'slug'       => _x( 'project-category', 'URL slug', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'project-category', 'URL slug' ),
 					'with_front' => false,
 				),
 			)
@@ -114,7 +114,7 @@ final class Module implements ModuleInterface {
 				'hierarchical' => true,
 				'show_ui'      => false,
 				'rewrite'      => array(
-					'slug'       => _x( 'project-status', 'URL slug', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'project-status', 'URL slug' ),
 					'with_front' => false,
 				),
 			)

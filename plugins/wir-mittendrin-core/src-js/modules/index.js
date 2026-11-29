@@ -4,16 +4,46 @@
  */
 import { __ } from '@wordpress/i18n';
 import { registerPlugin } from '@wordpress/plugins';
-import { PluginDocumentSettingPanel } from '@wordpress/editor';
+import {
+	PluginDocumentSettingPanel,
+	store as editorStore,
+} from '@wordpress/editor';
+import { useDispatch, useSelect } from '@wordpress/data';
+import { useEffect } from '@wordpress/element';
 import { useMeta } from './controls';
 import { ProjectPanel } from './projects';
 import { EventPanel, RecurrencePanel } from './events';
 import { PartnerPanel, PersonPanel } from './people';
 import './editor.scss';
 
+const MAIN = {
+	vw_project: 'wm-project',
+	vw_event: 'wm-event',
+	vw_person: 'wm-person',
+	vw_partner: 'wm-partner',
+};
+
 function ModulePanels() {
 	const [ meta, set, postType ] = useMeta();
 	const props = { meta, set };
+	// Das wichtigste Panel ist beim Öffnen des Editors aufgeklappt (die Angaben sollen nicht
+	// übersehen werden); danach gilt, was die Person auf- oder zuklappt.
+	const panel = MAIN[ postType ]
+		? `wir-mittendrin-modules/${ MAIN[ postType ] }`
+		: '';
+	const opened = useSelect(
+		( select ) =>
+			panel ? select( editorStore ).isEditorPanelOpened( panel ) : true,
+		[ panel ]
+	);
+	const { toggleEditorPanelOpened } = useDispatch( editorStore );
+	useEffect( () => {
+		if ( panel && ! opened ) {
+			toggleEditorPanelOpened( panel );
+		}
+		// Nur beim ersten Anzeigen.
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [ panel ] );
 	switch ( postType ) {
 		case 'vw_project':
 			return (

@@ -79,9 +79,9 @@ final class Module implements ModuleInterface {
 					'menu_name'          => __( 'Events', 'wir-mittendrin-core' ),
 				),
 				'menu_icon'     => 'dashicons-calendar-alt',
-				'has_archive'   => _x( 'events', 'URL slug of the event archive', 'wir-mittendrin-core' ),
+				'has_archive'   => Content::slug( 'events', 'URL slug of the event archive' ),
 				'rewrite'       => array(
-					'slug'       => _x( 'events', 'URL slug of the event archive', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'events', 'URL slug of the event archive' ),
 					'with_front' => false,
 				),
 				'template'      => array(
@@ -100,7 +100,7 @@ final class Module implements ModuleInterface {
 					'menu_name'     => __( 'Categories', 'wir-mittendrin-core' ),
 				),
 				'rewrite' => array(
-					'slug'       => _x( 'event-category', 'URL slug', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'event-category', 'URL slug' ),
 					'with_front' => false,
 				),
 			)

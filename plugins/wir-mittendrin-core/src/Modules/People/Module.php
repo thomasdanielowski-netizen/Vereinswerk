@@ -81,7 +81,7 @@ final class Module implements ModuleInterface {
 				'has_archive'         => false,
 				'exclude_from_search' => true,
 				'rewrite'             => array(
-					'slug'       => _x( 'person', 'URL slug', 'wir-mittendrin-core' ),
+					'slug'       => Content::slug( 'person', 'URL slug' ),
 					'with_front' => false,
 				),
 				'template'            => array(

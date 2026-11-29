@@ -1,6 +1,6 @@
 {
 	"name": "wir-mittendrin-monorepo",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"private": true,
 	"description": "Wir-mittendrin – Block-Theme und Begleitplugin für Vereine (Monorepo)",
 	"license": "GPL-2.0-or-later",

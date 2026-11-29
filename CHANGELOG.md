@@ -6,7 +6,26 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
-## [0.6.0] – 28.11.2026 (Entwicklungsstand Phase 5b „Ganze Seiten“, Abschluss Phase 5, Freigabe ausstehend; nicht für den Produktivbetrieb)
+## [0.7.0] – 29.11.2026 (Entwicklungsstand Teilphase 6a „Inhaltsmodule“, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Added
+- Begleitplugin: Module Förderprojekte, Veranstaltungen, Team und Vorstand, Partner und Sponsoren als eigene Inhaltstypen mit Kategorien, festen Projektstatus und Personengruppen, eigenen Rechten (wie bei Beiträgen) und Angaben in der Seitenleiste des Editors (ADR-034)
+- Veranstaltungen: Beginn und Ende in lokaler Zeit mit Zeitzone, ganztägig, Wiederholung (täglich, wöchentlich an Wochentagen, monatlich am Tag oder n-ten/letzten Wochentag, jährlich; Ende nach Datum oder Anzahl) mit Klartext, Termine ausfallen lassen oder einzeln bearbeiten, Status abgesagt/verschoben/ausgebucht, Termin-Tabelle mit täglicher Verlängerung (ADR-007), Kalenderdatei (ICS) je Termin, Angaben für Suchmaschinen ohne SEO-Plugin
+- Blöcke „Angaben“ (Steckbrief eines Eintrags), „Finanzierungsstand“ (nur mit echtem Ziel), „Veranstaltungskalender“ (Monatsansicht ohne JavaScript, auf dem Smartphone als Liste) und „Filter“ (nach Kategorie, Status oder Gruppe, ohne JavaScript)
+- Kontaktdaten von Personen erscheinen nur nach Freigabe – auf der Webseite, in der öffentlichen REST-API und im Feed; E-Mail-Adressen verschleiert; eigene Personenseite nur auf Wunsch
+- Partnerlogos verlinken auf die Webseite des Partners und erscheinen gleichmäßig groß; Reihenfolge von Personen und Partnern per „Nach oben/Nach unten“ in der Liste
+- Theme: Kategorie „Projekte, Termine und Team“ mit 19 Abschnitten (Projekte als Karten, Liste, Karussell, hervorgehoben, Übersicht mit Filter; Termine als Liste, Karten, Karussell, hervorgehoben, vergangen, Kalender; Team als Raster, Liste, Karussell, Vorstand, Ansprechpersonen; Partnerlogos, Logo-Karussell, Partnerkarten), fünf Seitenvorlagen (Vorstand, Team, Förderprojekte, Veranstaltungskalender, Partner und Sponsoren) und Inhaltsvorlagen für Projekt- und Veranstaltungsseiten
+- Templates für Detailseiten und Übersichten der Module; schlichte Fallback-Templates des Plugins für andere Block-Themes
+- Übersicht: aktuelle Förderprojekte und kommende Veranstaltungen mit „Projekt hinzufügen“ und „Veranstaltung anlegen“
+- Schnellstart: „Mein erstes Förderprojekt“, „Meine erste Veranstaltung“, „Mein erstes Vorstandsmitglied“
+- Beispielinhalte unter „Webseite verwalten › Module“: 3 Projekte, 4 Veranstaltungen, 6 Personen, 6 Partner mit neutralen Bildern; unveränderte Einträge lassen sich wieder entfernen (ADR-021)
+
+### Changed
+- Projekt-, Veranstaltungs-, Personen- und Partnerbox werden in ganzen Seiten bei eingeschaltetem Modul durch die automatisch gefüllten Abschnitte ersetzt
+- Der Downloads-Block hängt am Modulschalter „Downloads“
+- Deinstallation mit ausdrücklich gewählter Datenlöschung entfernt auch Moduldaten, Termin-Tabelle und Rechte
+
+## [0.6.0] – 28.11.2026 (Entwicklungsstand Phase 5b „Ganze Seiten“, Abschluss Phase 5, abgenommen mit Freigabe 12; nicht für den Produktivbetrieb)
 
 ### Added
 - Neue Kategorie „Seiten“ in der Vorlagenbibliothek: 17 ganze Seiten (Über uns, Vereinsgeschichte, Unsere Ziele, Aktuelles, Blog, Mitglied werden, Spenden, Freunde und Förderer, Kontakt, Bildergalerie, Fragen und Antworten, Downloads, Tätigkeitsberichte, Impressum, Datenschutz, Leichte Sprache, Landingpage), zusammengesetzt aus Abschnitten (ADR-033)
