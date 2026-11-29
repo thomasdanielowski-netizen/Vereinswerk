@@ -182,7 +182,9 @@ async function importSet( utils, set ) {
 		expect( url, `Einzelseite ${ key }` ).not.toBeNull();
 		targets.push( { key, url } );
 	}
-	targets.push( { key: 'suche', url: '/?s=Fest' } );
+	// Nach Titel sortiert: Die Demo-Seiten entstehen in derselben Sekunde, bei gleicher Relevanz
+	// wäre die Reihenfolge der Treffer sonst zufällig (CI-Lauf 46283186510).
+	targets.push( { key: 'suche', url: '/?s=Fest&orderby=title&order=ASC' } );
 	targets.push( { key: '404', url: '/gibt-es-nicht-wm-404/' } );
 	return targets;
 }
