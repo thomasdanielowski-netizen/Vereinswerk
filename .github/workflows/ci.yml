@@ -207,10 +207,10 @@ jobs:
       - run: node tools/local-env/local-env.mjs setup
       - run: tools/local-env/check-packages.sh
 
+  # Seit Teilphase 6b blockierend (ADR-024): Aktivierung und Formularmodul auf MariaDB.
   wp-env-mariadb:
-    name: wp-env mit MariaDB (Vorschau, nicht blockierend)
+    name: wp-env mit MariaDB (Aktivierung, Formularmodul)
     runs-on: ubuntu-latest
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -222,3 +222,36 @@ jobs:
       - run: npx wp-env run tests-cli wp plugin activate wir-mittendrin-core
       - run: npx wp-env run tests-cli wp eval 'echo \WirMittendrin\Kernel\V1\Kernel::instance()->version;'
       - run: npx wp-env run tests-cli wp db query 'SELECT VERSION();'
+      - name: Termin-Tabelle auf MariaDB (Wiederholung über die Zeitumstellung, ADR-007)
+        env:
+          EVENTS: >-
+            $e = wp_insert_post( array( "post_type" => "vw_event", "post_status" => "publish", "post_title" => "CI Stammtisch" ) );
+            update_post_meta( $e, "wm_timezone", "Europe/Berlin" ); update_post_meta( $e, "wm_start", "2030-03-21T19:00" );
+            update_post_meta( $e, "wm_end", "2030-03-21T21:00" );
+            update_post_meta( $e, "wm_recurrence", array( "freq" => "weekly", "end" => "count", "count" => 4 ) );
+            \WirMittendrin\Core\Modules\Events\Occurrences::sync( $e, new DateTimeImmutable( "2030-03-01", new DateTimeZone( "UTC" ) ) );
+            global $wpdb; $rows = $wpdb->get_col( $wpdb->prepare( "SELECT start_utc FROM %i WHERE event_id = %d ORDER BY start_utc", \WirMittendrin\Core\Modules\Events\Occurrences::table(), $e ) );
+            wp_delete_post( $e, true );
+            if ( 4 !== count( $rows ) || "2030-03-28 18:00:00" !== $rows[1] || "2030-04-04 17:00:00" !== $rows[2] ) { WP_CLI::error( "Termine falsch: " . wp_json_encode( $rows ) ); }
+            WP_CLI::success( "Termin-Tabelle: " . implode( ", ", $rows ) );
+        run: npx wp-env run tests-cli wp eval "$EVENTS"
+      - name: Formularmodul auf MariaDB (verschlüsselt speichern, Schlüssel wechseln, deaktivieren)
+        env:
+          STORE: >-
+            $f = \WirMittendrin\Core\Modules\Forms\Kinds::create( "contact" ); update_post_meta( $f, "wm_store", true ); add_filter( "pre_wp_mail", "__return_true" ); $r = \WirMittendrin\Core\Modules\Forms\Handler::process( $f, array( "wm_form" => (string) $f, "wm_token" => \WirMittendrin\Core\Modules\Forms\Token::issue( $f ), "wm" => array( "name" => "Anna", "email" => "anna@example.org", "message" => "Geheimtext 4711", "privacy" => "1" ) ), array( "REMOTE_ADDR" => "203.0.113.9", "HTTP_ORIGIN" => home_url() ) ); if ( "sent" !== $r["status"] ) { WP_CLI::error( wp_json_encode( $r ) ); } global $wpdb; if ( (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_value LIKE \"%Geheimtext%\"" ) > 0 ) { WP_CLI::error( "Klartext in der Datenbank" ); } $l = \WirMittendrin\Core\Modules\Forms\Submissions::list( $f ); update_option( "ci_submission", $l["items"][0]["id"] ); update_option( "ci_form", $f ); WP_CLI::success( "verschlüsselt gespeichert" );
+          READ: >-
+            $r = \WirMittendrin\Core\Modules\Forms\Submissions::read( (int) get_option( "ci_submission" ) );
+            if ( ! $r || ! in_array( "Geheimtext 4711", array_column( $r, "value" ), true ) ) { WP_CLI::error( "Nachricht nicht lesbar" ); }
+            WP_CLI::success( "lesbar mit Datenschlüssel " . \WirMittendrin\Core\Modules\Forms\Crypto\Keyring::active() );
+          KEEP: >-
+            global $wpdb; $n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = \"vw_submission\"" );
+            if ( $n < 1 || ! get_option( "wir_mittendrin_keyring" ) ) { WP_CLI::error( "Daten nach dem Deaktivieren weg" ); }
+            WP_CLI::success( "$n Nachricht(en) und Schlüsselbund bleiben" );
+        run: |
+          npx wp-env run tests-cli wp eval "$STORE"
+          npx wp-env run tests-cli wp wir-mittendrin keys rotate-dek
+          npx wp-env run tests-cli wp eval "$READ"
+          npx wp-env run tests-cli wp plugin deactivate wir-mittendrin-core
+          npx wp-env run tests-cli wp eval "$KEEP"
+          npx wp-env run tests-cli wp plugin activate wir-mittendrin-core
+          npx wp-env run tests-cli wp eval "$READ"
