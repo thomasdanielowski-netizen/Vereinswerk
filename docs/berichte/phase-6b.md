@@ -233,5 +233,26 @@ Beim Importpaket „Wir mittendrin“ fiel auf, dass kein Fußbereich das Impres
 - Erkannt wird automatisch die Seite /impressum/; unter Webseite verwalten › Vereinsdaten › Rechtliches lässt sich eine andere Seite wählen.
 - Der Schalter „Rechtliche Links“ gilt für beide Links. Der Cockpit-Hinweis „Impressum“ nutzt dieselbe Erkennung.
 - Grenze: Ein im Site Editor selbst gespeicherter Fußbereich bleibt unverändert; dort den Absatz mit der Bindung `imprint_link` einfügen oder den Fußbereich unter Webseite gestalten › Fußbereich neu wählen.
-- Tests: PHPUnit `ImprintLinkTest` (7), E2E „Impressum-Link automatisch und gewählt“; CI-Ergebnis im Abschnitt unten.
+- Tests: PHPUnit `ImprintLinkTest` (7), E2E „Impressum-Link automatisch und gewählt“.
+- Ebenfalls in 0.8.1 (Rückmeldungen aus der Testinstallation):
+  - Das Logo für dunkle Flächen und das kompakte Logo tragen jetzt den Namen des Logo-Links. Vorher hatte der Link im Fußbereich keinen zugänglichen Namen (axe „link-name“).
+  - Das Vorschaubild unter Design › Themes zeigte noch „Vereinswerk“. Es wird jetzt mit `npm run screenshot` aus dem Theme-Namen erzeugt (`ThemeScreenshotTest`).
+- Importpaket (Branch `claude/migration-wir-mittendrin`, kein Produktcode):
+  - Interne Links folgen der Permalink-Struktur der Installation (auch `/index.php/…`).
+  - Banner- und Download-Blöcke melden im Editor keinen ungültigen Inhalt mehr.
+  - `check.mjs` öffnet jetzt jeden importierten Inhalt im Editor.
+
+### Prüfergebnis 0.8.1 (emuliert, keine echten Nutzer, Screenreader oder Geräte)
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit lokal | 271 Tests ohne Fehler (269 + 2 `ThemeScreenshotTest`) |
+| E2E lokal (Chromium) | 103/103 vor der Logo-Korrektur; danach Seiten, Barrierefreiheit, Verwaltung 18/18 |
+| CI-Lauf 46252125078 (Commit c41195b, `[visual-baseline]`) | 16/16 Jobs grün: PHP 8.3–8.6, PHPUnit WP 7.1 mit PHP 8.3–8.5, JS/CSS, Paketprüfung, wp-env mit MariaDB, E2E Chromium, Firefox und WebKit, visuelle Prüfung |
+| Visuelle Baseline | 928 Bilder, 11 mit Abweichungen innerhalb der Toleranz (Kantenglättung bei Platzhalterbildern, Logo-Kante, 1 px am Schieberegler). Durchgesehen; Referenzbilder bleiben unverändert |
+| Paketprüfung (`check-packages.sh`) | Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (außer der zugelassenen Meldung zu „Update URI“) |
+| Theme-Muster im Editor (177) | alle gültig |
+| Importpaket (`check.mjs`) | keine Befunde; 16 Inhalte im Editor gültig; interne Links mit `/%postname%/` und `/index.php/%postname%/` |
+
+Der Commit mit dem neuen Vorschaubild (c4690e9) lief nicht durch die CI (`[skip ci]`). Er ändert nur das Bild, den Generator und einen PHPUnit-Test; die Tests sind lokal gelaufen.
 
