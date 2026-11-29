@@ -44,11 +44,16 @@ test.describe( 'Import und Export', () => {
 			page.getByRole( 'heading', { name: 'Import and export', level: 1 } )
 		).toBeVisible();
 
-		// Nur Vereinsdaten exportieren.
+		// Nur Vereinsdaten exportieren. Erst zählen, wenn die Bereiche geladen sind: sonst
+		// sind es null Häkchen und alle Bereiche bleiben gewählt (WebKit, CI-Lauf 46296258043).
+		await expect(
+			page.getByRole( 'checkbox', { name: 'Organisation details' } )
+		).toBeVisible();
 		const boxes = page
 			.locator( '.vw-checkbox-grid' )
 			.getByRole( 'checkbox' );
 		const count = await boxes.count();
+		expect( count ).toBeGreaterThan( 1 );
 		for ( let i = 0; i < count; i++ ) {
 			await boxes.nth( i ).uncheck();
 		}
