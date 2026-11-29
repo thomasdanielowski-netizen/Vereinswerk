@@ -1,0 +1,17 @@
+{
+	"name": "wir-mittendrin/qr-vendor",
+	"require": { "bacon/bacon-qr-code": "3.0.1" },
+	"require-dev": { "brianhenryie/strauss": "0.22.4" },
+	"config": { "allow-plugins": false },
+	"extra": {
+		"strauss": {
+			"target_directory": "lib",
+			"namespace_prefix": "WirMittendrin\\Core\\Vendor\\",
+			"classmap_prefix": "WirMittendrin_Core_Vendor_",
+			"packages": [ "bacon/bacon-qr-code" ],
+			"delete_vendor_packages": false,
+			"include_root_autoload": false,
+			"exclude_from_copy": { "file_patterns": [ "/test/", "/tests/" ] }
+		}
+	}
+}

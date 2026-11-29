@@ -10,15 +10,18 @@ test.describe( 'Schnellstart', () => {
 		await requestUtils.deleteAllPosts();
 	} );
 
-	test( 'Auswahl zeigt acht Abläufe (fünf plus drei für die Inhaltsmodule)', async ( {
+	test( 'Auswahl zeigt zehn Abläufe (fünf, drei für die Inhaltsmodule, Kontakt- und Spendenseite)', async ( {
 		page,
 	} ) => {
 		await page.goto(
 			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart'
 		);
-		await expect( page.locator( '.vw-quickstart li' ) ).toHaveCount( 8 );
+		await expect( page.locator( '.vw-quickstart li' ) ).toHaveCount( 10 );
 		await expect(
 			page.getByRole( 'link', { name: /My first funded project/ } )
+		).toBeVisible();
+		await expect(
+			page.getByRole( 'link', { name: /My contact page/ } )
 		).toBeVisible();
 		await expect( page.locator( '.vw-layout' ) ).toHaveCount( 0 );
 	} );
@@ -39,7 +42,9 @@ test.describe( 'Schnellstart', () => {
 		await expect( page.getByText( 'Three cards with image' ) ).toHaveCount(
 			0
 		);
-		await page.getByText( 'Page: Become a member' ).click();
+		await page
+			.getByText( 'Page: Become a member', { exact: true } )
+			.click();
 		await page.getByRole( 'button', { name: 'Next' } ).click();
 		await page.getByLabel( 'Add the page to the menu' ).uncheck();
 		await page

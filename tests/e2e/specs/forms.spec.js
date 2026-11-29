@@ -5,7 +5,8 @@
  * (Fehlerübersicht, aria-invalid, Eingaben bleiben), T-E2E-FORM-CACHE (Seiten-Cache: kein Cache,
  * WP Super Cache, Header-Cache „emuliert“ × JavaScript an/aus × gültig, abgelaufen, Honeypot,
  * Rate Limit), T-SEC-FORMS (Token nur einmal), T-SEC-SUBMISSIONS-PRIVATE (Einsendungen nur für
- * die Verwaltung).
+ * die Verwaltung), T-E2E-FORM-BUILDER (Feld im Editor einfügen, beschriften, Pflicht, Reihenfolge,
+ * Testversand; Ergebnis auf der Seite).
  */
 const path = require( 'node:path' );
 const { execFileSync, spawn } = require( 'node:child_process' );
@@ -413,6 +414,127 @@ test.describe( 'Formulare (Teilphase 6b)', () => {
 			}
 		} finally {
 			wp( 'plugin', 'deactivate', 'wp-super-cache' );
+		}
+	} );
+
+	test( 'im Editor aufbauen, Testversand, auf der Seite prüfen (T-E2E-FORM-BUILDER)', async ( {
+		page,
+		admin,
+		editor,
+		requestUtils,
+		browser,
+	} ) => {
+		test.setTimeout( 120_000 );
+		const form = await requestUtils.rest( {
+			path: '/wir-mittendrin/v1/forms',
+			method: 'POST',
+			data: { kind: 'contact', title: 'E2E-Aufbau' },
+		} );
+		const built = await createPage(
+			requestUtils,
+			'E2E Aufbau',
+			`<!-- wp:wir-mittendrin/form {"formId":${ form.id }} /-->`,
+			'publish'
+		);
+		try {
+			await admin.editPost( form.id );
+			// Feld über die Blockauswahl einfügen (Variante „Phone number“).
+			await page
+				.getByRole( 'button', { name: /Block Inserter|Add block/ } )
+				.first()
+				.click();
+			await page
+				.getByRole( 'searchbox', { name: /Search/ } )
+				.fill( 'Phone number' );
+			await page
+				.getByRole( 'option', { name: 'Phone number' } )
+				.first()
+				.click();
+			await editor.openDocumentSettingsSidebar();
+			await page
+				.getByRole( 'region', { name: 'Editor settings' } )
+				.getByRole( 'tab', { name: 'Block' } )
+				.click();
+			await page.getByLabel( 'Label', { exact: true } ).fill( 'Telefon' );
+			await page.getByLabel( 'Help text' ).fill( 'Für Rückfragen' );
+			await page.getByLabel( 'Required field' ).check();
+			// Reihenfolge: das neue Feld nach oben schieben (Pfeile der Werkzeugleiste).
+			await editor.clickBlockToolbarButton( 'Move up' );
+			await page
+				.getByRole( 'region', { name: 'Editor settings' } )
+				.getByRole( 'tab', { name: /Form|Formular/ } )
+				.first()
+				.click();
+			const panel = page.getByRole( 'button', {
+				name: 'Sending and storing',
+			} );
+			if ( ( await panel.getAttribute( 'aria-expanded' ) ) !== 'true' ) {
+				await panel.click();
+			}
+			await page.getByLabel( 'Recipients' ).fill( 'aufbau@example.org' );
+			await page
+				.getByRole( 'region', { name: 'Editor top bar' } )
+				.getByRole( 'button', { name: 'Save', exact: true } )
+				.click();
+			await expect(
+				page.locator( '.components-snackbar' ).first()
+			).toContainText( 'Form updated.' );
+			clearMails();
+			await page
+				.getByRole( 'button', { name: 'Send test message' } )
+				.click();
+			await expect(
+				page.locator( '.wm-meta-test .components-notice' )
+			).toContainText( 'Test message sent to aufbau@example.org.' );
+			const mails = await waitForMails( () => true, 1 );
+			expect( mails[ 0 ].envelope.to ).toContain( 'aufbau@example.org' );
+
+			// Auf der Webseite: Feld mit Beschriftung, Hilfe und Pflicht – serverseitig geprüft.
+			const context = await browser.newContext( {
+				javaScriptEnabled: false,
+				storageState: LOGGED_OUT,
+			} );
+			const visitor = await context.newPage();
+			await visitor.goto( new URL( built.link ).pathname );
+			const phone = visitor.locator( '[name="wm[telefon]"]' );
+			await expect( phone ).toHaveAttribute( 'required', '' );
+			await expect( phone ).toHaveAttribute( 'type', 'tel' );
+			const order = await visitor.$$eval(
+				'.wm-form__form [name^="wm["]',
+				( els ) => els.map( ( e ) => e.name )
+			);
+			// Eingefügt am Ende (nach der Einwilligung), dann eins nach oben.
+			expect( order.slice( -2 ) ).toEqual( [
+				'wm[telefon]',
+				'wm[privacy]',
+			] );
+			await expect(
+				visitor.locator( '.wm-form' ).getByText( 'Für Rückfragen' )
+			).toBeVisible();
+			await visitor.$eval( '.wm-form__form', ( f ) => {
+				f.noValidate = true;
+			} );
+			await fill( visitor );
+			await visitor.click( '.wm-form__submit' );
+			await expect(
+				visitor.locator( '.wm-form__summary' )
+			).toBeVisible();
+			await expect( phone ).toHaveAttribute( 'aria-invalid', 'true' );
+			await expect(
+				visitor.locator( '[name="wm[message]"]' )
+			).toHaveValue( 'Hallo Verein' );
+			await context.close();
+		} finally {
+			await requestUtils.rest( {
+				path: `/wp/v2/pages/${ built.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+			await requestUtils.rest( {
+				path: `/wp/v2/vw_form/${ form.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
 		}
 	} );
 

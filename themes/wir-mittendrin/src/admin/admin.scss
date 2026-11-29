@@ -1594,6 +1594,14 @@
 	letter-spacing: -2px;
 }
 
+/* Schaltflächen nebeneinander (Schlüssel, gespeicherte Nachrichten). */
+.vw-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin-block: 12px;
+}
+
 /* Datenschutz-Checkliste und gespeicherte Nachrichten (Teilphase 6b). */
 .vw-checklist {
 	list-style: none;

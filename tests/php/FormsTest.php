@@ -644,6 +644,38 @@ class FormsTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'value="Anna &lt;b&gt;"', $html );
 		$this->assertMatchesRegularExpression( '/value="Events" checked/', $html );
 
+		// Fehlerübersicht: kurze Beschriftungen, bei der Einwilligung nur der Fehler.
+		$this->assertSame(
+			'Fehler',
+			Render::summary_text(
+				array(
+					'type'  => 'privacy',
+					'label' => 'Ich habe gelesen.',
+				),
+				'Fehler'
+			)
+		);
+		$this->assertSame(
+			'E-Mail: Fehler',
+			Render::summary_text(
+				array(
+					'type'  => 'email',
+					'label' => 'E-Mail:',
+				),
+				'Fehler'
+			)
+		);
+		$this->assertSame(
+			'eins zwei drei vier fünf sechs sieben acht …: Fehler',
+			Render::summary_text(
+				array(
+					'type'  => 'checkbox',
+					'label' => 'eins zwei drei vier fünf sechs sieben acht neun zehn.',
+				),
+				'Fehler'
+			)
+		);
+
 		Handler::set_result(
 			$form->ID,
 			array(

@@ -48,7 +48,9 @@ function Edit( { attributes, setAttributes } ) {
 	const current = attributes.formId
 		? data?.forms?.find( ( f ) => f.id === attributes.formId )
 		: ( data?.forms || [] )
-				.filter( ( f ) => !! attributes.kind && f.kind === attributes.kind )
+				.filter(
+					( f ) => !! attributes.kind && f.kind === attributes.kind
+				)
 				.sort( ( a, b ) => a.id - b.id )[ 0 ];
 
 	const create = () => {

@@ -2,6 +2,8 @@
 node_modules/
 node_modules
 vendor/
+# Werkzeug zum Nachbauen der QR-Bibliothek (ADR-008) – enthält keine Abhängigkeiten.
+!tools/vendor/
 build/
 dist/
 *.zip

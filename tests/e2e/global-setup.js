@@ -27,12 +27,17 @@ module.exports = async function globalSetup( config ) {
 	try {
 		execFileSync(
 			'node',
-			[ path.join( __dirname, '../../tools/local-env/test-plugins.mjs' ) ],
+			[
+				path.join(
+					__dirname,
+					'../../tools/local-env/test-plugins.mjs'
+				),
+			],
 			{ stdio: 'inherit' }
 		);
 	} catch ( error ) {
 		// Ohne Netz: Tests, die ein Plugin brauchen, werden übersprungen.
-		// eslint-disable-next-line no-console
+
 		console.warn( 'Testplugins nicht verfügbar:', error.message );
 	}
 };

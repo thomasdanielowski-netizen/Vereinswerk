@@ -71,7 +71,7 @@ final class Render {
 			$items = '';
 			foreach ( $fields as $field ) {
 				if ( isset( $result['errors'][ $field['name'] ] ) ) {
-					$items .= '<li><a href="#' . esc_attr( self::id( $form_id, $field['name'] ) ) . '">' . esc_html( $field['label'] ) . ': ' . esc_html( $result['errors'][ $field['name'] ] ) . '</a></li>';
+					$items .= '<li><a href="#' . esc_attr( self::id( $form_id, $field['name'] ) ) . '">' . esc_html( self::summary_text( $field, $result['errors'][ $field['name'] ] ) ) . '</a></li>';
 				}
 			}
 			$summary = '<div class="wm-form__summary" role="alert" tabindex="-1" data-wm-focus data-wp-init="callbacks.focus"><p><strong>' . esc_html( $result['message'] ) . '</strong></p>'
@@ -216,6 +216,22 @@ final class Render {
 			)
 		);
 		return $ids ? (int) $ids[0] : 0;
+	}
+
+	/**
+	 * Eintrag der Fehlerübersicht: kurze Beschriftung und Fehler. Bei der Einwilligung genügt der
+	 * Fehler (der Text daneben ist lang), lange Beschriftungen werden gekürzt.
+	 *
+	 * @param array<string,mixed> $field Feld.
+	 * @param string              $error Fehler.
+	 */
+	public static function summary_text( array $field, string $error ): string {
+		if ( 'privacy' === $field['type'] ) {
+			return $error;
+		}
+		$label = rtrim( wp_strip_all_tags( (string) $field['label'] ), " \t\n.:;!?*" );
+		$label = wp_trim_words( $label, 8, ' …' );
+		return '' === $label ? $error : $label . ': ' . $error;
 	}
 
 	/**

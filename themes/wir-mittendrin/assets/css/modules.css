@@ -21,8 +21,10 @@
 .wm-event-when {
 	font-weight: 700;
 
-	/* Linkfarbe: je Design und Fläche auf Textkontrast geprüft (Primärfarbe nicht immer). */
-	color: var(--vw-link-color, var(--wp--preset--color--link, inherit)) !important;
+	/* Linkfarbe: je Design und Fläche auf Textkontrast geprüft
+	   (die Primärfarbe ist es nicht immer). */
+	--wm-when-color: var(--wp--preset--color--link, inherit);
+	color: var(--vw-link-color, var(--wm-when-color)) !important;
 }
 
 /* Detailseiten: Steckbrief rechts. */
