@@ -39,7 +39,8 @@ width = max(len(n) for n, _, _ in meta) + 2
 
 
 def entry(u, extra):
-    return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) )"
+    module = f", 'module' => '{q(extra['module'])}'" if extra.get('module') else ''
+    return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ){module} )"
 
 
 block = BEGIN + ''.join(f"\t{('%s' % repr(n).replace(chr(34), chr(39))).ljust(width)} => {entry(u, x)},\n" for n, u, x in meta) + END

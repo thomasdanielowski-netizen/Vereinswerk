@@ -44,6 +44,7 @@ final class Setup {
 		load_theme_textdomain( 'wir-mittendrin', Theme::path( 'languages' ) );
 		add_theme_support( 'editor-styles' );
 		add_editor_style( 'assets/css/base.css' );
+		add_editor_style( 'assets/css/modules.css' );
 		remove_theme_support( 'core-block-patterns' );
 	}
 }

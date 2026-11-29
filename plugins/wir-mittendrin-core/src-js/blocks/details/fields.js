@@ -13,6 +13,7 @@ export const FIELDS = {
 		'contact',
 		'links',
 		'donate',
+		'gallery',
 	],
 	vw_event: [
 		'status',
@@ -41,6 +42,7 @@ export const LABELS = () => ( {
 	contact: __( 'Contact', 'wir-mittendrin-core' ),
 	links: __( 'Links', 'wir-mittendrin-core' ),
 	donate: __( 'Donate', 'wir-mittendrin-core' ),
+	gallery: __( 'Pictures', 'wir-mittendrin-core' ),
 	date: __( 'Date', 'wir-mittendrin-core' ),
 	time: __( 'Time', 'wir-mittendrin-core' ),
 	recurrence: __( 'Repeats', 'wir-mittendrin-core' ),

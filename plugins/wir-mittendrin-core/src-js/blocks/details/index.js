@@ -20,7 +20,9 @@ function Edit( { attributes, setAttributes, context } ) {
 	const blockProps = useBlockProps();
 	const type = context.postType;
 	const available = FIELDS[ type ] || [];
-	const chosen = attributes.fields.length ? attributes.fields : available;
+	const chosen = attributes.fields.length
+		? attributes.fields
+		: available.filter( ( f ) => f !== 'gallery' );
 	const toggle = ( field, on ) => {
 		const next = available.filter( ( f ) =>
 			f === field ? on : chosen.includes( f )

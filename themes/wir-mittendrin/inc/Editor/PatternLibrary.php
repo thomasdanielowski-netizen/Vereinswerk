@@ -64,6 +64,7 @@ final class PatternLibrary {
 			'wir-mittendrin-elemente'      => __( 'Small elements', 'wir-mittendrin' ),
 			'wir-mittendrin-startseiten'   => __( 'Home pages', 'wir-mittendrin' ),
 			'wir-mittendrin-seiten'        => __( 'Pages', 'wir-mittendrin' ),
+			'wir-mittendrin-vereinsinhalte' => __( 'Projects, events and team', 'wir-mittendrin' ),
 		);
 	}
 

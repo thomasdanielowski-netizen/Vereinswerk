@@ -32,6 +32,9 @@ final class Assets {
 	 */
 	public static function enqueue(): void {
 		wp_enqueue_style( 'wir-mittendrin-base', Theme::url( 'assets/css/base.css' ), array(), WIR_MITTENDRIN_THEME_VERSION );
+		if ( defined( 'WIR_MITTENDRIN_CORE_VERSION' ) ) {
+			wp_enqueue_style( 'wir-mittendrin-modules', Theme::url( 'assets/css/modules.css' ), array( 'wir-mittendrin-base' ), WIR_MITTENDRIN_THEME_VERSION );
+		}
 		$design = self::design_css();
 		if ( null !== $design ) {
 			wp_enqueue_style( 'wir-mittendrin-design', Theme::url( $design ), array( 'wir-mittendrin-base' ), WIR_MITTENDRIN_THEME_VERSION );

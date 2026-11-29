@@ -33,7 +33,7 @@ final class Details {
 	 */
 	public static function fields(): array {
 		return array(
-			Projects::TYPE => array( 'status', 'period', 'category', 'funding', 'partners', 'contact', 'links', 'donate' ),
+			Projects::TYPE => array( 'status', 'period', 'category', 'funding', 'partners', 'contact', 'links', 'donate', 'gallery' ),
 			Events::TYPE   => array( 'status', 'date', 'time', 'recurrence', 'venue', 'address', 'organizer', 'cost', 'capacity', 'registration', 'contact', 'ics' ),
 			People::TYPE   => array( 'role', 'groups', 'email', 'phone' ),
 			Partners::TYPE => array( 'category', 'website' ),
@@ -55,6 +55,7 @@ final class Details {
 			'contact'      => __( 'Contact', 'wir-mittendrin-core' ),
 			'links'        => __( 'Links', 'wir-mittendrin-core' ),
 			'donate'       => __( 'Donate', 'wir-mittendrin-core' ),
+			'gallery'      => __( 'Pictures', 'wir-mittendrin-core' ),
 			'date'         => __( 'Date', 'wir-mittendrin-core' ),
 			'time'         => __( 'Time', 'wir-mittendrin-core' ),
 			'recurrence'   => __( 'Repeats', 'wir-mittendrin-core' ),
@@ -89,7 +90,8 @@ final class Details {
 			return '';
 		}
 		$wanted = array_values( array_intersect( (array) ( $attributes['fields'] ?? array() ), $all ) );
-		$wanted = $wanted ? $wanted : $all;
+		// Die Galerie erscheint nur, wenn sie ausdrücklich gewählt ist (eigener Bereich auf der Detailseite).
+		$wanted = $wanted ? $wanted : array_values( array_diff( $all, array( 'gallery' ) ) );
 		$inline = 'inline' === ( $attributes['layout'] ?? 'list' );
 		$labels = self::labels();
 		$rows   = array();
@@ -110,11 +112,20 @@ final class Details {
 			}
 			return '<p ' . $wrapper . '>' . $out . '</p>';
 		}
-		$out = '';
+		$out     = '';
+		$actions = '';
 		foreach ( $rows as $field => $value ) {
+			// Schaltflächen und Galerie stehen ohne Beschriftung unter der Liste.
+			if ( in_array( $field, array( 'donate', 'ics', 'gallery' ), true ) ) {
+				$actions .= '<div class="wm-details__action wm-details__' . esc_attr( $field ) . '">' . $value . '</div>';
+				continue;
+			}
 			$out .= '<div class="wm-details__row wm-details__' . esc_attr( $field ) . '"><dt>' . esc_html( $labels[ $field ] ) . '</dt><dd>' . $value . '</dd></div>';
 		}
-		return '<dl ' . $wrapper . '>' . $out . '</dl>';
+		if ( '' === $out ) {
+			return '<div ' . $wrapper . '>' . $actions . '</div>';
+		}
+		return '<div ' . $wrapper . '><dl class="wm-details__list-rows">' . $out . '</dl>' . $actions . '</div>';
 	}
 
 	/**
@@ -165,6 +176,17 @@ final class Details {
 			case Projects::TYPE . ':donate':
 				$url = $meta( 'wm_donation_url' );
 				return '' !== $url ? self::button( $url, __( 'Donate to this project', 'wir-mittendrin-core' ) ) : '';
+			case Projects::TYPE . ':gallery':
+				$items = '';
+				foreach ( array_slice( (array) get_post_meta( $post_id, 'wm_gallery', true ), 0, 30 ) as $att ) {
+					$att  = (int) $att;
+					$full = wp_get_attachment_image_url( $att, 'large' );
+					if ( ! $full ) {
+						continue;
+					}
+					$items .= '<li><a href="' . esc_url( $full ) . '">' . wp_get_attachment_image( $att, 'medium_large', false, array( 'loading' => 'lazy' ) ) . '</a></li>';
+				}
+				return '' !== $items ? '<ul class="wm-details__gallery">' . $items . '</ul>' : '';
 			case Events::TYPE . ':status':
 				$status = $meta( 'wm_status' );
 				return '' !== $status && 'scheduled' !== $status ? '<span class="wm-badge wm-badge--' . esc_attr( $status ) . '">' . esc_html( Events::status_labels()[ $status ] ?? '' ) . '</span>' : '';

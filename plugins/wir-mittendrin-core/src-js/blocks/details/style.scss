@@ -2,9 +2,14 @@
 .wm-details {
 	margin-block: 0;
 
-	&:not(.is-inline) {
+	&:not(.is-inline),
+	.wm-details__list-rows {
 		display: grid;
 		gap: 0.6em;
+	}
+
+	.wm-details__list-rows {
+		margin: 0;
 	}
 
 	.wm-details__row {
@@ -31,6 +36,17 @@
 	.wm-details__button {
 		display: inline-block;
 		margin-block-start: 0.5em;
+	}
+
+	.wm-details__action .wm-details__button {
+		margin-block-start: 0;
+	}
+
+	.wm-details__ics {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
 	}
 
 	&.is-inline {
@@ -61,6 +77,28 @@
 	.wm-details .wm-details__row {
 		grid-template-columns: minmax(0, 1fr);
 	}
+}
+
+.wm-details__gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--wp--custom--radius--small, 6px);
+	}
+}
+
+.wm-details.wm-entry-gallery .wm-details__row {
+	grid-template-columns: minmax(0, 1fr);
 }
 
 .wm-badge {

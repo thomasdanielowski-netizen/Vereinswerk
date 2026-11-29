@@ -18,6 +18,7 @@ defined( 'ABSPATH' ) || exit;
  * - `wmFeatured`: nur hervorgehobene Einträge
  * - `wmStatus`: Projektstatus (Liste von Slugs)
  * - `wmGroup`: Personengruppe (Slug)
+ * - `wmRelated`: weitere Einträge auf einer Detailseite (ohne den aktuellen, bevorzugt gleiche Kategorie)
  * Dazu die Filter des Blocks `wir-mittendrin/query-filter` als GET-Parameter
  * `wm-q{queryId}-{taxonomie}` (Abfrage-Loop) bzw. `wm-{taxonomie}` (Archive).
  */
@@ -91,6 +92,36 @@ final class Query {
 				'field'    => 'slug',
 				'terms'    => array( sanitize_title( (string) $ctx['wmGroup'] ) ),
 			);
+		}
+		if ( ! empty( $ctx['wmRelated'] ) && is_singular() ) {
+			$current                = (int) get_queried_object_id();
+			$query['post__not_in']  = array_merge( isset( $query['post__not_in'] ) && is_array( $query['post__not_in'] ) ? $query['post__not_in'] : array(), array( $current ) );
+			$cats                   = array( Projects\Module::TYPE => Projects\Module::CATEGORY, Events::TYPE => Events::CATEGORY );
+			if ( isset( $cats[ $type ] ) ) {
+				$terms = wp_get_object_terms( $current, $cats[ $type ], array( 'fields' => 'ids' ) );
+				if ( is_array( $terms ) && $terms ) {
+					$same = get_posts(
+						array(
+							'post_type'      => $type,
+							'posts_per_page' => 1,
+							'fields'         => 'ids',
+							'post__not_in'   => array( $current ),
+							'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- eine kleine Abfrage.
+								array(
+									'taxonomy' => $cats[ $type ],
+									'terms'    => $terms,
+								),
+							),
+						)
+					);
+					if ( $same && Events::TYPE !== $type ) {
+						$tax[] = array(
+							'taxonomy' => $cats[ $type ],
+							'terms'    => $terms,
+						);
+					}
+				}
+			}
 		}
 		$query_id = isset( $block->context['queryId'] ) ? (int) $block->context['queryId'] : 0;
 		foreach ( get_object_taxonomies( $type ) as $taxonomy ) {

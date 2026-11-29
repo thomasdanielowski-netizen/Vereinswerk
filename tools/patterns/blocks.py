@@ -135,7 +135,7 @@ def bound(key, cls=None):
 META = []
 
 
-def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_de, body, bound=False, category='wir-mittendrin-boxen', prefix='box-', note='Boxentyp der Vorlagenbibliothek (Phase 5a, A13).', post_types=None, template_types=None, inserter=True, phase='5a', template=None):
+def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_de, body, bound=False, category='wir-mittendrin-boxen', prefix='box-', note='Boxentyp der Vorlagenbibliothek (Phase 5a, A13).', post_types=None, template_types=None, inserter=True, phase='5a', template=None, module=None):
     DE[title] = title_de
     DE[desc] = desc_de
     extra = ''
@@ -147,12 +147,12 @@ def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_
         extra += ' * Inserter: no\n'
     for k, kd in zip(keywords, keywords_de):
         DE[k] = kd
+    cats = f' * Categories: {category}\n' if category else ''
     head = f"""<?php
 /**
  * Title: {title}
  * Slug: wir-mittendrin/{prefix}{slug}
- * Categories: {category}
- * Keywords: {', '.join(keywords)}
+{cats} * Keywords: {', '.join(keywords)}
  * Description: {desc}
  * Viewport Width: 1280
 {extra} *
@@ -166,7 +166,12 @@ def write(slug, title, title_de, desc, desc_de, keywords, keywords_de, use, use_
     head += "\ndefined( 'ABSPATH' ) || exit;\n?>\n"
     with open(f'{PAT}/{prefix}{slug}.php', 'w') as f:
         f.write(head + body + '\n')
-    META.append((f'wir-mittendrin/{prefix}{slug}', use, {'template': template} if template else {}))
+    extra_meta = {}
+    if template:
+        extra_meta['template'] = template
+    if module:
+        extra_meta['module'] = module
+    META.append((f'wir-mittendrin/{prefix}{slug}', use, extra_meta))
     DE[use] = use_de
 
 
