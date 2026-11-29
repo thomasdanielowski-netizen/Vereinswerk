@@ -78,6 +78,31 @@ class KernelFeaturesTest extends WP_UnitTestCase {
 		set_current_screen( 'front' );
 	}
 
+	public function test_responsive_and_state_editing_only_in_expert_mode(): void {
+		$user = self::factory()->user->create( array( 'role' => 'editor' ) );
+		wp_set_current_user( $user );
+		$context = new \WP_Block_Editor_Context( array( 'name' => 'core/edit-post' ) );
+
+		// Frontend bzw. ohne Editor-Kontext: unverändert.
+		$this->assertArrayNotHasKey( 'responsiveEditingEnabled', get_block_editor_settings( array(), $context ) );
+
+		// Einsteigermodus im Editor: responsive Einstellungen je Gerät und Zustände aus (A06.15).
+		set_current_screen( 'edit-page' );
+		$settings = get_block_editor_settings( array(), $context );
+		$this->assertFalse( $settings['responsiveEditingEnabled'] );
+		$this->assertFalse( $settings['blockStatesEditingEnabled'] );
+
+		// Expertenmodus: WordPress-Standard (nicht gesetzt = an).
+		update_user_meta( $user, UserMode::META, 'expert' );
+		$settings = get_block_editor_settings( array(), $context );
+		$this->assertArrayNotHasKey( 'responsiveEditingEnabled', $settings );
+
+		// Gespeicherte responsive Werte bleiben im Frontend wirksam.
+		set_current_screen( 'front' );
+		$block = '<!-- wp:group {"style":{"spacing":{"padding":{"top":"10px"}},"@mobile":{"spacing":{"padding":{"top":"40px"}}}}} --><div class="wp-block-group"></div><!-- /wp:group -->';
+		$this->assertStringContainsString( '40px', do_blocks( $block ) . wp_get_global_stylesheet() . ( wp_style_engine_get_stylesheet_from_context( 'block-supports' ) ?? '' ) );
+	}
+
 	public function test_mode_meta_is_sanitized(): void {
 		$user = self::factory()->user->create();
 		update_user_meta( $user, UserMode::META, 'hacker' );

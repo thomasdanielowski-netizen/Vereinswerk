@@ -280,6 +280,7 @@ function wir_mittendrin_import_import(): array {
 			continue;
 		}
 		update_post_meta( $id, WIR_MITTENDRIN_IMPORT_META, WIR_MITTENDRIN_IMPORT_SOURCE );
+		update_post_meta( $id, '_wir_mittendrin_import_name', $name );
 		if ( ! empty( $info['alt'] ) ) {
 			update_post_meta( $id, '_wp_attachment_image_alt', $info['alt'] );
 		}
@@ -513,6 +514,57 @@ function wir_mittendrin_import_import(): array {
 	);
 }
 
+/**
+ * Weiterleitungen als CSV für das Plugin „Redirection“ (Spalten source, target, regex, code).
+ * Ziele von Dateien werden über die importierten Medien aufgelöst; fehlt ein Medium, entfällt die Zeile.
+ *
+ * @return list<array{0:string,1:string,2:int,3:int}>
+ */
+function wir_mittendrin_import_redirects(): array {
+	$site = wir_mittendrin_import_site();
+	$rows = array();
+	foreach ( (array) ( $site['redirects'] ?? array() ) as $redirect ) {
+		$target = (string) $redirect['target'];
+		if ( preg_match( '/^\{\{url:(.+)\}\}$/', $target, $m ) ) {
+			$ids    = get_posts(
+				array(
+					'post_type'      => 'attachment',
+					'post_status'    => 'inherit',
+					'posts_per_page' => 1,
+					'fields'         => 'ids',
+					'meta_key'       => '_wir_mittendrin_import_name', // phpcs:ignore WordPress.DB.SlowDBQuery
+					'meta_value'     => $m[1], // phpcs:ignore WordPress.DB.SlowDBQuery
+				)
+			);
+			$target = $ids ? (string) wp_make_link_relative( (string) wp_get_attachment_url( $ids[0] ) ) : '';
+		}
+		if ( '' !== $target ) {
+			$rows[] = array( (string) $redirect['source'], $target, 0, 301 );
+		}
+	}
+	return $rows;
+}
+
+add_action(
+	'admin_post_wir_mittendrin_import_redirects',
+	static function (): void {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( 'Keine Berechtigung.', '', array( 'response' => 403 ) );
+		}
+		check_admin_referer( 'wir_mittendrin_import_redirects' );
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=utf-8' );
+		header( 'Content-Disposition: attachment; filename="weiterleitungen-wir-mittendrin.csv"' );
+		$out = fopen( 'php://output', 'w' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		fputcsv( $out, array( 'source', 'target', 'regex', 'code' ) );
+		foreach ( wir_mittendrin_import_redirects() as $row ) {
+			fputcsv( $out, $row );
+		}
+		fclose( $out ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		exit;
+	}
+);
+
 add_action(
 	'admin_menu',
 	static function (): void {
@@ -641,6 +693,11 @@ function wir_mittendrin_import_screen(): void {
 		echo wir_mittendrin_import_form( 'remove_media', 'Bilder und Dokumente löschen', '<p><label><input type="checkbox" name="wir_mittendrin_import_confirm" value="1" required> Ja, endgültig löschen</label></p>', 'button button-link-delete' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
 	}
 
+	if ( $ready && wir_mittendrin_import_unchanged() ) {
+		$rows = wir_mittendrin_import_redirects();
+		echo '<h2>Weiterleitungen</h2><p>Die Seiten behalten ihre Adressen. Umgeleitet werden nur Dokumente, der Logo-Download und die alte Sitemap (' . esc_html( count( $rows ) ) . ' Einträge). Die Datei lässt sich im Plugin „Redirection“ unter „Import/Export“ einlesen; alternativ richtet der Hoster die Umleitungen ein.</p>';
+		echo '<p><a class="button" href="' . esc_url( wp_nonce_url( admin_url( 'admin-post.php?action=wir_mittendrin_import_redirects' ), 'wir_mittendrin_import_redirects' ) ) . '">Weiterleitungen als CSV herunterladen</a></p>';
+	}
 	echo '<h2>Bitte prüfen</h2><ul style="list-style:disc;margin-left:2em">';
 	foreach ( (array) $site['review'] as $item ) {
 		echo '<li>' . esc_html( $item ) . '</li>';

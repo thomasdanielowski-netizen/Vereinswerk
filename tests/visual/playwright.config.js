@@ -17,6 +17,8 @@ process.env.STORAGE_STATE_PATH =
 module.exports = defineConfig( {
 	testDir: '.',
 	testMatch: /.*\.visual\.js$/,
+	// Demo-Webseiten brauchen eine frische Installation: eigene Konfiguration demo.config.js.
+	testIgnore: /demo-sites\.visual\.js$/,
 	outputDir: '../../test-results/visual/output',
 	snapshotPathTemplate: '{testDir}/__snapshots__/{arg}{ext}',
 	globalSetup: require.resolve( './global-setup.js' ),

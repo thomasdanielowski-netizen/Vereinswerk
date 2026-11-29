@@ -1,6 +1,6 @@
 # Referenzpfade der Nutzerszenarien (Soll-Schrittzahl, OE-08)
 
-Stand: 28.11.2026 · Phase 4b-2 · Grundlage: Wir-mittendrin 0.4.0, Einsteigermodus, Webseite auf Deutsch, Start in der WordPress-Verwaltung (Dashboard). Startzustand nach [Testleitfaden](../../ux/testleitfaden.md): „Leer“ für Szenario 01, sonst „Beispielverein“.
+Stand: 29.11.2026 · Phase 4b-2, durchgesehen in Phase 7 für Version 0.9.0 (nach Durchsicht der Änderungen aus Phase 5–7 keine geänderten Wege erkannt, aber nicht erneut Schritt für Schritt geprüft; neu ist das Kästchen „Demo-Inhalte ergänzen“ in der Zusammenfassung des Assistenten, das für Szenario 01 aus bleibt) · Grundlage: Wir-mittendrin 0.4.0, Einsteigermodus, Webseite auf Deutsch, Start in der WordPress-Verwaltung (Dashboard). Startzustand nach [Testleitfaden](../../ux/testleitfaden.md): „Leer“ für Szenario 01, sonst „Beispielverein“.
 
 **Zählregel:**
 - Ein **Schritt** ist eine Handlung mit Ziel: ein Klick auf einen Menüpunkt, eine Kachel oder eine Schaltfläche, eine Auswahl, eine Texteingabe (ein Feld = ein Schritt).

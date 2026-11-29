@@ -1,6 +1,6 @@
 # Migrationskonzept „Wir mittendrin“ – TYPO3 → WordPress/Wir-mittendrin
 
-Stand: 27.11.2026 (Phase 1b: Inventar und Entwurf; die Umsetzung folgt in Phase 7)
+Stand: 29.11.2026 (Phase 1b: Inventar und Entwurf; Phase 7: Weiterleitungen, Vergleich, Ablauf Schritte 6–8)
 
 **Grundsätze:**
 - Die Live-Seite wird nicht verändert. Gearbeitet wird ausschließlich gegen eine separate Staging-Installation.
@@ -52,7 +52,9 @@ Optional in einer späteren Ausbaustufe: Aktuelles (Beiträge) und Veranstaltung
 
 ## 4. Weiterleitungen
 
-- Umsetzung über das etablierte Plugin **Redirection** (CSV-Import aus `url-mapping.csv`) oder über Serverregeln beim Hoster. Ein eigenes Weiterleitungsmodul entsteht nicht.
+- Umsetzung über das etablierte Plugin **Redirection** oder über Serverregeln beim Hoster. Ein eigenes Weiterleitungsmodul entsteht nicht.
+- **CSV für „Redirection“ (Phase 7):** Das Importpaket erzeugt sie nach dem Import unter „Werkzeuge › Wir mittendrin importieren › Weiterleitungen als CSV herunterladen“ (Spalten `source`, `target`, `regex`, `code`; alle 301). Die Ziele der Dateien stehen erst nach dem Import fest (Upload-Pfad mit Jahr und Monat), deshalb entsteht die Datei in WordPress und nicht beim Paketbau. Enthalten: die beiden PDF-Dokumente, der Logo-Download (`/fileadmin/wirmittendrin/logo.svg` → Logo als PNG), `/sitemap.xml` → `/wp-sitemap.xml` und `/sitemap/` → Startseite (Vorschlag; die Seite wird nicht importiert – Entscheidung des Vereins).
+- Einlesen: Plugin „Redirection“ installieren, „Werkzeuge › Redirection › Import/Export“, Datei wählen, Gruppe „Weiterleitungen“. Danach jede Zeile einmal im Browser aufrufen (Status 301, Ziel erreichbar).
 - Vor dem Umzug sollten Server-Logs bzw. die Google Search Console des Vereins ausgewertet werden, welche `/fileadmin/`-Dateien von außen verlinkt sind.
 
 ## 5. Technische Abhängigkeiten der Altseite und ihr Ersatz
@@ -92,16 +94,16 @@ Optional in einer späteren Ausbaustufe: Aktuelles (Beiträge) und Veranstaltung
 
 Siehe `docs/designs/tradition.md`, Abschnitt 12 (Logo-Varianten, Fotos in Originalauflösung mit Rechten und Einverständnissen, Lizenz des AdobeStock-Hintergrunds, PDFs, Kartenplatzhalter).
 
-## 9. Ablauf der Migration (Phase 7, Entwurf)
+## 9. Ablauf der Migration
 
 1. Staging-Installation mit Wir-mittendrin + Core, Design „Tradition“.
 2. Vereinsdaten, Logo und Menüs per Einrichtungsassistent anlegen.
 3. Seiten mit den Tradition-Patterns aufbauen; Texte aus der Altseite übernehmen (manuell bzw. halbautomatisch aus dem gespeicherten HTML, **nur öffentliche Inhalte**), Bilder aus den vom Verein gelieferten Originalen.
 4. Projekte, Personen und Partner als strukturierte Inhalte anlegen.
 5. Formular konfigurieren und Testversand durchführen.
-6. Weiterleitungen importieren, Links prüfen (kein 404).
-7. Visueller Vergleich gemäß `tradition.md`, Abschnitt 13; Abweichungsliste aktualisieren.
-8. Abnahme durch den Verein; Umzug in die Live-Umgebung erst nach Freigabe (DNS/Hoster durch den Verein).
+6. Weiterleitungen importieren (CSV aus dem Importpaket, Abschnitt 4), Links prüfen: `node tools/migration/wir-mittendrin/check.mjs <Basis-URL> <Admin-Adresse>` (alle internen Links und Downloads erreichbar, kein 404).
+7. Visueller Vergleich: `node tools/migration/wir-mittendrin/compare.mjs <Basis-URL>` gegen die Messwerte der Analyse; Ergebnis und Abweichungsliste in `docs/designs/tradition.md` §13a (Stand 29.11.2026: 32 erklärte Abweichungen) und `docs/designs/abnahme/tradition-vergleich/`.
+8. Abnahme durch den Verein: Texte, Bilder (Originale und Rechte), Impressum und Datenschutzerklärung (aktualisieren lassen), Liste „Bitte prüfen“ im Importbildschirm. Umzug in die Live-Umgebung erst nach Freigabe (DNS/Hoster durch den Verein); die Live-Seite wird bis dahin nicht verändert.
 
 ## 10. Importpaket für die Testinstallation (Vorgriff, 29.11.2026)
 
@@ -114,5 +116,5 @@ Auf Wunsch des Auftraggebers gibt es schon vor Phase 7 ein Importpaket, das die 
 - **Im Repository** stehen nur Werkzeuge und Zuordnung. Texte, Bilder und Dokumente des Vereins liegen im Cache `.local/migration/` und im ZIP.
 - **Zuordnung, Prüfergebnis und Liste „Bitte prüfen“:** `import-bericht.md`.
 
-Die Schritte 1–5 aus Abschnitt 9 sind damit für eine Testinstallation vorbereitet. Weiterleitungen, der Umzug auf die Staging-Instanz des Vereins und die Abnahme folgen in Phase 7.
+Die Schritte 1–5 aus Abschnitt 9 sind damit für eine Testinstallation vorbereitet. **Phase 7:** Weiterleitungen (Schritt 6) und Vergleich (Schritt 7) sind vorbereitet; der Umzug auf die Staging-Instanz des Vereins und dessen Abnahme (Schritt 8) liegen beim Verein. Entfernen geht wie bei den Demo-Webseiten (ADR-021): Vorschau, Papierkorb, Bilder erst nach Bestätigung; geänderte Inhalte bleiben stehen.
 

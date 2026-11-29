@@ -100,3 +100,16 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo und Bildzeichen (SVG
 - Karte als Link statt Einbettung (keine Anfragen an Kartendienste beim Laden).
 - Neue Seite „Mitglied werden“; im Hauptmenü stehen wie bisher nur die fünf Seiten und „Jetzt spenden“.
 - Kein Agentur-Link und kein Matomo.
+
+## Nachtrag Phase 7 (29.11.2026)
+
+| Änderung | Anlass |
+|---|---|
+| Orange Wörter der alten Seite (`maincolortext`) kommen als Stil „Markenwort“ an; reines Fett bleibt dunkel-fett | Vergleich Tradition ↔ Referenz (`docs/designs/tradition.md` §13a): vorher war alles Fette orange bzw. alles Orange fett-dunkel |
+| Banner-Inhalt über die volle Containerbreite, Unterzeile in Fließtextgröße | Vergleich: H1 der Startseite brach um, Unterzeile war zu groß |
+| Impressum und Datenschutzerklärung mit Unterseiten-Banner und dem Seitentitel als H1 | Abweichung A10 der Spezifikation |
+| Zweispaltiger Text (`textcolumns`) mit dem Absatzstil „Zwei Spalten“, große Schrift (`largetext`) mit „Großer Text“ | Vergleich |
+| Weiterleitungen als CSV für „Redirection“ nach dem Import (5 Einträge) | Migrationsschritt 6 |
+| Entfernen nach ADR-021 (Vorschau, Papierkorb, Bilder erst nach Bestätigung, „Als eigene Inhalte übernehmen“) | Phase 7-2 |
+
+Die Extraktion wurde dafür **offline** aus den gespeicherten Seiten neu ausgewertet (`extract.mjs --offline`); die Live-Seite wurde nicht erneut abgerufen. Prüfung: alle 16 Inhalte (Seiten, Projekte, synchronisierte Blöcke) im Editor gültig (emuliert, Chromium).

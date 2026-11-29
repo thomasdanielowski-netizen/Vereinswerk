@@ -1,4 +1,4 @@
-# Testleitfaden Nutzertest-Runde 1 (Produkt, Version 0.4.0)
+# Testleitfaden Nutzertest-Runde 1 (Produkt, Version 0.4.0; gültig für 0.9.0)
 
 **Ziel:** prüfen, ob Vereinsmitglieder ohne Technik- und WordPress-Kenntnisse die wichtigsten Aufgaben mit Wir-mittendrin ohne Hilfe lösen. Grundlage sind Plan §20 und die Szenarien im [Testkatalog](../tests/testkatalog.md#5-nutzerszenarien-t-user-01--t-user-22-ausformuliert).
 

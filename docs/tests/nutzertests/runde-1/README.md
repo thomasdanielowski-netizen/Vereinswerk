@@ -1,6 +1,8 @@
 # Nutzertest-Runde 1 – Ablage und Auswertung
 
-**Status: nicht durchgeführt** (vorbereitet in Phase 4b-2, Version 0.4.0). Es liegen keine Protokolle vor. **Termin (Freigabe 14):** gemeinsam mit Runde 2 nach Phase 7, wenn die Demo-Webseiten vorliegen; die Unterlagen werden dafür auf Version 0.9.0 gebracht.
+**Status: nicht durchgeführt** (vorbereitet in Phase 4b-2, Version 0.4.0; **auf Version 0.9.0 gebracht in Phase 7**, 29.11.2026). Es liegen keine Protokolle vor. **Termin (Freigabe 14):** gemeinsam mit Runde 2 nach Phase 7. Die Runde braucht echte Testpersonen aus dem Verein; Claude kann sie nicht durchführen (BE-01).
+
+**Neu in 0.9.0 (für die Testleitung):** Der Einrichtungsassistent bietet am Ende „Demo-Inhalte des gewählten Designs ergänzen“ an. Für Aufgabe 1 (Szenario 01) bleibt das Kästchen **aus**, damit die Ergebnisse mit dem Soll-Weg vergleichbar sind. Die Demo-Webseiten (Webseite verwalten › Werkzeuge › Demo-Webseite) eignen sich zum Zeigen vor oder nach dem Test, nicht als Startzustand der Aufgaben. Den Startzustand bitte vor dem ersten Termin einmal mit den 0.9.0-Paketen durchspielen (für 0.9.0 nicht automatisch geprüft).
 
 - **Leitfaden:** [docs/ux/testleitfaden.md](../../../ux/testleitfaden.md)
 - **Protokollbogen:** [protokoll-vorlage.md](../protokoll-vorlage.md)

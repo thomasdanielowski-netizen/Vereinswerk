@@ -177,6 +177,35 @@ jobs:
         if: always()
         with: { name: designs-ganzseiten, path: test-results/visual/ }
 
+  demo-sites:
+    name: Demo-Webseiten (Ganzseiten-Abnahme, Import und Entfernen)
+    runs-on: ubuntu-latest
+    env:
+      UPDATE_BASELINE: ${{ inputs.update_baseline == true || contains(github.event.head_commit.message, '[visual-baseline]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Frische Installation ohne Bewertungsseite (die Demo legt nichts über vorhandene Seiten an).
+      - run: npm run env:start
+      - name: Vier Demo-Webseiten × 19 Seitentypen × 4 Breiten (T-VIS-SITE-*)
+        if: env.UPDATE_BASELINE != 'true'
+        run: npx playwright test --config tests/visual/demo.config.js
+      - name: Baseline neu erzeugen (nur auf Anforderung)
+        if: env.UPDATE_BASELINE == 'true'
+        run: npx playwright test --config tests/visual/demo.config.js --update-snapshots all
+      - uses: actions/upload-artifact@v4
+        if: always() && env.UPDATE_BASELINE == 'true'
+        with: { name: demo-baseline, path: tests/visual/__snapshots__/demo-*.png }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: demo-ganzseiten, path: test-results/visual/demo/ }
+
   ux:
     name: UX-Entwürfe (Build, axe, Tastaturabläufe)
     runs-on: ubuntu-latest

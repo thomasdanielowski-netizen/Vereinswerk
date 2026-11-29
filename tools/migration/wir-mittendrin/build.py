@@ -696,6 +696,19 @@ def main():
     used_media.setdefault('logo.png', {'alt': 'Logo von Wir mittendrin e. V.', 'review': False})
     used_media.setdefault('logo-icon.png', {'alt': 'Bildzeichen von Wir mittendrin e. V.', 'review': False})
     site['media'] = used_media
+    # Weiterleitungen (Abschnitt 4 im Migrationskonzept): Seiten behalten ihre Adresse; umgeleitet
+    # werden Dokumente, der Logo-Download und die TYPO3-Sitemap. Ziele von Dateien stehen erst
+    # nach dem Import fest ({{url:…}}); das Importpaket erzeugt daraus die CSV für „Redirection“.
+    redirects = [{'source': src, 'target': '{{url:%s}}' % name}
+                 for src, name in sorted(MEDIA.items()) if name.lower().endswith('.pdf') and name in used_media]
+    redirects += [
+        {'source': '/fileadmin/wirmittendrin/logo.svg', 'target': '{{url:logo.png}}'},
+        {'source': '/sitemap.xml', 'target': '/wp-sitemap.xml'},
+        {'source': '/sitemap/', 'target': '/'},
+    ]
+    site['redirects'] = redirects
+    review.append('Weiterleitungen: nach dem Import unter „Werkzeuge › Wir mittendrin importieren“ als CSV für das Plugin '
+                  '„Redirection“ herunterladen. „/sitemap/“ zeigt dort auf die Startseite – bitte entscheiden, ob es so bleiben soll.')
     site['review'] = review
     site['source'] = {'url': data['quelle'], 'fetched': data['abgerufen']}
 

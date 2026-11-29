@@ -31,6 +31,23 @@ final class UserMode {
 		add_action( 'init', array( self::class, 'register_meta' ) );
 		add_filter( 'wp_theme_json_data_theme', array( self::class, 'restrict_theme_json' ) );
 		add_filter( 'allowed_block_types_all', array( self::class, 'allowed_blocks' ), 10, 2 );
+		add_filter( 'block_editor_settings_all', array( self::class, 'editor_settings' ) );
+	}
+
+	/**
+	 * Responsive Einstellungen je Gerät und Zustände (Hover, Fokus) aus WordPress 7.1 nur im
+	 * Expertenmodus bearbeiten (A06.15). Gespeicherte Werte wirken weiter im Frontend.
+	 *
+	 * @param array<string,mixed> $settings Editor-Einstellungen.
+	 * @return array<string,mixed>
+	 */
+	public static function editor_settings( array $settings ): array {
+		if ( ! self::applies() ) {
+			return $settings;
+		}
+		$settings['responsiveEditingEnabled']  = false;
+		$settings['blockStatesEditingEnabled'] = false;
+		return $settings;
 	}
 
 	/**

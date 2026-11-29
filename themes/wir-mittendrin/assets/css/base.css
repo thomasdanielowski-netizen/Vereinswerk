@@ -241,8 +241,9 @@ header.wp-block-template-part .vw-site-header {
 }
 
 /*
- * Kontur-Buttons so hoch wie gefüllte (gleiche Innenabstände aus dem Design);
- * WordPress setzt für den Stil „Kontur“ eigene, größere Abstände (Phase 7, Vergleich).
+ * Kontur-Buttons so hoch wie gefüllte (gleiche Innenabstände aus dem
+ * Design); WordPress setzt für den Stil „Kontur“ eigene, größere Abstände
+ * (Phase 7, Vergleich).
  */
 .wp-block-button.is-style-outline > .wp-block-button__link {
 	padding-block: var(--wp--custom--button--padding-block);
@@ -957,6 +958,14 @@ body.vw-links-underlined :where(.wp-block-post-content, .wp-block-comment-conten
 :where(p, li, td, figcaption) a:not(.wp-element-button) {
 	text-decoration: underline;
 	text-underline-offset: 0.15em;
+}
+
+/*
+ * Lange Adressen und E-Mail-Adressen im Fließtext brechen um, statt die
+ * Seite auf dem Smartphone breiter zu machen (Phase 7, Restpunkt aus 6b).
+ */
+:where(p, li, td, dd, figcaption) a:not(.wp-element-button) {
+	overflow-wrap: anywhere;
 }
 
 /* Name und Untertitel neben dem Logo (A15.12/13). */
