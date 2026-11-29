@@ -5,7 +5,7 @@
 | Phase | 7 – Demoinhalte und Migration (Plan §22; Plan Phase 7 mit Freigabe 14: Demos je Design, Feinschliff Tradition, Mapping der Referenzseite, Import und Export) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-7-demos` (von `claude/phase-6b-formulare` mit dem Importpaket aus `claude/migration-wir-mittendrin`) |
-| Stand | Version **0.9.0**; CI-Lauf **46273668244** (Baseline neu, danach drei Befunde behoben) und Prüflauf **46277270037**: **18 von 18 Jobs grün**; Abschlusslauf siehe Abschnitt 4 |
+| Stand | Version **0.9.0**; CI-Lauf **46273668244** (Baseline neu, danach drei Befunde behoben) und Prüflauf **46277270037**: **17 von 17 Jobs grün**; Abschlusslauf **46299236219**: **17 von 17 Jobs grün** (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe | **ausstehend (Freigabe 15)** |
 
@@ -158,8 +158,10 @@
 | Vergleich Tradition | 354 → **32 Abweichungen, alle begründet** (`docs/designs/tradition.md` §13a). Drei davon sind Vorschläge zur Entscheidung: A17, A18, A19. |
 | Pakete | `wir-mittendrin-0.9.0.zip` (494 Dateien, 2,3 MB), `wir-mittendrin-core-0.9.0.zip` (366 Dateien, 5,6 MB, mit 4 Demo-Sets), `wir-mittendrin-beispielinhalte-0.9.0.zip`, `wir-mittendrin-import-wir-mittendrin-0.9.0.zip` (10 Seiten, 48 Medien). Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (außer der zugelassenen Meldung zu „Update URI“, ADR-004) |
 | CI-Lauf 46273668244 (`[visual-baseline]`) | Baseline neu erzeugt: 928 Bilder aktualisiert (Kontur-Buttons, Galerie, Tradition), 152 neu für die Demo-Webseiten. Rot waren drei Prüfungen: PHPCS-Warnungen (reservierte Parameternamen, `posts_per_page`), Plugin Check (`suppress_filters`) und Theme Check (`_n()` mit Umwandlung). Alle drei behoben. |
-| CI-Lauf 46277270037 (Prüflauf) | **18 von 18 Jobs grün**: PHP 8.3–8.6, PHPUnit mit WP 7.1, JS/CSS, Pakete, wp-env mit MariaDB, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten |
-| Abschlusslauf 0.9.0 | wird nach dem Commit dieses Berichts nachgetragen |
+| CI-Lauf 46277270037 (Prüflauf) | **17 von 17 Jobs grün** (früher als „18 von 18“ angegeben; die CI hat 17 Jobs): PHP 8.3–8.6, PHPUnit mit WP 7.1, JS/CSS, Pakete, wp-env mit MariaDB, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten |
+| Abschluss 0.9.0, Läufe 46283186510 bis 46292602955 | je **16 von 17** grün; rot war jeweils ein anderer Test, keiner davon wegen eines Fehlers der Webseite (Abschnitt 5): die Suchseite der Tradition-Demo (Reihenfolge der Treffer), Formularaufbau in Firefox, Import und Export in WebKit (zweimal) |
+| Lauf 46286070481 (`[visual-baseline]`) | 17 von 17 grün; daraus nur die 6 geänderten Referenzbilder der Suchseiten übernommen |
+| **Abschlusslauf 46299236219** (Commit `b7c755c`) | **17 von 17 Jobs grün**: PHP 8.3–8.6, PHPUnit mit WP 7.1, JS/CSS, Projektprüfungen (mit Ergänzung W), Pakete, wp-env mit MariaDB, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten, UX-Entwürfe |
 
 ---
 
@@ -178,6 +180,9 @@
 | Visueller Test: `?wm-month` ließ die Startseite als Beitragsliste erscheinen; Neustart eines Workers führte zu 409 beim zweiten Import | Ganzseiten-Abnahme | behoben (Parameter nur auf Terminseiten, ein Test je Set mit Entfernen in `finally`) |
 | PHPCS, Plugin Check und Theme Check (siehe Abschnitt 4) | CI-Lauf 46273668244 | behoben |
 | Ein altes lokales Hilfsskript (`tools/_shots.mjs`, nicht im Repository) ließ den lokalen Lint scheitern | Abschlussprüfung | entfernt (die CI war nicht betroffen) |
+| Suchseite der Demos: Die Demo-Seiten entstehen in derselben Sekunde, bei gleicher Relevanz war die Reihenfolge der Treffer zufällig | CI-Lauf 46283186510 (Bildvergleich Tradition) | Test sucht jetzt nach Titel sortiert; Referenzbilder neu |
+| Test „Formular im Editor aufbauen“: In Firefox war der neue Feldblock nach dem Einfügen manchmal noch nicht ausgewählt | CI-Lauf 46289355775 | Test wählt den neuen Block ausdrücklich aus |
+| Test „Import und Export“: zählte die Häkchen, bevor die Bereiche geladen waren, und exportierte dann alle Bereiche | CI-Läufe 46292602955 und 46296258043 (WebKit) | Test wartet auf die Bereiche. Meine erste Erklärung (verlorene Klicks im Produkt) war falsch; die Vorsorge im Produkt bleibt: Die Auswahl wird jetzt immer vom letzten Stand aus aktualisiert |
 
 **Nicht behoben (neu beim Bericht gefunden):**
 - Das Hauptmenü bricht in die zweite Zeile um: bei 1440 px in Gemeinschaft, Klarheit und Tradition, bei 1024 px in Gemeinschaft, Lebensfreude und Klarheit (OE-11, Abschnitt 6).
@@ -257,5 +262,9 @@
 | `e49782e` | 7-4: Vergleich Tradition ↔ Referenz, Korrekturen |
 | `aa328a9`, `7566377`, `687bfde`, `b992a33`, `d7e32a7` | 7-5/7-6: Ganzseiten-Abnahme, Restpunkte, Befunde behoben, Bewertungsbögen |
 | `037a080`, `a3be7f1`, `8ef4ee0`, `862ff2c` | 7-7: Prüfungen, Protokoll `check.mjs`, CI mit neuer Baseline |
-| `fe561ab`, `8696061`, `3700b86` | Befunde aus CI-Lauf 46273668244, Referenzbilder, Prüflauf 46277270037 (18/18 grün) |
-| (dieser) | 7-8: Version 0.9.0, Übersetzungen, Doku, Backlog, Matrix, Bericht |
+| `fe561ab`, `8696061`, `3700b86` | Befunde aus CI-Lauf 46273668244, Referenzbilder, Prüflauf 46277270037 (in der Commit-Nachricht „18/18“, richtig: 17/17 grün) |
+| `225af93` | 7-8: Version 0.9.0, Übersetzungen, Doku, Backlog, Matrix, Bericht |
+| `e7863b4`, `4db8c21` | Suche der Demos nach Titel sortiert, neue Referenzbilder der Suchseiten |
+| `aa9f393` | Ergänzung W (Barrierefreiheits-Werkzeugleiste) aufgenommen |
+| `e735816`, `4223560`, `b7c755c` | Tests für Firefox und WebKit robuster; Auswahl bei Import und Export vom letzten Stand aus |
+| (dieser) | Ergebnis des Abschlusslaufs 46299236219 im Bericht und Testkatalog |

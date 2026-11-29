@@ -840,7 +840,7 @@ Geprüft am Produkt (Theme und Plugin 0.8.0), lokal (PHP 8.3, SQLite) und in CI-
 
 ## Ergebnisse Phase 7 (29.11.2026)
 
-Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und in den CI-Läufen 46273668244 (Baseline neu erzeugt; danach behoben: PHPCS-Warnungen, Plugin Check `suppress_filters`, Theme Check `_n()`) und 46277270037 (Prüflauf gegen die neue Baseline: **18 von 18 Jobs grün** – PHPUnit PHP 8.3/8.4/8.5, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten, Pakete mit Theme Check und Plugin Check, wp-env mit MariaDB). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und in den CI-Läufen 46273668244 (Baseline neu erzeugt; danach behoben: PHPCS-Warnungen, Plugin Check `suppress_filters`, Theme Check `_n()`) und 46277270037 (Prüflauf gegen die neue Baseline: **17 von 17 Jobs grün** – PHPUnit PHP 8.3/8.4/8.5, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten, Pakete mit Theme Check und Plugin Check, wp-env mit MariaDB; früher hier als „18 von 18“ angegeben, die CI hat 17 Jobs). **Abschluss 0.9.0:** Läufe 46283186510, 46286070481, 46289355775 und 46292602955 mit je einem roten Job, behoben (siehe unten); Abschlusslauf **46299236219** (Commit b7c755c): **17 von 17 Jobs grün**. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
@@ -856,4 +856,5 @@ Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; C
 | `T-E2E-MODE-SWITCH` (A06.15) | PHPUnit KernelFeaturesTest `test_responsive_and_state_editing_only_in_expert_mode`: im Einsteigermodus `responsiveEditingEnabled` und `blockStatesEditingEnabled` aus, im Expertenmodus WordPress-Standard; gespeicherte Werte je Gerät wirken weiter im Frontend |
 | `T-UNIT-EVENT-RECURRENCE` (Nachtrag Zeitangabe) | PHPUnit EventsTest `test_when_adds_uhr_only_for_24_hour_format`: „Uhr“ nur beim 24-Stunden-Format (vorher „3:00 pm Uhr“) |
 | Statische Prüfungen | `npm run check` (Systemvoraussetzungen, Kernel, theme.json, Vorschaubilder, Manifest-Texte, Kontrast, Backlog), lint:js, lint:css, PHPCS (0 Fehler), PHPStan (0 Fehler), PHPUnit 290 Tests, Vitest 87 Tests, E2E Chromium 106 Tests |
+| Abschluss 0.9.0: unzuverlässige Tests | `T-VIS-SITE-*`: Suchtreffer nach Titel sortiert (Reihenfolge bei gleicher Relevanz zufällig; Referenzbilder der Suche aus Lauf 46286070481). `T-E2E-FORM-BUILDER`: neuer Feldblock ausdrücklich ausgewählt (Firefox). `T-E2E-IMPORT-EXPORT`: Häkchen erst nach dem Laden gezählt (WebKit). Danach alle Engines grün (Lauf 46299236219) |
 | `T-USER-*` (Runde 1 und 2), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` (Bewertung) | **nicht durchgeführt** – Unterlagen auf 0.9.0 gebracht |
