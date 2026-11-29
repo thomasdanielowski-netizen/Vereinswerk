@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T10:09:48+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:05:35+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -571,7 +571,7 @@ msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Yo
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:43
-#: src/kernel/Organization/Organization.php:235
+#: src/kernel/Organization/Organization.php:241
 msgid "Organisation details"
 msgstr ""
 
@@ -676,29 +676,29 @@ msgstr ""
 msgid "BIC"
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:139
+#: src/kernel/Organization/Organization.php:140
 msgid "Legal notice page"
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:140
+#: src/kernel/Organization/Organization.php:141
 msgid "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/."
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:178
+#: src/kernel/Organization/Organization.php:184
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:192
+#: src/kernel/Organization/Organization.php:198
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:329
+#: src/kernel/Organization/Organization.php:342
 #: src/Modules/Privacy/Checklist.php:88
 #: src/Modules/Privacy/Embeds.php:210
 msgid "Privacy policy"
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:332
+#: src/kernel/Organization/Organization.php:345
 msgid "Legal notice"
 msgstr ""
 
@@ -722,6 +722,88 @@ msgstr ""
 #: src/kernel/Settings/RestController.php:267
 #, php-format
 msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:69
+msgid "The file is larger than 2 MB. Export files of Wir-mittendrin are much smaller – please check that you chose the right file."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:73
+msgid "This is not an export file of Wir-mittendrin (no valid JSON)."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:76
+msgid "This file has a different format. Choose an export file of Wir-mittendrin (settings, design or patterns)."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:79
+msgid "This file was created by a newer or unknown version of Wir-mittendrin and cannot be imported here. Please update Wir-mittendrin first."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:82
+msgid "The file is incomplete."
+msgstr ""
+
+#: src/kernel/Transfer/Envelope.php:85
+msgid "The file was changed or damaged after the export (checksum does not match). Export it again."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:98
+msgid "Skipped."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:138
+msgid "This area does not exist here (for example a module of the companion plugin that is not installed). It is skipped."
+msgstr ""
+
+#. translators: %s: list of setting keys.
+#: src/kernel/Transfer/SettingsTransfer.php:150
+#, php-format
+msgid "Not known in this version and therefore not imported: %s"
+msgstr ""
+
+#. translators: %s: setting label.
+#: src/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to an image of the other website and is not imported. Choose the image here again."
+msgstr ""
+
+#. translators: %s: setting label.
+#: src/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to a page of the other website and is not imported. Choose the page here again."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:162
+#: src/kernel/Transfer/SettingsTransfer.php:211
+msgid "There is an unpublished draft in this area. Publish or discard it first."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:190
+#: src/kernel/Transfer/SettingsTransfer.php:208
+msgid "You are not allowed to change this area."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:205
+msgid "This area does not exist here."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:220
+msgid "Already identical – nothing to do."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:226
+msgid "Someone changed this area at the same moment. Please try again."
+msgstr ""
+
+#: src/kernel/Transfer/SettingsTransfer.php:228
+msgid "Imported. The previous state was saved and can be restored."
+msgstr ""
+
+#. translators: %s: technical validation message.
+#: src/kernel/Transfer/SettingsTransfer.php:263
+#, php-format
+msgid "The values in the file are not valid: %s"
 msgstr ""
 
 #: src/kernel/Updates/SignatureVerifier.php:115

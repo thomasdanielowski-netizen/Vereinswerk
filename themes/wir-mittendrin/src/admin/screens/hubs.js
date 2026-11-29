@@ -359,6 +359,15 @@ export function ManageHub() {
 						route: '/verwalten/werkzeuge',
 					},
 					{
+						id: 'import-export',
+						title: __( 'Import and export', 'wir-mittendrin' ),
+						text: __(
+							'Transfer settings, a design or patterns',
+							'wir-mittendrin'
+						),
+						route: '/verwalten/import-export',
+					},
+					{
 						id: 'privacy',
 						title: __( 'Privacy (WordPress)', 'wir-mittendrin' ),
 						text: __(

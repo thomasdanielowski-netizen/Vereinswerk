@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T10:09:45+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:05:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -21,8 +21,8 @@ msgstr "Aktionen"
 
 #: packages/admin-ui/src/components/action-bar.js:34
 #: packages/admin-ui/src/components/draft-banner.js:31
-#: src/admin/app.js:155
-#: src/admin/app.js:160
+#: src/admin/app.js:157
+#: src/admin/app.js:162
 msgid "Publish"
 msgstr "Veröffentlichen"
 
@@ -31,7 +31,7 @@ msgid "Save draft"
 msgstr "Entwurf speichern"
 
 #: packages/admin-ui/src/components/action-bar.js:53
-#: src/admin/app.js:299
+#: src/admin/app.js:301
 #: src/admin/screens/colors-fonts.js:529
 #: src/admin/screens/designs.js:286
 msgid "Preview"
@@ -198,8 +198,8 @@ msgstr[1] "Du siehst einen unveröffentlichten Entwurf (%d Änderungen)."
 #: style.css
 #: inc/Admin/AdminShell.php:90
 #: inc/Admin/AdminShell.php:91
-#: src/admin/app.js:103
-#: src/admin/app.js:323
+#: src/admin/app.js:105
+#: src/admin/app.js:325
 msgid "Wir-mittendrin"
 msgstr "Wir-mittendrin"
 
@@ -262,8 +262,8 @@ msgstr "Leer: Jede Person wählt selbst. Sonst ist der Modus für diese Rolle fe
 #: src/admin/screens/cockpit.js:261
 #: src/admin/screens/fine-tuning.js:447
 #: src/admin/screens/index-entries.js:11
-#: src/admin/screens/index-entries.js:158
-#: src/admin/screens/index-entries.js:168
+#: src/admin/screens/index-entries.js:162
+#: src/admin/screens/index-entries.js:172
 msgid "Overview"
 msgstr "Übersicht"
 
@@ -288,18 +288,18 @@ msgstr "Inhalte pflegen"
 #: src/admin/screens/header-settings.js:193
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
-#: src/admin/screens/index-entries.js:132
-#: src/admin/screens/index-entries.js:145
-#: src/admin/screens/index-entries.js:181
-#: src/admin/screens/index-entries.js:194
-#: src/admin/screens/index-entries.js:221
-#: src/admin/screens/index-entries.js:234
-#: src/admin/screens/index-entries.js:244
-#: src/admin/screens/index-entries.js:257
-#: src/admin/screens/index-entries.js:270
-#: src/admin/screens/index-entries.js:283
-#: src/admin/screens/index-entries.js:296
-#: src/admin/screens/index-entries.js:306
+#: src/admin/screens/index-entries.js:136
+#: src/admin/screens/index-entries.js:149
+#: src/admin/screens/index-entries.js:185
+#: src/admin/screens/index-entries.js:198
+#: src/admin/screens/index-entries.js:225
+#: src/admin/screens/index-entries.js:238
+#: src/admin/screens/index-entries.js:248
+#: src/admin/screens/index-entries.js:261
+#: src/admin/screens/index-entries.js:274
+#: src/admin/screens/index-entries.js:287
+#: src/admin/screens/index-entries.js:300
+#: src/admin/screens/index-entries.js:310
 #: src/admin/screens/navigation.js:152
 #: src/admin/screens/page-layouts.js:22
 #: src/admin/screens/page-layouts.js:145
@@ -310,19 +310,21 @@ msgstr "Webseite gestalten"
 #: src/admin/screens/admin-settings.js:30
 #: src/admin/screens/cockpit.js:248
 #: src/admin/screens/hubs.js:273
+#: src/admin/screens/import-export.js:561
 #: src/admin/screens/index-entries.js:78
-#: src/admin/screens/index-entries.js:319
+#: src/admin/screens/index-entries.js:323
+#: src/admin/screens/index-entries.js:346
 #: src/admin/screens/modules.js:42
 #: src/admin/screens/organization.js:111
 #: src/admin/screens/plugin-settings.js:56
-#: src/admin/screens/tools.js:216
+#: src/admin/screens/tools.js:253
 msgid "Manage the website"
 msgstr "Webseite verwalten"
 
 #: inc/Admin/AdminShell.php:79
 #: src/admin/screens/help.js:168
-#: src/admin/screens/index-entries.js:120
-#: src/admin/screens/index-entries.js:343
+#: src/admin/screens/index-entries.js:124
+#: src/admin/screens/index-entries.js:360
 msgid "Help"
 msgstr "Hilfe"
 
@@ -357,7 +359,7 @@ msgid "News"
 msgstr "Aktuelles"
 
 #: inc/Admin/Assistant.php:230
-#: inc/Design/FooterElements.php:258
+#: inc/Design/FooterElements.php:259
 #: patterns/abschnitt-schaltflaechen.php:24
 #: patterns/karten-zwei.php:39
 #: src/admin/screens/quick-start-modules.js:417
@@ -382,14 +384,14 @@ msgid "Contact"
 msgstr "Kontakt"
 
 #: inc/Admin/Assistant.php:240
-#: inc/kernel/Organization/Organization.php:332
+#: inc/kernel/Organization/Organization.php:345
 #: patterns/abschnitt-impressum.php:19
 msgid "Legal notice"
 msgstr "Impressum"
 
 #: inc/Admin/Assistant.php:245
 #: inc/Admin/Cockpit.php:340
-#: inc/kernel/Organization/Organization.php:329
+#: inc/kernel/Organization/Organization.php:342
 #: patterns/abschnitt-datenschutz.php:19
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
@@ -657,6 +659,43 @@ msgstr "Es werden nur Bilder ohne Beschreibung angezeigt. Öffne ein Bild und f�
 msgid "Show all images"
 msgstr "Alle Bilder anzeigen"
 
+#. translators: %d: number of patterns.
+#: inc/Admin/PatternTransfer.php:71
+#, php-format
+msgid "%d pattern contains no blocks and is skipped."
+msgid_plural "%d patterns contain no blocks and are skipped."
+msgstr[0] "%d Muster enthält keine Blöcke und wird übersprungen."
+msgstr[1] "%d Muster enthalten keine Blöcke und werden übersprungen."
+
+#: inc/Admin/PatternTransfer.php:74
+msgid "Patterns with a name that already exists are added as a copy with “(imported)”. Nothing is overwritten."
+msgstr "Muster mit einem Namen, den es schon gibt, kommen als Kopie mit „(importiert)“ dazu. Nichts wird überschrieben."
+
+#: inc/Admin/PatternTransfer.php:77
+#: src/admin/screens/import-export.js:29
+#: src/admin/screens/import-export.js:184
+msgid "Own patterns"
+msgstr "Eigene Muster"
+
+#: inc/Admin/PatternTransfer.php:81
+#: inc/Admin/PatternTransfer.php:95
+msgid "You are not allowed to create patterns."
+msgstr "Du darfst keine Muster anlegen."
+
+#. translators: %s: pattern name.
+#: inc/Admin/PatternTransfer.php:106
+#, php-format
+msgid "%s (imported)"
+msgstr "%s (importiert)"
+
+#. translators: %d: number of patterns.
+#: inc/Admin/PatternTransfer.php:131
+#, php-format
+msgid "%d pattern added."
+msgid_plural "%d patterns added."
+msgstr[0] "%d Muster hinzugefügt."
+msgstr[1] "%d Muster hinzugefügt."
+
 #: inc/Admin/QuickStart.php:72
 msgid "Please choose a layout."
 msgstr "Bitte wähle einen Aufbau."
@@ -693,6 +732,37 @@ msgstr "Kontaktformular"
 #: inc/Admin/QuickStart.php:362
 msgid "The donations module is switched off."
 msgstr "Das Modul „Spenden“ ist ausgeschaltet."
+
+#: inc/Admin/TransferController.php:174
+#: src/admin/app.js:242
+#: src/admin/screens/assistant.js:27
+#: src/admin/screens/boxes.js:172
+#: src/admin/screens/header-settings.js:254
+#: src/admin/screens/help.js:16
+#: src/admin/screens/help.js:35
+#: src/admin/screens/help.js:61
+#: src/admin/screens/help.js:86
+#: src/admin/screens/import-export.js:28
+#: src/admin/screens/import-export.js:144
+#: src/admin/screens/import-export.js:148
+msgid "Design"
+msgstr "Design"
+
+#: inc/Admin/TransferController.php:176
+#: inc/Admin/TransferController.php:274
+msgid "You are not allowed to change the design."
+msgstr "Du darfst das Design nicht ändern."
+
+#: inc/Admin/TransferController.php:214
+#: inc/Admin/TransferController.php:230
+#: inc/kernel/Transfer/SettingsTransfer.php:98
+msgid "Skipped."
+msgstr "Übersprungen."
+
+#: inc/Admin/TransferController.php:224
+#: inc/kernel/Transfer/SettingsTransfer.php:228
+msgid "Imported. The previous state was saved and can be restored."
+msgstr "Importiert. Der bisherige Stand wurde gesichert und lässt sich wiederherstellen."
 
 #: inc/Design/BlockStyles.php:39
 #: src/admin/screens/colors-fonts.js:61
@@ -811,6 +881,7 @@ msgstr "Hervorgehoben"
 #: inc/Design/DesignManager.php:328
 #: inc/Design/DesignManager.php:390
 #: inc/Design/DesignManager.php:501
+#: inc/Design/DesignManager.php:577
 msgid "This design does not exist."
 msgstr "Dieses Design gibt es nicht."
 
@@ -840,11 +911,11 @@ msgid "Forms and module settings"
 msgstr "Formulare und Einstellungen der Module"
 
 #: inc/Design/DesignManager.php:523
-#: src/admin/app.js:179
+#: src/admin/app.js:181
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
 #: src/admin/screens/index-entries.js:28
-#: src/admin/screens/index-entries.js:193
+#: src/admin/screens/index-entries.js:197
 msgid "Colours and fonts"
 msgstr "Farben und Schriften"
 
@@ -864,17 +935,34 @@ msgstr "Kopfbereich: %s"
 msgid "Footer: %s"
 msgstr "Fußbereich: %s"
 
-#: inc/Design/DesignManager.php:593
+#: inc/Design/DesignManager.php:614
+#: inc/Design/DesignManager.php:643
+msgid "There is an unpublished design draft. Publish or discard it first."
+msgstr "Es gibt einen nicht veröffentlichten Design-Entwurf. Veröffentliche oder verwirf ihn zuerst."
+
+#: inc/Design/DesignManager.php:623
+msgid "This design is not active. The imported settings are saved for it and appear when you switch to it."
+msgstr "Dieses Design ist nicht aktiv. Die importierte Gestaltung wird dafür gespeichert und erscheint, wenn du zu diesem Design wechselst."
+
+#: inc/Design/DesignManager.php:679
+msgid "The design in this file does not exist in this version of Wir-mittendrin."
+msgstr "Das Design aus dieser Datei gibt es in dieser Version von Wir-mittendrin nicht."
+
+#: inc/Design/DesignManager.php:695
+msgid "The layout values in this file are not valid."
+msgstr "Die Layoutwerte in dieser Datei sind nicht gültig."
+
+#: inc/Design/DesignManager.php:749
 #: inc/kernel/Settings/RestController.php:236
 msgid "This backup no longer exists."
 msgstr "Diese Sicherung gibt es nicht mehr."
 
-#: inc/Design/DesignManager.php:656
-#: inc/Design/DesignManager.php:660
+#: inc/Design/DesignManager.php:812
+#: inc/Design/DesignManager.php:816
 msgid "This version no longer exists."
 msgstr "Diese Version gibt es nicht mehr."
 
-#: inc/Design/DesignManager.php:857
+#: inc/Design/DesignManager.php:1013
 msgid "The design settings could not be saved."
 msgstr "Die Gestaltungseinstellungen konnten nicht gespeichert werden."
 
@@ -936,19 +1024,19 @@ msgstr "Adresse der Newsletter-Anmeldung"
 msgid "For example the sign-up page of your newsletter service or /newsletter/."
 msgstr "Zum Beispiel die Anmeldeseite eures Newsletter-Dienstes oder /newsletter/."
 
-#: inc/Design/FooterElements.php:109
-#: inc/Design/FooterElements.php:157
+#: inc/Design/FooterElements.php:110
+#: inc/Design/FooterElements.php:158
 #: patterns/abschnitt-partner-logos.php:17
 msgid "Partner logos"
 msgstr "Partnerlogos"
 
-#: inc/Design/FooterElements.php:110
+#: inc/Design/FooterElements.php:111
 msgid "Images from the media library. With the module “Partners” (later) the logos can come from the list of partners."
 msgstr "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können die Logos aus der Partnerliste kommen."
 
-#: inc/Design/FooterElements.php:129
-#: inc/Design/FooterElements.php:153
-#: inc/Design/FooterElements.php:234
+#: inc/Design/FooterElements.php:130
+#: inc/Design/FooterElements.php:154
+#: inc/Design/FooterElements.php:235
 #: patterns/box-info.php:27
 #: patterns/hero-infokarten.php:27
 #: patterns/karten-text.php:25
@@ -956,93 +1044,93 @@ msgstr "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können 
 msgid "Opening hours"
 msgstr "Öffnungszeiten"
 
-#: inc/Design/FooterElements.php:130
+#: inc/Design/FooterElements.php:131
 msgid "For example “Tue and Thu 3 to 6 pm”. One line per entry."
 msgstr "Zum Beispiel „Di und Do 15 bis 18 Uhr“. Eine Zeile pro Eintrag."
 
-#: inc/Design/FooterElements.php:146
+#: inc/Design/FooterElements.php:147
 #: inc/kernel/Organization/Organization.php:63
 #: src/admin/screens/quick-start-modules.js:91
 msgid "Short description"
 msgstr "Kurzbeschreibung"
 
-#: inc/Design/FooterElements.php:146
+#: inc/Design/FooterElements.php:147
 msgid "The description from the organisation details."
 msgstr "Die Beschreibung aus den Vereinsdaten."
 
-#: inc/Design/FooterElements.php:147
+#: inc/Design/FooterElements.php:148
 #: src/admin/screens/organization.js:23
 msgid "Address"
 msgstr "Adresse"
 
-#: inc/Design/FooterElements.php:148
+#: inc/Design/FooterElements.php:149
 msgid "Phone and e-mail"
 msgstr "Telefon und E-Mail"
 
-#: inc/Design/FooterElements.php:149
+#: inc/Design/FooterElements.php:150
 #: patterns/footer-3sp.php:35
 #: patterns/footer-4sp.php:35
 #: patterns/footer-umfangreich.php:36
 #: src/admin/screens/assistant.js:31
 #: src/admin/screens/hubs.js:167
 #: src/admin/screens/index-entries.js:40
-#: src/admin/screens/index-entries.js:233
+#: src/admin/screens/index-entries.js:237
 #: src/admin/screens/navigation.js:153
 msgid "Navigation"
 msgstr "Navigation"
 
-#: inc/Design/FooterElements.php:149
+#: inc/Design/FooterElements.php:150
 msgid "The menu in the footer."
 msgstr "Das Menü im Fußbereich."
 
-#: inc/Design/FooterElements.php:150
+#: inc/Design/FooterElements.php:151
 #: patterns/abschnitt-bankverbindung.php:19
 #: patterns/footer-4sp.php:41
 #: patterns/footer-umfangreich.php:42
 msgid "Bank details"
 msgstr "Bankverbindung"
 
-#: inc/Design/FooterElements.php:151
+#: inc/Design/FooterElements.php:152
 msgid "Legal links"
 msgstr "Rechtliche Links"
 
-#: inc/Design/FooterElements.php:151
+#: inc/Design/FooterElements.php:152
 msgid "Links to the legal notice and the privacy policy. Hide them only if both are in the footer menu."
 msgstr "Links zum Impressum und zur Datenschutzerklärung. Blende sie nur aus, wenn beide im Fußbereich-Menü stehen."
 
-#: inc/Design/FooterElements.php:152
+#: inc/Design/FooterElements.php:153
 msgid "Copyright notice"
 msgstr "Copyright-Hinweis"
 
-#: inc/Design/FooterElements.php:153
 #: inc/Design/FooterElements.php:154
+#: inc/Design/FooterElements.php:155
 msgid "Entered under Manage website › Organisation details."
 msgstr "Einzutragen unter „Webseite verwalten › Vereinsdaten“."
 
-#: inc/Design/FooterElements.php:154
+#: inc/Design/FooterElements.php:155
 msgid "Social media links"
 msgstr "Social-Media-Links"
 
-#: inc/Design/FooterElements.php:155
+#: inc/Design/FooterElements.php:156
 msgid "Donation information with button"
 msgstr "Spendeninformationen mit Schaltfläche"
 
-#: inc/Design/FooterElements.php:155
+#: inc/Design/FooterElements.php:156
 msgid "Text and button below; the bank details can be shown as well."
 msgstr "Text und Schaltfläche darunter; die Bankverbindung kann zusätzlich erscheinen."
 
-#: inc/Design/FooterElements.php:156
+#: inc/Design/FooterElements.php:157
 msgid "Newsletter link"
 msgstr "Newsletter-Link"
 
-#: inc/Design/FooterElements.php:250
-#: inc/Design/Layout.php:781
+#: inc/Design/FooterElements.php:251
+#: inc/Design/Layout.php:793
 #: src/admin/screens/organization.js:38
 msgid "Social media"
 msgstr "Social Media"
 
-#: inc/Design/FooterElements.php:257
-#: inc/Design/Layout.php:545
+#: inc/Design/FooterElements.php:258
+#: inc/Design/Layout.php:557
 #: patterns/abschnitt-spendenbox.php:19
 #: patterns/banner-bild.php:33
 #: patterns/hero-spenden.php:32
@@ -1050,15 +1138,15 @@ msgstr "Social Media"
 msgid "Donate now"
 msgstr "Jetzt spenden"
 
-#: inc/Design/FooterElements.php:269
+#: inc/Design/FooterElements.php:270
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: inc/Design/FooterElements.php:269
+#: inc/Design/FooterElements.php:270
 msgid "Subscribe to the newsletter"
 msgstr "Newsletter abonnieren"
 
-#: inc/Design/FooterElements.php:280
+#: inc/Design/FooterElements.php:281
 #: patterns/abschnitt-partner-karten.php:19
 #: patterns/abschnitt-partner-karussell.php:19
 #: patterns/box-partner.php:19
@@ -1069,268 +1157,268 @@ msgstr "Unsere Partner"
 msgid "Back to top"
 msgstr "Nach oben"
 
-#: inc/Design/Layout.php:145
+#: inc/Design/Layout.php:155
 msgid "Header and footer"
 msgstr "Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:146
+#: inc/Design/Layout.php:156
 msgid "Layout of the header and footer and the options of the active design. These settings belong to the design: each design remembers its own choice."
 msgstr "Aufbau von Kopf- und Fußbereich sowie die Optionen des aktiven Designs. Diese Einstellungen gehören zum Design: Jedes Design merkt sich seine eigene Auswahl."
 
-#: inc/Design/Layout.php:158
+#: inc/Design/Layout.php:168
 msgid "Header layout"
 msgstr "Aufbau des Kopfbereichs"
 
-#: inc/Design/Layout.php:159
-#: inc/Design/Layout.php:171
+#: inc/Design/Layout.php:169
+#: inc/Design/Layout.php:181
 msgid "Leave empty to use the layout recommended by the design."
 msgstr "Leer lassen, um den vom Design empfohlenen Aufbau zu verwenden."
 
-#: inc/Design/Layout.php:170
+#: inc/Design/Layout.php:180
 msgid "Footer layout"
 msgstr "Aufbau des Fußbereichs"
 
-#: inc/Design/Layout.php:182
+#: inc/Design/Layout.php:192
 msgid "Highlighted button in the header: label"
 msgstr "Hervorgehobener Button im Kopfbereich: Beschriftung"
 
-#: inc/Design/Layout.php:183
+#: inc/Design/Layout.php:193
 msgid "For example “Donate now”. The button is only shown if a target page is set."
 msgstr "Zum Beispiel „Jetzt spenden“. Der Button erscheint nur, wenn ein Ziel eingetragen ist."
 
-#: inc/Design/Layout.php:194
+#: inc/Design/Layout.php:204
 msgid "Highlighted button in the header: target"
 msgstr "Hervorgehobener Button im Kopfbereich: Ziel"
 
-#: inc/Design/Layout.php:195
+#: inc/Design/Layout.php:205
 msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
-#: inc/Design/Layout.php:207
+#: inc/Design/Layout.php:218
 #: src/admin/screens/header-settings.js:325
 #: src/admin/screens/header-settings.js:343
 msgid "Logo for dark backgrounds"
 msgstr "Logo für dunkle Hintergründe"
 
-#: inc/Design/Layout.php:208
+#: inc/Design/Layout.php:219
 msgid "Optional: a light version of your logo. It is shown in the footer and in a transparent header over a banner."
 msgstr "Optional: eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner."
 
-#: inc/Design/Layout.php:223
+#: inc/Design/Layout.php:235
 msgid "Compact logo (symbol)"
 msgstr "Kompaktes Logo (Bildzeichen)"
 
-#: inc/Design/Layout.php:224
+#: inc/Design/Layout.php:236
 msgid "Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling."
 msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
 
-#: inc/Design/Layout.php:238
+#: inc/Design/Layout.php:250
 #: src/admin/screens/header-settings.js:240
 msgid "Logo size"
 msgstr "Logo-Größe"
 
-#: inc/Design/Layout.php:239
+#: inc/Design/Layout.php:251
 msgid "Leave empty to use the size recommended by the design. On smartphones the logo is shown a little smaller."
 msgstr "Leer lassen, um die vom Design empfohlene Größe zu nutzen. Auf Smartphones erscheint das Logo etwas kleiner."
 
-#: inc/Design/Layout.php:250
+#: inc/Design/Layout.php:262
 msgid "Keep the header visible when scrolling"
 msgstr "Kopfbereich beim Scrollen sichtbar halten"
 
-#: inc/Design/Layout.php:251
+#: inc/Design/Layout.php:263
 msgid "Leave empty to use the behaviour of the header layout."
 msgstr "Leer lassen, um das Verhalten des gewählten Aufbaus zu nutzen."
 
-#: inc/Design/Layout.php:262
+#: inc/Design/Layout.php:274
 msgid "Link “Back to top” in the footer"
 msgstr "Link „Nach oben“ im Fußbereich"
 
-#: inc/Design/Layout.php:263
+#: inc/Design/Layout.php:275
 msgid "Helps visitors on long pages to get back to the menu quickly."
 msgstr "Hilft Besucherinnen und Besuchern auf langen Seiten, schnell zum Menü zurückzukommen."
 
-#: inc/Design/Layout.php:273
+#: inc/Design/Layout.php:285
 msgid "Appearance of cards"
 msgstr "Aussehen der Karten"
 
-#: inc/Design/Layout.php:274
+#: inc/Design/Layout.php:286
 msgid "Applies to all cards in the style “Card”. Leave empty to use the look of the design."
 msgstr "Gilt für alle Karten im Stil „Karte“. Leer lassen, um das Aussehen des Designs zu nutzen."
 
-#: inc/Design/Layout.php:285
+#: inc/Design/Layout.php:297
 msgid "Corners of cards and boxes"
 msgstr "Ecken von Karten und Kästen"
 
-#: inc/Design/Layout.php:286
+#: inc/Design/Layout.php:298
 msgid "Applies to all card styles. Leave empty to use the corners of the design."
 msgstr "Gilt für alle Kartenstile. Leer lassen, um die Ecken des Designs zu nutzen."
 
-#: inc/Design/Layout.php:297
+#: inc/Design/Layout.php:309
 msgid "Inner spacing of cards"
 msgstr "Innenabstand der Karten"
 
-#: inc/Design/Layout.php:298
+#: inc/Design/Layout.php:310
 msgid "Space between the edge of a card and its content."
 msgstr "Abstand zwischen dem Rand einer Karte und ihrem Inhalt."
 
-#: inc/Design/Layout.php:309
+#: inc/Design/Layout.php:321
 msgid "Design options"
 msgstr "Design-Optionen"
 
-#: inc/Design/Layout.php:310
+#: inc/Design/Layout.php:322
 msgid "Optional variants offered by the active design, for example the original colour."
 msgstr "Wählbare Varianten des aktiven Designs, zum Beispiel die Originalfarbe."
 
-#: inc/Design/Layout.php:349
+#: inc/Design/Layout.php:361
 msgid "Show the name of the organisation next to the logo"
 msgstr "Vereinsnamen neben dem Logo zeigen"
 
-#: inc/Design/Layout.php:349
+#: inc/Design/Layout.php:361
 msgid "Useful if the logo does not contain the name."
 msgstr "Sinnvoll, wenn der Name nicht im Logo steht."
 
-#: inc/Design/Layout.php:350
+#: inc/Design/Layout.php:362
 msgid "Show the subtitle below the name"
 msgstr "Untertitel unter dem Namen zeigen"
 
-#: inc/Design/Layout.php:350
+#: inc/Design/Layout.php:362
 msgid "The subtitle is set under Settings › General (“Tagline”)."
 msgstr "Den Untertitel legst du unter Einstellungen › Allgemein fest („Untertitel“)."
 
-#: inc/Design/Layout.php:351
+#: inc/Design/Layout.php:363
 msgid "Information bar above the header"
 msgstr "Infoleiste über dem Kopfbereich"
 
-#: inc/Design/Layout.php:351
+#: inc/Design/Layout.php:363
 msgid "A narrow bar with phone, e-mail and social media from the organisation details."
 msgstr "Eine schmale Leiste mit Telefon, E-Mail und Social Media aus den Vereinsdaten."
 
-#: inc/Design/Layout.php:352
+#: inc/Design/Layout.php:364
 msgid "Phone number in the information bar"
 msgstr "Telefonnummer in der Infoleiste"
 
-#: inc/Design/Layout.php:353
+#: inc/Design/Layout.php:365
 msgid "E-mail address in the information bar"
 msgstr "E-Mail-Adresse in der Infoleiste"
 
-#: inc/Design/Layout.php:354
+#: inc/Design/Layout.php:366
 msgid "Social media links in the information bar"
 msgstr "Social-Media-Links in der Infoleiste"
 
-#: inc/Design/Layout.php:354
+#: inc/Design/Layout.php:366
 msgid "The addresses are entered under Organisation details › Social media."
 msgstr "Die Adressen trägst du unter Vereinsdaten › Social Media ein."
 
-#: inc/Design/Layout.php:355
+#: inc/Design/Layout.php:367
 msgid "Search in the header"
 msgstr "Suche im Kopfbereich"
 
-#: inc/Design/Layout.php:355
+#: inc/Design/Layout.php:367
 msgid "A search field next to the menu."
 msgstr "Ein Suchfeld neben dem Menü."
 
-#: inc/Design/Layout.php:356
+#: inc/Design/Layout.php:368
 msgid "Breadcrumb navigation below the header"
 msgstr "Brotkrumen-Navigation unter dem Kopfbereich"
 
-#: inc/Design/Layout.php:356
+#: inc/Design/Layout.php:368
 msgid "Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page."
 msgstr "Zeigt, wo eine Seite liegt, z. B. „Startseite › Projekte › Schulgarten“. Nicht auf der Startseite."
 
-#: inc/Design/Layout.php:360
+#: inc/Design/Layout.php:372
 msgid "Order of the footer columns"
 msgstr "Reihenfolge der Spalten im Fußbereich"
 
-#: inc/Design/Layout.php:361
+#: inc/Design/Layout.php:373
 msgid "Change the order of the columns; on smartphones they appear one below the other in this order."
 msgstr "Ändere die Reihenfolge der Spalten; auf Smartphones erscheinen sie in dieser Reihenfolge untereinander."
 
-#: inc/Design/Layout.php:366
+#: inc/Design/Layout.php:378
 msgid "Font size overall"
 msgstr "Schriftgröße insgesamt"
 
-#: inc/Design/Layout.php:366
+#: inc/Design/Layout.php:378
 msgid "Makes all texts a little smaller or larger – helpful for older visitors."
 msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere Besucherinnen und Besucher."
 
-#: inc/Design/Layout.php:367
+#: inc/Design/Layout.php:379
 msgid "Weight of the headings"
 msgstr "Stärke der Überschriften"
 
-#: inc/Design/Layout.php:368
+#: inc/Design/Layout.php:380
 msgid "Line height of texts"
 msgstr "Zeilenabstand der Texte"
 
-#: inc/Design/Layout.php:368
+#: inc/Design/Layout.php:380
 msgid "More space between lines makes long texts easier to read."
 msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
 
-#: inc/Design/Layout.php:369
+#: inc/Design/Layout.php:381
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
 
-#: inc/Design/Layout.php:370
+#: inc/Design/Layout.php:382
 msgid "Responsive font sizes"
 msgstr "Mitwachsende Schriftgrößen"
 
-#: inc/Design/Layout.php:370
+#: inc/Design/Layout.php:382
 msgid "Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply."
 msgstr "Überschriften wachsen und schrumpfen stufenlos mit der Bildschirmbreite. Ausgeschaltet gelten feste Größen."
 
-#: inc/Design/Layout.php:371
+#: inc/Design/Layout.php:383
 msgid "Width of text areas"
 msgstr "Breite der Textbereiche"
 
-#: inc/Design/Layout.php:371
+#: inc/Design/Layout.php:383
 msgid "Narrow text areas are easier to read; wide ones show more side by side."
 msgstr "Schmale Textbereiche lesen sich leichter, breite zeigen mehr nebeneinander."
 
-#: inc/Design/Layout.php:372
+#: inc/Design/Layout.php:384
 msgid "Maximum page width"
 msgstr "Größte Seitenbreite"
 
-#: inc/Design/Layout.php:372
+#: inc/Design/Layout.php:384
 msgid "Width of wide sections such as card grids."
 msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
 
-#: inc/Design/Layout.php:373
+#: inc/Design/Layout.php:385
 msgid "Space between sections"
 msgstr "Abstand zwischen Abschnitten"
 
-#: inc/Design/Layout.php:374
+#: inc/Design/Layout.php:386
 #: src/editor/index.js:196
 msgid "Button style"
 msgstr "Stil der Buttons"
 
-#: inc/Design/Layout.php:375
+#: inc/Design/Layout.php:387
 msgid "Image style"
 msgstr "Stil der Bilder"
 
-#: inc/Design/Layout.php:375
+#: inc/Design/Layout.php:387
 msgid "Applies to images in the content; header images and logos stay unchanged."
 msgstr "Gilt für Bilder im Inhalt; Titelbilder und Logos bleiben unverändert."
 
-#: inc/Design/Layout.php:376
+#: inc/Design/Layout.php:388
 msgid "Always underline links in texts"
 msgstr "Links in Texten immer unterstreichen"
 
-#: inc/Design/Layout.php:376
+#: inc/Design/Layout.php:388
 msgid "Recommended: links can then be recognised without colour."
 msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
 
-#: inc/Design/Layout.php:503
+#: inc/Design/Layout.php:515
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:691
-#: inc/Design/Layout.php:693
+#: inc/Design/Layout.php:703
+#: inc/Design/Layout.php:705
 #: patterns/abschnitt-suche-hilfe.php:19
 #: patterns/hidden-404.php:20
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
 
-#: inc/Design/Layout.php:696
+#: inc/Design/Layout.php:708
 msgid "Search …"
 msgstr "Suchen …"
 
@@ -2275,7 +2363,7 @@ msgstr "Medien"
 #: src/admin/screens/hubs.js:81
 #: src/admin/screens/hubs.js:194
 #: src/admin/screens/index-entries.js:52
-#: src/admin/screens/index-entries.js:256
+#: src/admin/screens/index-entries.js:260
 msgid "Posts"
 msgstr "Beiträge"
 
@@ -2311,11 +2399,11 @@ msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Yo
 msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
 #: inc/kernel/Organization/Organization.php:43
-#: inc/kernel/Organization/Organization.php:235
-#: src/admin/app.js:192
+#: inc/kernel/Organization/Organization.php:241
+#: src/admin/app.js:194
 #: src/admin/screens/hubs.js:284
 #: src/admin/screens/index-entries.js:83
-#: src/admin/screens/index-entries.js:318
+#: src/admin/screens/index-entries.js:322
 #: src/admin/screens/organization.js:112
 #: src/admin/screens/tools.js:30
 msgid "Organisation details"
@@ -2408,19 +2496,19 @@ msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler gepr�
 msgid "BIC"
 msgstr "BIC"
 
-#: inc/kernel/Organization/Organization.php:139
+#: inc/kernel/Organization/Organization.php:140
 msgid "Legal notice page"
 msgstr "Seite für das Impressum"
 
-#: inc/kernel/Organization/Organization.php:140
+#: inc/kernel/Organization/Organization.php:141
 msgid "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/."
 msgstr "Wird im Fußbereich neben der Datenschutzerklärung verlinkt. Automatisch: die veröffentlichte Seite mit der Adresse /impressum/."
 
-#: inc/kernel/Organization/Organization.php:178
+#: inc/kernel/Organization/Organization.php:184
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
 
-#: inc/kernel/Organization/Organization.php:192
+#: inc/kernel/Organization/Organization.php:198
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
 
@@ -2441,6 +2529,80 @@ msgstr "Jemand anderes"
 #, php-format
 msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
 msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."
+
+#: inc/kernel/Transfer/Envelope.php:69
+msgid "The file is larger than 2 MB. Export files of Wir-mittendrin are much smaller – please check that you chose the right file."
+msgstr "Die Datei ist größer als 2 MB. Export-Dateien von Wir-mittendrin sind viel kleiner – bitte prüfe, ob du die richtige Datei gewählt hast."
+
+#: inc/kernel/Transfer/Envelope.php:73
+msgid "This is not an export file of Wir-mittendrin (no valid JSON)."
+msgstr "Das ist keine Export-Datei von Wir-mittendrin (kein gültiges JSON)."
+
+#: inc/kernel/Transfer/Envelope.php:76
+msgid "This file has a different format. Choose an export file of Wir-mittendrin (settings, design or patterns)."
+msgstr "Diese Datei hat ein anderes Format. Wähle eine Export-Datei von Wir-mittendrin (Einstellungen, Design oder Muster)."
+
+#: inc/kernel/Transfer/Envelope.php:79
+msgid "This file was created by a newer or unknown version of Wir-mittendrin and cannot be imported here. Please update Wir-mittendrin first."
+msgstr "Diese Datei stammt aus einer neueren oder unbekannten Version von Wir-mittendrin und lässt sich hier nicht importieren. Aktualisiere Wir-mittendrin bitte zuerst."
+
+#: inc/kernel/Transfer/Envelope.php:82
+msgid "The file is incomplete."
+msgstr "Die Datei ist unvollständig."
+
+#: inc/kernel/Transfer/Envelope.php:85
+msgid "The file was changed or damaged after the export (checksum does not match). Export it again."
+msgstr "Die Datei wurde nach dem Export verändert oder beschädigt (die Prüfsumme stimmt nicht). Exportiere sie bitte noch einmal."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:138
+msgid "This area does not exist here (for example a module of the companion plugin that is not installed). It is skipped."
+msgstr "Diesen Bereich gibt es hier nicht (zum Beispiel ein Modul des Begleitplugins, das nicht installiert ist). Er wird übersprungen."
+
+#. translators: %s: list of setting keys.
+#: inc/kernel/Transfer/SettingsTransfer.php:150
+#, php-format
+msgid "Not known in this version and therefore not imported: %s"
+msgstr "In dieser Version unbekannt und deshalb nicht importiert: %s"
+
+#. translators: %s: setting label.
+#: inc/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to an image of the other website and is not imported. Choose the image here again."
+msgstr "„%s“ verweist auf ein Bild der anderen Webseite und wird nicht übernommen. Wähle das Bild hier neu aus."
+
+#. translators: %s: setting label.
+#: inc/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to a page of the other website and is not imported. Choose the page here again."
+msgstr "„%s“ verweist auf eine Seite der anderen Webseite und wird nicht übernommen. Wähle die Seite hier neu aus."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:162
+#: inc/kernel/Transfer/SettingsTransfer.php:211
+msgid "There is an unpublished draft in this area. Publish or discard it first."
+msgstr "In diesem Bereich gibt es einen nicht veröffentlichten Entwurf. Veröffentliche oder verwirf ihn zuerst."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:190
+#: inc/kernel/Transfer/SettingsTransfer.php:208
+msgid "You are not allowed to change this area."
+msgstr "Du darfst diesen Bereich nicht ändern."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:205
+msgid "This area does not exist here."
+msgstr "Diesen Bereich gibt es hier nicht."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:220
+msgid "Already identical – nothing to do."
+msgstr "Schon gleich – nichts zu tun."
+
+#: inc/kernel/Transfer/SettingsTransfer.php:226
+msgid "Someone changed this area at the same moment. Please try again."
+msgstr "Jemand hat diesen Bereich im selben Moment geändert. Bitte versuche es noch einmal."
+
+#. translators: %s: technical validation message.
+#: inc/kernel/Transfer/SettingsTransfer.php:263
+#, php-format
+msgid "The values in the file are not valid: %s"
+msgstr "Die Werte in der Datei sind nicht gültig: %s"
 
 #: inc/kernel/Updates/SignatureVerifier.php:115
 msgid "Checking the origin of the Wir-mittendrin update …"
@@ -6404,137 +6566,132 @@ msgstr "„Hier kann ich so sein, wie ich bin. Und am Donnerstag koche ich für 
 msgid "Member of the club"
 msgstr "Mitglied des Vereins"
 
-#: src/admin/app.js:129
+#: src/admin/app.js:131
 #: src/admin/hooks/use-designs.js:214
 #: src/admin/hooks/use-section.js:149
 msgid "Published. The changes are now visible on your website."
 msgstr "Veröffentlicht. Die Änderungen sind jetzt auf deiner Webseite sichtbar."
 
-#: src/admin/app.js:159
+#: src/admin/app.js:161
 msgid "Publish all changes?"
 msgstr "Alle Änderungen veröffentlichen?"
 
 #. translators: %d: number of changes.
-#: src/admin/app.js:167
+#: src/admin/app.js:169
 #, js-format
 msgid "%d change becomes visible on your website:"
 msgid_plural "%d changes become visible on your website:"
 msgstr[0] "%d Änderung wird auf deiner Webseite sichtbar:"
 msgstr[1] "%d Änderungen werden auf deiner Webseite sichtbar:"
 
-#: src/admin/app.js:184
+#: src/admin/app.js:186
 #: src/admin/screens/tools.js:25
 msgid "Header, footer and boxes"
 msgstr "Kopfbereich, Fußbereich und Boxen"
 
-#: src/admin/app.js:199
+#: src/admin/app.js:201
 #: src/admin/screens/hubs.js:295
 #: src/admin/screens/index-entries.js:87
 #: src/admin/screens/modules.js:45
-#: src/admin/screens/tools.js:36
+#: src/admin/screens/tools.js:47
 msgid "Modules"
 msgstr "Module"
 
-#: src/admin/app.js:202
+#: src/admin/app.js:204
 #: src/admin/screens/admin-settings.js:31
 #: src/admin/screens/hubs.js:345
+#: src/admin/screens/import-export.js:27
+#: src/admin/screens/import-export.js:103
 #: src/admin/screens/index-entries.js:112
 #: src/admin/screens/tools.js:33
 msgid "Settings"
 msgstr "Einstellungen"
 
-#: src/admin/app.js:205
+#: src/admin/app.js:207
 #: src/admin/screens/hubs.js:304
 #: src/admin/screens/index-entries.js:92
+#: src/admin/screens/tools.js:53
 msgid "Forms"
 msgstr "Formulare"
 
-#: src/admin/app.js:208
+#: src/admin/app.js:210
 #: src/admin/screens/hubs.js:313
 #: src/admin/screens/index-entries.js:97
+#: src/admin/screens/tools.js:59
 msgid "Donations"
 msgstr "Spenden"
 
-#: src/admin/app.js:211
+#: src/admin/app.js:213
 #: src/admin/screens/hubs.js:322
 #: src/admin/screens/index-entries.js:102
+#: src/admin/screens/tools.js:65
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: src/admin/app.js:215
+#: src/admin/app.js:217
 #: src/admin/screens/hubs.js:331
 #: src/admin/screens/index-entries.js:107
+#: src/admin/screens/tools.js:71
 msgid "Search engines"
 msgstr "Suchmaschinen"
 
-#: src/admin/app.js:220
+#: src/admin/app.js:222
 msgid "Earlier versions remain available under “Tools”."
 msgstr "Frühere Stände bleiben unter „Werkzeuge“ erhalten."
 
-#: src/admin/app.js:240
-#: src/admin/screens/assistant.js:27
-#: src/admin/screens/boxes.js:172
-#: src/admin/screens/header-settings.js:254
-#: src/admin/screens/help.js:16
-#: src/admin/screens/help.js:35
-#: src/admin/screens/help.js:61
-#: src/admin/screens/help.js:86
-msgid "Design"
-msgstr "Design"
-
 #. translators: %d: number of unpublished changes.
-#: src/admin/app.js:254
+#: src/admin/app.js:256
 #, js-format
 msgid "Draft: %d"
 msgstr "Entwurf: %d"
 
-#: src/admin/app.js:257
+#: src/admin/app.js:259
 #: src/admin/screens/cockpit.js:19
 msgid "published"
 msgstr "veröffentlicht"
 
-#: src/admin/app.js:266
+#: src/admin/app.js:268
 msgid "Expert mode (set by the administration)"
 msgstr "Expertenmodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:270
+#: src/admin/app.js:272
 msgid "Beginner mode (set by the administration)"
 msgstr "Einsteigermodus (von der Verwaltung vorgegeben)"
 
-#: src/admin/app.js:277
+#: src/admin/app.js:279
 msgid "Operating mode"
 msgstr "Bedienmodus"
 
-#: src/admin/app.js:281
+#: src/admin/app.js:283
 msgid "Beginner"
 msgstr "Einsteiger"
 
-#: src/admin/app.js:285
+#: src/admin/app.js:287
 msgid "Expert"
 msgstr "Experte"
 
-#: src/admin/app.js:309
+#: src/admin/app.js:311
 #: src/admin/screens/assistant.js:154
 msgid "View website"
 msgstr "Zur Webseite"
 
-#: src/admin/app.js:466
+#: src/admin/app.js:468
 msgid "Skip to content"
 msgstr "Zum Inhalt springen"
 
-#: src/admin/app.js:481
+#: src/admin/app.js:483
 msgid "Leave without saving?"
 msgstr "Ohne Speichern verlassen?"
 
-#: src/admin/app.js:482
+#: src/admin/app.js:484
 msgid "Leave page"
 msgstr "Seite verlassen"
 
-#: src/admin/app.js:483
+#: src/admin/app.js:485
 msgid "Stay here"
 msgstr "Hier bleiben"
 
-#: src/admin/app.js:489
+#: src/admin/app.js:491
 msgid "Your last changes have not been saved as a draft yet. If you leave now, they will be lost."
 msgstr "Deine letzten Änderungen sind noch nicht als Entwurf gespeichert. Wenn du jetzt gehst, gehen sie verloren."
 
@@ -6774,7 +6931,7 @@ msgstr "Farben und Schrift"
 #: src/admin/screens/assistant.js:32
 #: src/admin/screens/hubs.js:230
 #: src/admin/screens/index-entries.js:68
-#: src/admin/screens/index-entries.js:131
+#: src/admin/screens/index-entries.js:135
 #: src/admin/screens/page-layouts.js:23
 msgid "Home page"
 msgstr "Startseite"
@@ -7087,6 +7244,7 @@ msgid "Back"
 msgstr "Zurück"
 
 #: src/admin/screens/assistant.js:958
+#: src/admin/screens/import-export.js:290
 msgid "Skip"
 msgstr "Überspringen"
 
@@ -7164,7 +7322,7 @@ msgid "Action"
 msgstr "Aktion"
 
 #: src/admin/screens/boxes.js:128
-#: src/admin/screens/tools.js:176
+#: src/admin/screens/tools.js:213
 msgid "Open page"
 msgstr "Seite öffnen"
 
@@ -7190,7 +7348,7 @@ msgstr "Standard"
 #: src/admin/screens/boxes.js:178
 #: src/admin/screens/hubs.js:176
 #: src/admin/screens/index-entries.js:44
-#: src/admin/screens/index-entries.js:243
+#: src/admin/screens/index-entries.js:247
 msgid "Boxes and sections"
 msgstr "Boxen und Abschnitte"
 
@@ -7368,7 +7526,7 @@ msgstr "Schnell erledigt"
 
 #: src/admin/screens/cockpit.js:295
 #: src/admin/screens/help.js:186
-#: src/admin/screens/index-entries.js:167
+#: src/admin/screens/index-entries.js:171
 #: src/admin/screens/quick-start.js:122
 msgid "Quick start"
 msgstr "Schnellstart"
@@ -7558,8 +7716,8 @@ msgstr "Noch keine früheren Versionen. Bei jedem Veröffentlichen wird eine Ver
 #: src/admin/screens/colors-fonts.js:191
 #: src/admin/screens/colors-fonts.js:200
 #: src/admin/screens/plugin-settings.js:371
-#: src/admin/screens/tools.js:90
-#: src/admin/screens/tools.js:102
+#: src/admin/screens/tools.js:127
+#: src/admin/screens/tools.js:139
 msgid "Restore"
 msgstr "Wiederherstellen"
 
@@ -7720,7 +7878,7 @@ msgstr "Deine Anpassungen in „%s“ bleiben gespeichert."
 #: src/admin/screens/designs.js:196
 #: src/admin/screens/hubs.js:129
 #: src/admin/screens/index-entries.js:24
-#: src/admin/screens/index-entries.js:180
+#: src/admin/screens/index-entries.js:184
 msgid "Designs"
 msgstr "Designs"
 
@@ -7940,7 +8098,7 @@ msgstr "Überblenden"
 #: src/admin/screens/fine-tuning.js:189
 #: src/admin/screens/hubs.js:185
 #: src/admin/screens/index-entries.js:48
-#: src/admin/screens/index-entries.js:269
+#: src/admin/screens/index-entries.js:273
 msgid "Fonts and layout"
 msgstr "Schrift und Layout"
 
@@ -7975,7 +8133,7 @@ msgstr "Standardeinstellungen der Slider"
 #: src/admin/screens/fine-tuning.js:277
 #: src/admin/screens/hubs.js:203
 #: src/admin/screens/index-entries.js:56
-#: src/admin/screens/index-entries.js:282
+#: src/admin/screens/index-entries.js:286
 msgid "Motion and sliders"
 msgstr "Bewegung und Slider"
 
@@ -8002,7 +8160,7 @@ msgstr "Slider auf kleinen Bildschirmen"
 #: src/admin/screens/fine-tuning.js:326
 #: src/admin/screens/hubs.js:212
 #: src/admin/screens/index-entries.js:60
-#: src/admin/screens/index-entries.js:295
+#: src/admin/screens/index-entries.js:299
 msgid "Mobile view"
 msgstr "Mobile Darstellung"
 
@@ -8025,7 +8183,7 @@ msgstr "Vorschau öffnen"
 #: src/admin/screens/fine-tuning.js:365
 #: src/admin/screens/hubs.js:221
 #: src/admin/screens/index-entries.js:64
-#: src/admin/screens/index-entries.js:305
+#: src/admin/screens/index-entries.js:309
 msgid "Accessibility"
 msgstr "Barrierefreiheit"
 
@@ -8126,7 +8284,7 @@ msgstr "Nach unten"
 #: src/admin/screens/footer-settings.js:297
 #: src/admin/screens/hubs.js:158
 #: src/admin/screens/index-entries.js:36
-#: src/admin/screens/index-entries.js:220
+#: src/admin/screens/index-entries.js:224
 msgid "Footer"
 msgstr "Fußbereich"
 
@@ -8209,7 +8367,7 @@ msgstr "Das Logo gilt für alle Designs und wird auch im Fußbereich und als kle
 #: src/admin/screens/header-settings.js:194
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
-#: src/admin/screens/index-entries.js:208
+#: src/admin/screens/index-entries.js:212
 msgid "Header"
 msgstr "Kopfbereich"
 
@@ -8486,7 +8644,7 @@ msgid "Go there"
 msgstr "Direkt dorthin"
 
 #: src/admin/screens/help.js:248
-#: src/admin/screens/index-entries.js:342
+#: src/admin/screens/index-entries.js:359
 msgid "Beginner and expert mode"
 msgstr "Einsteiger- und Expertenmodus"
 
@@ -8588,7 +8746,7 @@ msgstr "Abschnitte der Startseite im Seitenaufbau"
 
 #: src/admin/screens/hubs.js:239
 #: src/admin/screens/index-entries.js:72
-#: src/admin/screens/index-entries.js:144
+#: src/admin/screens/index-entries.js:148
 #: src/admin/screens/page-layouts.js:146
 msgid "Page layouts"
 msgstr "Seitenlayouts"
@@ -8643,101 +8801,291 @@ msgstr "Bedienmodus für die Rollen deines Teams"
 
 #: src/admin/screens/hubs.js:354
 #: src/admin/screens/index-entries.js:116
-#: src/admin/screens/index-entries.js:332
-#: src/admin/screens/tools.js:217
+#: src/admin/screens/index-entries.js:336
+#: src/admin/screens/tools.js:254
 msgid "Tools"
 msgstr "Werkzeuge"
 
 #: src/admin/screens/hubs.js:355
-#: src/admin/screens/index-entries.js:331
+#: src/admin/screens/index-entries.js:335
 msgid "Backups and earlier versions"
 msgstr "Sicherungen und frühere Stände"
 
 #: src/admin/screens/hubs.js:363
+#: src/admin/screens/import-export.js:562
+#: src/admin/screens/index-entries.js:120
+#: src/admin/screens/index-entries.js:345
+msgid "Import and export"
+msgstr "Import und Export"
+
+#: src/admin/screens/hubs.js:364
+msgid "Transfer settings, a design or patterns"
+msgstr "Einstellungen, ein Design oder Muster übertragen"
+
+#: src/admin/screens/hubs.js:372
 msgid "Privacy (WordPress)"
 msgstr "Datenschutz (WordPress)"
 
-#: src/admin/screens/hubs.js:364
+#: src/admin/screens/hubs.js:373
 msgid "Page with your privacy policy"
 msgstr "Seite mit deiner Datenschutzerklärung"
 
-#: src/admin/screens/index-entries.js:134
+#: src/admin/screens/import-export.js:40
+msgid "(empty)"
+msgstr "(leer)"
+
+#: src/admin/screens/import-export.js:43
+msgid "on"
+msgstr "an"
+
+#: src/admin/screens/import-export.js:46
+msgid "off"
+msgstr "aus"
+
+#: src/admin/screens/import-export.js:94
+msgid "Export"
+msgstr "Exportieren"
+
+#: src/admin/screens/import-export.js:97
+msgid "Saves a file on your computer. It contains no pages, posts, images or messages – only the chosen settings."
+msgstr "Speichert eine Datei auf deinem Computer. Sie enthält keine Seiten, Beiträge, Bilder oder Nachrichten – nur die gewählten Einstellungen."
+
+#: src/admin/screens/import-export.js:139
+msgid "Export settings"
+msgstr "Einstellungen exportieren"
+
+#. translators: %s: design name.
+#: src/admin/screens/import-export.js:155
+#, js-format
+msgid "%s (active)"
+msgstr "%s (aktiv)"
+
+#: src/admin/screens/import-export.js:163
+msgid "Colours, fonts, header and footer of this design, including your adjustments."
+msgstr "Farben, Schriften, Kopf- und Fußbereich dieses Designs, mit deinen Anpassungen."
+
+#: src/admin/screens/import-export.js:179
+msgid "Export design"
+msgstr "Design exportieren"
+
+#. translators: %d: number of patterns.
+#: src/admin/screens/import-export.js:189
+#, js-format
+msgid "%d own pattern."
+msgid_plural "%d own patterns."
+msgstr[0] "%d eigenes Muster."
+msgstr[1] "%d eigene Muster."
+
+#: src/admin/screens/import-export.js:197
+msgid "There are no own patterns yet."
+msgstr "Es gibt noch keine eigenen Muster."
+
+#: src/admin/screens/import-export.js:208
+msgid "Export patterns"
+msgstr "Muster exportieren"
+
+#: src/admin/screens/import-export.js:225
+msgid "(name exists – added as a copy)"
+msgstr "(Name vorhanden – kommt als Kopie dazu)"
+
+#: src/admin/screens/import-export.js:242
+msgid "No changes."
+msgstr "Keine Änderungen."
+
+#: src/admin/screens/import-export.js:250
+msgid "Setting"
+msgstr "Einstellung"
+
+#: src/admin/screens/import-export.js:254
+msgid "Now"
+msgstr "Jetzt"
+
+#: src/admin/screens/import-export.js:257
+msgid "From the file"
+msgstr "Aus der Datei"
+
+#: src/admin/screens/import-export.js:286
+msgid "Apply"
+msgstr "Übernehmen"
+
+#: src/admin/screens/import-export.js:288
+msgid "Merge"
+msgstr "Zusammenführen"
+
+#: src/admin/screens/import-export.js:294
+msgid "cannot be imported"
+msgstr "nicht importierbar"
+
+#: src/admin/screens/import-export.js:296
+msgid "already identical"
+msgstr "schon gleich"
+
+#. translators: %s: area name.
+#: src/admin/screens/import-export.js:308
+#, js-format
+msgid "What should happen with “%s”?"
+msgstr "Was soll mit „%s“ passieren?"
+
+#: src/admin/screens/import-export.js:334
+msgid "Show changes (only values you have not changed here)"
+msgstr "Änderungen zeigen (nur Werte, die du hier noch nicht geändert hast)"
+
+#: src/admin/screens/import-export.js:338
+msgid "Show changes"
+msgstr "Änderungen zeigen"
+
+#: src/admin/screens/import-export.js:409
+msgid "Import finished. The previous state was backed up."
+msgstr "Import abgeschlossen. Der bisherige Stand wurde gesichert."
+
+#: src/admin/screens/import-export.js:415
+msgid "Restore earlier state"
+msgstr "Früheren Stand wiederherstellen"
+
+#: src/admin/screens/import-export.js:433
+#: src/admin/screens/import-export.js:528
+msgid "Import"
+msgstr "Importieren"
+
+#: src/admin/screens/import-export.js:436
+msgid "Choose an export file of Wir-mittendrin. You first see what would change – nothing is changed before you confirm."
+msgstr "Wähle eine Export-Datei von Wir-mittendrin. Du siehst zuerst, was sich ändern würde – vor deiner Bestätigung ändert sich nichts."
+
+#: src/admin/screens/import-export.js:442
+msgid "Export file (.json)"
+msgstr "Export-Datei (.json)"
+
+#. translators: 1: kind of file, 2: product version, 3: date.
+#: src/admin/screens/import-export.js:462
+#, js-format
+msgid "%1$s · created with Wir-mittendrin %2$s · %3$s"
+msgstr "%1$s · erstellt mit Wir-mittendrin %2$s · %3$s"
+
+#: src/admin/screens/import-export.js:498
+msgid "Import…"
+msgstr "Importieren …"
+
+#: src/admin/screens/import-export.js:505
+msgid "Result"
+msgstr "Ergebnis"
+
+#: src/admin/screens/import-export.js:527
+msgid "Import now?"
+msgstr "Jetzt importieren?"
+
+#. translators: %d: number of areas.
+#: src/admin/screens/import-export.js:535
+#, js-format
+msgid "%d area will be changed. The current state is backed up first and can be restored under “Tools”."
+msgid_plural "%d areas will be changed. The current state is backed up first and can be restored under “Tools”."
+msgstr[0] "%d Bereich wird geändert. Der aktuelle Stand wird vorher gesichert und lässt sich unter „Werkzeuge“ wiederherstellen."
+msgstr[1] "%d Bereiche werden geändert. Der aktuelle Stand wird vorher gesichert und lässt sich unter „Werkzeuge“ wiederherstellen."
+
+#: src/admin/screens/import-export.js:563
+msgid "Save settings, a design or your own patterns as a file and use them on another Wir-mittendrin website."
+msgstr "Einstellungen, ein Design oder eigene Muster als Datei sichern und auf einer anderen Wir-mittendrin-Webseite verwenden."
+
+#: src/admin/screens/import-export.js:569
+msgid "Transfer settings between two websites, for example from a test website to the real one."
+msgstr "Einstellungen zwischen zwei Webseiten übertragen, zum Beispiel von einer Testseite auf die echte Webseite."
+
+#: src/admin/screens/import-export.js:573
+msgid "Only the areas you choose change. Pages, posts, images and messages are not part of the file."
+msgstr "Nur die gewählten Bereiche ändern sich. Seiten, Beiträge, Bilder und Nachrichten sind nicht Teil der Datei."
+
+#: src/admin/screens/import-export.js:577
+msgid "Use “Merge” if you have already adjusted this website: then only values you have not changed yet are taken over."
+msgstr "Nimm „Zusammenführen“, wenn du diese Webseite schon angepasst hast: Dann werden nur Werte übernommen, die du hier noch nicht geändert hast."
+
+#: src/admin/screens/import-export.js:581
+msgid "Depending on the area: organisation details, header and footer, colours or modules."
+msgstr "Je nach Bereich: Vereinsdaten, Kopf- und Fußbereich, Farben oder Module."
+
+#: src/admin/screens/import-export.js:585
+msgid "Before every import the current state is backed up. Restore it under “Tools”."
+msgstr "Vor jedem Import wird der aktuelle Stand gesichert. Wiederherstellen kannst du ihn unter „Werkzeuge“."
+
+#: src/admin/screens/index-entries.js:138
 msgid "start page, front page, first page, sections, page structure, banner"
 msgstr "Startseite, Titelseite, erste Seite, Abschnitte, Seitenaufbau, Banner"
 
-#: src/admin/screens/index-entries.js:147
+#: src/admin/screens/index-entries.js:151
 msgid "templates, patterns, sections, layout, ready-made, page template"
 msgstr "Vorlagen, Muster, Abschnitte, Aufbau, fertig, Seitenvorlage"
 
-#: src/admin/screens/index-entries.js:157
+#: src/admin/screens/index-entries.js:161
 msgid "Setup assistant"
 msgstr "Einrichtungsassistent"
 
-#: src/admin/screens/index-entries.js:160
+#: src/admin/screens/index-entries.js:164
 msgid "set up, first steps, wizard, start, setup"
 msgstr "einrichten, erste Schritte, Assistent, Start, Einrichtung"
 
-#: src/admin/screens/index-entries.js:170
+#: src/admin/screens/index-entries.js:174
 msgid "new page, new post, create, write, add to menu"
 msgstr "neue Seite, neuer Beitrag, anlegen, schreiben, ins Menü"
 
-#: src/admin/screens/index-entries.js:183
+#: src/admin/screens/index-entries.js:187
 msgid "change design, look, appearance, theme, style, switch design"
 msgstr "design ändern, aussehen, erscheinungsbild, theme, stil, design wechseln"
 
-#: src/admin/screens/index-entries.js:196
+#: src/admin/screens/index-entries.js:200
 msgid "colour, main colour, background, font, typeface, text size, readable"
 msgstr "farbe, hauptfarbe, hintergrund, schrift, schriftart, schriftgröße, lesbar"
 
-#: src/admin/screens/index-entries.js:207
+#: src/admin/screens/index-entries.js:211
 msgid "Logo and logo size"
 msgstr "Logo und Logo-Größe"
 
-#: src/admin/screens/index-entries.js:210
+#: src/admin/screens/index-entries.js:214
 msgid "bigger logo, smaller logo, logo size, header, top of the page, donate button"
 msgstr "logo größer, logo kleiner, logogröße, kopfbereich, header, oben auf der seite, spenden-button"
 
-#: src/admin/screens/index-entries.js:223
+#: src/admin/screens/index-entries.js:227
 msgid "bottom of the page, imprint link, back to top"
 msgstr "unten auf der seite, footer, impressum-link, nach oben"
 
-#: src/admin/screens/index-entries.js:236
+#: src/admin/screens/index-entries.js:240
 msgid "menu, menu item, submenu, order of pages"
 msgstr "menü, menüpunkt, untermenü, reihenfolge der seiten"
 
-#: src/admin/screens/index-entries.js:246
+#: src/admin/screens/index-entries.js:250
 msgid "cards, boxes, shadow, corners, rounded, spacing"
 msgstr "karten, boxen, kästen, schatten, ecken, abgerundet, abstand"
 
-#: src/admin/screens/index-entries.js:259
+#: src/admin/screens/index-entries.js:263
 msgid "blog, news, cards, list, magazine, author, related posts"
 msgstr "Blog, Neuigkeiten, Karten, Liste, Magazin, Autor, ähnliche Beiträge"
 
-#: src/admin/screens/index-entries.js:272
+#: src/admin/screens/index-entries.js:276
 msgid "font size, line height, bold, width, spacing, buttons, images"
 msgstr "Schriftgröße, Zeilenabstand, fett, Breite, Abstand, Buttons, Bilder"
 
-#: src/admin/screens/index-entries.js:285
+#: src/admin/screens/index-entries.js:289
 msgid "animation, slider, slideshow, carousel, autoplay"
 msgstr "Animation, Slider, Slideshow, Karussell, automatisch abspielen"
 
-#: src/admin/screens/index-entries.js:298
+#: src/admin/screens/index-entries.js:302
 msgid "smartphone, tablet, mobile, small screen"
 msgstr "Smartphone, Handy, Tablet, mobil, kleiner Bildschirm"
 
-#: src/admin/screens/index-entries.js:308
+#: src/admin/screens/index-entries.js:312
 msgid "accessible, barrier-free, readability, contrast, reduce motion"
 msgstr "barrierefrei, zugänglich, Lesbarkeit, Kontrast, Bewegung reduzieren"
 
-#: src/admin/screens/index-entries.js:321
+#: src/admin/screens/index-entries.js:325
 msgid "address, email, phone, bank account, iban, contact"
 msgstr "adresse, e-mail, telefon, bankverbindung, konto, iban, kontakt"
 
-#: src/admin/screens/index-entries.js:334
+#: src/admin/screens/index-entries.js:338
 msgid "backup, restore, undo, earlier version"
 msgstr "sicherung, backup, wiederherstellen, rückgängig, frühere version"
 
-#: src/admin/screens/index-entries.js:345
+#: src/admin/screens/index-entries.js:348
+msgid "export, import, file, transfer, move, copy settings, another website"
+msgstr "Export, Import, Datei, übertragen, umziehen, Einstellungen kopieren, andere Webseite"
+
+#: src/admin/screens/index-entries.js:362
 msgid "more settings, all options, simple view"
 msgstr "mehr einstellungen, alle optionen, einfache ansicht"
 
@@ -9708,81 +10056,97 @@ msgstr "Tipp: Gib jedem Foto in der Mediathek einen kurzen Alternativtext und un
 msgid "How should the photos be shown?"
 msgstr "Wie sollen die Fotos gezeigt werden?"
 
-#: src/admin/screens/tools.js:62
-msgid "No design backups yet. A backup is created automatically before a design is reset."
-msgstr "Noch keine Design-Sicherungen. Vor dem Zurücksetzen eines Designs wird automatisch eine angelegt."
+#: src/admin/screens/tools.js:36
+msgid "Animations and effects"
+msgstr "Animationen und Effekte"
 
-#: src/admin/screens/tools.js:71
+#: src/admin/screens/tools.js:41
+msgid "Sliders"
+msgstr "Slider"
+
+#: src/admin/screens/tools.js:97
+msgid "No design backups yet. A backup is created automatically before a design is reset or imported."
+msgstr "Noch keine Design-Sicherungen. Vor jedem Zurücksetzen oder Import eines Designs entsteht automatisch eine Sicherung."
+
+#: src/admin/screens/tools.js:106
 msgid "before restoring"
 msgstr "vor dem Wiederherstellen"
 
-#: src/admin/screens/tools.js:72
+#: src/admin/screens/tools.js:107
+msgid "before an import"
+msgstr "vor einem Import"
+
+#: src/admin/screens/tools.js:108
+msgid "before importing demo content"
+msgstr "vor dem Import von Demo-Inhalten"
+
+#: src/admin/screens/tools.js:109
 msgid "before resetting"
 msgstr "vor dem Zurücksetzen"
 
 #. translators: %s: design name.
-#: src/admin/screens/tools.js:99
+#: src/admin/screens/tools.js:136
 #, js-format
 msgid "Restore the backup of “%s”?"
 msgstr "Sicherung von „%s“ wiederherstellen?"
 
-#: src/admin/screens/tools.js:112
+#: src/admin/screens/tools.js:149
 msgid "The backup was restored. The previous state was backed up as well."
 msgstr "Die Sicherung wurde wiederhergestellt. Der vorherige Stand wurde ebenfalls gesichert."
 
-#: src/admin/screens/tools.js:125
+#: src/admin/screens/tools.js:162
 msgid "Colours, fonts, header and footer of this design go back to the state of the backup. Content stays unchanged. The current state is backed up first."
 msgstr "Farben, Schriften, Kopf- und Fußbereich dieses Designs gehen auf den Stand der Sicherung zurück. Inhalte bleiben unverändert. Der aktuelle Stand wird vorher gesichert."
 
-#: src/admin/screens/tools.js:150
+#: src/admin/screens/tools.js:187
 msgid "No backups yet."
 msgstr "Noch keine Sicherungen."
 
-#: src/admin/screens/tools.js:169
+#: src/admin/screens/tools.js:206
 msgid "The backup was loaded as a draft. Check it and publish it to make it visible."
 msgstr "Die Sicherung wurde als Entwurf geladen. Prüfe sie und veröffentliche sie, damit sie sichtbar wird."
 
-#: src/admin/screens/tools.js:200
+#: src/admin/screens/tools.js:237
 msgid "Load as draft"
 msgstr "Als Entwurf laden"
 
-#: src/admin/screens/tools.js:218
+#: src/admin/screens/tools.js:255
 msgid "Backups and earlier versions of your settings."
 msgstr "Sicherungen und frühere Stände deiner Einstellungen."
 
-#: src/admin/screens/tools.js:224
+#: src/admin/screens/tools.js:261
 msgid "Return to an earlier state of your design or settings."
 msgstr "Zu einem früheren Stand deiner Gestaltung oder Einstellungen zurückkehren."
 
-#: src/admin/screens/tools.js:228
+#: src/admin/screens/tools.js:265
 msgid "Only the chosen area goes back. Content such as pages and images is never affected."
 msgstr "Nur der gewählte Bereich geht zurück. Inhalte wie Seiten und Bilder sind nie betroffen."
 
-#: src/admin/screens/tools.js:232
+#: src/admin/screens/tools.js:269
 msgid "Use the newest backup that still looked right."
 msgstr "Nimm die neueste Sicherung, die noch richtig aussah."
 
-#: src/admin/screens/tools.js:236
+#: src/admin/screens/tools.js:273
 msgid "Depending on the area: header, footer, colours or organisation details."
 msgstr "Je nach Bereich: Kopfbereich, Fußbereich, Farben oder Vereinsdaten."
 
-#: src/admin/screens/tools.js:240
+#: src/admin/screens/tools.js:277
 msgid "Before restoring, the current state is backed up as well."
 msgstr "Vor dem Wiederherstellen wird auch der aktuelle Stand gesichert."
 
-#: src/admin/screens/tools.js:251
+#: src/admin/screens/tools.js:288
 msgid "Design backups"
 msgstr "Design-Sicherungen"
 
-#: src/admin/screens/tools.js:273
+#: src/admin/screens/tools.js:310
 msgid "Nothing to restore"
 msgstr "Nichts wiederherzustellen"
 
-#: src/admin/screens/tools.js:275
+#: src/admin/screens/tools.js:312
 msgid "There are no backups you may restore."
 msgstr "Es gibt keine Sicherungen, die du wiederherstellen darfst."
 
-#: src/admin/screens/tools.js:282
+#: src/admin/screens/tools.js:319
 msgid "Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar."
 msgstr "Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder her: Öffne die Seite und wähle in der Seitenleiste „Revisionen“."
 

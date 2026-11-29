@@ -115,6 +115,10 @@ export const NAV = () => [
 				path: '/verwalten/werkzeuge',
 				label: __( 'Tools', 'wir-mittendrin' ),
 			},
+			{
+				path: '/verwalten/import-export',
+				label: __( 'Import and export', 'wir-mittendrin' ),
+			},
 		],
 	},
 	{ path: '/hilfe', label: __( 'Help', 'wir-mittendrin' ), task: 'help' },
@@ -332,6 +336,19 @@ export const SCREEN_INDEX = () => [
 		area: __( 'Tools', 'wir-mittendrin' ),
 		keywords: [
 			__( 'backup, restore, undo, earlier version', 'wir-mittendrin' ),
+		],
+	},
+	{
+		id: 'screen-import-export',
+		task: 'manage',
+		route: '/verwalten/import-export',
+		label: __( 'Import and export', 'wir-mittendrin' ),
+		area: __( 'Manage the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'export, import, file, transfer, move, copy settings, another website',
+				'wir-mittendrin'
+			),
 		],
 	},
 	{

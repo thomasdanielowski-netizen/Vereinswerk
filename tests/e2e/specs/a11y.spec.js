@@ -64,6 +64,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 			'/verwalten/module',
 			'/verwalten/einstellungen',
 			'/verwalten/werkzeuge',
+			'/verwalten/import-export',
 			'/hilfe',
 			'/gestalten/startseite',
 			'/gestalten/seitenlayouts',

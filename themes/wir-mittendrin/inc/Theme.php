@@ -8,6 +8,7 @@
 namespace WirMittendrin\Theme;
 
 use WirMittendrin\Theme\Admin\AdminRestController;
+use WirMittendrin\Theme\Admin\TransferController;
 use WirMittendrin\Theme\Admin\AdminSettings;
 use WirMittendrin\Theme\Admin\AdminShell;
 use WirMittendrin\Theme\Admin\Assistant;
@@ -53,6 +54,7 @@ final class Theme {
 		PatternLibrary::register();
 		AdminShell::register();
 		AdminRestController::register();
+		TransferController::register();
 		MediaFilter::register();
 		AdminSettings::register();
 		EditingLock::register();

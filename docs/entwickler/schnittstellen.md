@@ -20,6 +20,10 @@ Alle Antworten mit vertraulichen Daten senden `Cache-Control: private, no-store`
 | `/designs/{design}/reset` | POST | dto. | Gestaltung eines Designs zurücksetzen (legt vorher eine Sicherung an) |
 | `/designs/draft` | PATCH / DELETE | dto. | Design-Entwurf ändern / verwerfen (`changes`: Pfad → Wert, `null` entfernt) |
 | `/designs/draft/publish` | POST | dto. | Design-Entwurf veröffentlichen (409 bei Konflikt mit Site Editor; `force: true` nach ausdrücklicher Wahl) |
+| `/transfer` | GET | Aufgabe `manage` (`manage_options`) | Was sich exportieren lässt: erlaubte Einstellungsbereiche, Designs (nur mit Aufgabe `design`), Zahl eigener Muster |
+| `/transfer/export` | GET | dto. | Export-Datei: `type=settings` (`sections[]`), `design` (`design`) oder `patterns` |
+| `/transfer/preview` | POST | dto. | Vorschau je Bereich (`file`: Dateiinhalt als Text); Status `changed`, `same`, `error`, `unknown`; Änderungen je Modus, Hinweise, Fehler |
+| `/transfer/import` | POST | dto.; je Bereich zusätzlich dessen Capability | Import (`file`, `choices`: Bereich → `apply`, `merge`, `skip`); vorher Sicherung (Store bzw. Design-Sicherung `import`) |
 | `/designs/versions` | GET | dto. | Gestaltungsversionen (Revisionen der Global Styles) |
 | `/designs/versions/{id}/restore` | POST | dto. | Gestaltungsversion wiederherstellen |
 | `/designs/backups` | GET | dto. | Design-Sicherungen (ohne Daten) |
@@ -56,6 +60,7 @@ Zusätzlich:
 | `wir_mittendrin_design_switched` | `string $design, string $previous` | Design gewechselt |
 | `wir_mittendrin_admin_shell_registered` | – | Verwaltungsbereich des Themes registriert |
 | `wir_mittendrin_setup_finished` | `array $report` | Einrichtungsassistent abgeschlossen (Ergebnis je Schritt) |
+| `wir_mittendrin_imported` | `string $format, array $results` | Export-Datei importiert (Ergebnis je Bereich) |
 
 ## Filter
 
@@ -96,6 +101,33 @@ add_action( 'wir_mittendrin_kernel_loaded', static function ( \WirMittendrin\Ker
 ```
 
 Ein doppelt registrierter Schlüssel wirft im Debug-Modus eine Ausnahme (E5: ein Ort pro Eigenschaft).
+
+## Export-Dateien (Phase 7, A36)
+
+```json
+{
+  "format": "wir-mittendrin-settings | wir-mittendrin-design | wir-mittendrin-patterns",
+  "schema_version": 1,
+  "generator": { "name": "Wir-mittendrin", "version": "0.9.0" },
+  "exported_at": "2026-11-29T12:00:00+00:00",
+  "site_locale": "de_DE",
+  "checksum": "sha256:…",
+  "payload": { … }
+}
+```
+
+- **Prüfsumme:** sha256 über `payload` als JSON mit sortierten Schlüsseln (`Envelope::checksum()`); Listen behalten ihre Reihenfolge.
+- **Grenzen:** höchstens 2 MB und 32 Ebenen; gelesen wird nur JSON, nie `unserialize`.
+- **Payload je Format:**
+  - Einstellungen: `{ "sections": { "<bereich>": { "<schlüssel>": wert } } }`.
+  - Design: `{ design, title, data (Global Styles), layout, parts[] }`. Globale Stile laufen beim Import durch `WP_Theme_JSON::remove_insecure_properties()`, Kopf- und Fußbereiche durch `wp_kses_post`.
+  - Muster: `{ "patterns": [ { title, content, sync, categories[] } ] }`. Muster werden immer neu angelegt, bei gleichem Namen mit „(importiert)“.
+- **Registry-Argument `ref`** (`attachment`, `page`, `post`): Der Wert verweist auf Inhalte dieser Installation und wird beim Import nicht übernommen. `Registry::references()` liefert die Liste, `Registry::validate()` ist der gemeinsame Prüfweg für REST, Import und Demo-Inhalte.
+- **Import-Modi:**
+  - Übernehmen: Werte der Datei; fehlende Schlüssel gehen auf den Standard.
+  - Zusammenführen: Werte der Datei nur dort, wo diese Webseite noch den Standard hat.
+  - Überspringen: nichts ändern.
+  - Unbekannte Schlüssel werden gemeldet und nicht übernommen. Ein offener Entwurf im Bereich verhindert den Import.
 
 ## Block-Bindings
 

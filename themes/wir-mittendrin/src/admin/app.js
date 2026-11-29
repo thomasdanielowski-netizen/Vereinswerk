@@ -37,6 +37,7 @@ import {
 } from './screens/plugin-settings';
 import AdminSettingsScreen from './screens/admin-settings';
 import Tools from './screens/tools';
+import ImportExport from './screens/import-export';
 import Help from './screens/help';
 import Assistant from './screens/assistant';
 import QuickStart from './screens/quick-start';
@@ -75,6 +76,7 @@ const SCREENS = {
 	'/verwalten/suchmaschinen': SeoScreen,
 	'/verwalten/einstellungen': AdminSettingsScreen,
 	'/verwalten/werkzeuge': Tools,
+	'/verwalten/import-export': ImportExport,
 	'/hilfe': Help,
 	'/assistent': Assistant,
 };

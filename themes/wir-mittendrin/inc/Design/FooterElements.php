@@ -105,6 +105,7 @@ final class FooterElements {
 			'footer_partner_logos',
 			array(
 				'type'     => 'array',
+				'ref'      => 'attachment',
 				'default'  => array(),
 				'label'    => __( 'Partner logos', 'wir-mittendrin' ),
 				'help'     => __( 'Images from the media library. With the module “Partners” (later) the logos can come from the list of partners.', 'wir-mittendrin' ),

@@ -6,6 +6,14 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Webseite verwalten › Import und Export: Einstellungen (Bereiche wählbar), ein Design oder eigene Muster als Datei exportieren und auf einer anderen Wir-mittendrin-Webseite importieren. Die Vorschau zeigt die Änderungen je Bereich; wählbar sind „Übernehmen“, „Zusammenführen“ oder „Überspringen“. Vor jedem Import wird der bisherige Stand gesichert (E02.23, A36)
+- Dateiformat mit Version, Erzeuger und Prüfsumme; beschädigte, fremde oder zu neue Dateien werden mit verständlicher Meldung abgelehnt
+- Werkzeuge: Sicherungen auch für Effekte, Slider, Formulare, Spenden, Datenschutz und Suchmaschinen; Design-Sicherungen mit Anlass „vor einem Import“
+
+### Fixed
+- Vereinsdaten: Beim Speichern gingen die Zeilenumbrüche in „Kurzbeschreibung“ und „Öffnungszeiten“ verloren, und die Logo-IDs für dunkle Flächen und das kompakte Logo wurden als Text gespeichert
+
 ## [0.8.1] – 29.11.2026 (Korrektur zu 0.8.0; Freigabe von Teilphase 6b ausstehend; nicht für den Produktivbetrieb)
 
 ### Fixed

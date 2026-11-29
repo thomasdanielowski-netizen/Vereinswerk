@@ -26,8 +26,13 @@ defined( 'ABSPATH' ) || exit;
  *   owner?: string,
  *   help_anchor?: string,
  *   schema?: array<string,mixed>,
- *   visible_on?: string
+ *   visible_on?: string,
+ *   ref?: string
  * }
+ *
+ * `ref` kennzeichnet Werte, die auf Inhalte dieser Installation verweisen
+ * (`attachment`, `page`, `post`). Sie werden beim Import nicht übernommen,
+ * weil die IDs auf einer anderen Webseite etwas anderes bedeuten (A36).
  */
 final class Registry {
 
@@ -113,8 +118,12 @@ final class Registry {
 				'help_anchor' => '',
 				'schema'      => array(),
 				'visible_on'  => '',
+				'ref'         => '',
 			)
 		);
+		if ( '' !== $args['ref'] && ! in_array( $args['ref'], array( 'attachment', 'page', 'post' ), true ) ) {
+			throw new \InvalidArgumentException( sprintf( 'Invalid ref for "%s.%s".', esc_html( $section ), esc_html( $key ) ) );
+		}
 		if ( ! in_array( $args['mode'], array( self::MODE_BEGINNER, self::MODE_EXPERT ), true ) ) {
 			throw new \InvalidArgumentException( sprintf( 'Invalid mode for "%s.%s".', esc_html( $section ), esc_html( $key ) ) );
 		}
@@ -197,6 +206,51 @@ final class Registry {
 			'properties'           => $properties,
 			'additionalProperties' => false,
 		);
+	}
+
+	/**
+	 * Werte gegen das Schema eines Bereichs prüfen und bereinigen.
+	 *
+	 * Einziger Prüfweg für REST, Import und Demo-Inhalte.
+	 *
+	 * @param string              $section Bereich.
+	 * @param array<string,mixed> $values  Werte.
+	 * @return array<string,mixed>|\WP_Error
+	 */
+	public function validate( string $section, array $values ) {
+		$schema = $this->schema( $section );
+		$valid  = rest_validate_value_from_schema( $values, $schema, 'values' );
+		if ( is_wp_error( $valid ) ) {
+			$valid->add_data( array( 'status' => 400 ) );
+			return $valid;
+		}
+		$clean = rest_sanitize_value_from_schema( $values, $schema, 'values' );
+		if ( is_wp_error( $clean ) ) {
+			return $clean;
+		}
+		/**
+		 * Zusätzliche, bereichsspezifische Bereinigung bzw. Prüfung.
+		 *
+		 * @param array<string,mixed>|\WP_Error $clean   Bereinigte Werte.
+		 * @param string                        $section Bereich.
+		 */
+		return apply_filters( 'wir_mittendrin_settings_sanitize', $clean, $section );
+	}
+
+	/**
+	 * Schlüssel eines Bereichs, die auf Inhalte dieser Installation verweisen.
+	 *
+	 * @param string $section Bereich.
+	 * @return array<string,string> Schlüssel => attachment|page|post.
+	 */
+	public function references( string $section ): array {
+		$refs = array();
+		foreach ( $this->settings( $section ) as $key => $setting ) {
+			if ( '' !== ( $setting['ref'] ?? '' ) ) {
+				$refs[ $key ] = $setting['ref'];
+			}
+		}
+		return $refs;
 	}
 
 	/**

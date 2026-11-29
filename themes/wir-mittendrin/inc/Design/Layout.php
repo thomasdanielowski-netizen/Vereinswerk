@@ -213,6 +213,7 @@ final class Layout {
 				'logo_dark',
 				array(
 					'type'     => 'integer',
+					'ref'      => 'attachment',
 					'default'  => 0,
 					'label'    => __( 'Logo for dark backgrounds', 'wir-mittendrin' ),
 					'help'     => __( 'Optional: a light version of your logo. It is shown in the footer and in a transparent header over a banner.', 'wir-mittendrin' ),
@@ -229,6 +230,7 @@ final class Layout {
 				'logo_compact',
 				array(
 					'type'     => 'integer',
+					'ref'      => 'attachment',
 					'default'  => 0,
 					'label'    => __( 'Compact logo (symbol)', 'wir-mittendrin' ),
 					'help'     => __( 'Optional: a small version of your logo, for example only the symbol. It is shown on smartphones and when the header gets smaller while scrolling.', 'wir-mittendrin' ),

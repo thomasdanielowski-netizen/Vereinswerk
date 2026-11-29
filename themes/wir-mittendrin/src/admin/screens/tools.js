@@ -32,8 +32,43 @@ const SECTIONS = () => [
 	},
 	{ id: 'admin', label: __( 'Settings', 'wir-mittendrin' ), task: 'manage' },
 	{
+		id: 'effects',
+		label: __( 'Animations and effects', 'wir-mittendrin' ),
+		task: 'design',
+	},
+	{
+		id: 'slider',
+		label: __( 'Sliders', 'wir-mittendrin' ),
+		task: 'design',
+		plugin: true,
+	},
+	{
 		id: 'modules',
 		label: __( 'Modules', 'wir-mittendrin' ),
+		task: 'manage',
+		plugin: true,
+	},
+	{
+		id: 'forms',
+		label: __( 'Forms', 'wir-mittendrin' ),
+		task: 'manage',
+		plugin: true,
+	},
+	{
+		id: 'donations',
+		label: __( 'Donations', 'wir-mittendrin' ),
+		task: 'manage',
+		plugin: true,
+	},
+	{
+		id: 'privacy',
+		label: __( 'Privacy', 'wir-mittendrin' ),
+		task: 'manage',
+		plugin: true,
+	},
+	{
+		id: 'seo',
+		label: __( 'Search engines', 'wir-mittendrin' ),
 		task: 'manage',
 		plugin: true,
 	},
@@ -60,16 +95,18 @@ function DesignBackups() {
 		return (
 			<p className="vw-muted">
 				{ __(
-					'No design backups yet. A backup is created automatically before a design is reset.',
+					'No design backups yet. A backup is created automatically before a design is reset or imported.',
 					'wir-mittendrin'
 				) }
 			</p>
 		);
 	}
 	const reason = ( r ) =>
-		r === 'restore'
-			? __( 'before restoring', 'wir-mittendrin' )
-			: __( 'before resetting', 'wir-mittendrin' );
+		( {
+			restore: __( 'before restoring', 'wir-mittendrin' ),
+			import: __( 'before an import', 'wir-mittendrin' ),
+			demo: __( 'before importing demo content', 'wir-mittendrin' ),
+		} )[ r ] ?? __( 'before resetting', 'wir-mittendrin' );
 	return (
 		<>
 			<ul className="vw-list">

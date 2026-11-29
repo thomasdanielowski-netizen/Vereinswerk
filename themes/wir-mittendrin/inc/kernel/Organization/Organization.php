@@ -135,6 +135,7 @@ final class Organization {
 			'bic'              => $text( __( 'BIC', 'wir-mittendrin' ), '', 11 ),
 			'imprint_page'     => array(
 				'type'    => 'integer',
+				'ref'     => 'page',
 				'default' => 0,
 				'label'   => __( 'Legal notice page', 'wir-mittendrin' ),
 				'help'    => __( 'Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/.', 'wir-mittendrin' ),
@@ -168,7 +169,12 @@ final class Organization {
 				$values[ $key ] = $id && 'page' === get_post_type( $id ) ? $id : 0;
 				continue;
 			}
-			$values[ $key ] = sanitize_text_field( (string) $value );
+			if ( ! is_string( $value ) ) {
+				// Zahlen, Schalter und Listen hat das Schema schon geprüft (z. B. Logo-IDs des Themes).
+				continue;
+			}
+			// Mehrzeilige Felder behalten ihre Zeilenumbrüche („eine Zeile je Eintrag“).
+			$values[ $key ] = in_array( $key, self::MULTILINE, true ) ? sanitize_textarea_field( $value ) : sanitize_text_field( $value );
 		}
 		if ( isset( $values['iban'] ) && '' !== $values['iban'] ) {
 			$iban = strtoupper( (string) preg_replace( '/\s+/', '', $values['iban'] ) );
@@ -253,6 +259,13 @@ final class Organization {
 	 * @var string[]
 	 */
 	public const DERIVED_KEYS = array( 'postal_city', 'address', 'email_link', 'phone_link', 'copyright', 'privacy_link', 'imprint_link', 'iban_line', 'bic_line' );
+
+	/**
+	 * Mehrzeilige Felder: Zeilenumbrüche bleiben beim Bereinigen erhalten.
+	 *
+	 * @var string[]
+	 */
+	public const MULTILINE = array( 'description', 'opening_hours' );
 
 	/**
 	 * Übliche Adressen einer Impressum-Seite (wie Einrichtungsassistent und Cockpit).

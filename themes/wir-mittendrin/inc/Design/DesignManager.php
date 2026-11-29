@@ -565,6 +565,162 @@ final class DesignManager {
 	}
 
 	/**
+	 * Gestaltung eines Designs für die Export-Datei (A36.02): Global Styles, Layoutwerte,
+	 * angepasste Kopf- und Fußbereiche – dieselben Bestandteile wie eine Sicherung.
+	 *
+	 * @param string $slug Design.
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public static function export( string $slug ) {
+		$factory = self::factory_data( $slug );
+		if ( null === $factory ) {
+			return new WP_Error( 'wir_mittendrin_unknown_design', __( 'This design does not exist.', 'wir-mittendrin' ), array( 'status' => 404 ) );
+		}
+		$state  = self::state();
+		$active = $state['active'] === $slug;
+		$layout = $active ? self::layout_values() : (array) ( $state['snapshots'][ $slug ]['layout'] ?? array() );
+		return array(
+			'design' => $slug,
+			'title'  => (string) ( self::designs()[ $slug ]['title'] ?? $slug ),
+			'data'   => $active ? self::current_user_data() : (array) ( $state['snapshots'][ $slug ]['data'] ?? self::empty_user_data() ),
+			'layout' => array_diff_key( $layout, array_flip( array( 'header_button_label', 'header_button_url' ) ) ),
+			'parts'  => $active
+				? array_map( static fn( array $part ): array => array_diff_key( $part, array( 'id' => true ) ), self::custom_parts() )
+				: (array) ( $state['snapshots'][ $slug ]['parts'] ?? array() ),
+		);
+	}
+
+	/**
+	 * Vorschau eines Design-Imports.
+	 *
+	 * @param array<string,mixed> $payload Payload einer geprüften Export-Datei.
+	 * @return array<string,mixed>
+	 */
+	public static function import_preview( array $payload ): array {
+		$clean = self::import_clean( $payload );
+		if ( is_wp_error( $clean ) ) {
+			return array(
+				'label'   => (string) ( $payload['title'] ?? '' ),
+				'status'  => 'error',
+				'errors'  => array( $clean->get_error_message() ),
+				'changes' => array(),
+			);
+		}
+		$current = self::export( $clean['design'] );
+		$paths   = is_wp_error( $current ) ? array() : self::diff_paths( (array) $current['data'], $clean['data'] );
+		$layout  = is_wp_error( $current ) ? array() : array_keys( array_diff_assoc( array_map( 'wp_json_encode', $clean['layout'] ), array_map( 'wp_json_encode', array_intersect_key( (array) $current['layout'], $clean['layout'] ) ) ) );
+		$errors  = array();
+		if ( self::state()['active'] === $clean['design'] && ! empty( self::state()['draft']['changes'] ) ) {
+			$errors[] = __( 'There is an unpublished design draft. Publish or discard it first.', 'wir-mittendrin' );
+		}
+		return array(
+			'label'    => (string) ( self::designs()[ $clean['design'] ]['title'] ?? $clean['design'] ),
+			'design'   => $clean['design'],
+			'active'   => self::state()['active'] === $clean['design'],
+			'status'   => $errors ? 'error' : ( array() === $paths && array() === $layout ? 'same' : 'changed' ),
+			'changes'  => array_merge( $paths, array_map( static fn( string $key ): string => 'layout.' . $key, $layout ) ),
+			'parts'    => count( $clean['parts'] ),
+			'warnings' => self::state()['active'] === $clean['design'] ? array() : array( __( 'This design is not active. The imported settings are saved for it and appear when you switch to it.', 'wir-mittendrin' ) ),
+			'errors'   => $errors,
+		);
+	}
+
+	/**
+	 * Design-Gestaltung aus einer Export-Datei übernehmen. Vorher wird der bisherige Stand
+	 * gesichert (wiederherstellbar unter „Webseite verwalten › Werkzeuge“).
+	 *
+	 * @param array<string,mixed> $payload Payload einer geprüften Export-Datei.
+	 * @return true|WP_Error
+	 */
+	public static function import( array $payload ) {
+		$clean = self::import_clean( $payload );
+		if ( is_wp_error( $clean ) ) {
+			return $clean;
+		}
+		$slug  = $clean['design'];
+		$state = self::state();
+		if ( $state['active'] === $slug && ! empty( $state['draft']['changes'] ) ) {
+			return new WP_Error( 'wir_mittendrin_design_draft', __( 'There is an unpublished design draft. Publish or discard it first.', 'wir-mittendrin' ), array( 'status' => 409 ) );
+		}
+		self::backup( $slug, 'import' );
+		if ( $state['active'] === $slug ) {
+			$result = self::write_user_data( $clean['data'] );
+			if ( is_wp_error( $result ) ) {
+				return $result;
+			}
+			self::write_layout( array_merge( self::layout_values(), $clean['layout'] ) );
+			self::restore_parts( $clean['parts'] );
+			$state          = self::state();
+			$state['draft'] = array();
+		} else {
+			$state['snapshots'][ $slug ] = array(
+				'data'     => $clean['data'],
+				'layout'   => $clean['layout'],
+				'parts'    => $clean['parts'],
+				'saved_at' => current_time( 'mysql', true ),
+				'saved_by' => get_current_user_id(),
+			);
+		}
+		update_option( self::OPTION, $state, false );
+		wp_clean_theme_json_cache();
+		return true;
+	}
+
+	/**
+	 * Payload eines Design-Exports prüfen und bereinigen: bekanntes Design, Global Styles ohne
+	 * unsichere Eigenschaften, Layoutwerte nach Registry-Schema, Kopf-/Fußbereiche als Blöcke.
+	 *
+	 * @param array<string,mixed> $payload Payload.
+	 * @return array{design:string,data:array<string,mixed>,layout:array<string,mixed>,parts:array<int,array<string,string>>}|WP_Error
+	 */
+	private static function import_clean( array $payload ) {
+		$slug = sanitize_key( (string) ( $payload['design'] ?? '' ) );
+		if ( '' === $slug || null === self::factory_data( $slug ) ) {
+			return new WP_Error( 'wir_mittendrin_unknown_design', __( 'The design in this file does not exist in this version of Wir-mittendrin.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$data = is_array( $payload['data'] ?? null ) ? $payload['data'] : array();
+		$data = \WP_Theme_JSON::remove_insecure_properties( array_merge( $data, array( 'version' => 3 ) ), 'custom' );
+		unset( $data['isGlobalStylesUserThemeJSON'] );
+
+		$layout = is_array( $payload['layout'] ?? null ) ? $payload['layout'] : array();
+		try {
+			$registry = Kernel::instance()->registry;
+			$defaults = $registry->defaults( Layout::SECTION );
+			$layout   = array_diff_key( array_intersect_key( $layout, $defaults ), array_flip( array_merge( array( 'header_button_label', 'header_button_url' ), array_keys( $registry->references( Layout::SECTION ) ) ) ) );
+			$valid    = $registry->validate( Layout::SECTION, $layout );
+		} catch ( \LogicException $e ) {
+			$valid = array();
+		}
+		if ( is_wp_error( $valid ) ) {
+			return new WP_Error( 'wir_mittendrin_import_invalid', __( 'The layout values in this file are not valid.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+
+		$parts = array();
+		foreach ( is_array( $payload['parts'] ?? null ) ? $payload['parts'] : array() as $part ) {
+			$area = (string) ( $part['area'] ?? '' );
+			if ( ! is_array( $part ) || ! in_array( $area, array( 'header', 'footer' ), true ) ) {
+				continue;
+			}
+			$content = wp_kses_post( (string) ( $part['content'] ?? '' ) );
+			if ( array() === array_filter( array_column( parse_blocks( $content ), 'blockName' ) ) ) {
+				continue;
+			}
+			$parts[] = array(
+				'slug'    => sanitize_title( (string) ( $part['slug'] ?? '' ) ),
+				'title'   => sanitize_text_field( (string) ( $part['title'] ?? '' ) ),
+				'area'    => $area,
+				'content' => $content,
+			);
+		}
+		return array(
+			'design' => $slug,
+			'data'   => $data,
+			'layout' => (array) $valid,
+			'parts'  => $parts,
+		);
+	}
+
+	/**
 	 * Gespeicherte Sicherungen (neueste zuerst).
 	 *
 	 * @return array<int,array<string,mixed>>

@@ -287,23 +287,7 @@ final class RestController {
 	 * @return array<string,mixed>|WP_Error
 	 */
 	private function validate( string $section, array $values ) {
-		$schema = $this->registry->schema( $section );
-		$valid  = rest_validate_value_from_schema( $values, $schema, 'values' );
-		if ( is_wp_error( $valid ) ) {
-			$valid->add_data( array( 'status' => 400 ) );
-			return $valid;
-		}
-		$clean = rest_sanitize_value_from_schema( $values, $schema, 'values' );
-		if ( is_wp_error( $clean ) ) {
-			return $clean;
-		}
-		/**
-		 * Zusätzliche, bereichsspezifische Bereinigung bzw. Prüfung.
-		 *
-		 * @param array<string,mixed>|WP_Error $clean   Bereinigte Werte.
-		 * @param string                       $section Bereich.
-		 */
-		return apply_filters( 'wir_mittendrin_settings_sanitize', $clean, $section );
+		return $this->registry->validate( $section, $values );
 	}
 
 	/**
