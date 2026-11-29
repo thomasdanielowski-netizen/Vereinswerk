@@ -88,6 +88,26 @@ export function issueText( issue ) {
 				'A paragraph is very long. Short paragraphs with one idea each are easier to read.',
 				'wir-mittendrin'
 			);
+		case 'fixed-size':
+			return __(
+				'An area has a fixed height in pixels. With larger text (accessibility toolbar or browser zoom) the text in it may not fit – better use a minimum height or no height at all.',
+				'wir-mittendrin'
+			);
+		case 'button-no-text':
+			return __(
+				'A button has no text. Screen readers then only announce “button” – write what happens on click.',
+				'wir-mittendrin'
+			);
+		case 'link-no-text':
+			return __(
+				'A link has no visible text (for example an image without description). Screen readers cannot say where it leads – add a text or describe the image.',
+				'wir-mittendrin'
+			);
+		case 'iframe-title':
+			return __(
+				'An embedded frame in an HTML block has no title. Add title="…" with a short description, for example title="Map of our club rooms".',
+				'wir-mittendrin'
+			);
 		case 'card-long':
 			return __(
 				'This text is much longer than in the other cards of the row. Nothing is cut off, but the cards look uneven – shorten it or put the details on a separate page.',

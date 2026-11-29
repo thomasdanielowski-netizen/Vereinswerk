@@ -11,7 +11,6 @@ import {
 	ContrastLight,
 	HelpBlock,
 	PageHeader,
-	SegmentedControl,
 	ToggleText,
 } from '@wir-mittendrin/admin-ui';
 import { useApp } from '../context';
@@ -20,15 +19,9 @@ import useSection, { formatTime } from '../hooks/use-section';
 import { LoadError, Loading } from '../components/screen-states';
 import SectionActions from '../components/section-actions';
 import EditingNotice from '../components/editing-notice';
-
-const DEVICES = () => [
-	{ value: 'desktop', label: __( 'Computer', 'wir-mittendrin' ) },
-	{ value: 'tablet', label: __( 'Tablet', 'wir-mittendrin' ) },
-	{ value: 'smartphone', label: __( 'Smartphone', 'wir-mittendrin' ) },
-];
+import DevicePreview from '../components/device-preview';
 
 function Preview( { design, onClose, onUse } ) {
-	const [ device, setDevice ] = useState( 'desktop' );
 	return (
 		<Modal
 			title={ sprintf(
@@ -40,30 +33,22 @@ function Preview( { design, onClose, onUse } ) {
 			size="fill"
 			className="vw-preview-modal"
 		>
-			<div className="vw-preview-modal__bar">
-				<SegmentedControl
-					label={ __( 'Device', 'wir-mittendrin' ) }
-					options={ DEVICES() }
-					value={ device }
-					onChange={ setDevice }
-				/>
+			<DevicePreview
+				label={ __( 'Device', 'wir-mittendrin' ) }
+				src={ design.previewUrl }
+				title={ sprintf(
+					/* translators: %s: design name. */
+					__( 'Your website in the design %s', 'wir-mittendrin' ),
+					design.title
+				) }
+			>
 				<p className="vw-muted">
 					{ __(
 						'With your own content. The preview does not change your website.',
 						'wir-mittendrin'
 					) }
 				</p>
-			</div>
-			<div className={ `vw-preview-frame vw-preview-frame--${ device }` }>
-				<iframe
-					title={ sprintf(
-						/* translators: %s: design name. */
-						__( 'Your website in the design %s', 'wir-mittendrin' ),
-						design.title
-					) }
-					src={ design.previewUrl }
-				/>
-			</div>
+			</DevicePreview>
 			<div className="vwa-confirm__actions">
 				<Button variant="tertiary" onClick={ onClose }>
 					{ __( 'Close', 'wir-mittendrin' ) }

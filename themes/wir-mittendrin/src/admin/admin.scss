@@ -1797,3 +1797,46 @@
 	flex: 1 1 260px;
 	min-width: 0;
 }
+
+/* Vorschau in echter Gerätebreite, verkleinert (Werkzeugleiste, W09.19). */
+.vw-device-preview {
+	display: grid;
+	gap: 8px;
+}
+
+.vw-preview-frame--scaled {
+	max-height: none;
+	overflow: hidden;
+	position: relative;
+
+	iframe {
+		position: absolute;
+		inset: 0 auto auto 0;
+	}
+}
+
+/* Barrierefreiheits-Werkzeugleiste: Einstellungen links, Vorschau rechts (unter 1200 px darunter). */
+.vw-toolbar-layout {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: minmax(0, 1fr);
+}
+
+@media (min-width: 1200px) {
+
+	.vw-toolbar-layout {
+		align-items: start;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+	}
+
+	.vw-toolbar-layout__preview {
+		position: sticky;
+		top: 48px;
+	}
+}
+
+.vw-variant-scheme {
+	display: block;
+	height: auto;
+	width: 100%;
+}

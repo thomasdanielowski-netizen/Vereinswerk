@@ -227,6 +227,86 @@ export function linkIssues( blocks ) {
 }
 
 /**
+ * Feste Höhen in Pixeln an Bereichen, Titelbildern und Spalten (W10.05): Bei 200 % Schrift
+ * (Werkzeugleiste) oder Browser-Zoom kann Text darin knapp werden. Mindesthöhen in vh, rem
+ * oder em sind unkritisch; nur feste Höhen (`height`) und Mindesthöhen in px über 600 px
+ * werden gemeldet.
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function fixedSizeIssues( blocks ) {
+	const px = ( v ) => /^\s*\d+(\.\d+)?px\s*$/i.test( String( v ?? '' ) );
+	const large = ( v ) => px( v ) && parseFloat( v ) > 600;
+	return flatten( blocks )
+		.filter( ( b ) => {
+			const d = b.attributes?.style?.dimensions ?? {};
+			if ( px( d.height ) ) {
+				return true;
+			}
+			if ( b.name === 'core/cover' ) {
+				return (
+					( b.attributes.minHeightUnit ?? 'px' ) === 'px' &&
+					Number( b.attributes.minHeight ) > 600
+				);
+			}
+			return large( d.minHeight );
+		} )
+		.map( ( b ) => ( { type: 'fixed-size', clientId: b.clientId } ) );
+}
+
+const textOf = ( html ) =>
+	String( html ?? '' )
+		.replace( /<img\b[^>]*\balt\s*=\s*"([^"]+)"[^>]*>/gi, ' $1 ' )
+		.replace( /<[^>]+>/g, '' )
+		.replace( /&nbsp;/g, ' ' )
+		.trim();
+
+/**
+ * Bedienelemente ohne Namen (W10.06, W10.07): Buttons ohne Text, Links ohne Text und
+ * eingebettete Rahmen (iframe) im HTML-Block ohne Titel.
+ *
+ * @param {Array} blocks Blöcke.
+ */
+export function controlIssues( blocks ) {
+	const issues = [];
+	flatten( blocks ).forEach( ( b ) => {
+		if ( b.name === 'core/button' && ! textOf( b.attributes.text ) ) {
+			issues.push( { type: 'button-no-text', clientId: b.clientId } );
+			return;
+		}
+		[ 'content', 'text', 'citation' ].forEach( ( key ) => {
+			const html = String( b.attributes?.[ key ] ?? '' );
+			const re = /<a\b[^>]*>([\s\S]*?)<\/a>/gi;
+			let match;
+			while ( ( match = re.exec( html ) ) ) {
+				if (
+					! textOf( match[ 1 ] ) &&
+					! /aria-label\s*=\s*"[^"]+"/i.test( match[ 0 ] )
+				) {
+					issues.push( {
+						type: 'link-no-text',
+						clientId: b.clientId,
+					} );
+					return;
+				}
+			}
+		} );
+		if ( b.name === 'core/html' ) {
+			const frames =
+				String( b.attributes.content ?? '' ).match(
+					/<iframe\b[^>]*>/gi
+				) ?? [];
+			if (
+				frames.some( ( f ) => ! /\btitle\s*=\s*"[^"]+"/i.test( f ) )
+			) {
+				issues.push( { type: 'iframe-title', clientId: b.clientId } );
+			}
+		}
+	} );
+	return issues;
+}
+
+/**
  * Farbe eines Blocks auflösen (eigener Wert oder Palette).
  *
  * @param {Object} attributes Attribute.
@@ -348,6 +428,8 @@ export function runChecks( blocks, options = {} ) {
 		...placeholderDownloads( blocks ),
 		...headingIssues( blocks, options.titleIsH1 ?? true ),
 		...linkIssues( blocks ),
+		...controlIssues( blocks ),
+		...fixedSizeIssues( blocks ),
 		...contrastIssues( blocks, options.palette ?? {} ),
 		...longParagraphs( blocks ),
 		...cardLengthIssues( blocks ),

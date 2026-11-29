@@ -226,6 +226,15 @@ export function DesignHub() {
 						route: '/gestalten/barrierefreiheit',
 					},
 					{
+						id: 'toolbar',
+						title: __( 'Accessibility toolbar', 'wir-mittendrin' ),
+						text: __(
+							'Text size, contrast and reading aloud for visitors',
+							'wir-mittendrin'
+						),
+						route: '/gestalten/werkzeugleiste',
+					},
+					{
 						id: 'home-page',
 						title: __( 'Home page', 'wir-mittendrin' ),
 						text: __(

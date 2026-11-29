@@ -42,6 +42,7 @@ import Help from './screens/help';
 import Assistant from './screens/assistant';
 import QuickStart from './screens/quick-start';
 import { HomePage, PageLayouts } from './screens/page-layouts';
+import ToolbarScreen from './screens/toolbar';
 import {
 	AccessibilityScreen,
 	MobileScreen,
@@ -65,6 +66,7 @@ const SCREENS = {
 	'/gestalten/beitraege': PostsScreen,
 	'/gestalten/mobil': MobileScreen,
 	'/gestalten/barrierefreiheit': AccessibilityScreen,
+	'/gestalten/werkzeugleiste': ToolbarScreen,
 	'/gestalten/startseite': HomePage,
 	'/gestalten/seitenlayouts': PageLayouts,
 	'/verwalten': ManageHub,
@@ -211,6 +213,14 @@ function PublishAll() {
 						) }
 						{ drafts.sections.privacy && (
 							<li>{ __( 'Privacy', 'wir-mittendrin' ) }</li>
+						) }
+						{ drafts.sections.toolbar && (
+							<li>
+								{ __(
+									'Accessibility toolbar',
+									'wir-mittendrin'
+								) }
+							</li>
 						) }
 						{ drafts.sections.seo && (
 							<li>

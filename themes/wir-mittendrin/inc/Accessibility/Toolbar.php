@@ -196,6 +196,10 @@ final class Toolbar {
 			$values = array();
 		}
 		$values = array_merge( $defaults, array_intersect_key( (array) $values, $defaults ) );
+		// Vorschau im Einstellungsbereich: Leiste zeigen, auch solange sie noch aus ist (W09.19).
+		if ( $draft && ! empty( $_GET['vwt_preview'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce in requested_preview() geprüft.
+			$values['enabled'] = true;
+		}
 		if ( ! in_array( $values['variant'], self::VARIANTS, true ) ) {
 			$values['variant'] = 'leiste';
 		}

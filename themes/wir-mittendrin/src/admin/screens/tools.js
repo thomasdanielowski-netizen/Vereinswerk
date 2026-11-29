@@ -38,6 +38,11 @@ const SECTIONS = () => [
 		task: 'design',
 	},
 	{
+		id: 'toolbar',
+		label: __( 'Accessibility toolbar', 'wir-mittendrin' ),
+		task: 'design',
+	},
+	{
 		id: 'slider',
 		label: __( 'Sliders', 'wir-mittendrin' ),
 		task: 'design',

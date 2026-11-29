@@ -817,6 +817,18 @@ export default function Assistant() {
 						</li>
 					) }
 				</ul>
+				<p className="vw-muted">
+					{ __(
+						'Tip: switch on the accessibility toolbar for visitors afterwards – larger text, more contrast and reading aloud with one click.',
+						'wir-mittendrin'
+					) }{ ' ' }
+					<Button variant="link" href="#/gestalten/werkzeugleiste">
+						{ __(
+							'Switch on accessibility aids for visitors',
+							'wir-mittendrin'
+						) }
+					</Button>
+				</p>
 				{ design && (
 					<p>
 						<Button

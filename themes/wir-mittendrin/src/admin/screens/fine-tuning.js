@@ -378,6 +378,18 @@ export function AccessibilityScreen() {
 							'wir-mittendrin'
 						) }
 					/>
+					<p className="vw-muted">
+						{ __(
+							'These settings apply to everyone. With the accessibility toolbar, visitors can additionally adapt the website for themselves.',
+							'wir-mittendrin'
+						) }{ ' ' }
+						<Button
+							variant="link"
+							href="#/gestalten/werkzeugleiste"
+						>
+							{ __( 'Accessibility toolbar', 'wir-mittendrin' ) }
+						</Button>
+					</p>
 				</>
 			}
 			groups={ [

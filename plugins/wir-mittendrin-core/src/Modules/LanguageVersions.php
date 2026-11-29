@@ -33,6 +33,40 @@ final class LanguageVersions {
 		add_action( 'init', array( self::class, 'register_meta' ), 20 );
 		add_filter( 'wir_mittendrin_language_versions', array( self::class, 'filter' ), 10, 2 );
 		add_filter( 'the_content', array( self::class, 'prepend_original' ), 20 );
+		add_filter( 'wir_mittendrin_language_versions_count', array( self::class, 'count' ) );
+	}
+
+	/**
+	 * Zahl der Seiten mit zugeordneter Fassung (für den Hinweis in der Übersicht).
+	 *
+	 * @param int $count Bisheriger Wert.
+	 */
+	public static function count( $count = 0 ): int {
+		$ids = get_posts(
+			array(
+				'post_type'     => self::POST_TYPES,
+				'post_status'   => 'publish',
+				'numberposts'   => 1,
+				'fields'        => 'ids',
+				'no_found_rows' => true,
+				'meta_query'    => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_query -- nur in der Übersicht.
+					'relation' => 'OR',
+					array(
+						'key'     => self::META_SIMPLE,
+						'value'   => 0,
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+					array(
+						'key'     => self::META_EASY,
+						'value'   => 0,
+						'compare' => '>',
+						'type'    => 'NUMERIC',
+					),
+				),
+			)
+		);
+		return (int) $count + count( $ids );
 	}
 
 	/**

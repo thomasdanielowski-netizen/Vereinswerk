@@ -64,6 +64,10 @@ export const NAV = () => [
 				label: __( 'Accessibility', 'wir-mittendrin' ),
 			},
 			{
+				path: '/gestalten/werkzeugleiste',
+				label: __( 'Accessibility toolbar', 'wir-mittendrin' ),
+			},
+			{
 				path: '/gestalten/startseite',
 				label: __( 'Home page', 'wir-mittendrin' ),
 			},
@@ -316,6 +320,19 @@ export const SCREEN_INDEX = () => [
 		],
 	},
 	{
+		id: 'screen-toolbar',
+		task: 'design',
+		route: '/gestalten/werkzeugleiste',
+		label: __( 'Accessibility toolbar', 'wir-mittendrin' ),
+		area: __( 'Design the website', 'wir-mittendrin' ),
+		keywords: [
+			__(
+				'read aloud, contrast, easy-to-read language, plain language, larger text for visitors, toolbar, aids',
+				'wir-mittendrin'
+			),
+		],
+	},
+	{
 		id: 'screen-organisation',
 		task: 'manage',
 		route: '/verwalten/vereinsdaten',
@@ -397,6 +414,7 @@ const SETTING_ROUTES = {
 		'*': '/gestalten/schrift-layout',
 	},
 	effects: { '*': '/gestalten/bewegung' },
+	toolbar: { '*': '/gestalten/werkzeugleiste' },
 	slider: { '*': '/gestalten/bewegung' },
 	organization: {
 		logo_compact: '/gestalten/kopfbereich',

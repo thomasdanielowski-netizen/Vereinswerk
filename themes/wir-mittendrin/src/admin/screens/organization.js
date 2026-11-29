@@ -2,11 +2,10 @@
  * Vereinsdaten (A05, Kernel-Bereich `organization`): Name, Adresse, Kontakt, Bankverbindung.
  * Sie erscheinen im Kopf- und Fußbereich, bei Kontaktangaben und im Spendenbereich.
  */
-import { __, sprintf } from '@wordpress/i18n';
-import { useEffect, useState } from '@wordpress/element';
-import apiFetch from '@wordpress/api-fetch';
+import { __ } from '@wordpress/i18n';
 import { HelpBlock, PageHeader } from '@wir-mittendrin/admin-ui';
 import useSection from '../hooks/use-section';
+import usePageOptions from '../hooks/use-page-options';
 import { LoadError, Loading } from '../components/screen-states';
 import SectionActions from '../components/section-actions';
 import { SettingFields } from '../components/settings-fields';
@@ -61,37 +60,12 @@ const GROUPS = () => [
  * @return {Object} Wert => Bezeichnung.
  */
 function useImprintOptions() {
-	const [ pages, setPages ] = useState( [] );
-	useEffect( () => {
-		apiFetch( {
-			path: '/wp/v2/pages?per_page=100&status=publish,draft,private&orderby=title&order=asc&_fields=id,title,status',
-		} )
-			.then( setPages )
-			.catch( () => setPages( [] ) );
-	}, [] );
-	const options = {
-		0: __(
+	return usePageOptions(
+		__(
 			'Automatic: the published page with the address /impressum/',
 			'wir-mittendrin'
-		),
-	};
-	for ( const page of pages ) {
-		const title =
-			page.title?.rendered?.replace( /<[^>]+>/g, '' ) ||
-			__( '(no title)', 'wir-mittendrin' );
-		options[ page.id ] =
-			page.status === 'publish'
-				? title
-				: sprintf(
-						/* translators: %s: page title. */
-						__(
-							'%s (draft – appears once published)',
-							'wir-mittendrin'
-						),
-						title
-					);
-	}
-	return options;
+		)
+	);
 }
 
 export default function Organization() {
