@@ -5,7 +5,7 @@
 | Phase | 6b – zweiter und letzter Teil von Phase 6 „Module“ (Plan §6.2, §7, §12, §13–13.3, §14, §16, §22; Plan „Teilphase 6b“ mit Freigabe 13) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-6b-formulare` (von `claude/phase-6a-module`) |
-| Stand | Version **0.8.0**; CI-Lauf **46236345107** mit Baseline: **16 von 16 Jobs grün** (GitHub Actions läuft wieder), Referenzbilder übernommen; Prüflauf {{PRUEF}} (Abschnitt 4) |
+| Stand | Version **0.8.0**; CI-Lauf **46236345107** mit Baseline: **16 von 16 Jobs grün** (GitHub Actions läuft wieder), Referenzbilder übernommen; Prüflauf **46238957537**: **16 von 16 grün** (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 6b | ausstehend |
 
@@ -126,7 +126,7 @@
 | CI 1 (Baseline) | Lauf **46236345107** (Commit `f9aa472`, `[visual-baseline]`): **16 von 16 Jobs grün** – PHPUnit unter PHP 8.3/8.4/8.5 (262 Tests; Abdeckung der Modul-Logik mit PHP 8.3 **86,1 %**, Prüfung ≥ 80 % bestanden), PHPCS/PHPStan (PHP 8.3–8.6), **E2E Chromium, Firefox und WebKit (alle Specs)**, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, UX-Entwurf, Projektprüfungen, visuelle Prüfung, wp-env mit **MariaDB 12.3**. Die vorher gesperrten Läufe 46212110193 und 46229220082 (Abrechnung im GitHub-Konto) sind damit erledigt. |
 | Baseline | Aus Lauf 46236345107 übernommen: **169 Referenzbilder**. Neu (96): die 24 fehlenden Veranstaltungs- und Kalenderbilder aus 6a, 32 aus `forms.visual` (390 px), 40 für die zehn neuen Vorlagen. Geändert (73), durchgesehen: neuer Menüpunkt „Formulare“ in der WordPress-Seitenleiste (alle Verwaltungsbilder, 0,13 %), vier neue Unterpunkte unter „Webseite verwalten“ (768 px: Menü bricht um), zehn statt acht Schnellstart-Abläufe, sonst Kantenglättung der Schrift unter 1 % (Inhaltsvorlagen „Veranstaltung“ und „Projekt“: 1–4 %, eine Zeile 1 px höher; Beitragslisten). Keine ungewollte Änderung. |
 | MariaDB blockierend | Nach dem grünen Lauf ohne `continue-on-error`. Neu im Job: Formularmodul (verschlüsselt speichern ohne Klartext, Datenschlüssel wechseln, Plugin deaktivieren und wieder aktivieren – Nachricht lesbar) und Termin-Tabelle (wöchentliche Serie über die Sommerzeit-Umstellung in UTC). Beide Schritte vorher lokal mit genau den Befehlen aus dem Workflow geprüft. |
-| CI 2 (Prüflauf) | {{PRUEF}} |
+| CI 2 (Prüflauf) | Lauf **46238957537** (Commit `7c9785f`, mit den übernommenen Referenzbildern): **16 von 16 Jobs grün**, visuelle Prüfung ohne Abweichung. MariaDB-Job **blockierend** und grün: Termin-Tabelle (21.03. und 28.03.2030 18:00 UTC, 04.04. und 11.04.2030 17:00 UTC – Sommerzeit richtig), Nachricht verschlüsselt gespeichert, Datenschlüssel gewechselt, nach Deaktivieren und erneutem Aktivieren lesbar. |
 
 ---
 
@@ -172,7 +172,7 @@
 | A42 (Integrationen), A41.11 (Mehrsprachigkeit), A30.15, A31.15 | in Arbeit: in 6b mit den vier gewählten Plugins geprüft; Matrix in Phase 8 |
 | Q3.06 (Metadaten über die Beitragssperre) | Formulare angeschlossen |
 | A43.31–43, E11.05/06/09 (Nutzertest-Runde 2) | vorbereitet; Durchführung nur mit Menschen |
-| CI-Nachweise (MariaDB blockierend, Referenzbilder 6a und 6b) | erledigt (Lauf 46236345107, Prüflauf siehe Abschnitt 4) |
+| CI-Nachweise (MariaDB blockierend, Referenzbilder 6a und 6b) | erledigt (Läufe 46236345107 und 46238957537, beide 16/16 grün) |
 
 **Backlog gesamt:** 350 offen · 119 in Arbeit · 102 umgesetzt · 990 abgenommen · 1 verschoben → 1.1 (von 1562). Teststatus: 824 automatisiert – bestanden, 1 manuell – bestanden, 627 geplant, 110 ohne Test („–“).
 
@@ -220,4 +220,5 @@
 | `ceca8ab` | Doku, Backlog, Testkatalog, Version 0.8.0, Bericht mit Bildschirmfotos |
 | `f9aa472` | CI-Lauf 46236345107 mit Baseline (16/16 grün) |
 | `cbb3234` | MariaDB-Job blockierend, prüft Formularmodul und Termin-Tabelle |
-| (dieser) | 169 Referenzbilder aus Lauf 46236345107, Bericht, Backlog und Testkatalog mit CI-Ergebnis; Prüflauf |
+| `7c9785f` | 169 Referenzbilder aus Lauf 46236345107, Bericht, Backlog und Testkatalog mit CI-Ergebnis; Prüflauf 46238957537 (16/16 grün) |
+| (dieser) | Ergebnis des Prüflaufs im Bericht |
