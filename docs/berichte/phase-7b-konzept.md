@@ -169,4 +169,6 @@ Die offenen Punkte von Freigabe 15 (Phase 7, A17–A19, OE-11, Designbewertung, 
 | `0907ff3` | Teil-Freigabe 15 dokumentiert, Entwicklungsplan §22, Backlog |
 | `68fa362` | Technisches Konzept, ADR-035 |
 | `56d5d27` | Klickbare Entwürfe (Leiste auf Demo-Seiten, Einstellungsbereich), UX-Tests |
-| (dieser) | Bericht, Testkatalog, Backlog, CHANGELOG; CI-Lauf |
+| `cb14377` | Bericht mit Bildern, Testkatalog, Backlog, CHANGELOG; CI lädt beide Entwürfe hoch |
+| `4f25094` | Fix: gebaute WordPress-Dateien der Aufnahmen aufnehmen (`.gitignore`) |
+| `58ed002` und folgende | CI-Ergebnis und Commit-Liste nachgetragen |
