@@ -38,11 +38,101 @@
 	color: #fff;
 }
 
-/* Banner (§6): größere Mindesthöhe auf großen Bildschirmen. */
-@media (min-width: 1200px) {
+/*
+ * Banner (§6): Startseite 830 px ab 1000 px Breite;
+ * Unterseiten 550 / 400 / 250 px
+ * wie die Referenz (Vergleich Phase 7). Vorher galten 830 px für jedes Banner.
+ */
+.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+	min-height: 250px !important;
+}
 
-	.wp-block-cover.vw-hero {
+@media (min-width: 600px) {
+
+	.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+		min-height: 400px !important;
+	}
+}
+
+@media (min-width: 1000px) {
+
+	.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero {
+		min-height: 550px !important;
+	}
+
+	.vw-main--front .wp-block-cover.vw-hero {
 		min-height: 830px !important;
+	}
+}
+
+/*
+ * Text im Banner dunkel (`text`) wie die Referenz;
+ * `on-image` (#323232) bleibt für „Text auf Bild“.
+ */
+.wp-block-cover.vw-hero {
+	color: var(--wp--preset--color--text);
+}
+
+/*
+ * Seitentitel im Unterseiten-Banner orange wie die Referenz (§6). Auf dem Bild
+ * gilt das kontrastgeprüfte Markenwort-Token (`accent-strong`, A16)
+ * statt `primary`.
+ */
+.vw-main:not(.vw-main--front) .wp-block-cover.vw-hero h1 {
+	color: var(--wp--custom--on-image--brandword);
+}
+
+/*
+ * Kopfbereich „klassisch“ unter 1200 px kompakt mit Menü-Button
+ * wie die Referenz (§10). WordPress schaltet erst unter 600 px um;
+ * dazwischen brach das Menü zweizeilig um.
+ */
+@media (min-width: 600px) and (max-width: 1199px) {
+
+	.vw-header--klassisch .vw-main-nav .wp-block-navigation__responsive-container-open:not(.always-shown) {
+		display: flex;
+	}
+
+	.vw-header--klassisch .vw-main-nav .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+		display: none;
+	}
+
+	.vw-has-hero .vw-site-header.vw-header--klassisch,
+	.vw-site-header.vw-header--klassisch {
+		min-height: 0;
+		padding-block: 0;
+	}
+}
+
+/* Kompakter Kopfbereich (unter 1200 px): Logo 70 px hoch wie die Referenz. */
+@media (max-width: 1199px) {
+
+	.vw-site-header.vw-header--klassisch {
+		padding-block: 0;
+	}
+
+	.vw-site-header.vw-header--klassisch .wp-block-site-logo img {
+		height: 70px;
+		width: auto;
+	}
+}
+
+/*
+ * Kontur-Buttons halbfett wie die Referenz (orange Schrift auf Weiß;
+ * A2 betrifft nur Weiß auf Orange).
+ */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	font-weight: 600;
+}
+
+/*
+ * Smartphone: schmalere Innenabstände, damit Beschriftungen
+ * einzeilig bleiben (§10).
+ */
+@media (max-width: 599px) {
+
+	:root {
+		--wp--custom--button--padding-inline: 1em;
 	}
 }
 
@@ -123,4 +213,13 @@
 .wp-block-cover.vw-hero {
 	--vw-outline-color: var(--wp--custom--on-image--outline);
 	--vw-outline-border: var(--wp--preset--color--primary);
+}
+
+/*
+ * Orange und graue Boxen innerhalb des Inhalts mit runden Ecken wie die
+ * Referenz (§7); Abschnitte über die volle Breite bleiben eckig.
+ */
+.is-style-abschnitt-akzent:not(.alignfull),
+.is-style-abschnitt-alternativ:not(.alignfull) {
+	border-radius: var(--wp--custom--card--radius, 20px);
 }

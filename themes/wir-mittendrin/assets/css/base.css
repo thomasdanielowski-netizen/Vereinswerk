@@ -241,6 +241,15 @@ header.wp-block-template-part .vw-site-header {
 }
 
 /*
+ * Kontur-Buttons so hoch wie gefüllte (gleiche Innenabstände aus dem Design);
+ * WordPress setzt für den Stil „Kontur“ eigene, größere Abstände (Phase 7, Vergleich).
+ */
+.wp-block-button.is-style-outline > .wp-block-button__link {
+	padding-block: var(--wp--custom--button--padding-block);
+	padding-inline: var(--wp--custom--button--padding-inline);
+}
+
+/*
  * Button im Kopfbereich: nie mitten im Wort umbrechen,
  * auch bei langem Vereinsnamen (Phase 7, Demo-Prüfung).
  */

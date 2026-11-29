@@ -204,7 +204,11 @@
 						"max": "3.25rem"
 					}
 				}
-			]
+			],
+			"fluid": {
+				"minViewportWidth": "390px",
+				"maxViewportWidth": "768px"
+			}
 		},
 		"spacing": {
 			"spacingSizes": [
@@ -287,7 +291,7 @@
 			"button": {
 				"radius": "999px",
 				"font-weight": "700",
-				"padding-block": "0.5em",
+				"padding-block": "0.575em",
 				"padding-inline": "2em",
 				"border-width": "2px"
 			},
@@ -319,9 +323,9 @@
 				"heading": "normal"
 			},
 			"heading": {
-				"level-1": "clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem)",
-				"level-2": "clamp(2.0625rem, 1.5rem + 2.3vw, 3rem)",
-				"level-3": "clamp(1.875rem, 1.4rem + 2vw, 2.75rem)",
+				"level-1": "clamp(2.25rem, 1.218rem + 4.233vw, 3.25rem)",
+				"level-2": "clamp(2.0625rem, 1.095rem + 3.968vw, 3rem)",
+				"level-3": "clamp(1.875rem, 0.972rem + 3.704vw, 2.75rem)",
 				"level-4": "1.75rem",
 				"level-5": "1.5rem",
 				"level-6": "1.25rem"

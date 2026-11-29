@@ -189,6 +189,9 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 | A14 | Wellen-SVG neu gezeichnet (ähnliche Form) | keine Übernahme fremder Gestaltungsdateien | minimal |
 | A15 | Agentur-Link der bisherigen Seite entfällt (frei konfigurierbarer Zusatzlink) | gehört nicht zum Theme | – |
 | A16 | Links, Markenwort im Fließtext und orange Textstellen in `#A34709` statt `#B9520A` (Token `accent-strong`); aktiver Menüpunkt ebenfalls in dieser Farbe statt `#EA670C` | `#B9520A` erreicht auf Weiß 4,91 : 1, auf den grauen Boxen (`#F0F0F0`) aber nur 4,30 : 1; `#EA670C` als Menütext in 20 px/400 nur 3,25 : 1. Ergänzt in Phase 3 (Befund der Kontrastprüfung); **entschieden 28.11.2026, Auftraggeber** | gering (etwas dunkleres Orange in Texten) |
+| A17 | Startseiten-Banner mit weißem Schleier 60 % (Token `on-image.scrim`) statt ohne Schleier | Text bleibt auf jedem Foto lesbar, nicht nur auf dem hellen Referenzbild (§6 erlaubt 0–60 %). **Vorschlag Phase 7**, Entscheidung bei Freigabe 15 | mittel (Bild wirkt heller als im Original) |
+| A18 | Seitentitel im Unterseiten-Banner in `accent-strong` (`#A34709`) statt `primary` (`#EA670C`) | dasselbe Token wie das Markenwort auf Bildern (A16): Orange auf dem Schleier über einem Foto erreicht nicht sicher 3 : 1. **Vorschlag Phase 7**, Entscheidung bei Freigabe 15 | gering (etwas dunkleres Orange) |
+| A19 | Spenden-Button im Kopfbereich bleibt zwischen 600 und 1199 px neben dem Menü-Button sichtbar (Referenz: nur im Menü) | „Spenden“ steht nicht im Hauptmenü und wäre sonst auf Tablets nicht erreichbar. **Vorschlag Phase 7** | gering |
 
 ## 12. Benötigte Originalressourcen (vom Verein bereitzustellen)
 
@@ -210,8 +213,8 @@ Bis diese Ressourcen vorliegen, verwendet die Demo **deutlich gekennzeichnete Pl
 | Bereich | Stand |
 |---|---|
 | Tokens (Farben, Typografie, Abstände, Formen) | umgesetzt in `designs/tradition/theme.json` gemäß §2–4, inkl. A16 |
-| Kopfbereich „klassisch“ | umgesetzt: transparent über dem Banner, beim Scrollen weiß mit Schatten und kompaktem Logo (70 px); Spenden-Button als Kontur-Pille. **Offen:** kompaktes Bildzeichen-Logo als zweites Logo-Feld (Phase 4, Vereinsdaten); Menü-Umbruch bei 1200 px (Core: 600 px, Backlog) |
-| Banner | Mindesthöhe 830 px ab 1200 px Breite, weißer Schleier 60 %, Markenwort orange; die Banner-Patterns „Tradition groß/Seite“ folgen in Phase 5 |
+| Kopfbereich „klassisch“ | umgesetzt: transparent über dem Banner, beim Scrollen weiß mit Schatten und kompaktem Logo (70 px); Spenden-Button als Kontur-Pille. **Offen:** kompaktes Bildzeichen-Logo als zweites Logo-Feld (Phase 4, Vereinsdaten); ~~Menü-Umbruch bei 1200 px~~ (erledigt Phase 7: unter 1200 px Menü-Button, Kopfbereich 70 px) |
+| Banner | Mindesthöhe 830 px ab 1200 px Breite, weißer Schleier 60 %, Markenwort orange; die Banner-Patterns „Tradition groß/Seite“ folgen in Phase 5; **Phase 7:** 830 px nur auf der Startseite (ab 1000 px), Unterseiten 550 / 400 / 250 px, Seitentitel orange (A18) |
 | Welle | eigene SVG (A14) als Trenner, „Welle unten“ für Gruppe/Banner und im Fußbereich |
 | Bilder | Block-Style „Versetzter Schatten“ (Pfirsich 44 %), Radius `clamp(1.25rem, 3vw, 2.5rem)` |
 | Fußbereich „klassisch“ | Welle, drei Spalten (Logo + Name, Kontakt aus den Vereinsdaten, Menü mit weißen Punkten), Unterzeile; Fläche `#B9520A` (A3) |
@@ -224,3 +227,40 @@ Bis diese Ressourcen vorliegen, verwendet die Demo **deutlich gekennzeichnete Pl
 - **Messbarer Abgleich:** Die Abweichung der gemessenen Werte (Schriftgrößen, Breiten, Radien, Farben) bleibt innerhalb von ±2 px bzw. identischen Farbwerten, außer bei den Abweichungen A1–A15.
 - **Bewertung an vollständig gerenderten Seiten** (Q6), nicht an Einzelkomponenten.
 - **A3 entschieden (28.11.2026, Auftraggeber):** Standard `#B9520A` für Flächen mit weißem Fließtext; Originalorange `#EA670C` als wählbare Option mit Kontrastwarnung im Admin. Abstimmung mit dem Verein bleibt empfohlen.
+
+## 13a. Vergleich mit der Referenz (Phase 7, 29.11.2026, emuliert)
+
+**Vorgehen:** `tools/migration/wir-mittendrin/compare.mjs` nimmt eine Testinstallation mit dem Importpaket und dem Design Tradition in 1440, 1024, 768 und 390 px auf (Chromium, Bewegung reduziert) und vergleicht 16 Messpunkte mit den Messwerten der Analyse vom 27.11.2026 (die Live-Seite wurde dafür nicht erneut abgerufen). Toleranz ±2 px, Farben exakt; A1–A19 gelten als begründet. Neun Referenzseiten; `/sitemap/` wird laut Migrationskonzept nicht importiert.
+
+**Ergebnis:** Erster Lauf 354 Abweichungen außerhalb der Toleranz, nach den Korrekturen 32 (alle erklärt, siehe unten). Messwerte: `docs/designs/abnahme/tradition-vergleich/messwerte.md`; Bildpaare (erster Bildschirm 1440 und 390 px): `docs/designs/abnahme/tradition-vergleich/*.jpg`; alle Breiten und ganze Seiten nur lokal (`.local/compare/`).
+
+**Korrigiert (Theme, Design Tradition):**
+
+| Befund | Korrektur |
+|---|---|
+| Unterseiten-Banner 830 statt 550 px hoch | Höhen nach §6: Startseite 830 px ab 1000 px, Unterseiten 550 / 400 / 250 px |
+| zwischen 600 und 1199 px volles Menü in zwei Zeilen, Kopfbereich 162–198 px | Menü-Button unter 1200 px, Kopfbereich und Logo 70 px (§10) |
+| Überschriften bei 768 px 13 % kleiner (fließende Größen bis 1440 px) | Größen erreichen den Höchstwert bei 768 px (52 / 48 / 44 px), wie die Referenz |
+| gefüllte Buttons 48 statt 51 px hoch; Kontur-Buttons 55 px | Innenabstand 0,575em; Kontur-Buttons nutzen dieselben Innenabstände (gilt für alle Designs) |
+| Kontur-Buttons fett (700) statt halbfett | 600 wie die Referenz (A2 betrifft nur Weiß auf Orange) |
+| Text im Banner `#323232` statt `#110A35` | Banner-Text in `text`; `#323232` bleibt für „Text auf Bild“ |
+| orange und graue Boxen eckig | runde Ecken (Karten-Radius), wenn die Box nicht die volle Breite hat |
+| Smartphone: lange Button-Beschriftungen zweizeilig | schmalere Innenabstände unter 600 px |
+
+**Korrigiert (Importpaket):** Markenwörter (`maincolortext`) als Stil „Markenwort“ statt fett-dunkel; Banner-Inhalt über die volle Containerbreite (H1 einzeilig); Banner-Unterzeile in Fließtextgröße; Rechtstexte mit Unterseiten-Banner (A10); Text in zwei Spalten (`textcolumns`) mit dem Absatzstil „Zwei Spalten“; große Schrift (`largetext`) als „Großer Text“. Die Extraktion wurde dafür offline aus den gespeicherten Seiten neu ausgewertet.
+
+**Verbleibende Abweichungen:**
+
+| Bereich | Abweichung | Einordnung |
+|---|---|---|
+| Logo (1440 px) | 130 statt 138 px hoch, ohne Schriftzug „WIR MITTENDRIN“ | Ressource: Logo voll als SVG fehlt noch (§12) |
+| Bannerhöhe Smartphone | 250 statt 307 px | Referenz misst den darüberliegenden Kopfbereich mit; bei uns liegt er erst ab 782 px über dem Banner (70 + 250 = 320 px) |
+| Bannerhöhe einzelne Seiten | 572 / 652 statt 550 px (Über uns, Spenden) | inhaltsabhängig (längerer Text im Banner) |
+| Button auf „Freunde & Förderer“ | erster gefüllter Button weiß statt orange | Messartefakt: Der synchronisierte Block „Geben“ stammt von der Startseite (dort Kontur-Button) |
+| Slider | Steuerung unter dem Bild mit Vor/Zurück | A11 |
+| Text-Bild mit Hintergrundbild | graue Fläche statt Foto im Hintergrund | Ressource: Lizenz des AdobeStock-Bildes offen (§12) |
+| Karte auf „Freunde & Förderer“ | fehlt (nur auf der Startseite) | A13; Mapbox-Einwilligung entfällt |
+| „Werden auch Sie ein Teil dieses Weges.“ | dunkel statt blau (`secondary`) | nicht übernommen (Extraktion kennt `secondarycolortext` nicht) – kleiner Nachtrag möglich |
+| Silbentrennung | lange Wörter in Überschriften werden getrennt („För-derprojekte“) | gewollt für schmale Spalten; in der Referenz ohne Trennung |
+
+Alle Werte sind emuliert (Chromium); keine echten Geräte. Die Bewertung des Gesamteindrucks (ADR-023) triffst du im Bewertungsbogen.

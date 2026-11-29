@@ -83,6 +83,19 @@ function extractInPage() {
 			if ( tag === 'strong' || tag === 'b' ) {
 				return inner.trim() ? `<strong>${ inner }</strong>` : inner;
 			}
+			// Große Schrift der Referenz (`largetext`) bleibt markiert (Stil „Großer Text“ im Import).
+			if ( tag === 'span' && node.classList.contains( 'largetext' ) ) {
+				return inner.trim()
+					? `<span class="largetext">${ inner }</span>`
+					: inner;
+			}
+			// Orange Wörter der Referenz (`maincolortext`) → <mark> (Stil „Markenwort“ im Import).
+			if (
+				tag === 'span' &&
+				node.classList.contains( 'maincolortext' )
+			) {
+				return inner.trim() ? `<mark>${ inner }</mark>` : inner;
+			}
 			if ( tag === 'em' || tag === 'i' ) {
 				return inner.trim() ? `<em>${ inner }</em>` : inner;
 			}

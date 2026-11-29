@@ -89,6 +89,18 @@ def clean(s):
 # Blöcke
 # ---------------------------------------------------------------------------------------------
 
+def brandword(text):
+    """Orange Wörter der Referenz (<mark>, aus `maincolortext`) → Stil „Markenwort“.
+
+    Im Stil „Markenwort“ wird jedes <strong> orange; deshalb wird das übrige Fett entfernt und
+    nur das Markierte zu <strong>. Ohne <mark> bleibt <strong> dunkel-fett wie in der Referenz.
+    """
+    if '<mark>' not in text:
+        return text, False
+    text = re.sub(r'</?strong>', '', text)
+    return text.replace('<mark>', '<strong>').replace('</mark>', '</strong>'), True
+
+
 def heading(text, level=2, align=''):
     attrs = {}
     if level != 2:
@@ -97,6 +109,10 @@ def heading(text, level=2, align=''):
     if align:
         attrs['textAlign'] = align
         cls += f' has-text-align-{align}'
+    text, marked = brandword(text)
+    if marked:
+        attrs['className'] = 'is-style-markenwort'
+        cls += ' is-style-markenwort'
     head = f'<!-- wp:heading {a(attrs)} -->' if attrs else '<!-- wp:heading -->'
     return f'{head}\n<h{level} class="{cls}">{clean(text)}</h{level}>\n<!-- /wp:heading -->'
 
@@ -107,6 +123,9 @@ def para(text, align='', cls=''):
     if align:
         attrs['align'] = align
         classes.append(f'has-text-align-{align}')
+    text, marked = brandword(text)
+    if marked:
+        cls = (cls + ' is-style-markenwort').strip()
     if cls:
         attrs['className'] = cls
         classes.append(cls)
@@ -213,7 +232,9 @@ def cover(img, children, fallback_alt, hero=False, minh=520):
     dim_cls = '' if dim == 50 else f' has-background-dim-{dim}'
     cls = 'wp-block-cover alignfull is-light ' + attrs['className']
     bg = ' has-base-background-color' if not hero else ''
-    inner = group(children, style=None, align='wide', layout={'type': 'constrained', 'contentSize': '760px', 'justifyContent': 'center' if not hero else 'left'})
+    # Banner: Inhalt über die volle Containerbreite wie die Referenz (Vergleich Phase 7); sonst 760 px.
+    layout = {'type': 'constrained', 'contentSize': '760px', 'justifyContent': 'center'} if not hero else {'type': 'default'}
+    inner = group(children, style=None, align='wide', layout=layout)
     # Reihenfolge und Klassen wie die save-Funktion von core/cover (WordPress 7.1), sonst meldet der Editor „ungültiger Inhalt“.
     return (f'{head}\n<div class="{cls}" style="min-height:{minh}px">'
             f'<img class="wp-block-cover__image-background wp-image-{{{{id:{name}}}}}" alt="" src="{{{{img:{name}}}}}" data-object-fit="cover"/>'
@@ -274,8 +295,12 @@ def text_items(items, first_level=2, merge_headings=False, skip_images=True):
             seen_heading = True
             out.append(heading(i['html'], level, i.get('align', '')))
         elif t == 'p':
-            cls = 'is-style-grosser-text' if 'largetext' in i['html'] else ''
-            out.append(para(i['html'], i.get('align', ''), cls))
+            html = i['html']
+            cls = ''
+            if 'largetext' in html:
+                cls = 'is-style-grosser-text'
+                html = re.sub(r'</?span[^>]*>', '', html)
+            out.append(para(html, i.get('align', ''), cls))
         elif t in ('ul', 'ol'):
             out.append(listing(i['items'], t == 'ol'))
         elif t == 'table':
@@ -298,7 +323,7 @@ def hero(page, cid, alt):
         if i['t'] == 'h1':
             children.append(heading(i['html'], 1))
         elif i['t'] == 'p':
-            children.append(para(i['html'], cls='has-large-font-size'))
+            children.append(para(i['html']))
         elif i['t'] == 'buttons':
             children.append(buttons(i['links']))
     return cover(img, children, alt, hero=True)
@@ -310,6 +335,12 @@ def text_section(page, cid, style='abschnitt-hell', level=2, two_cols=False, nam
     if two_cols:
         items = [x for x in items]
     return group(items, style, name)
+
+
+def text_columns(page, cid):
+    """Fließtext in zwei Spalten wie `textcolumns` der Referenz (Absatzstil „Zwei Spalten“)."""
+    paras = [i['html'] for i in element(page, cid)['items'] if i['t'] == 'p']
+    return para('<br><br>'.join(paras), cls='is-style-zwei-spalten')
 
 
 def text_block(page, cids, level=2):
@@ -373,14 +404,15 @@ def legal_note():
                        'Einbettungen). Keine Rechtsberatung.')], 'hinweis-warnung', align='wide')
 
 
-def legal_page(page, alt):
+def legal_page(page, alt, title):
     blocks = []
     for e in PAGES[page]['elements']:
         if e['type'] in ('banner', 'shortcut', 'header', 'div'):
             continue
         blocks += text_items(e.get('items', []), 2)
-    # Überschriftenebenen der ganzen Seite ohne Sprünge.
-    return group([legal_note()] + blocks, 'abschnitt-hell')
+    # Überschriftenebenen der ganzen Seite ohne Sprünge. Unterseiten-Banner mit dem Seitentitel
+    # (Abweichung A10: nicht das Startseiten-Banner der alten Seite).
+    return title_hero(page, alt, title) + '\n\n' + group([legal_note()] + blocks, 'abschnitt-hell')
 
 
 def title_hero(page, alt, title):
@@ -402,8 +434,7 @@ def page_start():
     return '\n\n'.join([
         hero(start, 'c137', ALT_BANNER),
         group(text_items(element(start, 'c155')['items'], 2)
-              + [x
-                 for x in text_items(element(start, 'c156')['items'])]
+              + [text_columns(start, 'c156')]
               + text_items(element(start, 'c157')['items'], 3)),
         slider_text(start, 'c161', 'Fotos vom Anna-Roles-Haus', ALT_HOUSE),
         slider_text(start, 'c189', 'Fotos der Hühner', 'Hühner des Vereins'),
@@ -454,8 +485,7 @@ def page_about():
     return '\n\n'.join([
         hero(p, 'c206', ALT_BANNER),
         group(text_block(p, ['c209'])
-              + [x
-                 for x in text_items(element(p, 'c208')['items'])]),
+              + [text_columns(p, 'c208')]),
         board,
     ])
 
@@ -536,8 +566,7 @@ def page_friends():
     return '\n\n'.join([
         hero(p, 'c219', ALT_BANNER),
         group(text_block(p, ['c221'])
-              + [x
-                 for x in text_items(element(p, 'c222')['items'])]),
+              + [text_columns(p, 'c222')]),
         orange_box(text_items(element(p, 'c226')['items'], 2)),
         block_ref('geben'),
         block_ref('kontaktbox'),
@@ -638,8 +667,9 @@ def main():
         {'slug': 'mitglied-werden', 'title': 'Mitglied werden', 'content': page_member(), 'template': 'page-ohne-titel'},
         {'slug': 'kontakt', 'title': 'Kontakt', 'content': page_contact(), 'menu': 6, 'template': 'page-ohne-titel'},
         {'slug': 'spenden', 'title': 'Spenden', 'content': page_donate(), 'template': 'page-ohne-titel'},
-        {'slug': 'impressum', 'title': 'Impressum', 'content': legal_page('impressum', ALT_BANNER)},
-        {'slug': 'datenschutz', 'title': 'Datenschutzerklärung', 'content': legal_page('datenschutz', ALT_BANNER), 'privacy': True},
+        {'slug': 'impressum', 'title': 'Impressum', 'content': legal_page('impressum', ALT_BANNER, 'Impressum'), 'template': 'page-ohne-titel'},
+        {'slug': 'datenschutz', 'title': 'Datenschutzerklärung', 'content': legal_page('datenschutz', ALT_BANNER, 'Datenschutzerklärung'),
+         'privacy': True, 'template': 'page-ohne-titel'},
     ]
     review.append('Impressum und Datenschutzerklärung: unverändert von der alten Seite übernommen und mit einem Hinweis versehen – vor der Veröffentlichung aktualisieren lassen (keine Rechtsberatung).')
     review.append('Neue Seite „Mitglied werden“ (Vorschlag aus dem Migrationskonzept): Text, Beitragshöhen und Mitgliedsarten ergänzen.')
