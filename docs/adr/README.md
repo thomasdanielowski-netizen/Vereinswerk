@@ -40,7 +40,7 @@ Stand: 29.11.2026 (Abschluss Phase 7) · Quelle der Liste: Entwicklungsplan Absc
 | ADR-032 | Smartphone-Bildfokus und Animationen als Erweiterung von Core-Blöcken | entschieden (Freigabe 11) | [ADR-032-bildfokus-animationen.md](ADR-032-bildfokus-animationen.md) |
 | ADR-033 | Ganze Seiten als zusammengesetzte Vorlagen, Beitragsdarstellung über Klassen, statische Vorschaubilder | entschieden (Freigabe 12) | [ADR-033-seitenvorlagen-vorschaubilder.md](ADR-033-seitenvorlagen-vorschaubilder.md) |
 | ADR-034 | Inhaltsmodule: Start, Rechte, Darstellung über Abfrage-Loop und dynamische Blöcke, Beispieldaten | entschieden (Freigabe 13) | [ADR-034-inhaltsmodule.md](ADR-034-inhaltsmodule.md) |
-| ADR-035 | Barrierefreiheits-Werkzeugleiste für Besucher | vorgeschlagen (Teilphase 7b-1, Entscheidung mit Freigabe 16) | [ADR-035-barrierefreiheits-werkzeugleiste.md](ADR-035-barrierefreiheits-werkzeugleiste.md) |
+| ADR-035 | Barrierefreiheits-Werkzeugleiste für Besucher | angenommen (Freigabe 16) | [ADR-035-barrierefreiheits-werkzeugleiste.md](ADR-035-barrierefreiheits-werkzeugleiste.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

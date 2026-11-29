@@ -513,6 +513,23 @@ Wortlaut: „Teilphase 7b ok, starte mit dem Konzept“; dazu die Antworten auf 
 | Vorlesen ohne lokale Stimme | **Nur lokale Stimmen.** Im Expertenmodus kann der Administrator „Online-Stimmen nach Rückfrage“ erlauben (Standard aus); dann fragt die Leiste den Besucher einmal ausdrücklich, bevor eine solche Stimme liest |
 | Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, OE-11, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
 
+### Freigabe 16 (29.11.2026): Konzept und Entwürfe der Werkzeugleiste
+
+Wortlaut: „Freigabe 16 ok, Empfehlungen übernehmen, starte 7b-2“. Grundlage: Bericht `docs/berichte/phase-7b-konzept.md` §8, Konzept §16, Artifact „Werkzeugleiste Entwurf 7b“.
+
+| Frage | Übernommene Empfehlung |
+|---|---|
+| Varianten und Gestaltung | Standardleiste in allen vier Designs wie im Entwurf; die Demo-Webseiten zeigen die Leiste eingeschaltet als „Leiste über der Navigation“ |
+| Schmale Leiste | direkt sichtbar: Schrift, Hoher Kontrast, Vorlesen, Sprache (nur wenn vorhanden), „Alle Hilfen“ |
+| Kontrastmodi | Paletten wie Konzept §8; „Gelb auf Schwarz“ wird standardmäßig angeboten (`contrast_yellow` = an, abschaltbar) |
+| Navigation bei großer Schrift | Menü-Button ab 150 %; **derselbe Mechanismus für OE-11:** passt die Navigation nicht in eine Zeile, erscheint der Menü-Button (gemessen). Die zweite Hälfte der OE-11-Empfehlung (Tradition-Demo mit 5 Menüpunkten) ist nicht Teil von Freigabe 16 und bleibt bei Freigabe 15 |
+| Logo in dunklen Modi | In „Dunkel“ und „Gelb“ zeigt der Kopf das „Logo für dunkle Flächen“, falls hinterlegt |
+| Smartphone | **Eintrag im Menü** ist der Standard (`mobile_variant` = `menue`); die Schaltfläche am Rand bleibt wählbar und hält Abstand zum Inhalt; ohne mobiles Menü wird die Schaltfläche genutzt |
+| Texte | Speicher-Text wie gezeigt; neue Vorlage „Seite in Einfacher Sprache“ |
+| ADR-035 | **angenommen** |
+| Weiteres Vorgehen | Teilphase 7b-2: Umsetzung als Version 0.10.0, danach Freigabe 17 |
+| Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, Tradition-Menü, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Teilphase 7b-1, Entscheidung mit Freigabe 16) |
+| Status | **angenommen** (Freigabe 16 vom 29.11.2026; vorgeschlagen in Teilphase 7b-1) |
 | Datum | 29.11.2026 |
 | Betrifft | Theme `inc/Accessibility/Toolbar.php` (neu), `assets/css/toolbar*.css`, `src/toolbar/`, `inc/Design/Layout.php` (Einhängestellen), `assets/css/base.css` (Schriftstufe, `prefers-contrast`, `forced-colors`), `src/admin/screens/` (Bereich), `packages/admin-ui` (`DevicePreview`, `PageSelect`), `inc/Admin/Cockpit.php`, `src/editor/checks.js`; Plugin `src/Modules/LanguageVersions.php` (neu), `src-js/blocks/slider/view.js` |
 | Bezug | Ergänzung W (Backlog W01–W13), A29, A29.29, A29.30, A41.11, ADR-001, ADR-013, ADR-021; Konzept `docs/konzepte/werkzeugleiste.md`; Teil-Freigabe 15 |
@@ -14,7 +14,7 @@
 - Das Theme hat bereits Website-Einstellungen für Schriftgröße, Zeilenabstand, Linkunterstreichung und Animationen („Webseite gestalten › Barrierefreiheit“); doppelte Einstellungen sind zu vermeiden (W11.10).
 - Teil-Freigabe 15: Leiste standardmäßig aus; Vorlesen nur mit lokalen Stimmen, Online-Stimmen nur nach Wahl des Administrators und Rückfrage.
 
-## Entscheidung (Vorschlag)
+## Entscheidung
 
 1. **Aufteilung:** Die Leiste mit allen Darstellungsfunktionen, das Vorlesen, der Einstellungsbereich und die Assistenten-Hinweise liegen im **Theme**. Die **Sprachfassungen** (Seiten-Meta, Editor-Feld, Rückverweis, Mehrsprachigkeit) liegen im **Plugin** und erreichen das Theme über den Filter `wir_mittendrin_language_versions`. Ohne Plugin entfällt nur der Sprachbereich.
 2. **Ein Einstellungsabschnitt `toolbar`** in der Kernel-Registry (Entwurf, Sicherung, Export, Suche inklusive). Die Website-Einstellungen unter „Barrierefreiheit“ bleiben der Standard; die Leiste speichert keinen davon, sondern rechnet auf ihn auf (Schriftstufe × `type_scale`).
@@ -44,7 +44,7 @@
 
 ## Offene Punkte und Validierung
 
-- Freigabe 16: Varianten, Gestaltung, Paletten, Speichern-Text, Menü-Button ab 150 %.
+- Freigabe 16 (29.11.2026): Empfehlungen übernommen – Varianten und Paletten wie im Entwurf, Gelb-Modus standardmäßig angeboten, Menü-Button ab 150 % und bei Umbruch der Navigation (OE-11), Logo für dunkle Flächen in dunklen Modi, Smartphone-Standard „Eintrag im Menü“, neue Vorlage „Seite in Einfacher Sprache“.
 - Validierung in 7b-2 mit den Tests T-*-TOOLBAR*; Stimmen je Browser, Screenreader und Zoom 400 % in Phase 8.
 
 ## Verweise

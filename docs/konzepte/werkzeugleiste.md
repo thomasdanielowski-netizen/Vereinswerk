@@ -2,12 +2,12 @@
 
 | Feld | Wert |
 |---|---|
-| Stand | 29.11.2026, Teilphase 7b-1 (Entwurf zur Freigabe 16) |
+| Stand | 29.11.2026, Teilphase 7b-2 (Freigabe 16 erteilt, Empfehlungen übernommen; §16) |
 | Auftrag | Ergänzung W vom 29.11.2026 (Wortlaut: [Ergänzungen und Freigaben](../projekt/ergaenzungen-freigaben.md), Abschnitt „Ergänzung W“); Backlog W01–W13 |
 | Entscheidungen | Teil-Freigabe 15: Teilphase 7b; Leiste standardmäßig **aus**; Vorlesen **nur mit lokalen Stimmen**, Online-Stimmen nur nach Wahl des Administrators und Rückfrage beim Besucher |
-| Architektur | [ADR-035](../adr/ADR-035-barrierefreiheits-werkzeugleiste.md) (vorgeschlagen) |
+| Architektur | [ADR-035](../adr/ADR-035-barrierefreiheits-werkzeugleiste.md) (angenommen, Freigabe 16) |
 | Entwürfe | `prototypes/werkzeugleiste/` (Leiste auf Demo-Seiten der vier Designs), `prototypes/admin/` (Einstellungsbereich); Build nach `docs/ux/werkzeugleiste/` und `docs/ux/entwurf/` |
-| Umsetzung | Teilphase 7b-2, Version 0.10.0 – erst nach Freigabe 16 |
+| Umsetzung | Teilphase 7b-2, Version 0.10.0 |
 
 Die Zahlen in eckigen Klammern verweisen auf Backlog-Einträge (z. B. [W03.18]). Anhang A ordnet jeden der 171 Einträge einem Abschnitt zu.
 
@@ -46,7 +46,7 @@ Neuer Abschnitt `toolbar` in der Kernel-Registry (`register_section( 'toolbar', 
 |---|---|---|---|---|---|
 | `enabled` | boolean | **false** | Einsteiger | Leiste auf der Webseite zeigen | W09.02, Teil-Freigabe 15 |
 | `variant` | enum `leiste`, `navigation`, `seitlich`, `symbol` | `leiste` | Einsteiger | Darstellung auf Computer und Tablet | W02.01–05, W09.06 |
-| `mobile_variant` | enum `symbol`, `menue` | `symbol` | Einsteiger | Smartphone: Schaltfläche am Rand oder Eintrag im mobilen Menü | W02.06, W09.05 |
+| `mobile_variant` | enum `symbol`, `menue` | `menue` | Einsteiger | Smartphone: Eintrag im mobilen Menü (Standard, Freigabe 16) oder Schaltfläche am Rand; ohne mobiles Menü automatisch die Schaltfläche | W02.06, W09.05 |
 | `position` | enum `rechts`, `links` | `rechts` | Experte | Seite für „seitlich“ und „Symbol“ (Computer) | W09.04 |
 | `mobile_position` | enum `unten-rechts`, `unten-links` | `unten-rechts` | Experte | Ort der Schaltfläche auf Smartphones | W09.05 |
 | `f_text`, `f_contrast`, `f_spacing`, `f_links`, `f_motion`, `f_guide`, `f_speech`, `f_language` | boolean | `true` | Einsteiger | Funktionen einzeln an/aus | W01.14, W09.03 |
@@ -162,7 +162,7 @@ So entsteht in jedem Design eine eigene, passende Leiste ohne eigene Farbwerte: 
 | Slider-Punkte, Symbole | 10 px, 24 px | Punkte in rem; Zielfläche ≥ 24 px |
 
 - **Browser-Zoom bleibt frei** [W04.06]: kein `user-scalable=no`, kein `maximum-scale`; Prüfung bis 400 % in Phase 8 (T-MAN-TOOLBAR-ZOOM).
-- **Bezug zu OE-11 (Hauptmenü zweizeilig):** Derselbe Mechanismus „Menü-Button, sobald die Navigation nicht mehr in eine Zeile passt“ könnte auch das zweizeilige Hauptmenü der Demos lösen. Hier nur als Hinweis; die Entscheidung zu OE-11 bleibt bei Freigabe 15.
+- **OE-11 (Hauptmenü zweizeilig), entschieden mit Freigabe 16:** Derselbe Mechanismus gilt auch ohne Leiste. Ein kleines Skript misst, ob die Liste der Hauptnavigation in eine Zeile passt; wenn nicht, bekommt der Kopf die Klasse `vw-nav-collapsed` und zeigt den Menü-Button. Ohne JavaScript bleibt es beim Umbruch.
 
 ## 8. Kontrastmodi
 
@@ -182,7 +182,7 @@ So entsteht in jedem Design eine eigene, passende Leiste ohne eigene Farbwerte: 
 
 Alle Textpaare mindestens 7 : 1 (berechnet mit `packages/contrast` am 29.11.2026: Text 17,5–21 : 1, Links 10,2–13,2 : 1, Statusfarben 7,4–14,1 : 1), Fokusfarben mindestens 3 : 1 (6,5–16,8 : 1). In 7b-2 werden die Werte im Browser gemessen (T-E2E-TOOLBAR-CONTRAST). Die genauen Werte sind ein Vorschlag zur Freigabe 16.
 
-- **Bilder, Logos, Videos bleiben unverändert** [W05.07]. **Titelbilder (Cover)** bekommen in den Modi eine fast deckende Fläche hinter dem Text (Schleier 85–90 % in der Hintergrundfarbe des Modus), damit Text auf Fotos lesbar bleibt.
+- **Bilder, Logos, Videos bleiben unverändert** [W05.07]. Ausnahme nach Freigabe 16: In „Dunkel“ und „Gelb“ zeigt der Kopf statt des Logos das hinterlegte „Logo für dunkle Flächen“ (kein Eingriff ins Bild, nur die zweite vorhandene Datei). **Titelbilder (Cover)** bekommen in den Modi eine fast deckende Fläche hinter dem Text (Schleier 85–90 % in der Hintergrundfarbe des Modus), damit Text auf Fotos lesbar bleibt.
 - **Behandlung der Bausteine** [W05.08–W05.17]:
 
 | Baustein | Behandlung |
@@ -343,7 +343,11 @@ Alle Textpaare mindestens 7 : 1 (berechnet mit `packages/contrast` am 29.11.2026
 
 In 7b-1 werden nur die Entwürfe automatisch geprüft (`tests/ux/werkzeugleiste.spec.js`: axe, Überlauf, Tastaturabläufe, ohne JavaScript).
 
-## 16. Offene Punkte für Freigabe 16
+## 16. Entscheidungen der Freigabe 16 (29.11.2026)
+
+Wortlaut: „Freigabe 16 ok, Empfehlungen übernehmen, starte 7b-2“. Übernommen (Tabelle in `docs/projekt/ergaenzungen-freigaben.md`, Abschnitt „Freigabe 16“): Standardleiste wie im Entwurf, Demos mit Leiste; schmale Leiste mit Schrift, Kontrast, Vorlesen, Sprache, „Alle Hilfen“; Paletten wie §8, Gelb-Modus angeboten; Menü-Button ab 150 % und bei Umbruch (OE-11, §7); Logo für dunkle Flächen in dunklen Modi (§8); Smartphone-Standard Eintrag im Menü (§3); Speicher-Text wie gezeigt; Vorlage „Seite in Einfacher Sprache“; ADR-035 angenommen.
+
+Die Fragen, wie sie zur Freigabe vorlagen:
 
 1. **Varianten und Gestaltung:** Passt die Standardleiste in allen vier Designs? Welche Variante als Standard für die Demos?
 2. **Funktionsumfang in der schmalen Leiste:** Schrift, Kontrast, Vorlesen und Sprache direkt sichtbar, der Rest unter „Mehr …“ – oder anders?
