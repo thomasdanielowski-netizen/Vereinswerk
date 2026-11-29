@@ -109,10 +109,17 @@ function Export( { index } ) {
 							label={ index.sections[ id ] }
 							checked={ chosen.includes( id ) }
 							onChange={ ( on ) =>
-								setChosen(
+								// Vom jeweils letzten Stand aus rechnen: schnelle Klicks
+								// hintereinander dürfen sich nicht gegenseitig überschreiben.
+								setChosen( ( prev ) =>
 									on
-										? [ ...chosen, id ]
-										: chosen.filter( ( c ) => c !== id )
+										? [
+												...prev.filter(
+													( c ) => c !== id
+												),
+												id,
+											]
+										: prev.filter( ( c ) => c !== id )
 								)
 							}
 						/>
@@ -481,10 +488,10 @@ function Import() {
 									item={ item }
 									choice={ choices[ id ] ?? 'skip' }
 									setChoice={ ( key, value ) =>
-										setChoices( {
-											...choices,
+										setChoices( ( prev ) => ( {
+											...prev,
 											[ key ]: value,
-										} )
+										} ) )
 									}
 								/>
 							)
