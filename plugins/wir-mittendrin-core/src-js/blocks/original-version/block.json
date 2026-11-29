@@ -1,0 +1,23 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/original-version",
+	"version": "0.9.0",
+	"title": "Link to the full version",
+	"category": "wir-mittendrin",
+	"icon": "undo",
+	"description": "On a page in plain or easy-to-read language: link back to the full version. Appears only if this page is assigned as a version of another page.",
+	"keywords": [ "easy-to-read", "plain language", "Leichte Sprache", "Einfache Sprache", "back" ],
+	"textdomain": "wir-mittendrin-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "padding": true, "margin": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js"
+}

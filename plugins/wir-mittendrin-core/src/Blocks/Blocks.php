@@ -70,13 +70,14 @@ final class Blocks {
 	 */
 	public static function renderers(): array {
 		return array(
-			'wir-mittendrin/details'        => array( \WirMittendrin\Core\Modules\Details::class, 'render' ),
-			'wir-mittendrin/progress'       => array( \WirMittendrin\Core\Modules\Projects\Progress::class, 'render' ),
-			'wir-mittendrin/event-calendar' => array( \WirMittendrin\Core\Modules\Events\Calendar::class, 'render' ),
-			'wir-mittendrin/query-filter'   => array( \WirMittendrin\Core\Modules\QueryFilter::class, 'render' ),
-			'wir-mittendrin/form'           => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'form' ),
-			'wir-mittendrin/form-field'     => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'field' ),
-			'wir-mittendrin/donation'       => array( \WirMittendrin\Core\Modules\Donations\Render::class, 'render' ),
+			'wir-mittendrin/details'          => array( \WirMittendrin\Core\Modules\Details::class, 'render' ),
+			'wir-mittendrin/progress'         => array( \WirMittendrin\Core\Modules\Projects\Progress::class, 'render' ),
+			'wir-mittendrin/event-calendar'   => array( \WirMittendrin\Core\Modules\Events\Calendar::class, 'render' ),
+			'wir-mittendrin/query-filter'     => array( \WirMittendrin\Core\Modules\QueryFilter::class, 'render' ),
+			'wir-mittendrin/form'             => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'form' ),
+			'wir-mittendrin/form-field'       => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'field' ),
+			'wir-mittendrin/donation'         => array( \WirMittendrin\Core\Modules\Donations\Render::class, 'render' ),
+			'wir-mittendrin/original-version' => array( \WirMittendrin\Core\Modules\LanguageVersions::class, 'render_original' ),
 		);
 	}
 

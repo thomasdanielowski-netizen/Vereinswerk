@@ -16,6 +16,7 @@ import { EventPanel, RecurrencePanel } from './events';
 import { PartnerPanel, PersonPanel } from './people';
 import { FormPanel } from './forms';
 import { SeoPanel } from './seo';
+import { LanguageVersionsPanel } from './language-versions';
 import './editor.scss';
 
 const MAIN = {
@@ -127,3 +128,6 @@ function ModulePanels() {
 
 registerPlugin( 'wir-mittendrin-modules', { render: ModulePanels } );
 registerPlugin( 'wir-mittendrin-seo', { render: SearchPanel } );
+registerPlugin( 'wir-mittendrin-language-versions', {
+	render: LanguageVersionsPanel,
+} );

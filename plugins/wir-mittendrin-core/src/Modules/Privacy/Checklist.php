@@ -131,6 +131,26 @@ final class Checklist {
 				''
 			);
 		}
+		$toolbar = self::toolbar();
+		if ( null !== $toolbar && ! empty( $toolbar['enabled'] ) ) {
+			$items[] = self::item(
+				'toolbar',
+				true,
+				__( 'Accessibility toolbar', 'wir-mittendrin-core' ),
+				__( 'The accessibility toolbar stores the choices of visitors only in their browser (for the session, or permanently only if they tick “Remember settings on this device”). Nothing is sent to the server, no cookie is set. WordPress offers suggested text for your privacy policy.', 'wir-mittendrin-core' ),
+				''
+			);
+			if ( ! empty( $toolbar['speech_online'] ) ) {
+				$items[] = self::item(
+					'toolbar-online-voices',
+					false,
+					__( 'Online voices for reading aloud', 'wir-mittendrin-core' ),
+					'',
+					__( 'You allow online voices. Visitors are asked first; if they agree, their browser sends the text of the page to the provider of the voice (for example Google or Microsoft). Mention this in your privacy policy.', 'wir-mittendrin-core' ),
+					'info'
+				);
+			}
+		}
 		$items[] = self::item(
 			'comments',
 			'open' !== get_option( 'default_comment_status' ),
@@ -140,6 +160,20 @@ final class Checklist {
 			'info'
 		);
 		return $items;
+	}
+
+	/**
+	 * Einstellungen der Werkzeugleiste des Themes, falls der Abschnitt existiert.
+	 *
+	 * @return array<string,mixed>|null
+	 */
+	private static function toolbar(): ?array {
+		try {
+			$kernel = \WirMittendrin\Kernel\V1\Kernel::instance();
+			return $kernel->registry->has_section( 'toolbar' ) ? $kernel->store->published( 'toolbar' ) : null;
+		} catch ( \Throwable $e ) {
+			return null;
+		}
 	}
 
 	/**

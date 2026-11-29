@@ -27,6 +27,9 @@
 		<custom-field action="translate">wm_confirmation_text</custom-field>
 		<custom-field action="translate">wm_submit_label</custom-field>
 		<custom-field action="translate">wm_meta_description</custom-field>
+		<!-- Fassungen in Einfacher/Leichter Sprache: je Sprache eigene Zuordnung (Konzept Werkzeugleiste §11). -->
+		<custom-field action="ignore">wm_simple_language_page</custom-field>
+		<custom-field action="ignore">wm_easy_language_page</custom-field>
 		<custom-field action="copy">wm_start</custom-field>
 		<custom-field action="copy">wm_end</custom-field>
 		<custom-field action="copy">wm_timezone</custom-field>

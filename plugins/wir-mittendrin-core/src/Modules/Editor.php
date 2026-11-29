@@ -31,8 +31,9 @@ final class Editor {
 		foreach ( ModuleRegistry::active() as $class ) {
 			$types = array_merge( $types, call_user_func( array( $class, 'post_types' ) ) );
 		}
-		$seo = \WirMittendrin\Core\Modules\Seo\Seo::active() && $screen && registered_meta_key_exists( 'post', \WirMittendrin\Core\Modules\Seo\Seo::META, $screen->post_type );
-		if ( ! $screen || ( ! in_array( $screen->post_type, $types, true ) && ! $seo ) ) {
+		$seo  = \WirMittendrin\Core\Modules\Seo\Seo::active() && $screen && registered_meta_key_exists( 'post', \WirMittendrin\Core\Modules\Seo\Seo::META, $screen->post_type );
+		$lang = $screen && in_array( $screen->post_type, LanguageVersions::POST_TYPES, true );
+		if ( ! $screen || ( ! in_array( $screen->post_type, $types, true ) && ! $seo && ! $lang ) ) {
 			return;
 		}
 		$dir   = dirname( WIR_MITTENDRIN_CORE_FILE ) . '/build/modules/';

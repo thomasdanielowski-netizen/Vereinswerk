@@ -43,6 +43,7 @@ final class Plugin {
 		\WirMittendrin\Core\Modules\Integrations::register();
 		\WirMittendrin\Core\Modules\Privacy\Embeds::register();
 		\WirMittendrin\Core\Modules\Seo\Seo::register();
+		\WirMittendrin\Core\Modules\LanguageVersions::register();
 		\WirMittendrin\Core\Modules\Privacy\Checklist::register();
 	}
 

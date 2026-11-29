@@ -48,6 +48,8 @@ function setup( slider ) {
 		focus: false,
 		hidden: document.hidden,
 		reducedMotion: reduceMotion.matches,
+		// „Bewegung aus“ der Werkzeugleiste (Attribut an <html>, gesetzt vor dem Laden).
+		userMotionOff: document.documentElement.dataset.vwMotion === 'aus',
 		autoplay: Boolean( settings.autoplay ),
 	};
 	let timer = null;
@@ -199,6 +201,11 @@ function setup( slider ) {
 	} );
 	reduceMotion.addEventListener?.( 'change', () => {
 		state.reducedMotion = reduceMotion.matches;
+		schedule();
+	} );
+	// Werkzeugleiste: „Animationen und automatische Slideshows aus“ (W06.07).
+	document.addEventListener( 'wir-mittendrin:motion', ( event ) => {
+		state.userMotionOff = event.detail?.allowed === false;
 		schedule();
 	} );
 	// Wischen und Scrollen ohne Knöpfe: Position nachführen.

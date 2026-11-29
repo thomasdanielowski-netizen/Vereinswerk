@@ -109,10 +109,11 @@ export function nearestIndex( scrollLeft, offsets ) {
 }
 
 /**
- * Läuft die automatische Wiedergabe gerade? Nie bei reduzierter Bewegung, Pause, Maus oder
- * Fokus im Slider oder verborgener Seite (WCAG 2.2.2).
+ * Läuft die automatische Wiedergabe gerade? Nie bei reduzierter Bewegung (System oder
+ * „Bewegung aus“ der Werkzeugleiste), Pause, Maus oder Fokus im Slider oder verborgener Seite
+ * (WCAG 2.2.2, W06.07).
  *
- * @param {Object} s Zustand { autoplay, paused, reducedMotion, hover, focus, hidden }.
+ * @param {Object} s Zustand { autoplay, paused, reducedMotion, userMotionOff, hover, focus, hidden }.
  * @return {boolean} Läuft.
  */
 export function shouldAutoplay( s ) {
@@ -120,6 +121,7 @@ export function shouldAutoplay( s ) {
 		s.autoplay &&
 		! s.paused &&
 		! s.reducedMotion &&
+		! s.userMotionOff &&
 		! s.hover &&
 		! s.focus &&
 		! s.hidden

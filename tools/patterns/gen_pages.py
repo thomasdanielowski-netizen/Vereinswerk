@@ -207,6 +207,26 @@ write('leichte-sprache', 'Easy-to-read text', 'Text in Leichter Sprache', 'Short
               'Tipp: eine Aussage pro Satz, keine Fremdwörter, Zahlen als Ziffern. Lass den Text von Menschen prüfen, die Leichte Sprache brauchen.'), cls='wm-placeholder'),
           *[columns([[img(f, '1')], [h(t(a, b), 2), p(t(c, d), size='x-large', cls='wm-easy')]], valign='center') for f, a, b, c, d in LS]]), **sec('informationen'))
 
+# Einfache Sprache (Ergänzung W07.07, Freigabe 16): kurze Sätze, Zwischenüberschriften, Erklärkästen.
+ES = [('What our club does', 'Was unser Verein macht',
+       'Our club brings people in the neighbourhood together. We organise meetings, festivals and help in everyday life. Anyone can take part.',
+       'Unser Verein bringt Menschen im Viertel zusammen. Wir organisieren Treffen, Feste und Hilfe im Alltag. Mitmachen kann jede und jeder.'),
+      ('How you can take part', 'Wie du mitmachen kannst',
+       'Come to one of our meetings. You do not have to register. If you want to become a member, we will explain the next steps to you.',
+       'Komm zu einem unserer Treffen. Du musst dich nicht anmelden. Wenn du Mitglied werden möchtest, erklären wir dir die nächsten Schritte.')]
+write('einfache-sprache', 'Plain-language text', 'Text in Einfacher Sprache', 'Short sentences, clear headings and an explanation box for difficult words.',
+      'Kurze Sätze, klare Zwischenüberschriften und ein Erklärkasten für schwierige Wörter.',
+      ['plain language', 'easy to read', 'accessibility'], ['Einfache Sprache', 'verständlich', 'Barrierefreiheit'],
+      'Explain your club in plain language – for everyone who prefers short, clear texts.', 'Euren Verein in Einfacher Sprache erklären – für alle, die kurze, klare Texte bevorzugen.',
+      plain_section(('Plain-language text', 'Einfache Sprache'), [
+          p(t('Tip: short sentences with one statement each, explain technical terms, use active verbs. Plain language is a little more demanding than Easy Language.',
+              'Tipp: kurze Sätze mit je einer Aussage, Fachwörter erklären, aktive Verben nutzen. Einfache Sprache ist etwas anspruchsvoller als Leichte Sprache.'), cls='wm-placeholder'),
+          *[x for a, b, c, d in ES for x in (h(t(a, b), 2), p(t(c, d), size='large'))],
+          group([h(t('Explained: What is a club?', 'Erklärt: Was ist ein Verein?'), 3),
+                 p(t('A club is a group of people with a common goal. The members decide together what the club does.',
+                     'Ein Verein ist eine Gruppe von Menschen mit einem gemeinsamen Ziel. Die Mitglieder entscheiden zusammen, was der Verein macht.'))],
+                cls='is-style-hinweis-info', name=('Explanation', 'Erklärung'))]), **sec('informationen'))
+
 # Beitragsübersichten als Liste und Magazin (A19.15–17)
 LIST_TPL = ('<!-- wp:post-template {"className":"wm-post-list"} -->\n'
             + columns([[('<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"4/3"} /-->')],
@@ -357,6 +377,9 @@ PAGES = [
     ('leichte-sprache', 'Easy-to-read page', 'Seite in Leichter Sprache', 'The most important things about your club in Easy Language.', 'Das Wichtigste über euren Verein in Leichter Sprache.',
      ['easy to read', 'plain language', 'accessibility'], ['Leichte Sprache', 'einfache Sprache', 'Barrierefreiheit'], 'Make your club understandable for everyone.', 'Euren Verein für alle verständlich machen.',
      ['abschnitt-leichte-sprache']),
+    ('einfache-sprache', 'Plain-language page', 'Seite in Einfacher Sprache', 'The most important things about your club in plain language.', 'Das Wichtigste über euren Verein in Einfacher Sprache.',
+     ['plain language', 'easy to read', 'accessibility'], ['Einfache Sprache', 'verständlich', 'Barrierefreiheit'], 'A version of a page in plain language. Assign it to the original page in the editor.', 'Eine Fassung einer Seite in Einfacher Sprache. Im Editor der Ausgangsseite zuordnen.',
+     ['abschnitt-einfache-sprache']),
 ]
 for slug, title, title_de, desc, desc_de, kw, kw_de, use, use_de, parts in PAGES:
     write(slug, f'Page: {title}', f'Seite: {title_de}', desc, desc_de, kw, kw_de, use, use_de, page(*parts), **SEITEN)
