@@ -332,7 +332,7 @@ final class Module implements ModuleInterface {
 	 * Angaben für Suchmaschinen (schema.org Event), nur ohne erkanntes SEO-Plugin (ADR-014).
 	 */
 	public static function json_ld(): void {
-		if ( ! is_singular( self::TYPE ) || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || class_exists( 'AIOSEO\\Plugin\\AIOSEO' ) || defined( 'SEOPRESS_VERSION' ) ) {
+		if ( ! is_singular( self::TYPE ) || ! \WirMittendrin\Core\Modules\Seo\Seo::active() ) {
 			return;
 		}
 		$post = get_queried_object();

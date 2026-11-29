@@ -1,0 +1,46 @@
+<!-- Mehrsprachigkeit mit WPML (A41.11, ADR-015): Inhaltstypen, Taxonomien und Angaben. -->
+<wpml-config>
+	<custom-types>
+		<custom-type translate="1">vw_project</custom-type>
+		<custom-type translate="1">vw_event</custom-type>
+		<custom-type translate="1">vw_person</custom-type>
+		<custom-type translate="1">vw_partner</custom-type>
+		<custom-type translate="1">vw_form</custom-type>
+		<custom-type translate="0">vw_submission</custom-type>
+	</custom-types>
+	<taxonomies>
+		<taxonomy translate="1">vw_project_category</taxonomy>
+		<taxonomy translate="1">vw_project_status</taxonomy>
+		<taxonomy translate="1">vw_event_category</taxonomy>
+		<taxonomy translate="1">vw_person_group</taxonomy>
+		<taxonomy translate="1">vw_partner_category</taxonomy>
+	</taxonomies>
+	<custom-fields>
+		<custom-field action="translate">wm_role_title</custom-field>
+		<custom-field action="translate">wm_venue_name</custom-field>
+		<custom-field action="translate">wm_venue_address</custom-field>
+		<custom-field action="translate">wm_cost</custom-field>
+		<custom-field action="translate">wm_registration_info</custom-field>
+		<custom-field action="translate">wm_capacity_info</custom-field>
+		<custom-field action="translate">wm_organizer</custom-field>
+		<custom-field action="translate">wm_confirmation_message</custom-field>
+		<custom-field action="translate">wm_confirmation_text</custom-field>
+		<custom-field action="translate">wm_submit_label</custom-field>
+		<custom-field action="translate">wm_meta_description</custom-field>
+		<custom-field action="copy">wm_start</custom-field>
+		<custom-field action="copy">wm_end</custom-field>
+		<custom-field action="copy">wm_timezone</custom-field>
+		<custom-field action="copy">wm_all_day</custom-field>
+		<custom-field action="copy">wm_recurrence</custom-field>
+		<custom-field action="copy">wm_status</custom-field>
+		<custom-field action="copy">wm_start_date</custom-field>
+		<custom-field action="copy">wm_end_date</custom-field>
+		<custom-field action="copy">wm_funding_goal</custom-field>
+		<custom-field action="copy">wm_funding_raised</custom-field>
+		<custom-field action="copy">wm_currency</custom-field>
+		<custom-field action="copy">wm_featured</custom-field>
+		<custom-field action="copy">wm_recipients</custom-field>
+		<custom-field action="copy">wm_store</custom-field>
+		<custom-field action="copy">wm_retention_days</custom-field>
+	</custom-fields>
+</wpml-config>

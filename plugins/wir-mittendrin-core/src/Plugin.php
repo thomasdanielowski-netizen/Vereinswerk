@@ -33,11 +33,16 @@ final class Plugin {
 				ModuleRegistry::register( $kernel->registry, $kernel->store );
 				\WirMittendrin\Core\Modules\Forms\Settings::register( $kernel->registry, $kernel->store );
 				\WirMittendrin\Core\Modules\Donations\Settings::register( $kernel->registry, $kernel->store );
+				\WirMittendrin\Core\Modules\Privacy\Embeds::register_settings( $kernel->registry, $kernel->store );
+				\WirMittendrin\Core\Modules\Seo\Seo::register_settings( $kernel->registry, $kernel->store );
 			}
 		);
 		AdminIntegration::register();
 		Blocks::register();
 		Media::register();
+		\WirMittendrin\Core\Modules\Integrations::register();
+		\WirMittendrin\Core\Modules\Privacy\Embeds::register();
+		\WirMittendrin\Core\Modules\Seo\Seo::register();
 	}
 
 	/**

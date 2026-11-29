@@ -31,7 +31,8 @@ final class Editor {
 		foreach ( ModuleRegistry::active() as $class ) {
 			$types = array_merge( $types, call_user_func( array( $class, 'post_types' ) ) );
 		}
-		if ( ! $screen || ! in_array( $screen->post_type, $types, true ) ) {
+		$seo = \WirMittendrin\Core\Modules\Seo\Seo::active() && $screen && registered_meta_key_exists( 'post', \WirMittendrin\Core\Modules\Seo\Seo::META, $screen->post_type );
+		if ( ! $screen || ( ! in_array( $screen->post_type, $types, true ) && ! $seo ) ) {
 			return;
 		}
 		$dir   = dirname( WIR_MITTENDRIN_CORE_FILE ) . '/build/modules/';
@@ -43,6 +44,7 @@ final class Editor {
 		$url  = plugins_url( 'build/modules/', WIR_MITTENDRIN_CORE_FILE );
 		wp_enqueue_script( 'wir-mittendrin-modules', $url . 'index.js', $info['dependencies'], $info['version'], true );
 		wp_set_script_translations( 'wir-mittendrin-modules', 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages' );
+		wp_add_inline_script( 'wir-mittendrin-modules', 'window.wirMittendrinSeo = ' . wp_json_encode( array( 'active' => $seo ) ) . ';', 'before' );
 		wp_enqueue_style( 'wir-mittendrin-modules', $url . 'index.css', array( 'wp-components' ), $info['version'] );
 	}
 }

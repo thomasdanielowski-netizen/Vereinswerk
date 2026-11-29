@@ -306,12 +306,12 @@ final class PatternLibrary {
 	 */
 	public static function module_variants(): array {
 		return array(
-			'wir-mittendrin/box-projekt'       => array( 'projects', 'wir-mittendrin/abschnitt-projekte-karten' ),
-			'wir-mittendrin/box-veranstaltung' => array( 'events', 'wir-mittendrin/abschnitt-termine-karten' ),
-			'wir-mittendrin/box-person'        => array( 'people', 'wir-mittendrin/abschnitt-personen-kontakt' ),
-			'wir-mittendrin/box-partner'       => array( 'partners', 'wir-mittendrin/abschnitt-partner-logos' ),
+			'wir-mittendrin/box-projekt'              => array( 'projects', 'wir-mittendrin/abschnitt-projekte-karten' ),
+			'wir-mittendrin/box-veranstaltung'        => array( 'events', 'wir-mittendrin/abschnitt-termine-karten' ),
+			'wir-mittendrin/box-person'               => array( 'people', 'wir-mittendrin/abschnitt-personen-kontakt' ),
+			'wir-mittendrin/box-partner'              => array( 'partners', 'wir-mittendrin/abschnitt-partner-logos' ),
 			'wir-mittendrin/abschnitt-bankverbindung' => array( 'donations', 'wir-mittendrin/abschnitt-spendenbox' ),
-			'wir-mittendrin/abschnitt-kontakt' => array( 'forms', 'wir-mittendrin/abschnitt-kontakt-formular' ),
+			'wir-mittendrin/abschnitt-kontakt'        => array( 'forms', 'wir-mittendrin/abschnitt-kontakt-formular' ),
 		);
 	}
 

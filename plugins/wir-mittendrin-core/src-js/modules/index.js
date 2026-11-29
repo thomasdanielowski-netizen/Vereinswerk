@@ -15,6 +15,7 @@ import { ProjectPanel } from './projects';
 import { EventPanel, RecurrencePanel } from './events';
 import { PartnerPanel, PersonPanel } from './people';
 import { FormPanel } from './forms';
+import { SeoPanel } from './seo';
 import './editor.scss';
 
 const MAIN = {
@@ -24,6 +25,21 @@ const MAIN = {
 	vw_partner: 'wm-partner',
 	vw_form: 'wm-form',
 };
+
+function SearchPanel() {
+	const [ meta, set ] = useMeta();
+	if ( ! window.wirMittendrinSeo?.active ) {
+		return null;
+	}
+	return (
+		<PluginDocumentSettingPanel
+			name="wm-seo"
+			title={ __( 'Search engines', 'wir-mittendrin-core' ) }
+		>
+			<SeoPanel meta={ meta } set={ set } />
+		</PluginDocumentSettingPanel>
+	);
+}
 
 function ModulePanels() {
 	const [ meta, set, postType ] = useMeta();
@@ -110,3 +126,4 @@ function ModulePanels() {
 }
 
 registerPlugin( 'wir-mittendrin-modules', { render: ModulePanels } );
+registerPlugin( 'wir-mittendrin-seo', { render: SearchPanel } );

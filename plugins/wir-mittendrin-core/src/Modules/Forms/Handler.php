@@ -67,13 +67,13 @@ final class Handler {
 	public static function template_redirect(): void {
 		// phpcs:disable WordPress.Security.NonceVerification -- eigenes, cachefestes Token (Token::verify()).
 		if ( isset( $_GET['wm-sent'] ) ) {
-			nocache_headers();
+			\WirMittendrin\Core\Modules\Integrations::no_cache();
 		}
 		$method = isset( $_SERVER['REQUEST_METHOD'] ) ? strtoupper( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) : 'GET';
 		if ( 'POST' !== $method || ! isset( $_POST['wm_form'] ) ) {
 			return;
 		}
-		nocache_headers();
+		\WirMittendrin\Core\Modules\Integrations::no_cache();
 		$form_id = absint( $_POST['wm_form'] );
 		$result  = self::process( $form_id, $_POST, $_SERVER );
 		// phpcs:enable
