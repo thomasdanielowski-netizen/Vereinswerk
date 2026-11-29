@@ -500,8 +500,18 @@ Vorgelegt mit dem [Bericht Phase 7](../berichte/phase-7.md) (Version 0.9.0, 29.1
 | Nutzertest-Runde 1 und 2 | Termin und Testpersonen (Unterlagen auf 0.9.0) |
 | Branch | Zusammenführen nach `main` |
 | Phase 8 | Plan Qualitätssicherung |
-
 | Barrierefreiheits-Werkzeugleiste (Ergänzung W) | Einordnung als **Teilphase 7b** vor Phase 8: zuerst technisches Konzept und visuelle Entwürfe (eigene Freigabe), dann Umsetzung als Version 0.10.0; Phase 8 prüft sie mit (siehe unten) |
+
+### Teil-Freigabe 15 (29.11.2026): Teilphase 7b
+
+Wortlaut: „Teilphase 7b ok, starte mit dem Konzept“; dazu die Antworten auf zwei Fragen zum Konzept.
+
+| Punkt | Entscheidung |
+|---|---|
+| Barrierefreiheits-Werkzeugleiste | **Teilphase 7b** vor Phase 8: 7b-1 technisches Konzept, ADR und klickbare Entwürfe, dann Freigabe 16; 7b-2 Umsetzung als 0.10.0 |
+| Standardzustand der Leiste | **Aus**, mit einem Klick unter „Webseite gestalten“ einschaltbar; Einrichtungsassistent und Cockpit weisen darauf hin; die Demo-Webseiten zeigen sie eingeschaltet. Bestehende Seiten ändern sich nach einem Update nicht |
+| Vorlesen ohne lokale Stimme | **Nur lokale Stimmen.** Im Expertenmodus kann der Administrator „Online-Stimmen nach Rückfrage“ erlauben (Standard aus); dann fragt die Leiste den Besucher einmal ausdrücklich, bevor eine solche Stimme liest |
+| Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, OE-11, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
 
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
