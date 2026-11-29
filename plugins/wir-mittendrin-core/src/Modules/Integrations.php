@@ -54,7 +54,7 @@ final class Integrations {
 	 */
 	public static function consent_plugin(): string {
 		$found = '';
-		if ( defined( 'cmplz_version' ) ) {
+		if ( defined( 'CMPLZ_VERSION' ) || defined( 'cmplz_free' ) ) {
 			$found = 'Complianz';
 		} elseif ( defined( 'RCB_VERSION' ) ) {
 			$found = 'Real Cookie Banner';
