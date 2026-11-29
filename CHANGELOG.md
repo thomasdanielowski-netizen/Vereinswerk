@@ -12,6 +12,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Fußbereich: Link „Impressum“ neben der Datenschutzerklärung in allen sieben Fußbereich-Varianten. Erkannt wird automatisch die veröffentlichte Seite mit der Adresse /impressum/ (bzw. /imprint/, /legal-notice/); unter Webseite verwalten › Vereinsdaten › Rechtliches lässt sich eine andere Seite wählen. Der Schalter „Rechtliche Links“ blendet beide Links aus (A16.15)
 - Cockpit-Hinweis „Impressum“ nutzt dieselbe Erkennung wie der Fußbereich
 - Logo für dunkle Flächen und kompaktes Logo tragen den Namen des Logo-Links (Alternativtext des Hauptlogos bzw. Name der Webseite); bisher hatte der Link im Fußbereich mit dunklem Logo keinen zugänglichen Namen (A15.10, axe „link-name“)
+- Vorschaubild des Themes unter Design › Themes zeigte noch den alten Namen „Vereinswerk“ (und der Untertitel lief in die Box). Neues Bild, erzeugt mit `npm run screenshot` aus dem Theme-Namen in style.css
 
 ### Added
 - Bindung `imprint_link`, Vereinsdaten-Feld `imprint_page`, Filter `wir_mittendrin_imprint_url`
