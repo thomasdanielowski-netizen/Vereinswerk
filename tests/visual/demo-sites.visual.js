@@ -221,13 +221,33 @@ for ( const set of SETS ) {
 							external.push( req.url() );
 						}
 					} );
-					// Fester Kalendermonat, damit der Monatskalender nicht von „heute“ abhängt.
+					// Fester Kalendermonat nur auf den Terminseiten: Mit einem Parameter in der Adresse
+					// zeigt WordPress auf „/“ die Beitragsübersicht statt der Startseite.
 					const sep = target.url.includes( '?' ) ? '&' : '?';
-					const res = await page.goto(
-						`${ target.url }${ sep }wm-month=2030-06`,
-						{ waitUntil: 'networkidle' }
-					);
+					const url = [ 'termine', 'termin' ].includes( target.key )
+						? `${ target.url }${ sep }wm-month=2030-06`
+						: target.url;
+					const res = await page.goto( url, {
+						waitUntil: 'networkidle',
+					} );
 					const where = `${ set } ${ target.key } ${ width }px`;
+					if ( 'start' === target.key ) {
+						// Die Startseite der Demo, nicht die Beitragsübersicht.
+						expect
+							.soft(
+								await page.evaluate(
+									() =>
+										document.body.classList.contains(
+											'home'
+										) &&
+										document.body.classList.contains(
+											'page'
+										)
+								),
+								`statische Startseite ${ where }`
+							)
+							.toBe( true );
+					}
 					expect
 						.soft( res.status(), `Status ${ where }` )
 						.toBe( '404' === target.key ? 404 : 200 );
