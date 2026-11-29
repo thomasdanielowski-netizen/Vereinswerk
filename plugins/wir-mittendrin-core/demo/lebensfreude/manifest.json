@@ -1,0 +1,755 @@
+{
+    "title": "Lebensfreude",
+    "club": "Kinderkultur Beispielstadt e. V.",
+    "description": "Ein Kinder- und Kulturverein mit Theatergruppen, Ferienprogramm und Musikwerkstatt. Emotionale Startseite mit Stimmen und Bildern.",
+    "design": "lebensfreude",
+    "logo": "logo",
+    "media": {
+        "banner": {
+            "file": "medien/banner.webp",
+            "title": "Antikes Theater",
+            "alt": "Die Säulenreihen eines antiken Theaters unter blauem Himmel",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/1756b00a14/)"
+        },
+        "fest": {
+            "file": "medien/fest.webp",
+            "title": "Wachsmalstifte",
+            "alt": "Viele bunte Wachsmalstifte liegen durcheinander auf einem Tisch",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/49862276d8/)"
+        },
+        "garten": {
+            "file": "medien/garten.webp",
+            "title": "Wiese im Sommer",
+            "alt": "Eine weite grüne Wiese vor einem bewaldeten Hügel",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/9046af1df1/)"
+        },
+        "gemeinschaft": {
+            "file": "medien/gemeinschaft.webp",
+            "title": "Musikwerkstatt",
+            "alt": "Zwei E-Gitarren lehnen an einem Verstärker",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/375678e0ba/)"
+        },
+        "hochformat": {
+            "file": "medien/hochformat.webp",
+            "title": "Marionette",
+            "alt": "Eine Marionette in einem roten, goldbestickten Kostüm",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/216a086aea/)"
+        },
+        "p1": {
+            "file": "medien/p1.webp",
+            "title": "Masken",
+            "alt": "Bunte Masken hängen an einer weißen Wand",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/206a312bed/)"
+        },
+        "p2": {
+            "file": "medien/p2.webp",
+            "title": "Gitarre",
+            "alt": "Eine Akustikgitarre steht neben einem alten Grammofon",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/796695b7fe/)"
+        },
+        "p3": {
+            "file": "medien/p3.webp",
+            "title": "Malwerkstatt",
+            "alt": "Buntstifte, Bleistifte und ein Anspitzer auf einem Holztisch",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/674696a85c/)"
+        },
+        "e1": {
+            "file": "medien/e1.webp",
+            "title": "Bühne mit Scheinwerfern",
+            "alt": "Ein Schlagzeug auf einer dunklen Bühne zwischen leuchtenden Scheinwerfern",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/6566a9f01d/)"
+        },
+        "e2": {
+            "file": "medien/e2.webp",
+            "title": "Bemalter Boden",
+            "alt": "Bunte, aufgemalte Blumen auf einem Betonboden",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/1326817094/)"
+        },
+        "logo": {
+            "file": "medien/logo.png",
+            "title": "Logo Kinderkultur Beispielstadt e. V.",
+            "alt": "Kinderkultur Beispielstadt e. V.",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-1": {
+            "file": "../_shared/person-1.jpg",
+            "title": "Beispielbild Lena Beispiel",
+            "alt": "Beispielbild für Lena Beispiel (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-2": {
+            "file": "../_shared/person-2.jpg",
+            "title": "Beispielbild Tom Muster",
+            "alt": "Beispielbild für Tom Muster (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-3": {
+            "file": "../_shared/person-3.jpg",
+            "title": "Beispielbild Mia Probe",
+            "alt": "Beispielbild für Mia Probe (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-4": {
+            "file": "../_shared/person-4.jpg",
+            "title": "Beispielbild Jonas Vorlage",
+            "alt": "Beispielbild für Jonas Vorlage (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-5": {
+            "file": "../_shared/person-5.jpg",
+            "title": "Beispielbild Sara Entwurf",
+            "alt": "Beispielbild für Sara Entwurf (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-6": {
+            "file": "../_shared/person-6.jpg",
+            "title": "Beispielbild Noah Platzhalter",
+            "alt": "Beispielbild für Noah Platzhalter (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-satzung": {
+            "file": "../_shared/dokumente/satzung.pdf",
+            "title": "Satzung (aktuelle Fassung)",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-geschaeftsordnung": {
+            "file": "../_shared/dokumente/geschaeftsordnung.pdf",
+            "title": "Geschäftsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-beitragsordnung": {
+            "file": "../_shared/dokumente/beitragsordnung.pdf",
+            "title": "Beitragsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-mitgliedsantrag": {
+            "file": "../_shared/dokumente/mitgliedsantrag.pdf",
+            "title": "Mitgliedsantrag",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-foerdermitgliedschaft": {
+            "file": "../_shared/dokumente/foerdermitgliedschaft.pdf",
+            "title": "Antrag auf Fördermitgliedschaft",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-sepa": {
+            "file": "../_shared/dokumente/sepa.pdf",
+            "title": "SEPA-Lastschriftmandat",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2025": {
+            "file": "../_shared/dokumente/jahresbericht-2025.pdf",
+            "title": "Jahresbericht 2025",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2024": {
+            "file": "../_shared/dokumente/jahresbericht-2024.pdf",
+            "title": "Jahresbericht 2024",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2023": {
+            "file": "../_shared/dokumente/jahresbericht-2023.pdf",
+            "title": "Jahresbericht 2023",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-1": {
+            "file": "../_shared/partner-1.png",
+            "title": "Logo Musikschule Beispielstadt",
+            "alt": "Logo Musikschule Beispielstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-2": {
+            "file": "../_shared/partner-2.png",
+            "title": "Logo Kulturstiftung Musterland",
+            "alt": "Logo Kulturstiftung Musterland (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-3": {
+            "file": "../_shared/partner-3.png",
+            "title": "Logo Buchhandlung Seitenwind",
+            "alt": "Logo Buchhandlung Seitenwind (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-4": {
+            "file": "../_shared/partner-4.png",
+            "title": "Logo Grundschule am Park",
+            "alt": "Logo Grundschule am Park (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-5": {
+            "file": "../_shared/partner-5.png",
+            "title": "Logo Farbenhaus Regenbogen",
+            "alt": "Logo Farbenhaus Regenbogen (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-6": {
+            "file": "../_shared/partner-6.png",
+            "title": "Logo Stadtbibliothek Beispielstadt",
+            "alt": "Logo Stadtbibliothek Beispielstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        }
+    },
+    "forms": [
+        {
+            "key": "kontakt",
+            "kind": "contact",
+            "title": "Kontakt"
+        },
+        {
+            "key": "mitglied",
+            "kind": "membership",
+            "title": "Mitgliedschaft"
+        }
+    ],
+    "entries": [
+        {
+            "type": "vw_person",
+            "key": "person-1",
+            "title": "Lena Beispiel",
+            "excerpt": "Lena ist Theaterpädagogin und hat den Verein 2012 mitgegründet.",
+            "order": 1,
+            "image": "person-1",
+            "meta": {
+                "wm_role_title": "Vorsitzende",
+                "wm_email": "person-1@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": true
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-2",
+            "title": "Tom Muster",
+            "excerpt": "Tom leitet die Musikwerkstatt.",
+            "order": 2,
+            "image": "person-2",
+            "meta": {
+                "wm_role_title": "Stellvertretender Vorsitzender",
+                "wm_email": "person-2@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-3",
+            "title": "Mia Probe",
+            "excerpt": "Mia kümmert sich um Beiträge, Spenden und Zuschüsse.",
+            "order": 3,
+            "image": "person-3",
+            "meta": {
+                "wm_role_title": "Kassenwartin",
+                "wm_email": "person-3@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-4",
+            "title": "Jonas Vorlage",
+            "excerpt": "Jonas probt mit den Jugendlichen.",
+            "order": 4,
+            "image": "person-4",
+            "meta": {
+                "wm_role_title": "Theatergruppen",
+                "wm_email": "person-4@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-5",
+            "title": "Sara Entwurf",
+            "excerpt": "Sara plant das Sommerprogramm.",
+            "order": 5,
+            "image": "person-5",
+            "meta": {
+                "wm_role_title": "Ferienprogramm",
+                "wm_email": "person-5@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-6",
+            "title": "Noah Platzhalter",
+            "excerpt": "Noah malt und bastelt mit den Kleinen.",
+            "order": 6,
+            "image": "person-6",
+            "meta": {
+                "wm_role_title": "Malwerkstatt",
+                "wm_email": "person-6@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-1",
+            "title": "Musikschule Beispielstadt",
+            "excerpt": "Leiht uns Instrumente und Räume.",
+            "order": 1,
+            "image": "partner-1",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-2",
+            "title": "Kulturstiftung Musterland",
+            "excerpt": "Fördert das Ferienprogramm.",
+            "order": 2,
+            "image": "partner-2",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-3",
+            "title": "Buchhandlung Seitenwind",
+            "excerpt": "Spendet Bücher für die Leseecke.",
+            "order": 3,
+            "image": "partner-3",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-4",
+            "title": "Grundschule am Park",
+            "excerpt": "Kooperation bei der Theater-AG.",
+            "order": 4,
+            "image": "partner-4",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-5",
+            "title": "Farbenhaus Regenbogen",
+            "excerpt": "Spendet Farben und Papier.",
+            "order": 5,
+            "image": "partner-5",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-6",
+            "title": "Stadtbibliothek Beispielstadt",
+            "excerpt": "Vorlesestunden in der Bibliothek.",
+            "order": 6,
+            "image": "partner-6",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-1",
+            "title": "Theater für alle",
+            "excerpt": "Kinder und Jugendliche entwickeln eigene Stücke – und spielen sie auf einer echten Bühne.",
+            "content": "In drei Altersgruppen proben über 40 Kinder und Jugendliche jede Woche. Die Stücke schreiben sie selbst.\n\nDie Teilnahme ist kostenlos. Spenden helfen uns bei Kostümen, Licht und Fahrtkosten.",
+            "image": "p1",
+            "meta": {
+                "wm_start_date": "{{date:-3 years}}",
+                "wm_funding_goal": 600000,
+                "wm_funding_raised": 450000,
+                "wm_featured": true,
+                "wm_contact_person": "@person-4",
+                "wm_partners": [
+                    "@partner-1",
+                    "@partner-4"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "theater": "Theater"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-2",
+            "title": "Musikwerkstatt",
+            "excerpt": "Trommeln, Gitarre, Gesang – ausprobieren, ohne Noten lesen zu können.",
+            "content": "Jeden Mittwoch ist die Musikwerkstatt offen. Instrumente stellen wir.\n\nZweimal im Jahr gibt es ein kleines Konzert für Familien und Freunde.",
+            "image": "p2",
+            "meta": {
+                "wm_start_date": "{{date:-2 years}}",
+                "wm_featured": false,
+                "wm_contact_person": "@person-2",
+                "wm_partners": [
+                    "@partner-1"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "musik": "Musik"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-3",
+            "title": "Ferienprogramm Sommerkunst",
+            "excerpt": "Zwei Wochen Kunst, Theater und Spiel in den Sommerferien.",
+            "content": "Für Kinder von 6 bis 12 Jahren. Mit Mittagessen und Ausflug.\n\nFamilien mit wenig Geld zahlen nichts – dafür sammeln wir Spenden.",
+            "image": "p3",
+            "meta": {
+                "wm_start_date": "{{date:+6 months}}",
+                "wm_end_date": "{{date:+6 months|+13 days}}",
+                "wm_funding_goal": 900000,
+                "wm_funding_raised": 210000,
+                "wm_featured": false,
+                "wm_contact_person": "@person-5",
+                "wm_partners": [
+                    "@partner-2",
+                    "@partner-5"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "in-vorbereitung": "In Vorbereitung"
+                },
+                "vw_project_category": {
+                    "ferien": "Ferien"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-1",
+            "title": "Premiere: Der verlorene Schatten",
+            "excerpt": "Das neue Stück der Jugendgruppe.",
+            "content": "Ein Stück über Mut, Freundschaft und einen Schatten, der eigene Wege geht. Geschrieben und gespielt von der Jugendgruppe.",
+            "image": "e1",
+            "meta": {
+                "wm_start": "{{date:+4 weeks|friday this week}}T18:00",
+                "wm_end": "{{date:+4 weeks|friday this week}}T19:30",
+                "wm_venue_name": "Bühne im Spielhaus",
+                "wm_venue_address": "Am Spielhaus 9\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei, Spenden willkommen",
+                "wm_featured": true,
+                "wm_contact_person": "@person-4"
+            },
+            "terms": {
+                "vw_event_category": {
+                    "theater": "Theater"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-2",
+            "title": "Offene Musikwerkstatt",
+            "excerpt": "Jeden Mittwoch: Instrumente ausprobieren.",
+            "content": "Für Kinder ab 8 Jahren. Keine Vorkenntnisse nötig.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:next wednesday}}T16:00",
+                "wm_end": "{{date:next wednesday}}T17:30",
+                "wm_venue_name": "Spielhaus, Raum 2",
+                "wm_venue_address": "Am Spielhaus 9\n12345 Beispielstadt",
+                "wm_cost": "kostenlos",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1",
+                "wm_recurrence": {
+                    "freq": "weekly",
+                    "interval": 1,
+                    "byday": [
+                        "WE"
+                    ],
+                    "end": "never"
+                }
+            },
+            "terms": {
+                "vw_event_category": {
+                    "musik": "Musik"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-3",
+            "title": "Elternabend Ferienprogramm",
+            "excerpt": "Alle Infos zur Sommerkunst.",
+            "content": "Wir stellen das Programm vor und beantworten Fragen.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:+7 weeks|tuesday this week}}T19:00",
+                "wm_end": "{{date:+7 weeks|tuesday this week}}T20:00",
+                "wm_venue_name": "Spielhaus",
+                "wm_venue_address": "Am Spielhaus 9\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1",
+                "wm_registration_info": "Bitte anmelden, damit wir genug Stühle haben."
+            },
+            "terms": {
+                "vw_event_category": {
+                    "treffen": "Treffen"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-4",
+            "title": "Kreidefest im Park",
+            "excerpt": "Der ganze Weg war bunt.",
+            "content": "Über 60 Kinder haben den Parkweg in ein Kunstwerk verwandelt. Danke an alle!",
+            "image": "e2",
+            "meta": {
+                "wm_start": "{{date:-4 weeks|saturday this week}}T11:00",
+                "wm_end": "{{date:-4 weeks|saturday this week}}T15:00",
+                "wm_venue_name": "Stadtpark",
+                "wm_venue_address": "Am Spielhaus 9\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1"
+            },
+            "terms": {
+                "vw_event_category": {
+                    "kunst": "Kunst"
+                }
+            }
+        }
+    ],
+    "posts": [
+        {
+            "slug": "neue-kostueme",
+            "title": "Neue Kostüme für die Theatergruppe",
+            "date": "{{date:-9 days}}",
+            "image": "hochformat",
+            "category": "Theater",
+            "excerpt": "Dank einer Spende hat die Kostümkammer Zuwachs.",
+            "content": "Eine Spende der Kulturstiftung Musterland hat neue Kostüme möglich gemacht. Die Kinder durften mitentscheiden.\n\nZu sehen sind sie bei der nächsten Premiere."
+        },
+        {
+            "slug": "konzert",
+            "title": "Erstes Konzert der Musikwerkstatt",
+            "date": "{{date:-40 days}}",
+            "image": "gemeinschaft",
+            "category": "Musik",
+            "excerpt": "Zwölf Kinder, vier Lieder, viel Applaus.",
+            "content": "Ein halbes Jahr haben sie geprobt – dann standen zwölf Kinder zum ersten Mal auf der Bühne. Das Publikum hat mitgesungen.\n\nDie Musikwerkstatt ist weiterhin jeden Mittwoch offen."
+        },
+        {
+            "slug": "sommerkunst-rueckblick",
+            "title": "Rückblick: Sommerkunst",
+            "date": "{{date:-90 days}}",
+            "image": "garten",
+            "category": "Ferien",
+            "excerpt": "Zwei Wochen voller Farben.",
+            "content": "Zwei Wochen haben 45 Kinder gemalt, gespielt und gebaut. Zum Abschluss gab es eine Ausstellung im Spielhaus.\n\nDanke an alle Ehrenamtlichen und Förderer!"
+        }
+    ],
+    "settings": {
+        "organization": {
+            "name": "Kinderkultur Beispielstadt e. V.",
+            "description": "Theater, Musik und Kunst für Kinder und Jugendliche – für alle, unabhängig vom Geldbeutel.",
+            "street": "Am Spielhaus 9",
+            "postal_code": "12345",
+            "city": "Beispielstadt",
+            "email": "hallo@example.org",
+            "phone": "0123 98765-0",
+            "account_holder": "Kinderkultur Beispielstadt e. V.",
+            "bank_name": "Beispielbank",
+            "iban": "DE02120300000000202051",
+            "bic": "BYLADEM1001",
+            "opening_hours": "Spielhaus: Montag bis Freitag 14–18 Uhr"
+        },
+        "layout": {
+            "header_button_label": "Spenden",
+            "header_button_url": "{{page:spenden}}"
+        },
+        "donations": {
+            "default_purpose": "Spende Kinderkultur Beispielstadt e. V."
+        }
+    },
+    "pages": [
+        {
+            "slug": "startseite",
+            "title": "Bühne frei",
+            "front": true,
+            "menu": 1,
+            "menu_label": "Start",
+            "file": "content/startseite.html"
+        },
+        {
+            "slug": "ueber-uns",
+            "title": "Über uns",
+            "menu": 2,
+            "file": "content/ueber-uns.html"
+        },
+        {
+            "slug": "projekte",
+            "title": "Projekte",
+            "menu": 3,
+            "file": "content/projekte.html"
+        },
+        {
+            "slug": "aktuelles",
+            "title": "Aktuelles",
+            "posts_page": true,
+            "menu": 4
+        },
+        {
+            "slug": "termine",
+            "title": "Termine",
+            "menu": 5,
+            "file": "content/termine.html"
+        },
+        {
+            "slug": "mitmachen",
+            "title": "Mitglied werden",
+            "menu": 6,
+            "menu_label": "Mitmachen",
+            "file": "content/mitmachen.html"
+        },
+        {
+            "slug": "kontakt",
+            "title": "Kontakt",
+            "menu": 7,
+            "file": "content/kontakt.html"
+        },
+        {
+            "slug": "spenden",
+            "title": "Spenden",
+            "file": "content/spenden.html"
+        },
+        {
+            "slug": "vorstand",
+            "title": "Vorstand",
+            "file": "content/vorstand.html"
+        },
+        {
+            "slug": "partner",
+            "title": "Partner und Förderer",
+            "file": "content/partner.html"
+        },
+        {
+            "slug": "galerie",
+            "title": "Bildergalerie",
+            "file": "content/galerie.html"
+        },
+        {
+            "slug": "faq",
+            "title": "Häufige Fragen",
+            "file": "content/faq.html"
+        },
+        {
+            "slug": "downloads",
+            "title": "Downloads",
+            "file": "content/downloads.html"
+        },
+        {
+            "slug": "impressum",
+            "title": "Impressum",
+            "file": "content/impressum.html"
+        },
+        {
+            "slug": "datenschutz",
+            "title": "Datenschutzerklärung",
+            "privacy": true,
+            "file": "content/datenschutz.html"
+        }
+    ]
+}

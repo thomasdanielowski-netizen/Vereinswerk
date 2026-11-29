@@ -45,6 +45,7 @@ Platzhalter gelten in Inhaltsdateien, Texten und Einstellungen:
 | `{{entry:key}}` | Adresse eines Moduleintrags |
 | `{{form:key}}` | ID eines Formulars |
 | `{{home}}` | Startadresse ohne Schrägstrich am Ende |
+| `{{theme}}` | Adresse des Theme-Ordners (z. B. für die Kartengrafik) |
 | `{{date:+3 weeks\|saturday this week}}` | relatives Datum (Y-m-d); Schritte mit `\|`, Syntax von `DateTimeImmutable::modify()` |
 
 In Metadaten und Einstellungen verweist `@key` auf einen Moduleintrag und `@media:key` auf ein Bild.
@@ -63,6 +64,22 @@ In Metadaten und Einstellungen verweist `@key` auf einen Moduleintrag und `@medi
 ## Medien und Lizenzen (ADR-011)
 
 - **Erlaubt:** Medien mit der Lizenz CC0 oder Public Domain, oder selbst erstellte Medien.
-- **Nachweis:** Jedes Bild nennt im Feld `credit` Urheber, Lizenz und Quelle.
-- **Lizenzliste:** Die Datei `LIZENZEN.md` im Set-Ordner wird mit `tools/demo/fetch-media.mjs` erzeugt und in `docs/projekt/lizenzen.md` übernommen.
-- **Budget:** höchstens 2 MB Medien je Set (WebP, höchstens 1600 px).
+- **Quelle der Fotos:** das WordPress-Fotoverzeichnis (wordpress.org/photos). Alle Fotos dort stehen unter CC0, die Richtlinien des Verzeichnisses schließen Gesichter aus. Openverse und Wikimedia Commons waren aus der Bauumgebung nicht verlässlich erreichbar (Drosselung, 403/429).
+- **Nachweis:** Jedes Bild nennt im Feld `credit` Lizenz und Quelle; `LIZENZEN.md` im Set-Ordner listet alle Dateien; `docs/projekt/lizenzen.md` fasst die Sets zusammen.
+- **Budget:** höchstens 2 MB Fotos je Set (WebP, höchstens 1600 px); `convert-media.py` bricht sonst ab.
+- **Tradition:** bewusst nur gestaltete Platzhalter (A37.17) – die Bilder gehören dort dem Verein.
+
+## Bauen
+
+Die Inhalte entstehen aus den Seitenvorlagen des Themes; die Texte der Beispielvereine stehen in `tools/demo/clubs.py`.
+
+| Schritt | Befehl | Ergebnis |
+| --- | --- | --- |
+| 1. Fotos suchen | `node tools/demo/find-photos.mjs tools/demo/sets/suchbegriffe.json`, dann `python3 tools/demo/contact-sheet.py gemeinschaft/` | Kandidaten und Kontaktbogen in `.local/demo-media/kandidaten/` |
+| 2. Fotos auswählen | IDs in `PICKS` von `tools/demo/fetch-media.mjs` eintragen, `node tools/demo/fetch-media.mjs` | Originale in `.local/demo-media/`, Quelle und Lizenz in `tools/demo/sets/{set}.credits.json` |
+| 3. Bild ansehen, Text schreiben | `title` und `alt` je Bild in der credits-Datei von Hand eintragen – passend zu dem, was das Foto zeigt, nicht zur Vorlage; bei Bedarf `crop: [x, y]` | – |
+| 4. Umwandeln | `python3 tools/demo/convert-media.py` | `demo/{set}/medien/*.webp`, `LIZENZEN.md`; Abbruch ohne Alternativtext oder über Budget |
+| 5. Platzhalter | `python3 tools/demo/placeholders.py <set> <design> …` | Logo, Tradition-Bilder |
+| 6. Dokumente | `python3 tools/demo/make-pdfs.py` | `demo/_shared/dokumente/*.pdf` |
+| 7. Konfiguration | `python3 tools/demo/make-configs.py` | `tools/demo/sets/{set}.json` |
+| 8. Inhalte | `WPDIR=.local/wordpress php tools/demo/build-sets.php` | `demo/{set}/manifest.json`, `content/*.html`; Abbruch bei übrig gebliebenen Hinweistexten, fehlenden Zuordnungen oder Medien |

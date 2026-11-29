@@ -1,0 +1,156 @@
+{
+	"gemeinschaft/banner": [
+		"picnic table",
+		"long table outdoor",
+		"street festival"
+	],
+	"gemeinschaft/fest": [
+		"festival",
+		"garland",
+		"bunting",
+		"celebration",
+		"party decoration",
+		"confetti",
+		"balloons"
+	],
+	"gemeinschaft/garten": [
+		"vegetable garden",
+		"raised bed",
+		"garden"
+	],
+	"gemeinschaft/gemeinschaft": [
+		"cake",
+		"coffee cup",
+		"tea table"
+	],
+	"gemeinschaft/hochformat": [
+		"flowers fence",
+		"sunflower",
+		"garden flowers"
+	],
+	"gemeinschaft/p1": [
+		"seedlings",
+		"plant pots",
+		"tomatoes"
+	],
+	"gemeinschaft/p2": [
+		"vegetables market",
+		"basket",
+		"bread"
+	],
+	"gemeinschaft/p3": [
+		"playground",
+		"swing",
+		"slide"
+	],
+	"gemeinschaft/e1": [
+		"fairy lights",
+		"lantern",
+		"string lights"
+	],
+	"gemeinschaft/e2": [
+		"autumn leaves",
+		"rake",
+		"broom"
+	],
+	"lebensfreude/banner": [
+		"theatre",
+		"stage",
+		"curtain"
+	],
+	"lebensfreude/fest": [
+		"paint",
+		"watercolor",
+		"paintbrush"
+	],
+	"lebensfreude/garten": [
+		"meadow",
+		"park summer",
+		"picnic"
+	],
+	"lebensfreude/gemeinschaft": [
+		"drum",
+		"musical instruments",
+		"ukulele"
+	],
+	"lebensfreude/hochformat": [
+		"costume",
+		"colorful",
+		"kite"
+	],
+	"lebensfreude/p1": [
+		"mask",
+		"puppet",
+		"theater"
+	],
+	"lebensfreude/p2": [
+		"guitar",
+		"piano",
+		"violin"
+	],
+	"lebensfreude/p3": [
+		"crayons",
+		"colored pencils",
+		"drawing"
+	],
+	"lebensfreude/e1": [
+		"spotlight",
+		"concert",
+		"stage lights"
+	],
+	"lebensfreude/e2": [
+		"chalk",
+		"sidewalk chalk",
+		"hopscotch"
+	],
+	"klarheit/banner": [
+		"rooftops",
+		"old town",
+		"city skyline"
+	],
+	"klarheit/fest": [
+		"conference room",
+		"chairs",
+		"auditorium"
+	],
+	"klarheit/garten": [
+		"avenue trees",
+		"alley trees",
+		"young tree"
+	],
+	"klarheit/gemeinschaft": [
+		"bookshelf",
+		"library",
+		"books"
+	],
+	"klarheit/hochformat": [
+		"staircase",
+		"stairs",
+		"column building"
+	],
+	"klarheit/p1": [
+		"open book",
+		"notebook",
+		"reading"
+	],
+	"klarheit/p2": [
+		"planting tree",
+		"sapling",
+		"seedling tree"
+	],
+	"klarheit/p3": [
+		"bench",
+		"town square",
+		"park bench"
+	],
+	"klarheit/e1": [
+		"microphone",
+		"podium",
+		"lectern"
+	],
+	"klarheit/e2": [
+		"shovel",
+		"soil",
+		"gardening tools"
+	]
+}

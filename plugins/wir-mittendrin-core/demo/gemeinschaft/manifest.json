@@ -1,0 +1,754 @@
+{
+    "title": "Gemeinschaft",
+    "club": "Nachbarschaftsverein Beispielstadt-Süd e. V.",
+    "description": "Ein Nachbarschaftsverein mit Festen, Nachbarschaftshilfe und Gemeinschaftsgarten. Startseite mit Veranstaltungen im Mittelpunkt.",
+    "design": "gemeinschaft",
+    "logo": "logo",
+    "media": {
+        "banner": {
+            "file": "medien/banner.webp",
+            "title": "Park mit großen Bäumen",
+            "alt": "Ein Park mit großen, schattigen Bäumen und Picknicktischen im Sonnenlicht",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/4586a09000/)"
+        },
+        "fest": {
+            "file": "medien/fest.webp",
+            "title": "Buffet beim Fest",
+            "alt": "Ein Buffet mit Gebäck in Körben, dahinter bunte Dekoration an einem Geländer",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/192698870c/)"
+        },
+        "garten": {
+            "file": "medien/garten.webp",
+            "title": "Gemüsebeet",
+            "alt": "Junge Spinatpflanzen wachsen in Reihen in einem sonnigen Gemüsebeet",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/3446af014c/)"
+        },
+        "gemeinschaft": {
+            "file": "medien/gemeinschaft.webp",
+            "title": "Kaffee und Kuchen",
+            "alt": "Ein Dessert im Glas, ein Keks und ein Stück Kuchen auf weißen Tellern auf einem Holztisch",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/386adf000e/)"
+        },
+        "hochformat": {
+            "file": "medien/hochformat.webp",
+            "title": "Blumen am Zaun",
+            "alt": "Leuchtend pinke Blüten wachsen durch einen schwarzen Metallzaun",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/1186ad1005/)"
+        },
+        "p1": {
+            "file": "medien/p1.webp",
+            "title": "Junge Pflanzen",
+            "alt": "Junge grüne Pflanzen in einem roten Topf mit dunkler Erde",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/2456af44ec/)"
+        },
+        "p2": {
+            "file": "medien/p2.webp",
+            "title": "Gemüse vom Markt",
+            "alt": "Zucchini und Kürbisse liegen auf einem Marktstand",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/89869d267b/)"
+        },
+        "p3": {
+            "file": "medien/p3.webp",
+            "title": "Schaukeln",
+            "alt": "Bunte Schaukeln über einer Rasenfläche auf einem Spielplatz",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/6016ae2691/)"
+        },
+        "e1": {
+            "file": "medien/e1.webp",
+            "title": "Terrasse am Abend",
+            "alt": "Eine Holzterrasse mit Picknicktisch und Lichterkette, dahinter Hügel im Abendlicht",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/9766540471/)"
+        },
+        "e2": {
+            "file": "medien/e2.webp",
+            "title": "Herbst im Garten",
+            "alt": "Ein Garten im Herbst mit buntem Laub auf dem Rasen",
+            "credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/7846b0862c/)"
+        },
+        "logo": {
+            "file": "medien/logo.png",
+            "title": "Logo Nachbarschaftsverein Beispielstadt-Süd e. V.",
+            "alt": "Nachbarschaftsverein Beispielstadt-Süd e. V.",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-1": {
+            "file": "../_shared/person-1.jpg",
+            "title": "Beispielbild Anna Beispiel",
+            "alt": "Beispielbild für Anna Beispiel (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-2": {
+            "file": "../_shared/person-2.jpg",
+            "title": "Beispielbild Ben Muster",
+            "alt": "Beispielbild für Ben Muster (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-3": {
+            "file": "../_shared/person-3.jpg",
+            "title": "Beispielbild Clara Probe",
+            "alt": "Beispielbild für Clara Probe (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-4": {
+            "file": "../_shared/person-4.jpg",
+            "title": "Beispielbild David Vorlage",
+            "alt": "Beispielbild für David Vorlage (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-5": {
+            "file": "../_shared/person-5.jpg",
+            "title": "Beispielbild Emma Entwurf",
+            "alt": "Beispielbild für Emma Entwurf (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-6": {
+            "file": "../_shared/person-6.jpg",
+            "title": "Beispielbild Finn Platzhalter",
+            "alt": "Beispielbild für Finn Platzhalter (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-satzung": {
+            "file": "../_shared/dokumente/satzung.pdf",
+            "title": "Satzung (aktuelle Fassung)",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-geschaeftsordnung": {
+            "file": "../_shared/dokumente/geschaeftsordnung.pdf",
+            "title": "Geschäftsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-beitragsordnung": {
+            "file": "../_shared/dokumente/beitragsordnung.pdf",
+            "title": "Beitragsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-mitgliedsantrag": {
+            "file": "../_shared/dokumente/mitgliedsantrag.pdf",
+            "title": "Mitgliedsantrag",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-foerdermitgliedschaft": {
+            "file": "../_shared/dokumente/foerdermitgliedschaft.pdf",
+            "title": "Antrag auf Fördermitgliedschaft",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-sepa": {
+            "file": "../_shared/dokumente/sepa.pdf",
+            "title": "SEPA-Lastschriftmandat",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2025": {
+            "file": "../_shared/dokumente/jahresbericht-2025.pdf",
+            "title": "Jahresbericht 2025",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2024": {
+            "file": "../_shared/dokumente/jahresbericht-2024.pdf",
+            "title": "Jahresbericht 2024",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2023": {
+            "file": "../_shared/dokumente/jahresbericht-2023.pdf",
+            "title": "Jahresbericht 2023",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-1": {
+            "file": "../_shared/partner-1.png",
+            "title": "Logo Bäckerei Beispiel",
+            "alt": "Logo Bäckerei Beispiel (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-2": {
+            "file": "../_shared/partner-2.png",
+            "title": "Logo Sparkasse Musterstadt",
+            "alt": "Logo Sparkasse Musterstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-3": {
+            "file": "../_shared/partner-3.png",
+            "title": "Logo Stadtwerke Beispielstadt",
+            "alt": "Logo Stadtwerke Beispielstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-4": {
+            "file": "../_shared/partner-4.png",
+            "title": "Logo Gartencenter Grünfink",
+            "alt": "Logo Gartencenter Grünfink (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-5": {
+            "file": "../_shared/partner-5.png",
+            "title": "Logo Druckerei Papierflieger",
+            "alt": "Logo Druckerei Papierflieger (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-6": {
+            "file": "../_shared/partner-6.png",
+            "title": "Logo Sportverein Beispieldorf",
+            "alt": "Logo Sportverein Beispieldorf (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        }
+    },
+    "forms": [
+        {
+            "key": "kontakt",
+            "kind": "contact",
+            "title": "Kontakt"
+        },
+        {
+            "key": "mitglied",
+            "kind": "membership",
+            "title": "Mitgliedschaft"
+        }
+    ],
+    "entries": [
+        {
+            "type": "vw_person",
+            "key": "person-1",
+            "title": "Anna Beispiel",
+            "excerpt": "Anna lebt seit 20 Jahren im Viertel und hält die Fäden zusammen.",
+            "order": 1,
+            "image": "person-1",
+            "meta": {
+                "wm_role_title": "Vorsitzende",
+                "wm_email": "person-1@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": true
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-2",
+            "title": "Ben Muster",
+            "excerpt": "Ben kümmert sich um die Projekte und die Ehrenamtlichen.",
+            "order": 2,
+            "image": "person-2",
+            "meta": {
+                "wm_role_title": "Stellvertretender Vorsitzender",
+                "wm_email": "person-2@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-3",
+            "title": "Clara Probe",
+            "excerpt": "Clara beantwortet Fragen zu Spenden und Beiträgen.",
+            "order": 3,
+            "image": "person-3",
+            "meta": {
+                "wm_role_title": "Kassenwartin",
+                "wm_email": "person-3@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-4",
+            "title": "David Vorlage",
+            "excerpt": "David koordiniert den Gemeinschaftsgarten.",
+            "order": 4,
+            "image": "person-4",
+            "meta": {
+                "wm_role_title": "Gartengruppe",
+                "wm_email": "person-4@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-5",
+            "title": "Emma Entwurf",
+            "excerpt": "Emma plant das Sommerfest und das Nachbarschaftscafé.",
+            "order": 5,
+            "image": "person-5",
+            "meta": {
+                "wm_role_title": "Feste und Veranstaltungen",
+                "wm_email": "person-5@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-6",
+            "title": "Finn Platzhalter",
+            "excerpt": "Finn vermittelt Hilfe beim Einkaufen und bei kleinen Reparaturen.",
+            "order": 6,
+            "image": "person-6",
+            "meta": {
+                "wm_role_title": "Nachbarschaftshilfe",
+                "wm_email": "person-6@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-1",
+            "title": "Bäckerei Beispiel",
+            "excerpt": "Spendet Brot und Kuchen für unsere Feste.",
+            "order": 1,
+            "image": "partner-1",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-2",
+            "title": "Sparkasse Musterstadt",
+            "excerpt": "Unterstützt den Gemeinschaftsgarten.",
+            "order": 2,
+            "image": "partner-2",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-3",
+            "title": "Stadtwerke Beispielstadt",
+            "excerpt": "Übernehmen das Gießwasser im Garten.",
+            "order": 3,
+            "image": "partner-3",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-4",
+            "title": "Gartencenter Grünfink",
+            "excerpt": "Berät uns bei Pflanzen und Saatgut.",
+            "order": 4,
+            "image": "partner-4",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-5",
+            "title": "Druckerei Papierflieger",
+            "excerpt": "Druckt unsere Plakate günstiger.",
+            "order": 5,
+            "image": "partner-5",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-6",
+            "title": "Sportverein Beispieldorf",
+            "excerpt": "Organisiert die Kinderspiele beim Sommerfest.",
+            "order": 6,
+            "image": "partner-6",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-1",
+            "title": "Gemeinschaftsgarten am Lindenweg",
+            "excerpt": "Ein Garten für alle – mit Hochbeeten, Kräutern und einer Bank im Schatten.",
+            "content": "Auf einer Brachfläche ist in zwei Jahren ein Garten für die ganze Nachbarschaft entstanden. Jede und jeder kann mitgärtnern, auch ohne Vorkenntnisse.\n\nIm nächsten Jahr bauen wir einen barrierefreien Weg, damit auch Menschen mit Rollstuhl oder Rollator gut an die Beete kommen.",
+            "image": "p1",
+            "meta": {
+                "wm_start_date": "{{date:-2 years}}",
+                "wm_funding_goal": 800000,
+                "wm_funding_raised": 520000,
+                "wm_featured": true,
+                "wm_contact_person": "@person-4",
+                "wm_partners": [
+                    "@partner-2",
+                    "@partner-3",
+                    "@partner-4"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "umwelt": "Umwelt"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-2",
+            "title": "Nachbarschaftshilfe",
+            "excerpt": "Ehrenamtliche helfen beim Einkaufen, bei Arztwegen und kleinen Reparaturen.",
+            "content": "Wer Hilfe braucht, ruft im Nachbarschaftsbüro an – wir vermitteln eine Nachbarin oder einen Nachbarn in der Nähe.\n\nDie Hilfe ist kostenlos. Wer helfen möchte, ist herzlich willkommen.",
+            "image": "p2",
+            "meta": {
+                "wm_start_date": "{{date:-4 years}}",
+                "wm_featured": false,
+                "wm_contact_person": "@person-6",
+                "wm_partners": []
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "soziales": "Soziales"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-3",
+            "title": "Neuer Spielplatz im Hof",
+            "excerpt": "Ein Spielplatz, auf dem Kinder mit und ohne Behinderung zusammen spielen.",
+            "content": "Gemeinsam mit der Stadt planen wir einen neuen Spielplatz im Innenhof. Die Kinder aus dem Viertel haben ihre Wünsche schon gemalt.\n\nBaubeginn ist im Frühjahr – wenn genug Spenden zusammenkommen.",
+            "image": "p3",
+            "meta": {
+                "wm_start_date": "{{date:+5 months}}",
+                "wm_end_date": "{{date:+11 months}}",
+                "wm_funding_goal": 2500000,
+                "wm_funding_raised": 410000,
+                "wm_featured": false,
+                "wm_contact_person": "@person-2",
+                "wm_partners": [
+                    "@partner-1"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "in-vorbereitung": "In Vorbereitung"
+                },
+                "vw_project_category": {
+                    "kinder-und-jugend": "Kinder und Jugend"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-1",
+            "title": "Sommerfest im Viertel",
+            "excerpt": "Musik, Spiele, Kuchen und viele nette Menschen.",
+            "content": "Unser großes Fest auf dem Marktplatz. Es gibt Livemusik, ein Kinderprogramm und ein Kuchenbuffet. Alle sind eingeladen.",
+            "image": "e1",
+            "meta": {
+                "wm_start": "{{date:+5 weeks|saturday this week}}T14:00",
+                "wm_end": "{{date:+5 weeks|saturday this week}}T20:00",
+                "wm_venue_name": "Marktplatz",
+                "wm_venue_address": "Lindenweg 4\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": true,
+                "wm_contact_person": "@person-5",
+                "wm_registration_info": "Keine Anmeldung nötig. Wer einen Kuchen mitbringen möchte, sagt bitte im Büro Bescheid."
+            },
+            "terms": {
+                "vw_event_category": {
+                    "feste": "Feste"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-2",
+            "title": "Nachbarschaftscafé",
+            "excerpt": "Jeden Dienstag: Kaffee, Kuchen und Gespräche.",
+            "content": "Komm vorbei, ganz ohne Anmeldung. Kaffee und Kuchen gibt es gegen eine kleine Spende.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:next tuesday}}T15:00",
+                "wm_end": "{{date:next tuesday}}T17:00",
+                "wm_venue_name": "Nachbarschaftsbüro",
+                "wm_venue_address": "Lindenweg 4\n12345 Beispielstadt",
+                "wm_cost": "gegen Spende",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1",
+                "wm_recurrence": {
+                    "freq": "weekly",
+                    "interval": 1,
+                    "byday": [
+                        "TU"
+                    ],
+                    "end": "never"
+                }
+            },
+            "terms": {
+                "vw_event_category": {
+                    "treffen": "Treffen"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-3",
+            "title": "Mitgliederversammlung",
+            "excerpt": "Rückblick, Kassenbericht und Wahl des Vorstands.",
+            "content": "Alle Mitglieder sind herzlich eingeladen. Die Tagesordnung kommt zwei Wochen vorher per E-Mail.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:+8 weeks|thursday this week}}T18:30",
+                "wm_end": "{{date:+8 weeks|thursday this week}}T20:30",
+                "wm_venue_name": "Nachbarschaftsbüro",
+                "wm_venue_address": "Lindenweg 4\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1",
+                "wm_registration_info": "Stimmberechtigt sind nur Mitglieder."
+            },
+            "terms": {
+                "vw_event_category": {
+                    "treffen": "Treffen"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-4",
+            "title": "Herbstputz im Garten",
+            "excerpt": "Gemeinsam haben wir die Beete winterfest gemacht.",
+            "content": "Danke an alle 25 Helferinnen und Helfer!",
+            "image": "e2",
+            "meta": {
+                "wm_start": "{{date:-3 weeks|saturday this week}}T10:00",
+                "wm_end": "{{date:-3 weeks|saturday this week}}T14:00",
+                "wm_venue_name": "Gemeinschaftsgarten",
+                "wm_venue_address": "Lindenweg 4\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1"
+            },
+            "terms": {
+                "vw_event_category": {
+                    "garten": "Garten"
+                }
+            }
+        }
+    ],
+    "posts": [
+        {
+            "slug": "erste-ernte",
+            "title": "Die erste Ernte im Gemeinschaftsgarten",
+            "date": "{{date:-12 days}}",
+            "image": "garten",
+            "category": "Garten",
+            "excerpt": "Mehr als 40 Kilogramm Gemüse – und alles geteilt.",
+            "content": "Im September hat die Gartengruppe mehr als 40 Kilogramm Gemüse geerntet: Tomaten, Zucchini, Bohnen und Kürbisse.\n\nDie Ernte haben wir beim Nachbarschaftscafé verteilt. Danke an alle, die gegossen, gejätet und geschleppt haben!"
+        },
+        {
+            "slug": "neue-helferinnen",
+            "title": "Sieben neue Helferinnen und Helfer",
+            "date": "{{date:-30 days}}",
+            "image": "gemeinschaft",
+            "category": "Verein",
+            "excerpt": "Die Nachbarschaftshilfe wächst.",
+            "content": "Nach unserem Aufruf im Stadtteilblatt haben sich sieben Menschen gemeldet, die beim Einkaufen und bei Arztwegen helfen wollen.\n\nWer auch mitmachen möchte: Das nächste Kennenlernen ist beim Nachbarschaftscafé."
+        },
+        {
+            "slug": "danke-sommerfest",
+            "title": "Danke für ein wunderbares Sommerfest",
+            "date": "{{date:-75 days}}",
+            "image": "fest",
+            "category": "Feste",
+            "excerpt": "Über 400 Gäste und 23 Kuchen.",
+            "content": "Was für ein Tag! Über 400 Gäste, 23 selbst gebackene Kuchen und eine Band, die bis zum Schluss gespielt hat.\n\nDer Erlös von 1.240 Euro geht an den neuen Spielplatz."
+        }
+    ],
+    "settings": {
+        "organization": {
+            "name": "Nachbarschaftsverein Beispielstadt-Süd e. V.",
+            "description": "Wir bringen Nachbarinnen und Nachbarn zusammen – mit Festen, Hilfe im Alltag und einem Garten für alle.",
+            "street": "Lindenweg 4",
+            "postal_code": "12345",
+            "city": "Beispielstadt",
+            "email": "kontakt@example.org",
+            "phone": "0123 456789-0",
+            "account_holder": "Nachbarschaftsverein Beispielstadt-Süd e. V.",
+            "bank_name": "Beispielbank",
+            "iban": "DE02120300000000202051",
+            "bic": "BYLADEM1001",
+            "opening_hours": "Nachbarschaftsbüro: Dienstag 10–12 Uhr\nDonnerstag 16–18 Uhr"
+        },
+        "layout": {
+            "header_button_label": "Spenden",
+            "header_button_url": "{{page:spenden}}"
+        },
+        "donations": {
+            "default_purpose": "Spende Nachbarschaftsverein Beispielstadt-Süd e. V."
+        }
+    },
+    "pages": [
+        {
+            "slug": "startseite",
+            "title": "Willkommen im Viertel",
+            "front": true,
+            "menu": 1,
+            "menu_label": "Start",
+            "file": "content/startseite.html"
+        },
+        {
+            "slug": "ueber-uns",
+            "title": "Über uns",
+            "menu": 2,
+            "file": "content/ueber-uns.html"
+        },
+        {
+            "slug": "projekte",
+            "title": "Projekte",
+            "menu": 3,
+            "file": "content/projekte.html"
+        },
+        {
+            "slug": "aktuelles",
+            "title": "Aktuelles",
+            "posts_page": true,
+            "menu": 4
+        },
+        {
+            "slug": "termine",
+            "title": "Termine",
+            "menu": 5,
+            "file": "content/termine.html"
+        },
+        {
+            "slug": "mitmachen",
+            "title": "Mitglied werden",
+            "menu": 6,
+            "menu_label": "Mitmachen",
+            "file": "content/mitmachen.html"
+        },
+        {
+            "slug": "kontakt",
+            "title": "Kontakt",
+            "menu": 7,
+            "file": "content/kontakt.html"
+        },
+        {
+            "slug": "spenden",
+            "title": "Spenden",
+            "file": "content/spenden.html"
+        },
+        {
+            "slug": "vorstand",
+            "title": "Vorstand",
+            "file": "content/vorstand.html"
+        },
+        {
+            "slug": "partner",
+            "title": "Partner und Förderer",
+            "file": "content/partner.html"
+        },
+        {
+            "slug": "galerie",
+            "title": "Bildergalerie",
+            "file": "content/galerie.html"
+        },
+        {
+            "slug": "faq",
+            "title": "Häufige Fragen",
+            "file": "content/faq.html"
+        },
+        {
+            "slug": "downloads",
+            "title": "Downloads",
+            "file": "content/downloads.html"
+        },
+        {
+            "slug": "impressum",
+            "title": "Impressum",
+            "file": "content/impressum.html"
+        },
+        {
+            "slug": "datenschutz",
+            "title": "Datenschutzerklärung",
+            "privacy": true,
+            "file": "content/datenschutz.html"
+        }
+    ]
+}

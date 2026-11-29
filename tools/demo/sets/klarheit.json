@@ -1,0 +1,882 @@
+{
+	"manifest": {
+		"title": "Klarheit",
+		"club": "Förderverein Bürgerstiftung Beispielstadt e. V.",
+		"description": "Ein Förderverein mit klarer Information: Förderbereiche, Transparenz, Antworten auf häufige Fragen und aktuelle Berichte.",
+		"design": "klarheit",
+		"logo": "logo",
+		"media": {
+			"banner": {
+				"file": "medien/banner.webp",
+				"title": "Blick über die Stadt",
+				"alt": "Blick über Baumkronen auf eine Stadt unter einem weiten Wolkenhimmel",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/8496afdd02/)"
+			},
+			"fest": {
+				"file": "medien/fest.webp",
+				"title": "Saal",
+				"alt": "Ein leerer Saal mit Stuhlreihen, Rednerpult und Leinwand",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/5176786995/)"
+			},
+			"garten": {
+				"file": "medien/garten.webp",
+				"title": "Blick ins Tal",
+				"alt": "Blick zwischen Bäumen hindurch auf ein grünes Tal mit Feldern und Häusern",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/5896af0a9d/)"
+			},
+			"gemeinschaft": {
+				"file": "medien/gemeinschaft.webp",
+				"title": "Bücherregal",
+				"alt": "Ein Regal mit Büchern, nach Farben sortiert",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/1906322013/)"
+			},
+			"hochformat": {
+				"file": "medien/hochformat.webp",
+				"title": "Steintreppe",
+				"alt": "Eine breite Steintreppe zwischen alten Mauern",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/2756b06cd0/)"
+			},
+			"p1": {
+				"file": "medien/p1.webp",
+				"title": "Aufgeschlagenes Buch",
+				"alt": "Rote Blüten liegen auf einem aufgeschlagenen Buch",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/739696f9f0/)"
+			},
+			"p2": {
+				"file": "medien/p2.webp",
+				"title": "Junger Baum",
+				"alt": "Ein frisch gepflanzter junger Baum mit Schutzgitter auf einer Wiese",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/5556a294e6/)"
+			},
+			"p3": {
+				"file": "medien/p3.webp",
+				"title": "Sitzplatz",
+				"alt": "Ein runder Steintisch mit Bänken auf einer Rasenfläche",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/6626afb2c5/)"
+			},
+			"e1": {
+				"file": "medien/e1.webp",
+				"title": "Mikrofon",
+				"alt": "Nahaufnahme eines Mikrofons",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/22965c09f8/)"
+			},
+			"e2": {
+				"file": "medien/e2.webp",
+				"title": "Schaufel",
+				"alt": "Eine Hand hält eine alte Schaufel vor einem Maisfeld",
+				"credit": "Foto: WordPress-Fotoverzeichnis, CC0 1.0 (https://wordpress.org/photos/photo/9996a195d4/)"
+			},
+			"logo": {
+				"file": "medien/logo.png",
+				"title": "Logo Förderverein Bürgerstiftung Beispielstadt e. V.",
+				"alt": "Förderverein Bürgerstiftung Beispielstadt e. V.",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-1": {
+				"file": "../_shared/person-1.jpg",
+				"title": "Beispielbild Dr. Karin Beispiel",
+				"alt": "Beispielbild für Dr. Karin Beispiel (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-2": {
+				"file": "../_shared/person-2.jpg",
+				"title": "Beispielbild Peter Muster",
+				"alt": "Beispielbild für Peter Muster (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-3": {
+				"file": "../_shared/person-3.jpg",
+				"title": "Beispielbild Selin Probe",
+				"alt": "Beispielbild für Selin Probe (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-4": {
+				"file": "../_shared/person-4.jpg",
+				"title": "Beispielbild Martin Vorlage",
+				"alt": "Beispielbild für Martin Vorlage (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-5": {
+				"file": "../_shared/person-5.jpg",
+				"title": "Beispielbild Julia Entwurf",
+				"alt": "Beispielbild für Julia Entwurf (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"person-6": {
+				"file": "../_shared/person-6.jpg",
+				"title": "Beispielbild Ole Platzhalter",
+				"alt": "Beispielbild für Ole Platzhalter (keine echte Person)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-satzung": {
+				"file": "../_shared/dokumente/satzung.pdf",
+				"title": "Satzung (aktuelle Fassung)",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-geschaeftsordnung": {
+				"file": "../_shared/dokumente/geschaeftsordnung.pdf",
+				"title": "Geschäftsordnung",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-beitragsordnung": {
+				"file": "../_shared/dokumente/beitragsordnung.pdf",
+				"title": "Beitragsordnung",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-mitgliedsantrag": {
+				"file": "../_shared/dokumente/mitgliedsantrag.pdf",
+				"title": "Mitgliedsantrag",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-foerdermitgliedschaft": {
+				"file": "../_shared/dokumente/foerdermitgliedschaft.pdf",
+				"title": "Antrag auf Fördermitgliedschaft",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-sepa": {
+				"file": "../_shared/dokumente/sepa.pdf",
+				"title": "SEPA-Lastschriftmandat",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-jahresbericht-2025": {
+				"file": "../_shared/dokumente/jahresbericht-2025.pdf",
+				"title": "Jahresbericht 2025",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-jahresbericht-2024": {
+				"file": "../_shared/dokumente/jahresbericht-2024.pdf",
+				"title": "Jahresbericht 2024",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"doc-jahresbericht-2023": {
+				"file": "../_shared/dokumente/jahresbericht-2023.pdf",
+				"title": "Jahresbericht 2023",
+				"alt": "",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-1": {
+				"file": "../_shared/partner-1.png",
+				"title": "Logo Sparkasse Musterstadt",
+				"alt": "Logo Sparkasse Musterstadt (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-2": {
+				"file": "../_shared/partner-2.png",
+				"title": "Logo Stadt Beispielstadt",
+				"alt": "Logo Stadt Beispielstadt (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-3": {
+				"file": "../_shared/partner-3.png",
+				"title": "Logo Volkshochschule Beispielstadt",
+				"alt": "Logo Volkshochschule Beispielstadt (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-4": {
+				"file": "../_shared/partner-4.png",
+				"title": "Logo Steuerkanzlei Beispiel & Partner",
+				"alt": "Logo Steuerkanzlei Beispiel & Partner (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-5": {
+				"file": "../_shared/partner-5.png",
+				"title": "Logo Stadtwerke Beispielstadt",
+				"alt": "Logo Stadtwerke Beispielstadt (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			},
+			"partner-6": {
+				"file": "../_shared/partner-6.png",
+				"title": "Logo Zeitung Beispielstädter Bote",
+				"alt": "Logo Zeitung Beispielstädter Bote (Beispiel)",
+				"credit": "selbst erstellt (CC0)"
+			}
+		},
+		"forms": [
+			{
+				"key": "kontakt",
+				"kind": "contact",
+				"title": "Kontakt"
+			},
+			{
+				"key": "mitglied",
+				"kind": "membership",
+				"title": "Mitgliedschaft"
+			}
+		],
+		"entries": [
+			{
+				"type": "vw_person",
+				"key": "person-1",
+				"title": "Dr. Karin Beispiel",
+				"excerpt": "Karin war Schulleiterin und leitet den Förderverein seit 2018.",
+				"order": 1,
+				"image": "person-1",
+				"meta": {
+					"wm_role_title": "Vorsitzende",
+					"wm_email": "person-1@example.org",
+					"wm_publish_email": true,
+					"wm_detail_page": true
+				},
+				"terms": {
+					"vw_person_group": {
+						"vorstand": "Vorstand",
+						"ansprechpartner": "Ansprechpersonen"
+					}
+				}
+			},
+			{
+				"type": "vw_person",
+				"key": "person-2",
+				"title": "Peter Muster",
+				"excerpt": "Peter betreut die Förderanträge.",
+				"order": 2,
+				"image": "person-2",
+				"meta": {
+					"wm_role_title": "Stellvertretender Vorsitzender",
+					"wm_email": "person-2@example.org",
+					"wm_publish_email": true,
+					"wm_detail_page": false
+				},
+				"terms": {
+					"vw_person_group": {
+						"vorstand": "Vorstand"
+					}
+				}
+			},
+			{
+				"type": "vw_person",
+				"key": "person-3",
+				"title": "Selin Probe",
+				"excerpt": "Selin verantwortet Finanzen und Jahresbericht.",
+				"order": 3,
+				"image": "person-3",
+				"meta": {
+					"wm_role_title": "Schatzmeisterin",
+					"wm_email": "person-3@example.org",
+					"wm_publish_email": true,
+					"wm_detail_page": false
+				},
+				"terms": {
+					"vw_person_group": {
+						"vorstand": "Vorstand",
+						"ansprechpartner": "Ansprechpersonen"
+					}
+				}
+			},
+			{
+				"type": "vw_person",
+				"key": "person-4",
+				"title": "Martin Vorlage",
+				"excerpt": "Martin prüft Anträge aus Schulen und Kitas.",
+				"order": 4,
+				"image": "person-4",
+				"meta": {
+					"wm_role_title": "Beirat Bildung",
+					"wm_email": "person-4@example.org",
+					"wm_publish_email": false,
+					"wm_detail_page": false
+				},
+				"terms": {
+					"vw_person_group": {
+						"team": "Team"
+					}
+				}
+			},
+			{
+				"type": "vw_person",
+				"key": "person-5",
+				"title": "Julia Entwurf",
+				"excerpt": "Julia begleitet die Umweltprojekte.",
+				"order": 5,
+				"image": "person-5",
+				"meta": {
+					"wm_role_title": "Beirat Umwelt",
+					"wm_email": "person-5@example.org",
+					"wm_publish_email": false,
+					"wm_detail_page": false
+				},
+				"terms": {
+					"vw_person_group": {
+						"team": "Team"
+					}
+				}
+			},
+			{
+				"type": "vw_person",
+				"key": "person-6",
+				"title": "Ole Platzhalter",
+				"excerpt": "Ole schreibt die Berichte auf dieser Webseite.",
+				"order": 6,
+				"image": "person-6",
+				"meta": {
+					"wm_role_title": "Öffentlichkeitsarbeit",
+					"wm_email": "person-6@example.org",
+					"wm_publish_email": false,
+					"wm_detail_page": false
+				},
+				"terms": {
+					"vw_person_group": {
+						"team": "Team"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-1",
+				"title": "Sparkasse Musterstadt",
+				"excerpt": "Hauptförderer des Ehrenamtspreises.",
+				"order": 1,
+				"image": "partner-1",
+				"meta": {
+					"wm_featured": true,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"foerderer": "Förderer"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-2",
+				"title": "Stadt Beispielstadt",
+				"excerpt": "Unterstützt die Stadtbaum-Initiative.",
+				"order": 2,
+				"image": "partner-2",
+				"meta": {
+					"wm_featured": true,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"partner": "Partner"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-3",
+				"title": "Volkshochschule Beispielstadt",
+				"excerpt": "Schult die Lesepatinnen und Lesepaten.",
+				"order": 3,
+				"image": "partner-3",
+				"meta": {
+					"wm_featured": false,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"partner": "Partner"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-4",
+				"title": "Steuerkanzlei Beispiel & Partner",
+				"excerpt": "Prüft unseren Jahresabschluss ehrenamtlich.",
+				"order": 4,
+				"image": "partner-4",
+				"meta": {
+					"wm_featured": false,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"foerderer": "Förderer"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-5",
+				"title": "Stadtwerke Beispielstadt",
+				"excerpt": "Spenden Bäume für die Innenstadt.",
+				"order": 5,
+				"image": "partner-5",
+				"meta": {
+					"wm_featured": false,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"foerderer": "Förderer"
+					}
+				}
+			},
+			{
+				"type": "vw_partner",
+				"key": "partner-6",
+				"title": "Zeitung Beispielstädter Bote",
+				"excerpt": "Berichtet über geförderte Projekte.",
+				"order": 6,
+				"image": "partner-6",
+				"meta": {
+					"wm_featured": false,
+					"wm_url": "https://example.org/",
+					"wm_link_enabled": false
+				},
+				"terms": {
+					"vw_partner_category": {
+						"partner": "Partner"
+					}
+				}
+			},
+			{
+				"type": "vw_project",
+				"key": "projekt-1",
+				"title": "Lesepaten für Grundschulen",
+				"excerpt": "Ehrenamtliche lesen jede Woche mit Kindern, die beim Lesen Unterstützung brauchen.",
+				"content": "In sechs Grundschulen lesen 48 Lesepatinnen und Lesepaten mit Kindern der Klassen 2 bis 4.\n\nWir finanzieren Schulungen, Bücher und eine kleine Aufwandsentschädigung.",
+				"image": "p1",
+				"meta": {
+					"wm_start_date": "{{date:-5 years}}",
+					"wm_funding_goal": 1500000,
+					"wm_funding_raised": 1320000,
+					"wm_featured": true,
+					"wm_contact_person": "@person-4",
+					"wm_partners": [
+						"@partner-3"
+					]
+				},
+				"terms": {
+					"vw_project_status": {
+						"laufend": "Laufend"
+					},
+					"vw_project_category": {
+						"bildung": "Bildung"
+					}
+				}
+			},
+			{
+				"type": "vw_project",
+				"key": "projekt-2",
+				"title": "Stadtbäume für Beispielstadt",
+				"excerpt": "100 neue Bäume für Straßen und Plätze – gepflanzt mit Bürgerinnen und Bürgern.",
+				"content": "Bis Ende des nächsten Jahres pflanzen wir 100 Bäume. Jeder Baum kostet mit Pflege 350 Euro.\n\nBaumpatenschaften sind möglich.",
+				"image": "p2",
+				"meta": {
+					"wm_start_date": "{{date:-1 year}}",
+					"wm_end_date": "{{date:+14 months}}",
+					"wm_funding_goal": 3500000,
+					"wm_funding_raised": 1980000,
+					"wm_featured": false,
+					"wm_contact_person": "@person-5",
+					"wm_partners": [
+						"@partner-2",
+						"@partner-5"
+					]
+				},
+				"terms": {
+					"vw_project_status": {
+						"laufend": "Laufend"
+					},
+					"vw_project_category": {
+						"umwelt": "Umwelt"
+					}
+				}
+			},
+			{
+				"type": "vw_project",
+				"key": "projekt-3",
+				"title": "Ehrenamtspreis",
+				"excerpt": "Jedes Jahr zeichnen wir drei Initiativen aus, die Beispielstadt besser machen.",
+				"content": "Der Preis ist mit insgesamt 3.000 Euro dotiert. Vorschläge kann jede und jeder einreichen.\n\nDie Jury besteht aus Vorstand, Beirat und zwei Preisträgern des Vorjahres.",
+				"image": "p3",
+				"meta": {
+					"wm_start_date": "{{date:-8 months}}",
+					"wm_end_date": "{{date:-2 months}}",
+					"wm_featured": false,
+					"wm_contact_person": "@person-1",
+					"wm_partners": [
+						"@partner-1",
+						"@partner-6"
+					]
+				},
+				"terms": {
+					"vw_project_status": {
+						"abgeschlossen": "Abgeschlossen"
+					},
+					"vw_project_category": {
+						"zusammenhalt": "Zusammenhalt"
+					}
+				}
+			},
+			{
+				"type": "vw_event",
+				"key": "termin-1",
+				"title": "Verleihung des Ehrenamtspreises",
+				"excerpt": "Drei Initiativen werden ausgezeichnet.",
+				"content": "Feierliche Verleihung im Ratssaal mit Musik und Empfang.",
+				"image": "e1",
+				"meta": {
+					"wm_start": "{{date:+6 weeks|thursday this week}}T18:00",
+					"wm_end": "{{date:+6 weeks|thursday this week}}T20:00",
+					"wm_venue_name": "Ratssaal",
+					"wm_venue_address": "Rathausplatz 2\n12345 Beispielstadt",
+					"wm_cost": "Eintritt frei",
+					"wm_featured": true,
+					"wm_contact_person": "@person-1",
+					"wm_registration_info": "Bitte bis eine Woche vorher anmelden – die Plätze sind begrenzt."
+				},
+				"terms": {
+					"vw_event_category": {
+						"veranstaltung": "Veranstaltung"
+					}
+				}
+			},
+			{
+				"type": "vw_event",
+				"key": "termin-2",
+				"title": "Sprechstunde für Förderanträge",
+				"excerpt": "Jeden ersten Montag im Monat.",
+				"content": "Du hast eine Idee für Beispielstadt? Wir beraten dich zum Antrag.",
+				"image": null,
+				"meta": {
+					"wm_start": "{{date:next monday}}T17:00",
+					"wm_end": "{{date:next monday}}T18:00",
+					"wm_venue_name": "Geschäftsstelle",
+					"wm_venue_address": "Rathausplatz 2\n12345 Beispielstadt",
+					"wm_cost": "kostenlos",
+					"wm_featured": false,
+					"wm_contact_person": "@person-2",
+					"wm_recurrence": {
+						"freq": "weekly",
+						"interval": 1,
+						"byday": [
+							"MO"
+						],
+						"end": "never"
+					}
+				},
+				"terms": {
+					"vw_event_category": {
+						"beratung": "Beratung"
+					}
+				}
+			},
+			{
+				"type": "vw_event",
+				"key": "termin-3",
+				"title": "Mitgliederversammlung",
+				"excerpt": "Jahresbericht und Haushaltsplan.",
+				"content": "Wir legen Rechenschaft ab: wofür das Geld ausgegeben wurde und was wir planen.",
+				"image": null,
+				"meta": {
+					"wm_start": "{{date:+10 weeks|wednesday this week}}T19:00",
+					"wm_end": "{{date:+10 weeks|wednesday this week}}T21:00",
+					"wm_venue_name": "Geschäftsstelle",
+					"wm_venue_address": "Rathausplatz 2\n12345 Beispielstadt",
+					"wm_cost": "Eintritt frei",
+					"wm_featured": false,
+					"wm_contact_person": "@person-1",
+					"wm_registration_info": "Stimmberechtigt sind nur Mitglieder."
+				},
+				"terms": {
+					"vw_event_category": {
+						"verein": "Verein"
+					}
+				}
+			},
+			{
+				"type": "vw_event",
+				"key": "termin-4",
+				"title": "Pflanzaktion Lindenallee",
+				"excerpt": "25 neue Bäume.",
+				"content": "Gemeinsam mit 40 Freiwilligen haben wir 25 Linden gepflanzt.",
+				"image": "e2",
+				"meta": {
+					"wm_start": "{{date:-5 weeks|saturday this week}}T09:00",
+					"wm_end": "{{date:-5 weeks|saturday this week}}T13:00",
+					"wm_venue_name": "Lindenallee",
+					"wm_venue_address": "Rathausplatz 2\n12345 Beispielstadt",
+					"wm_cost": "Eintritt frei",
+					"wm_featured": false,
+					"wm_contact_person": "@person-1"
+				},
+				"terms": {
+					"vw_event_category": {
+						"umwelt": "Umwelt"
+					}
+				}
+			}
+		],
+		"posts": [
+			{
+				"slug": "jahresbericht",
+				"title": "Jahresbericht: So haben wir das Geld verwendet",
+				"date": "{{date:-14 days}}",
+				"image": "hochformat",
+				"category": "Transparenz",
+				"excerpt": "84 Prozent der Mittel flossen direkt in Projekte.",
+				"content": "Im vergangenen Jahr haben wir 62.400 Euro an Spenden und Beiträgen erhalten. 84 Prozent davon flossen direkt in die Projekte, 16 Prozent in Verwaltung und Öffentlichkeitsarbeit.\n\nDen vollständigen Bericht findest du im Bereich Downloads."
+			},
+			{
+				"slug": "neue-lesepaten",
+				"title": "Zwölf neue Lesepatinnen und Lesepaten",
+				"date": "{{date:-35 days}}",
+				"image": "gemeinschaft",
+				"category": "Bildung",
+				"excerpt": "Die Schulung an der Volkshochschule ist abgeschlossen.",
+				"content": "Nach drei Abenden Schulung starten zwölf neue Ehrenamtliche an zwei weiteren Grundschulen.\n\nWir danken der Volkshochschule für die gute Zusammenarbeit."
+			},
+			{
+				"slug": "foerderrunde",
+				"title": "Neue Förderrunde: Anträge bis Ende des Monats",
+				"date": "{{date:-60 days}}",
+				"image": "banner",
+				"category": "Förderung",
+				"excerpt": "Wir fördern Projekte mit bis zu 2.500 Euro.",
+				"content": "Vereine, Schulen und Initiativen aus Beispielstadt können wieder Anträge stellen. Gefördert werden Projekte für Bildung, Umwelt und Zusammenhalt.\n\nDas Antragsformular steht im Bereich Downloads."
+			}
+		],
+		"settings": {
+			"organization": {
+				"name": "Förderverein Bürgerstiftung Beispielstadt e. V.",
+				"description": "Wir fördern Projekte für Bildung, Umwelt und Zusammenhalt in Beispielstadt – transparent und nah.",
+				"street": "Rathausplatz 2",
+				"postal_code": "12345",
+				"city": "Beispielstadt",
+				"email": "info@example.org",
+				"phone": "0123 44556-0",
+				"account_holder": "Förderverein Bürgerstiftung Beispielstadt e. V.",
+				"bank_name": "Beispielbank",
+				"iban": "DE02120300000000202051",
+				"bic": "BYLADEM1001",
+				"opening_hours": "Geschäftsstelle: Montag bis Donnerstag 9–13 Uhr"
+			},
+			"layout": {
+				"header_button_label": "Spenden",
+				"header_button_url": "{{page:spenden}}"
+			},
+			"donations": {
+				"default_purpose": "Spende Förderverein Bürgerstiftung Beispielstadt e. V."
+			}
+		}
+	},
+	"images": {
+		"banner": "banner",
+		"fest": "fest",
+		"garten": "garten",
+		"gemeinschaft": "gemeinschaft",
+		"hochformat": "hochformat",
+		"video-poster": "video-poster"
+	},
+	"replace": {},
+	"links": {
+		"Jetzt beantragen": "{{page:kontakt}}",
+		"Jetzt Mitglied werden": "{{page:mitmachen}}",
+		"Mitglied werden": "{{page:mitmachen}}",
+		"Mach mit": "{{page:mitmachen}}",
+		"Jetzt unterstützen": "{{page:spenden}}",
+		"Lerne uns kennen": "{{page:ueber-uns}}",
+		"Zu den Angeboten": "{{page:projekte}}",
+		"Termine ansehen": "{{page:termine}}",
+		"Alle Einzelheiten": "{{page:termine}}",
+		"Satzung lesen": "{{url:doc-satzung}}",
+		"Mehr zum Wohnen": "{{page:haus-beispielhof}}",
+		"Haus besichtigen": "{{page:haus-beispielhof}}",
+		"In einem Kartendienst öffnen": "https://www.openstreetmap.org/search?query=Rathausplatz%202%2C%2012345%20Beispielstadt"
+	},
+	"documents": {
+		"Satzung (aktuelle Fassung)": "doc-satzung",
+		"Geschäftsordnung": "doc-geschaeftsordnung",
+		"Beitragsordnung": "doc-beitragsordnung",
+		"Mitgliedsantrag": "doc-mitgliedsantrag",
+		"Antrag auf Fördermitgliedschaft": "doc-foerdermitgliedschaft",
+		"SEPA-Lastschriftmandat": "doc-sepa",
+		"Jahresbericht 2025": "doc-jahresbericht-2025",
+		"Jahresbericht 2024": "doc-jahresbericht-2024",
+		"Jahresbericht 2023": "doc-jahresbericht-2023"
+	},
+	"pages": [
+		{
+			"slug": "startseite",
+			"title": "Willkommen",
+			"patterns": [
+				"startseite-information"
+			],
+			"front": true,
+			"menu": 1,
+			"menu_label": "Start",
+			"replace": {
+				"Gemeinsam mitten im Leben": "Engagement, das ankommt",
+				"Unser Verein bringt Menschen zusammen – beschreibe hier in ein, zwei Sätzen, was ihr tut und für wen ihr da seid.": "Wir fördern Bildung, Umwelt und Zusammenhalt in Beispielstadt. Jede Spende geht an Projekte vor Ort – und wir zeigen offen, wofür."
+			}
+		},
+		{
+			"slug": "ueber-uns",
+			"title": "Über uns",
+			"patterns": [
+				"seite-ueber-uns"
+			],
+			"menu": 2,
+			"replace": {
+				"Beschreibe in zwei, drei Sätzen, worum es auf dieser Seite geht und was Besucherinnen und Besucher hier erwartet.": "Der Förderverein unterstützt die Bürgerstiftung Beispielstadt mit Beiträgen, Spenden und viel ehrenamtlicher Arbeit.",
+				"Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eures Vereins sprechen würdest.": "Seit 2009 haben wir mehr als 120 Projekte mit zusammen über 400.000 Euro gefördert. Über jede Förderung entscheidet der Vorstand gemeinsam mit einem Beirat aus Fachleuten."
+			},
+			"append": "<!-- wp:group {\"align\":\"full\",\"className\":\"is-style-abschnitt-hell\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull is-style-abschnitt-hell\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Mehr über uns</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"{{page:vorstand}}\">Vorstand und Ansprechpersonen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:partner}}\">Partner und Förderer</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:galerie}}\">Bildergalerie</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:faq}}\">Häufige Fragen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:downloads}}\">Satzung und Formulare</a></li>\n<!-- /wp:list-item -->\n</ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+		},
+		{
+			"slug": "projekte",
+			"title": "Projekte",
+			"patterns": [
+				"seite-projekte"
+			],
+			"menu": 3,
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Geförderte Projekte</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Bildung, Umwelt und Zusammenhalt – drei Bereiche, viele Ideen.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Jedes Projekt berichtet uns, was mit dem Geld geschehen ist. Die Berichte veröffentlichen wir im Jahresbericht."
+			}
+		},
+		{
+			"slug": "aktuelles",
+			"title": "Aktuelles",
+			"posts_page": true,
+			"menu": 4
+		},
+		{
+			"slug": "termine",
+			"title": "Termine",
+			"patterns": [
+				"seite-kalender"
+			],
+			"menu": 5
+		},
+		{
+			"slug": "mitmachen",
+			"title": "Mitglied werden",
+			"patterns": [
+				"seite-mitglied-werden-formular"
+			],
+			"menu": 6,
+			"menu_label": "Mitmachen",
+			"replace": {}
+		},
+		{
+			"slug": "kontakt",
+			"title": "Kontakt",
+			"patterns": [
+				"seite-kontakt-formular"
+			],
+			"menu": 7,
+			"replace": {}
+		},
+		{
+			"slug": "spenden",
+			"title": "Spenden",
+			"patterns": [
+				"seite-spenden"
+			],
+			"replace": {
+				"Beschreibe in zwei, drei Sätzen, worum es auf dieser Seite geht und was Besucherinnen und Besucher hier erwartet.": "Deine Spende wirkt in Beispielstadt – nachvollziehbar und ohne Umwege.",
+				"Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eures Vereins sprechen würdest.": "Wir veröffentlichen jedes Jahr, wofür wir das Geld verwendet haben. Für Spenden ab 300 Euro bekommst du eine Zuwendungsbestätigung, darunter genügt der Kontoauszug."
+			}
+		},
+		{
+			"slug": "vorstand",
+			"title": "Vorstand",
+			"patterns": [
+				"seite-vorstand"
+			],
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Vorstand und Beirat</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Wer bei uns entscheidet und berät.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Vorstand und Beirat arbeiten ehrenamtlich. Die Geschäftsstelle erreichst du von Montag bis Donnerstag."
+			}
+		},
+		{
+			"slug": "partner",
+			"title": "Partner und Förderer",
+			"patterns": [
+				"seite-partner"
+			],
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Partner und Förderer</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Mit starken Partnern erreichen wir mehr.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Unternehmen, Stadt und Bildungseinrichtungen unterstützen uns mit Geld, Wissen und Zeit."
+			}
+		},
+		{
+			"slug": "galerie",
+			"title": "Bildergalerie",
+			"patterns": [
+				"seite-bildergalerie"
+			],
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Projekte im Bild</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Pflanzaktionen, Preisverleihungen und Lesestunden.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Die Fotos stammen aus geförderten Projekten. Rechte und Einverständnis liegen vor.",
+				"Foto: Name der Fotografin oder des Fotografen": "Fotos: WordPress-Fotoverzeichnis (CC0)"
+			}
+		},
+		{
+			"slug": "faq",
+			"title": "Häufige Fragen",
+			"patterns": [
+				"seite-faq"
+			],
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Häufige Fragen</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Zu Förderung, Spenden und Mitgliedschaft.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Weitere Fragen beantworten wir gern in der Geschäftsstelle."
+			}
+		},
+		{
+			"slug": "downloads",
+			"title": "Downloads",
+			"patterns": [
+				"seite-downloads"
+			],
+			"replace": {
+				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Dokumente</h2>",
+				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Satzung, Förderrichtlinien, Antragsformular und Jahresberichte.",
+				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Wir veröffentlichen alle wichtigen Dokumente, damit du dir selbst ein Bild machen kannst."
+			}
+		},
+		{
+			"slug": "impressum",
+			"title": "Impressum",
+			"patterns": [
+				"seite-impressum"
+			],
+			"replace": {
+				"Vorlage – keine Rechtsberatung. Ersetze alle markierten Platzhalter und lass den Text prüfen, wenn du unsicher bist.": "Beispieltext eines erfundenen Vereins – keine Rechtsberatung.",
+				"[Namen der vertretungsberechtigten Vorstandsmitglieder laut Satzung]": "Dr. Karin Beispiel (Vorsitz), Peter Muster (stellvertretender Vorsitz)",
+				"[Vereinsregister: Amtsgericht, Registernummer]": "Vereinsregister beim Amtsgericht Beispielstadt, VR 0000 (Beispiel)",
+				"[Name und Anschrift der verantwortlichen Person]": "Dr. Karin Beispiel, Rathausplatz 2, 12345 Beispielstadt",
+				"[Optional: Finanzamt, Steuernummer, Datum des letzten Freistellungsbescheids]": "Finanzamt Beispielstadt, Steuernummer 00/000/00000 (Beispiel)"
+			}
+		},
+		{
+			"slug": "datenschutz",
+			"title": "Datenschutzerklärung",
+			"patterns": [
+				"seite-datenschutz"
+			],
+			"privacy": true,
+			"replace": {
+				"Vorlage – keine Rechtsberatung. Ersetze alle markierten Platzhalter und lass den Text prüfen, wenn du unsicher bist.": "Beispieltext eines erfundenen Vereins – keine Rechtsberatung.",
+				"[Hosting-Anbieter: Name, Anschrift, Vertrag zur Auftragsverarbeitung]": "Die Webseite liegt bei der Beispiel-Hosting GmbH (Beispiel). Mit ihr besteht ein Vertrag zur Auftragsverarbeitung.",
+				"[Kontakt per E-Mail oder Formular: Zweck, Rechtsgrundlage, Speicherdauer]": "Wenn du uns schreibst, verwenden wir deine Angaben nur, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b und f DSGVO). Nachrichten löschen wir spätestens nach sechs Monaten.",
+				"[Weitere eingesetzte Dienste, falls vorhanden]": "Weitere Dienste setzen wir nicht ein.",
+				"[Zuständige Aufsichtsbehörde eures Bundeslandes]": "Zuständig ist die Datenschutzaufsicht des Landes (Beispiel)."
+			}
+		}
+	]
+}

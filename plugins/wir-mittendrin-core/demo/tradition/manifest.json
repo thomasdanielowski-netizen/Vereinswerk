@@ -1,0 +1,764 @@
+{
+    "title": "Tradition",
+    "club": "Miteinander im Haus Beispielhof e. V.",
+    "description": "Ein inklusiver Förderverein mit der Seitenstruktur von wir-mittendrin.de, erfundenen Texten und gekennzeichneten Platzhalterbildern.",
+    "design": "tradition",
+    "logo": "logo",
+    "media": {
+        "banner": {
+            "file": "medien/banner.webp",
+            "title": "Fest im Garten des Hauses",
+            "alt": "Platzhalter: Bewohnerinnen und Bewohner feiern im Garten",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "fest": {
+            "file": "medien/fest.webp",
+            "title": "Karnevalsumzug",
+            "alt": "Platzhalter: Fußgruppe beim Karnevalsumzug",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "garten": {
+            "file": "medien/garten.webp",
+            "title": "Hühnergehege",
+            "alt": "Platzhalter: Hühner im Garten des Hauses",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "gemeinschaft": {
+            "file": "medien/gemeinschaft.webp",
+            "title": "Gemeinsames Kochen",
+            "alt": "Platzhalter: Menschen kochen gemeinsam in einer Küche",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "hochformat": {
+            "file": "medien/hochformat.webp",
+            "title": "Sinnesgarten",
+            "alt": "Platzhalter: Blumen und Kräuter im Sinnesgarten",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "p1": {
+            "file": "medien/p1.webp",
+            "title": "Snoezelraum",
+            "alt": "Platzhalter: Ein Raum mit sanftem Licht und Kissen",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "p2": {
+            "file": "medien/p2.webp",
+            "title": "Hühner",
+            "alt": "Platzhalter: Hühner im Gehege",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "p3": {
+            "file": "medien/p3.webp",
+            "title": "Fußgruppe",
+            "alt": "Platzhalter: Bunte Kostüme der Fußgruppe",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "e1": {
+            "file": "medien/e1.webp",
+            "title": "Sommerfest",
+            "alt": "Platzhalter: Sommerfest vor dem Haus",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "e2": {
+            "file": "medien/e2.webp",
+            "title": "Ausflug",
+            "alt": "Platzhalter: Bus vor einem Ausflugsziel",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "haus": {
+            "file": "medien/haus.webp",
+            "title": "Das Haus Beispielhof",
+            "alt": "Platzhalter: Das Haus Beispielhof von außen",
+            "credit": "Platzhalter (selbst erstellt, CC0)"
+        },
+        "logo": {
+            "file": "medien/logo.png",
+            "title": "Logo Miteinander im Haus Beispielhof e. V.",
+            "alt": "Miteinander im Haus Beispielhof e. V.",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-1": {
+            "file": "../_shared/person-1.jpg",
+            "title": "Beispielbild Susanne Beispiel",
+            "alt": "Beispielbild für Susanne Beispiel (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-2": {
+            "file": "../_shared/person-2.jpg",
+            "title": "Beispielbild Klaus Muster",
+            "alt": "Beispielbild für Klaus Muster (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-3": {
+            "file": "../_shared/person-3.jpg",
+            "title": "Beispielbild Heike Probe",
+            "alt": "Beispielbild für Heike Probe (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-4": {
+            "file": "../_shared/person-4.jpg",
+            "title": "Beispielbild Rolf Vorlage",
+            "alt": "Beispielbild für Rolf Vorlage (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-5": {
+            "file": "../_shared/person-5.jpg",
+            "title": "Beispielbild Petra Entwurf",
+            "alt": "Beispielbild für Petra Entwurf (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "person-6": {
+            "file": "../_shared/person-6.jpg",
+            "title": "Beispielbild Ahmet Platzhalter",
+            "alt": "Beispielbild für Ahmet Platzhalter (keine echte Person)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-satzung": {
+            "file": "../_shared/dokumente/satzung.pdf",
+            "title": "Satzung (aktuelle Fassung)",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-geschaeftsordnung": {
+            "file": "../_shared/dokumente/geschaeftsordnung.pdf",
+            "title": "Geschäftsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-beitragsordnung": {
+            "file": "../_shared/dokumente/beitragsordnung.pdf",
+            "title": "Beitragsordnung",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-mitgliedsantrag": {
+            "file": "../_shared/dokumente/mitgliedsantrag.pdf",
+            "title": "Mitgliedsantrag",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-foerdermitgliedschaft": {
+            "file": "../_shared/dokumente/foerdermitgliedschaft.pdf",
+            "title": "Antrag auf Fördermitgliedschaft",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-sepa": {
+            "file": "../_shared/dokumente/sepa.pdf",
+            "title": "SEPA-Lastschriftmandat",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2025": {
+            "file": "../_shared/dokumente/jahresbericht-2025.pdf",
+            "title": "Jahresbericht 2025",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2024": {
+            "file": "../_shared/dokumente/jahresbericht-2024.pdf",
+            "title": "Jahresbericht 2024",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "doc-jahresbericht-2023": {
+            "file": "../_shared/dokumente/jahresbericht-2023.pdf",
+            "title": "Jahresbericht 2023",
+            "alt": "",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-1": {
+            "file": "../_shared/partner-1.png",
+            "title": "Logo Bäckerei Beispiel",
+            "alt": "Logo Bäckerei Beispiel (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-2": {
+            "file": "../_shared/partner-2.png",
+            "title": "Logo Karnevalsgesellschaft Beispielstadt",
+            "alt": "Logo Karnevalsgesellschaft Beispielstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-3": {
+            "file": "../_shared/partner-3.png",
+            "title": "Logo Sparkasse Musterstadt",
+            "alt": "Logo Sparkasse Musterstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-4": {
+            "file": "../_shared/partner-4.png",
+            "title": "Logo Gärtnerei Rosenrot",
+            "alt": "Logo Gärtnerei Rosenrot (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-5": {
+            "file": "../_shared/partner-5.png",
+            "title": "Logo Reisedienst Beispiel",
+            "alt": "Logo Reisedienst Beispiel (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        },
+        "partner-6": {
+            "file": "../_shared/partner-6.png",
+            "title": "Logo Kirchengemeinde Beispielstadt",
+            "alt": "Logo Kirchengemeinde Beispielstadt (Beispiel)",
+            "credit": "selbst erstellt (CC0)"
+        }
+    },
+    "forms": [
+        {
+            "key": "kontakt",
+            "kind": "contact",
+            "title": "Kontakt"
+        },
+        {
+            "key": "mitglied",
+            "kind": "membership",
+            "title": "Mitgliedschaft"
+        }
+    ],
+    "entries": [
+        {
+            "type": "vw_person",
+            "key": "person-1",
+            "title": "Susanne Beispiel",
+            "excerpt": "Susanne ist Mutter eines Bewohners und von Anfang an dabei.",
+            "order": 1,
+            "image": "person-1",
+            "meta": {
+                "wm_role_title": "1. Vorsitzende",
+                "wm_email": "person-1@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": true
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-2",
+            "title": "Klaus Muster",
+            "excerpt": "Klaus organisiert die Ausflüge.",
+            "order": 2,
+            "image": "person-2",
+            "meta": {
+                "wm_role_title": "2. Vorsitzender",
+                "wm_email": "person-2@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-3",
+            "title": "Heike Probe",
+            "excerpt": "Heike kümmert sich um Spenden und Beiträge.",
+            "order": 3,
+            "image": "person-3",
+            "meta": {
+                "wm_role_title": "Kassiererin",
+                "wm_email": "person-3@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand",
+                    "ansprechpartner": "Ansprechpersonen"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-4",
+            "title": "Rolf Vorlage",
+            "excerpt": "Rolf schreibt die Protokolle und die Berichte.",
+            "order": 4,
+            "image": "person-4",
+            "meta": {
+                "wm_role_title": "Schriftführer",
+                "wm_email": "person-4@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-5",
+            "title": "Petra Entwurf",
+            "excerpt": "Petra hält den Kontakt zur Hausleitung.",
+            "order": 5,
+            "image": "person-5",
+            "meta": {
+                "wm_role_title": "Beisitzerin",
+                "wm_email": "person-5@example.org",
+                "wm_publish_email": true,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "vorstand": "Vorstand"
+                }
+            }
+        },
+        {
+            "type": "vw_person",
+            "key": "person-6",
+            "title": "Ahmet Platzhalter",
+            "excerpt": "Ahmet versorgt die Hühner und hilft beim Fest.",
+            "order": 6,
+            "image": "person-6",
+            "meta": {
+                "wm_role_title": "Ehrenamtlicher",
+                "wm_email": "person-6@example.org",
+                "wm_publish_email": false,
+                "wm_detail_page": false
+            },
+            "terms": {
+                "vw_person_group": {
+                    "team": "Team"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-1",
+            "title": "Bäckerei Beispiel",
+            "excerpt": "Liefert die Brötchen für das Sommerfest.",
+            "order": 1,
+            "image": "partner-1",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-2",
+            "title": "Karnevalsgesellschaft Beispielstadt",
+            "excerpt": "Nimmt unsere Fußgruppe mit in den Zug.",
+            "order": 2,
+            "image": "partner-2",
+            "meta": {
+                "wm_featured": true,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-3",
+            "title": "Sparkasse Musterstadt",
+            "excerpt": "Hat den Snoezelraum mitfinanziert.",
+            "order": 3,
+            "image": "partner-3",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-4",
+            "title": "Gärtnerei Rosenrot",
+            "excerpt": "Pflegt den Sinnesgarten.",
+            "order": 4,
+            "image": "partner-4",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "foerderer": "Förderer"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-5",
+            "title": "Reisedienst Beispiel",
+            "excerpt": "Fährt uns zu den Ausflügen.",
+            "order": 5,
+            "image": "partner-5",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_partner",
+            "key": "partner-6",
+            "title": "Kirchengemeinde Beispielstadt",
+            "excerpt": "Feiert mit uns das Sommerfest.",
+            "order": 6,
+            "image": "partner-6",
+            "meta": {
+                "wm_featured": false,
+                "wm_url": "https://example.org/",
+                "wm_link_enabled": false
+            },
+            "terms": {
+                "vw_partner_category": {
+                    "partner": "Partner"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-1",
+            "title": "Snoezelraum",
+            "excerpt": "Ein Raum zum Entspannen mit sanftem Licht, Klängen und Düften.",
+            "content": "Der Snoezelraum lädt zum Ankommen und Wohlfühlen ein. Wassersäule, Lichtfasern und Musik sprechen alle Sinne an.\n\nDer Verein hat die Einrichtung mit Spenden finanziert und kümmert sich um neue Ausstattung.",
+            "image": "p1",
+            "meta": {
+                "wm_start_date": "{{date:-3 years}}",
+                "wm_funding_goal": 1200000,
+                "wm_funding_raised": 1080000,
+                "wm_featured": true,
+                "wm_contact_person": "@person-1",
+                "wm_partners": [
+                    "@partner-3"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "wohlbefinden": "Wohlbefinden"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-2",
+            "title": "Hühner im Garten",
+            "excerpt": "Sechs Hühner, viele Aufgaben – und frische Eier für die Wohngruppen.",
+            "content": "Füttern, Stall säubern, Eier sammeln: Die Hühner geben dem Tag Struktur und Freude.\n\nWir bezahlen Futter, Tierarzt und den neuen Stall.",
+            "image": "p2",
+            "meta": {
+                "wm_start_date": "{{date:-2 years}}",
+                "wm_featured": false,
+                "wm_contact_person": "@person-6",
+                "wm_partners": [
+                    "@partner-4"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "natur": "Natur"
+                }
+            }
+        },
+        {
+            "type": "vw_project",
+            "key": "projekt-3",
+            "title": "Fußgruppe im Karnevalszug",
+            "excerpt": "Mittendrin statt außen vor – auch beim Karneval.",
+            "content": "Jedes Jahr gehen Bewohnerinnen, Bewohner, Angehörige und Mitarbeitende gemeinsam im Karnevalszug mit.\n\nDer Verein bezahlt Kostüme, Wurfmaterial und den Bus.",
+            "image": "p3",
+            "meta": {
+                "wm_start_date": "{{date:-6 years}}",
+                "wm_featured": false,
+                "wm_contact_person": "@person-2",
+                "wm_partners": [
+                    "@partner-2",
+                    "@partner-5"
+                ]
+            },
+            "terms": {
+                "vw_project_status": {
+                    "laufend": "Laufend"
+                },
+                "vw_project_category": {
+                    "feste": "Feste"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-1",
+            "title": "Sommerfest im Haus Beispielhof",
+            "excerpt": "Musik, Grillen und Spiele im Garten.",
+            "content": "Bewohnerinnen und Bewohner, Angehörige, Nachbarn und Freunde feiern gemeinsam. Mit Tombola zugunsten des Snoezelraums.",
+            "image": "e1",
+            "meta": {
+                "wm_start": "{{date:+6 weeks|saturday this week}}T14:00",
+                "wm_end": "{{date:+6 weeks|saturday this week}}T18:00",
+                "wm_venue_name": "Garten des Hauses",
+                "wm_venue_address": "Parkallee 21\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": true,
+                "wm_contact_person": "@person-1"
+            },
+            "terms": {
+                "vw_event_category": {
+                    "feste": "Feste"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-2",
+            "title": "Sprechzeit des Vereins",
+            "excerpt": "Jeden Mittwoch im Haus.",
+            "content": "Fragen zum Verein, zur Mitgliedschaft oder zu Spenden? Komm vorbei.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:next wednesday}}T14:00",
+                "wm_end": "{{date:next wednesday}}T16:00",
+                "wm_venue_name": "Café im Haus",
+                "wm_venue_address": "Parkallee 21\n12345 Beispielstadt",
+                "wm_cost": "kostenlos",
+                "wm_featured": false,
+                "wm_contact_person": "@person-3",
+                "wm_recurrence": {
+                    "freq": "weekly",
+                    "interval": 1,
+                    "byday": [
+                        "WE"
+                    ],
+                    "end": "never"
+                }
+            },
+            "terms": {
+                "vw_event_category": {
+                    "treffen": "Treffen"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-3",
+            "title": "Jahreshauptversammlung",
+            "excerpt": "Bericht des Vorstands und Wahlen.",
+            "content": "Alle Mitglieder sind herzlich eingeladen.",
+            "image": null,
+            "meta": {
+                "wm_start": "{{date:+9 weeks|thursday this week}}T18:00",
+                "wm_end": "{{date:+9 weeks|thursday this week}}T20:00",
+                "wm_venue_name": "Café im Haus",
+                "wm_venue_address": "Parkallee 21\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1",
+                "wm_registration_info": "Stimmberechtigt sind nur Mitglieder."
+            },
+            "terms": {
+                "vw_event_category": {
+                    "verein": "Verein"
+                }
+            }
+        },
+        {
+            "type": "vw_event",
+            "key": "termin-4",
+            "title": "Ausflug in den Zoo",
+            "excerpt": "Ein schöner Tag mit 30 Gästen.",
+            "content": "Danke an alle Begleiterinnen und Begleiter und an den Reisedienst!",
+            "image": "e2",
+            "meta": {
+                "wm_start": "{{date:-6 weeks|friday this week}}T09:00",
+                "wm_end": "{{date:-6 weeks|friday this week}}T17:00",
+                "wm_venue_name": "Zoo Beispielstadt",
+                "wm_venue_address": "Parkallee 21\n12345 Beispielstadt",
+                "wm_cost": "Eintritt frei",
+                "wm_featured": false,
+                "wm_contact_person": "@person-1"
+            },
+            "terms": {
+                "vw_event_category": {
+                    "ausflug": "Ausflug"
+                }
+            }
+        }
+    ],
+    "posts": [
+        {
+            "slug": "neuer-huehnerstall",
+            "title": "Der neue Hühnerstall ist fertig",
+            "date": "{{date:-10 days}}",
+            "image": "garten",
+            "category": "Aus dem Haus",
+            "excerpt": "Mehr Platz für die Hühner.",
+            "content": "Dank vieler Spenden konnte der neue Stall gebaut werden. Er ist größer, wärmer und leichter zu reinigen.\n\nDie Hühner sind schon eingezogen."
+        },
+        {
+            "slug": "karneval",
+            "title": "Mittendrin beim Karnevalszug",
+            "date": "{{date:-45 days}}",
+            "image": "fest",
+            "category": "Feste",
+            "excerpt": "Unsere Fußgruppe war wieder dabei.",
+            "content": "Mit 38 Menschen und viel Musik war unsere Fußgruppe so groß wie nie.\n\nDanke an die Karnevalsgesellschaft für die Einladung."
+        },
+        {
+            "slug": "spende-snoezelraum",
+            "title": "Spende für den Snoezelraum",
+            "date": "{{date:-80 days}}",
+            "image": "hochformat",
+            "category": "Spenden",
+            "excerpt": "Eine neue Wassersäule.",
+            "content": "Mit dem Erlös der Tombola und einer Spende der Sparkasse konnten wir eine neue Wassersäule kaufen.\n\nVielen Dank an alle, die mitgeholfen haben!"
+        }
+    ],
+    "settings": {
+        "organization": {
+            "name": "Miteinander im Haus Beispielhof e. V.",
+            "description": "Mittendrin statt außen vor – wir fördern Teilhabe und Lebensfreude der Menschen im Haus Beispielhof.",
+            "street": "Parkallee 21",
+            "postal_code": "12345",
+            "city": "Beispielstadt",
+            "email": "verein@example.org",
+            "phone": "0123 77788-0",
+            "account_holder": "Miteinander im Haus Beispielhof e. V.",
+            "bank_name": "Beispielbank",
+            "iban": "DE02120300000000202051",
+            "bic": "BYLADEM1001",
+            "opening_hours": "Sprechzeit im Haus: Mittwoch 14–16 Uhr"
+        },
+        "layout": {
+            "header_button_label": "Spenden",
+            "header_button_url": "{{page:spenden}}"
+        },
+        "donations": {
+            "default_purpose": "Spende Miteinander im Haus Beispielhof e. V."
+        }
+    },
+    "pages": [
+        {
+            "slug": "startseite",
+            "title": "Startseite",
+            "front": true,
+            "menu": 1,
+            "menu_label": "Start",
+            "file": "content/startseite.html"
+        },
+        {
+            "slug": "ueber-uns",
+            "title": "Über uns",
+            "menu": 2,
+            "file": "content/ueber-uns.html"
+        },
+        {
+            "slug": "projekte",
+            "title": "Förderprojekte",
+            "menu": 3,
+            "file": "content/projekte.html"
+        },
+        {
+            "slug": "aktuelles",
+            "title": "Aktuelles",
+            "posts_page": true,
+            "menu": 4
+        },
+        {
+            "slug": "termine",
+            "title": "Termine",
+            "menu": 5,
+            "file": "content/termine.html"
+        },
+        {
+            "slug": "mitmachen",
+            "title": "Mitglied werden",
+            "menu": 6,
+            "menu_label": "Mitmachen",
+            "file": "content/mitmachen.html"
+        },
+        {
+            "slug": "kontakt",
+            "title": "Kontakt",
+            "menu": 7,
+            "file": "content/kontakt.html"
+        },
+        {
+            "slug": "spenden",
+            "title": "Spenden",
+            "file": "content/spenden.html"
+        },
+        {
+            "slug": "vorstand",
+            "title": "Vorstand",
+            "file": "content/vorstand.html"
+        },
+        {
+            "slug": "partner",
+            "title": "Partner und Förderer",
+            "file": "content/partner.html"
+        },
+        {
+            "slug": "galerie",
+            "title": "Bildergalerie",
+            "file": "content/galerie.html"
+        },
+        {
+            "slug": "faq",
+            "title": "Häufige Fragen",
+            "file": "content/faq.html"
+        },
+        {
+            "slug": "downloads",
+            "title": "Downloads",
+            "file": "content/downloads.html"
+        },
+        {
+            "slug": "impressum",
+            "title": "Impressum",
+            "file": "content/impressum.html"
+        },
+        {
+            "slug": "datenschutz",
+            "title": "Datenschutzerklärung",
+            "privacy": true,
+            "file": "content/datenschutz.html"
+        },
+        {
+            "slug": "haus-beispielhof",
+            "title": "Haus Beispielhof",
+            "menu": 2,
+            "menu_label": "Haus Beispielhof",
+            "file": "content/haus-beispielhof.html"
+        }
+    ]
+}

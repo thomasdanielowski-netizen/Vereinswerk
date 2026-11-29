@@ -1,0 +1,104 @@
+{
+	"images": {
+		"banner": {
+			"id": 261914,
+			"description": "The Roman Theatre of Mérida in Mérida, Spain (ancient Emerita Augusta, capital of Lusitania) is a 1st-century BC monument built in 16–15 BC under Marcus Vipsanius Agrippa.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/1756b00a14/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-banner.orig",
+			"title": "Antikes Theater",
+			"alt": "Die Säulenreihen eines antiken Theaters unter blauem Himmel"
+		},
+		"fest": {
+			"id": 7447,
+			"description": "Tray of colorful crayons",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/49862276d8/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-fest.orig",
+			"title": "Wachsmalstifte",
+			"alt": "Viele bunte Wachsmalstifte liegen durcheinander auf einem Tisch"
+		},
+		"garten": {
+			"id": 256825,
+			"description": "Wide green meadow surrounded by forested hills under a cloudy sky at Monte de la Cruz, Costa Rica.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/9046af1df1/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-garten.orig",
+			"title": "Wiese im Sommer",
+			"alt": "Eine weite grüne Wiese vor einem bewaldeten Hügel"
+		},
+		"gemeinschaft": {
+			"id": 106812,
+			"description": "Two electric guitars resting against a wall, with an amplifier in the background. The guitars have colorful, glossy finishes, and the amplifier has a grid-patterned front panel.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/375678e0ba/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-gemeinschaft.orig",
+			"title": "Musikwerkstatt",
+			"alt": "Zwei E-Gitarren lehnen an einem Verstärker"
+		},
+		"hochformat": {
+			"id": 205296,
+			"description": "A traditional Nepali marionette in a red and gold costume hangs in a market. The puppet has a painted face and black hair, with a vibrant, festive atmosphere.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/216a086aea/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-hochformat.orig",
+			"title": "Marionette",
+			"alt": "Eine Marionette in einem roten, goldbestickten Kostüm"
+		},
+		"p1": {
+			"id": 226576,
+			"description": "Five decorative cultural masks are displayed on a plain white wall, featuring a large Indigenous-style headdress mask with colorful feathers in the center.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/206a312bed/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-p1.orig",
+			"title": "Masken",
+			"alt": "Bunte Masken hängen an einer weißen Wand"
+		},
+		"p2": {
+			"id": 175498,
+			"description": "A wooden acoustic guitar is displayed on a wooden table alongside a vintage gold-colored gramophone and a decorative box.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/796695b7fe/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-p2.orig",
+			"title": "Gitarre",
+			"alt": "Eine Akustikgitarre steht neben einem alten Grammofon"
+		},
+		"p3": {
+			"id": 177991,
+			"description": "A photograph of drawing pencils that include graphite, ranging from H to B pencils, colored pencils, woodless pencils, matt pencils, and a pencil sharpener.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/674696a85c/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-p3.orig",
+			"title": "Malwerkstatt",
+			"alt": "Buntstifte, Bleistifte und ein Anspitzer auf einem Holztisch"
+		},
+		"e1": {
+			"id": 240866,
+			"description": "White acoustic drum set on a wooden stage with “Tutto Passa” on the bass drum, warm amber lights, and a dark red curtain in the background.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/6566a9f01d/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-e1.orig",
+			"title": "Bühne mit Scheinwerfern",
+			"alt": "Ein Schlagzeug auf einer dunklen Bühne zwischen leuchtenden Scheinwerfern"
+		},
+		"e2": {
+			"id": 127800,
+			"description": "Painted colorful flower designs on a concrete surface. Pink, blue, white, and yellow flowers with green leaves connect via curving vines. The flowers have simple daisy-like designs with round centers and surrounding petals. The chalk creates a vibrant garden pattern against the gray cement background.​​​​​​​​​​​​​​​​",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/1326817094/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/lebensfreude-e2.orig",
+			"title": "Bemalter Boden",
+			"alt": "Bunte, aufgemalte Blumen auf einem Betonboden"
+		}
+	}
+}

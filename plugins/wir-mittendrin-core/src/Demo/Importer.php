@@ -27,7 +27,7 @@ defined( 'ABSPATH' ) || exit;
  *
  * Platzhalter in Inhalten: `{{img:key}}` (große Fassung), `{{url:key}}`, `{{id:key}}`,
  * `{{page:adresse}}`, `{{post:adresse}}`, `{{entry:key}}` (Adresse eines Moduleintrags),
- * `{{form:key}}`, `{{home}}`, `{{date:+3 weeks|saturday this week}}` (Y-m-d).
+ * `{{form:key}}`, `{{home}}`, `{{theme}}` (Theme-Ordner), `{{date:+3 weeks|saturday this week}}` (Y-m-d).
  * In Metadaten verweist `@key` auf einen Moduleintrag, `@media:key` auf ein Bild.
  */
 final class Importer {
@@ -103,6 +103,8 @@ final class Importer {
 				'page_for_posts'             => (int) get_option( 'page_for_posts' ),
 				'wp_page_for_privacy_policy' => (int) get_option( 'wp_page_for_privacy_policy' ),
 				'site_logo'                  => (int) get_option( 'site_logo' ),
+				'blogname'                   => (string) get_option( 'blogname' ),
+				'blogdescription'            => (string) get_option( 'blogdescription' ),
 				'design'                     => self::design_manager() ? \WirMittendrin\Theme\Design\DesignManager::active() : '',
 			),
 			'settings' => array(),
@@ -135,7 +137,8 @@ final class Importer {
 		$this->second_pass();
 		$this->menu();
 		$this->options();
-		$state['settings'] = $this->settings();
+		$state['options_after'] = $this->site_title();
+		$state['settings']      = $this->settings();
 
 		foreach ( $this->created as $post_id ) {
 			Fingerprint::mark( $post_id, $set );
@@ -169,7 +172,8 @@ final class Importer {
 		foreach ( (array) ( $this->manifest['media'] ?? array() ) as $key => $info ) {
 			$file = (string) ( $info['file'] ?? '' );
 			$path = realpath( $this->manifest['dir'] . '/' . $file );
-			if ( ! $path || ! str_starts_with( $path, (string) realpath( $this->manifest['dir'] ) ) || ! is_readable( $path ) ) {
+			// Nur Dateien des Sets oder des gemeinsamen Ordners `_shared` neben den Sets.
+			if ( ! $path || ! str_starts_with( $path, (string) realpath( dirname( $this->manifest['dir'] ) ) . DIRECTORY_SEPARATOR ) || ! is_readable( $path ) ) {
 				continue;
 			}
 			$check = wp_check_filetype_and_ext( $path, basename( $path ) );
@@ -427,6 +431,29 @@ final class Importer {
 	}
 
 	/**
+	 * Titel und Untertitel der Webseite nur setzen, solange noch der WordPress-Standard gilt.
+	 *
+	 * @return array<string,string> Gesetzte Optionen (für das Zurücknehmen beim Entfernen).
+	 */
+	private function site_title(): array {
+		$defaults = array( '', 'My WordPress Website', 'My WordPress Site', 'My Blog', 'Meine WordPress-Website', 'Meine Website', 'Mein Blog' );
+		$taglines = array( '', 'Just another WordPress site', 'Eine weitere WordPress-Website' );
+		$set      = array();
+		$club     = (string) ( $this->manifest['club'] ?? '' );
+		if ( '' !== $club && in_array( (string) get_option( 'blogname' ), $defaults, true ) ) {
+			update_option( 'blogname', $club );
+			$set['blogname'] = $club;
+		}
+		$claim = (string) ( $this->manifest['settings']['organization']['description'] ?? '' );
+		if ( '' !== $claim && in_array( (string) get_option( 'blogdescription' ), $taglines, true ) ) {
+			$claim = wp_trim_words( $claim, 12, '…' );
+			update_option( 'blogdescription', $claim );
+			$set['blogdescription'] = $claim;
+		}
+		return $set;
+	}
+
+	/**
 	 * Einstellungen nur dort übernehmen, wo diese Webseite noch den Standard hat
 	 * („Zusammenführen“); Verweise auf Bilder aus dem Set werden aufgelöst.
 	 *
@@ -542,7 +569,7 @@ final class Importer {
 	 */
 	private function render( string $text, bool $final = false ): string {
 		return (string) preg_replace_callback(
-			'/\{\{(img|url|id|page|post|entry|form|home|date)(?::([^}]+))?\}\}/',
+			'/\{\{(img|url|id|page|post|entry|form|home|theme|date)(?::([^}]+))?\}\}/',
 			function ( array $m ) use ( $final ): string {
 				$key = (string) ( $m[2] ?? '' );
 				switch ( $m[1] ) {
@@ -556,6 +583,8 @@ final class Importer {
 						return (string) ( $this->map['forms'][ $key ] ?? 0 );
 					case 'home':
 						return untrailingslashit( home_url() );
+					case 'theme':
+						return get_template_directory_uri();
 					case 'date':
 						return $this->date( $key );
 					case 'page':

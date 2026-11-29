@@ -1,6 +1,6 @@
 # Lizenzregister
 
-Stand: 28.11.2026 · Status: **in Pflege** (Phase 5b: Vorschaubilder ergänzt; Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
+Stand: 29.11.2026 · Status: **in Pflege** (Phase 7: Demo-Sets ergänzt; Phase 5b: Vorschaubilder ergänzt; Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
 
 ## Regeln
 
@@ -84,7 +84,9 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden (Phase 7) |
+| Fotos der Demo-Sets Gemeinschaft, Lebensfreude, Klarheit (`plugins/wir-mittendrin-core/demo/{set}/medien/*.webp`, je 10 Fotos, zusammen 4,6 MB) | Phase 7 | CC0 1.0 (WordPress-Fotoverzeichnis, wordpress.org/photos) | ja | Auswahl von Hand über Kontaktbögen (`tools/demo/find-photos.mjs`), IDs in `tools/demo/fetch-media.mjs`; Quelle je Datei in `tools/demo/sets/{set}.credits.json` und `demo/{set}/LIZENZEN.md`; ohne Gesichter und ohne Marken; zugeschnitten und nach WebP umgewandelt (`tools/demo/convert-media.py`, Budget 2 MB je Set). Grundlage ist die Lizenzangabe des Verzeichnisses, keine Rechtsprüfung | **ausgeliefert** |
+| Bilder des Demo-Sets Tradition (`demo/tradition/medien/*.webp`), Logos aller Sets (`demo/{set}/medien/logo.png`) | Phase 7 | CC0 (selbst erstellt) | ja | `tools/demo/placeholders.py`: gestaltete Platzhalter mit sichtbarem Hinweis „Platzhalter“; Tradition bewusst ohne Fotos, weil dort die Bilder des Vereins hingehören (A37.17) | **ausgeliefert** |
+| Gemeinsame Dateien der Demo-Sets (`demo/_shared/`: person-1…6.jpg, partner-1…6.png, `dokumente/*.pdf`) | Phase 7 | CC0 (selbst erstellt) | ja | Personenbilder als abstrakte Silhouetten, Partnerlogos aus Grundformen, PDFs mit `tools/demo/make-pdfs.py` (als Beispiel gekennzeichnet) | **ausgeliefert** |
 | Platzhalterbilder der Bewertungsseite (`tests/fixtures/review-site/media/*.jpg`, `logo.png`) | Phase 3 | CC0 (selbst erstellt, abstrakte Formen, sichtbarer Platzhalterhinweis) | ja | erzeugt mit `tools/fixtures/make-placeholders.py` (reproduzierbar); nur Testdaten, nicht im Produkt | **vorhanden** |
 | Wellenform `themes/wir-mittendrin/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
 | Platzhalterbilder der Vorlagen `themes/wir-mittendrin/assets/images/vorlagen/*.jpg` (banner, fest, garten, gemeinschaft, hochformat) | Phase 4b-2 | CC0 (selbst erstellt aus den Platzhaltern der Bewertungsseite, abstrakte Formen) | ja | abgeleitet aus `tests/fixtures/review-site/media/` (`tools/fixtures/make-placeholders.py`); die Prüfung vor dem Veröffentlichen erkennt sie als Platzhalter | **ausgeliefert** |
