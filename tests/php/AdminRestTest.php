@@ -422,6 +422,7 @@ class AdminRestTest extends WP_Test_REST_TestCase {
 		$store->publish( 'organization', $store->save_draft( 'organization', array( 'logo_compact' => $logo ), $store->etag( 'organization' ) ) );
 		$out = \WirMittendrin\Theme\Design\Layout::compact_logo( $html, array() );
 		$this->assertStringContainsString( 'vw-logo-compact', $out );
-		$this->assertStringContainsString( 'alt=""', $out );
+		// Immer nur eines der Bilder ist sichtbar: das kompakte Logo trägt den Namen des Hauptlogos.
+		$this->assertMatchesRegularExpression( '/class="vw-logo-compact" alt="Logo"/', $out );
 	}
 }

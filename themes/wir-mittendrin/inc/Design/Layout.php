@@ -92,6 +92,16 @@ final class Layout {
 		} catch ( \Throwable $e ) {
 			return $content;
 		}
+		// Das jeweils sichtbare Logo trägt den Namen des Links (sonst Link ohne Namen, wenn das
+		// Hauptlogo per CSS ausgeblendet ist – etwa das dunkle Logo im Fußbereich).
+		$alt  = '';
+		$main = new \WP_HTML_Tag_Processor( $content );
+		if ( $main->next_tag( array( 'tag_name' => 'img' ) ) ) {
+			$alt = trim( (string) $main->get_attribute( 'alt' ) );
+		}
+		if ( '' === $alt ) {
+			$alt = (string) get_bloginfo( 'name' );
+		}
 		$extra = '';
 		if ( $compact > 0 ) {
 			$extra .= wp_get_attachment_image(
@@ -100,7 +110,7 @@ final class Layout {
 				false,
 				array(
 					'class'   => 'vw-logo-compact',
-					'alt'     => '',
+					'alt'     => $alt,
 					'loading' => 'eager',
 				)
 			);
@@ -114,7 +124,7 @@ final class Layout {
 			}
 			$attrs = array(
 				'class'   => 'vw-logo-dark',
-				'alt'     => '',
+				'alt'     => $alt,
 				'loading' => 'eager',
 			);
 			if ( $width > 0 ) {
