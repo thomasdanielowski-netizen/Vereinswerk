@@ -24,4 +24,6 @@ define( 'WIR_MITTENDRIN_CORE_DIR', __DIR__ );
 require_once __DIR__ . '/src/kernel/loader.php';
 require_once __DIR__ . '/src/autoload.php';
 
+register_activation_hook( __FILE__, array( \WirMittendrin\Core\Modules\ModuleRegistry::class, 'activate' ) );
+register_deactivation_hook( __FILE__, array( \WirMittendrin\Core\Modules\ModuleRegistry::class, 'deactivate' ) );
 \WirMittendrin\Core\Plugin::boot();

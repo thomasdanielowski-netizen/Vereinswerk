@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/details",
+	"version": "0.7.0",
+	"title": "Details",
+	"category": "wir-mittendrin",
+	"icon": "list-view",
+	"description": "Shows the details of a project, event, person or partner, for example date, venue, status or contact. Empty details are left out.",
+	"keywords": [ "details", "facts", "date", "venue", "status", "contact" ],
+	"textdomain": "wir-mittendrin-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"fields": { "type": "array", "default": [], "items": { "type": "string" } },
+		"layout": { "type": "string", "default": "list", "enum": [ "list", "inline" ] }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true, "link": true },
+		"spacing": { "padding": true, "margin": true },
+		"typography": { "fontSize": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

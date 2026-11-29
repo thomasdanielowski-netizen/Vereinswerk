@@ -14,8 +14,8 @@ defined( 'ABSPATH' ) || exit;
 
 /**
  * Registriert die Module als Einstellungen im Bereich „modules“. Deaktivierte Module
- * laden keinen Code und keine Assets; ihre Daten bleiben erhalten.
- * In Phase 2 sind die Module leere Stubs – die Inhalte folgen in Phase 6.
+ * laden keinen Code und keine Assets, ihre Blöcke sind nicht registriert; ihre Daten bleiben
+ * erhalten (ADR-034). Spenden, Mitgliedschaft und Formulare folgen in Teilphase 6b.
  */
 final class ModuleRegistry {
 
@@ -31,29 +31,29 @@ final class ModuleRegistry {
 	/**
 	 * Modul-Definitionen.
 	 *
-	 * @return array<string,array{label: string, help: string, class: string}>
+	 * @return array<string,array{label: string, help: string, class: class-string<ModuleInterface>|''}>
 	 */
 	public static function definitions(): array {
 		return array(
 			'projects'   => array(
 				'label' => __( 'Funded projects', 'wir-mittendrin-core' ),
 				'help'  => __( 'Present the projects your organisation supports, with status, pictures and optional funding progress.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Projects\Module::class,
 			),
 			'events'     => array(
 				'label' => __( 'Events', 'wir-mittendrin-core' ),
 				'help'  => __( 'Publish dates with calendar, list and calendar download (ICS).', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Events\Module::class,
 			),
 			'people'     => array(
 				'label' => __( 'Team and board', 'wir-mittendrin-core' ),
 				'help'  => __( 'Show board members, team and contact persons. Contact details are only shown if you allow it.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => People\Module::class,
 			),
 			'partners'   => array(
 				'label' => __( 'Partners and sponsors', 'wir-mittendrin-core' ),
 				'help'  => __( 'Show logos and descriptions of partners and sponsors.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Partners\Module::class,
 			),
 			'donations'  => array(
 				'label' => __( 'Donations', 'wir-mittendrin-core' ),
@@ -73,7 +73,7 @@ final class ModuleRegistry {
 			'downloads'  => array(
 				'label' => __( 'Downloads', 'wir-mittendrin-core' ),
 				'help'  => __( 'Download lists with file type, size and date.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Downloads\Module::class,
 			),
 		);
 	}
@@ -121,13 +121,91 @@ final class ModuleRegistry {
 	}
 
 	/**
-	 * Aktive Module starten (Phase 2: noch keine Modulklassen).
+	 * Aktive Module starten; Rechte, Abfragen und Permalinks nachziehen.
 	 */
 	public static function boot_modules(): void {
+		Capabilities::maybe_grant();
+		foreach ( self::active() as $class ) {
+			call_user_func( array( $class, 'boot' ) );
+		}
+		if ( self::enabled( 'events' ) ) {
+			Events\Occurrences::install();
+		}
+		Query::register();
+		Templates::register();
+		Editor::register();
+		add_action( 'init', array( self::class, 'maybe_flush' ), 99 );
+	}
+
+	/**
+	 * Klassen der eingeschalteten Module.
+	 *
+	 * @return array<string,class-string<ModuleInterface>>
+	 */
+	public static function active(): array {
+		$out = array();
 		foreach ( self::definitions() as $id => $module ) {
 			if ( self::enabled( $id ) && '' !== $module['class'] && class_exists( $module['class'] ) ) {
-				call_user_func( array( $module['class'], 'boot' ) );
+				$out[ $id ] = $module['class'];
 			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Blöcke der ausgeschalteten Module (werden nicht registriert).
+	 *
+	 * @return list<string> Blocknamen mit Präfix.
+	 */
+	public static function disabled_blocks(): array {
+		$off     = array();
+		$content = false;
+		foreach ( self::definitions() as $id => $module ) {
+			if ( '' === $module['class'] ) {
+				continue;
+			}
+			$on       = self::enabled( $id );
+			$content  = $content || ( $on && in_array( $id, array( 'projects', 'events', 'people', 'partners' ), true ) );
+			if ( ! $on ) {
+				foreach ( call_user_func( array( $module['class'], 'blocks' ) ) as $block ) {
+					$off[] = 'wir-mittendrin/' . $block;
+				}
+			}
+		}
+		if ( ! $content ) {
+			$off[] = 'wir-mittendrin/details';
+		}
+		return $off;
+	}
+
+	/**
+	 * Aktivierung des Plugins: Rechte verteilen, Termin-Tabelle anlegen, Permalinks beim
+	 * nächsten Laden neu schreiben.
+	 */
+	public static function activate(): void {
+		Capabilities::grant();
+		update_option( Capabilities::OPTION, Capabilities::VERSION, true );
+		Events\Occurrences::install();
+		delete_option( 'wir_mittendrin_modules_rewrite' );
+	}
+
+	/**
+	 * Deaktivierung: Cron beenden. Inhalte, Termine und Rechte bleiben erhalten (A03.37).
+	 */
+	public static function deactivate(): void {
+		wp_clear_scheduled_hook( Events\Occurrences::CRON );
+		delete_option( 'wir_mittendrin_modules_rewrite' );
+		flush_rewrite_rules( false );
+	}
+
+	/**
+	 * Permalinks neu schreiben, wenn sich die eingeschalteten Module geändert haben.
+	 */
+	public static function maybe_flush(): void {
+		$hash = md5( implode( ',', array_keys( self::active() ) ) . '|' . WIR_MITTENDRIN_CORE_VERSION );
+		if ( get_option( 'wir_mittendrin_modules_rewrite' ) !== $hash ) {
+			flush_rewrite_rules( false );
+			update_option( 'wir_mittendrin_modules_rewrite', $hash, true );
 		}
 	}
 }

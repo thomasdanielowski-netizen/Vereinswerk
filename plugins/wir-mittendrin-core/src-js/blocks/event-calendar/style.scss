@@ -1,0 +1,163 @@
+/* Block „Veranstaltungskalender“: Monatsraster; unter 600 px als Liste der Tage mit Terminen. */
+.wm-calendar {
+	--wm-cal-line: color-mix(in srgb, currentcolor 22%, transparent);
+
+	.wm-calendar__header {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 0.5em 1.5em;
+		margin-block-end: 1em;
+	}
+
+	.wm-calendar__title {
+		margin: 0;
+	}
+
+	.wm-calendar__nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5em;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			padding-inline: 0.75em;
+			border: 1px solid var(--wm-cal-line);
+			border-radius: 999px;
+			text-decoration: none;
+		}
+
+		a:hover,
+		a:focus-visible {
+			text-decoration: underline;
+		}
+	}
+
+	.wm-calendar__scroll {
+		overflow-x: auto;
+	}
+
+	.wm-calendar__table {
+		width: 100%;
+		border-collapse: collapse;
+		table-layout: fixed;
+	}
+
+	th {
+		padding: 0.5em;
+		font-size: 0.875em;
+		text-align: start;
+
+		abbr {
+			text-decoration: none;
+		}
+	}
+
+	td {
+		height: 6.5em;
+		padding: 0.4em;
+		vertical-align: top;
+		border: 1px solid var(--wm-cal-line);
+	}
+
+	.wm-calendar__pad {
+		background: color-mix(in srgb, currentcolor 4%, transparent);
+	}
+
+	.is-today .wm-calendar__date > span[aria-hidden] {
+		display: inline-grid;
+		place-items: center;
+		min-width: 1.9em;
+		height: 1.9em;
+		border-radius: 999px;
+		background: var(--wp--preset--color--primary, #2b6a4f);
+		color: var(--wp--preset--color--on-primary, #fff);
+		font-weight: 700;
+	}
+
+	.wm-calendar__events {
+		margin: 0.25em 0 0;
+		padding: 0;
+		list-style: none;
+		font-size: 0.875em;
+		line-height: 1.35;
+
+		li + li {
+			margin-block-start: 0.35em;
+		}
+
+		a {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.wm-calendar__time {
+		font-variant-numeric: tabular-nums;
+	}
+
+	.wm-calendar__empty {
+		margin-block-start: 1em;
+	}
+
+	.screen-reader-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+}
+
+@media (max-width: 599px) {
+	.wm-calendar {
+		.wm-calendar__table,
+		tbody,
+		tr,
+		td {
+			display: block;
+			width: auto;
+			height: auto;
+		}
+
+		thead,
+		.wm-calendar__pad,
+		td:not(.has-events) {
+			display: none;
+		}
+
+		td {
+			padding: 0.75em 0;
+			border: 0;
+			border-block-end: 1px solid var(--wm-cal-line);
+		}
+
+		/* In der Liste steht der ausgeschriebene Tag sichtbar statt der Zahl. */
+		.wm-calendar__date > span[aria-hidden] {
+			display: none;
+		}
+
+		.wm-calendar__date .screen-reader-text {
+			position: static;
+			width: auto;
+			height: auto;
+			margin: 0;
+			overflow: visible;
+			clip-path: none;
+			white-space: normal;
+			font-weight: 700;
+		}
+
+		.is-today .wm-calendar__date > span[aria-hidden] {
+			display: none;
+		}
+
+		.wm-calendar__events {
+			font-size: 1em;
+		}
+	}
+}

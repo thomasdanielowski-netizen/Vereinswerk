@@ -60,6 +60,36 @@ final class Blocks {
 		add_filter( 'render_block_wir-mittendrin/gallery-filter', array( self::class, 'render_gallery_filter' ) );
 		add_filter( 'render_block_wir-mittendrin/downloads', array( self::class, 'render_downloads' ), 10, 2 );
 		add_action( 'wir_mittendrin_kernel_loaded', array( self::class, 'register_settings' ) );
+		add_filter( 'register_block_type_args', array( self::class, 'dynamic' ), 10, 2 );
+	}
+
+	/**
+	 * Dynamische Blöcke der Module (Phase 6a): Ausgabe auf dem Server.
+	 *
+	 * @return array<string,callable>
+	 */
+	public static function renderers(): array {
+		return array(
+			'wir-mittendrin/details'        => array( \WirMittendrin\Core\Modules\Details::class, 'render' ),
+			'wir-mittendrin/progress'       => array( \WirMittendrin\Core\Modules\Projects\Progress::class, 'render' ),
+			'wir-mittendrin/event-calendar' => array( \WirMittendrin\Core\Modules\Events\Calendar::class, 'render' ),
+			'wir-mittendrin/query-filter'   => array( \WirMittendrin\Core\Modules\QueryFilter::class, 'render' ),
+		);
+	}
+
+	/**
+	 * Render-Funktion setzen.
+	 *
+	 * @param array<string,mixed> $args Argumente.
+	 * @param string              $name Blockname.
+	 * @return array<string,mixed>
+	 */
+	public static function dynamic( array $args, string $name ): array {
+		$renderers = self::renderers();
+		if ( isset( $renderers[ $name ] ) ) {
+			$args['render_callback'] = $renderers[ $name ];
+		}
+		return $args;
 	}
 
 	/**
@@ -79,9 +109,19 @@ final class Blocks {
 			return;
 		}
 		wp_register_block_types_from_metadata_collection( $dir, $manifest );
+		// Blöcke ausgeschalteter Module werden nicht angeboten (ihre Inhalte bleiben gespeichert).
+		$registry = \WP_Block_Type_Registry::get_instance();
+		foreach ( \WirMittendrin\Core\Modules\ModuleRegistry::disabled_blocks() as $off ) {
+			if ( $registry->is_registered( $off ) ) {
+				unregister_block_type( $off );
+			}
+		}
 		$blocks = require $manifest;
 		foreach ( array_keys( (array) $blocks ) as $folder ) {
-			$name   = 'wir-mittendrin/' . $folder;
+			$name = 'wir-mittendrin/' . $folder;
+			if ( ! $registry->is_registered( $name ) ) {
+				continue;
+			}
 			$handle = generate_block_asset_handle( $name, 'editorScript' );
 			wp_set_script_translations( $handle, 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages' );
 		}
