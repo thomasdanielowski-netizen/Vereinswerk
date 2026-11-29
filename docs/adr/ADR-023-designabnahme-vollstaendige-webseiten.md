@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (Freigabe 14, 29.11.2026; Bewertungsbogen von Claude vorausgefüllt, Bewertung durch den Auftraggeber); Umsetzung Phase 7 |
+| Status | **entschieden** (Freigabe 14, 29.11.2026; Bewertungsbogen von Claude vorausgefüllt, Bewertung durch den Auftraggeber); **umgesetzt** in Phase 7 (Abschnitt „Umsetzung“); Bewertung ausstehend |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Design-System (4 Designs), Demo-Sets, visuelle Regression, Abnahmeprozess |
@@ -61,6 +61,18 @@
   - Weichen lokale und CI-Darstellung ab, gilt die in der CI erzeugte Baseline.
 - **Ablage der Bewertungsbögen:** im jeweiligen Phasenbericht (offener Punkt damit entschieden).
 - **Tradition:** Vergleich des ersten Bildschirms mit der Referenz bei 1440 und 390 px (`docs/berichte/phase-3/tradition-vergleich-*.jpg`). Ganzseiten-Vergleiche sind erst mit dem Demo-Set „Tradition“ sinnvoll, das die Inhalte der Referenz nachbildet (Phase 5/7).
+
+## Umsetzung (Phase 7, 29.11.2026)
+
+- **Demo-Webseiten:** vier vollständige Sets (`plugins/wir-mittendrin-core/demo/`), je Design eines; importierbar und rückstandsfrei entfernbar (ADR-021).
+- **Automatisch:** `tests/visual/demo-sites.visual.js` mit eigener Konfiguration `demo.config.js` und CI-Job „Demo-Webseiten“ auf frischer Installation.
+  - 19 Seitentypen × 1440/1024/768/390 px: Status, Überlauf, fremde Hosts, kaputte Bilder, statische Startseite.
+  - Bei 1440 und 390 px zusätzlich: axe, eine H1, keine übersprungenen Ebenen, Pixelvergleich des ersten Bildschirms (Datumsangaben abgedeckt).
+  - Danach Entfernen und Prüfung auf Reste.
+  - Ganzseiten-Bilder als Artefakt „demo-ganzseiten“; Baseline aus CI-Lauf 46273668244, Prüflauf 46277270037 grün.
+- **Bewertungsbögen:** `docs/designs/abnahme/{design}.md`, vorausgefüllt (emuliert). Die Bewertung durch den Auftraggeber steht aus (Freigabe 15).
+- **Design 4:** Seite-für-Seite-Vergleich mit Messwerten und Bildpaaren (`tools/migration/wir-mittendrin/compare.mjs`, `docs/designs/tradition.md` §13a); 354 → 32 Abweichungen, alle erklärt.
+- **Erfahrung:** Die Sichtprüfung der Ganzseiten-Bilder fand Fehler, die die automatischen Prüfungen nicht melden. Beispiele: Bildunterschriften auf Farbverläufen (axe kann den Kontrast dort nicht bewerten) und unpassende Vorlagentexte. Sie bleibt deshalb Teil jeder Abnahme.
 
 ## Verweise
 

@@ -1,6 +1,6 @@
 {
 	"name": "wir-mittendrin-monorepo",
-	"version": "0.8.1",
+	"version": "0.9.0",
 	"private": true,
 	"description": "Wir-mittendrin – Block-Theme und Begleitplugin für Vereine (Monorepo)",
 	"license": "GPL-2.0-or-later",
@@ -28,7 +28,7 @@
 		"sync:kernel": "node tools/sync-kernel.mjs",
 		"check:kernel": "node tools/sync-kernel.mjs --check",
 		"check:requirements": "node tools/check-requirements.mjs",
-		"check:backlog": "WIR_MITTENDRIN_PHASE=6 python3 tools/projekt/check-backlog.py",
+		"check:backlog": "WIR_MITTENDRIN_PHASE=7 python3 tools/projekt/check-backlog.py",
 		"check:theme-json": "node tools/check-theme-json.mjs",
 		"check:contrast": "node tools/check-contrast.mjs",
 		"check:manifest-strings": "node tools/gen-manifest-strings.mjs --check",

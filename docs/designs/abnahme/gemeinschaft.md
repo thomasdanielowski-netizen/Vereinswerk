@@ -20,7 +20,7 @@ Skala: ++ sehr gut · + gut · o ausreichend · – nachbessern. Spalte „Vorsc
 | Abstände | großzügig; Abschnitte klar getrennt | + | | |
 | Bilder | echte Fotos tragen die Seiten (Galerie, Projekte); Personen als gezeichnete Silhouetten | + | | |
 | Mobile (390 px) | einspaltig, Menü-Button, Karten untereinander; keine Überläufe | + | | |
-| Kopf- und Fußbereich | Fußbereich dunkelblau mit Bankverbindung; Spenden-Button im Kopf | + | | |
+| Kopf- und Fußbereich | Fußbereich dunkelblau mit Bankverbindung; Spenden-Button im Kopf; Hauptmenü bricht in eine zweite Zeile um (Nachtrag 29.11.2026, siehe „Offen“): bei 1440 und 1024 px stehen „Mitmachen“ und „Kontakt“ allein in der zweiten Zeile | o | | |
 
 **Gesamturteil:** ☐ abgenommen ☐ abgenommen mit Auflagen ☐ nachbessern
 
@@ -32,6 +32,7 @@ Skala: ++ sehr gut · + gut · o ausreichend · – nachbessern. Spalte „Vorsc
 
 ## Offen bzw. zur Entscheidung
 
+- **Hauptmenü zweizeilig** (Nachtrag 29.11.2026, beim Zusammenstellen des Berichts gefunden): Mit 7–8 Menüpunkten, dem Spenden-Button und dem Vereinsnamen passt die Navigation nicht in eine Zeile; einzelne Punkte stehen allein darunter. Bei 1440 px betrifft das Gemeinschaft, Klarheit und Tradition, bei 1024 px Gemeinschaft, Lebensfreude und Klarheit (Tradition zeigt unter 1200 px den Menü-Button). Lösungsvorschläge: Menü-Button schon ab einer größeren Breite, kleinere Abstände zwischen den Menüpunkten oder kürzere Demo-Menüs (Tradition wie die Referenz mit 5 Punkten). Entscheidung mit Freigabe 15 (OE-11).
 - „Hello world!“ der frischen WordPress-Installation erscheint in „Aktuelles“ (die Demo lässt fremde Inhalte unangetastet)
 - Termin-Zeiten hängen vom Importtag ab (im Vergleichsbild abgedeckt)
 

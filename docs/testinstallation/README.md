@@ -1,8 +1,8 @@
-# Testinstallation (Phase 5b)
+# Testinstallation (Stand Phase 7)
 
 Mit dieser Anleitung probierst du Wir-mittendrin auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.8.1). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 139 Vorlagen (darunter 22 ganze Seiten und 8 Startseiten), Beitragsübersicht, Downloads, Slider, Galerien, Boxen, mobile Navigation, Editor-Hilfen und die Module Förderprojekte, Veranstaltungen, Team, Partner, Formulare, Spenden und Mitgliedschaft sowie Zwei-Klick-Einbettungen und Suchmaschinen-Grundangaben sind bereit für den Test.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.9.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 139 Vorlagen (darunter 22 ganze Seiten und 8 Startseiten), Beitragsübersicht, Downloads, Slider, Galerien, Boxen, mobile Navigation, Editor-Hilfen und die Module Förderprojekte, Veranstaltungen, Team, Partner, Formulare, Spenden und Mitgliedschaft sowie Zwei-Klick-Einbettungen, Suchmaschinen-Grundangaben, Import und Export der Einstellungen und vier Demo-Webseiten sind bereit für den Test.
 
 ## 1. Voraussetzungen
 
@@ -20,9 +20,9 @@ Eine Testseite bekommst du zum Beispiel so:
 
 | Datei | Inhalt |
 |---|---|
-| `wir-mittendrin-0.8.1.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
-| `wir-mittendrin-core-0.8.1.zip` | Begleitplugin „Wir-mittendrin Core“ (Projekte, Veranstaltungen mit Kalender, Team, Partner, Formulare mit Spamschutz und Verschlüsselung, Spendenbox mit QR-Code, Datenschutz-Einbettungen, Slider, Vorher-Nachher, Galerie mit Filter, Kennzahl, Downloads, Bildkategorien und Urheberangabe) |
-| `wir-mittendrin-beispielinhalte-0.8.1.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
+| `wir-mittendrin-0.9.0.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
+| `wir-mittendrin-core-0.9.0.zip` | Begleitplugin „Wir-mittendrin Core“ (Projekte, Veranstaltungen mit Kalender, Team, Partner, Formulare mit Spamschutz und Verschlüsselung, Spendenbox mit QR-Code, Datenschutz-Einbettungen, vier Demo-Webseiten, Slider, Vorher-Nachher, Galerie mit Filter, Kennzahl, Downloads, Bildkategorien und Urheberangabe) |
+| `wir-mittendrin-beispielinhalte-0.9.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
@@ -30,8 +30,8 @@ So kommst du an die Dateien:
 
 ## 3. Installieren
 
-1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.8.1.zip` › Jetzt installieren › **Aktivieren**. **Aktualisieren von 0.4.1 bis 0.7.0:** Theme und Plugin hochladen und „Aktuelle Version durch hochgeladene Version ersetzen“ wählen; Einstellungen bleiben erhalten. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
-2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.8.1.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
+1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.9.0.zip` › Jetzt installieren › **Aktivieren**. **Aktualisieren von 0.4.1 bis 0.7.0:** Theme und Plugin hochladen und „Aktuelle Version durch hochgeladene Version ersetzen“ wählen; Einstellungen bleiben erhalten. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
+2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.9.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
 3. **Sprache:** Einstellungen › Allgemein › Sprache der Website: **Deutsch** (die Verwaltung spricht dich mit „du“ an). Unter Benutzer › Profil sollte die Sprache „Website-Sprache“ oder „Deutsch“ sein.
 
 Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
@@ -40,21 +40,41 @@ Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
 
 Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.8.1.zip` › Jetzt installieren › **Aktivieren**.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.9.0.zip` › Jetzt installieren › **Aktivieren**.
 2. Einmal auf „Wir-mittendrin“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
 3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Wir-mittendrin-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
 
 > **Achtung:** Das Hilfs-Plugin überschreibt Titel, Untertitel, Logo und Vereinsdaten der Seite und entfernt die WordPress-Beispielseiten („Hallo Welt“, „Beispiel-Seite“). Deshalb nur auf einer Testseite verwenden.
 
-## 4a. Die Seite „Wir mittendrin e. V.“ importieren (optional, Vorgriff Phase 7)
+## 4a. Demo-Webseiten (optional, neu in 0.9.0)
 
-Damit du die echte Vereinsseite mit dem Theme sehen und ausprobieren kannst, gibt es das Paket `wir-mittendrin-import-wir-mittendrin-0.8.1.zip`. Es enthält die Texte, Bilder und PDFs von www.wir-mittendrin.de (Stand 29.11.2026).
+Das Plugin „Wir-mittendrin Core“ bringt vier vollständige Demo-Webseiten mit, eine je Design. Jede gehört zu einem erfundenen Verein und enthält 15 bis 16 Seiten, 3 Beiträge, Termine, Projekte, Team, Partner, 2 Formulare und Fotos. Die Fotos stehen unter CC0 bzw. sind gemeinfrei (WordPress-Fotoverzeichnis); die Quellen stehen in `demo/<set>/medien/LIZENZEN.md` im Plugin.
 
-1. **Theme und Core aktivieren:** Theme „Wir-mittendrin“ und Plugin „Wir-mittendrin Core“ (ab 0.8.1, sonst fehlt der Impressum-Link im Fußbereich) müssen aktiv sein. Das Beispielinhalte-Plugin brauchst du dafür nicht.
-2. **Plugin installieren:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-import-wir-mittendrin-0.8.1.zip` › Jetzt installieren › **Aktivieren**.
+| Demo | Verein (erfunden) |
+|---|---|
+| Gemeinschaft | Nachbarschaftsverein Beispielstadt-Süd e. V. |
+| Lebensfreude | Kinderkultur Beispielstadt e. V. |
+| Klarheit | Förderverein Bürgerstiftung Beispielstadt e. V. |
+| Tradition | Miteinander im Haus Beispielhof e. V. (Aufbau wie www.wir-mittendrin.de) |
+
+1. **Importieren:** Wir-mittendrin › **Webseite verwalten › Werkzeuge › Demo-Webseiten** › „Importieren …“. Vorher erklärt ein Dialog, was angelegt wird. Wahlweise wechselt die Seite zum passenden Design; dein bisheriges Design wird gesichert und kommt beim Entfernen zurück. Eigene Inhalte werden nicht überschrieben: Seiten mit einer schon vorhandenen Adresse werden übersprungen, Vereinsdaten nur ergänzt, wo sie leer sind. Den Import gibt es auch im Einrichtungsassistenten (Schritt „Zusammenfassung“).
+2. **Ansehen und ändern:** Alles ist als Demo-Inhalt markiert. Du kannst es wie eigene Inhalte bearbeiten. Was du änderst, bleibt beim Entfernen stehen.
+3. **Entfernen:** Am selben Ort › „Entfernen …“. Vorher zeigt eine Liste, was in den Papierkorb kommt und was stehen bleibt (von dir geändert oder noch verwendet). Stehen gebliebene Einträge kannst du mit „Als eigene Inhalte übernehmen“ übernehmen. Bilder werden erst nach ausdrücklicher Bestätigung gelöscht („Ungenutzte Bilder löschen …“) und nur, wenn kein anderer Inhalt sie nutzt.
+
+> **Hinweis:** Dieselbe Demo lässt sich erst wieder importieren, wenn sie entfernt ist (Papierkorb geleert). Verschiedene Demos nacheinander auszuprobieren geht am saubersten so: importieren, ansehen, entfernen, dann die nächste.
+
+**Einstellungen übertragen:** Unter **Webseite verwalten › Import und Export** speicherst du Einstellungen, ein Design oder eigene Muster als Datei und spielst sie auf einer anderen Seite wieder ein. Vor dem Einspielen siehst du eine Vorschau der Änderungen; vorher wird gesichert.
+
+## 4b. Die Seite „Wir mittendrin e. V.“ importieren (optional)
+
+Damit du die echte Vereinsseite mit dem Theme sehen und ausprobieren kannst, gibt es das Paket `wir-mittendrin-import-wir-mittendrin-0.9.0.zip`. Es enthält die Texte, Bilder und PDFs von www.wir-mittendrin.de (Stand 29.11.2026).
+
+1. **Theme und Core aktivieren:** Theme „Wir-mittendrin“ und Plugin „Wir-mittendrin Core“ (ab 0.9.0) müssen aktiv sein. Das Beispielinhalte-Plugin brauchst du dafür nicht.
+2. **Plugin installieren:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-import-wir-mittendrin-0.9.0.zip` › Jetzt installieren › **Aktivieren**.
 3. **Importieren:** **Werkzeuge › Wir mittendrin importieren** › „Jetzt importieren“. Das dauert etwa eine halbe Minute; danach führt „Webseite ansehen“ zur neuen Startseite.
 4. **Bitte prüfen:** Unten auf derselben Seite steht die Liste „Bitte prüfen“, z. B. zu Alternativtexten, Rechtstexten und Projektstatus.
-5. **Entfernen:** „Importierte Inhalte entfernen“ löscht alles, was du nicht geändert hast. Geänderte Seiten bleiben und werden bei einem erneuten Import übernommen.
+5. **Weiterleitungen (neu in 0.9.0):** Auf derselben Seite › „Weiterleitungen als CSV herunterladen“. Die Datei passt zum Plugin „Redirection“ (Werkzeuge › Redirection › Import/Export) und leitet alte Adressen weiter, z. B. die PDF-Dokumente unter `/fileadmin/…` und `/sitemap.xml`. Mehr dazu in [docs/migration/migration.md](../migration/migration.md) Abschnitt 4.
+6. **Entfernen:** „Importierte Inhalte entfernen“ löscht alles, was du nicht geändert hast. Geänderte Seiten bleiben und werden bei einem erneuten Import übernommen.
 
 > **Achtung:**
 > - Der Import überschreibt Titel, Logo, Startseite, Vereinsdaten, Spendeneinstellungen und das Design (→ „Tradition“).
@@ -107,9 +127,11 @@ Damit du die echte Vereinsseite mit dem Theme sehen und ausprobieren kannst, gib
 | Mitgliedschaftsanfrage und Beitrittsantrag | Vorlagenbibliothek › „Mitgliedschaftsanfrage“, „Beitrittsantrag“ |
 | Ein YouTube-Video einbetten und prüfen, dass es erst nach dem Klick lädt | im Editor › Block „YouTube“; Webseite verwalten › Datenschutz |
 | Datenschutz-Checkliste ansehen (keine Rechtsberatung) | Webseite verwalten › Datenschutz |
+| Eine Demo-Webseite importieren, ansehen und wieder entfernen | Webseite verwalten › Werkzeuge › Demo-Webseiten |
+| Einstellungen oder ein Design als Datei sichern und wieder einspielen | Webseite verwalten › Import und Export |
 | Beschreibung für Suchmaschinen eintragen | im Editor › rechts „Suchmaschinen“ |
 
-Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden der Nutzertest-Runde 1](../ux/testleitfaden.md) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
+Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden](../ux/testleitfaden.md) (Runde 1 und 2) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
 
 ## 6. Wieder entfernen
 

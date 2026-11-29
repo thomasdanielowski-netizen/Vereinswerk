@@ -2,7 +2,7 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin Core 0.8.1\n"
+"Project-Id-Version: Wir-mittendrin Core 0.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wir-mittendrin-core\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:26:53+00:00\n"
+"POT-Creation-Date: 2026-11-29T15:58:16+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -256,24 +256,24 @@ msgstr "Diese Demo-Webseite gibt es nicht."
 msgid "This demo website has already been imported. Remove it first if you want to import it again."
 msgstr "Diese Demo-Webseite wurde schon importiert. Entferne sie zuerst, wenn du sie noch einmal importieren möchtest."
 
-#: src/Demo/Importer.php:126
+#: src/Demo/Importer.php:128
 msgid "The design could not be switched."
 msgstr "Das Design konnte nicht gewechselt werden."
 
 #. translators: %s: title of an entry.
-#: src/Demo/Importer.php:234
+#: src/Demo/Importer.php:238
 #, php-format
 msgid "“%s” was skipped because its module is switched off."
 msgstr "„%s“ wurde übersprungen, weil das Modul ausgeschaltet ist."
 
 #. translators: %s: page title.
-#: src/Demo/Importer.php:286
+#: src/Demo/Importer.php:290
 #, php-format
 msgid "The page “%s” already exists and was kept; the demo page was skipped."
 msgstr "Die Seite „%s“ gibt es schon; sie bleibt, und die Demo-Seite wurde übersprungen."
 
 #. translators: %s: name of the demo club.
-#: src/Demo/Importer.php:390
+#: src/Demo/Importer.php:394
 #, php-format
 msgid "Main menu (demo: %s)"
 msgstr "Hauptmenü (Demo: %s)"
@@ -1374,7 +1374,7 @@ msgid "All day"
 msgstr "Ganztägig"
 
 #. translators: %s: Uhrzeit(en), z. B. „19:00–21:00“.
-#: src/Modules/Events/Module.php:327
+#: src/Modules/Events/Module.php:328
 #, php-format
 msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
 msgid "%s"

@@ -6,17 +6,29 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.9.0] – 29.11.2026 (Entwicklungsstand Phase 7 „Demoinhalte und Migration“, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
 ### Added
 - Webseite verwalten › Import und Export: Einstellungen (Bereiche wählbar), ein Design oder eigene Muster als Datei exportieren und auf einer anderen Wir-mittendrin-Webseite importieren. Die Vorschau zeigt die Änderungen je Bereich; wählbar sind „Übernehmen“, „Zusammenführen“ oder „Überspringen“. Vor jedem Import wird der bisherige Stand gesichert (E02.23, A36)
 - Dateiformat mit Version, Erzeuger und Prüfsumme; beschädigte, fremde oder zu neue Dateien werden mit verständlicher Meldung abgelehnt
 - Werkzeuge: Sicherungen auch für Effekte, Slider, Formulare, Spenden, Datenschutz und Suchmaschinen; Design-Sicherungen mit Anlass „vor einem Import“
 - Demo-Inhalte sicher entfernen (ADR-021): Vorschau mit Liste; nur unveränderte und nirgends verwendete Inhalte kommen in den Papierkorb; Startseite, Design und übernommene Einstellungen gehen auf den Stand vor dem Import zurück; Bilder werden erst nach einer zweiten Bestätigung gelöscht; Geändertes lässt sich „als eigenen Inhalt übernehmen“. Gilt für die Beispielinhalte der Module, die Demo-Webseiten und das Importpaket
 - Demo-Webseiten importieren (Webseite verwalten › Werkzeuge; Einrichtungsassistent, Schritt „Zusammenfassung“): Format `demo/{set}/manifest.json`, REST `/demo`
+- Vier Demo-Webseiten (A37), je eine pro Design: Nachbarschaftsverein (Gemeinschaft), Kinderkultur (Lebensfreude), Förderverein Bürgerstiftung (Klarheit) und „Miteinander im Haus Beispielhof“ mit der Seitenstruktur von wir-mittendrin.de (Tradition). Je 15–16 Seiten mit Projekten, Terminen, Personen, Partnern, Beiträgen, Formularen, Galerien, FAQ und Downloads; Fotos aus dem WordPress-Fotoverzeichnis (CC0, ohne Gesichter, mit Alternativtexten), Tradition mit gekennzeichneten Platzhaltern; Lizenzliste je Set (`LIZENZEN.md`)
+- Bau der Demo-Sets aus den Seitenvorlagen (`tools/demo/`): Fotosuche mit Kontaktbogen, Zuschnitt nach WebP mit Bildbudget, Texte je Verein, Prüfung auf übrig gebliebene Vorlagentexte
+- Prüfwerkzeuge: `tools/demo/check.mjs` (Import, Editor-Gültigkeit, Datenbank vorher/nachher), Ganzseiten-Abnahme `tests/visual/demo-sites.visual.js` (eigener CI-Job), Vergleich Tradition ↔ Referenz `tools/migration/wir-mittendrin/compare.mjs`
+- Importpaket „Wir mittendrin e. V.“: Weiterleitungen als CSV für das Plugin „Redirection“; Banner auf Impressum und Datenschutz, Markenwörter, zweispaltiger und großer Text wie auf der alten Seite
 
 ### Changed
 - Beispielinhalte der Module werden beim Entfernen in den Papierkorb gelegt statt endgültig gelöscht; Bilder folgen in einem zweiten Schritt
+- Design „Tradition“ nach dem Vergleich mit der Referenz: Banner 830 px nur auf der Startseite, Unterseiten 550/400/250 px; unter 1200 px kompakter Kopfbereich mit Menü-Button; Überschriften erreichen 52/48/44 px ab 768 px; Buttons 51 px hoch, Kontur halbfett in `accent-strong`; Banner-Text dunkel; runde Boxen; Vorschläge A17–A19 zur Entscheidung
+- Alle Designs: Kontur-Buttons so hoch wie gefüllte; Bildunterschriften auf Galeriebildern mit kräftigerem Verlauf (lesbar auf hellen Fotos)
+- Responsive Einstellungen je Gerät und Zustände (Hover, Fokus) nur im Expertenmodus bearbeitbar (A06.15)
 
 ### Fixed
+- Kopfbereich: Der Button brach bei langem Vereinsnamen mitten im Wort um
+- Termine: „Uhr“ erschien auch beim 12-Stunden-Format („3:00 pm Uhr“)
+- Lange Adressen und E-Mail-Adressen im Fließtext verbreiterten die Seite auf dem Smartphone
 - Vereinsdaten: Beim Speichern gingen die Zeilenumbrüche in „Kurzbeschreibung“ und „Öffnungszeiten“ verloren, und die Logo-IDs für dunkle Flächen und das kompakte Logo wurden als Text gespeichert
 
 ## [0.8.1] – 29.11.2026 (Korrektur zu 0.8.0; Freigabe von Teilphase 6b ausstehend; nicht für den Produktivbetrieb)

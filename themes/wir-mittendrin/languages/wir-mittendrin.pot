@@ -2,14 +2,14 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.8.1\n"
+"Project-Id-Version: Wir-mittendrin 0.9.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:26:50+00:00\n"
+"POT-Creation-Date: 2026-11-29T15:58:13+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -366,7 +366,7 @@ msgid "Donate"
 msgstr ""
 
 #: inc/Admin/Assistant.php:238
-#: inc/Admin/Assistant.php:903
+#: inc/Admin/Assistant.php:904
 #: patterns/abschnitt-impressum.php:49
 #: patterns/abschnitt-kontakt-formular.php:35
 #: patterns/abschnitt-kontakt.php:23
@@ -429,83 +429,83 @@ msgid "There is no demo content for this design."
 msgstr ""
 
 #. translators: %d: number of entries.
-#: inc/Admin/Assistant.php:583
+#: inc/Admin/Assistant.php:584
 #, php-format
 msgid "Demo content added: %d entry. You can remove it again under “Manage website › Tools”."
 msgid_plural "Demo content added: %d entries. You can remove them again under “Manage website › Tools”."
 msgstr[0] ""
 msgstr[1] ""
 
-#: inc/Admin/Assistant.php:646
+#: inc/Admin/Assistant.php:647
 msgid "The club data were added to the existing draft, because someone had already started changes there. Publish them under “Manage website › Club data”."
 msgstr ""
 
-#: inc/Admin/Assistant.php:650
+#: inc/Admin/Assistant.php:651
 msgid "The club data could not be saved. Please enter them under “Manage website › Club data”."
 msgstr ""
 
-#: inc/Admin/Assistant.php:652
+#: inc/Admin/Assistant.php:653
 msgid "Name, description and contact details were saved in the club data."
 msgstr ""
 
-#: inc/Admin/Assistant.php:693
+#: inc/Admin/Assistant.php:694
 msgid "The design was not changed, because there is an unpublished design draft. Publish or discard it under “Design the website › Colours and fonts” first."
 msgstr ""
 
 #. translators: %s: design name.
-#: inc/Admin/Assistant.php:706
+#: inc/Admin/Assistant.php:707
 #, php-format
 msgid "The design “%s” is now active. You can switch back at any time under “Design the website › Designs”."
 msgstr ""
 
-#: inc/Admin/Assistant.php:738
+#: inc/Admin/Assistant.php:739
 msgid "Colours and fonts were applied. Earlier versions are available under “Design the website › Colours and fonts”."
 msgstr ""
 
-#: inc/Admin/Assistant.php:784
+#: inc/Admin/Assistant.php:785
 msgid "The new pages were added to your menu. They appear there as soon as they are published."
 msgstr ""
 
-#: inc/Admin/Assistant.php:790
+#: inc/Admin/Assistant.php:791
 #: inc/Admin/QuickStart.php:271
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr ""
 
-#: inc/Admin/Assistant.php:795
+#: inc/Admin/Assistant.php:796
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr ""
 
-#: inc/Admin/Assistant.php:890
+#: inc/Admin/Assistant.php:891
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr ""
 
-#: inc/Admin/Assistant.php:892
+#: inc/Admin/Assistant.php:893
 msgid "Here you will find news from our club."
 msgstr ""
 
-#: inc/Admin/Assistant.php:895
+#: inc/Admin/Assistant.php:896
 msgid "Explain here how people can support your club."
 msgstr ""
 
-#: inc/Admin/Assistant.php:897
+#: inc/Admin/Assistant.php:898
 msgid "We look forward to hearing from you."
 msgstr ""
 
-#: inc/Admin/Assistant.php:899
+#: inc/Admin/Assistant.php:900
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr ""
 
-#: inc/Admin/Assistant.php:900
+#: inc/Admin/Assistant.php:901
 #: patterns/abschnitt-impressum.php:25
 msgid "Information according to § 5 DDG"
 msgstr ""
 
-#: inc/Admin/Assistant.php:901
+#: inc/Admin/Assistant.php:902
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr ""
 
-#: inc/Admin/Assistant.php:902
+#: inc/Admin/Assistant.php:903
 msgid "Register of associations: [district court and register number]"
 msgstr ""
 

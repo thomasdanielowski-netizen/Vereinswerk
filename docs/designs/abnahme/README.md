@@ -16,6 +16,7 @@ Jedes Design wird an seiner **vollständigen Demo-Webseite** bewertet, nicht an 
   - geprüft: Status, kein Überlauf, keine fremden Hosts, keine kaputten Bilder; bei 1440 und 390 px zusätzlich axe, genau eine H1 und der Pixelvergleich des ersten Bildschirms;
   - danach Entfernen ohne Reste.
 - **Ganzseiten-Bilder:** CI-Artefakt „demo-ganzseiten“ (76 Bilder je Design); lokal unter `test-results/visual/demo/`.
+  - **Achtung:** In der CI heißt die Testumgebung „Wir-mittendrin Entwicklung“. Der Import überschreibt einen schon gesetzten Seitentitel nicht, deshalb steht dieser Name dort im Kopf statt des Vereinsnamens. Grundlage der Bögen sind die lokalen Bilder einer frischen Installation, dort steht der Vereinsname. Die Testumgebung der CI wird in Phase 8 angeglichen.
 - **Begehbar:** Jede Demo lässt sich auf einer Testinstallation unter „Webseite verwalten › Werkzeuge › Demo-Webseite“ importieren und wieder entfernen.
 
 ## Wer bewertet

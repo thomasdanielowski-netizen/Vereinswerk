@@ -485,3 +485,19 @@ Wortlaut: „habe getestet alles funktioniert jetzt. können wir die offenen ent
 | Demo für Design 4 „Tradition“ | **fiktiver Verein** mit der Struktur der Referenzseite, wird ausgeliefert; das echte Importpaket dient dem Vergleich mit der Referenz |
 | ADR-021, ADR-023 | **entschieden**: Demo-Entfernung nur für Unverändertes und nirgends Verwendetes (Vorschau, Papierkorb, Medien nach zweiter Bestätigung, Übernehmen als eigener Inhalt; gilt auch für Beispieldaten der Module und das Importpaket); Abnahme jedes Designs an einer vollständigen Demo-Webseite (17 Seitentypen, 4 Breiten), Bewertungsbogen von Claude vorausgefüllt („emuliert“), Bewertung durch den Auftraggeber |
 | Phase 7 | beginnt nach Plan auf Branch `claude/phase-7-demos`; Version am Ende 0.9.0 |
+
+## Freigabe 15 – Phase 7 (ausstehend)
+
+Vorgelegt mit dem [Bericht Phase 7](../berichte/phase-7.md) (Version 0.9.0, 29.11.2026). Zur Entscheidung stehen:
+
+| Punkt | Vorschlag |
+|---|---|
+| Phase 7 | Freigabe der umgesetzten Einträge (Backlog-Änderungsprotokoll 29.11.2026) |
+| Tradition A17–A19 (OE-10) | A17 Schleier 60 % auf dem Startseiten-Banner, A18 Seitentitel in `accent-strong`, A19 Spenden-Button zwischen 600 und 1199 px sichtbar – jeweils beibehalten |
+| Hauptmenü zweizeilig (OE-11) | Vorschlag: Menü-Button ab einer größeren Breite, abhängig von der Zahl der Menüpunkte; Tradition-Demo wie die Referenz mit 5 Punkten |
+| Bewertung der vier Designs | Bögen `docs/designs/abnahme/` (von Claude vorausgefüllt); die Bewertung trifft der Auftraggeber |
+| Offene Fragen aus den Bögen | Beitragstabelle der Klarheit-Demo auf Smartphones, Silbentrennung im H1 der Tradition-Demo, WordPress-Beispielbeitrag „Hello world!“ |
+| Nutzertest-Runde 1 und 2 | Termin und Testpersonen (Unterlagen auf 0.9.0) |
+| Branch | Zusammenführen nach `main` |
+| Phase 8 | Plan Qualitätssicherung |
+

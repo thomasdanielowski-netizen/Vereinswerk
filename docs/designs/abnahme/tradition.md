@@ -20,7 +20,7 @@ Skala: ++ sehr gut · + gut · o ausreichend · – nachbessern. Spalte „Vorsc
 | Abstände | großzügig wie die Referenz | + | | |
 | Bilder | nur Platzhalter – Bildwirkung erst mit Vereinsfotos beurteilbar | o | | |
 | Mobile (390 px) | Menü-Button, einspaltig, Fußbereich mit großem Logo | + | | |
-| Kopf- und Fußbereich | Kopf transparent über dem Banner, kompakt unter 1200 px; Fußbereich `#B9520A` mit Welle (A3) | + | | |
+| Kopf- und Fußbereich | Kopf transparent über dem Banner, kompakt unter 1200 px; Fußbereich `#B9520A` mit Welle (A3); Hauptmenü bricht in eine zweite Zeile um (Nachtrag 29.11.2026, siehe „Offen“): bei 1440 px steht „Kontakt“ allein darunter (8 Menüpunkte statt 5 wie in der Referenz; unter 1200 px Menü-Button) | o | | |
 
 **Gesamturteil:** ☐ abgenommen ☐ abgenommen mit Auflagen ☐ nachbessern
 
@@ -32,6 +32,7 @@ Skala: ++ sehr gut · + gut · o ausreichend · – nachbessern. Spalte „Vorsc
 
 ## Offen bzw. zur Entscheidung
 
+- **Hauptmenü zweizeilig** (Nachtrag 29.11.2026, beim Zusammenstellen des Berichts gefunden): Mit 7–8 Menüpunkten, dem Spenden-Button und dem Vereinsnamen passt die Navigation nicht in eine Zeile; einzelne Punkte stehen allein darunter. Bei 1440 px betrifft das Gemeinschaft, Klarheit und Tradition, bei 1024 px Gemeinschaft, Lebensfreude und Klarheit (Tradition zeigt unter 1200 px den Menü-Button). Lösungsvorschläge: Menü-Button schon ab einer größeren Breite, kleinere Abstände zwischen den Menüpunkten oder kürzere Demo-Menüs (Tradition wie die Referenz mit 5 Punkten). Entscheidung mit Freigabe 15 (OE-11).
 - Silbentrennung „au-ßen“ in der H1 (390 px)
 - Vorschläge A17–A19 zur Entscheidung (tradition.md §11)
 

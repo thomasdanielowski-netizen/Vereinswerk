@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** (Freigabe 14, 29.11.2026: CC0/Public-Domain-Fotos mit Quellenangabe, sonst gestaltete Platzhalter); Umsetzung Phase 7 |
+| Status | **entschieden** (Freigabe 14, 29.11.2026: CC0/Public-Domain-Fotos mit Quellenangabe, sonst gestaltete Platzhalter); **umgesetzt** in Phase 7 (Abschnitt „Umsetzung“) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | `demo/{design}/`, Demo-Import (Plugin-Modul Demo) |
@@ -40,6 +40,16 @@
 
 - Noch keine Demomedien vorhanden (Stand 27.11.2026).
 - Phase 7 Abnahme: Demo-Import und -Entfernung rückstandsfrei; Phase 9: Lizenzübersicht vollständig.
+
+## Umsetzung (Phase 7, 29.11.2026)
+
+- **Quelle:** WordPress-Fotoverzeichnis (wordpress.org/photos). Alle Fotos dort stehen unter CC0, die Richtlinien schließen Gesichter aus. Openverse und Wikimedia Commons waren aus der Bauumgebung nicht verlässlich erreichbar (Drosselung, 403/429).
+- **Auswahl von Hand:** Kandidaten mit `tools/demo/find-photos.mjs`, Kontaktbogen mit `contact-sheet.py`, IDs in `fetch-media.mjs`. Ausgeschlossen: erkennbare Personen und Marken. Alternativtexte beschreiben, was das Foto zeigt (nicht die Vorlage).
+- **Nachweis:** Quelle und Lizenz je Datei in `tools/demo/sets/{set}.credits.json` und `demo/{set}/LIZENZEN.md`; Sammelzeile in `docs/projekt/lizenzen.md`.
+- **Budget:** WebP, höchstens 1600 px, höchstens 2 MB je Set (`convert-media.py` bricht sonst ab). Ergebnis: 2,0 / 1,2 / 1,6 MB für Gemeinschaft, Lebensfreude, Klarheit.
+- **Tradition:** nur gestaltete Platzhalter (A37.17), reproduzierbar mit `placeholders.py tradition tradition --clubs`.
+- **Personen und Partner:** gezeichnete Silhouetten und Logos aus Grundformen (selbst erstellt).
+- **Grenze:** Grundlage ist die Lizenzangabe des Verzeichnisses; eine Rechtsprüfung ist das nicht.
 
 ## Verweise
 

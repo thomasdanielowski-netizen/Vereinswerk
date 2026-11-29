@@ -822,7 +822,7 @@ Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; C
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
-| `T-UNIT-EXPORT-FORMAT`, `T-SEC-IMPORT` | PHPUnit TransferTest: Hülle mit Format, `schema_version`, Generator und sha256-Prüfsumme; beschädigte, fremde, zu große und zu tief verschachtelte Dateien abgelehnt, nur `json_decode` (serialisierte Objekte bleiben Text); Muster werden nur hinzugefügt, nie überschrieben, Inhalt bereinigt |
+| `T-UNIT-EXPORT-FORMAT`, `T-UNIT-IMPORT-VALIDATION`, `T-SEC-IMPORT` | PHPUnit TransferTest: Hülle mit Format, `schema_version`, Generator und sha256-Prüfsumme; beschädigte, fremde, zu große und zu tief verschachtelte Dateien abgelehnt, nur `json_decode` (serialisierte Objekte bleiben Text); Muster werden nur hinzugefügt, nie überschrieben, Inhalt bereinigt |
 | `T-UNIT-BACKUP-SETTINGS` | PHPUnit TransferTest: Übernehmen, Zusammenführen und Überspringen je Bereich; Sicherung vor dem Import und Wiederherstellung; Verweise (Bilder, Seiten) werden nie übertragen; offene Entwürfe blockieren; jedes ID-Feld als Verweis gekennzeichnet |
 | `T-E2E-IMPORT-EXPORT` | import-export.spec.js: Einstellungen exportieren, ändern, mit Vorschau zurückholen; fremde oder veränderte Dateien abgelehnt |
 | `T-UNIT-DEMO-FINGERPRINT`, `T-UNIT-DEMO-USAGE` | PHPUnit DemoTest (6): markierte Inhalte mit aufgelösten Links, nichts Vorhandenes überschrieben, Fingerabdruck erkennt Änderungen (alte Hashes gelten weiter), Verwendungsprüfung findet jede Art von Verweis, Entfernen in Schritten mit Wiederherstellung des Zustands, REST-Rechte und Bestätigung |
