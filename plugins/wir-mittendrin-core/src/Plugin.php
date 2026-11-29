@@ -31,6 +31,7 @@ final class Plugin {
 			'wir_mittendrin_kernel_loaded',
 			static function ( Kernel $kernel ): void {
 				ModuleRegistry::register( $kernel->registry, $kernel->store );
+				\WirMittendrin\Core\Modules\Forms\Settings::register( $kernel->registry, $kernel->store );
 			}
 		);
 		AdminIntegration::register();

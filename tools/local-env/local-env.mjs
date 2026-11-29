@@ -28,6 +28,7 @@ const PORT = Number( process.env.WIR_MITTENDRIN_PORT || 8889 );
 const URL = `http://localhost:${ PORT }`;
 const WP_VERSION = process.env.WIR_MITTENDRIN_WP_VERSION || '7.1.5';
 const PID_FILE = path.join( LOCAL, 'server.pid' );
+const SINK_PID_FILE = path.join( LOCAL, 'smtp-sink.pid' );
 const LOG_FILE = path.join( LOCAL, 'server.log' );
 const WP_CLI = path.join( CACHE, 'wp-cli.phar' );
 
@@ -118,15 +119,18 @@ function setup() {
 			fs.symlinkSync( src, dest, 'dir' );
 		}
 	}
-	// Test-Hilfe für E2E (Hinweis eines „fremden“ Plugins, nur mit Parameter aktiv).
+	// Test-Hilfen für E2E: Hinweis eines „fremden“ Plugins (nur mit Parameter aktiv) und
+	// Versand an den SMTP-Testempfänger (nur wenn er läuft).
 	fs.mkdirSync( path.join( content, 'mu-plugins' ), { recursive: true } );
-	const notice = path.join( content, 'mu-plugins/vw-e2e-notice.php' );
-	if ( ! fs.existsSync( notice ) ) {
-		fs.symlinkSync(
-			path.join( ROOT, 'tests/e2e/fixtures/vw-e2e-notice.php' ),
-			notice,
-			'file'
-		);
+	for ( const name of [ 'vw-e2e-notice.php', 'vw-e2e-mail.php' ] ) {
+		const target = path.join( content, 'mu-plugins', name );
+		if ( ! fs.existsSync( target ) ) {
+			fs.symlinkSync(
+				path.join( ROOT, 'tests/e2e/fixtures', name ),
+				target,
+				'file'
+			);
+		}
 	}
 
 	const config = path.join( WP_DIR, 'wp-config.php' );
@@ -261,7 +265,15 @@ function start() {
 	);
 	child.unref();
 	fs.writeFileSync( PID_FILE, String( child.pid ) );
+	const sink = spawn(
+		process.execPath,
+		[ path.join( ROOT, 'tools/local-env/smtp-sink.mjs' ) ],
+		{ detached: true, stdio: [ 'ignore', out, out ] }
+	);
+	sink.unref();
+	fs.writeFileSync( SINK_PID_FILE, String( sink.pid ) );
 	console.log( `✓ Server gestartet: ${ URL } (admin / password)` );
+	console.log( '✓ SMTP-Testempfänger: 127.0.0.1:2525 → .local/mail/' );
 }
 
 function stop() {
@@ -270,6 +282,10 @@ function stop() {
 		console.log( 'Server gestoppt.' );
 	}
 	fs.rmSync( PID_FILE, { force: true } );
+	try {
+		process.kill( Number( fs.readFileSync( SINK_PID_FILE, 'utf8' ) ) );
+	} catch {}
+	fs.rmSync( SINK_PID_FILE, { force: true } );
 }
 
 const [ cmd = 'start', ...rest ] = process.argv.slice( 2 );

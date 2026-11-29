@@ -17,8 +17,9 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Capabilities {
 
-	public const VERSION = '1';
-	public const OPTION  = 'wir_mittendrin_core_caps';
+	public const VERSION     = '2';
+	public const SUBMISSIONS = 'wir_mittendrin_manage_submissions';
+	public const OPTION      = 'wir_mittendrin_core_caps';
 
 	/**
 	 * Inhaltstypen mit Singular und Plural.
@@ -31,7 +32,17 @@ final class Capabilities {
 			'vw_event'   => array( 'vw_event', 'vw_events' ),
 			'vw_person'  => array( 'vw_person', 'vw_people' ),
 			'vw_partner' => array( 'vw_partner', 'vw_partners' ),
+			'vw_form'    => array( 'vw_form', 'vw_forms' ),
 		);
+	}
+
+	/**
+	 * Typen, die nur Administrator und Redakteur bearbeiten (Formulare legen Empfänger fest).
+	 *
+	 * @return list<string>
+	 */
+	public static function editor_only(): array {
+		return array( 'vw_forms' );
 	}
 
 	/**
@@ -42,8 +53,8 @@ final class Capabilities {
 	 */
 	public static function caps_for( string $plural ): array {
 		$all    = array( 'administrator', 'editor' );
-		$author = array( 'administrator', 'editor', 'author' );
-		$own    = array( 'administrator', 'editor', 'author', 'contributor' );
+		$author = in_array( $plural, self::editor_only(), true ) ? $all : array( 'administrator', 'editor', 'author' );
+		$own    = in_array( $plural, self::editor_only(), true ) ? $all : array( 'administrator', 'editor', 'author', 'contributor' );
 		return array(
 			"edit_{$plural}"             => $own,
 			"delete_{$plural}"           => $own,
@@ -73,6 +84,10 @@ final class Capabilities {
 	 * Rechte verteilen.
 	 */
 	public static function grant(): void {
+		$admin = get_role( 'administrator' );
+		if ( $admin && ! $admin->has_cap( self::SUBMISSIONS ) ) {
+			$admin->add_cap( self::SUBMISSIONS );
+		}
 		foreach ( self::types() as $names ) {
 			foreach ( self::caps_for( $names[1] ) as $cap => $roles ) {
 				foreach ( $roles as $role_name ) {
@@ -95,6 +110,9 @@ final class Capabilities {
 					$role->remove_cap( $cap );
 				}
 			}
+		}
+		foreach ( wp_roles()->role_objects as $role ) {
+			$role->remove_cap( self::SUBMISSIONS );
 		}
 		delete_option( self::OPTION );
 	}

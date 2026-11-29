@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/form-field",
+	"version": "0.8.0",
+	"title": "Form field",
+	"category": "wir-mittendrin",
+	"icon": "edit",
+	"description": "A field of the form with label, optional help text and required marker. Checked again on the server when the form is sent.",
+	"keywords": [ "field", "input", "form" ],
+	"textdomain": "wir-mittendrin-core",
+	"attributes": {
+		"type": { "type": "string", "default": "text", "enum": [ "text", "textarea", "email", "phone", "select", "choices", "checkbox", "date", "privacy" ] },
+		"name": { "type": "string", "default": "" },
+		"label": { "type": "string", "default": "" },
+		"required": { "type": "boolean", "default": false },
+		"placeholder": { "type": "string", "default": "" },
+		"help": { "type": "string", "default": "" },
+		"options": { "type": "array", "default": [], "items": { "type": "string" } },
+		"autocomplete": { "type": "string", "default": "" },
+		"min": { "type": "string", "default": "" },
+		"max": { "type": "string", "default": "" },
+		"maxLength": { "type": "number" }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"customClassName": false
+	},
+	"variations": [
+		{ "name": "text", "title": "Text field", "description": "A single line of text, for example a name.", "icon": "editor-textcolor", "isDefault": true, "attributes": { "type": "text" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "textarea", "title": "Multi-line text field", "description": "Space for a longer message.", "icon": "editor-paragraph", "attributes": { "type": "textarea" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "email", "title": "Email address", "description": "Checked for a valid address; also used as reply address.", "icon": "email", "attributes": { "type": "email", "autocomplete": "email" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "phone", "title": "Phone number", "description": "Digits, spaces and + ( ) / - only.", "icon": "phone", "attributes": { "type": "phone", "autocomplete": "tel" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "select", "title": "Dropdown", "description": "Choose one of several options.", "icon": "menu-alt", "attributes": { "type": "select" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "choices", "title": "Multiple choice", "description": "Tick several options.", "icon": "forms", "attributes": { "type": "choices" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "checkbox", "title": "Checkbox", "description": "A single tick box, for example to accept something.", "icon": "yes-alt", "attributes": { "type": "checkbox" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "date", "title": "Date", "description": "A date with an optional earliest and latest day.", "icon": "calendar-alt", "attributes": { "type": "date" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] },
+		{ "name": "privacy", "title": "Privacy consent", "description": "Required consent with a link to the privacy policy.", "icon": "shield", "attributes": { "type": "privacy", "name": "privacy" }, "scope": [ "inserter", "transform" ], "isActive": [ "type" ] }
+	],
+	"editorScript": "file:./index.js",
+	"editorStyle": "file:./index.css"
+}

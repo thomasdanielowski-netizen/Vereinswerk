@@ -22,7 +22,7 @@ trait ModuleTestTrait {
 			foreach ( array( 'vw_project_status', 'vw_person_group' ) as $taxonomy ) {
 				delete_option( 'wir_mittendrin_terms_' . $taxonomy );
 			}
-		} elseif ( post_type_exists( 'vw_project' ) && registered_meta_key_exists( 'post', 'wm_start', 'vw_event' ) ) {
+		} elseif ( post_type_exists( 'vw_project' ) && registered_meta_key_exists( 'post', 'wm_start', 'vw_event' ) && registered_meta_key_exists( 'post', 'wm_recipients', 'vw_form' ) ) {
 			return;
 		}
 		foreach ( ModuleRegistry::active() as $class ) {

@@ -41,7 +41,7 @@ class ModulesTest extends WP_UnitTestCase {
 	}
 
 	public function test_all_content_modules_are_active_by_default(): void {
-		$this->assertSame( array( 'projects', 'events', 'people', 'partners', 'downloads' ), array_keys( ModuleRegistry::active() ) );
+		$this->assertSame( array( 'projects', 'events', 'people', 'partners', 'forms', 'downloads' ), array_keys( ModuleRegistry::active() ) );
 		foreach ( array( 'vw_project', 'vw_event', 'vw_person', 'vw_partner' ) as $type ) {
 			$object = get_post_type_object( $type );
 			$this->assertNotNull( $object, $type );
@@ -59,11 +59,12 @@ class ModulesTest extends WP_UnitTestCase {
 				'events'    => false,
 				'people'    => false,
 				'partners'  => false,
+				'forms'     => false,
 				'downloads' => false,
 			)
 		);
 		$off = ModuleRegistry::disabled_blocks();
-		foreach ( array( 'wir-mittendrin/progress', 'wir-mittendrin/event-calendar', 'wir-mittendrin/downloads', 'wir-mittendrin/details' ) as $block ) {
+		foreach ( array( 'wir-mittendrin/progress', 'wir-mittendrin/event-calendar', 'wir-mittendrin/downloads', 'wir-mittendrin/details', 'wir-mittendrin/form', 'wir-mittendrin/form-field' ) as $block ) {
 			$this->assertContains( $block, $off );
 		}
 		$this->assertSame( array(), ModuleRegistry::active() );

@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 /**
  * Registriert die Module als Einstellungen im Bereich „modules“. Deaktivierte Module
  * laden keinen Code und keine Assets, ihre Blöcke sind nicht registriert; ihre Daten bleiben
- * erhalten (ADR-034). Spenden, Mitgliedschaft und Formulare folgen in Teilphase 6b.
+ * erhalten (ADR-034).
  */
 final class ModuleRegistry {
 
@@ -68,7 +68,7 @@ final class ModuleRegistry {
 			'forms'      => array(
 				'label' => __( 'Forms', 'wir-mittendrin-core' ),
 				'help'  => __( 'Contact and enquiry forms with spam protection that does not use external services.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Forms\Module::class,
 			),
 			'downloads'  => array(
 				'label' => __( 'Downloads', 'wir-mittendrin-core' ),
@@ -196,6 +196,8 @@ final class ModuleRegistry {
 	 */
 	public static function deactivate(): void {
 		wp_clear_scheduled_hook( Events\Occurrences::CRON );
+		wp_clear_scheduled_hook( Forms\Submissions::CRON );
+		wp_clear_scheduled_hook( Forms\Submissions::REENCRYPT );
 		delete_option( 'wir_mittendrin_modules_rewrite' );
 		flush_rewrite_rules( false );
 	}

@@ -13,4 +13,5 @@ parameters:
 		- themes/wir-mittendrin/inc/Design/manifest-strings.php
 	bootstrapFiles:
 		- tools/phpstan/bootstrap.php
+		- tools/phpstan/wp-cli-stubs.php
 	treatPhpDocTypesAsCertain: false

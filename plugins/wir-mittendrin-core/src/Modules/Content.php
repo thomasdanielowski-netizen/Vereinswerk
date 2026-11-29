@@ -265,4 +265,29 @@ final class Content {
 	public static function teaser( string $text, int $words = 24 ): string {
 		return wp_trim_words( wp_strip_all_tags( $text ), $words, '…' );
 	}
+
+	/**
+	 * Aufgabe in der Sprache der Webseite ausführen (Inhalte, die angelegt werden, sollen nicht in
+	 * der Sprache der Verwaltung der angemeldeten Person entstehen).
+	 *
+	 * @template T
+	 * @param callable():T $task Aufgabe.
+	 * @return T
+	 */
+	public static function in_site_locale( callable $task ) {
+		$switched = switch_to_locale( get_locale() );
+		if ( $switched ) {
+			unload_textdomain( 'wir-mittendrin-core' );
+			load_textdomain( 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . get_locale() . '.mo' );
+		}
+		try {
+			return $task();
+		} finally {
+			if ( $switched ) {
+				restore_previous_locale();
+				unload_textdomain( 'wir-mittendrin-core' );
+				load_textdomain( 'wir-mittendrin-core', dirname( WIR_MITTENDRIN_CORE_FILE ) . '/languages/wir-mittendrin-core-' . determine_locale() . '.mo' );
+			}
+		}
+	}
 }

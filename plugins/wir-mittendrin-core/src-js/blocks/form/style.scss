@@ -1,0 +1,173 @@
+/*
+ * Formular (A25, A29): große Bedienflächen (44 px), sichtbare Beschriftungen, Fehler mit Text
+ * und Rahmen (nicht nur Farbe), deutlicher Fokus. Farben aus dem Design.
+ */
+.wm-form {
+	--wm-form-border: var(--wp--preset--color--border, #767676);
+	--wm-form-danger: var(--wp--preset--color--danger, #b3261e);
+	--wm-form-success: var(--wp--preset--color--success, #1e7a34);
+	max-width: 42rem;
+
+	&.alignwide {
+		max-width: var(--wp--style--global--wide-size, 72rem);
+	}
+
+	.wm-form__form {
+		display: grid;
+		gap: 1.25em;
+	}
+
+	.wm-form__form > p,
+	.wm-form__form > h2,
+	.wm-form__form > h3 {
+		margin: 0;
+	}
+
+	.wm-field {
+		display: grid;
+		gap: 0.35em;
+		margin: 0;
+		padding: 0;
+		border: 0;
+		min-width: 0;
+
+		> label,
+		> legend {
+			font-weight: 700;
+			padding: 0;
+		}
+
+		input:not([type="checkbox"]),
+		select,
+		textarea {
+			box-sizing: border-box;
+			width: 100%;
+			max-width: 100%;
+			min-height: 44px;
+			padding: 0.5em 0.75em;
+			font: inherit;
+			color: inherit;
+			background: var(--wp--preset--color--surface, #fff);
+			border: 2px solid var(--wm-form-border);
+			border-radius: var(--wm-radius-small, 4px);
+		}
+
+		textarea {
+			min-height: 8em;
+			resize: vertical;
+		}
+
+		:focus-visible {
+			outline: 3px solid var(--wp--preset--color--focus, #005fcc);
+			outline-offset: 2px;
+		}
+	}
+
+	.wm-field__help {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+	}
+
+	.wm-field__option {
+		display: flex;
+		gap: 0.6em;
+		align-items: flex-start;
+
+		input[type="checkbox"] {
+			flex: 0 0 auto;
+			width: 1.4em;
+			height: 1.4em;
+			margin: 0.1em 0 0;
+			accent-color: var(--wp--preset--color--button-bg, currentcolor);
+		}
+
+		label {
+			font-weight: 400;
+		}
+	}
+
+	.wm-field--choices .wm-field__option + .wm-field__option {
+		margin-top: 0.35em;
+	}
+
+	.wm-field__required {
+		color: var(--wm-form-danger);
+	}
+
+	.wm-field.is-invalid {
+		input:not([type="checkbox"]),
+		select,
+		textarea {
+			border-color: var(--wm-form-danger);
+			border-width: 3px;
+		}
+	}
+
+	.wm-field__error {
+		margin: 0;
+		font-weight: 700;
+		color: var(--wm-form-danger);
+
+		&::before {
+			content: "⚠ ";
+		}
+	}
+
+	.wm-form__summary,
+	.wm-form__success {
+		margin-block-end: 1.5em;
+		padding: 1em 1.25em;
+		border: 3px solid var(--wm-form-danger);
+		border-radius: var(--wm-radius-small, 4px);
+		background: var(--wp--preset--color--surface, #fff);
+		color: var(--wp--preset--color--text, inherit);
+
+		ul {
+			margin: 0.5em 0 0;
+		}
+
+		a {
+			color: var(--wp--preset--color--link, inherit);
+		}
+	}
+
+	.wm-form__success {
+		border-color: var(--wm-form-success);
+	}
+
+	.wm-form__summary:focus,
+	.wm-form__success:focus {
+		outline: 3px solid var(--wp--preset--color--focus, #005fcc);
+		outline-offset: 2px;
+	}
+
+	.wm-form__required-note {
+		margin: 0;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+	}
+
+	.wm-form__submit {
+		min-height: 44px;
+		cursor: pointer;
+
+		&[disabled] {
+			cursor: progress;
+			opacity: 0.75;
+		}
+	}
+
+	.wm-form__status:empty {
+		display: none;
+	}
+
+	// Für Menschen unsichtbar, für Screenreader ausgeblendet (aria-hidden), für Bots ein Feld.
+	.wm-form__hp {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		inset-inline-start: -10000px;
+	}
+}
