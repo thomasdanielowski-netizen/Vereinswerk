@@ -829,6 +829,17 @@ export default function Assistant() {
 						</Button>
 					</p>
 				) }
+				{ data?.demoSets?.[ choices.design ] && (
+					<CheckboxControl
+						__nextHasNoMarginBottom
+						label={ __(
+							'Also add the demo content of this design (sample club with all kinds of pages, removable at any time)',
+							'wir-mittendrin'
+						) }
+						checked={ !! choices.demo }
+						onChange={ ( demo ) => set( { demo } ) }
+					/>
+				) }
 				<p className="vw-inline-info">
 					{ __(
 						'Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later.',

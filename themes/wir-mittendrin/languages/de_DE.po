@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:05:33+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:26:50+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -314,10 +314,10 @@ msgstr "Webseite gestalten"
 #: src/admin/screens/index-entries.js:78
 #: src/admin/screens/index-entries.js:323
 #: src/admin/screens/index-entries.js:346
-#: src/admin/screens/modules.js:42
+#: src/admin/screens/modules.js:43
 #: src/admin/screens/organization.js:111
 #: src/admin/screens/plugin-settings.js:56
-#: src/admin/screens/tools.js:253
+#: src/admin/screens/tools.js:404
 msgid "Manage the website"
 msgstr "Webseite verwalten"
 
@@ -345,20 +345,20 @@ msgstr "Wir-mittendrin ist aktiv. Ein kurzer Assistent hilft dir, deine Webseite
 msgid "Start setup"
 msgstr "Einrichtung starten"
 
-#: inc/Admin/Assistant.php:220
+#: inc/Admin/Assistant.php:223
 #: patterns/banner-bild.php:29
 #: patterns/hero-slideshow.php:30
 #: patterns/text-einleitung.php:19
 msgid "About us"
 msgstr "Über uns"
 
-#: inc/Admin/Assistant.php:225
+#: inc/Admin/Assistant.php:228
 #: patterns/abschnitt-beitraege.php:19
 #: patterns/hidden-home-title.php:16
 msgid "News"
 msgstr "Aktuelles"
 
-#: inc/Admin/Assistant.php:230
+#: inc/Admin/Assistant.php:233
 #: inc/Design/FooterElements.php:259
 #: patterns/abschnitt-schaltflaechen.php:24
 #: patterns/karten-zwei.php:39
@@ -366,8 +366,8 @@ msgstr "Aktuelles"
 msgid "Donate"
 msgstr "Spenden"
 
-#: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:850
+#: inc/Admin/Assistant.php:238
+#: inc/Admin/Assistant.php:903
 #: patterns/abschnitt-impressum.php:49
 #: patterns/abschnitt-kontakt-formular.php:35
 #: patterns/abschnitt-kontakt.php:23
@@ -383,118 +383,130 @@ msgstr "Spenden"
 msgid "Contact"
 msgstr "Kontakt"
 
-#: inc/Admin/Assistant.php:240
+#: inc/Admin/Assistant.php:243
 #: inc/kernel/Organization/Organization.php:345
 #: patterns/abschnitt-impressum.php:19
 msgid "Legal notice"
 msgstr "Impressum"
 
-#: inc/Admin/Assistant.php:245
+#: inc/Admin/Assistant.php:248
 #: inc/Admin/Cockpit.php:340
 #: inc/kernel/Organization/Organization.php:342
 #: patterns/abschnitt-datenschutz.php:19
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
 
-#: inc/Admin/Assistant.php:444
+#: inc/Admin/Assistant.php:448
 msgid "The previous design was backed up. You can restore it under “Manage website › Tools”."
 msgstr "Die bisherige Gestaltung wurde gesichert. Du kannst sie unter „Webseite verwalten › Werkzeuge“ wiederherstellen."
 
-#: inc/Admin/Assistant.php:456
+#: inc/Admin/Assistant.php:460
 msgid "The website title was updated."
 msgstr "Der Titel der Webseite wurde aktualisiert."
 
-#: inc/Admin/Assistant.php:462
+#: inc/Admin/Assistant.php:466
 msgid "The logo was set. The previous logo remains in the media library."
 msgstr "Das Logo wurde eingesetzt. Das bisherige Logo bleibt in der Mediathek."
 
 #. translators: %d: number of pages.
-#: inc/Admin/Assistant.php:494
+#: inc/Admin/Assistant.php:498
 #, php-format
 msgid "%d page was created as a draft."
 msgid_plural "%d pages were created as drafts."
 msgstr[0] "%d Seite wurde als Entwurf angelegt."
 msgstr[1] "%d Seiten wurden als Entwurf angelegt."
 
-#: inc/Admin/Assistant.php:513
+#: inc/Admin/Assistant.php:517
 #: inc/Admin/QuickStart.php:74
 msgid "Home"
 msgstr "Startseite"
 
-#: inc/Admin/Assistant.php:518
+#: inc/Admin/Assistant.php:522
 msgid "A new home page was created as a draft. As soon as you publish it, it becomes the home page of your website."
 msgstr "Eine neue Startseite wurde als Entwurf angelegt. Sobald du sie veröffentlichst, wird sie zur Startseite deiner Webseite."
 
-#: inc/Admin/Assistant.php:593
+#: inc/Admin/Assistant.php:572
+msgid "There is no demo content for this design."
+msgstr "Für dieses Design gibt es keine Demo-Inhalte."
+
+#. translators: %d: number of entries.
+#: inc/Admin/Assistant.php:583
+#, php-format
+msgid "Demo content added: %d entry. You can remove it again under “Manage website › Tools”."
+msgid_plural "Demo content added: %d entries. You can remove them again under “Manage website › Tools”."
+msgstr[0] "Demo-Inhalte ergänzt: %d Eintrag. Du kannst ihn unter „Webseite verwalten › Werkzeuge“ wieder entfernen."
+msgstr[1] "Demo-Inhalte ergänzt: %d Einträge. Du kannst sie unter „Webseite verwalten › Werkzeuge“ wieder entfernen."
+
+#: inc/Admin/Assistant.php:646
 msgid "The club data were added to the existing draft, because someone had already started changes there. Publish them under “Manage website › Club data”."
 msgstr "Die Vereinsdaten wurden dem vorhandenen Entwurf hinzugefügt, weil dort schon Änderungen begonnen wurden. Veröffentliche sie unter „Webseite verwalten › Vereinsdaten“."
 
-#: inc/Admin/Assistant.php:597
+#: inc/Admin/Assistant.php:650
 msgid "The club data could not be saved. Please enter them under “Manage website › Club data”."
 msgstr "Die Vereinsdaten konnten nicht gespeichert werden. Bitte trage sie unter „Webseite verwalten › Vereinsdaten“ ein."
 
-#: inc/Admin/Assistant.php:599
+#: inc/Admin/Assistant.php:652
 msgid "Name, description and contact details were saved in the club data."
 msgstr "Name, Beschreibung und Kontaktdaten wurden in den Vereinsdaten gespeichert."
 
-#: inc/Admin/Assistant.php:640
+#: inc/Admin/Assistant.php:693
 msgid "The design was not changed, because there is an unpublished design draft. Publish or discard it under “Design the website › Colours and fonts” first."
 msgstr "Das Design wurde nicht geändert, weil es einen unveröffentlichten Gestaltungsentwurf gibt. Veröffentliche oder verwirf ihn zuerst unter „Webseite gestalten › Farben und Schriften“."
 
 #. translators: %s: design name.
-#: inc/Admin/Assistant.php:653
+#: inc/Admin/Assistant.php:706
 #, php-format
 msgid "The design “%s” is now active. You can switch back at any time under “Design the website › Designs”."
 msgstr "Das Design „%s“ ist jetzt aktiv. Unter „Webseite gestalten › Designs“ kannst du jederzeit zurückwechseln."
 
-#: inc/Admin/Assistant.php:685
+#: inc/Admin/Assistant.php:738
 msgid "Colours and fonts were applied. Earlier versions are available under “Design the website › Colours and fonts”."
 msgstr "Farben und Schriften wurden übernommen. Frühere Versionen findest du unter „Webseite gestalten › Farben und Schriften“."
 
-#: inc/Admin/Assistant.php:731
+#: inc/Admin/Assistant.php:784
 msgid "The new pages were added to your menu. They appear there as soon as they are published."
 msgstr "Die neuen Seiten wurden deinem Menü hinzugefügt. Sie erscheinen dort, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:737
+#: inc/Admin/Assistant.php:790
 #: inc/Admin/QuickStart.php:271
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr "Hauptmenü"
 
-#: inc/Admin/Assistant.php:742
+#: inc/Admin/Assistant.php:795
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr "Ein Menü wurde angelegt. Seiten erscheinen darin, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:837
+#: inc/Admin/Assistant.php:890
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr "Stellt euren Verein hier vor: wer ihr seid, was ihr tut und für wen ihr da seid."
 
-#: inc/Admin/Assistant.php:839
+#: inc/Admin/Assistant.php:892
 msgid "Here you will find news from our club."
 msgstr "Hier findest du Neuigkeiten aus unserem Verein."
 
-#: inc/Admin/Assistant.php:842
+#: inc/Admin/Assistant.php:895
 msgid "Explain here how people can support your club."
 msgstr "Erklärt hier, wie man euren Verein unterstützen kann."
 
-#: inc/Admin/Assistant.php:844
+#: inc/Admin/Assistant.php:897
 msgid "We look forward to hearing from you."
 msgstr "Wir freuen uns auf deine Nachricht."
 
-#: inc/Admin/Assistant.php:846
+#: inc/Admin/Assistant.php:899
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr "Bitte prüft diese Angaben sorgfältig und ergänzt, was fehlt. Diese Vorlage ist keine Rechtsberatung."
 
-#: inc/Admin/Assistant.php:847
+#: inc/Admin/Assistant.php:900
 #: patterns/abschnitt-impressum.php:25
 msgid "Information according to § 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: inc/Admin/Assistant.php:848
+#: inc/Admin/Assistant.php:901
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr "Vertreten durch: [Namen der vertretungsberechtigten Vorstandsmitglieder]"
 
-#: inc/Admin/Assistant.php:849
+#: inc/Admin/Assistant.php:902
 msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 
@@ -2405,7 +2417,7 @@ msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP
 #: src/admin/screens/index-entries.js:83
 #: src/admin/screens/index-entries.js:322
 #: src/admin/screens/organization.js:112
-#: src/admin/screens/tools.js:30
+#: src/admin/screens/tools.js:31
 msgid "Organisation details"
 msgstr "Vereinsdaten"
 
@@ -6585,15 +6597,15 @@ msgstr[0] "%d Änderung wird auf deiner Webseite sichtbar:"
 msgstr[1] "%d Änderungen werden auf deiner Webseite sichtbar:"
 
 #: src/admin/app.js:186
-#: src/admin/screens/tools.js:25
+#: src/admin/screens/tools.js:26
 msgid "Header, footer and boxes"
 msgstr "Kopfbereich, Fußbereich und Boxen"
 
 #: src/admin/app.js:201
 #: src/admin/screens/hubs.js:295
 #: src/admin/screens/index-entries.js:87
-#: src/admin/screens/modules.js:45
-#: src/admin/screens/tools.js:47
+#: src/admin/screens/modules.js:46
+#: src/admin/screens/tools.js:48
 msgid "Modules"
 msgstr "Module"
 
@@ -6603,35 +6615,35 @@ msgstr "Module"
 #: src/admin/screens/import-export.js:27
 #: src/admin/screens/import-export.js:103
 #: src/admin/screens/index-entries.js:112
-#: src/admin/screens/tools.js:33
+#: src/admin/screens/tools.js:34
 msgid "Settings"
 msgstr "Einstellungen"
 
 #: src/admin/app.js:207
 #: src/admin/screens/hubs.js:304
 #: src/admin/screens/index-entries.js:92
-#: src/admin/screens/tools.js:53
+#: src/admin/screens/tools.js:54
 msgid "Forms"
 msgstr "Formulare"
 
 #: src/admin/app.js:210
 #: src/admin/screens/hubs.js:313
 #: src/admin/screens/index-entries.js:97
-#: src/admin/screens/tools.js:59
+#: src/admin/screens/tools.js:60
 msgid "Donations"
 msgstr "Spenden"
 
 #: src/admin/app.js:213
 #: src/admin/screens/hubs.js:322
 #: src/admin/screens/index-entries.js:102
-#: src/admin/screens/tools.js:65
+#: src/admin/screens/tools.js:66
 msgid "Privacy"
 msgstr "Datenschutz"
 
 #: src/admin/app.js:217
 #: src/admin/screens/hubs.js:331
 #: src/admin/screens/index-entries.js:107
-#: src/admin/screens/tools.js:71
+#: src/admin/screens/tools.js:72
 msgid "Search engines"
 msgstr "Suchmaschinen"
 
@@ -6706,6 +6718,110 @@ msgstr "Meine Änderungen trotzdem übernehmen"
 #: src/admin/components/conflict.js:32
 msgid "Discard mine and load the current state"
 msgstr "Meine verwerfen und aktuellen Stand laden"
+
+#: src/admin/components/demo-removal.js:15
+msgid "changed by you"
+msgstr "von dir geändert"
+
+#. translators: %s: list of places.
+#: src/admin/components/demo-removal.js:20
+#, js-format
+msgid "used in: %s"
+msgstr "verwendet in: %s"
+
+#: src/admin/components/demo-removal.js:24
+msgid "still used"
+msgstr "wird noch verwendet"
+
+#. translators: %d: number of further entries.
+#: src/admin/components/demo-removal.js:51
+#, js-format
+msgid "and %d more"
+msgstr "und %d weitere"
+
+#. translators: %d: number of entries.
+#: src/admin/components/demo-removal.js:96
+#, js-format
+msgid "%d entry moved to the trash."
+msgid_plural "%d entries moved to the trash."
+msgstr[0] "%d Eintrag in den Papierkorb gelegt."
+msgstr[1] "%d Einträge in den Papierkorb gelegt."
+
+#. translators: %d: number of images.
+#: src/admin/components/demo-removal.js:124
+#, js-format
+msgid "%d image deleted."
+msgid_plural "%d images deleted."
+msgstr[0] "%d Bild gelöscht."
+msgstr[1] "%d Bilder gelöscht."
+
+#. translators: %d: number of entries.
+#: src/admin/components/demo-removal.js:151
+#, js-format
+msgid "%d entry is now your own content."
+msgid_plural "%d entries are now your own content."
+msgstr[0] "%d Eintrag ist jetzt dein eigener Inhalt."
+msgstr[1] "%d Einträge sind jetzt dein eigener Inhalt."
+
+#: src/admin/components/demo-removal.js:185
+msgid "These entries were kept because you changed them or they are still used:"
+msgstr "Diese Einträge sind geblieben, weil du sie geändert hast oder weil sie noch verwendet werden:"
+
+#: src/admin/components/demo-removal.js:197
+msgid "Keep them as my own content"
+msgstr "Als eigene Inhalte übernehmen"
+
+#. translators: %d: number of images.
+#: src/admin/components/demo-removal.js:210
+#, js-format
+msgid "%d image of the sample content is no longer used. It stays in the media library until you delete it."
+msgid_plural "%d images of the sample content are no longer used. They stay in the media library until you delete them."
+msgstr[0] "%d Bild der Beispielinhalte wird nicht mehr verwendet. Es bleibt in der Mediathek, bis du es löschst."
+msgstr[1] "%d Bilder der Beispielinhalte werden nicht mehr verwendet. Sie bleiben in der Mediathek, bis du sie löschst."
+
+#: src/admin/components/demo-removal.js:226
+msgid "Delete unused images…"
+msgstr "Ungenutzte Bilder löschen …"
+
+#: src/admin/components/demo-removal.js:233
+msgid "Remove sample content?"
+msgstr "Beispielinhalte entfernen?"
+
+#: src/admin/components/demo-removal.js:234
+msgid "Move to trash"
+msgstr "In den Papierkorb legen"
+
+#. translators: %d: number of entries.
+#: src/admin/components/demo-removal.js:244
+#, js-format
+msgid "%d unchanged entry goes to the trash. You can restore it from there."
+msgid_plural "%d unchanged entries go to the trash. You can restore them from there."
+msgstr[0] "%d unveränderter Eintrag kommt in den Papierkorb. Von dort lässt er sich wiederherstellen."
+msgstr[1] "%d unveränderte Einträge kommen in den Papierkorb. Von dort lassen sie sich wiederherstellen."
+
+#: src/admin/components/demo-removal.js:257
+msgid "There is nothing that can be removed without risk."
+msgstr "Es gibt nichts, was sich gefahrlos entfernen lässt."
+
+#: src/admin/components/demo-removal.js:265
+msgid "These stay:"
+msgstr "Diese bleiben:"
+
+#: src/admin/components/demo-removal.js:271
+msgid "Images are deleted only in a second step after you confirm again."
+msgstr "Bilder werden erst in einem zweiten Schritt gelöscht, nachdem du noch einmal bestätigt hast."
+
+#: src/admin/components/demo-removal.js:281
+msgid "Delete unused images?"
+msgstr "Ungenutzte Bilder löschen?"
+
+#: src/admin/components/demo-removal.js:282
+msgid "Delete images"
+msgstr "Bilder löschen"
+
+#: src/admin/components/demo-removal.js:288
+msgid "The images are deleted for good. Pages you later restore from the trash will then show no images."
+msgstr "Die Bilder werden endgültig gelöscht. Seiten, die du später aus dem Papierkorb zurückholst, zeigen dann keine Bilder mehr."
 
 #. translators: %s: names of other people.
 #: src/admin/components/editing-notice.js:36
@@ -7201,59 +7317,63 @@ msgstr "bleibt unverändert"
 msgid "Preview the design"
 msgstr "Design in der Vorschau ansehen"
 
-#: src/admin/screens/assistant.js:833
+#: src/admin/screens/assistant.js:835
+msgid "Also add the demo content of this design (sample club with all kinds of pages, removable at any time)"
+msgstr "Auch die Demo-Inhalte dieses Designs ergänzen (Beispielverein mit allen Seitenarten, jederzeit wieder entfernbar)"
+
+#: src/admin/screens/assistant.js:844
 msgid "Existing content is not overwritten. A backup of the current design is created first, and everything can be changed later."
 msgstr "Vorhandene Inhalte werden nicht überschrieben. Die aktuelle Gestaltung wird vorher gesichert, und alles lässt sich später ändern."
 
-#: src/admin/screens/assistant.js:855
+#: src/admin/screens/assistant.js:866
 #: src/admin/screens/cockpit.js:334
 msgid "Setup"
 msgstr "Einrichtung"
 
-#: src/admin/screens/assistant.js:858
+#: src/admin/screens/assistant.js:869
 msgid "Continue later"
 msgstr "Später fortsetzen"
 
-#: src/admin/screens/assistant.js:864
+#: src/admin/screens/assistant.js:875
 msgid "Setup steps"
 msgstr "Schritte der Einrichtung"
 
-#: src/admin/screens/assistant.js:892
+#: src/admin/screens/assistant.js:903
 msgid "(done)"
 msgstr "(erledigt)"
 
-#: src/admin/screens/assistant.js:897
+#: src/admin/screens/assistant.js:908
 msgid "(skipped)"
 msgstr "(übersprungen)"
 
-#: src/admin/screens/assistant.js:918
+#: src/admin/screens/assistant.js:929
 #: src/admin/screens/cockpit.js:355
 msgid "Setup progress"
 msgstr "Einrichtungsfortschritt"
 
 #. translators: 1: current step, 2: number of steps.
-#: src/admin/screens/assistant.js:929
+#: src/admin/screens/assistant.js:940
 #: src/admin/screens/quick-start.js:136
 #, js-format
 msgid "Step %1$d of %2$d"
 msgstr "Schritt %1$d von %2$d"
 
-#: src/admin/screens/assistant.js:949
+#: src/admin/screens/assistant.js:960
 #: src/admin/screens/quick-start.js:154
 msgid "Back"
 msgstr "Zurück"
 
-#: src/admin/screens/assistant.js:958
+#: src/admin/screens/assistant.js:969
 #: src/admin/screens/import-export.js:290
 msgid "Skip"
 msgstr "Überspringen"
 
-#: src/admin/screens/assistant.js:966
+#: src/admin/screens/assistant.js:977
 #: src/admin/screens/quick-start.js:249
 msgid "Next"
 msgstr "Weiter"
 
-#: src/admin/screens/assistant.js:975
+#: src/admin/screens/assistant.js:986
 msgid "Finish setup"
 msgstr "Einrichtung abschließen"
 
@@ -7322,7 +7442,7 @@ msgid "Action"
 msgstr "Aktion"
 
 #: src/admin/screens/boxes.js:128
-#: src/admin/screens/tools.js:213
+#: src/admin/screens/tools.js:364
 msgid "Open page"
 msgstr "Seite öffnen"
 
@@ -7716,8 +7836,8 @@ msgstr "Noch keine früheren Versionen. Bei jedem Veröffentlichen wird eine Ver
 #: src/admin/screens/colors-fonts.js:191
 #: src/admin/screens/colors-fonts.js:200
 #: src/admin/screens/plugin-settings.js:371
-#: src/admin/screens/tools.js:127
-#: src/admin/screens/tools.js:139
+#: src/admin/screens/tools.js:128
+#: src/admin/screens/tools.js:140
 msgid "Restore"
 msgstr "Wiederherstellen"
 
@@ -8802,7 +8922,7 @@ msgstr "Bedienmodus für die Rollen deines Teams"
 #: src/admin/screens/hubs.js:354
 #: src/admin/screens/index-entries.js:116
 #: src/admin/screens/index-entries.js:336
-#: src/admin/screens/tools.js:254
+#: src/admin/screens/tools.js:405
 msgid "Tools"
 msgstr "Werkzeuge"
 
@@ -8944,6 +9064,7 @@ msgstr "Früheren Stand wiederherstellen"
 
 #: src/admin/screens/import-export.js:433
 #: src/admin/screens/import-export.js:528
+#: src/admin/screens/tools.js:291
 msgid "Import"
 msgstr "Importieren"
 
@@ -8962,6 +9083,7 @@ msgid "%1$s · created with Wir-mittendrin %2$s · %3$s"
 msgstr "%1$s · erstellt mit Wir-mittendrin %2$s · %3$s"
 
 #: src/admin/screens/import-export.js:498
+#: src/admin/screens/tools.js:278
 msgid "Import…"
 msgstr "Importieren …"
 
@@ -9089,67 +9211,55 @@ msgstr "Export, Import, Datei, übertragen, umziehen, Einstellungen kopieren, an
 msgid "more settings, all options, simple view"
 msgstr "mehr einstellungen, alle optionen, einfache ansicht"
 
-#: src/admin/screens/modules.js:23
+#: src/admin/screens/modules.js:24
 msgid "Modules are provided by the companion plugin “Wir-mittendrin Core”. Activate it to use projects, events, team and more."
 msgstr "Module stellt das Begleitplugin „Wir-mittendrin Core“ bereit. Aktiviere es, um Projekte, Veranstaltungen, Team und mehr zu nutzen."
 
-#: src/admin/screens/modules.js:50
+#: src/admin/screens/modules.js:51
 msgid "Which functions your website offers."
 msgstr "Welche Funktionen deine Webseite bietet."
 
-#: src/admin/screens/modules.js:54
+#: src/admin/screens/modules.js:55
 msgid "Switched-off functions disappear from the administration and the website. Content remains saved."
 msgstr "Ausgeschaltete Funktionen verschwinden aus der Verwaltung und von der Webseite. Inhalte bleiben gespeichert."
 
-#: src/admin/screens/modules.js:58
+#: src/admin/screens/modules.js:59
 msgid "Only switch on what you really use. That keeps the administration clear."
 msgstr "Schalte nur ein, was du wirklich nutzt. Das hält die Verwaltung übersichtlich."
 
-#: src/admin/screens/modules.js:62
+#: src/admin/screens/modules.js:63
 msgid "In the administration menu and on the pages that use the function."
 msgstr "Im Menü der Verwaltung und auf den Seiten, die die Funktion nutzen."
 
-#: src/admin/screens/modules.js:66
+#: src/admin/screens/modules.js:67
 msgid "Simply switch the module on again; nothing is lost."
 msgstr "Schalte das Modul einfach wieder ein; nichts geht verloren."
 
-#. translators: %d: Anzahl entfernter Einträge.
-#: src/admin/screens/modules.js:114
-#, js-format
-msgid "%d sample entry removed."
-msgid_plural "%d sample entries removed."
-msgstr[0] "%d Beispieleintrag entfernt."
-msgstr[1] "%d Beispieleinträge entfernt."
-
-#: src/admin/screens/modules.js:125
+#: src/admin/screens/modules.js:110
 msgid "Sample content created. Look at it on the website."
 msgstr "Beispielinhalte angelegt. Sieh sie dir auf der Webseite an."
 
-#: src/admin/screens/modules.js:144
+#: src/admin/screens/modules.js:128
 msgid "Sample content"
 msgstr "Beispielinhalte"
 
-#: src/admin/screens/modules.js:147
+#: src/admin/screens/modules.js:131
 msgid "Try out the modules with sample content: 3 projects, 4 events (one repeats weekly), 6 people, 6 partners with neutral pictures and a contact form. Sample content is marked and can be removed again; entries you have changed are kept."
 msgstr "Probiere die Module mit Beispielinhalten aus: 3 Projekte, 4 Veranstaltungen (eine wiederholt sich wöchentlich), 6 Personen, 6 Partner mit neutralen Bildern und ein Kontaktformular. Beispielinhalte sind gekennzeichnet und lassen sich wieder entfernen; Einträge, die du geändert hast, bleiben erhalten."
 
 #. translators: 1: Anzahl, 2: davon geändert.
-#: src/admin/screens/modules.js:157
+#: src/admin/screens/modules.js:140
 #, js-format
 msgid "%1$d sample entries, %2$d of them changed by you."
 msgstr "%1$d Beispieleinträge, davon %2$d von dir geändert."
 
-#: src/admin/screens/modules.js:172
-msgid "Remove unchanged sample content"
-msgstr "Unveränderte Beispielinhalte entfernen"
+#: src/admin/screens/modules.js:152
+msgid "Remove sample content…"
+msgstr "Beispielinhalte entfernen …"
 
-#: src/admin/screens/modules.js:185
+#: src/admin/screens/modules.js:163
 msgid "Create sample content"
 msgstr "Beispielinhalte anlegen"
-
-#: src/admin/screens/modules.js:191
-msgid "These entries were changed and therefore kept:"
-msgstr "Diese Einträge wurden geändert und deshalb behalten:"
 
 #: src/admin/screens/navigation.js:106
 msgid "The previous menu is active again."
@@ -10056,97 +10166,143 @@ msgstr "Tipp: Gib jedem Foto in der Mediathek einen kurzen Alternativtext und un
 msgid "How should the photos be shown?"
 msgstr "Wie sollen die Fotos gezeigt werden?"
 
-#: src/admin/screens/tools.js:36
+#: src/admin/screens/tools.js:37
 msgid "Animations and effects"
 msgstr "Animationen und Effekte"
 
-#: src/admin/screens/tools.js:41
+#: src/admin/screens/tools.js:42
 msgid "Sliders"
 msgstr "Slider"
 
-#: src/admin/screens/tools.js:97
+#: src/admin/screens/tools.js:98
 msgid "No design backups yet. A backup is created automatically before a design is reset or imported."
 msgstr "Noch keine Design-Sicherungen. Vor jedem Zurücksetzen oder Import eines Designs entsteht automatisch eine Sicherung."
 
-#: src/admin/screens/tools.js:106
+#: src/admin/screens/tools.js:107
 msgid "before restoring"
 msgstr "vor dem Wiederherstellen"
 
-#: src/admin/screens/tools.js:107
+#: src/admin/screens/tools.js:108
 msgid "before an import"
 msgstr "vor einem Import"
 
-#: src/admin/screens/tools.js:108
+#: src/admin/screens/tools.js:109
 msgid "before importing demo content"
 msgstr "vor dem Import von Demo-Inhalten"
 
-#: src/admin/screens/tools.js:109
+#: src/admin/screens/tools.js:110
 msgid "before resetting"
 msgstr "vor dem Zurücksetzen"
 
 #. translators: %s: design name.
-#: src/admin/screens/tools.js:136
+#: src/admin/screens/tools.js:137
 #, js-format
 msgid "Restore the backup of “%s”?"
 msgstr "Sicherung von „%s“ wiederherstellen?"
 
-#: src/admin/screens/tools.js:149
+#: src/admin/screens/tools.js:150
 msgid "The backup was restored. The previous state was backed up as well."
 msgstr "Die Sicherung wurde wiederhergestellt. Der vorherige Stand wurde ebenfalls gesichert."
 
-#: src/admin/screens/tools.js:162
+#: src/admin/screens/tools.js:163
 msgid "Colours, fonts, header and footer of this design go back to the state of the backup. Content stays unchanged. The current state is backed up first."
 msgstr "Farben, Schriften, Kopf- und Fußbereich dieses Designs gehen auf den Stand der Sicherung zurück. Inhalte bleiben unverändert. Der aktuelle Stand wird vorher gesichert."
 
-#: src/admin/screens/tools.js:187
+#: src/admin/screens/tools.js:199
+msgid "No demo websites are available."
+msgstr "Es sind keine Demo-Webseiten verfügbar."
+
+#. translators: %d: number of pages.
+#: src/admin/screens/tools.js:215
+#, js-format
+msgid "Demo website created with %d pages. Look at it on the website."
+msgstr "Demo-Webseite mit %d Seiten angelegt. Schau sie dir auf der Webseite an."
+
+#. translators: 1: number of entries, 2: changed entries.
+#: src/admin/screens/tools.js:250
+#, js-format
+msgid "Imported: %1$d entries, %2$d of them changed by you."
+msgstr "Importiert: %1$d Einträge, davon %2$d von dir geändert."
+
+#: src/admin/screens/tools.js:263
+msgid "Remove…"
+msgstr "Entfernen …"
+
+#. translators: %s: name of the demo website.
+#: src/admin/screens/tools.js:288
+#, js-format
+msgid "Import the demo website “%s”?"
+msgstr "Demo-Webseite „%s“ importieren?"
+
+#: src/admin/screens/tools.js:296
+msgid "Pages, posts, projects, events, people, partners and pictures of a sample club are added. Nothing you have made is overwritten: pages with an address that already exists are skipped, and only empty organisation details are filled."
+msgstr "Seiten, Beiträge, Projekte, Termine, Personen, Partner und Bilder eines Beispielvereins kommen dazu. Nichts, was du angelegt hast, wird überschrieben: Seiten mit einer schon vergebenen Adresse werden übersprungen, und nur leere Vereinsdaten werden ausgefüllt."
+
+#: src/admin/screens/tools.js:302
+msgid "Everything is marked as demo content and can be removed again here. Content you change is kept."
+msgstr "Alles ist als Demo-Inhalt gekennzeichnet und lässt sich hier wieder entfernen. Was du änderst, bleibt erhalten."
+
+#: src/admin/screens/tools.js:310
+msgid "Switch to the matching design (your current design is saved and comes back when you remove the demo)"
+msgstr "Zum passenden Design wechseln (dein aktuelles Design wird gesichert und kommt beim Entfernen der Demo zurück)"
+
+#: src/admin/screens/tools.js:338
 msgid "No backups yet."
 msgstr "Noch keine Sicherungen."
 
-#: src/admin/screens/tools.js:206
+#: src/admin/screens/tools.js:357
 msgid "The backup was loaded as a draft. Check it and publish it to make it visible."
 msgstr "Die Sicherung wurde als Entwurf geladen. Prüfe sie und veröffentliche sie, damit sie sichtbar wird."
 
-#: src/admin/screens/tools.js:237
+#: src/admin/screens/tools.js:388
 msgid "Load as draft"
 msgstr "Als Entwurf laden"
 
-#: src/admin/screens/tools.js:255
+#: src/admin/screens/tools.js:406
 msgid "Backups and earlier versions of your settings."
 msgstr "Sicherungen und frühere Stände deiner Einstellungen."
 
-#: src/admin/screens/tools.js:261
+#: src/admin/screens/tools.js:412
 msgid "Return to an earlier state of your design or settings."
 msgstr "Zu einem früheren Stand deiner Gestaltung oder Einstellungen zurückkehren."
 
-#: src/admin/screens/tools.js:265
+#: src/admin/screens/tools.js:416
 msgid "Only the chosen area goes back. Content such as pages and images is never affected."
 msgstr "Nur der gewählte Bereich geht zurück. Inhalte wie Seiten und Bilder sind nie betroffen."
 
-#: src/admin/screens/tools.js:269
+#: src/admin/screens/tools.js:420
 msgid "Use the newest backup that still looked right."
 msgstr "Nimm die neueste Sicherung, die noch richtig aussah."
 
-#: src/admin/screens/tools.js:273
+#: src/admin/screens/tools.js:424
 msgid "Depending on the area: header, footer, colours or organisation details."
 msgstr "Je nach Bereich: Kopfbereich, Fußbereich, Farben oder Vereinsdaten."
 
-#: src/admin/screens/tools.js:277
+#: src/admin/screens/tools.js:428
 msgid "Before restoring, the current state is backed up as well."
 msgstr "Vor dem Wiederherstellen wird auch der aktuelle Stand gesichert."
 
-#: src/admin/screens/tools.js:288
+#: src/admin/screens/tools.js:439
 msgid "Design backups"
 msgstr "Design-Sicherungen"
 
-#: src/admin/screens/tools.js:310
+#: src/admin/screens/tools.js:447
+msgid "Demo websites"
+msgstr "Demo-Webseiten"
+
+#: src/admin/screens/tools.js:450
+msgid "A complete sample club for each design – to try things out, for training and to compare the designs."
+msgstr "Ein vollständiger Beispielverein für jedes Design – zum Ausprobieren, für Schulungen und um die Designs zu vergleichen."
+
+#: src/admin/screens/tools.js:475
 msgid "Nothing to restore"
 msgstr "Nichts wiederherzustellen"
 
-#: src/admin/screens/tools.js:312
+#: src/admin/screens/tools.js:477
 msgid "There are no backups you may restore."
 msgstr "Es gibt keine Sicherungen, die du wiederherstellen darfst."
 
-#: src/admin/screens/tools.js:319
+#: src/admin/screens/tools.js:484
 msgid "Earlier versions of pages and posts are restored in the editor: open the page and choose “Revisions” in the sidebar."
 msgstr "Frühere Fassungen von Seiten und Beiträgen stellst du im Editor wieder her: Öffne die Seite und wähle in der Seitenleiste „Revisionen“."
 

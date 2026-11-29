@@ -79,7 +79,7 @@ final class ModuleSamples {
 	/**
 	 * Stand.
 	 *
-	 * @return array{installed:bool,count:int,changed:int,modules:list<string>}
+	 * @return array{installed:bool,count:int,changed:int,media:int,modules:list<string>}
 	 */
 	public static function status(): array {
 		$posts   = self::posts();
@@ -89,44 +89,23 @@ final class ModuleSamples {
 				++$changed;
 			}
 		}
+		$media = array_filter( DemoSets::items( self::SET ), static fn( \WP_Post $post ): bool => 'attachment' === $post->post_type );
 		return array(
 			'installed' => (bool) $posts,
 			'count'     => count( $posts ),
 			'changed'   => $changed,
+			'media'     => count( $media ),
 			'modules'   => array_values( array_intersect( array_keys( ModuleRegistry::active() ), array( 'projects', 'events', 'people', 'partners', 'forms' ) ) ),
 		);
 	}
 
 	/**
-	 * Fingerabdruck eines Eintrags (Titel, Texte, Reihenfolge, Status, Bild, Metadaten, Begriffe).
+	 * Fingerabdruck eines Eintrags (gemeinsames Verfahren, ADR-021).
 	 *
 	 * @param \WP_Post $post Eintrag.
 	 */
 	public static function fingerprint( \WP_Post $post ): string {
-		$meta = array();
-		foreach ( get_post_meta( $post->ID ) as $key => $values ) {
-			if ( str_starts_with( (string) $key, 'wm_' ) ) {
-				$meta[ $key ] = maybe_unserialize( $values[0] );
-			}
-		}
-		ksort( $meta );
-		$terms = wp_get_object_terms( $post->ID, get_object_taxonomies( $post->post_type ), array( 'fields' => 'ids' ) );
-		$terms = is_array( $terms ) ? $terms : array();
-		sort( $terms );
-		return md5(
-			(string) wp_json_encode(
-				array(
-					$post->post_title,
-					$post->post_content,
-					$post->post_excerpt,
-					$post->post_status,
-					(int) $post->menu_order,
-					(int) get_post_thumbnail_id( $post ),
-					$meta,
-					$terms,
-				)
-			)
-		);
+		return Fingerprint::of( $post );
 	}
 
 	/**
@@ -135,7 +114,7 @@ final class ModuleSamples {
 	 * @param \WP_Post $post Eintrag.
 	 */
 	public static function unchanged( \WP_Post $post ): bool {
-		return get_post_meta( $post->ID, self::HASH, true ) === self::fingerprint( $post );
+		return Fingerprint::unchanged( $post );
 	}
 
 	/**
@@ -173,8 +152,11 @@ final class ModuleSamples {
 		}
 		$created = array_merge( $created, $people, $partner );
 		foreach ( $created as $id ) {
-			clean_post_cache( $id );
-			update_post_meta( $id, self::HASH, self::fingerprint( get_post( $id ) ) );
+			Fingerprint::mark( $id, self::SET );
+			$thumb = (int) get_post_thumbnail_id( $id );
+			if ( $thumb ) {
+				Fingerprint::mark( $thumb, self::SET );
+			}
 		}
 		if ( $switched ) {
 			restore_previous_locale();
@@ -185,61 +167,19 @@ final class ModuleSamples {
 	}
 
 	/**
-	 * Unveränderte Beispieldaten entfernen; geänderte bleiben.
+	 * Unveränderte Beispieldaten in den Papierkorb legen; geänderte oder anderswo
+	 * verwendete bleiben (ADR-021). Bilder löscht erst der zweite Schritt
+	 * (`Remover::remove_media()`, REST `/demo/modules-v1/remove-media`).
 	 *
-	 * @return array{removed:int,kept:list<array{id:int,title:string,type:string,edit:string}>}
+	 * @return array{removed:int,kept:list<array<string,mixed>>,media:list<array<string,mixed>>}
 	 */
 	public static function remove(): array {
-		$removed = 0;
-		$kept    = array();
-		foreach ( self::posts() as $post ) {
-			if ( ! self::unchanged( $post ) ) {
-				$kept[] = array(
-					'id'    => $post->ID,
-					'title' => get_the_title( $post ),
-					'type'  => $post->post_type,
-					'edit'  => (string) get_edit_post_link( $post->ID, 'raw' ),
-				);
-				continue;
-			}
-			$thumb = (int) get_post_thumbnail_id( $post );
-			if ( 'vw_event' === $post->post_type ) {
-				Occurrences::delete( $post->ID );
-			}
-			wp_delete_post( $post->ID, true );
-			++$removed;
-			if ( $thumb && self::SET === get_post_meta( $thumb, self::META, true ) && ! self::attachment_in_use( $thumb ) ) {
-				wp_delete_attachment( $thumb, true );
-			}
-		}
-		// Beispiel-Begriffe ohne Einträge.
-		foreach ( get_terms(
-			array(
-				'taxonomy'   => array_filter( array( 'vw_project_category', 'vw_event_category', 'vw_partner_category' ), 'taxonomy_exists' ),
-				'hide_empty' => false,
-				'meta_key'   => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Verwaltung.
-				'meta_value' => self::SET, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Verwaltung.
-			)
-		) as $term ) {
-			if ( $term instanceof \WP_Term && 0 === (int) $term->count ) {
-				wp_delete_term( $term->term_id, $term->taxonomy );
-			}
-		}
+		$result = Remover::remove( self::SET );
 		return array(
-			'removed' => $removed,
-			'kept'    => $kept,
+			'removed' => $result['removed'],
+			'kept'    => $result['kept'],
+			'media'   => $result['media'],
 		);
-	}
-
-	/**
-	 * Wird ein Beispielbild noch als Beitragsbild verwendet?
-	 *
-	 * @param int $attachment Anhang.
-	 */
-	private static function attachment_in_use( int $attachment ): bool {
-		global $wpdb;
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery -- einmalige Prüfung beim Entfernen.
-		return (bool) $wpdb->get_var( $wpdb->prepare( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_key = '_thumbnail_id' AND meta_value = %d", $attachment ) );
 	}
 
 	/**

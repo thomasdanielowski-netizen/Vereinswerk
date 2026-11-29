@@ -136,6 +136,7 @@ final class ModuleRegistry {
 		Editor::register();
 		Ordering::register();
 		\WirMittendrin\Core\Demo\ModuleSamples::register();
+		\WirMittendrin\Core\Demo\DemoRest::register();
 		add_action( 'init', array( self::class, 'maybe_flush' ), 99 );
 	}
 

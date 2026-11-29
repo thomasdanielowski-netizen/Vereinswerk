@@ -10,6 +10,11 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Webseite verwalten › Import und Export: Einstellungen (Bereiche wählbar), ein Design oder eigene Muster als Datei exportieren und auf einer anderen Wir-mittendrin-Webseite importieren. Die Vorschau zeigt die Änderungen je Bereich; wählbar sind „Übernehmen“, „Zusammenführen“ oder „Überspringen“. Vor jedem Import wird der bisherige Stand gesichert (E02.23, A36)
 - Dateiformat mit Version, Erzeuger und Prüfsumme; beschädigte, fremde oder zu neue Dateien werden mit verständlicher Meldung abgelehnt
 - Werkzeuge: Sicherungen auch für Effekte, Slider, Formulare, Spenden, Datenschutz und Suchmaschinen; Design-Sicherungen mit Anlass „vor einem Import“
+- Demo-Inhalte sicher entfernen (ADR-021): Vorschau mit Liste; nur unveränderte und nirgends verwendete Inhalte kommen in den Papierkorb; Startseite, Design und übernommene Einstellungen gehen auf den Stand vor dem Import zurück; Bilder werden erst nach einer zweiten Bestätigung gelöscht; Geändertes lässt sich „als eigenen Inhalt übernehmen“. Gilt für die Beispielinhalte der Module, die Demo-Webseiten und das Importpaket
+- Demo-Webseiten importieren (Webseite verwalten › Werkzeuge; Einrichtungsassistent, Schritt „Zusammenfassung“): Format `demo/{set}/manifest.json`, REST `/demo`
+
+### Changed
+- Beispielinhalte der Module werden beim Entfernen in den Papierkorb gelegt statt endgültig gelöscht; Bilder folgen in einem zweiten Schritt
 
 ### Fixed
 - Vereinsdaten: Beim Speichern gingen die Zeilenumbrüche in „Kurzbeschreibung“ und „Öffnungszeiten“ verloren, und die Logo-IDs für dunkle Flächen und das kompakte Logo wurden als Text gespeichert

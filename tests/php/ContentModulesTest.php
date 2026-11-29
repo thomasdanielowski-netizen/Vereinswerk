@@ -438,6 +438,8 @@ class ContentModulesTest extends WP_UnitTestCase {
 		$this->assertSame( $changed->ID, $removed['kept'][0]['id'] );
 		$this->assertNotNull( get_post( $changed->ID ) );
 		$this->assertCount( 1, ModuleSamples::posts() );
+		$this->assertNotEmpty( $removed['media'], 'Bilder werden erst nach Bestätigung gelöscht' );
+		\WirMittendrin\Core\Demo\Remover::remove_media( ModuleSamples::SET );
 		$demo_media = get_posts(
 			array(
 				'post_type'   => 'attachment',

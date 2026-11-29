@@ -5,13 +5,14 @@
 import apiFetch from '@wordpress/api-fetch';
 import { Button } from '@wordpress/components';
 import { useEffect, useState } from '@wordpress/element';
-import { __, _n, sprintf } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import { HelpBlock, PageHeader } from '@wir-mittendrin/admin-ui';
 import { useApp } from '../context';
 import useSection from '../hooks/use-section';
 import { LoadError, Loading } from '../components/screen-states';
 import SectionActions from '../components/section-actions';
 import { SettingFields } from '../components/settings-fields';
+import DemoRemoval from '../components/demo-removal';
 
 export default function Modules() {
 	const { config } = useApp();
@@ -88,7 +89,6 @@ function SampleData() {
 	const { notify } = useApp();
 	const [ state, setState ] = useState( null );
 	const [ busy, setBusy ] = useState( false );
-	const [ kept, setKept ] = useState( [] );
 	const load = () =>
 		apiFetch( { path: '/wir-mittendrin/v1/samples' } )
 			.then( setState )
@@ -99,35 +99,19 @@ function SampleData() {
 	if ( ! state ) {
 		return null;
 	}
-	const run = async ( method ) => {
+	const create = async () => {
 		setBusy( true );
 		try {
-			const result = await apiFetch( {
+			await apiFetch( {
 				path: '/wir-mittendrin/v1/samples',
-				method,
+				method: 'POST',
 			} );
-			if ( method === 'DELETE' ) {
-				setKept( result.kept || [] );
-				notify(
-					sprintf(
-						/* translators: %d: Anzahl entfernter Einträge. */
-						_n(
-							'%d sample entry removed.',
-							'%d sample entries removed.',
-							result.removed,
-							'wir-mittendrin'
-						),
-						result.removed
-					)
-				);
-			} else {
-				notify(
-					__(
-						'Sample content created. Look at it on the website.',
-						'wir-mittendrin'
-					)
-				);
-			}
+			notify(
+				__(
+					'Sample content created. Look at it on the website.',
+					'wir-mittendrin'
+				)
+			);
 			await load();
 		} catch ( e ) {
 			notify( e.message, [], 'error' );
@@ -149,58 +133,35 @@ function SampleData() {
 					'wir-mittendrin'
 				) }
 			</p>
-			{ state.installed ? (
-				<>
-					<p className="vw-muted">
-						{ sprintf(
-							/* translators: 1: Anzahl, 2: davon geändert. */
-							__(
-								'%1$d sample entries, %2$d of them changed by you.',
-								'wir-mittendrin'
-							),
-							state.count,
-							state.changed
-						) }
-					</p>
-					<Button
-						variant="secondary"
-						isDestructive
-						isBusy={ busy }
-						disabled={ busy }
-						onClick={ () => run( 'DELETE' ) }
-					>
-						{ __(
-							'Remove unchanged sample content',
+			{ state.installed && (
+				<p className="vw-muted">
+					{ sprintf(
+						/* translators: 1: Anzahl, 2: davon geändert. */
+						__(
+							'%1$d sample entries, %2$d of them changed by you.',
 							'wir-mittendrin'
-						) }
-					</Button>
-				</>
-			) : (
+						),
+						state.count,
+						state.changed
+					) }
+				</p>
+			) }
+			{ ( state.installed || state.media > 0 ) && (
+				<DemoRemoval
+					set="modules-v1"
+					label={ __( 'Remove sample content…', 'wir-mittendrin' ) }
+					onDone={ load }
+				/>
+			) }
+			{ ! state.installed && (
 				<Button
 					variant="secondary"
 					isBusy={ busy }
 					disabled={ busy || ! state.modules.length }
-					onClick={ () => run( 'POST' ) }
+					onClick={ create }
 				>
 					{ __( 'Create sample content', 'wir-mittendrin' ) }
 				</Button>
-			) }
-			{ kept.length > 0 && (
-				<div className="vw-stack">
-					<p>
-						{ __(
-							'These entries were changed and therefore kept:',
-							'wir-mittendrin'
-						) }
-					</p>
-					<ul className="vw-list">
-						{ kept.map( ( k ) => (
-							<li key={ k.id }>
-								<a href={ k.edit }>{ k.title }</a>
-							</li>
-						) ) }
-					</ul>
-				</div>
 			) }
 		</section>
 	);

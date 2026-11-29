@@ -24,6 +24,12 @@ Alle Antworten mit vertraulichen Daten senden `Cache-Control: private, no-store`
 | `/transfer/export` | GET | dto. | Export-Datei: `type=settings` (`sections[]`), `design` (`design`) oder `patterns` |
 | `/transfer/preview` | POST | dto. | Vorschau je Bereich (`file`: Dateiinhalt als Text); Status `changed`, `same`, `error`, `unknown`; Änderungen je Modus, Hinweise, Fehler |
 | `/transfer/import` | POST | dto.; je Bereich zusätzlich dessen Capability | Import (`file`, `choices`: Bereich → `apply`, `merge`, `skip`); vorher Sicherung (Store bzw. Design-Sicherung `import`) |
+| `/demo` | GET | `manage_options` | Demo-Webseiten (`id`, `title`, `club`, `design`, `installed`, `count`, `changed`) und aktives Design |
+| `/demo/{set}` | POST | dto. | Demo-Set importieren (`design`: zum Design des Sets wechseln, Standard an); 409, wenn schon importiert |
+| `/demo/{set}/removal` | GET | dto. | Vorschau: `remove`, `kept` (Grund `changed` oder `used` mit `usedIn`), `media`, `keptMedia` |
+| `/demo/{set}/remove` | POST | dto. | Unverändertes und Unbenutztes in den Papierkorb; Startseite, Design und Einstellungen zurück; Ergebnis mit `media` für Schritt 2 |
+| `/demo/{set}/remove-media` | POST | dto. | Ungenutzte Demo-Bilder endgültig löschen (`confirm: true` Pflicht) |
+| `/demo/entries/adopt` | POST | dto. und `edit_post` je Eintrag | Als eigenen Inhalt übernehmen (`ids`): Demo-Kennzeichnung entfernen |
 | `/designs/versions` | GET | dto. | Gestaltungsversionen (Revisionen der Global Styles) |
 | `/designs/versions/{id}/restore` | POST | dto. | Gestaltungsversion wiederherstellen |
 | `/designs/backups` | GET | dto. | Design-Sicherungen (ohne Daten) |
@@ -61,6 +67,8 @@ Zusätzlich:
 | `wir_mittendrin_admin_shell_registered` | – | Verwaltungsbereich des Themes registriert |
 | `wir_mittendrin_setup_finished` | `array $report` | Einrichtungsassistent abgeschlossen (Ergebnis je Schritt) |
 | `wir_mittendrin_imported` | `string $format, array $results` | Export-Datei importiert (Ergebnis je Bereich) |
+| `wir_mittendrin_demo_imported` | `string $set, int[] $created` | Demo-Webseite importiert |
+| `wir_mittendrin_demo_removed` | `string $set, int $removed` | Demo- oder Beispielinhalte in den Papierkorb gelegt |
 
 ## Filter
 
@@ -68,6 +76,7 @@ Zusätzlich:
 |---|---|
 | `wir_mittendrin_kernel_candidates` | Kernkopien (intern) |
 | `wir_mittendrin_settings_sanitize` | zusätzliche Prüfung/Bereinigung je Bereich (`WP_Error` möglich) |
+| `wir_mittendrin_demo_set_dirs` | weitere Demo-Sets: Kennung => Ordner mit `manifest.json` (Format: `docs/entwickler/demo-sets.md`) |
 | `wir_mittendrin_designs` | Designs ergänzen (fünftes Design ohne Umbau): `slug => {title, file, dir}`, siehe `design-system.md` |
 | `wir_mittendrin_admin_sections` | Bereiche in die Verwaltung einhängen (Plugin) |
 | `wir_mittendrin_user_mode` | Modus eines Nutzers übersteuern (Vorgaben je Rolle aus „Webseite verwalten › Einstellungen“ nutzen ihn bereits) |

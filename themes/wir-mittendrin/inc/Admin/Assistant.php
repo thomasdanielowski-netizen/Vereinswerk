@@ -200,6 +200,9 @@ final class Assistant {
 		if ( isset( $c['sampleTexts'] ) ) {
 			$out['sampleTexts'] = (bool) $c['sampleTexts'];
 		}
+		if ( isset( $c['demo'] ) ) {
+			$out['demo'] = (bool) $c['demo'];
+		}
 		if ( isset( $c['menu'] ) && in_array( $c['menu'], array( 'create', 'add', 'keep' ), true ) ) {
 			$out['menu'] = $c['menu'];
 		}
@@ -395,9 +398,10 @@ final class Assistant {
 		$state = self::state();
 		unset( $state['notice'] );
 		return array(
-			'state' => $state,
-			'steps' => self::STEPS,
-			'site'  => self::site(),
+			'state'    => $state,
+			'steps'    => self::STEPS,
+			'site'     => self::site(),
+			'demoSets' => self::demo_sets(),
 		);
 	}
 
@@ -519,6 +523,12 @@ final class Assistant {
 			}
 		}
 
+		// 9. Optional: Demo-Inhalte des gewählten Designs ergänzen (A07.13). Die Seiten des
+		// Assistenten haben Vorrang; Demo-Seiten mit derselben Adresse werden übersprungen.
+		if ( ! empty( $c['demo'] ) ) {
+			$report[] = self::apply_demo();
+		}
+
 		$state['status']  = 'done';
 		$state['done']    = array_values( array_diff( self::STEPS, $skipped ) );
 		$state['updated'] = current_time( 'mysql', true );
@@ -531,6 +541,49 @@ final class Assistant {
 		 */
 		do_action( 'wir_mittendrin_setup_finished', $report );
 		return array_merge( self::response(), array( 'report' => array_values( array_filter( $report ) ) ) );
+	}
+
+	/**
+	 * Demo-Webseiten je Design (nur mit dem Begleitplugin).
+	 *
+	 * @return array<string,string> Design => Set-Kennung (nur noch nicht importierte).
+	 */
+	private static function demo_sets(): array {
+		if ( ! class_exists( '\\WirMittendrin\\Core\\Demo\\DemoSets' ) || ! current_user_can( 'manage_options' ) ) {
+			return array();
+		}
+		$out = array();
+		foreach ( \WirMittendrin\Core\Demo\DemoSets::overview() as $set ) {
+			if ( '' !== $set['design'] && ! $set['installed'] && ! isset( $out[ $set['design'] ] ) ) {
+				$out[ $set['design'] ] = $set['id'];
+			}
+		}
+		return $out;
+	}
+
+	/**
+	 * Demo-Inhalte des aktiven Designs importieren.
+	 *
+	 * @return array<string,mixed> Ergebniszeile.
+	 */
+	private static function apply_demo(): array {
+		$set = self::demo_sets()[ DesignManager::active() ] ?? '';
+		if ( '' === $set ) {
+			return self::line( 'demo', 'skipped', __( 'There is no demo content for this design.', 'wir-mittendrin' ) );
+		}
+		$result = \WirMittendrin\Core\Demo\Importer::run( $set, false );
+		if ( is_wp_error( $result ) ) {
+			return self::line( 'demo', 'skipped', $result->get_error_message() );
+		}
+		return self::line(
+			'demo',
+			'ok',
+			sprintf(
+				/* translators: %d: number of entries. */
+				_n( 'Demo content added: %d entry. You can remove it again under “Manage website › Tools”.', 'Demo content added: %d entries. You can remove them again under “Manage website › Tools”.', (int) $result['created'], 'wir-mittendrin' ),
+				(int) $result['created']
+			)
+		);
 	}
 
 	/**

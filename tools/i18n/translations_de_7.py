@@ -116,4 +116,78 @@ PHASE7 = {
         "Noch keine Design-Sicherungen. Vor jedem Zurücksetzen oder Import eines Designs entsteht automatisch eine Sicherung.",
     "before an import": "vor einem Import",
     "before importing demo content": "vor dem Import von Demo-Inhalten",
+
+    # ----------------------------------------------------------------------------------------
+    # Demo-Webseiten und Entfernen (Theme)
+    # ----------------------------------------------------------------------------------------
+    "There is no demo content for this design.": "Für dieses Design gibt es keine Demo-Inhalte.",
+    "Demo content added: %d entry. You can remove it again under “Manage website › Tools”.": (
+        "Demo-Inhalte ergänzt: %d Eintrag. Du kannst ihn unter „Webseite verwalten › Werkzeuge“ wieder entfernen.",
+        "Demo-Inhalte ergänzt: %d Einträge. Du kannst sie unter „Webseite verwalten › Werkzeuge“ wieder entfernen.",
+    ),
+    "changed by you": "von dir geändert",
+    "used in: %s": "verwendet in: %s",
+    "still used": "wird noch verwendet",
+    "and %d more": "und %d weitere",
+    "%d entry moved to the trash.": ("%d Eintrag in den Papierkorb gelegt.", "%d Einträge in den Papierkorb gelegt."),
+    "%d image deleted.": ("%d Bild gelöscht.", "%d Bilder gelöscht."),
+    "%d entry is now your own content.": ("%d Eintrag ist jetzt dein eigener Inhalt.", "%d Einträge sind jetzt dein eigener Inhalt."),
+    "These entries were kept because you changed them or they are still used:":
+        "Diese Einträge sind geblieben, weil du sie geändert hast oder weil sie noch verwendet werden:",
+    "Keep them as my own content": "Als eigene Inhalte übernehmen",
+    "%d image of the sample content is no longer used. It stays in the media library until you delete it.": (
+        "%d Bild der Beispielinhalte wird nicht mehr verwendet. Es bleibt in der Mediathek, bis du es löschst.",
+        "%d Bilder der Beispielinhalte werden nicht mehr verwendet. Sie bleiben in der Mediathek, bis du sie löschst.",
+    ),
+    "Delete unused images…": "Ungenutzte Bilder löschen …",
+    "Remove sample content?": "Beispielinhalte entfernen?",
+    "Move to trash": "In den Papierkorb legen",
+    "%d unchanged entry goes to the trash. You can restore it from there.": (
+        "%d unveränderter Eintrag kommt in den Papierkorb. Von dort lässt er sich wiederherstellen.",
+        "%d unveränderte Einträge kommen in den Papierkorb. Von dort lassen sie sich wiederherstellen.",
+    ),
+    "There is nothing that can be removed without risk.": "Es gibt nichts, was sich gefahrlos entfernen lässt.",
+    "These stay:": "Diese bleiben:",
+    "Images are deleted only in a second step after you confirm again.":
+        "Bilder werden erst in einem zweiten Schritt gelöscht, nachdem du noch einmal bestätigt hast.",
+    "Delete unused images?": "Ungenutzte Bilder löschen?",
+    "Delete images": "Bilder löschen",
+    "The images are deleted for good. Pages you later restore from the trash will then show no images.":
+        "Die Bilder werden endgültig gelöscht. Seiten, die du später aus dem Papierkorb zurückholst, zeigen dann keine Bilder mehr.",
+    "Also add the demo content of this design (sample club with all kinds of pages, removable at any time)":
+        "Auch die Demo-Inhalte dieses Designs ergänzen (Beispielverein mit allen Seitenarten, jederzeit wieder entfernbar)",
+    "Remove sample content…": "Beispielinhalte entfernen …",
+    "No demo websites are available.": "Es sind keine Demo-Webseiten verfügbar.",
+    "Demo website created with %d pages. Look at it on the website.":
+        "Demo-Webseite mit %d Seiten angelegt. Schau sie dir auf der Webseite an.",
+    "Imported: %1$d entries, %2$d of them changed by you.": "Importiert: %1$d Einträge, davon %2$d von dir geändert.",
+    "Remove…": "Entfernen …",
+    "Import the demo website “%s”?": "Demo-Webseite „%s“ importieren?",
+    "Pages, posts, projects, events, people, partners and pictures of a sample club are added. Nothing you have made is overwritten: pages with an address that already exists are skipped, and only empty organisation details are filled.":
+        "Seiten, Beiträge, Projekte, Termine, Personen, Partner und Bilder eines Beispielvereins kommen dazu. Nichts, was du angelegt hast, wird überschrieben: Seiten mit einer schon vergebenen Adresse werden übersprungen, und nur leere Vereinsdaten werden ausgefüllt.",
+    "Everything is marked as demo content and can be removed again here. Content you change is kept.":
+        "Alles ist als Demo-Inhalt gekennzeichnet und lässt sich hier wieder entfernen. Was du änderst, bleibt erhalten.",
+    "Switch to the matching design (your current design is saved and comes back when you remove the demo)":
+        "Zum passenden Design wechseln (dein aktuelles Design wird gesichert und kommt beim Entfernen der Demo zurück)",
+    "Demo websites": "Demo-Webseiten",
+    "A complete sample club for each design – to try things out, for training and to compare the designs.":
+        "Ein vollständiger Beispielverein für jedes Design – zum Ausprobieren, für Schulungen und um die Designs zu vergleichen.",
+
+    # Demo-Webseiten (Begleitplugin)
+    "This demo website does not exist.": "Diese Demo-Webseite gibt es nicht.",
+    "This demo website has already been imported. Remove it first if you want to import it again.":
+        "Diese Demo-Webseite wurde schon importiert. Entferne sie zuerst, wenn du sie noch einmal importieren möchtest.",
+    "The design could not be switched.": "Das Design konnte nicht gewechselt werden.",
+    "“%s” was skipped because its module is switched off.": "„%s“ wurde übersprungen, weil das Modul ausgeschaltet ist.",
+    "The page “%s” already exists and was kept; the demo page was skipped.":
+        "Die Seite „%s“ gibt es schon; sie bleibt, und die Demo-Seite wurde übersprungen.",
+    "Main menu (demo: %s)": "Hauptmenü (Demo: %s)",
+    "Front page": "Startseite",
+    "Logo of the website": "Logo der Webseite",
+    "Site icon": "Website-Symbol",
+    "Page for posts": "Seite für Beiträge",
+    "Privacy policy page": "Seite für die Datenschutzerklärung",
+    "Setting “%s”": "Einstellung „%s“",
+    "%1$s “%2$s”": "%1$s „%2$s“",
+    "Example": "Beispiel",
 }

@@ -10,9 +10,11 @@
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       wir-mittendrin-import-wir-mittendrin
  *
- * Vorgriff auf Phase 7 (Migration). Alles, was das Plugin anlegt, trägt die Meta
- * `_wir_mittendrin_import` und einen Fingerabdruck. „Entfernen“ löscht nur Unverändertes; was du
- * bearbeitet hast, bleibt und wird aufgelistet.
+ * Phase 7 (Migration). Alles, was das Plugin anlegt, trägt die Kennzeichnung der Demo-Inhalte
+ * (`_wir_mittendrin_demo = import-wir-mittendrin`) und einen Fingerabdruck. Entfernt wird wie bei
+ * den Demo-Webseiten (ADR-021): Vorschau, nur Unverändertes und nirgends Verwendetes, Inhalte in
+ * den Papierkorb, Bilder erst nach einer zweiten Bestätigung; Startseite, Logo, Titel, Design und
+ * Einstellungen gehen auf den Stand vor dem Import zurück.
  *
  * @package WirMittendrin
  */
@@ -23,6 +25,7 @@ const WIR_MITTENDRIN_IMPORT_STATE  = 'wir_mittendrin_import_wir_mittendrin';
 const WIR_MITTENDRIN_IMPORT_META   = '_wir_mittendrin_import';
 const WIR_MITTENDRIN_IMPORT_HASH   = '_wir_mittendrin_import_hash';
 const WIR_MITTENDRIN_IMPORT_SOURCE = 'wir-mittendrin';
+const WIR_MITTENDRIN_IMPORT_SET    = 'import-wir-mittendrin';
 
 /**
  * Daten des Pakets.
@@ -92,16 +95,79 @@ function wir_mittendrin_import_kept( string $type, string $slug ): int {
 		'post_status'    => 'any',
 		'posts_per_page' => 1,
 		'fields'         => 'ids',
-		'meta_key'       => WIR_MITTENDRIN_IMPORT_META, // phpcs:ignore WordPress.DB.SlowDBQuery
-		'meta_value'     => WIR_MITTENDRIN_IMPORT_SOURCE, // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_key'       => '_wir_mittendrin_demo', // phpcs:ignore WordPress.DB.SlowDBQuery
+		'meta_value'     => WIR_MITTENDRIN_IMPORT_SET, // phpcs:ignore WordPress.DB.SlowDBQuery
 	);
 	if ( 'vw_person' === $type ) {
 		$args['title'] = $slug;
 	} else {
 		$args['name'] = $slug;
 	}
-	$ids = get_posts( $args );
-	return $ids ? (int) $ids[0] : 0;
+	foreach ( get_posts( $args ) as $id ) {
+		if ( ! \WirMittendrin\Core\Demo\Fingerprint::unchanged( get_post( $id ) ) ) {
+			return (int) $id;
+		}
+	}
+	return 0;
+}
+
+/**
+ * Kennzeichnung auf das gemeinsame Verfahren der Demo-Inhalte umstellen (ADR-021). Gilt für den
+ * gerade abgeschlossenen Import und für Importe mit Version 0.8.x: Unverändertes bekommt einen
+ * neuen Fingerabdruck, Geändertes bleibt als „geändert“ erkennbar.
+ */
+function wir_mittendrin_import_convert(): void {
+	$ids = get_posts(
+		array(
+			'post_type'      => array( 'attachment', 'page', 'vw_project', 'vw_person', 'vw_form', 'wp_block', 'wp_navigation' ),
+			'post_status'    => 'any',
+			'posts_per_page' => -1,
+			'fields'         => 'ids',
+			'meta_key'       => WIR_MITTENDRIN_IMPORT_META, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => WIR_MITTENDRIN_IMPORT_SOURCE, // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	foreach ( $ids as $id ) {
+		$post = get_post( (int) $id );
+		$hash = (string) get_post_meta( (int) $id, WIR_MITTENDRIN_IMPORT_HASH, true );
+		if ( 'attachment' === $post->post_type || wir_mittendrin_import_hash( $post ) === $hash ) {
+			\WirMittendrin\Core\Demo\Fingerprint::mark( (int) $id, WIR_MITTENDRIN_IMPORT_SET );
+		} else {
+			update_post_meta( (int) $id, '_wir_mittendrin_demo', WIR_MITTENDRIN_IMPORT_SET );
+			update_post_meta( (int) $id, '_wir_mittendrin_demo_hash', 'changed' );
+		}
+		delete_post_meta( (int) $id, WIR_MITTENDRIN_IMPORT_META );
+		delete_post_meta( (int) $id, WIR_MITTENDRIN_IMPORT_HASH );
+	}
+	$old = get_option( WIR_MITTENDRIN_IMPORT_STATE );
+	if ( is_array( $old ) && array() === \WirMittendrin\Core\Demo\DemoSets::state( WIR_MITTENDRIN_IMPORT_SET ) ) {
+		// Importe mit 0.8.x hielten die geänderten Einstellungen nicht fest. Verweise auf importierte
+		// Inhalte (Seite für das Impressum, Logo für dunkle Flächen) stammen sicher vom Import.
+		$kernel   = \WirMittendrin\Kernel\V1\Kernel::instance();
+		$settings = array();
+		$previous = array();
+		foreach ( $kernel->registry->references( 'organization' ) as $key => $ref ) {
+			$value = $kernel->store->published( 'organization' )[ $key ] ?? 0;
+			if ( is_int( $value ) && $value && WIR_MITTENDRIN_IMPORT_SET === get_post_meta( $value, '_wir_mittendrin_demo', true ) ) {
+				$settings['organization'][ $key ] = $value;
+				$previous['organization'][ $key ] = 0;
+			}
+		}
+		\WirMittendrin\Core\Demo\DemoSets::save_state(
+			WIR_MITTENDRIN_IMPORT_SET,
+			array(
+				'imported'          => (string) ( $old['imported'] ?? '' ),
+				'previous'          => (array) ( $old['previous'] ?? array() ),
+				'options_after'     => array(
+					'blogname'        => (string) get_option( 'blogname' ),
+					'blogdescription' => (string) get_option( 'blogdescription' ),
+				),
+				'settings'          => $settings,
+				'settings_previous' => $previous,
+			)
+		);
+	}//end if
+	delete_option( WIR_MITTENDRIN_IMPORT_STATE );
 }
 
 /**
@@ -382,11 +448,15 @@ function wir_mittendrin_import_import(): array {
 		$site['organization']['logo_dark'] = $map['media']['logo-icon.png']['id'];
 	}
 	flush_rewrite_rules();
-	$design = \WirMittendrin\Theme\Design\DesignManager::switch_to( $site['design'] );
+	$design_before = \WirMittendrin\Theme\Design\DesignManager::active();
+	$design        = \WirMittendrin\Theme\Design\DesignManager::switch_to( $site['design'] );
 	if ( is_wp_error( $design ) ) {
 		$warnings[] = 'Design: ' . $design->get_error_message();
 	}
+	$store  = \WirMittendrin\Kernel\V1\Kernel::instance()->store;
+	$before = array();
 	foreach ( array( 'organization', 'layout', 'donations' ) as $section ) {
+		$before[ $section ] = $store->published( $section );
 		// Platzhalter auch in Einstellungen auflösen (z. B. Knopf „Jetzt spenden“ im Kopfbereich).
 		array_walk_recursive(
 			$site[ $section ],
@@ -403,7 +473,33 @@ function wir_mittendrin_import_import(): array {
 		}
 	}
 
-	update_option( WIR_MITTENDRIN_IMPORT_STATE, $state, false );
+	// Zustand für das Entfernen (gemeinsames Verfahren der Demo-Inhalte): was der Import geändert
+	// hat und wie es vorher war.
+	$applied  = array();
+	$previous = array();
+	foreach ( $before as $section => $values ) {
+		foreach ( $store->published( $section ) as $key => $value ) {
+			if ( ( $values[ $key ] ?? null ) !== $value ) {
+				$applied[ $section ][ $key ]  = $value;
+				$previous[ $section ][ $key ] = $values[ $key ] ?? null;
+			}
+		}
+	}
+	\WirMittendrin\Core\Demo\DemoSets::save_state(
+		WIR_MITTENDRIN_IMPORT_SET,
+		array(
+			'imported'          => $state['imported'],
+			'previous'          => array_merge( $state['previous'], array( 'design' => $design_before ) ),
+			'design_switched'   => true === $design ? $site['design'] : '',
+			'options_after'     => array(
+				'blogname'        => (string) get_option( 'blogname' ),
+				'blogdescription' => (string) get_option( 'blogdescription' ),
+			),
+			'settings'          => $applied,
+			'settings_previous' => $previous,
+		)
+	);
+	wir_mittendrin_import_convert();
 	return array(
 		'created'  => array(
 			'Seiten'                   => count( $site['pages'] ),
@@ -417,84 +513,44 @@ function wir_mittendrin_import_import(): array {
 	);
 }
 
-/**
- * Importierte Inhalte entfernen – nur Unverändertes.
- *
- * @return array{removed:int,kept:string[]}
- */
-function wir_mittendrin_import_remove(): array {
-	$state = get_option( WIR_MITTENDRIN_IMPORT_STATE );
-	// Ausdrücklich alle Typen nennen: `any` lässt Typen ohne Suche aus (z. B. Personen).
-	$ids   = get_posts(
-		array(
-			'post_type'      => array( 'attachment', 'page', 'vw_project', 'vw_person', 'vw_form', 'wp_block', 'wp_navigation' ),
-			'post_status'    => 'any',
-			'posts_per_page' => -1,
-			'fields'         => 'ids',
-			'meta_key'       => WIR_MITTENDRIN_IMPORT_META, // phpcs:ignore WordPress.DB.SlowDBQuery
-			'meta_value'     => WIR_MITTENDRIN_IMPORT_SOURCE, // phpcs:ignore WordPress.DB.SlowDBQuery
-		)
-	);
-	$ids   = array_unique( array_map( 'intval', $ids ) );
-	$kept  = array();
-	$keep  = array();
-	$count = 0;
-	// Erst Inhalte, dann Medien (die noch von Behaltenem genutzt werden, bleiben).
-	foreach ( $ids as $id ) {
-		$post = get_post( $id );
-		if ( ! $post || 'attachment' === $post->post_type ) {
-			continue;
-		}
-		if ( get_post_meta( $id, WIR_MITTENDRIN_IMPORT_HASH, true ) !== wir_mittendrin_import_hash( $post ) ) {
-			$kept[] = $post->post_title . ' (' . $post->post_type . ', geändert)';
-			$keep[] = $post;
-			continue;
-		}
-		wp_delete_post( $id, true );
-		++$count;
-	}
-	foreach ( $ids as $id ) {
-		$post = get_post( $id );
-		if ( ! $post || 'attachment' !== $post->post_type ) {
-			continue;
-		}
-		$used = false;
-		foreach ( $keep as $other ) {
-			if ( (int) get_post_thumbnail_id( $other ) === $id || str_contains( $other->post_content, 'wp-image-' . $id ) || str_contains( $other->post_content, (string) wp_get_attachment_url( $id ) ) ) {
-				$used = true;
-				break;
-			}
-		}
-		if ( $used ) {
-			$kept[] = $post->post_title . ' (Bild, wird noch verwendet)';
-			continue;
-		}
-		wp_delete_attachment( $id, true );
-		++$count;
-	}
-	// Frühere Einstellungen zurück, soweit sie auf importierte Inhalte zeigten.
-	if ( is_array( $state ) ) {
-		foreach ( (array) $state['previous'] as $option => $value ) {
-			if ( in_array( $option, array( 'page_on_front', 'site_logo', 'wp_page_for_privacy_policy' ), true ) && get_post( (int) get_option( $option ) ) ) {
-				// Zeigt auf etwas Behaltenes oder Eigenes.
-				continue;
-			}
-			update_option( $option, $value );
-		}
-	}
-	delete_option( WIR_MITTENDRIN_IMPORT_STATE );
-	return array(
-		'removed' => $count,
-		'kept'    => $kept,
-	);
-}
-
 add_action(
 	'admin_menu',
 	static function (): void {
 		add_management_page( 'Wir mittendrin importieren', 'Wir mittendrin importieren', 'manage_options', 'wir-mittendrin-import', 'wir_mittendrin_import_screen' );
 	}
 );
+
+/**
+ * Liste für den Bildschirm.
+ *
+ * @param list<array<string,mixed>> $items Einträge (Remover).
+ */
+function wir_mittendrin_import_list( array $items ): string {
+	$reasons = array(
+		'changed' => 'von dir geändert',
+		'used'    => 'wird noch verwendet',
+	);
+	$out     = '<ul style="list-style:disc;margin-left:2em">';
+	foreach ( array_slice( $items, 0, 60 ) as $item ) {
+		$extra = isset( $reasons[ $item['reason'] ] ) ? ' – ' . $reasons[ $item['reason'] ] . ( $item['usedIn'] ? ': ' . implode( ', ', $item['usedIn'] ) : '' ) : '';
+		$out  .= '<li>' . esc_html( $item['title'] . ' (' . $item['type'] . ')' . $extra ) . '</li>';
+	}
+	return $out . ( count( $items ) > 60 ? '<li>… und ' . esc_html( (string) ( count( $items ) - 60 ) ) . ' weitere</li>' : '' ) . '</ul>';
+}
+
+/**
+ * Formular mit einer Aktion.
+ *
+ * @param string $action Aktion.
+ * @param string $label  Beschriftung.
+ * @param string $extra  Zusätzliches HTML vor dem Knopf.
+ * @param string $class  CSS-Klasse des Knopfs.
+ */
+function wir_mittendrin_import_form( string $action, string $label, string $extra = '', string $class = 'button' ): string {
+	return '<form method="post">' . wp_nonce_field( 'wir_mittendrin_import', '_wpnonce', true, false )
+		. '<input type="hidden" name="wir_mittendrin_import_action" value="' . esc_attr( $action ) . '">' . $extra
+		. '<p><button class="' . esc_attr( $class ) . '">' . esc_html( $label ) . '</button></p></form>';
+}
 
 /**
  * Bildschirm unter Werkzeuge.
@@ -504,12 +560,15 @@ function wir_mittendrin_import_screen(): void {
 		return;
 	}
 	$site    = wir_mittendrin_import_site();
-	$state   = get_option( WIR_MITTENDRIN_IMPORT_STATE );
+	$ready   = ! wir_mittendrin_import_missing();
 	$message = '';
-	if ( isset( $_POST['wir_mittendrin_import_action'] ) && check_admin_referer( 'wir_mittendrin_import' ) ) {
+	if ( $ready ) {
+		wir_mittendrin_import_convert();
+	}
+	if ( isset( $_POST['wir_mittendrin_import_action'] ) && check_admin_referer( 'wir_mittendrin_import' ) && $ready ) {
 		$action = sanitize_key( wp_unslash( $_POST['wir_mittendrin_import_action'] ) );
 		try {
-			if ( 'import' === $action && ! $state && ! wir_mittendrin_import_missing() ) {
+			if ( 'import' === $action && ! wir_mittendrin_import_unchanged() ) {
 				$result  = wir_mittendrin_import_import();
 				$message = '<div class="notice notice-success"><p><strong>Import abgeschlossen.</strong> ';
 				foreach ( $result['created'] as $label => $n ) {
@@ -521,21 +580,20 @@ function wir_mittendrin_import_screen(): void {
 				}
 				$message .= '<p><a class="button button-primary" href="' . esc_url( home_url( '/' ) ) . '">Webseite ansehen</a></p></div>';
 			} elseif ( 'remove' === $action ) {
-				$result  = wir_mittendrin_import_remove();
-				$message = '<div class="notice notice-success"><p><strong>' . esc_html( $result['removed'] . ' importierte Inhalte entfernt.' ) . '</strong></p>';
-				if ( $result['kept'] ) {
-					$message .= '<p>Behalten, weil du sie geändert hast oder sie noch verwendet werden:</p><ul style="list-style:disc;margin-left:2em">';
-					foreach ( $result['kept'] as $item ) {
-						$message .= '<li>' . esc_html( $item ) . '</li>';
-					}
-					$message .= '</ul>';
-				}
-				$message .= '</div>';
+				$result  = \WirMittendrin\Core\Demo\Remover::remove( WIR_MITTENDRIN_IMPORT_SET );
+				$message = '<div class="notice notice-success"><p><strong>' . esc_html( $result['removed'] . ' importierte Inhalte in den Papierkorb gelegt.' ) . '</strong>'
+					. ( $result['restored'] ? ' Zurückgesetzt: ' . esc_html( implode( ', ', $result['restored'] ) ) . '.' : '' ) . '</p></div>';
+			} elseif ( 'remove_media' === $action && ! empty( $_POST['wir_mittendrin_import_confirm'] ) ) {
+				$result  = \WirMittendrin\Core\Demo\Remover::remove_media( WIR_MITTENDRIN_IMPORT_SET );
+				$message = '<div class="notice notice-success"><p><strong>' . esc_html( $result['removed'] . ' Bilder und Dokumente gelöscht.' ) . '</strong></p></div>';
+			} elseif ( 'adopt' === $action ) {
+				$kept    = array_column( \WirMittendrin\Core\Demo\Remover::preview( WIR_MITTENDRIN_IMPORT_SET )['kept'], 'id' );
+				$count   = \WirMittendrin\Core\Demo\Remover::adopt( $kept );
+				$message = '<div class="notice notice-success"><p>' . esc_html( $count . ' Inhalte gehören jetzt dir und werden vom Entfernen nicht mehr erfasst.' ) . '</p></div>';
 			}//end if
 		} catch ( Throwable $e ) {
 			$message = '<div class="notice notice-error"><p>' . esc_html( 'Fehler: ' . $e->getMessage() ) . '</p></div>';
 		}//end try
-		$state = get_option( WIR_MITTENDRIN_IMPORT_STATE );
 	}//end if
 
 	echo '<div class="wrap"><h1>Wir mittendrin importieren</h1>';
@@ -544,13 +602,18 @@ function wir_mittendrin_import_screen(): void {
 	if ( 'production' === wp_get_environment_type() ) {
 		echo '<div class="notice notice-warning inline"><p>Diese Installation ist als Produktivseite gekennzeichnet. Importiere nur, wenn es sich um eine Testseite handelt.</p></div>';
 	}
-	$missing = wir_mittendrin_import_missing();
-	if ( $missing ) {
-		echo '<div class="notice notice-error inline"><p>Bitte zuerst aktivieren: ' . esc_html( implode( ', ', $missing ) ) . '.</p></div>';
+	if ( ! $ready ) {
+		echo '<div class="notice notice-error inline"><p>Bitte zuerst aktivieren: ' . esc_html( implode( ', ', wir_mittendrin_import_missing() ) ) . '.</p></div>';
 	}
 	echo '<p>Stand der Inhalte: ' . esc_html( wp_date( 'j. F Y, H:i', strtotime( (string) $site['source']['fetched'] ) ) ) . ' Uhr (gelesen von ' . esc_html( $site['source']['url'] ) . ').</p>';
 
-	if ( ! $state ) {
+	$preview = $ready ? \WirMittendrin\Core\Demo\Remover::preview( WIR_MITTENDRIN_IMPORT_SET ) : array(
+		'remove'    => array(),
+		'kept'      => array(),
+		'media'     => array(),
+		'keptMedia' => array(),
+	);
+	if ( ! $ready || ! wir_mittendrin_import_unchanged() ) {
 		echo '<h2>Was angelegt wird</h2><ul style="list-style:disc;margin-left:2em">';
 		echo '<li>' . esc_html( count( $site['pages'] ) ) . ' Seiten: ' . esc_html( implode( ', ', array_column( $site['pages'], 'title' ) ) ) . '</li>';
 		echo '<li>' . esc_html( count( $site['projects'] ) ) . ' Förderprojekte: ' . esc_html( implode( ', ', array_column( $site['projects'], 'title' ) ) ) . '</li>';
@@ -558,15 +621,24 @@ function wir_mittendrin_import_screen(): void {
 		echo '<li>Kontaktformular und Mitgliedschaftsanfrage (Empfänger: ' . esc_html( (string) get_option( 'admin_email' ) ) . ')</li>';
 		echo '<li>Spendenbox mit Bankverbindung, QR-Code und PayPal-Link; 2 Dokumente zum Herunterladen</li>';
 		echo '<li>' . esc_html( count( $site['media'] ) ) . ' Bilder und Dokumente in der Mediathek</li></ul>';
-		echo '<h2>Was überschrieben wird</h2><p>Titel und Untertitel der Webseite, Logo, Startseite, Seite für die Datenschutzerklärung, Vereinsdaten, Spendeneinstellungen, Schaltfläche im Kopfbereich und das Design (→ „Tradition“; das bisherige Design wird gesichert).</p>';
-		echo '<form method="post">';
-		wp_nonce_field( 'wir_mittendrin_import' );
-		echo '<input type="hidden" name="wir_mittendrin_import_action" value="import"><p><button class="button button-primary button-hero"' . ( $missing ? ' disabled' : '' ) . '>Jetzt importieren</button></p></form>';
-	} else {
-		echo '<p><strong>Importiert am ' . esc_html( (string) $state['imported'] ) . '.</strong></p>';
-		echo '<form method="post">';
-		wp_nonce_field( 'wir_mittendrin_import' );
-		echo '<input type="hidden" name="wir_mittendrin_import_action" value="remove"><p><button class="button">Importierte Inhalte entfernen</button> <span class="description">Löscht nur, was du nicht geändert hast. Danach kannst du erneut importieren.</span></p></form>';
+		echo '<h2>Was geändert wird</h2><p>Titel und Untertitel der Webseite, Logo, Startseite, Seite für die Datenschutzerklärung, Vereinsdaten, Spendeneinstellungen, Schaltfläche im Kopfbereich und das Design (→ „Tradition“; das bisherige Design wird gesichert). Beim Entfernen geht all das auf den Stand vor dem Import zurück, soweit du es nicht selbst geändert hast.</p>';
+		if ( $ready ) {
+			echo wir_mittendrin_import_form( 'import', 'Jetzt importieren', '', 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+		}
+	}
+	if ( $preview['remove'] ) {
+		echo '<h2>Entfernen</h2><p>' . esc_html( count( $preview['remove'] ) ) . ' unveränderte Inhalte kommen in den Papierkorb:</p>';
+		echo wir_mittendrin_import_list( $preview['remove'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+		echo wir_mittendrin_import_form( 'remove', 'In den Papierkorb legen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+	}
+	if ( $preview['kept'] ) {
+		echo '<h2>Bleibt stehen</h2>';
+		echo wir_mittendrin_import_list( $preview['kept'] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+		echo wir_mittendrin_import_form( 'adopt', 'Als eigene Inhalte übernehmen' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+	}
+	if ( ! $preview['remove'] && $preview['media'] ) {
+		echo '<h2>Ungenutzte Bilder und Dokumente</h2><p>' . esc_html( count( $preview['media'] ) ) . ' Dateien aus dem Import werden nirgends mehr verwendet. Sie werden erst gelöscht, wenn du es bestätigst – endgültig; Seiten aus dem Papierkorb haben danach keine Bilder mehr.</p>';
+		echo wir_mittendrin_import_form( 'remove_media', 'Bilder und Dokumente löschen', '<p><label><input type="checkbox" name="wir_mittendrin_import_confirm" value="1" required> Ja, endgültig löschen</label></p>', 'button button-link-delete' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
 	}
 
 	echo '<h2>Bitte prüfen</h2><ul style="list-style:disc;margin-left:2em">';
@@ -574,4 +646,16 @@ function wir_mittendrin_import_screen(): void {
 		echo '<li>' . esc_html( $item ) . '</li>';
 	}
 	echo '</ul></div>';
+}
+
+/**
+ * Liegt ein unveränderter Import vor (dann erst entfernen, nicht doppelt anlegen)?
+ */
+function wir_mittendrin_import_unchanged(): bool {
+	foreach ( \WirMittendrin\Core\Demo\DemoSets::items( WIR_MITTENDRIN_IMPORT_SET, false ) as $post ) {
+		if ( \WirMittendrin\Core\Demo\Fingerprint::unchanged( $post ) ) {
+			return true;
+		}
+	}
+	return false;
 }

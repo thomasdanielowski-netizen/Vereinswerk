@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T12:05:35+00:00\n"
+"POT-Creation-Date: 2026-11-29T12:26:53+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -244,59 +244,93 @@ msgstr "Alle"
 msgid "%d images shown"
 msgstr "%d Bilder angezeigt"
 
-#: src/Demo/ModuleSamples.php:340
+#: src/Demo/DemoRest.php:38
+msgid "Example"
+msgstr "Beispiel"
+
+#: src/Demo/Importer.php:79
+msgid "This demo website does not exist."
+msgstr "Diese Demo-Webseite gibt es nicht."
+
+#: src/Demo/Importer.php:82
+msgid "This demo website has already been imported. Remove it first if you want to import it again."
+msgstr "Diese Demo-Webseite wurde schon importiert. Entferne sie zuerst, wenn du sie noch einmal importieren möchtest."
+
+#: src/Demo/Importer.php:126
+msgid "The design could not be switched."
+msgstr "Das Design konnte nicht gewechselt werden."
+
+#. translators: %s: title of an entry.
+#: src/Demo/Importer.php:234
+#, php-format
+msgid "“%s” was skipped because its module is switched off."
+msgstr "„%s“ wurde übersprungen, weil das Modul ausgeschaltet ist."
+
+#. translators: %s: page title.
+#: src/Demo/Importer.php:286
+#, php-format
+msgid "The page “%s” already exists and was kept; the demo page was skipped."
+msgstr "Die Seite „%s“ gibt es schon; sie bleibt, und die Demo-Seite wurde übersprungen."
+
+#. translators: %s: name of the demo club.
+#: src/Demo/Importer.php:390
+#, php-format
+msgid "Main menu (demo: %s)"
+msgstr "Hauptmenü (Demo: %s)"
+
+#: src/Demo/ModuleSamples.php:280
 msgid "Anna Beispiel"
 msgstr "Anna Beispiel"
 
-#: src/Demo/ModuleSamples.php:340
+#: src/Demo/ModuleSamples.php:280
 msgid "Chair"
 msgstr "Vorsitz"
 
-#: src/Demo/ModuleSamples.php:340
+#: src/Demo/ModuleSamples.php:280
 msgid "Anna has been leading the club since 2019 and is the first point of contact for partners and the press."
 msgstr "Anna leitet den Verein seit 2019 und ist erste Ansprechpartnerin für Partner und Presse."
 
-#: src/Demo/ModuleSamples.php:341
+#: src/Demo/ModuleSamples.php:281
 msgid "Ben Muster"
 msgstr "Ben Muster"
 
-#: src/Demo/ModuleSamples.php:341
+#: src/Demo/ModuleSamples.php:281
 msgid "Deputy chair"
 msgstr "Stellvertretender Vorsitz"
 
-#: src/Demo/ModuleSamples.php:341
+#: src/Demo/ModuleSamples.php:281
 msgid "Ben looks after the projects and the volunteers."
 msgstr "Ben kümmert sich um die Projekte und die Ehrenamtlichen."
 
-#: src/Demo/ModuleSamples.php:342
+#: src/Demo/ModuleSamples.php:282
 msgid "Clara Probe"
 msgstr "Clara Probe"
 
-#: src/Demo/ModuleSamples.php:342
+#: src/Demo/ModuleSamples.php:282
 msgid "Treasurer"
 msgstr "Kasse"
 
-#: src/Demo/ModuleSamples.php:342
+#: src/Demo/ModuleSamples.php:282
 msgid "Clara keeps an eye on the money and answers questions about donations and membership fees."
 msgstr "Clara behält die Finanzen im Blick und beantwortet Fragen zu Spenden und Mitgliedsbeiträgen."
 
-#: src/Demo/ModuleSamples.php:343
+#: src/Demo/ModuleSamples.php:283
 msgid "David Vorlage"
 msgstr "David Vorlage"
 
-#: src/Demo/ModuleSamples.php:343
+#: src/Demo/ModuleSamples.php:283
 msgid "Garden project"
 msgstr "Gartenprojekt"
 
-#: src/Demo/ModuleSamples.php:343
+#: src/Demo/ModuleSamples.php:283
 msgid "David coordinates the school garden together with the pupils."
 msgstr "David koordiniert den Schulgarten gemeinsam mit den Schülerinnen und Schülern."
 
-#: src/Demo/ModuleSamples.php:344
+#: src/Demo/ModuleSamples.php:284
 msgid "Emma Entwurf"
 msgstr "Emma Entwurf"
 
-#: src/Demo/ModuleSamples.php:344
+#: src/Demo/ModuleSamples.php:284
 #: src/Modules/Events/Module.php:67
 #: src/Modules/Events/Module.php:82
 #: src/Modules/Events/Module.php:83
@@ -306,66 +340,66 @@ msgstr "Emma Entwurf"
 msgid "Events"
 msgstr "Veranstaltungen"
 
-#: src/Demo/ModuleSamples.php:344
+#: src/Demo/ModuleSamples.php:284
 msgid "Emma plans the festivals and the regular get-togethers."
 msgstr "Emma plant die Feste und die regelmäßigen Treffen."
 
-#: src/Demo/ModuleSamples.php:345
+#: src/Demo/ModuleSamples.php:285
 msgid "Finn Platzhalter"
 msgstr "Finn Platzhalter"
 
-#: src/Demo/ModuleSamples.php:345
-#: src/Demo/ModuleSamples.php:445
+#: src/Demo/ModuleSamples.php:285
+#: src/Demo/ModuleSamples.php:385
 msgid "Neighbourhood help"
 msgstr "Nachbarschaftshilfe"
 
-#: src/Demo/ModuleSamples.php:345
+#: src/Demo/ModuleSamples.php:285
 msgid "Finn helps out wherever a hand is needed."
 msgstr "Finn packt mit an, wo eine helfende Hand gebraucht wird."
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:358
+#: src/Demo/ModuleSamples.php:298
 #, php-format
 msgid "Sample picture for %s (no real person)"
 msgstr "Beispielbild für %s (keine echte Person)"
 
-#: src/Demo/ModuleSamples.php:381
+#: src/Demo/ModuleSamples.php:321
 msgid "Bakery Example"
 msgstr "Bäckerei Beispiel"
 
-#: src/Demo/ModuleSamples.php:381
-#: src/Demo/ModuleSamples.php:382
-#: src/Demo/ModuleSamples.php:383
+#: src/Demo/ModuleSamples.php:321
+#: src/Demo/ModuleSamples.php:322
+#: src/Demo/ModuleSamples.php:323
 msgid "Sponsors"
 msgstr "Sponsoren"
 
-#: src/Demo/ModuleSamples.php:381
+#: src/Demo/ModuleSamples.php:321
 msgid "Provides bread and cakes for our festivals."
 msgstr "Liefert Brot und Kuchen für unsere Feste."
 
-#: src/Demo/ModuleSamples.php:382
+#: src/Demo/ModuleSamples.php:322
 msgid "Sample Savings Bank"
 msgstr "Musterbank"
 
-#: src/Demo/ModuleSamples.php:382
+#: src/Demo/ModuleSamples.php:322
 msgid "Supports the school garden with a donation."
 msgstr "Unterstützt den Schulgarten mit einer Spende."
 
-#: src/Demo/ModuleSamples.php:383
+#: src/Demo/ModuleSamples.php:323
 msgid "Sample Town Utilities"
 msgstr "Stadtwerke Musterstadt"
 
-#: src/Demo/ModuleSamples.php:383
+#: src/Demo/ModuleSamples.php:323
 msgid "Pays the water for the garden."
 msgstr "Übernimmt das Wasser für den Garten."
 
-#: src/Demo/ModuleSamples.php:384
+#: src/Demo/ModuleSamples.php:324
 msgid "Greenfinch Garden Centre"
 msgstr "Gartencenter Grünfink"
 
-#: src/Demo/ModuleSamples.php:384
-#: src/Demo/ModuleSamples.php:385
-#: src/Demo/ModuleSamples.php:386
+#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:326
 #: src/Modules/Details.php:54
 #: src/Modules/Partners/Module.php:51
 #: src/Modules/Partners/Module.php:66
@@ -373,178 +407,178 @@ msgstr "Gartencenter Grünfink"
 msgid "Partners"
 msgstr "Partner"
 
-#: src/Demo/ModuleSamples.php:384
+#: src/Demo/ModuleSamples.php:324
 msgid "Advises us on plants and seeds."
 msgstr "Berät uns bei Pflanzen und Saatgut."
 
-#: src/Demo/ModuleSamples.php:385
+#: src/Demo/ModuleSamples.php:325
 msgid "Paper Plane Print Shop"
 msgstr "Druckerei Papierflieger"
 
-#: src/Demo/ModuleSamples.php:385
+#: src/Demo/ModuleSamples.php:325
 msgid "Prints our flyers at a reduced price."
 msgstr "Druckt unsere Flyer zum Sonderpreis."
 
-#: src/Demo/ModuleSamples.php:386
+#: src/Demo/ModuleSamples.php:326
 msgid "Sample Village Sports Club"
 msgstr "Sportverein Beispielhausen"
 
-#: src/Demo/ModuleSamples.php:386
+#: src/Demo/ModuleSamples.php:326
 msgid "Organises the children’s games at the summer festival with us."
 msgstr "Organisiert mit uns die Kinderspiele beim Sommerfest."
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:398
+#: src/Demo/ModuleSamples.php:338
 #, php-format
 msgid "Sample logo of %s"
 msgstr "Beispiel-Logo von %s"
 
-#: src/Demo/ModuleSamples.php:422
-#: src/Demo/ModuleSamples.php:570
+#: src/Demo/ModuleSamples.php:362
+#: src/Demo/ModuleSamples.php:510
 msgid "School garden"
 msgstr "Schulgarten"
 
-#: src/Demo/ModuleSamples.php:423
+#: src/Demo/ModuleSamples.php:363
 msgid "Pupils plant a garden and learn where food comes from."
 msgstr "Schülerinnen und Schüler legen einen Garten an und lernen, woher Essen kommt."
 
-#: src/Demo/ModuleSamples.php:424
+#: src/Demo/ModuleSamples.php:364
 msgid "Together with the primary school we are creating a garden with raised beds, a herb spiral and a small greenhouse. The children sow, water and harvest – and cook together at the end of the season."
 msgstr "Gemeinsam mit der Grundschule legen wir einen Garten mit Hochbeeten, einer Kräuterspirale und einem kleinen Gewächshaus an. Die Kinder säen, gießen und ernten – und kochen am Ende der Saison zusammen."
 
-#: src/Demo/ModuleSamples.php:426
+#: src/Demo/ModuleSamples.php:366
 msgid "Environment"
 msgstr "Umwelt"
 
-#: src/Demo/ModuleSamples.php:437
+#: src/Demo/ModuleSamples.php:377
 msgid "Report in the local newspaper"
 msgstr "Bericht in der Lokalzeitung"
 
-#: src/Demo/ModuleSamples.php:446
+#: src/Demo/ModuleSamples.php:386
 msgid "Volunteers help older neighbours with shopping and small errands."
 msgstr "Ehrenamtliche helfen älteren Nachbarinnen und Nachbarn beim Einkaufen und bei kleinen Erledigungen."
 
-#: src/Demo/ModuleSamples.php:447
+#: src/Demo/ModuleSamples.php:387
 msgid "Our volunteers go shopping, accompany people to the doctor or simply come by for a chat. Anyone who needs help or wants to help can contact us."
 msgstr "Unsere Ehrenamtlichen gehen einkaufen, begleiten zum Arzt oder kommen einfach auf einen Plausch vorbei. Wer Hilfe braucht oder helfen möchte, meldet sich bei uns."
 
-#: src/Demo/ModuleSamples.php:449
+#: src/Demo/ModuleSamples.php:389
 msgid "Social"
 msgstr "Soziales"
 
-#: src/Demo/ModuleSamples.php:457
+#: src/Demo/ModuleSamples.php:397
 msgid "Playground on Linden Street"
 msgstr "Spielplatz Lindenweg"
 
-#: src/Demo/ModuleSamples.php:458
+#: src/Demo/ModuleSamples.php:398
 msgid "A new, accessible playground for the neighbourhood."
 msgstr "Ein neuer, barrierefreier Spielplatz für das Viertel."
 
-#: src/Demo/ModuleSamples.php:459
+#: src/Demo/ModuleSamples.php:399
 msgid "The old playground is to be replaced by a new one that children with and without disabilities can use together. Planning is under way with the town."
 msgstr "Der alte Spielplatz soll einem neuen weichen, den Kinder mit und ohne Behinderung gemeinsam nutzen können. Die Planung mit der Stadt läuft."
 
-#: src/Demo/ModuleSamples.php:461
+#: src/Demo/ModuleSamples.php:401
 msgid "Children and young people"
 msgstr "Kinder und Jugendliche"
 
 #. translators: %s: Projekt.
-#: src/Demo/ModuleSamples.php:483
+#: src/Demo/ModuleSamples.php:423
 #, php-format
 msgid "Sample picture for the project “%s”"
 msgstr "Beispielbild für das Projekt „%s“"
 
-#: src/Demo/ModuleSamples.php:510
+#: src/Demo/ModuleSamples.php:450
 msgid "Summer festival"
 msgstr "Sommerfest"
 
-#: src/Demo/ModuleSamples.php:511
+#: src/Demo/ModuleSamples.php:451
 msgid "Music, games for children, cake and a lot of good company."
 msgstr "Musik, Spiele für Kinder, Kuchen und viel gute Gesellschaft."
 
-#: src/Demo/ModuleSamples.php:512
+#: src/Demo/ModuleSamples.php:452
 msgid "Our big summer festival on the meadow behind the club house. There is live music, a children’s programme and a cake buffet. Everyone is welcome."
 msgstr "Unser großes Sommerfest auf der Wiese hinter dem Vereinsheim. Es gibt Livemusik, ein Kinderprogramm und ein Kuchenbuffet. Alle sind willkommen."
 
-#: src/Demo/ModuleSamples.php:514
+#: src/Demo/ModuleSamples.php:454
 msgid "Festivals"
 msgstr "Feste"
 
-#: src/Demo/ModuleSamples.php:518
+#: src/Demo/ModuleSamples.php:458
 msgid "Meadow behind the club house"
 msgstr "Wiese hinter dem Vereinsheim"
 
-#: src/Demo/ModuleSamples.php:519
-#: src/Demo/ModuleSamples.php:536
-#: src/Demo/ModuleSamples.php:556
+#: src/Demo/ModuleSamples.php:459
+#: src/Demo/ModuleSamples.php:476
+#: src/Demo/ModuleSamples.php:496
 msgid ""
 "Sample Street 1\n"
 "12345 Sample Town"
 msgstr "Musterstraße 1\n12345 Musterstadt"
 
-#: src/Demo/ModuleSamples.php:520
+#: src/Demo/ModuleSamples.php:460
 msgid "Free admission"
 msgstr "Eintritt frei"
 
-#: src/Demo/ModuleSamples.php:521
+#: src/Demo/ModuleSamples.php:461
 msgid "No registration needed. If you would like to bring a cake, please let us know."
 msgstr "Keine Anmeldung nötig. Wenn du einen Kuchen mitbringen möchtest, sag uns bitte Bescheid."
 
-#: src/Demo/ModuleSamples.php:527
+#: src/Demo/ModuleSamples.php:467
 msgid "Open get-together"
 msgstr "Offener Stammtisch"
 
-#: src/Demo/ModuleSamples.php:528
+#: src/Demo/ModuleSamples.php:468
 msgid "Every Tuesday evening: meet, talk, plan."
 msgstr "Jeden Dienstagabend: treffen, reden, planen."
 
-#: src/Demo/ModuleSamples.php:529
+#: src/Demo/ModuleSamples.php:469
 msgid "Members and everyone interested meet every Tuesday in the club house. No registration, just drop by."
 msgstr "Mitglieder und alle Interessierten treffen sich jeden Dienstag im Vereinsheim. Ohne Anmeldung, komm einfach vorbei."
 
-#: src/Demo/ModuleSamples.php:531
-#: src/Demo/ModuleSamples.php:551
+#: src/Demo/ModuleSamples.php:471
+#: src/Demo/ModuleSamples.php:491
 msgid "Meetings"
 msgstr "Treffen"
 
-#: src/Demo/ModuleSamples.php:535
-#: src/Demo/ModuleSamples.php:555
+#: src/Demo/ModuleSamples.php:475
+#: src/Demo/ModuleSamples.php:495
 msgid "Club house"
 msgstr "Vereinsheim"
 
-#: src/Demo/ModuleSamples.php:537
+#: src/Demo/ModuleSamples.php:477
 msgid "Free"
 msgstr "Kostenlos"
 
-#: src/Demo/ModuleSamples.php:547
+#: src/Demo/ModuleSamples.php:487
 msgid "Annual general meeting"
 msgstr "Mitgliederversammlung"
 
-#: src/Demo/ModuleSamples.php:548
+#: src/Demo/ModuleSamples.php:488
 msgid "Review of the year, report of the board, elections."
 msgstr "Jahresrückblick, Bericht des Vorstands, Wahlen."
 
-#: src/Demo/ModuleSamples.php:549
+#: src/Demo/ModuleSamples.php:489
 msgid "All members are cordially invited. The agenda will be sent by email two weeks in advance."
 msgstr "Alle Mitglieder sind herzlich eingeladen. Die Tagesordnung kommt zwei Wochen vorher per E-Mail."
 
-#: src/Demo/ModuleSamples.php:557
+#: src/Demo/ModuleSamples.php:497
 msgid "Only members are entitled to vote."
 msgstr "Stimmberechtigt sind nur Mitglieder."
 
-#: src/Demo/ModuleSamples.php:562
+#: src/Demo/ModuleSamples.php:502
 msgid "Autumn clean-up in the school garden"
 msgstr "Herbstputz im Schulgarten"
 
-#: src/Demo/ModuleSamples.php:563
+#: src/Demo/ModuleSamples.php:503
 msgid "We prepared the beds for the winter together."
 msgstr "Gemeinsam haben wir die Beete winterfest gemacht."
 
-#: src/Demo/ModuleSamples.php:564
+#: src/Demo/ModuleSamples.php:504
 msgid "Thank you to the 25 helpers who came along!"
 msgstr "Danke an die 25 Helferinnen und Helfer, die mitgemacht haben!"
 
-#: src/Demo/ModuleSamples.php:566
+#: src/Demo/ModuleSamples.php:506
 #: src/Modules/Forms/Kinds.php:171
 #: src/Modules/Projects/Module.php:66
 #: src/Modules/Projects/Module.php:81
@@ -554,10 +588,47 @@ msgid "Projects"
 msgstr "Projekte"
 
 #. translators: %s: Veranstaltung.
-#: src/Demo/ModuleSamples.php:584
+#: src/Demo/ModuleSamples.php:524
 #, php-format
 msgid "Sample picture for “%s”"
 msgstr "Beispielbild für „%s“"
+
+#: src/Demo/Remover.php:284
+#: src/Demo/UsageCheck.php:180
+msgid "Front page"
+msgstr "Startseite"
+
+#: src/Demo/Remover.php:307
+msgid "Design"
+msgstr "Design"
+
+#: src/Demo/UsageCheck.php:178
+msgid "Logo of the website"
+msgstr "Logo der Webseite"
+
+#: src/Demo/UsageCheck.php:179
+msgid "Site icon"
+msgstr "Website-Symbol"
+
+#: src/Demo/UsageCheck.php:181
+msgid "Page for posts"
+msgstr "Seite für Beiträge"
+
+#: src/Demo/UsageCheck.php:182
+msgid "Privacy policy page"
+msgstr "Seite für die Datenschutzerklärung"
+
+#. translators: %s: name of a setting.
+#: src/Demo/UsageCheck.php:222
+#, php-format
+msgid "Setting “%s”"
+msgstr "Einstellung „%s“"
+
+#. translators: 1: kind of content (page, menu …), 2: its title.
+#: src/Demo/UsageCheck.php:239
+#, php-format
+msgid "%1$s “%2$s”"
+msgstr "%1$s „%2$s“"
 
 #. translators: 1: installed WordPress version, 2: required version.
 #: src/kernel/Compat/Requirements.php:39

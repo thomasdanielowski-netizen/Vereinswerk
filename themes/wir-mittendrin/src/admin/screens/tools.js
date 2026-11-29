@@ -4,7 +4,7 @@
  * werden erst mit „Veröffentlichen“ wirksam; Design-Sicherungen wirken sofort und sind selbst
  * wieder gesichert.
  */
-import { Button } from '@wordpress/components';
+import { Button, CheckboxControl } from '@wordpress/components';
 import { useCallback, useEffect, useState } from '@wordpress/element';
 import { __, sprintf } from '@wordpress/i18n';
 import {
@@ -18,6 +18,7 @@ import { useApp } from '../context';
 import { formatTime } from '../hooks/use-section';
 import { routeForSetting } from './index-entries';
 import { Loading } from '../components/screen-states';
+import DemoRemoval from '../components/demo-removal';
 
 const SECTIONS = () => [
 	{
@@ -170,6 +171,156 @@ function DesignBackups() {
 	);
 }
 
+/**
+ * Demo-Webseiten (A37, ADR-021): je Design ein Beispielverein mit allen Seitentypen.
+ */
+function DemoWebsites() {
+	const { notify } = useApp();
+	const [ data, setData ] = useState( null );
+	const [ confirm, setConfirm ] = useState( null );
+	const [ switchDesign, setSwitchDesign ] = useState( true );
+	const [ busy, setBusy ] = useState( false );
+	const load = useCallback(
+		() =>
+			api( '/demo' )
+				.then( setData )
+				.catch( () => setData( { sets: [] } ) ),
+		[]
+	);
+	useEffect( () => {
+		load();
+	}, [ load ] );
+	if ( ! data ) {
+		return <Loading />;
+	}
+	if ( ! data.sets.length ) {
+		return (
+			<p className="vw-muted">
+				{ __( 'No demo websites are available.', 'wir-mittendrin' ) }
+			</p>
+		);
+	}
+	const run = async () => {
+		const set = confirm;
+		setConfirm( null );
+		setBusy( true );
+		try {
+			const result = await api( `/demo/${ set.id }`, {
+				method: 'POST',
+				data: { design: switchDesign },
+			} );
+			notify(
+				sprintf(
+					/* translators: %d: number of pages. */
+					__(
+						'Demo website created with %d pages. Look at it on the website.',
+						'wir-mittendrin'
+					),
+					result.pages
+				)
+			);
+			await load();
+		} catch ( e ) {
+			notify( errorText( e ), [], 'error' );
+		}
+		setBusy( false );
+	};
+	return (
+		<>
+			<ul className="vw-list vw-demo-list">
+				{ data.sets.map( ( set ) => (
+					<li key={ set.id }>
+						<span>
+							<strong>{ set.title }</strong>
+							{ set.club && (
+								<span className="vw-muted">
+									{ ' ' }
+									· { set.club }
+								</span>
+							) }
+							{ set.description && (
+								<span className="vw-muted vw-block">
+									{ set.description }
+								</span>
+							) }
+							{ set.installed && (
+								<span className="vw-muted vw-block">
+									{ sprintf(
+										/* translators: 1: number of entries, 2: changed entries. */
+										__(
+											'Imported: %1$d entries, %2$d of them changed by you.',
+											'wir-mittendrin'
+										),
+										set.count,
+										set.changed
+									) }
+								</span>
+							) }
+						</span>
+						{ set.installed ? (
+							<DemoRemoval
+								set={ set.id }
+								label={ __( 'Remove…', 'wir-mittendrin' ) }
+								onDone={ load }
+							/>
+						) : (
+							<Button
+								variant="secondary"
+								disabled={ busy }
+								isBusy={ busy }
+								onClick={ () => {
+									setSwitchDesign(
+										set.design !== data.design
+									);
+									setConfirm( set );
+								} }
+							>
+								{ __( 'Import…', 'wir-mittendrin' ) }
+							</Button>
+						) }
+					</li>
+				) ) }
+			</ul>
+			{ confirm && (
+				<ConfirmDialog
+					title={ sprintf(
+						/* translators: %s: name of the demo website. */
+						__( 'Import the demo website “%s”?', 'wir-mittendrin' ),
+						confirm.title
+					) }
+					confirmLabel={ __( 'Import', 'wir-mittendrin' ) }
+					onConfirm={ run }
+					onCancel={ () => setConfirm( null ) }
+				>
+					<p>
+						{ __(
+							'Pages, posts, projects, events, people, partners and pictures of a sample club are added. Nothing you have made is overwritten: pages with an address that already exists are skipped, and only empty organisation details are filled.',
+							'wir-mittendrin'
+						) }
+					</p>
+					<p>
+						{ __(
+							'Everything is marked as demo content and can be removed again here. Content you change is kept.',
+							'wir-mittendrin'
+						) }
+					</p>
+					{ confirm.design && confirm.design !== data.design && (
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							label={ __(
+								'Switch to the matching design (your current design is saved and comes back when you remove the demo)',
+								'wir-mittendrin'
+							) }
+							checked={ switchDesign }
+							onChange={ setSwitchDesign }
+						/>
+					) }
+				</ConfirmDialog>
+			) }
+		</>
+	);
+}
+
 function SettingsBackups( { section } ) {
 	const { notify, refreshDrafts } = useApp();
 	const [ items, setItems ] = useState( null );
@@ -288,6 +439,20 @@ export default function Tools() {
 						{ __( 'Design backups', 'wir-mittendrin' ) }
 					</h2>
 					<DesignBackups />
+				</section>
+			) }
+			{ config.pluginActive && can.manage && (
+				<section className="vw-card" aria-labelledby="vw-demo-sites">
+					<h2 id="vw-demo-sites" className="vw-card__title">
+						{ __( 'Demo websites', 'wir-mittendrin' ) }
+					</h2>
+					<p className="vw-muted">
+						{ __(
+							'A complete sample club for each design – to try things out, for training and to compare the designs.',
+							'wir-mittendrin'
+						) }
+					</p>
+					<DemoWebsites />
 				</section>
 			) }
 			{ sections.map( ( section ) => (

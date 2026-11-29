@@ -1787,3 +1787,13 @@
 .vw-text-error {
 	color: var(--vwa-bad);
 }
+
+/* Demo-Webseiten (A37) */
+.vw-block {
+	display: block;
+}
+
+.vw-demo-list li > span {
+	flex: 1 1 260px;
+	min-width: 0;
+}
