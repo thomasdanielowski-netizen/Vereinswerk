@@ -65,7 +65,7 @@ final class ModuleSamples {
 	public static function posts(): array {
 		return get_posts(
 			array(
-				'post_type'      => array( 'vw_project', 'vw_event', 'vw_person', 'vw_partner' ),
+				'post_type'      => array( 'vw_project', 'vw_event', 'vw_person', 'vw_partner', 'vw_form' ),
 				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
 				'posts_per_page' => 100,
 				'meta_key'       => self::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Verwaltung.
@@ -93,7 +93,7 @@ final class ModuleSamples {
 			'installed' => (bool) $posts,
 			'count'     => count( $posts ),
 			'changed'   => $changed,
-			'modules'   => array_values( array_intersect( array_keys( ModuleRegistry::active() ), array( 'projects', 'events', 'people', 'partners' ) ) ),
+			'modules'   => array_values( array_intersect( array_keys( ModuleRegistry::active() ), array( 'projects', 'events', 'people', 'partners', 'forms' ) ) ),
 		);
 	}
 
@@ -162,6 +162,14 @@ final class ModuleSamples {
 		}
 		if ( isset( $on['events'] ) ) {
 			$created = array_merge( $created, self::events( $people ) );
+		}
+		if ( isset( $on['forms'] ) ) {
+			// Ein Kontaktformular (Teilphase 6b); Nachrichten gehen an die Vereinsadresse.
+			$form = \WirMittendrin\Core\Modules\Forms\Kinds::create( 'contact' );
+			if ( is_int( $form ) ) {
+				update_post_meta( $form, self::META, self::SET );
+				$created[] = $form;
+			}
 		}
 		$created = array_merge( $created, $people, $partner );
 		foreach ( $created as $id ) {

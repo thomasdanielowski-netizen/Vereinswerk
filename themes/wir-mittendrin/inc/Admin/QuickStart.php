@@ -308,6 +308,80 @@ final class QuickStart {
 	}
 
 	/**
+	 * Kontaktseite (A07.28): legt ein Kontaktformular mit Empfänger an und eine Seite, die es
+	 * zeigt (Vorlage „Kontakt mit Formular“). Beides braucht das Formularmodul des Plugins.
+	 *
+	 * @param array<string,mixed> $input Eingabe (title, recipient, addToMenu).
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public static function contact_page( array $input ) {
+		if ( ! class_exists( '\\WirMittendrin\\Core\\Modules\\Forms\\Kinds' ) || ! post_type_exists( 'vw_form' ) ) {
+			return new WP_Error( 'wir_mittendrin_module_off', __( 'The forms module is switched off.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$title     = sanitize_text_field( (string) ( $input['title'] ?? '' ) );
+		$raw       = trim( (string) ( $input['recipient'] ?? '' ) );
+		$recipient = sanitize_email( $raw );
+		if ( '' === $title ) {
+			return new WP_Error( 'wir_mittendrin_missing_title', __( 'Please enter a title.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		if ( '' !== $raw && ( '' === $recipient || ! is_email( $recipient ) ) ) {
+			return new WP_Error( 'wir_mittendrin_invalid_email', __( 'Please enter a valid email address.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$form = \WirMittendrin\Core\Modules\Forms\Kinds::create( 'contact', Assistant::in_site_locale( static fn() => __( 'Contact form', 'wir-mittendrin' ) ) );
+		if ( is_wp_error( $form ) ) {
+			return $form;
+		}
+		if ( '' !== $recipient ) {
+			update_post_meta( (int) $form, 'wm_recipients', $recipient );
+		}
+		$content = Assistant::in_site_locale( static fn() => PatternLibrary::content( 'wir-mittendrin/seite-kontakt-formular' ) );
+		$content = str_replace( '<!-- wp:wir-mittendrin/form {"kind":"contact"} /-->', '<!-- wp:wir-mittendrin/form {"formId":' . (int) $form . ',"kind":"contact"} /-->', $content );
+		$id      = Assistant::create_page( $title, $content, '', self::page_template( 'wir-mittendrin/seite-kontakt-formular' ) );
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+		$menu = ! empty( $input['addToMenu'] ) && current_user_can( 'edit_theme_options' ) && self::add_to_menu( array( $id ) );
+		return array_merge(
+			self::result( $id ),
+			array(
+				'addedToMenu' => $menu,
+				'formId'      => (int) $form,
+			)
+		);
+	}
+
+	/**
+	 * Spendenseite (A07.27): Seite mit Spendenbox (Vorlage „Spenden mit Spendenbox“); die
+	 * Bankverbindung kommt aus den Vereinsdaten.
+	 *
+	 * @param array<string,mixed> $input Eingabe (title, purpose, amounts, addToMenu).
+	 * @return array<string,mixed>|WP_Error
+	 */
+	public static function donation_page( array $input ) {
+		if ( ! \WP_Block_Type_Registry::get_instance()->is_registered( 'wir-mittendrin/donation' ) ) {
+			return new WP_Error( 'wir_mittendrin_module_off', __( 'The donations module is switched off.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$title = sanitize_text_field( (string) ( $input['title'] ?? '' ) );
+		if ( '' === $title ) {
+			return new WP_Error( 'wir_mittendrin_missing_title', __( 'Please enter a title.', 'wir-mittendrin' ), array( 'status' => 400 ) );
+		}
+		$attrs   = array(
+			'purpose' => sanitize_text_field( (string) ( $input['purpose'] ?? '' ) ),
+			'amounts' => sanitize_text_field( (string) ( $input['amounts'] ?? '' ) ),
+		);
+		$content = Assistant::in_site_locale( static fn() => PatternLibrary::content( 'wir-mittendrin/seite-spenden-online' ) );
+		$attrs   = array_filter( $attrs );
+		$json    = $attrs ? (string) wp_json_encode( $attrs ) : '{}';
+		$content = (string) preg_replace( '#<!-- wp:wir-mittendrin/donation \{[^}]*\} /-->#', '<!-- wp:wir-mittendrin/donation ' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $json ) . ' /-->', $content, 1 );
+		$id      = Assistant::create_page( $title, $content, '', self::page_template( 'wir-mittendrin/seite-spenden-online' ) );
+		if ( is_wp_error( $id ) ) {
+			return $id;
+		}
+		$menu = ! empty( $input['addToMenu'] ) && current_user_can( 'edit_theme_options' ) && self::add_to_menu( array( $id ) );
+		return array_merge( self::result( $id ), array( 'addedToMenu' => $menu ) );
+	}
+
+	/**
 	 * Ergebnis.
 	 *
 	 * @param int $id Beitrag.
@@ -326,11 +400,14 @@ final class QuickStart {
 	 */
 	public static function routes(): void {
 		$routes = array(
-			'startseite' => array( array( self::class, 'front_page' ), static fn(): bool => Capabilities::can( 'manage' ) && current_user_can( 'publish_pages' ) ),
-			'seite'      => array( array( self::class, 'page' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) ),
-			'beitrag'    => array( array( self::class, 'post' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_posts' ) ),
-			'navigation' => array( array( self::class, 'navigation' ), static fn(): bool => Capabilities::can( 'design' ) ),
-			'galerie'    => array( array( self::class, 'gallery' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) && current_user_can( 'upload_files' ) ),
+			'startseite'   => array( array( self::class, 'front_page' ), static fn(): bool => Capabilities::can( 'manage' ) && current_user_can( 'publish_pages' ) ),
+			'seite'        => array( array( self::class, 'page' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) ),
+			'beitrag'      => array( array( self::class, 'post' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_posts' ) ),
+			'navigation'   => array( array( self::class, 'navigation' ), static fn(): bool => Capabilities::can( 'design' ) ),
+			'galerie'      => array( array( self::class, 'gallery' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) && current_user_can( 'upload_files' ) ),
+			// phpcs:ignore WordPress.WP.Capabilities.Unknown -- Recht des Inhaltstyps „Formular“ (Plugin).
+			'kontaktseite' => array( array( self::class, 'contact_page' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) && current_user_can( 'publish_vw_forms' ) ),
+			'spendenseite' => array( array( self::class, 'donation_page' ), static fn(): bool => Capabilities::can( 'content' ) && current_user_can( 'edit_pages' ) ),
 		);
 		foreach ( $routes as $name => [ $callback, $permission ] ) {
 			register_rest_route(

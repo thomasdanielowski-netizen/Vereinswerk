@@ -84,6 +84,22 @@ export const flows = ( can, modules = [] ) =>
 				'wir-mittendrin'
 			),
 		},
+		modules.includes( 'donations' ) && {
+			id: 'spendenseite',
+			title: __( 'My donation page', 'wir-mittendrin' ),
+			description: __(
+				'Bank details with QR code, purpose and example amounts – a page asking for donations.',
+				'wir-mittendrin'
+			),
+		},
+		modules.includes( 'forms' ) && {
+			id: 'kontaktseite',
+			title: __( 'My contact page', 'wir-mittendrin' ),
+			description: __(
+				'A contact form with your email address and your contact details.',
+				'wir-mittendrin'
+			),
+		},
 		can.design && {
 			id: 'navigation',
 			title: __( 'Add pages to the menu', 'wir-mittendrin' ),

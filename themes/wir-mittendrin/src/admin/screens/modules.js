@@ -145,7 +145,7 @@ function SampleData() {
 			</h2>
 			<p>
 				{ __(
-					'Try out the modules with sample content: 3 projects, 4 events (one repeats weekly), 6 people and 6 partners with neutral pictures. Sample content is marked and can be removed again; entries you have changed are kept.',
+					'Try out the modules with sample content: 3 projects, 4 events (one repeats weekly), 6 people, 6 partners with neutral pictures and a contact form. Sample content is marked and can be removed again; entries you have changed are kept.',
 					'wir-mittendrin'
 				) }
 			</p>

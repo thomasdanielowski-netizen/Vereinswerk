@@ -29,6 +29,12 @@ import Navigation from './screens/navigation';
 import Boxes from './screens/boxes';
 import Organization from './screens/organization';
 import Modules from './screens/modules';
+import {
+	DonationsScreen,
+	FormsScreen,
+	PrivacyScreen,
+	SeoScreen,
+} from './screens/plugin-settings';
 import AdminSettingsScreen from './screens/admin-settings';
 import Tools from './screens/tools';
 import Help from './screens/help';
@@ -63,6 +69,10 @@ const SCREENS = {
 	'/verwalten': ManageHub,
 	'/verwalten/vereinsdaten': Organization,
 	'/verwalten/module': Modules,
+	'/verwalten/formulare': FormsScreen,
+	'/verwalten/spenden': DonationsScreen,
+	'/verwalten/datenschutz': PrivacyScreen,
+	'/verwalten/suchmaschinen': SeoScreen,
 	'/verwalten/einstellungen': AdminSettingsScreen,
 	'/verwalten/werkzeuge': Tools,
 	'/hilfe': Help,
@@ -190,6 +200,20 @@ function PublishAll() {
 						) }
 						{ drafts.sections.admin && (
 							<li>{ __( 'Settings', 'wir-mittendrin' ) }</li>
+						) }
+						{ drafts.sections.forms && (
+							<li>{ __( 'Forms', 'wir-mittendrin' ) }</li>
+						) }
+						{ drafts.sections.donations && (
+							<li>{ __( 'Donations', 'wir-mittendrin' ) }</li>
+						) }
+						{ drafts.sections.privacy && (
+							<li>{ __( 'Privacy', 'wir-mittendrin' ) }</li>
+						) }
+						{ drafts.sections.seo && (
+							<li>
+								{ __( 'Search engines', 'wir-mittendrin' ) }
+							</li>
 						) }
 					</ul>
 					<p className="vw-muted">

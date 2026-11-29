@@ -4,11 +4,13 @@
  */
 import apiFetch from '@wordpress/api-fetch';
 import {
+	CheckboxControl,
+	Notice,
 	SelectControl,
 	TextControl,
 	TextareaControl,
 } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useEffect, useState } from '@wordpress/element';
 import { __ } from '@wordpress/i18n';
 
 /**
@@ -309,9 +311,202 @@ export function moduleFlows( Flow ) {
 		);
 	}
 
+	/**
+	 * Gemeinsamer Schritt „Ins Menü?“ (nur mit Gestaltungsrecht).
+	 *
+	 * @param {boolean}  menu    Wert.
+	 * @param {Function} setMenu Setzer.
+	 */
+	const menuStep = ( menu, setMenu ) => ( {
+		title: __( 'Show it in the menu?', 'wir-mittendrin' ),
+		body: (
+			<CheckboxControl
+				__nextHasNoMarginBottom
+				label={ __( 'Add the page to the menu', 'wir-mittendrin' ) }
+				help={ __(
+					'The menu entry appears as soon as the page is published.',
+					'wir-mittendrin'
+				) }
+				checked={ menu }
+				onChange={ setMenu }
+			/>
+		),
+	} );
+
+	function useOrganization() {
+		const [ org, setOrg ] = useState( null );
+		useEffect( () => {
+			apiFetch( { path: '/wir-mittendrin/v1/settings/organization' } )
+				.then( ( d ) => setOrg( d.values || {} ) )
+				.catch( () => setOrg( {} ) );
+		}, [] );
+		return org;
+	}
+
+	function ContactPageFlow() {
+		const org = useOrganization();
+		const [ title, setTitle ] = useState(
+			__( 'Contact', 'wir-mittendrin' )
+		);
+		const [ recipient, setRecipient ] = useState( null );
+		const [ menu, setMenu ] = useState( true );
+		const email = recipient ?? org?.email ?? '';
+		const valid =
+			email === '' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test( email );
+		return (
+			<Flow
+				type="kontaktseite"
+				data={ () => ( { title, recipient: email, addToMenu: menu } ) }
+				steps={ [
+					{
+						title: __(
+							'Who should receive the messages?',
+							'wir-mittendrin'
+						),
+						valid: title.trim() !== '' && valid,
+						body: (
+							<div className="vw-stack">
+								<TextControl
+									{ ...field }
+									label={ __(
+										'Title of the page',
+										'wir-mittendrin'
+									) }
+									value={ title }
+									onChange={ setTitle }
+								/>
+								<TextControl
+									{ ...field }
+									type="email"
+									label={ __(
+										'Email address for messages',
+										'wir-mittendrin'
+									) }
+									help={
+										valid
+											? __(
+													'Messages from the contact form arrive here. Use a general address of your organisation. Empty: the default recipient.',
+													'wir-mittendrin'
+												)
+											: __(
+													'Please enter a valid email address, for example info@example.org.',
+													'wir-mittendrin'
+												)
+									}
+									value={ email }
+									onChange={ setRecipient }
+								/>
+								<p className="vw-muted">
+									{ __(
+										'The page gets a contact form with name, email address, message and privacy consent, next to your contact details. Spam protection works without external services.',
+										'wir-mittendrin'
+									) }
+								</p>
+							</div>
+						),
+					},
+					menuStep( menu, setMenu ),
+				] }
+			/>
+		);
+	}
+
+	function DonationPageFlow() {
+		const org = useOrganization();
+		const [ title, setTitle ] = useState(
+			__( 'Donate', 'wir-mittendrin' )
+		);
+		const [ purpose, setPurpose ] = useState( '' );
+		const [ amounts, setAmounts ] = useState( '25, 50, 100' );
+		const [ menu, setMenu ] = useState( true );
+		const hasIban = !! org?.iban;
+		return (
+			<Flow
+				type="spendenseite"
+				data={ () => ( { title, purpose, amounts, addToMenu: menu } ) }
+				steps={ [
+					{
+						title: __( 'Your donation page', 'wir-mittendrin' ),
+						valid: title.trim() !== '',
+						body: (
+							<div className="vw-stack">
+								<TextControl
+									{ ...field }
+									label={ __(
+										'Title of the page',
+										'wir-mittendrin'
+									) }
+									value={ title }
+									onChange={ setTitle }
+								/>
+								{ hasIban ? (
+									<p className="vw-muted">
+										{ __(
+											'The bank details from your organisation details are shown, with a QR code for banking apps.',
+											'wir-mittendrin'
+										) }
+									</p>
+								) : (
+									<Notice
+										status="warning"
+										isDismissible={ false }
+									>
+										{ __(
+											'No bank details yet. Enter them under “Manage website › Organisation details” – they then appear on the page automatically.',
+											'wir-mittendrin'
+										) }
+									</Notice>
+								) }
+							</div>
+						),
+					},
+					{
+						title: __(
+							'Purpose and example amounts',
+							'wir-mittendrin'
+						),
+						body: (
+							<div className="vw-stack">
+								<TextControl
+									{ ...field }
+									label={ __(
+										'Purpose of payment',
+										'wir-mittendrin'
+									) }
+									help={ __(
+										'Empty: the default from “Manage website › Donations”.',
+										'wir-mittendrin'
+									) }
+									value={ purpose }
+									onChange={ setPurpose }
+								/>
+								<TextControl
+									{ ...field }
+									label={ __(
+										'Example amounts',
+										'wir-mittendrin'
+									) }
+									help={ __(
+										'Shown as a suggestion only – never as donations received.',
+										'wir-mittendrin'
+									) }
+									value={ amounts }
+									onChange={ setAmounts }
+								/>
+							</div>
+						),
+					},
+					menuStep( menu, setMenu ),
+				] }
+			/>
+		);
+	}
+
 	return {
 		projekt: ProjectFlow,
 		veranstaltung: EventFlow,
 		vorstand: BoardFlow,
+		kontaktseite: ContactPageFlow,
+		spendenseite: DonationPageFlow,
 	};
 }

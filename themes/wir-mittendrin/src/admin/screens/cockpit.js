@@ -561,6 +561,30 @@ export default function Cockpit() {
 					</Section>
 				) }
 
+				{ data.submissions && (
+					<Section
+						id="submissions"
+						title={ __( 'Stored messages', 'wir-mittendrin' ) }
+						hidden={ isHidden( 'submissions' ) }
+						onHide={ ( id ) => hide( 'hiddenSections', id ) }
+					>
+						<p>
+							{ sprintf(
+								/* translators: 1: messages in the last 7 days, 2: all stored messages. */
+								__(
+									'%1$d new in the last 7 days, %2$d stored in total.',
+									'wir-mittendrin'
+								),
+								data.submissions.week,
+								data.submissions.total
+							) }
+						</p>
+						<a href={ data.submissions.url }>
+							{ __( 'Open messages', 'wir-mittendrin' ) }
+						</a>
+					</Section>
+				) }
+
 				<Section
 					id="drafts"
 					title={ __( 'Drafts', 'wir-mittendrin' ) }

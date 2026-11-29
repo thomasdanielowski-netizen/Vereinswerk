@@ -88,6 +88,26 @@ export const NAV = () => [
 				plugin: true,
 			},
 			{
+				path: '/verwalten/formulare',
+				label: __( 'Forms', 'wir-mittendrin' ),
+				plugin: true,
+			},
+			{
+				path: '/verwalten/spenden',
+				label: __( 'Donations', 'wir-mittendrin' ),
+				plugin: true,
+			},
+			{
+				path: '/verwalten/datenschutz',
+				label: __( 'Privacy', 'wir-mittendrin' ),
+				plugin: true,
+			},
+			{
+				path: '/verwalten/suchmaschinen',
+				label: __( 'Search engines', 'wir-mittendrin' ),
+				plugin: true,
+			},
+			{
 				path: '/verwalten/einstellungen',
 				label: __( 'Settings', 'wir-mittendrin' ),
 			},
@@ -367,6 +387,10 @@ const SETTING_ROUTES = {
 		'*': '/verwalten/vereinsdaten',
 	},
 	modules: { '*': '/verwalten/module' },
+	forms: { '*': '/verwalten/formulare' },
+	donations: { '*': '/verwalten/spenden' },
+	privacy: { '*': '/verwalten/datenschutz' },
+	seo: { '*': '/verwalten/suchmaschinen' },
 	admin: { '*': '/verwalten/einstellungen' },
 };
 

@@ -410,7 +410,8 @@ class ContentModulesTest extends WP_UnitTestCase {
 	public function test_samples_install_and_remove_only_unchanged(): void {
 		wp_set_current_user( self::factory()->user->create( array( 'role' => 'administrator' ) ) );
 		$result = ModuleSamples::install();
-		$this->assertSame( 19, $result['created'] );
+		$this->assertSame( 20, $result['created'], '19 Einträge der Inhaltsmodule und ein Kontaktformular' );
+		$this->assertCount( 1, get_posts( array( 'post_type' => 'vw_form' ) ) );
 		$this->assertTrue( $result['installed'] );
 		$this->assertSame( 0, $result['changed'] );
 		$this->assertSame( 0, ModuleSamples::install()['created'], 'nur einmal' );
@@ -433,7 +434,7 @@ class ContentModulesTest extends WP_UnitTestCase {
 		);
 		$this->assertSame( 1, ModuleSamples::status()['changed'] );
 		$removed = ModuleSamples::remove();
-		$this->assertSame( 18, $removed['removed'] );
+		$this->assertSame( 19, $removed['removed'] );
 		$this->assertSame( $changed->ID, $removed['kept'][0]['id'] );
 		$this->assertNotNull( get_post( $changed->ID ) );
 		$this->assertCount( 1, ModuleSamples::posts() );

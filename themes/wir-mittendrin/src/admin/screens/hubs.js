@@ -273,7 +273,7 @@ export function ManageHub() {
 				eyebrow={ __( 'Manage the website', 'wir-mittendrin' ) }
 				title={ __( 'Settings of your website', 'wir-mittendrin' ) }
 				description={ __(
-					'Organisation details, functions and backups. Privacy, forms and search engines follow with the modules.',
+					'Organisation details, functions, forms, donations, privacy, search engines and backups.',
 					'wir-mittendrin'
 				) }
 			/>
@@ -298,6 +298,45 @@ export function ManageHub() {
 										'wir-mittendrin'
 									),
 									route: '/verwalten/module',
+								},
+								{
+									id: 'forms',
+									title: __( 'Forms', 'wir-mittendrin' ),
+									text: __(
+										'Recipients, spam protection and stored messages',
+										'wir-mittendrin'
+									),
+									route: '/verwalten/formulare',
+								},
+								{
+									id: 'donations',
+									title: __( 'Donations', 'wir-mittendrin' ),
+									text: __(
+										'Purpose of payment, PayPal, notes on receipts',
+										'wir-mittendrin'
+									),
+									route: '/verwalten/spenden',
+								},
+								{
+									id: 'privacy-embeds',
+									title: __( 'Privacy', 'wir-mittendrin' ),
+									text: __(
+										'Embedded videos and maps, privacy checklist',
+										'wir-mittendrin'
+									),
+									route: '/verwalten/datenschutz',
+								},
+								{
+									id: 'seo',
+									title: __(
+										'Search engines',
+										'wir-mittendrin'
+									),
+									text: __(
+										'Descriptions and preview pictures',
+										'wir-mittendrin'
+									),
+									route: '/verwalten/suchmaschinen',
 								},
 							]
 						: [] ),

@@ -291,6 +291,14 @@ final class AdminShell {
 				$out[] = $id;
 			}
 		}
+		// Kontaktseite: Formular anlegen dürfen; Spendenseite: Block der Spendenbox registriert.
+		$form = get_post_type_object( 'vw_form' );
+		if ( $form && current_user_can( (string) $form->cap->publish_posts ) && current_user_can( 'edit_pages' ) ) {
+			$out[] = 'forms';
+		}
+		if ( \WP_Block_Type_Registry::get_instance()->is_registered( 'wir-mittendrin/donation' ) && current_user_can( 'edit_pages' ) ) {
+			$out[] = 'donations';
+		}
 		return $out;
 	}
 }
