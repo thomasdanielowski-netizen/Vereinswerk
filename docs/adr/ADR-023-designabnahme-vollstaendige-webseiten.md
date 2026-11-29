@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 14, 29.11.2026; Bewertungsbogen von Claude vorausgefüllt, Bewertung durch den Auftraggeber); Umsetzung Phase 7 |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Design-System (4 Designs), Demo-Sets, visuelle Regression, Abnahmeprozess |

@@ -5,6 +5,7 @@
 | Phase | 6b – zweiter und letzter Teil von Phase 6 „Module“ (Plan §6.2, §7, §12, §13–13.3, §14, §16, §22; Plan „Teilphase 6b“ mit Freigabe 13) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-6b-formulare` (von `claude/phase-6a-module`) |
+| Freigabe | **freigegeben am 29.11.2026 (Freigabe 14)**, mit Korrektur 0.8.1; Prüfung auf der Testinstallation durch den Auftraggeber bestätigt |
 | Stand | Version **0.8.0**; CI-Lauf **46236345107** mit Baseline: **16 von 16 Jobs grün** (GitHub Actions läuft wieder), Referenzbilder übernommen; Prüflauf **46238957537**: **16 von 16 grün** (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 6b | ausstehend |

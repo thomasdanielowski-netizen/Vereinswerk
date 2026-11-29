@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 14, 29.11.2026; gilt auch für Beispieldaten der Module und das Importpaket); Umsetzung Phase 7 |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Plugin (Modul Demo, Werkzeuge), Demo-Sets `demo/{design}/` |

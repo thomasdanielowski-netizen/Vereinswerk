@@ -409,7 +409,7 @@ Wortlaut der Freigabe: „Schreibweise passt, 4b-2 freigegeben“.
 | Produktname | **„Wir-mittendrin“** (mit Bindestrich, „m“ klein), Plugin **„Wir-mittendrin Core“**; Kurznamen `wir-mittendrin`, `wir-mittendrin-core` (ADR-030). Der Verein heißt in der Dokumentation weiter „Wir mittendrin e. V.“ |
 | Teilphase 4b-2 | freigegeben; die in 4b-2 umgesetzten Backlog-Einträge (78) sind damit abgenommen. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; die Nutzertest-Runde 1 steht weiter aus (Status „nicht durchgeführt“) |
 | ADR-028, ADR-029 | entschieden (bisher vorgeschlagen; Bestätigung mit der Freigabe von 4b-2 vorgesehen) |
-| Offen, nicht entschieden | Umbenennung des GitHub-Repositorys; Schutz vor fremden Updates und Verteilungsweg (ADR-030 Nr. 4, mit Phase 9); Termin und Teilnehmende der Nutzertest-Runde 1; Planung von Phase 5 |
+| Offen, nicht entschieden | Umbenennung des GitHub-Repositorys (*entschieden mit Freigabe 14: Name bleibt „Vereinswerk“*); Schutz vor fremden Updates und Verteilungsweg (ADR-030 Nr. 4, mit Phase 9); Termin und Teilnehmende der Nutzertest-Runde 1; Planung von Phase 5 |
 
 ## Freigabe 10 – Plan Phase 5 (28.11.2026)
 
@@ -464,3 +464,24 @@ Wortlaut: „6a freigegeben, plane 6b“; dazu die Auswahl auf die Planungsfrage
 | OE-04 | Sicherheit: **Wordfence** (Prüfung in Phase 8); Mitgliederverwaltung: **kein bestimmtes Plugin**, dokumentierte Schnittstelle |
 | Plugins in den E2E-Tests 6b | WP Super Cache, Yoast SEO, Complianz, WP Mail SMTP; die übrigen getesteten Integrationen (ADR-015) in Phase 8 |
 | Phase 6b | beginnt nach Plan auf Branch `claude/phase-6b-formulare`; Version am Ende 0.8.0 |
+
+## Freigabe 14 – Teilphase 6b, offene Entscheidungen und Plan Phase 7 (29.11.2026)
+
+Wortlaut: „habe getestet alles funktioniert jetzt. können wir die offenen entscheidungen durchgehen“; dazu die Auswahl auf die Entscheidungsfragen und die Planungsfragen zu Phase 7. Plan Phase 7 freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 6b | **freigegeben** mit Korrektur 0.8.1 (Impressum-Link, Logo-Alternativtext, Vorschaubild des Themes); die in 6b umgesetzten Backlog-Einträge (102) sind damit abgenommen. **Phase 6 ist abgeschlossen.** Der Auftraggeber hat 0.8.1 und das Importpaket auf seiner Testinstallation geprüft („alles funktioniert jetzt“). Screenreader-Tests, echte Geräte und Designbewertung stehen weiter aus |
+| ADR-006, ADR-017 | **entschieden**: Absenden per POST an die Seite selbst; Wiederherstellung per Schlüsselpaar |
+| ADR-014 | **entschieden** (Bestandteil von 6b) |
+| ADR-003, ADR-008 | **entschieden** (seit Phase 2 bzw. 5a so umgesetzt) |
+| ADR-012 | GPL-2.0-or-later **endgültig**; `LICENSE` im Repository angelegt |
+| Nutzertest-Runde 1 und 2 | **gemeinsam nach Phase 7**, mit den Demo-Webseiten; Runde 3 bleibt in Phase 8 |
+| GitHub-Repository | Name **bleibt „Vereinswerk“**; Produktname bleibt „Wir-mittendrin“ |
+| Importpaket wir-mittendrin.de | **Teil von Phase 7**; Phase 7 baut auf dem Branch `claude/migration-wir-mittendrin` auf. Das Paket bleibt ein eigenes Werkzeug für den Verein und wird nicht mit dem Theme verteilt |
+| OE-06, OE-08 | geschlossen (wp-env/SQLite nach ADR-024; Soll-Schrittzahlen für alle 22 Szenarien) |
+| Schnitt Phase 7 | **eine Phase** mit einem Bericht, Version **0.9.0**, Branch `claude/phase-7-demos` |
+| Demobilder (ADR-011) | **CC0/Public-Domain-Fotos** (z. B. Wikimedia Commons, Openverse), bevorzugt ohne erkennbare Personen, je Bild Quelle und Lizenz; sonst gestaltete Platzhalter. ADR-011 damit entschieden |
+| Demo für Design 4 „Tradition“ | **fiktiver Verein** mit der Struktur der Referenzseite, wird ausgeliefert; das echte Importpaket dient dem Vergleich mit der Referenz |
+| ADR-021, ADR-023 | **entschieden**: Demo-Entfernung nur für Unverändertes und nirgends Verwendetes (Vorschau, Papierkorb, Medien nach zweiter Bestätigung, Übernehmen als eigener Inhalt; gilt auch für Beispieldaten der Module und das Importpaket); Abnahme jedes Designs an einer vollständigen Demo-Webseite (17 Seitentypen, 4 Breiten), Bewertungsbogen von Claude vorausgefüllt („emuliert“), Bewertung durch den Auftraggeber |
+| Phase 7 | beginnt nach Plan auf Branch `claude/phase-7-demos`; Version am Ende 0.9.0 |

@@ -1,6 +1,6 @@
 # Nutzertest-Runde 1 – Ablage und Auswertung
 
-**Status: nicht durchgeführt** (vorbereitet in Phase 4b-2, Version 0.4.0). Es liegen keine Protokolle vor.
+**Status: nicht durchgeführt** (vorbereitet in Phase 4b-2, Version 0.4.0). Es liegen keine Protokolle vor. **Termin (Freigabe 14):** gemeinsam mit Runde 2 nach Phase 7, wenn die Demo-Webseiten vorliegen; die Unterlagen werden dafür auf Version 0.9.0 gebracht.
 
 - **Leitfaden:** [docs/ux/testleitfaden.md](../../../ux/testleitfaden.md)
 - **Protokollbogen:** [protokoll-vorlage.md](../protokoll-vorlage.md)

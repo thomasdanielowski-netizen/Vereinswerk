@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 14, 29.11.2026: CC0/Public-Domain-Fotos mit Quellenangabe, sonst gestaltete Platzhalter); Umsetzung Phase 7 |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | `demo/{design}/`, Demo-Import (Plugin-Modul Demo) |
