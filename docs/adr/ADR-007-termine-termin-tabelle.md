@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 13, 29.11.2026; umgesetzt in 6a, Blöcke laut ADR-034) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Plugin (Modul Veranstaltungen, Blöcke `event-list`, `event-calendar`, `event-ics`) |

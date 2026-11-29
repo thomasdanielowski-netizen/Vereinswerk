@@ -450,3 +450,17 @@ Wortlaut: „5b freigegeben, plane Phase 6“; dazu die Auswahl auf die Planungs
 | Kalender A20.19 | serverseitig gerenderte **Monatsansicht ohne JavaScript** mit Vor/Zurück-Links (cachebar); unter 600 px automatisch als Liste |
 | Beispieldaten der Module | **ja**, im Einrichtungsassistenten und Schnellstart: 3 Projekte, 4 Termine (einer wiederkehrend), 6 Personen, 6 Partner; Bilder CC0 oder selbst erstellt; gekennzeichnet (`_wir_mittendrin_demo`), unveränderte Einträge mit einem Klick entfernbar (ADR-021) |
 | Phase 6a | beginnt nach Plan auf Branch `claude/phase-6a-module`; Version am Ende 0.7.0 |
+
+## Freigabe 13 – Teilphase 6a und Plan 6b (29.11.2026)
+
+Wortlaut: „6a freigegeben, plane 6b“; dazu die Auswahl auf die Planungsfragen. Plan 6b freigegeben.
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 6a | freigegeben; die in 6a umgesetzten Backlog-Einträge (135) sind damit abgenommen. A03.37 und Q3.06 bleiben „in Arbeit“. Eine eigene Prüfung auf der Testinstallation ist nicht protokolliert; Screenreader-Tests, echte Geräte und Designbewertung stehen weiter aus. Die 24 Referenzbilder aus 6a entstehen mit dem nächsten CI-Lauf (GitHub Actions war wegen der Abrechnung gesperrt) |
+| ADR-034, ADR-007 | **entschieden**; die im Bericht 6a genannten Abweichungen (Abfrage-Loop statt `event-list`, Kalenderdatei als Angabe, Reihenfolge per Schaltflächen) gelten mit der Freigabe als angenommen |
+| Umfang 6b | **eine** Teilphase: Formulare mit Verschlüsselung, Spenden, Mitgliedschaft, Datenschutz-Einbettungen, SEO-Basis, Integrationen, Schnellstart Spenden- und Kontaktseite, Vorbereitung Nutzertest-Runde 2 |
+| A25.35 Proof-of-Work | in 6b, optional und **standardmäßig aus**; ohne JavaScript greifen die übrigen Prüfungen |
+| OE-04 | Sicherheit: **Wordfence** (Prüfung in Phase 8); Mitgliederverwaltung: **kein bestimmtes Plugin**, dokumentierte Schnittstelle |
+| Plugins in den E2E-Tests 6b | WP Super Cache, Yoast SEO, Complianz, WP Mail SMTP; die übrigen getesteten Integrationen (ADR-015) in Phase 8 |
+| Phase 6b | beginnt nach Plan auf Branch `claude/phase-6b-formulare`; Version am Ende 0.8.0 |

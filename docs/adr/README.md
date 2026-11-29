@@ -12,7 +12,7 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-004 | Vertrieb über GitHub Releases mit eigenem Update-Kanal | entschieden | [ADR-004-vertrieb-github-releases.md](ADR-004-vertrieb-github-releases.md) |
 | ADR-005 | Designwechsel mit Snapshots, Global-Styles-Revisionen, Entwurfsebene und sicherer Vorschau (inkl. Q1) | entschieden (Spike S2), fortgeschrieben Phase 3 (Theme-Ebene, Template Parts) | [ADR-005-designwechsel-snapshots-entwurfsebene.md](ADR-005-designwechsel-snapshots-entwurfsebene.md) |
 | ADR-006 | Eigene Formularlösung im Plugin, keine Datei-Uploads in 1.0 | entschieden | [ADR-006-formulare-eigene-loesung.md](ADR-006-formulare-eigene-loesung.md) |
-| ADR-007 | Veranstaltungen als Inhaltstyp mit eigener Termin-Tabelle | umgesetzt in 6a, zur Freigabe mit Bericht 6a | [ADR-007-termine-termin-tabelle.md](ADR-007-termine-termin-tabelle.md) |
+| ADR-007 | Veranstaltungen als Inhaltstyp mit eigener Termin-Tabelle | entschieden (Freigabe 13) | [ADR-007-termine-termin-tabelle.md](ADR-007-termine-termin-tabelle.md) |
 | ADR-008 | Frontend-JavaScript auf Basis der Interactivity API | vorgeschlagen | [ADR-008-frontend-js-interactivity-api.md](ADR-008-frontend-js-interactivity-api.md) |
 | ADR-009 | Englische Quellstrings mit deutscher Übersetzung in Du-Form | bestätigt | [ADR-009-sprache-uebersetzung.md](ADR-009-sprache-uebersetzung.md) |
 | ADR-010 | Schriften lokal eingebunden, OFL-lizenziert | entschieden (Phase 3, Nunito Sans statt Source Sans 3) | [ADR-010-schriften-lokal-ofl.md](ADR-010-schriften-lokal-ofl.md) |
@@ -39,7 +39,7 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-031 | Eigene Blöcke im Begleitplugin: statisch gespeichert, Skript-Module, Sperre ohne Plugin | entschieden (Freigabe 11) | [ADR-031-plugin-bloecke.md](ADR-031-plugin-bloecke.md) |
 | ADR-032 | Smartphone-Bildfokus und Animationen als Erweiterung von Core-Blöcken | entschieden (Freigabe 11) | [ADR-032-bildfokus-animationen.md](ADR-032-bildfokus-animationen.md) |
 | ADR-033 | Ganze Seiten als zusammengesetzte Vorlagen, Beitragsdarstellung über Klassen, statische Vorschaubilder | entschieden (Freigabe 12) | [ADR-033-seitenvorlagen-vorschaubilder.md](ADR-033-seitenvorlagen-vorschaubilder.md) |
-| ADR-034 | Inhaltsmodule: Start, Rechte, Darstellung über Abfrage-Loop und dynamische Blöcke, Beispieldaten | vorgeschlagen (Teilphase 6a) | [ADR-034-inhaltsmodule.md](ADR-034-inhaltsmodule.md) |
+| ADR-034 | Inhaltsmodule: Start, Rechte, Darstellung über Abfrage-Loop und dynamische Blöcke, Beispieldaten | entschieden (Freigabe 13) | [ADR-034-inhaltsmodule.md](ADR-034-inhaltsmodule.md) |
 
 Zuordnung der Qualitätspunkte aus Freigabe 2: Q1 → ADR-005 · Q2 → ADR-021 · Q3 → ADR-022 · Q4 → ADR-020 · Q5 → ADR-020 (Inhalt) und ADR-013 (Mechanik) · Q6 → ADR-023.
 

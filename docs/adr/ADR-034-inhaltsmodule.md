@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (Teilphase 6a, zur Freigabe mit Bericht 6a) |
+| Status | **entschieden** (Freigabe 13, 29.11.2026; Abweichungen vom Plan 6a angenommen) |
 | Datum | 29.11.2026 |
 | Betrifft | Plugin `src/Modules/*`, `src/Demo/ModuleSamples.php`, Blöcke `details`, `progress`, `event-calendar`, `query-filter`; Theme `templates/*-vw_*.html`, `patterns/abschnitt-*`, `seite-*`, `inhalt-*`, `hidden-*` (Generator `tools/patterns/gen_modules.py`), `inc/Admin/Cockpit.php`, `inc/Editor/PatternLibrary.php` |
 | Bezug | ADR-001, ADR-007, ADR-021, ADR-029, ADR-031, ADR-033; A03.29–37, A18, A20, A21, A22, A34, A07.22/25/26, A08.06/07/16/17, A09.07–10/13/14/18, A10.17–23/28, A12.08–12, Q3.06; Freigabe 12 |
