@@ -49,7 +49,7 @@ Wildcard-Verweise in anderen Dokumenten (z. B. ADRs) bedeuten: `T-VIS-SITE-*` = 
 
 Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird; danach läuft er in jeder folgenden Phase mit (Regressionsschutz). Spalte „Anforderungen“: Backlog-IDs, die den Test als Abnahmetest nennen.
 
-### 4.1 Unit-, Integrations- und statische Prüfungen (T-UNIT-\*) – 64 Tests
+### 4.1 Unit-, Integrations- und statische Prüfungen (T-UNIT-\*) – 69 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -117,8 +117,12 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-OPTIMISTIC-LOCK | Schreib-APIs verlangen revision/ETag (If-Match); Abweichung ergibt HTTP 409 | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | Q3.03–Q3.04 |
 | T-UNIT-PREVIEW-NOWRITE | Designvorschau führt keine Datenbank-Schreibvorgänge aus | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Query-Log) | 4b | geplant | E09.11 |
 | T-UNIT-BACKLOG-CONSISTENCY | Backlog-IDs in Matrix vorhanden, Test-IDs im Testkatalog vorhanden, keine doppelten IDs | automatisiert | tools/check-backlog (ab Phase 2; in 1b einmalig per Skript) | 1b | geplant | E12.12 |
+| T-UNIT-TOOLBAR-SETTINGS | Einstellungen der Werkzeugleiste in der Registry: Standardwerte, Validierung, Kontrastprüfung der gewählten Farben, keine doppelten Einstellungen | automatisiert | PHPUnit | 7 | geplant | W01.14, W02.05, W02.08, W09.02, W09.08–W09.10, W11.04, W11.10 |
+| T-UNIT-TOOLBAR-LANGVERSIONS | Zuordnung von Fassungen in Einfacher und Leichter Sprache: nur veröffentlichte Seiten, kein Schalter ohne Fassung, verträglich mit Polylang/WPML | automatisiert | PHPUnit | 7 | geplant | W07.03–W07.04, W07.06 |
+| T-UNIT-TOOLBAR-ASSISTANT | Hinweise des Barrierefreiheits-Assistenten zur Werkzeugleiste und Hinweis „kein Nachweis der WCAG-Konformität“ | automatisiert | PHPUnit | 7 | geplant | W10.01–W10.08 |
+| T-UNIT-TOOLBAR-SPEECH | Vorlesen: nur Stimmen mit localService, Sprache aus lang, Absatzliste ohne Navigation, dekorative und versteckte Inhalte | automatisiert | Vitest | 7 | geplant | W03.02, W03.12, W03.14, W03.18 |
 
-### 4.2 End-to-End-Tests (T-E2E-\*) – 84 Tests
+### 4.2 End-to-End-Tests (T-E2E-\*) – 95 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -206,8 +210,18 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-UPDATE-NEGATIVE | Manipuliertes ZIP, falsche Signatur, inkompatible Kombination, abgebrochene Migration werden sicher abgefangen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 9 | geplant | E08.02, E08.07, E08.09 |
 | T-E2E-HELP | Kontexthilfe, Schritt-für-Schritt-Anleitungen, Handbuchlinks, Suche in der Hilfe, Einführungshinweise | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.34, A29.26, A39.07–A39.12, A39.14, A44.26 |
 | T-E2E-EMPTY-STATES | Alle leeren Zustände zeigen Erklärung und genau eine nächste Aktion | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | E05.07 |
+| T-E2E-TOOLBAR-VARIANTS | Vier Darstellungsvarianten in 4 Designs, mobile Variante automatisch, Positionen, Scrollverhalten, Beschriftungen | automatisiert | Playwright (Chromium, Firefox, WebKit) | 7 | geplant | W01.01–W01.02, W01.08, W01.12, W02.01–W02.04, W02.06, W12.01, W12.10 |
+| T-E2E-TOOLBAR-KEYBOARD | Werkzeugleiste vollständig per Tastatur: Reihenfolge, Escape, Fokus beim Öffnen und Schließen, sichtbarer Fokus | automatisiert | Playwright | 7 | geplant | W01.09, W01.11, W12.07, W12.09 |
+| T-E2E-TOOLBAR-FONTSIZE | Schriftgrößen 100–200 %: Vergrößern, Verkleinern, Zurücksetzen; kein Überlauf, keine Überlappung; Browser-Zoom nicht gesperrt | automatisiert | Playwright | 7 | geplant | W04.01–W04.06, W10.05, W12.03 |
+| T-E2E-TOOLBAR-CONTRAST | Kontrastmodi (hell, dunkel, optional gelb): Kontraste gemessen, Medien unverändert, Bausteine bedienbar; prefers-contrast und forced-colors emuliert | automatisiert | Playwright | 7 | geplant | W05.01–W05.06, W05.08–W05.18, W12.04 |
+| T-E2E-TOOLBAR-READING | Zeilen-, Buchstaben- und Wortabstände, Linkhervorhebung, Animationen und Slideshows aus, Leseführung, Kombinationen | automatisiert | Playwright | 7 | geplant | W06.01–W06.11, W12.05 |
+| T-E2E-TOOLBAR-SPEECH | Vorlesen mit nachgebildeter Web Speech API: Start, Pause, Fortsetzen, Stopp, Absätze, Tempo, Stimmen, Hinweis ohne lokale Stimme, Ende beim Seitenwechsel, keine automatische Wiedergabe | automatisiert | Playwright | 7 | geplant | W03.01–W03.11, W03.13, W03.15–W03.16, W03.19, W12.11 |
+| T-E2E-TOOLBAR-PERSIST | Speichern nur auf Wunsch, Wiederherstellen ohne Aufblitzen, gesperrter Speicher, „Alle Einstellungen zurücksetzen“ | automatisiert | Playwright | 7 | geplant | W08.01–W08.08, W08.11–W08.12, W12.12–W12.13 |
+| T-E2E-TOOLBAR-NOJS | Ohne JavaScript: keine nutzlosen Bedienelemente, Seite vollständig nutzbar | automatisiert | Playwright | 7 | geplant | W12.18 |
+| T-E2E-TOOLBAR-LANGUAGE | Einfache und Leichte Sprache: Zuordnung im Editor, Schalter nur bei vorhandener Fassung, Rückkehr zur Ausgangsfassung, Vorlagen | automatisiert | Playwright | 7 | geplant | W07.01–W07.03, W07.05–W07.08 |
+| T-E2E-TOOLBAR-ADMIN | Einstellungsbereich: alle Einstellungen, Einsteiger/Experte, Hilfetexte, Kontrastwarnung, Live-Vorschau in drei Breiten | automatisiert | Playwright | 7 | geplant | W02.07–W02.08, W09.01–W09.19, W11.05, W11.08 |
 
-### 4.3 Automatisierte Barrierefreiheitstests (T-A11Y-\*) – 16 Tests
+### 4.3 Automatisierte Barrierefreiheitstests (T-A11Y-\*) – 18 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -227,8 +241,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-A11Y-CONTRAST | Kontraste auf gerenderten Seiten inkl. Text auf Bildern/Overlays ≥ AA | automatisiert | @axe-core/playwright + Kontrast-Validator | 3 | geplant | A04.35, A04.42, A11.03, A13.05, A13.28, A15.07, A29.10 |
 | T-A11Y-TARGET-SIZE | Zielgrößen ≥ 24×24 px (WCAG 2.5.8), Navigation/Buttons mobil 44×44 px | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) (Messskript) | 3 | geplant | A15.24, A28.07 |
 | T-A11Y-HEADINGS | Skip-Link als erstes Element, eine H1, korrekte Überschriftenhierarchie, Landmarks | automatisiert | @axe-core/playwright + Playwright | 3 | geplant | A29.03, A29.06–A29.08, A31.02–A31.03 |
+| T-A11Y-TOOLBAR | axe mit Werkzeugleiste in 4 Designs × Varianten × Kontrastmodi × Schriftstufen; Namen, Rollen, Zustände; Seite ohne Leiste unverändert | automatisiert | @axe-core/playwright | 7 | geplant | W01.10, W01.12–W01.13, W01.16, W05.02–W05.04, W05.08–W05.17, W06.09, W12.02, W12.19 |
 
-### 4.4 Visuelle Regressionstests (T-VIS-\*) – 20 Tests
+### 4.4 Visuelle Regressionstests (T-VIS-\*) – 22 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -252,8 +267,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-VIS-SITE-KLARHEIT | Q6: Vollständige Demowebsite Design 3, alle Seitentypen, Ganzseiten-Screenshots 1440/1024/768/390 | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | A01.05, A37.01, A46.02, A46.09–A46.17, A47.21, Q6.01–Q6.04 |
 | T-VIS-SITE-TRADITION | Q6: Vollständige Demowebsite Design 4, alle Seitentypen, Ganzseiten-Screenshots 1440/1024/768/390 | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | A01.05, A37.01, A37.17, A46.02, A46.09–A46.17, A47.21, Q6.01–Q6.04 |
 | T-VIS-ADMIN | Q4: Admin-App (Cockpit, Designs, Einstellungsseiten, Dialoge, Zustände) visuell gegen freigegebene Entwürfe | automatisiert | Playwright-Screenshots (visuelle Regression) | 4b | geplant | A05.30, A05.32, A35.13, E05.01–E05.02, E05.12, Q4.01–Q4.03 |
+| T-VIS-TOOLBAR | Werkzeugleiste und Beispielseiten (Formulare, Menüs, Slideshows, Galerien) in 4 Designs × Varianten × Modi × Stufen × Breiten | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | W01.02–W01.03, W01.08, W01.11, W02.01–W02.04, W02.06, W04.05, W05.02–W05.04, W05.07–W05.17, W06.11, W12.02, W12.06, W12.15 |
 
-### 4.5 Performance-Tests (T-PERF-\*) – 8 Tests
+### 4.5 Performance-Tests (T-PERF-\*) – 10 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -265,8 +281,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-PERF-FONTS | Max. 2 Schriftfamilien/4 Dateien, woff2, Subset, font-display: swap, Preload | automatisiert | Lighthouse CI (wp-env, feste Demoinhalte) + Playwright | 3 | geplant | A32.14, A44.18 |
 | T-PERF-QUERIES | Datenbankabfragen je Seite (Anzahl, Dauer) im Budget; no_found_rows, Cache-Priming | automatisiert | PHPUnit (Query-Zählung) / Query Monitor | 6 | geplant | A19.10, A32.10–A32.11 |
 | T-PERF-CACHE | Seiten-Cache (WP Super Cache, LiteSpeed) ohne Funktionsverlust; Formulare funktionsfähig | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 8 | geplant | A32.12 |
+| T-PERF-TOOLBAR | Bedarfsabhängiges Laden: Grundlast der Leiste im Budget, Vorlesen und Leseführung erst bei Nutzung; LCP und CLS unverändert | automatisiert | Lighthouse CI, Playwright | 7 | geplant | W01.14–W01.15, W12.16 |
 
-### 4.6 Sicherheitstests (T-SEC-\*) – 16 Tests
+### 4.6 Sicherheitstests (T-SEC-\*) – 18 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -286,8 +303,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-SEC-FORMS | Missbrauch öffentlicher Formulare (Spam, Flut, Header-Injection, Token-Wiederverwendung) abgewehrt | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A25.24 |
 | T-SEC-DEFAULTS | Sichere Standardkonfiguration: Speicherung aus, Einbettungen zwei-klick, Kontaktdaten nicht veröffentlicht | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A33.16 |
 | T-SEC-PAYMENT | Keine Verarbeitung von Zahlungs-/Kreditkartendaten (Code-Suche nach Zahlungsfeldern, Review) | automatisiert | Prüfskript + Code-Review | 6 | geplant | A23.16 |
+| T-SEC-TOOLBAR-PRIVACY | Keine Anfragen an fremde Hosts oder den Server durch die Leiste, kein Cookie, lokaler Speicher nur nach Zustimmung, keine Online-Stimmen ohne Rückfrage | automatisiert | Playwright (Request-Interception) | 7 | geplant | W01.05, W01.07, W03.18, W08.09, W12.17 |
 
-### 4.7 Manuelle Prüfungen und Reviews (T-MAN-\*) – 28 Tests
+### 4.7 Manuelle Prüfungen und Reviews (T-MAN-\*) – 33 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -319,8 +337,12 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-MAN-PROCESS-REVIEW | Prozess-Review: Commits, ADRs, Backlog-Pflege, Änderungsprotokoll, Rangfolge der Grundsätze | manuell | Review-Checkliste je Phasenbericht | 2 | geplant | A01.09, A29.01, A39.01, A40.47, A45.01–A45.03, A47.01–A47.12, A47.16, E06.01–E06.02, E06.11, E12.10, E12.35 |
 | T-MAN-RELEASE | Release-Checkliste: SemVer, Changelog, Release-Notes, signiertes Manifest, Installationstest | manuell | Release-Checkliste (docs/entwickler/release.md) | 9 | geplant | A44.56–A44.57, A45.04–A45.06 |
 | T-MAN-PHASE-REPORT | Phasenbericht vollständig (9 Abschnitte) mit ehrlicher Teststatus-Kennzeichnung; Freigabe durch Auftraggeber | manuell | Vorlage docs/berichte/vorlage-phasenbericht.md | 2 | geplant | A43.44, A44.12, A44.45, A44.51, A44.59, A46.01, A46.36–A46.37, E01.15, E11.11–E11.13 |
+| T-MAN-TOOLBAR-CONCEPT | Technisches Konzept, ADR und klickbare Entwürfe der Werkzeugleiste und des Einstellungsbereichs durch den Auftraggeber freigegeben | manuell | Review | 7 | geplant | W03.17, W11.02, W13.04, W13.12–W13.13 |
+| T-MAN-TOOLBAR-SCREENREADER | Werkzeugleiste mit NVDA, VoiceOver und TalkBack: Ansage, Zustände, Bedienung (Protokoll) | manuell | Screenreader-Protokoll | 8 | geplant | W01.10, W01.13, W12.01, W12.08, W12.19 |
+| T-MAN-TOOLBAR-ZOOM | Browser-Zoom bis 400 % und Reflow bei 320 CSS-px mit aktiver Leiste in echten Browsern (Protokoll) | manuell | Prüfprotokoll | 8 | geplant | W04.06, W12.14 |
+| T-MAN-TOOLBAR-BROWSERS | Echte Browser und Geräte (Chrome, Firefox, Safari, Edge; Android, iOS): Leiste und verfügbare lokale Stimmen (Protokoll) | manuell | Prüfprotokoll | 8 | geplant | W03.18, W12.10–W12.11 |
 
-### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 22 Tests
+### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 23 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|

@@ -13,7 +13,7 @@ MX = open(f"{D}/projekt/anforderungsmatrix.md", encoding="utf-8").read()
 TK = open(f"{D}/tests/testkatalog.md", encoding="utf-8").read()
 ADRS = {os.path.basename(p)[:7] for p in glob.glob(f"{D}/adr/ADR-*.md")}
 
-ID_RE = r"(?:A(?:0[1-9]|[1-3]\d|4[0-7])|E(?:0[1-9]|1[0-2]))\.\d\d|Q[1-6]\.\d\d"
+ID_RE = r"(?:A(?:0[1-9]|[1-3]\d|4[0-7])|E(?:0[1-9]|1[0-2])|W(?:0[1-9]|1[0-3]))\.\d\d|Q[1-6]\.\d\d"
 TEST_RE = r"T-(?:UNIT|E2E|A11Y|VIS|PERF|SEC|MAN|USER)-[A-Z0-9-]*[A-Z0-9]"
 STATUS = {"offen", "in Arbeit", "umgesetzt", "abgenommen", "zurückgestellt (mit Abstimmung)"}
 TSTATUS = {"geplant", "automatisiert – bestanden", "automatisiert – fehlgeschlagen", "manuell – bestanden",
@@ -65,7 +65,7 @@ for n, line in enumerate(BL.splitlines(), 1):
 groups = {}
 for rid in order:
     groups.setdefault(rid.split(".")[0], []).append(rid)
-expected = [f"A{i:02d}" for i in range(1, 48)] + [f"E{i:02d}" for i in range(1, 13)] + [f"Q{i}" for i in range(1, 7)]
+expected = [f"A{i:02d}" for i in range(1, 48)] + [f"E{i:02d}" for i in range(1, 13)] + [f"Q{i}" for i in range(1, 7)] + [f"W{i:02d}" for i in range(1, 14)]
 for g in expected:
     if g not in groups:
         err.append(f"Backlog: Bereich {g} fehlt")
@@ -144,7 +144,7 @@ for t, c in cat_tests.items():
 # ---------------------------------------------------------------- Matrix
 mx_groups = {}
 for line in MX.splitlines():
-    m = re.match(rf"\| ((?:A\d\d|E\d\d|Q\d)): ({ID_RE})(?:–({ID_RE}))? \| (\d+) \|", line)
+    m = re.match(rf"\| ((?:A\d\d|E\d\d|Q\d|W\d\d)): ({ID_RE})(?:–({ID_RE}))? \| (\d+) \|", line)
     if m:
         g, a, b, n = m.group(1), m.group(2), m.group(3) or m.group(2), int(m.group(4))
         mx_groups[g] = (a, b, n)
@@ -196,7 +196,7 @@ for sec in ("## 8. Offene Entscheidungen", "## 9. Bekannte Einschränkungen", "#
         err.append(f"Backlog: Abschnitt fehlt: {sec}")
 
 # ---------------------------------------------------------------- Ergebnis
-print(f"Backlog-Einträge: {len(rows)}  (A: {sum(1 for r in rows if r[0]=='A')}, E: {sum(1 for r in rows if r[0]=='E')}, Q: {sum(1 for r in rows if r[0]=='Q')})")
+print(f"Backlog-Einträge: {len(rows)}  (A: {sum(1 for r in rows if r[0]=='A')}, E: {sum(1 for r in rows if r[0]=='E')}, Q: {sum(1 for r in rows if r[0]=='Q')}, W: {sum(1 for r in rows if r[0]=='W')})")
 print(f"Bereiche im Backlog: {len(groups)} / erwartet {len(expected)}; in Matrix: {len(mx_groups)}")
 print(f"Test-IDs: Katalog {len(cat_tests)}, im Backlog verwendet {len(bl_tests)}, in Matrix {len(mx_tests & set(cat_tests))}")
 for w in warn:

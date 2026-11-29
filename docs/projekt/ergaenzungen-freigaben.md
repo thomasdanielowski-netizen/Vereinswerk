@@ -501,3 +501,278 @@ Vorgelegt mit dem [Bericht Phase 7](../berichte/phase-7.md) (Version 0.9.0, 29.1
 | Branch | Zusammenführen nach `main` |
 | Phase 8 | Plan Qualitätssicherung |
 
+| Barrierefreiheits-Werkzeugleiste (Ergänzung W) | Einordnung als **Teilphase 7b** vor Phase 8: zuerst technisches Konzept und visuelle Entwürfe (eigene Freigabe), dann Umsetzung als Version 0.10.0; Phase 8 prüft sie mit (siehe unten) |
+
+## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
+
+> Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.
+
+Erweiterung des Premium-Themes: Barrierefreiheits-Werkzeugleiste für Webseitenbesucher
+Ergänze das bestehende WordPress-Theme und gegebenenfalls das Begleitplugin um eine vollständig integrierte, hochwertige und konfigurierbare Barrierefreiheits-Werkzeugleiste für Besucher der Webseite.
+Die Funktion ergänzt den bereits vorgesehenen Barrierefreiheits-Assistenten für Administratoren und Redakteure.
+Während der Barrierefreiheits-Assistent der Prüfung und Verbesserung der Webseite dient, soll die Werkzeugleiste Besuchern ermöglichen, die Darstellung und Nutzung der Webseite individuell an ihre Bedürfnisse anzupassen.
+
+### 1. Grundanforderungen
+
+* Vollständige Integration in alle vier Design-Presets.
+* Einheitliche Gestaltung entsprechend dem aktiven Design.
+* Keine zwingenden externen Plugins.
+* Keine kostenpflichtigen externen Dienste.
+* Keine Accessibility-Overlays.
+* Keine ungefragten externen Datenübertragungen.
+* Vollständige responsive Darstellung.
+* Vollständige Tastaturbedienbarkeit.
+* Screenreader-Kompatibilität.
+* Sichtbare Fokusmarkierungen.
+* Verständliche Beschriftungen zusätzlich zu Icons.
+* Orientierung an WCAG 2.2 AA.
+* Modularer Aufbau.
+* Bedarfsabhängiges Laden der benötigten Ressourcen.
+
+Die Webseite muss unabhängig von dieser Werkzeugleiste die vorgesehenen Anforderungen an Barrierefreiheit erfüllen.
+
+### 2. Darstellungsvarianten
+
+Stelle folgende konfigurierbare Darstellungsvarianten bereit:
+
+* Horizontale Werkzeugleiste oberhalb der Hauptnavigation.
+* Integration in die Hauptnavigation.
+* Seitliche aufklappbare Werkzeugleiste.
+* Kompaktes Barrierefreiheitssymbol mit aufklappbarem Menü.
+
+Die bevorzugte Standardvariante ist eine dezente horizontale Werkzeugleiste oberhalb der Hauptnavigation.
+Auf Smartphones soll automatisch eine platzsparende, gut bedienbare Variante verwendet werden.
+Der Administrator soll die Position, Darstellung, Hintergrundfarbe, Textfarbe, Icon-Farbe und Größe konfigurieren können.
+Die Einstellungen müssen auf ausreichende Farbkontraste geprüft werden.
+
+### 3. Vorlesefunktion
+
+Entwickle eine integrierte Vorlesefunktion.
+Anforderungen:
+
+* Hauptinhalt der aktuellen Seite vorlesen.
+* Optional markierten Text vorlesen.
+* Start.
+* Pause.
+* Fortsetzen.
+* Stopp.
+* Nächster Absatz.
+* Vorheriger Absatz.
+* Lesegeschwindigkeit verändern.
+* Optional verfügbare lokale Stimmen auswählen.
+* Sprache anhand der Seitensprache bestimmen.
+* Optional den aktuell vorgelesenen Absatz hervorheben.
+* Navigation, dekorative Elemente und technisch irrelevante Inhalte überspringen.
+* Automatisches Beenden beim Seitenwechsel.
+* Keine automatische Wiedergabe beim Seitenaufruf.
+
+Prüfe die Verwendung der nativen Web Speech API.
+Bevorzuge ausschließlich nachweislich lokale Sprachdienste. Stimmen, die Inhalte an externe Dienste übertragen können, dürfen nicht ungefragt verwendet werden.
+Falls keine geeignete lokale Stimme oder keine unterstützte Browserfunktion verfügbar ist, zeige einen verständlichen Hinweis.
+Die Vorlesefunktion ist kein Ersatz für die Unterstützung nativer Screenreader.
+
+### 4. Schriftgrößenanpassung
+
+Ermögliche folgende Schriftgrößenstufen:
+
+* 100 %
+* 125 %
+* 150 %
+* 175 %
+* 200 %
+
+Biete leicht erkennbare Schaltflächen für Vergrößern, Verkleinern und Zurücksetzen an.
+Nutze relative CSS-Einheiten und das bestehende Design-Token-System.
+Berücksichtige sämtliche relevanten Texte, Überschriften, Navigationselemente, Schaltflächen und Formularfelder.
+Die Veränderung der Schriftgröße darf keine abgeschnittenen Inhalte, überlappenden Elemente oder unbedienbaren Funktionen verursachen.
+Die native Zoomfunktion des Browsers darf nicht eingeschränkt werden.
+
+### 5. Kontrastmodi
+
+Stelle folgende Darstellungsoptionen bereit:
+
+* Standarddarstellung.
+* Hoher Kontrast mit hellem Hintergrund und dunkler Schrift.
+* Hoher Kontrast mit dunklem Hintergrund und heller Schrift.
+
+Optional kann zusätzlich ein kontrastreicher Modus mit gelben Akzentfarben angeboten werden.
+Verwende dafür ein systematisches CSS-Token-Konzept.
+Vermeide eine einfache globale Farbinvertierung.
+Bilder, Logos und Videos dürfen nicht unnötig farblich verändert werden.
+Sämtliche Elemente müssen in den Kontrastmodi weiterhin verständlich und bedienbar bleiben.
+Berücksichtige insbesondere:
+
+* Navigation.
+* Schaltflächen.
+* Links.
+* Formulare.
+* Karten und Boxen.
+* Slideshows.
+* Galerien.
+* Statusmeldungen.
+* Fokusindikatoren.
+* Dialoge.
+
+Berücksichtige außerdem die Systemeinstellungen `prefers-contrast` und `forced-colors`, soweit technisch sinnvoll.
+
+### 6. Weitere Lese- und Bedienungshilfen
+
+Implementiere optional aktivierbare Funktionen für:
+
+* Vergrößerte Zeilenabstände.
+* Vergrößerte Buchstabenabstände.
+* Vergrößerte Wortabstände.
+* Deutliche Hervorhebung von Links.
+* Unterstreichung von Links.
+* Deaktivierung nicht notwendiger Animationen.
+* Deaktivierung automatischer Slideshows.
+* Optionale Leseführung oder Leselinie.
+
+Die Leseführung darf keine Inhalte verdecken oder die Bedienung der Webseite beeinträchtigen.
+Berücksichtige die Systemeinstellung `prefers-reduced-motion`.
+Alle Funktionen müssen miteinander kombinierbar sein.
+
+### 7. Einfache Sprache und Leichte Sprache
+
+Ermögliche eine getrennte Aktivierung von:
+
+* Einfacher Sprache.
+* Leichter Sprache.
+
+Erweitere den WordPress-Seiteneditor um eine verständliche Möglichkeit, einer Seite alternative Sprachfassungen zuzuordnen.
+Verwende native WordPress-Seiten und geeignete Metadaten beziehungsweise kompatible Mehrsprachigkeitsmechanismen.
+Es muss möglich sein, eine allgemeine Informationsseite in Einfacher oder Leichter Sprache zu hinterlegen.
+Wenn für eine Seite keine alternative Version vorhanden ist, darf keine entsprechende Verfügbarkeit vorgetäuscht werden.
+Erstelle Vorlagen für Seiten in Einfacher und Leichter Sprache.
+Ermögliche jederzeit die Rückkehr zur ursprünglichen Textfassung.
+Vermeide ungeprüfte automatische Textvereinfachungen.
+
+### 8. Einstellungen für Besucher
+
+Die persönlichen Einstellungen müssen auf Wunsch lokal im Browser gespeichert werden können.
+Berücksichtige dabei insbesondere:
+
+* Schriftgrößenstufe.
+* Kontrastmodus.
+* Zeilenabstand.
+* Wort- und Buchstabenabstände.
+* Linkhervorhebung.
+* Reduzierte Animationen.
+* Lesegeschwindigkeit.
+
+Verwende eine datensparsame Lösung ohne Tracking, Besucherprofil oder externe Datenübertragung.
+Prüfe und dokumentiere die datenschutzrechtlichen Anforderungen an die lokale Speicherung.
+Falls die Speicherung im Browser deaktiviert oder nicht möglich ist, müssen die grundlegenden Funktionen weiterhin verwendbar bleiben.
+Eine gut sichtbare Schaltfläche „Alle Einstellungen zurücksetzen“ muss jederzeit verfügbar sein.
+
+### 9. Administrationsoberfläche
+
+Integriere einen eigenen Einstellungsbereich:
+Webseite gestalten → Barrierefreiheits-Werkzeugleiste
+Folgende Einstellungen müssen verfügbar sein:
+
+* Werkzeugleiste vollständig aktivieren oder deaktivieren.
+* Einzelne Funktionen aktivieren oder deaktivieren.
+* Position auf Desktop-Geräten.
+* Position auf mobilen Geräten.
+* Darstellungsvariante.
+* Icons und Beschriftungen.
+* Hintergrundfarbe.
+* Textfarbe.
+* Icon-Farbe.
+* Größe der Bedienelemente.
+* Abstände.
+* Verhalten beim Scrollen.
+* Lokale Speicherung der Besuchereinstellungen.
+* Auswahl der Seiten für Einfache und Leichte Sprache.
+
+Biete verständliche Hilfetexte zu sämtlichen Einstellungen an.
+Im Einsteigermodus sollen sinnvolle Standardkonfigurationen verwendet werden.
+Im Expertenmodus können zusätzliche Gestaltungseinstellungen angeboten werden.
+Ermögliche eine Live-Vorschau für Desktop, Tablet und Smartphone.
+
+### 10. Verbindung zum Barrierefreiheits-Assistenten
+
+Der bestehende Barrierefreiheits-Assistent soll erkennen, welche Bedienungshilfen aktiviert sind.
+Ergänze Hinweise zu:
+
+* Fehlenden alternativen Sprachfassungen.
+* Problematischen Kontrastkonfigurationen.
+* Nicht verfügbaren Vorlesefunktionen.
+* Darstellungsproblemen bei vergrößerter Schrift.
+* Fehlenden Beschriftungen.
+* Nicht zugänglichen Bedienelementen.
+
+Kennzeichne eindeutig, dass aktivierte Bedienungshilfen allein keinen Nachweis einer vollständigen WCAG-Konformität darstellen.
+
+### 11. Technische Architektur
+
+Integriere die Funktionen in die bestehende modulare Architektur.
+Die optische Gestaltung liegt im Theme. Funktionale Bestandteile werden entsprechend der vorhandenen Architektur dem Begleitplugin zugeordnet, sofern dies für Wiederverwendbarkeit und Unabhängigkeit sinnvoll ist.
+Nutze die vorhandenen:
+
+* Design-Tokens.
+* Einstellungs-Registry.
+* Benutzeroberflächen-Komponenten.
+* Gutenberg-Integration.
+* WordPress-APIs.
+* Berechtigungskonzepte.
+* Dokumentationsstrukturen.
+
+Vermeide doppelte Einstellungen und parallele Datenmodelle.
+
+### 12. Tests und Qualitätssicherung
+
+Erweitere die automatisierten und manuellen Tests um sämtliche Funktionen der Werkzeugleiste.
+Prüfe insbesondere:
+
+* Alle vier Design-Presets.
+* Sämtliche Schriftgrößenstufen.
+* Sämtliche Kontrastmodi.
+* Kombinationen mehrerer Bedienungshilfen.
+* Desktop, Tablet und Smartphone.
+* Tastaturbedienbarkeit.
+* Screenreader-Kompatibilität.
+* Fokussteuerung.
+* Browserkompatibilität.
+* Vorlesefunktion bei verfügbaren und nicht verfügbaren lokalen Stimmen.
+* Persistenz persönlicher Einstellungen.
+* Zurücksetzen aller Einstellungen.
+* Browser-Zoom bis 400 %.
+* Darstellung von Formularen, Menüs, Slideshows und Galerien.
+* Performance.
+* Datenschutz.
+* Verhalten bei deaktiviertem JavaScript.
+
+Die Werkzeugleiste darf keine neuen Barrieren verursachen.
+
+### 13. Dokumentation und Projektsteuerung
+
+Ergänze:
+
+* Entwicklungsplan.
+* Backlog.
+* Anforderungsmatrix.
+* Architekturentscheidungen.
+* Anwenderhandbuch.
+* Administratorhandbuch.
+* Entwicklerhandbuch.
+* Automatisierte Tests.
+* Manuelle Prüfszenarien.
+* Abnahmekriterien.
+* Changelog.
+
+Erstelle zunächst ein technisches Konzept und visuelle Entwürfe der Werkzeugleiste sowie der Administrationsoberfläche.
+Ordne die Implementierung sinnvoll in die bestehenden Entwicklungsphasen ein, ohne bereits vereinbarte Funktionen zu entfernen oder die vorhandene Architektur unnötig umzubauen.
+Ziel ist eine hochwertige, vollständig integrierte und leicht bedienbare Barrierefreiheits-Werkzeugleiste, die den Premium-Charakter des Themes unterstreicht und Besuchern einen tatsächlichen Mehrwert bietet.
+
+### Erste Einordnung durch Claude (29.11.2026, Entscheidung bei Freigabe 15)
+
+| Punkt | Befund und Vorschlag |
+|---|---|
+| Verhältnis zu bestehenden Anforderungen | Ergänzt A29 (Barrierefreiheit) und die Administrationshilfen A29.23–A29.28 („Barrierefreiheits-Assistent“). Vereinbar mit A29.29 („Keine Accessibility-Overlays“), solange die Leiste nur Darstellung auf Wunsch des Besuchers ändert und keine Inhalte automatisch „repariert“. Keine vereinbarte Anforderung wird entfernt oder abgeschwächt. |
+| Doppelte Einstellungen vermeiden | Die vorhandene Seite „Webseite gestalten › Barrierefreiheit“ regelt die ganze Webseite (z. B. reduzierte Bewegung als Standard). Die Werkzeugleiste regelt, was ein Besucher für sich wählt. Beide nutzen dieselbe Einstellungs-Registry; die Leiste bekommt einen eigenen Bereich ohne Wiederholung der Website-Werte. |
+| Vorlesen | Web Speech API des Browsers; nur Stimmen mit `localService = true`. Manche Browser bieten nur Online-Stimmen an (z. B. „Google“-Stimmen in Chrome): Dann erscheint ein Hinweis statt der Wiedergabe. Ob eine Stimme wirklich lokal arbeitet, meldet der Browser selbst; das wird im Konzept je Browser geprüft und dokumentiert. |
+| Lokale Speicherung | Nur auf ausdrücklichen Wunsch des Besuchers (`localStorage`, kein Cookie, keine Übertragung an den Server). Rechtliche Einordnung (§ 25 TDDDG, DSGVO) im Konzept und in der Datenschutz-Checkliste – ohne Rechtsberatung. |
+| Phasen | Vorschlag **Teilphase 7b**: (1) technisches Konzept, ADR und klickbare Entwürfe der Leiste und des Einstellungsbereichs in allen vier Designs, Freigabe; (2) Umsetzung als 0.10.0 mit automatisierten Tests. Phase 8 prüft die Leiste mit (Screenreader, echte Geräte, Zoom 400 %, Nutzertests). Handbücher in Phase 9. |
+| Prioritäten | P1, außer den im Text als „optional“ bezeichneten Punkten (markierten Text vorlesen, Absatz hervorheben, gelber Kontrastmodus, Leseführung): P2, also verbindlich, Verschiebung nur mit Abstimmung. |

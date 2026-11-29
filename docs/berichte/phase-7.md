@@ -208,8 +208,9 @@
 | A04.88, A38.15, A38.16 | liegen beim Verein (Logo und Bilder, Staging, Zugänge) |
 | E10.08, E12.32 | laufend (Lizenzregister bis Phase 9; Live-Seite unverändert) |
 | OE-10 (A17–A19), OE-11 (Hauptmenü) | zur Entscheidung mit Freigabe 15 |
+| W01–W13 (Ergänzung W, Barrierefreiheits-Werkzeugleiste) | neu aufgenommen am 29.11.2026: 171 Einträge, 22 Test-IDs; offen, Einordnung mit Freigabe 15 |
 
-**Backlog gesamt:** 286 offen · 122 in Arbeit · 61 umgesetzt · 1092 abgenommen · 1 verschoben → 1.1 (von 1562). Teststatus: 878 automatisiert – bestanden, 1 manuell – bestanden, 573 geplant, 110 ohne Test („–“).
+**Backlog gesamt:** 454 offen · 125 in Arbeit · 61 umgesetzt · 1092 abgenommen · 1 verschoben → 1.1 (von 1733, davon 171 aus Ergänzung W). Teststatus: 878 automatisiert – bestanden, 1 manuell – bestanden, 737 geplant, 117 ohne Test („–“).
 
 ---
 
@@ -232,6 +233,16 @@
    - Der WordPress-Beispielbeitrag „Hello world!“ bleibt beim Import stehen. Soll der Import ihn ausblenden?
 6. **Nutzertests Runde 1 und 2:** Termin und Testpersonen. Die Unterlagen sind auf 0.9.0.
 7. **Branch:** `claude/phase-7-demos` nach `main` zusammenführen?
+8. **Barrierefreiheits-Werkzeugleiste (Ergänzung W):** Deine Erweiterung vom 29.11.2026 ist wörtlich abgelegt (`docs/projekt/ergaenzungen-freigaben.md`, „Ergänzung W“) und im Backlog als W01–W13 aufgeschlüsselt. Mein Vorschlag:
+   - **Teilphase 7b vor Phase 8:**
+     - zuerst technisches Konzept, ADR und klickbare Entwürfe der Leiste (4 Designs, alle Varianten) und des Einstellungsbereichs, mit eigener Freigabe;
+     - dann Umsetzung als 0.10.0;
+     - Phase 8 prüft die Leiste mit (Screenreader, echte Geräte, Zoom 400 %).
+   - **Zur Einordnung:**
+     - Die Leiste ist mit A29.29 („keine Overlays“) vereinbar, solange sie nur die Darstellung auf Wunsch des Besuchers ändert.
+     - Die Seite „Barrierefreiheit“ (gilt für die ganze Webseite) und die Leiste (Wahl des Besuchers) bekommen keine doppelten Einstellungen.
+     - Vorlesen nur mit Stimmen, die der Browser als lokal meldet; sonst ein Hinweis.
+   - Einverstanden mit Teilphase 7b, oder lieber in Phase 8 oder nach 1.0?
 
 ---
 
