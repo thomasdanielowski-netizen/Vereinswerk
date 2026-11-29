@@ -10,11 +10,16 @@ test.describe( 'Schnellstart', () => {
 		await requestUtils.deleteAllPosts();
 	} );
 
-	test( 'Auswahl zeigt fünf Abläufe', async ( { page } ) => {
+	test( 'Auswahl zeigt acht Abläufe (fünf plus drei für die Inhaltsmodule)', async ( {
+		page,
+	} ) => {
 		await page.goto(
 			'/wp-admin/admin.php?page=wir-mittendrin#/schnellstart'
 		);
-		await expect( page.locator( '.vw-quickstart li' ) ).toHaveCount( 5 );
+		await expect( page.locator( '.vw-quickstart li' ) ).toHaveCount( 8 );
+		await expect(
+			page.getByRole( 'link', { name: /My first funded project/ } )
+		).toBeVisible();
 		await expect( page.locator( '.vw-layout' ) ).toHaveCount( 0 );
 	} );
 

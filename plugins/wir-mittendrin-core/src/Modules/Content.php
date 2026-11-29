@@ -223,7 +223,7 @@ final class Content {
 	 */
 	public static function slug( string $text, string $context ): string {
 		static $mo = array();
-		$locale = get_locale();
+		$locale    = get_locale();
 		if ( determine_locale() === $locale ) {
 			return _x( $text, $context, 'wir-mittendrin-core' ); // phpcs:ignore WordPress.WP.I18n.NonSingularStringLiteralText,WordPress.WP.I18n.NonSingularStringLiteralContext -- feste URL-Teile, für make-pot in translatable_slugs() aufgeführt.
 		}

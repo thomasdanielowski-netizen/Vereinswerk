@@ -39,8 +39,11 @@ width = max(len(n) for n, _, _ in meta) + 2
 
 
 def entry(u, extra):
-    module = f", 'module' => '{q(extra['module'])}'" if extra.get('module') else ''
-    return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ){module} )"
+    if extra.get('module'):
+        # Mehrere Schlüssel: je Wert eine Zeile (WordPress-Coding-Standards).
+        return (f"array(\n\t\t'use'    => __( '{q(u)}', 'wir-mittendrin' ),\n"
+                f"\t\t'module' => '{q(extra['module'])}',\n\t)")
+    return f"array( 'use' => __( '{q(u)}', 'wir-mittendrin' ) )"
 
 
 block = BEGIN + ''.join(f"\t{('%s' % repr(n).replace(chr(34), chr(39))).ljust(width)} => {entry(u, x)},\n" for n, u, x in meta) + END

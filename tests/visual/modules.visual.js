@@ -92,10 +92,18 @@ test.describe( 'Inhaltsmodule (T-VIS-ARCHIVES, T-VIS-LOGOS)', () => {
 	test.beforeAll( async () => {
 		test.setTimeout( 180_000 );
 		const { context, utils } = await rest();
-		await utils.rest( {
+		// Reste früherer Läufe (auch geänderte Beispieleinträge) entfernen, dann neu anlegen.
+		const leftovers = await utils.rest( {
 			path: '/wir-mittendrin/v1/samples',
 			method: 'DELETE',
 		} );
+		for ( const kept of leftovers.kept ) {
+			await utils.rest( {
+				path: `/wp/v2/${ kept.type }/${ kept.id }`,
+				method: 'DELETE',
+				params: { force: true },
+			} );
+		}
 		await utils.rest( {
 			path: '/wir-mittendrin/v1/samples',
 			method: 'POST',

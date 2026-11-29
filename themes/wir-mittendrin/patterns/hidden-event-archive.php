@@ -37,7 +37,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:group {"className":"wm-event-row","style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"default"}} -->
 <div class="wp-block-group wm-event-row"><!-- wp:wir-mittendrin/details {"fields":["status","date","time","venue"],"layout":"inline","className":"wm-event-when"} /-->
 
-<!-- wp:post-title {"level":3,"isLink":true} /-->
+<!-- wp:post-title {"level":2,"isLink":true} /-->
 
 <!-- wp:post-excerpt {"moreText":"","excerptLength":24} /--></div>
 <!-- /wp:group -->

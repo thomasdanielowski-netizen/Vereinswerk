@@ -141,7 +141,10 @@
 
 .wp-block-wir-mittendrin-slider__dots {
 	display: flex;
+	flex-wrap: wrap;
 	gap: 0.25rem;
+	justify-content: center;
+	max-width: 100%;
 }
 
 .wp-block-wir-mittendrin-slider__controls .wp-block-wir-mittendrin-slider__dot {

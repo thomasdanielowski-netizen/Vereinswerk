@@ -14,7 +14,7 @@ Grundsätze (ADR-034):
   `wmRelated`); Angaben kommen aus dem Block „Angaben“ des Plugins. Neue Einträge erscheinen
   automatisch (A18.32).
 - Jede Vorlage nennt ihr Modul (Metadatum `module`); ohne Plugin oder Modul ist sie gesperrt.
-- Überschriften: Abschnitt H2, Einträge H3; Detailseiten H1 (A29).
+- Überschriften: Abschnitt H2, Einträge H3; Detailseiten H1; in Übersichten (H1) Einträge H2 (A29).
 """
 import json
 import os
@@ -172,8 +172,12 @@ def archive_url(post_type):
 # --------------------------------------------------------------------------------------------
 # Einträge
 # --------------------------------------------------------------------------------------------
-PROJECT_CARD = entry_card(image(), [details(['status', 'category']), title(), excerpt(20),
-                                   '<!-- wp:wir-mittendrin/progress /-->', read_more('To the project', 'Zum Projekt')])
+def project_card(level=3):
+    return entry_card(image(), [details(['status', 'category']), title(level), excerpt(20),
+                                '<!-- wp:wir-mittendrin/progress /-->', read_more('To the project', 'Zum Projekt')])
+
+
+PROJECT_CARD = project_card()
 PROJECT_ROW = ('<!-- wp:columns {"verticalAlignment":"center","className":"wm-entry-row"} -->\n<div class="wp-block-columns are-vertically-aligned-center wm-entry-row">'
                '<!-- wp:column {"verticalAlignment":"center","width":"35%"} -->\n<div class="wp-block-column is-vertically-aligned-center" style="flex-basis:35%">'
                + image(cls=None) + '</div>\n<!-- /wp:column -->\n\n<!-- wp:column {"verticalAlignment":"center","width":"65%"} -->\n'
@@ -187,7 +191,12 @@ PROJECT_FEATURE = ('<!-- wp:columns {"verticalAlignment":"center","align":"wide"
                                   details(['donate'], 'list'), read_more('Read more about the project', 'Mehr über das Projekt')])
                    + '</div>\n<!-- /wp:column --></div>\n<!-- /wp:columns -->')
 
-EVENT_ROW = group([details(['status', 'date', 'time', 'venue'], cls='wm-event-when'), title(3), excerpt(24)], cls='wm-event-row', style='{"spacing":{"blockGap":"var:preset|spacing|20"}}', layout='{"type":"default"}')
+def event_row(level=3):
+    return group([details(['status', 'date', 'time', 'venue'], cls='wm-event-when'), title(level), excerpt(24)], cls='wm-event-row',
+                 style='{"spacing":{"blockGap":"var:preset|spacing|20"}}', layout='{"type":"default"}')
+
+
+EVENT_ROW = event_row()
 EVENT_ROW = EVENT_ROW.replace('<div class="wp-block-group wm-event-row">', '<div class="wp-block-group wm-event-row">')
 EVENT_CARD = entry_card(image('16/9'), [details(['status', 'date', 'time'], cls='wm-event-when'), title(), details(['venue']), read_more('Details and registration', 'Details und Anmeldung')])
 EVENT_FEATURE = PROJECT_FEATURE.replace(details(['status', 'category']), details(['status', 'date', 'time'], cls='wm-event-when')).replace(
@@ -206,7 +215,11 @@ PERSON_CONTACT = group([image('1', False, 'wm-person-photo wm-person-photo--smal
                        cls='is-style-karte wm-contact-card', layout='{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}')
 
 PARTNER_LOGO = image('3/2', False, 'wm-partner-logo', 'contain')
-PARTNER_CARD = entry_card(image('3/2', False, 'wm-partner-logo', 'contain'), [title(3, False), excerpt(24), details(['website'])], 'wm-partner-card')
+def partner_card(level=3):
+    return entry_card(image('3/2', False, 'wm-partner-logo', 'contain'), [title(level, False), excerpt(24), details(['website'])], 'wm-partner-card')
+
+
+PARTNER_CARD = partner_card()
 
 PEOPLE_Q = dict(order_by='menu_order', order='asc', per_page=48)
 PARTNER_Q = dict(order_by='menu_order', order='asc', per_page=48)
@@ -473,7 +486,7 @@ write('person-single', 'Person page', 'Personenseite', 'Detail page of a person.
 write('project-archive', 'Project overview', 'Projektübersicht', 'Overview of all projects.', 'Übersicht aller Projekte.', ['projects'], ['Projekte'], 'Template part.', 'Template-Teil.',
       '\n\n'.join([
           group(['<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1} /-->', '<!-- wp:term-description /-->'], cls='vw-page-header', align='wide', layout='{"type":"constrained","justifyContent":"left"}'),
-          mquery('vw_project', [query_filter(), template_grid(PROJECT_CARD), PAGINATION, NO_PROJECTS], 1, per_page=9, inherit=True),
+          mquery('vw_project', [query_filter(), template_grid(project_card(2)), PAGINATION, NO_PROJECTS], 1, per_page=9, inherit=True),
       ]), **HID)
 write('event-archive', 'Event overview', 'Veranstaltungsübersicht', 'Overview of upcoming or past events.', 'Übersicht der kommenden oder vergangenen Veranstaltungen.', ['events'], ['Veranstaltungen'], 'Template part.', 'Template-Teil.',
       '\n\n'.join([
@@ -482,12 +495,12 @@ write('event-archive', 'Event overview', 'Veranstaltungsübersicht', 'Overview o
                         p("<a href=\"<?php echo esc_url( add_query_arg( 'wm-past', '1', (string) get_post_type_archive_link( 'vw_event' ) ) ); ?>\">" + t('Past events', 'Vergangene Veranstaltungen') + '</a>')],
                        cls='wm-scope-switch', layout='{"type":"flex","flexWrap":"wrap"}', tag='nav')],
                 cls='vw-page-header', align='wide', layout='{"type":"constrained","justifyContent":"left"}'),
-          mquery('vw_event', [query_filter(), template_list(EVENT_ROW, 'wm-event-list'), PAGINATION, NO_EVENTS], 1, per_page=10, inherit=True),
+          mquery('vw_event', [query_filter(), template_list(event_row(2), 'wm-event-list'), PAGINATION, NO_EVENTS], 1, per_page=10, inherit=True),
       ]), **HID)
 write('partner-archive', 'Partner overview', 'Partnerübersicht', 'Overview of all partners.', 'Übersicht aller Partner.', ['partners'], ['Partner'], 'Template part.', 'Template-Teil.',
       '\n\n'.join([
           group(['<!-- wp:query-title {"type":"archive","showPrefix":false,"level":1} /-->', '<!-- wp:term-description /-->'], cls='vw-page-header', align='wide', layout='{"type":"constrained","justifyContent":"left"}'),
-          mquery('vw_partner', [template_grid(PARTNER_CARD, 3, '16rem'), PAGINATION, NO_PARTNERS], 1, per_page=48, order_by='menu_order', order='asc', inherit=True),
+          mquery('vw_partner', [template_grid(partner_card(2), 3, '16rem'), PAGINATION, NO_PARTNERS], 1, per_page=48, order_by='menu_order', order='asc', inherit=True),
       ]), **HID)
 
 dump('modules')
