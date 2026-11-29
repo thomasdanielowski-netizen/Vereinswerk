@@ -689,7 +689,9 @@
 	],
 	"replace": {
 		"Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Seit unsere Tochter im Haus wohnt, ist sie viel selbstständiger geworden.",
-		"im Viertel": "im Haus Beispielhof"
+		"im Viertel": "im Haus Beispielhof",
+		"Die erste Ernte": "Unsere Hühner",
+		"Im September hat die Gartengruppe mehr als 40 Kilogramm Gemüse geerntet – und mit der Nachbarschaft geteilt.": "Seit dem Sommer haben die Hühner ein neues Gehege – die Bewohnerinnen und Bewohner kümmern sich jeden Tag um sie."
 	},
 	"links": {
 		"Jetzt beantragen": "{{page:kontakt}}",

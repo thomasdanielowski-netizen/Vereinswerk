@@ -56,6 +56,9 @@ foreach ( $files as $file ) {
 		$fail = 1;
 		continue;
 	}
+	if ( ! isset( $config['manifest'], $config['pages'] ) ) {
+		continue; // Keine Set-Beschreibung (z. B. suchbegriffe.json, *.credits.json).
+	}
 	$set      = basename( $file, '.json' );
 	$out      = "$root/plugins/wir-mittendrin-core/demo/$set";
 	$manifest = $config['manifest'];

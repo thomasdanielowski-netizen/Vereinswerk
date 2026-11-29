@@ -398,3 +398,18 @@ CLUBS["tradition"]["replace_all"] = {
     "Die Hausaufgabenhilfe hat meinem Sohn Selbstvertrauen gegeben.": "Seit unsere Tochter im Haus wohnt, ist sie viel selbstständiger geworden.",
     "im Viertel": "im Haus Beispielhof",
 }
+
+# Galerie „Bild des Monats“: Text der Vorlage passt nur zum Nachbarschaftsverein.
+_ERNTE = "Im September hat die Gartengruppe mehr als 40 Kilogramm Gemüse geerntet – und mit der Nachbarschaft geteilt."
+CLUBS["lebensfreude"]["replace_all"].update({
+    "Die erste Ernte": "Ferien im Grünen",
+    _ERNTE: "Zwei Wochen lang war die Sommerkunst draußen – mit Malen, Theater und Picknick auf der Wiese.",
+})
+CLUBS["klarheit"]["replace_all"].update({
+    "Die erste Ernte": "Blick ins Tal",
+    _ERNTE: "Von hier oben sieht man, wo die neuen Stadtbäume stehen sollen – die Pflanzaktion geht im Frühjahr weiter.",
+})
+CLUBS["tradition"]["replace_all"].update({
+    "Die erste Ernte": "Unsere Hühner",
+    _ERNTE: "Seit dem Sommer haben die Hühner ein neues Gehege – die Bewohnerinnen und Bewohner kümmern sich jeden Tag um sie.",
+})
