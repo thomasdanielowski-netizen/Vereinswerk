@@ -90,6 +90,10 @@ function relFromPage( clean ) {
  */
 function copyAsset( rel ) {
 	rel = decodeURIComponent( rel ).replace( /^\/+/, '' );
+	// Serverskripte (z. B. xmlrpc.php aus dem Seitenkopf) gehören nicht in den Entwurf.
+	if ( rel.endsWith( '.php' ) ) {
+		return;
+	}
 	const dest = path.join( OUT, target( rel ) );
 	if ( copied.has( dest ) ) {
 		return;

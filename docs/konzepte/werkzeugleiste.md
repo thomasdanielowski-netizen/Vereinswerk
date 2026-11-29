@@ -351,6 +351,20 @@ In 7b-1 werden nur die Entwürfe automatisch geprüft (`tests/ux/werkzeugleiste.
 4. **Text zum Speichern** („Einstellungen auf diesem Gerät merken“) und Textbaustein für die Datenschutzerklärung.
 5. **Navigation bei großer Schrift:** Menü-Button ab 150 % – einverstanden? Gleicher Mechanismus auch für OE-11?
 6. **Einfache Sprache:** neue Vorlage „Seite in Einfacher Sprache“ wie vorgeschlagen?
+7. **Logo in den dunklen Modi:** Das Logo bleibt unverändert (W05.07), ist auf Schwarz aber schwach erkennbar. Vorschlag: In „Dunkel“ und „Gelb“ zeigt der Kopf das vorhandene „Logo für dunkle Flächen“ (Kopfbereich-Einstellung), falls hinterlegt.
+8. **Smartphone-Standard:** Die Schaltfläche „Hilfen“ am Rand kann beim Lesen Inhalte überdecken (z. B. einen Button). Alternative: Eintrag im Menü als Standard.
+
+## 17. Erkenntnisse aus den Entwürfen (7b-1)
+
+Die klickbaren Entwürfe (`prototypes/werkzeugleiste/`) setzen §4–§10 bereits um und haben folgende Punkte geklärt:
+
+- **Gewählter Zustand** nutzt `primary-strong` mit Schrift in `base`. `button-bg`/`button-text` reicht in Tradition (Weiß auf Orange, 3,3 : 1) für die kleine Schrift der Leiste nicht. `primary-strong` erreicht in allen vier Designs mindestens 4,9 : 1 (axe in allen Designs ohne Befund).
+- **Flächen runden wie Karten** (`radius.large`, höchstens 1,25 rem), nicht wie Buttons. Sonst wird das Bedienfeld in Tradition (Pillen-Buttons) oval.
+- **Blockabstand:** Die vor dem Kopf eingefügte Leiste muss den Abstand `.wp-site-blocks > * + *` von WordPress aufheben, sonst entsteht ein Streifen über dem Kopf.
+- **Ab 150 %** greift der Menü-Button wie geplant; die Leiste selbst bricht in zwei Zeilen um, ohne Überlauf.
+- **Kontrastmodi** über die 22 Farb-Slugs funktionieren in allen vier Designs ohne designspezifische Regeln; zusätzlich nötig waren Regeln für Abschnitte mit eigenem Hintergrund, Titelbilder (deckende Fläche), Formulare und Fokus (`--vw-focus` wird je Abschnitt gesetzt und muss überall überschrieben werden).
+- **Vorlesen:** Absätze aus `main` ohne Navigation; die Rückfrage für Online-Stimmen erscheint nur bei `speech_online` (geprüft mit nachgebildeter Sprachausgabe).
+- **Was der Entwurf nicht zeigt:** Server-Ausgabe, `<noscript>`-Links, Einstellungen der Verwaltung in der echten Registry, Cockpit- und Editor-Hinweise, Sprachfassungen im Editor. Diese Teile kommen erst mit 7b-2.
 
 ---
 

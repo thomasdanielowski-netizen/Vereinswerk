@@ -219,7 +219,7 @@ jobs:
       - run: npx playwright test --config tests/ux/playwright.config.js
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: ux-entwurf, path: docs/ux/entwurf/ }
+        with: { name: ux-entwurf, path: "docs/ux/entwurf/\ndocs/ux/werkzeugleiste/" }
 
   packages:
     name: Installationspakete, Theme Check, Plugin Check

@@ -858,3 +858,15 @@ Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; C
 | Statische Prüfungen | `npm run check` (Systemvoraussetzungen, Kernel, theme.json, Vorschaubilder, Manifest-Texte, Kontrast, Backlog), lint:js, lint:css, PHPCS (0 Fehler), PHPStan (0 Fehler), PHPUnit 290 Tests, Vitest 87 Tests, E2E Chromium 106 Tests |
 | Abschluss 0.9.0: unzuverlässige Tests | `T-VIS-SITE-*`: Suchtreffer nach Titel sortiert (Reihenfolge bei gleicher Relevanz zufällig; Referenzbilder der Suche aus Lauf 46286070481). `T-E2E-FORM-BUILDER`: neuer Feldblock ausdrücklich ausgewählt (Firefox). `T-E2E-IMPORT-EXPORT`: Häkchen erst nach dem Laden gezählt (WebKit). Danach alle Engines grün (Lauf 46299236219) |
 | `T-USER-*` (Runde 1 und 2), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` (Bewertung) | **nicht durchgeführt** – Unterlagen auf 0.9.0 gebracht |
+
+## Ergebnisse Teilphase 7b-1 (29.11.2026): Entwürfe der Werkzeugleiste
+
+Geprüft wurden nur die klickbaren Entwürfe (`docs/ux/werkzeugleiste/`, `docs/ux/entwurf/`), nicht das Produkt. Lokal in Chromium, **emuliert**; Vorlesen mit **nachgebildeter** Sprachausgabe.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-MAN-TOOLBAR-CONCEPT` | vorbereitet: Konzept, ADR-035 und Entwürfe liegen zur Freigabe 16 vor; **Freigabe ausstehend** |
+| UX-Tests (`tests/ux/werkzeugleiste.spec.js`, `tests/ux/entwurf.spec.js`) | 185/185: Leiste in 4 Designs × 4 Varianten × 3 Breiten ohne schwere axe-Verstöße, ohne Überlauf und Skriptfehler; Tastaturablauf; Sitzung, „merken“, gesperrter Speicher, Zurücksetzen; Kontrast dunkel; Sprachfassungen; Vorlesen (lokal, nur online, online nach Rückfrage); ohne JavaScript; neuer Verwaltungsbildschirm in 4 Breiten × 2 Modi |
+| `T-UNIT-TOOLBAR-*`, `T-E2E-TOOLBAR-*`, `T-A11Y-TOOLBAR`, `T-VIS-TOOLBAR`, `T-PERF-TOOLBAR`, `T-SEC-TOOLBAR-PRIVACY` | **nicht durchgeführt** – gelten für das Produkt (7b-2); die Entwurfstests nehmen die Abläufe vorweg |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
+
