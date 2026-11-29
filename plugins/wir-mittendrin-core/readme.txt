@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.9.0
+Stable tag: 0.10.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Companion plugin for the Wir-mittendrin theme.
 
 Adds structured content for clubs and associations: projects, events, team and board, partners, donations, membership and privacy-friendly forms. Content is kept when the theme is changed. Works with other block themes, too.
 
-Development status: 0.9.0 (Phase 7 – demo content and migration). Not intended for production use yet.
+Development status: 0.10.0 (Phase 7b – accessibility toolbar). Not intended for production use yet.
 
 == Copyright ==
 
@@ -25,6 +25,9 @@ Bundled libraries (folder lib/, namespace prefixed with WirMittendrin\Core\Vendo
 * DASPRiD Enum 1.0.7, (C) Ben Scholzen, BSD-2-Clause, https://github.com/DASPRiD/Enum
 
 == Changelog ==
+
+= 0.10.0 =
+* Versions in plain and easy-to-read language: assign them to a page in the editor, link back with the new block “Link to the full version”; sliders stop when visitors turn off motion; privacy checklist knows the accessibility toolbar.
 
 = 0.9.0 =
 * Demo websites: four complete example sites (one per design) with CC0 photos, imported from Manage website › Tools or the setup assistant; removal with preview, trash first and media only after a second confirmation, changed content stays and can be adopted. Responsive per-device and state editing only in expert mode. Event times show “Uhr” only with the 24-hour format.

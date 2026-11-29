@@ -6,8 +6,24 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.0] – 29.11.2026 (Entwicklungsstand Teilphase 7b „Barrierefreiheits-Werkzeugleiste“, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
 ### Added
-- Teilphase 7b-1: technisches Konzept der Barrierefreiheits-Werkzeugleiste für Besucher (`docs/konzepte/werkzeugleiste.md`), ADR-035 (vorgeschlagen), klickbare Entwürfe auf Demo-Seiten der vier Designs und des Einstellungsbereichs (`docs/ux/werkzeugleiste/`, `prototypes/werkzeugleiste/`), Aufnahme-Werkzeug `tools/ux/snapshot-demo.mjs`, UX-Tests. Noch keine Änderung an Theme oder Plugin.
+- Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, ADR-035), standardmäßig aus: Schrift 100–200 %, Hoher Kontrast hell, dunkel und „Gelb auf Schwarz“ (eine geprüfte Palette für alle Designs, Bilder unverändert, in dunklen Modi das Logo für dunkle Flächen), mehr Zeilen-, Buchstaben- und Wortabstand, Links hervorheben oder unterstreichen, Leselinie, Bewegung aus (Slider halten an), Vorlesen mit den Stimmen des Browsers (nur lokale Stimmen; Online-Stimmen nur nach Wahl des Administrators und Rückfrage), Links zu Fassungen in Einfacher und Leichter Sprache
+- Vier Darstellungen (Leiste über der Navigation, in der Navigation, seitlich, Symbol); auf Smartphones Eintrag im Menü (Standard) oder Schaltfläche am Rand. Bedienung per Tastatur, Escape schließt, Beschriftung immer sichtbar; ohne JavaScript keine Leiste, aber Links zu den Fassungen
+- Wahl der Besucher nur im Browser: für die Sitzung, dauerhaft nur nach dem Häkchen „Einstellungen auf diesem Gerät merken“; kein Cookie, keine Übertragung; „Alle Einstellungen zurücksetzen“; Textbaustein für die Datenschutzerklärung und Punkt in der Datenschutz-Checkliste
+- Webseite gestalten › Barrierefreiheits-Werkzeugleiste: Einsteiger- und Expertenmodus, Live-Vorschau in drei Gerätebreiten, eigene Farben mit Kontrastprüfung und Rückfrage vor dem Veröffentlichen; in Suche, Export/Import und Werkzeugen enthalten
+- Hinweise des Barrierefreiheits-Assistenten: Übersicht (Leiste an/aus mit Funktionen, fehlende Sprachfassung, schwache Farben, Vorlesen hängt vom Browser ab, kein Nachweis der WCAG-Konformität), Einrichtungsassistent, Editor (feste Höhen in Pixeln, Buttons und Links ohne Namen, eingebettete Rahmen ohne Titel)
+- Plugin: Fassungen in Einfacher und Leichter Sprache je Seite zuordnen (Editor-Seitenleiste), Block „Link zur ausführlichen Fassung“, Rückverweis auch ohne Block; neue Vorlage „Seite in Einfacher Sprache“
+- Systemeinstellungen „mehr Kontrast“ und Kontrastdesign (forced colors) im Basis-CSS, auch ohne Leiste
+- Tests: PHPUnit (Einstellungen, Ausgabe, Hinweise, Sprachfassungen), Vitest (Speicher, Stimmen), E2E in drei Browsern (Varianten in vier Designs, Tastatur, Schriftstufen, Kontraste gemessen, Lesehilfen, Vorlesen nachgebildet, Speichern, ohne JavaScript, Sprachfassungen, Verwaltung, Datenschutz), Bildvergleich, Größenbudget (`tools/check-toolbar-budget.mjs`)
+- Teilphase 7b-1: technisches Konzept (`docs/konzepte/werkzeugleiste.md`), klickbare Entwürfe (`docs/ux/werkzeugleiste/`, `prototypes/werkzeugleiste/`)
+
+### Changed
+- Hauptmenü: Passt es nicht in eine Zeile, zeigt der Kopf den Menü-Button statt einer zweiten Zeile (OE-11, Freigabe 16); ohne JavaScript bleibt der Umbruch
+- Schriftgröße insgesamt und Schriftstufe der Leiste in einer Regel (`--vw-type-base` × `--vw-text-step`)
+- Demo-Webseiten zeigen die Werkzeugleiste eingeschaltet
+- Vorschau mit Geräteumschalter als gemeinsamer Baustein (Designs, Werkzeugleiste); Seitenauswahl für Impressum und Informationsseiten gemeinsam
 
 ## [0.9.0] – 29.11.2026 (Entwicklungsstand Phase 7 „Demoinhalte und Migration“, Freigabe ausstehend; nicht für den Produktivbetrieb)
 

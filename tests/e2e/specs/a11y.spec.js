@@ -59,6 +59,7 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 			'/gestalten/bewegung',
 			'/gestalten/mobil',
 			'/gestalten/barrierefreiheit',
+			'/gestalten/werkzeugleiste',
 			'/verwalten',
 			'/verwalten/vereinsdaten',
 			'/verwalten/module',

@@ -36,6 +36,8 @@ jobs:
       - run: node tools/check-theme-json.mjs
       - name: Vorschaubilder der Vorlagen (vorhanden, aktuell, ≤ 2 MB)
         run: node tools/patterns/check-previews.mjs
+      - name: Größenbudget der Werkzeugleiste (T-PERF-TOOLBAR)
+        run: node tools/check-toolbar-budget.mjs
       - name: Kontrastprüfung aller Designs (WCAG 2.2 AA, blockierend)
         run: node tools/check-contrast.mjs
       - uses: actions/upload-artifact@v4

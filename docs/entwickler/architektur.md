@@ -49,3 +49,10 @@ packages/kernel-php/src/       Quelle des gemeinsamen Kerns
 | Benutzer-Meta `wir_mittendrin_mode` | beginner / expert |
 | Post-Meta `_wir_mittendrin_usage` | Verwendungsindex je Inhalt |
 | Block-Attribut `metadata.wir-mittendrin.hidden` | ausgeblendeter Abschnitt |
+
+## Barrierefreiheits-Werkzeugleiste (Teilphase 7b, ADR-035)
+
+- **Theme** (`inc/Accessibility/`): `Toolbar` (Einstellungen, Ausgabe nur wenn an, Kopf-Skript, Skriptmodul, Textbaustein Datenschutz) und `ToolbarChecks` (Hinweise in der Übersicht). Darstellung über Attribute an `<html>` und Design-Tokens; Kontrastmodi überschreiben die 22 Farb-Slugs.
+- **Plugin** (`Modules/LanguageVersions.php`): Zuordnung der Fassungen in Einfacher und Leichter Sprache als Seiten-Meta, Rückverweis, Block „Link zur ausführlichen Fassung“; Schnittstelle zum Theme über den Filter `wir_mittendrin_language_versions`.
+- **Verwaltung:** Bildschirm `/gestalten/werkzeugleiste` mit `DevicePreview` (Vorschau in echter Gerätebreite) und `usePageOptions`.
+

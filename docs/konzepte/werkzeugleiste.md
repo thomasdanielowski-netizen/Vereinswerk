@@ -370,6 +370,20 @@ Die klickbaren Entwürfe (`prototypes/werkzeugleiste/`) setzen §4–§10 bereit
 - **Vorlesen:** Absätze aus `main` ohne Navigation; die Rückfrage für Online-Stimmen erscheint nur bei `speech_online` (geprüft mit nachgebildeter Sprachausgabe).
 - **Was der Entwurf nicht zeigt:** Server-Ausgabe, `<noscript>`-Links, Einstellungen der Verwaltung in der echten Registry, Cockpit- und Editor-Hinweise, Sprachfassungen im Editor. Diese Teile kommen erst mit 7b-2.
 
+## 18. Umsetzung in Teilphase 7b-2 (0.10.0): Abweichungen und Ergänzungen
+
+| Punkt | Konzept | Umsetzung | Grund |
+|---|---|---|---|
+| Markup | Leiste und Bedienfeld vom Server (§5a) | wie geplant: PHP gibt alles mit `hidden` aus, übersetzt über die Sprachdateien; das Skript verbindet nur | Übersetzung, ohne JavaScript nichts Unbedienbares |
+| Logo-Breiten (§7) | in rem umstellen | **bleiben in px** | Bilder sollen nicht mit der Schrift wachsen; bei 200 % behält der Kopf so Platz für Text. Gemessen: kein Überlauf bei 1440 und 390 px (T-E2E-TOOLBAR-FONTSIZE) |
+| Rückverweis (§11) | Block in den Vorlagen | Block „Link zur ausführlichen Fassung“ **und** automatischer Link am Anfang einer Fassung, wenn der Block fehlt | Der Weg zurück fehlt sonst, wenn eine Fassung nicht aus der Vorlage entsteht; Vorlagen ohne Plugin-Block bleiben ohne Plugin nutzbar |
+| Hinweis „Leiste ist aus“ (§12/§13) | Cockpit-Hinweis | Gruppe „Inhalte“, Art „info“, **nicht** in der Einrichtungs-Fortschrittsanzeige | Die Leiste ist freiwillig (Standard aus); sie soll die Einrichtung nicht unvollständig erscheinen lassen |
+| Einrichtungsassistent (§12) | Schritt „Zusammenfassung“ | Hinweis mit Link zum Einschalten | Kein zusätzlicher Schritt im Assistenten |
+| `DevicePreview`, `PageSelect` (§12) | in `packages/admin-ui` | im Verwaltungs-Code des Themes (`components/device-preview.js`, `hooks/use-page-options.js`) | `packages/admin-ui` hat keine REST-Abhängigkeit; beide werden nur im Theme genutzt |
+| Kontrast-CSS (§14) | bei Bedarf laden | Kopf-Skript setzt es mit `blocking="render"` vor dem ersten Zeichnen ein (Chromium blockiert bis zum Laden; andere Browser können beim ersten Aufruf kurz die Designfarben zeigen) | ohne Server-Zustand nicht anders lösbar; nach dem ersten Laden aus dem Cache |
+| Navigation (§7, OE-11) | Menü-Button ab 150 % | zusätzlich gemessen: passt das Hauptmenü nicht in eine Zeile, erscheint der Menü-Button (`vw-nav-collapsed`, Skript direkt nach dem Menü) | Freigabe 16 |
+| Budget (§14) | CSS ≤ 4 KB, JS ≤ 6 KB gzip | CSS 3,9 KB, JS 4,0 KB, Kopf-Skript 0,8 KB (`tools/check-toolbar-budget.mjs`, CI) | – |
+
 ---
 
 ## Anhang A: Abdeckung der Backlog-Einträge W01–W13

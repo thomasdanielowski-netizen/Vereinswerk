@@ -1,4 +1,4 @@
-# Schnittstellen (Stand Phase 5b)
+# Schnittstellen (Stand Teilphase 7b)
 
 ## REST (`/wp-json/wir-mittendrin/v1/…`)
 
@@ -380,3 +380,26 @@ Metadaten von `vw_form`: `wm_form_kind` (contact, membership, application, event
 **Einstellungsbereiche:** `forms` (default_recipient, retention_days, rate_limit, proof_of_work), `donations` (default_purpose, paypal_url, platforms, receipt_note, charity_note, supporting_url), `privacy` (embed_mode: two-click | consent | direct), `seo` (enabled).
 
 **Datenschutz-API:** Exporter und Eraser `wir-mittendrin-forms` (Suche über den HMAC der E-Mail-Adresse); Textvorschlag für die Datenschutzerklärung.
+
+## Barrierefreiheits-Werkzeugleiste (Teilphase 7b, ADR-035)
+
+Konzept: [docs/konzepte/werkzeugleiste.md](../konzepte/werkzeugleiste.md).
+
+**Einstellungsbereich `toolbar`** (Theme, `inc/Accessibility/Toolbar.php`, Recht `edit_theme_options`): `enabled` (Standard **aus**), `variant` (leiste, navigation, seitlich, symbol), `mobile_variant` (menue, symbol), `position`, `mobile_position`, `f_text`, `f_contrast`, `f_spacing`, `f_links`, `f_motion`, `f_guide`, `f_speech`, `f_language`, `contrast_yellow`, `labels`, `color_bg`, `color_text`, `color_icon` (Slug der Palette oder `#rrggbb`), `size`, `spacing`, `scroll`, `remember`, `speech_online` (Standard aus), `simple_page`, `easy_page` (`ref: page`, nicht importiert). In der Entwurfsvorschau zeigt der Parameter `vwt_preview=1` die Leiste auch, solange sie aus ist.
+
+**Zustand des Besuchers** (nur im Browser): Attribute an `<html>` – `data-vw-text` (125/150/175/200), `data-vw-contrast` (hell/dunkel/gelb), `data-vw-read` (zeilen buchstaben woerter), `data-vw-links` (hervorheben unterstreichen), `data-vw-motion` (aus), `data-vw-guide` (linie). Speicher: `sessionStorage`, nach Häkchen `localStorage`, Schlüssel `wir-mittendrin-bedienungshilfen` (`{ v: 1, … }`). Kein Cookie, keine Anfrage an den Server.
+
+| Name | Art | Zweck |
+|---|---|---|
+| `wir_mittendrin_language_versions` | Filter (`$versions`, `$post_id`) | Links der aktuellen Seite: `simple`, `easy`, `original` (Adresse oder `null`). Das Plugin liefert sie aus den Seiten-Metadaten; ohne Plugin bleibt der Sprachbereich leer |
+| `wir_mittendrin_language_versions_count` | Filter | Zahl der Seiten mit zugeordneter Fassung (Hinweis in der Übersicht) |
+| `wir-mittendrin:motion` | DOM-Ereignis an `document` | `detail.allowed` = false, wenn der Besucher „Bewegung aus“ wählt; der Slider hält dann an (auch `data-vw-motion` beim Start) |
+| `script_module_data_wir-mittendrin/toolbar` | Filter von WordPress | Daten des Skriptmoduls (Funktionen, Texte, Adressen der nachgeladenen Teile) |
+
+**Seiten-Meta** (Plugin, `Modules/LanguageVersions.php`, REST `meta`, schreibbar mit `edit_post`): `wm_simple_language_page`, `wm_easy_language_page` (Seiten-ID der Fassung). In `wpml-config.xml` als `ignore`: Je Sprache wird die eigene Fassung zugeordnet.
+
+**Block** `wir-mittendrin/original-version` („Link zur ausführlichen Fassung“, dynamisch): erscheint nur auf einer Fassung. Ohne Block setzt das Plugin den Link an den Anfang des Inhalts.
+
+**Dateien:** `assets/js/toolbar/head.js` (inline im `<head>`, ≤ 1 KB), `toolbar.js` und `state.js` (Skriptmodul), `speech.js` und `guide.js` (bei Nutzung nachgeladen), `assets/css/toolbar.css`, `toolbar-contrast.css` (bei Nutzung). Budget: `node tools/check-toolbar-budget.mjs`.
+
+**Hauptmenü (OE-11):** `assets/js/nav-fit.js` wird inline nach dem Hauptmenü ausgegeben und setzt `vw-nav-collapsed`, wenn die Menüpunkte nicht in eine Zeile passen; dann zeigt der Kopf den Menü-Button.

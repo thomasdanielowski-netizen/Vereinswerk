@@ -101,3 +101,13 @@ describe( 'CSS-Variablen', () => {
 		expect( with43[ '--wm-height' ] ).toBe( '60vh' );
 	} );
 } );
+
+describe( 'Bewegung aus über die Werkzeugleiste (W06.07)', () => {
+	it( 'hält die automatische Wiedergabe an', () => {
+		const base = { autoplay: true };
+		expect( shouldAutoplay( base ) ).toBe( true );
+		expect( shouldAutoplay( { ...base, userMotionOff: true } ) ).toBe(
+			false
+		);
+	} );
+} );

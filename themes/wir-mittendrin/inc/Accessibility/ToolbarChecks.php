@@ -138,7 +138,7 @@ final class ToolbarChecks {
 		if ( empty( $settings['enabled'] ) ) {
 			$checks[] = self::item(
 				'toolbar',
-				'setup',
+				'content',
 				'info',
 				__( 'Accessibility aids for visitors are off', 'wir-mittendrin' ),
 				__( 'With one click visitors get a toolbar for larger text, more contrast, more spacing and reading aloud.', 'wir-mittendrin' )

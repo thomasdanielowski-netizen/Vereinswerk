@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
 import {
 	cardLengthIssues,
 	contrastIssues,
+	controlIssues,
+	fixedSizeIssues,
 	headingIssues,
 	imageHints,
 	linkIssues,
@@ -352,6 +354,78 @@ describe( 'cardLengthIssues (A13.46, E06.10)', () => {
 		];
 		expect( cardLengthIssues( columns ) ).toEqual( [
 			{ type: 'card-long', clientId: 'b' },
+		] );
+	} );
+} );
+
+describe( 'Hinweise für vergrößerte Schrift und Bedienelemente (W10.05–07)', () => {
+	const block = ( name, attributes, clientId = name ) => ( {
+		name,
+		attributes,
+		clientId,
+		innerBlocks: [],
+	} );
+
+	it( 'feste Höhen in px', () => {
+		const issues = fixedSizeIssues( [
+			block(
+				'core/group',
+				{ style: { dimensions: { height: '300px' } } },
+				'a'
+			),
+			block(
+				'core/group',
+				{ style: { dimensions: { minHeight: '80vh' } } },
+				'b'
+			),
+			block( 'core/cover', { minHeight: 900, minHeightUnit: 'px' }, 'c' ),
+			block( 'core/cover', { minHeight: 70, minHeightUnit: 'vh' }, 'd' ),
+			block(
+				'core/group',
+				{ style: { dimensions: { minHeight: '320px' } } },
+				'e'
+			),
+		] );
+		expect( issues.map( ( i ) => i.clientId ) ).toEqual( [ 'a', 'c' ] );
+	} );
+
+	it( 'Buttons und Links ohne Namen, iframes ohne Titel', () => {
+		const issues = controlIssues( [
+			block( 'core/button', { text: '' }, 'btn' ),
+			block( 'core/button', { text: 'Spenden' }, 'ok' ),
+			block(
+				'core/paragraph',
+				{ content: '<a href="/x"><img src="a.jpg" alt=""></a>' },
+				'link'
+			),
+			block(
+				'core/paragraph',
+				{ content: '<a href="/x"><img src="a.jpg" alt="Logo"></a>' },
+				'alt'
+			),
+			block(
+				'core/paragraph',
+				{ content: '<a href="/x" aria-label="Start"></a>' },
+				'aria'
+			),
+			block(
+				'core/html',
+				{ content: '<iframe src="https://example.org"></iframe>' },
+				'frame'
+			),
+			block(
+				'core/html',
+				{
+					content:
+						'<iframe title="Karte" src="https://example.org"></iframe>',
+				},
+				'titled'
+			),
+		] );
+		expect( issues ).toEqual( [
+			{ type: 'button-no-text', clientId: 'btn' },
+			{ type: 'link-no-text', clientId: 'link' },
+			{ type: 'iframe-title', clientId: 'frame' },
 		] );
 	} );
 } );

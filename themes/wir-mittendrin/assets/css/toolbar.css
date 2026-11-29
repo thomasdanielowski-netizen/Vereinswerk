@@ -13,10 +13,7 @@
 	--vwt-symbol: var(--vwt-icon, var(--wp--preset--color--primary-strong, currentcolor));
 	--vwt-line: var(--wp--preset--color--border, #ccc);
 
-	/*
-	 * Gewählter Zustand: kräftige Designfarbe, in allen vier Designs mindestens
-	 * 4,9 : 1 zur Schrift.
-	 */
+	/* Gewählter Zustand: kräftige Designfarbe, in allen vier Designs … */
 	--vwt-on: var(--wp--preset--color--primary-strong, #333);
 	--vwt-on-text: var(--wp--preset--color--base, #fff);
 	--vwt-radius: var(--wp--custom--button--radius, 6px);
@@ -135,10 +132,7 @@
 	border-color: var(--vwt-ink);
 }
 
-/*
- * Schalter: Text bleibt sichtbar, der Zustand steht zusätzlich als Form
- * (nicht nur Farbe).
- */
+/* Schalter: Text bleibt sichtbar, der Zustand steht zusätzlich als … */
 .vwt-switch {
 	width: 100%;
 	justify-content: flex-start;
@@ -333,10 +327,12 @@
 	display: none;
 }
 
-/*
- * Die Leiste über der Navigation hat von Anfang an ihre Höhe (kein Springen,
- * §14): mit JavaScript unsichtbar vorgezeichnet, bis das Skript sie zeigt.
- */
+/* Verborgene Teile bleiben verborgen, auch wenn eine Klasse display setzt. */
+:is(.vwt, .vwt-menu-entry) [hidden] {
+	display: none !important;
+}
+
+/* Die Leiste über der Navigation hat von Anfang an ihre Höhe (kein … */
 @media (min-width: 600px) {
 
 	html.vwt-js .vwt--leiste[hidden] {
@@ -345,10 +341,7 @@
 	}
 }
 
-/*
- * Die eingefügte Leiste erbt nicht den Blockabstand von WordPress (sonst
- * Streifen über dem Kopf).
- */
+/* Die eingefügte Leiste erbt nicht den Blockabstand von WordPress … */
 .wp-site-blocks > .vwt,
 .wp-site-blocks > .vwt + *,
 .wp-site-blocks > * + .vwt {
@@ -576,10 +569,7 @@
 	box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25);
 }
 
-/*
- * Die feste Schaltfläche verdeckt nie das Ende der Seite oder den Fokus (WCAG
- * 2.4.11).
- */
+/* Die feste Schaltfläche verdeckt nie das Ende der Seite oder den … */
 html:has(.vwt--mobil-symbol:not([hidden]), .vwt--desktop.vwt--symbol:not([hidden])) {
 	scroll-padding-bottom: 5rem;
 }
