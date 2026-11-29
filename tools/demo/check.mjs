@@ -134,7 +134,9 @@ for ( const set of SETS ) {
 	}
 	const { items } = snapshot( set );
 	let valid = 0;
-	for ( const item of items ) {
+	const empty = items.filter( ( i ) => ! i.blocks ).length;
+	// Einträge ohne Blöcke (z. B. Personen, Partner) haben nichts zu prüfen.
+	for ( const item of items.filter( ( i ) => i.blocks ) ) {
 		await page.goto(
 			`${ BASE }/wp-admin/post.php?post=${ item.id }&action=edit`
 		);
@@ -169,7 +171,9 @@ for ( const set of SETS ) {
 			valid++;
 		}
 	}
-	console.log( `Editor: ${ valid } von ${ items.length } Inhalten gültig` );
+	console.log(
+		`Editor: ${ valid } von ${ items.length - empty } Inhalten gültig (${ empty } ohne Blöcke)`
+	);
 	const preview = await api( `/wir-mittendrin/v1/demo/${ set }/removal` );
 	if ( preview.kept.length ) {
 		failures++;

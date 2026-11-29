@@ -193,7 +193,7 @@ class EventsTest extends WP_UnitTestCase {
 	public function test_when_adds_uhr_only_for_24_hour_format(): void {
 		$uhr = static fn( $translation, $text, $context ) => 'event time, e.g. 19:00–21:00 (German adds “Uhr”)' === $context ? '%s Uhr' : $translation;
 		add_filter( 'gettext_with_context_wir-mittendrin-core', $uhr, 10, 3 );
-		$id = $this->event(
+		$id  = $this->event(
 			array(
 				'wm_start' => '2026-07-04T15:00',
 				'wm_end'   => '2026-07-04T17:00',

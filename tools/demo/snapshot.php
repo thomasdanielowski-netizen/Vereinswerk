@@ -60,8 +60,9 @@ $set = $argv[1] ?? '';
 if ( '' !== $set && class_exists( '\WirMittendrin\Core\Demo\DemoSets' ) ) {
 	$out['items'] = array_map(
 		static fn( WP_Post $p ): array => array(
-			'id'   => $p->ID,
-			'type' => $p->post_type,
+			'id'     => $p->ID,
+			'type'   => $p->post_type,
+			'blocks' => has_blocks( $p->post_content ),
 		),
 		array_values(
 			array_filter(

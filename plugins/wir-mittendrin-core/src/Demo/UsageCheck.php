@@ -106,7 +106,7 @@ final class UsageCheck {
 			$refs = array();
 			if ( preg_match_all( '/"(?:id|ref|mediaId|postId|attachmentId)":(\d+)|wp-image-(\d+)|"ids":\[([^\]]*)\]/', $content, $matches, PREG_SET_ORDER ) ) {
 				foreach ( $matches as $match ) {
-					foreach ( array_filter( array( $match[1] ?? '', $match[2] ?? '' ), 'strlen' ) as $number ) {
+					foreach ( array_filter( array( $match[1] ?? '', $match[2] ?? '' ), static fn( string $n ): bool => '' !== $n ) as $number ) {
 						$refs[ (int) $number ] = true;
 					}
 					if ( ! empty( $match[3] ) && preg_match_all( '/\d+/', $match[3], $list ) ) {
