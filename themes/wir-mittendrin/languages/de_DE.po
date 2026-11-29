@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.8.0\n"
+"Project-Id-Version: Wir-mittendrin 0.8.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T10:00:34+00:00\n"
+"POT-Creation-Date: 2026-11-29T10:09:45+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -365,7 +365,7 @@ msgid "Donate"
 msgstr "Spenden"
 
 #: inc/Admin/Assistant.php:235
-#: inc/Admin/Assistant.php:826
+#: inc/Admin/Assistant.php:850
 #: patterns/abschnitt-impressum.php:49
 #: patterns/abschnitt-kontakt-formular.php:35
 #: patterns/abschnitt-kontakt.php:23
@@ -407,92 +407,92 @@ msgid "The logo was set. The previous logo remains in the media library."
 msgstr "Das Logo wurde eingesetzt. Das bisherige Logo bleibt in der Mediathek."
 
 #. translators: %d: number of pages.
-#: inc/Admin/Assistant.php:491
+#: inc/Admin/Assistant.php:494
 #, php-format
 msgid "%d page was created as a draft."
 msgid_plural "%d pages were created as drafts."
 msgstr[0] "%d Seite wurde als Entwurf angelegt."
 msgstr[1] "%d Seiten wurden als Entwurf angelegt."
 
-#: inc/Admin/Assistant.php:510
+#: inc/Admin/Assistant.php:513
 #: inc/Admin/QuickStart.php:74
 msgid "Home"
 msgstr "Startseite"
 
-#: inc/Admin/Assistant.php:515
+#: inc/Admin/Assistant.php:518
 msgid "A new home page was created as a draft. As soon as you publish it, it becomes the home page of your website."
 msgstr "Eine neue Startseite wurde als Entwurf angelegt. Sobald du sie veröffentlichst, wird sie zur Startseite deiner Webseite."
 
-#: inc/Admin/Assistant.php:590
+#: inc/Admin/Assistant.php:593
 msgid "The club data were added to the existing draft, because someone had already started changes there. Publish them under “Manage website › Club data”."
 msgstr "Die Vereinsdaten wurden dem vorhandenen Entwurf hinzugefügt, weil dort schon Änderungen begonnen wurden. Veröffentliche sie unter „Webseite verwalten › Vereinsdaten“."
 
-#: inc/Admin/Assistant.php:594
+#: inc/Admin/Assistant.php:597
 msgid "The club data could not be saved. Please enter them under “Manage website › Club data”."
 msgstr "Die Vereinsdaten konnten nicht gespeichert werden. Bitte trage sie unter „Webseite verwalten › Vereinsdaten“ ein."
 
-#: inc/Admin/Assistant.php:596
+#: inc/Admin/Assistant.php:599
 msgid "Name, description and contact details were saved in the club data."
 msgstr "Name, Beschreibung und Kontaktdaten wurden in den Vereinsdaten gespeichert."
 
-#: inc/Admin/Assistant.php:616
+#: inc/Admin/Assistant.php:640
 msgid "The design was not changed, because there is an unpublished design draft. Publish or discard it under “Design the website › Colours and fonts” first."
 msgstr "Das Design wurde nicht geändert, weil es einen unveröffentlichten Gestaltungsentwurf gibt. Veröffentliche oder verwirf ihn zuerst unter „Webseite gestalten › Farben und Schriften“."
 
 #. translators: %s: design name.
-#: inc/Admin/Assistant.php:629
+#: inc/Admin/Assistant.php:653
 #, php-format
 msgid "The design “%s” is now active. You can switch back at any time under “Design the website › Designs”."
 msgstr "Das Design „%s“ ist jetzt aktiv. Unter „Webseite gestalten › Designs“ kannst du jederzeit zurückwechseln."
 
-#: inc/Admin/Assistant.php:661
+#: inc/Admin/Assistant.php:685
 msgid "Colours and fonts were applied. Earlier versions are available under “Design the website › Colours and fonts”."
 msgstr "Farben und Schriften wurden übernommen. Frühere Versionen findest du unter „Webseite gestalten › Farben und Schriften“."
 
-#: inc/Admin/Assistant.php:707
+#: inc/Admin/Assistant.php:731
 msgid "The new pages were added to your menu. They appear there as soon as they are published."
 msgstr "Die neuen Seiten wurden deinem Menü hinzugefügt. Sie erscheinen dort, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:713
+#: inc/Admin/Assistant.php:737
 #: inc/Admin/QuickStart.php:271
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr "Hauptmenü"
 
-#: inc/Admin/Assistant.php:718
+#: inc/Admin/Assistant.php:742
 msgid "A menu was created. Pages appear in it as soon as they are published."
 msgstr "Ein Menü wurde angelegt. Seiten erscheinen darin, sobald sie veröffentlicht sind."
 
-#: inc/Admin/Assistant.php:813
+#: inc/Admin/Assistant.php:837
 msgid "Introduce your club here: who you are, what you do and who you are there for."
 msgstr "Stellt euren Verein hier vor: wer ihr seid, was ihr tut und für wen ihr da seid."
 
-#: inc/Admin/Assistant.php:815
+#: inc/Admin/Assistant.php:839
 msgid "Here you will find news from our club."
 msgstr "Hier findest du Neuigkeiten aus unserem Verein."
 
-#: inc/Admin/Assistant.php:818
+#: inc/Admin/Assistant.php:842
 msgid "Explain here how people can support your club."
 msgstr "Erklärt hier, wie man euren Verein unterstützen kann."
 
-#: inc/Admin/Assistant.php:820
+#: inc/Admin/Assistant.php:844
 msgid "We look forward to hearing from you."
 msgstr "Wir freuen uns auf deine Nachricht."
 
-#: inc/Admin/Assistant.php:822
+#: inc/Admin/Assistant.php:846
 msgid "Please check these details carefully and add what is missing. This template is not legal advice."
 msgstr "Bitte prüft diese Angaben sorgfältig und ergänzt, was fehlt. Diese Vorlage ist keine Rechtsberatung."
 
-#: inc/Admin/Assistant.php:823
+#: inc/Admin/Assistant.php:847
 #: patterns/abschnitt-impressum.php:25
 msgid "Information according to § 5 DDG"
 msgstr "Angaben gemäß § 5 DDG"
 
-#: inc/Admin/Assistant.php:824
+#: inc/Admin/Assistant.php:848
 msgid "Represented by: [names of the board members entitled to represent the club]"
 msgstr "Vertreten durch: [Namen der vertretungsberechtigten Vorstandsmitglieder]"
 
-#: inc/Admin/Assistant.php:825
+#: inc/Admin/Assistant.php:849
 msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 

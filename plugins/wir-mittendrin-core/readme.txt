@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.8.0
+Stable tag: 0.8.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Companion plugin for the Wir-mittendrin theme.
 
 Adds structured content for clubs and associations: projects, events, team and board, partners, donations, membership and privacy-friendly forms. Content is kept when the theme is changed. Works with other block themes, too.
 
-Development status: 0.8.0 (Phase 6 – modules). Not intended for production use yet.
+Development status: 0.8.1 (Phase 6 – modules). Not intended for production use yet.
 
 == Copyright ==
 
