@@ -115,6 +115,10 @@ class FooterNavTest extends WP_UnitTestCase {
 		$html = Layout::compact_logo( '<div class="wp-block-site-logo"><a href="/"><img width="120" src="logo.png" alt=""></a></div>', array() );
 		$this->assertStringContainsString( 'vw-logo-dark', $html );
 		$this->assertStringContainsString( 'width:120px', $html );
+		// Das sichtbare Logo benennt den Link: Alternativtext des Hauptlogos bzw. Name der Webseite.
+		$this->assertMatchesRegularExpression( '/<img[^>]*class="vw-logo-dark"[^>]*alt="' . preg_quote( esc_attr( get_bloginfo( 'name' ) ), '/' ) . '"|<img[^>]*alt="' . preg_quote( esc_attr( get_bloginfo( 'name' ) ), '/' ) . '"[^>]*class="vw-logo-dark"/', $html );
+		$named = Layout::compact_logo( '<div class="wp-block-site-logo"><a href="/"><img width="120" src="logo.png" alt="Verein Sonnenschein"></a></div>', array() );
+		$this->assertMatchesRegularExpression( '/vw-logo-dark[^>]*alt="Verein Sonnenschein"|alt="Verein Sonnenschein"[^>]*vw-logo-dark/', $named );
 	}
 
 	public function test_custom_css_only_in_expert_mode(): void {
