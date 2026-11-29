@@ -22,3 +22,7 @@ playwright-report/
 composer.local.json
 composer.local.lock
 __pycache__/
+# Aufnahmen der Demo-Seiten für den Entwurf 7b (tools/ux/snapshot-demo.mjs) enthalten
+# gebaute WordPress-Dateien unter build/ und dist/; sie gehören zum Entwurf.
+!docs/ux/werkzeugleiste/**/build/
+!docs/ux/werkzeugleiste/**/dist/
