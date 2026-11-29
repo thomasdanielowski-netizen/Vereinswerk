@@ -1,6 +1,7 @@
 /*
- * Formular (A25, A29): große Bedienflächen (44 px), sichtbare Beschriftungen, Fehler mit Text
- * und Rahmen (nicht nur Farbe), deutlicher Fokus. Farben aus dem Design.
+ * Formular (A25, A29): große Bedienflächen (44 px), sichtbare
+ * Beschriftungen, Fehler mit Text und Rahmen (nicht nur Farbe),
+ * deutlicher Fokus. Farben aus dem Design.
  */
 .wm-form {
 	--wm-form-border: var(--wp--preset--color--border, #767676);
@@ -95,6 +96,7 @@
 	}
 
 	.wm-field.is-invalid {
+
 		input:not([type="checkbox"]),
 		select,
 		textarea {
@@ -160,7 +162,8 @@
 		display: none;
 	}
 
-	// Für Menschen unsichtbar, für Screenreader ausgeblendet (aria-hidden), für Bots ein Feld.
+	// Unsichtbar, für Screenreader ausgeblendet (aria-hidden),
+	// für Bots ein Feld.
 	.wm-form__hp {
 		position: absolute;
 		width: 1px;

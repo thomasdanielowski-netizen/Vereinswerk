@@ -43,7 +43,9 @@ function Preview( { attributes } ) {
 	} else if ( type === 'select' ) {
 		control = (
 			<select disabled>
-				<option>{ __( 'Please choose', 'wir-mittendrin-core' ) }</option>
+				<option>
+					{ __( 'Please choose', 'wir-mittendrin-core' ) }
+				</option>
 			</select>
 		);
 	} else if ( type === 'choices' ) {
@@ -56,7 +58,10 @@ function Preview( { attributes } ) {
 	} else {
 		control = (
 			<input
-				type={ { email: 'email', phone: 'tel', date: 'date' }[ type ] || 'text' }
+				type={
+					{ email: 'email', phone: 'tel', date: 'date' }[ type ] ||
+					'text'
+				}
 				disabled
 				placeholder={ placeholder }
 			/>
@@ -96,7 +101,10 @@ function Edit( { attributes, setAttributes } ) {
 						__nextHasNoMarginBottom
 						label={
 							type === 'privacy' || type === 'checkbox'
-								? __( 'Text next to the box', 'wir-mittendrin-core' )
+								? __(
+										'Text next to the box',
+										'wir-mittendrin-core'
+									)
 								: __( 'Label', 'wir-mittendrin-core' )
 						}
 						help={ __(
@@ -109,7 +117,10 @@ function Edit( { attributes, setAttributes } ) {
 					{ type !== 'privacy' && (
 						<ToggleControl
 							__nextHasNoMarginBottom
-							label={ __( 'Required field', 'wir-mittendrin-core' ) }
+							label={ __(
+								'Required field',
+								'wir-mittendrin-core'
+							) }
 							checked={ !! attributes.required }
 							onChange={ ( required ) =>
 								setAttributes( { required } )
@@ -156,7 +167,10 @@ function Edit( { attributes, setAttributes } ) {
 						<TextareaControl
 							__nextHasNoMarginBottom
 							label={ __( 'Options', 'wir-mittendrin-core' ) }
-							help={ __( 'One option per line.', 'wir-mittendrin-core' ) }
+							help={ __(
+								'One option per line.',
+								'wir-mittendrin-core'
+							) }
 							value={ attributes.options.join( '\n' ) }
 							onChange={ ( text ) =>
 								setAttributes( {
@@ -171,7 +185,10 @@ function Edit( { attributes, setAttributes } ) {
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 								type="date"
-								label={ __( 'Earliest date', 'wir-mittendrin-core' ) }
+								label={ __(
+									'Earliest date',
+									'wir-mittendrin-core'
+								) }
 								value={ attributes.min }
 								onChange={ ( min ) => setAttributes( { min } ) }
 							/>
@@ -179,7 +196,10 @@ function Edit( { attributes, setAttributes } ) {
 								__next40pxDefaultSize
 								__nextHasNoMarginBottom
 								type="date"
-								label={ __( 'Latest date', 'wir-mittendrin-core' ) }
+								label={ __(
+									'Latest date',
+									'wir-mittendrin-core'
+								) }
 								value={ attributes.max }
 								onChange={ ( max ) => setAttributes( { max } ) }
 							/>

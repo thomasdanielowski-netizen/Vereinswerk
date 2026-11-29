@@ -14,6 +14,7 @@ import { useMeta } from './controls';
 import { ProjectPanel } from './projects';
 import { EventPanel, RecurrencePanel } from './events';
 import { PartnerPanel, PersonPanel } from './people';
+import { FormPanel } from './forms';
 import './editor.scss';
 
 const MAIN = {
@@ -21,6 +22,7 @@ const MAIN = {
 	vw_event: 'wm-event',
 	vw_person: 'wm-person',
 	vw_partner: 'wm-partner',
+	vw_form: 'wm-form',
 };
 
 function ModulePanels() {
@@ -91,6 +93,16 @@ function ModulePanels() {
 					initialOpen
 				>
 					<PartnerPanel { ...props } />
+				</PluginDocumentSettingPanel>
+			);
+		case 'vw_form':
+			return (
+				<PluginDocumentSettingPanel
+					name="wm-form"
+					title={ __( 'Sending and storing', 'wir-mittendrin-core' ) }
+					initialOpen
+				>
+					<FormPanel { ...props } />
 				</PluginDocumentSettingPanel>
 			);
 	}

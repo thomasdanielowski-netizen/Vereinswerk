@@ -1,0 +1,30 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/donation",
+	"version": "0.8.0",
+	"title": "Donation box",
+	"category": "wir-mittendrin",
+	"icon": "heart",
+	"description": "Bank details from your organisation details with “Copy IBAN”, a QR code for banking apps, example amounts as suggestions and links to PayPal or donation platforms. No payment data is processed on your website.",
+	"keywords": [ "donation", "donate", "iban", "bank", "qr", "girocode", "paypal" ],
+	"textdomain": "wir-mittendrin-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"purpose": { "type": "string", "default": "" },
+		"amounts": { "type": "string", "default": "" },
+		"showQr": { "type": "boolean", "default": true },
+		"showLinks": { "type": "boolean", "default": true },
+		"showNotes": { "type": "boolean", "default": true }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"spacing": { "margin": [ "top", "bottom" ], "padding": true },
+		"color": { "background": true, "text": true },
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js"
+}

@@ -29,7 +29,9 @@ export function leadingZeroBits( bytes ) {
  */
 export async function sha256( text ) {
 	const data = new TextEncoder().encode( text );
-	return new Uint8Array( await globalThis.crypto.subtle.digest( 'SHA-256', data ) );
+	return new Uint8Array(
+		await globalThis.crypto.subtle.digest( 'SHA-256', data )
+	);
 }
 
 /**

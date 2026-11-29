@@ -58,12 +58,12 @@ final class ModuleRegistry {
 			'donations'  => array(
 				'label' => __( 'Donations', 'wir-mittendrin-core' ),
 				'help'  => __( 'Donation box with bank details, copy button for the IBAN and payment QR code.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'class' => Donations\Module::class,
 			),
 			'membership' => array(
 				'label' => __( 'Membership', 'wir-mittendrin-core' ),
-				'help'  => __( 'Membership types, fees and membership enquiries.', 'wir-mittendrin-core' ),
-				'class' => '',
+				'help'  => __( 'Membership enquiry and membership application as forms (requires the forms module).', 'wir-mittendrin-core' ),
+				'class' => Membership\Module::class,
 			),
 			'forms'      => array(
 				'label' => __( 'Forms', 'wir-mittendrin-core' ),

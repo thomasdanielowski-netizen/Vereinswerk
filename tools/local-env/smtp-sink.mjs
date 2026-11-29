@@ -11,7 +11,10 @@ import { fileURLToPath } from 'node:url';
 import { SMTPServer } from 'smtp-server';
 import { simpleParser } from 'mailparser';
 
-const ROOT = path.resolve( path.dirname( fileURLToPath( import.meta.url ) ), '../..' );
+const ROOT = path.resolve(
+	path.dirname( fileURLToPath( import.meta.url ) ),
+	'../..'
+);
 const DIR = path.join( ROOT, '.local/mail' );
 const PORT = Number( process.argv[ 2 ] || process.env.WM_SMTP_PORT || 2525 );
 
@@ -43,7 +46,10 @@ const server = new SMTPServer( {
 					text: mail.text || '',
 				};
 				const name = `${ Date.now() }-${ Math.random().toString( 36 ).slice( 2, 8 ) }.json`;
-				fs.writeFileSync( path.join( DIR, name ), JSON.stringify( record, null, 2 ) );
+				fs.writeFileSync(
+					path.join( DIR, name ),
+					JSON.stringify( record, null, 2 )
+				);
 				callback();
 			} )
 			.catch( callback );
@@ -51,6 +57,5 @@ const server = new SMTPServer( {
 } );
 
 server.listen( PORT, '127.0.0.1', () => {
-	// eslint-disable-next-line no-console
 	console.log( `SMTP-Testempfänger: 127.0.0.1:${ PORT } → ${ DIR }` );
 } );

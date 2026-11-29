@@ -32,6 +32,7 @@ final class Plugin {
 			static function ( Kernel $kernel ): void {
 				ModuleRegistry::register( $kernel->registry, $kernel->store );
 				\WirMittendrin\Core\Modules\Forms\Settings::register( $kernel->registry, $kernel->store );
+				\WirMittendrin\Core\Modules\Donations\Settings::register( $kernel->registry, $kernel->store );
 			}
 		);
 		AdminIntegration::register();

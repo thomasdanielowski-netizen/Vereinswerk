@@ -76,7 +76,10 @@ function Edit( { attributes, setAttributes } ) {
 			label={ __( 'Form', 'wir-mittendrin-core' ) }
 			value={ String( attributes.formId || '' ) }
 			options={ [
-				{ value: '', label: __( 'Choose a form', 'wir-mittendrin-core' ) },
+				{
+					value: '',
+					label: __( 'Choose a form', 'wir-mittendrin-core' ),
+				},
 				...data.forms.map( ( f ) => ( {
 					value: String( f.id ),
 					label: f.title,
@@ -106,22 +109,29 @@ function Edit( { attributes, setAttributes } ) {
 								<SelectControl
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
-									label={ __( 'New form from template', 'wir-mittendrin-core' ) }
+									label={ __(
+										'New form from template',
+										'wir-mittendrin-core'
+									) }
 									value={ kind }
 									options={ data.kinds.map( ( k ) => ( {
 										value: k.id,
 										label: k.label,
 									} ) ) }
 									help={
-										data.kinds.find( ( k ) => k.id === kind )
-											?.description
+										data.kinds.find(
+											( k ) => k.id === kind
+										)?.description
 									}
 									onChange={ setKind }
 								/>
 								<TextControl
 									__next40pxDefaultSize
 									__nextHasNoMarginBottom
-									label={ __( 'Name of the form (optional)', 'wir-mittendrin-core' ) }
+									label={ __(
+										'Name of the form (optional)',
+										'wir-mittendrin-core'
+									) }
 									value={ title }
 									onChange={ setTitle }
 								/>
@@ -131,7 +141,10 @@ function Edit( { attributes, setAttributes } ) {
 									isBusy={ busy }
 									disabled={ busy }
 								>
-									{ __( 'Create form', 'wir-mittendrin-core' ) }
+									{ __(
+										'Create form',
+										'wir-mittendrin-core'
+									) }
 								</Button>
 							</>
 						) }

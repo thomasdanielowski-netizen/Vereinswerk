@@ -17,13 +17,15 @@ defined( 'ABSPATH' ) || exit;
  */
 final class Kinds {
 
+	public const IDS = array( 'contact', 'membership', 'application', 'event', 'volunteer', 'custom' );
+
 	/**
 	 * Formulararten.
 	 *
 	 * @return array<string,array{label:string,description:string}>
 	 */
 	public static function all(): array {
-		return array(
+		$kinds = array(
 			'contact'     => array(
 				'label'       => __( 'Contact form', 'wir-mittendrin-core' ),
 				'description' => __( 'Name, email address and message.', 'wir-mittendrin-core' ),
@@ -49,6 +51,11 @@ final class Kinds {
 				'description' => __( 'Starts with name and email address; add the fields you need.', 'wir-mittendrin-core' ),
 			),
 		);
+		// Mitgliedschaft nur mit eingeschaltetem Modul „Mitgliedschaft“.
+		if ( ! \WirMittendrin\Core\Modules\ModuleRegistry::enabled( 'membership' ) ) {
+			unset( $kinds['membership'], $kinds['application'] );
+		}
+		return $kinds;
 	}
 
 	/**

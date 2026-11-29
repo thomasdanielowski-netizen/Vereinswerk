@@ -79,7 +79,7 @@ final class Module implements ModuleInterface {
 		$meta = array(
 			'wm_form_kind'            => array(
 				'type'    => 'string',
-				'enum'    => array_keys( Kinds::all() ),
+				'enum'    => Kinds::IDS,
 				'default' => 'contact',
 			),
 			'wm_recipients'           => array(

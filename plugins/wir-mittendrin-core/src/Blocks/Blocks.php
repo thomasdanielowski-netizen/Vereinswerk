@@ -76,6 +76,7 @@ final class Blocks {
 			'wir-mittendrin/query-filter'   => array( \WirMittendrin\Core\Modules\QueryFilter::class, 'render' ),
 			'wir-mittendrin/form'           => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'form' ),
 			'wir-mittendrin/form-field'     => array( \WirMittendrin\Core\Modules\Forms\Render::class, 'field' ),
+			'wir-mittendrin/donation'       => array( \WirMittendrin\Core\Modules\Donations\Render::class, 'render' ),
 		);
 	}
 

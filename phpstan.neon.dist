@@ -11,6 +11,8 @@ parameters:
 		- themes/wir-mittendrin/inc/kernel
 		- plugins/wir-mittendrin-core/src/kernel
 		- themes/wir-mittendrin/inc/Design/manifest-strings.php
+	scanDirectories:
+		- plugins/wir-mittendrin-core/lib
 	bootstrapFiles:
 		- tools/phpstan/bootstrap.php
 		- tools/phpstan/wp-cli-stubs.php

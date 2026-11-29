@@ -13,6 +13,9 @@
 	<!-- Synchronisierte Kopien des Kerns werden an der Quelle (packages/kernel-php) geprüft. -->
 	<exclude-pattern>themes/wir-mittendrin/inc/kernel/*</exclude-pattern>
 	<exclude-pattern>plugins/wir-mittendrin-core/src/kernel/*</exclude-pattern>
+	<!-- Mitgelieferte Bibliotheken (Strauss, ADR-008) -->
+	<exclude-pattern>plugins/wir-mittendrin-core/lib/bacon-qr-code/*</exclude-pattern>
+	<exclude-pattern>plugins/wir-mittendrin-core/lib/dasprid-enum/*</exclude-pattern>
 
 	<arg name="extensions" value="php"/>
 	<arg name="colors"/>
