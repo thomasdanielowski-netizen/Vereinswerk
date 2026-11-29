@@ -115,6 +115,7 @@ html[data-vw-contrast] * {
 
 html[data-vw-contrast] body,
 html[data-vw-contrast] .wp-site-blocks,
+html[data-vw-contrast] :is(.vw-topbar, .vw-breadcrumbs, .vw-mobile-search, .vw-site-header, .vw-site-footer),
 html[data-vw-contrast] :is(header, footer, main, section, .wp-block-group, .wp-block-columns, .wp-block-column):where([class*="has-"][class*="-background-color"], [class*="is-style-abschnitt"]) {
 	color: var(--vwc-ink) !important;
 	background-color: var(--vwc-bg) !important;

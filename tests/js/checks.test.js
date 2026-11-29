@@ -359,7 +359,7 @@ describe( 'cardLengthIssues (A13.46, E06.10)', () => {
 } );
 
 describe( 'Hinweise für vergrößerte Schrift und Bedienelemente (W10.05–07)', () => {
-	const block = ( name, attributes, clientId = name ) => ( {
+	const node = ( name, attributes, clientId = name ) => ( {
 		name,
 		attributes,
 		clientId,
@@ -368,19 +368,19 @@ describe( 'Hinweise für vergrößerte Schrift und Bedienelemente (W10.05–07)'
 
 	it( 'feste Höhen in px', () => {
 		const issues = fixedSizeIssues( [
-			block(
+			node(
 				'core/group',
 				{ style: { dimensions: { height: '300px' } } },
 				'a'
 			),
-			block(
+			node(
 				'core/group',
 				{ style: { dimensions: { minHeight: '80vh' } } },
 				'b'
 			),
-			block( 'core/cover', { minHeight: 900, minHeightUnit: 'px' }, 'c' ),
-			block( 'core/cover', { minHeight: 70, minHeightUnit: 'vh' }, 'd' ),
-			block(
+			node( 'core/cover', { minHeight: 900, minHeightUnit: 'px' }, 'c' ),
+			node( 'core/cover', { minHeight: 70, minHeightUnit: 'vh' }, 'd' ),
+			node(
 				'core/group',
 				{ style: { dimensions: { minHeight: '320px' } } },
 				'e'
@@ -391,29 +391,29 @@ describe( 'Hinweise für vergrößerte Schrift und Bedienelemente (W10.05–07)'
 
 	it( 'Buttons und Links ohne Namen, iframes ohne Titel', () => {
 		const issues = controlIssues( [
-			block( 'core/button', { text: '' }, 'btn' ),
-			block( 'core/button', { text: 'Spenden' }, 'ok' ),
-			block(
+			node( 'core/button', { text: '' }, 'btn' ),
+			node( 'core/button', { text: 'Spenden' }, 'ok' ),
+			node(
 				'core/paragraph',
 				{ content: '<a href="/x"><img src="a.jpg" alt=""></a>' },
 				'link'
 			),
-			block(
+			node(
 				'core/paragraph',
 				{ content: '<a href="/x"><img src="a.jpg" alt="Logo"></a>' },
 				'alt'
 			),
-			block(
+			node(
 				'core/paragraph',
 				{ content: '<a href="/x" aria-label="Start"></a>' },
 				'aria'
 			),
-			block(
+			node(
 				'core/html',
 				{ content: '<iframe src="https://example.org"></iframe>' },
 				'frame'
 			),
-			block(
+			node(
 				'core/html',
 				{
 					content:

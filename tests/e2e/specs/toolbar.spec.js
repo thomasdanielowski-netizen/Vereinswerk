@@ -298,13 +298,26 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 
 	test( 'Kontrastmodi: Kontraste gemessen, Bilder unverändert, Systemeinstellungen (T-E2E-TOOLBAR-CONTRAST)', async ( {
 		browser,
+		browserName,
 		requestUtils,
 	} ) => {
 		const { contrast } =
 			await import( '../../../packages/contrast/index.js' );
 		await publish( requestUtils, { enabled: true } );
+		// Infoleiste mit Links: auch sie muss in den Modi lesbar sein.
+		await publish(
+			requestUtils,
+			{ phone: '01234 567890', email: 'info@example.org' },
+			'organization'
+		);
+		await publish(
+			requestUtils,
+			{ topbar: true, topbar_phone: true, topbar_email: true },
+			'layout'
+		);
 		const { context, page } = await visitor( browser );
 		await page.goto( content.link );
+		await expect( page.locator( '.vw-topbar a' ).first() ).toBeVisible();
 		await openPanel( page );
 		for ( const mode of [ 'hell', 'dunkel', 'gelb' ] ) {
 			await page
@@ -329,7 +342,9 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 				};
 				const p = document.querySelector( 'main p' );
 				const a = document.querySelector( 'main p a' );
+				const top = document.querySelector( '.vw-topbar a' );
 				return {
+					top: [ window.getComputedStyle( top ).color, bg( top ) ],
 					text: [ window.getComputedStyle( p ).color, bg( p ) ],
 					link: [ window.getComputedStyle( a ).color, bg( a ) ],
 					decoration: window.getComputedStyle( a ).textDecorationLine,
@@ -343,7 +358,14 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 				contrast( colors.link[ 0 ], colors.link[ 1 ] ),
 				`${ mode }: Link`
 			).toBeGreaterThanOrEqual( 7 );
+			expect(
+				contrast( colors.top[ 0 ], colors.top[ 1 ] ),
+				`${ mode }: Infoleiste`
+			).toBeGreaterThanOrEqual( 7 );
 			expect( colors.decoration ).toContain( 'underline' );
+			if ( browserName === 'chromium' ) {
+				expect( await axe( page ), `${ mode }: axe` ).toEqual( [] );
+			}
 		}
 		const filter = await page.evaluate( () =>
 			[ ...document.querySelectorAll( 'img' ) ].map(
@@ -352,6 +374,8 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 		);
 		expect( filter.filter( ( f ) => f !== 'none' ) ).toEqual( [] );
 		await context.close();
+		await resetSection( requestUtils, 'layout' );
+		await resetSection( requestUtils, 'organization' );
 
 		// Kontrastdesign des Systems: Modi der Leiste ausgeblendet, Hinweis sichtbar.
 		const forced = await visitor( browser, { forcedColors: 'active' } );

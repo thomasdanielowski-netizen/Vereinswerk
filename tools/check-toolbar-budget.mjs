@@ -31,9 +31,18 @@ const checks = [
 	],
 ];
 const lazy = [
-	[ 'Kontrast-CSS (bei Bedarf, gzip)', gz( read( 'css/toolbar-contrast.css' ) ) ],
-	[ 'Vorlesen speech.js (bei Bedarf, gzip)', gz( read( 'js/toolbar/speech.js' ) ) ],
-	[ 'Leseführung guide.js (bei Bedarf, gzip)', gz( read( 'js/toolbar/guide.js' ) ) ],
+	[
+		'Kontrast-CSS (bei Bedarf, gzip)',
+		gz( read( 'css/toolbar-contrast.css' ) ),
+	],
+	[
+		'Vorlesen speech.js (bei Bedarf, gzip)',
+		gz( read( 'js/toolbar/speech.js' ) ),
+	],
+	[
+		'Leseführung guide.js (bei Bedarf, gzip)',
+		gz( read( 'js/toolbar/guide.js' ) ),
+	],
 ];
 
 let failed = false;

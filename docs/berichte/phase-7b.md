@@ -1,0 +1,191 @@
+# Bericht Teilphase 7b-2 – Barrierefreiheits-Werkzeugleiste (Version 0.10.0)
+
+| Feld | Wert |
+|---|---|
+| Phase | 7b-2 – Umsetzung der Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, Freigabe 16) |
+| Zeitraum | 29.11.2026 |
+| Branch | `claude/phase-7b-werkzeugleiste` |
+| Stand | Version 0.10.0; CI siehe Abschnitt 4 |
+| Verfasst von | Claude (Projektteam) |
+| Freigabe | **ausstehend (Freigabe 17)** |
+
+> **Hinweis zum Teststatus:** Alle Browser-Tests laufen **emuliert** (Playwright mit Chromium, Firefox, WebKit). Das Vorlesen wird mit einer **nachgebildeten** Sprachausgabe geprüft. Echte Stimmen, Screenreader (NVDA, VoiceOver, TalkBack), echte Geräte und Browser-Zoom bis 400 % sind **nicht geprüft** (Phase 8). Die Live-Webseite wurde nicht aufgerufen und nicht verändert.
+
+---
+
+## Kurzfassung
+
+- **Die Leiste ist im Produkt.** Sie ist standardmäßig aus und wird unter „Webseite gestalten › Barrierefreiheits-Werkzeugleiste“ eingeschaltet. Besucher bekommen:
+  - Schrift 100–200 %;
+  - Hoher Kontrast hell, dunkel und „Gelb auf Schwarz“, in allen Designs gemessen mindestens 7 : 1;
+  - mehr Zeilen-, Buchstaben- und Wortabstand;
+  - Links hervorheben;
+  - Leselinie;
+  - „Bewegung aus“, das auch Slider anhält;
+  - Vorlesen mit den Stimmen des Browsers, nur lokale Stimmen;
+  - Links zu Fassungen in Einfacher und Leichter Sprache.
+- **Speichern nur im Browser:** für die Sitzung, dauerhaft nur nach eigenem Häkchen. Kein Cookie, keine Übertragung; „Alle Einstellungen zurücksetzen“ löscht beides.
+- **Die Empfehlungen aus Freigabe 16 sind umgesetzt:**
+  - Smartphone-Standard ist der Eintrag im Menü.
+  - „Gelb auf Schwarz“ wird angeboten.
+  - In dunklen Modi erscheint das Logo für dunkle Flächen.
+  - Neue Vorlage „Seite in Einfacher Sprache“.
+  - **OE-11:** Passt das Hauptmenü nicht in eine Zeile, zeigt der Kopf den Menü-Button.
+- **Verwaltung und Assistent:**
+  - Einstellungsbereich mit Live-Vorschau in drei Gerätebreiten.
+  - Kontrastprüfung eigener Farben mit Rückfrage vor dem Veröffentlichen.
+  - Hinweise in Übersicht, Einrichtungsassistent und Editor.
+  - Die Datenschutz-Checkliste kennt die Leiste.
+- **Plugin:** Fassungen je Seite im Editor zuordnen, Block „Link zur ausführlichen Fassung“, Rückverweis auch ohne Block.
+- **Tests:**
+  - PHPUnit 311/311.
+  - Vitest 101/101.
+  - Neue E2E-Specs in drei Browsern.
+  - Gesamte E2E-Suite in Chromium 119/119.
+  - axe in Varianten, Modi und Verwaltung.
+  - Größenbudget eingehalten.
+  - Ergebnis der CI siehe Abschnitt 4.
+
+---
+
+## 1. Umgesetzte Funktionen
+
+### 1.1 Bilder
+
+Alle Bilder sind aus der lokalen Testumgebung bei 1440 px aufgenommen, sofern nicht anders angegeben; die Beispielinhalte kommen aus der Prüfseite der visuellen Tests.
+
+| Bild | Inhalt |
+|---|---|
+| ![Leiste Gemeinschaft](phase-7b/21-leiste-gemeinschaft.jpg) | Gemeinschaft: Leiste über der Navigation (Standard) |
+| ![Bedienfeld Tradition](phase-7b/22-bedienfeld-tradition.jpg) | Tradition: Bedienfeld „Alle Hilfen“ |
+| ![Dunkel 200 %](phase-7b/23-dunkel-200-lebensfreude.jpg) | Lebensfreude: Hoher Kontrast dunkel mit Schrift 200 %; der Kopf zeigt den Menü-Button, die Infoleiste ist lesbar |
+| ![Smartphone Klarheit](phase-7b/24-smartphone-menue-klarheit.jpg) | Klarheit, 390 px: Eintrag „Bedienungshilfen“ im mobilen Menü (Standard nach Freigabe 16) |
+| ![Klarheit 1024](phase-7b/25-leiste-klarheit-1024.jpg) | Klarheit, 1024 px, mit Infoleiste |
+| ![Verwaltung](phase-7b/26-verwaltung-werkzeugleiste.jpg) | Verwaltung: Einstellungsbereich mit Vorschau (Einsteigermodus, Verwaltung auf Englisch, weil der Testbenutzer Englisch eingestellt hat) |
+| ![Übersicht](phase-7b/27-uebersicht-hinweise.jpg) | Übersicht: Hinweis „Bedienungshilfen für Besucher sind aus“ |
+
+### 1.2 Theme
+
+| Teil | Dateien |
+|---|---|
+| Einstellungen, Ausgabe, Kopf-Skript, Textbaustein Datenschutz | `inc/Accessibility/Toolbar.php` |
+| Hinweise in der Übersicht (W10) | `inc/Accessibility/ToolbarChecks.php` |
+| Skriptmodul, Zustand, Vorlesen, Leseführung | `assets/js/toolbar/` (`head.js`, `toolbar.js`, `state.js`, `speech.js`, `guide.js`) |
+| Gestaltung, Kontrastmodi | `assets/css/toolbar.css`, `assets/css/toolbar-contrast.css` |
+| Schriftstufe, `prefers-contrast`, `forced-colors`, Menü-Button | `assets/css/base.css` |
+| Menü-Button bei Umbruch (OE-11) | `assets/js/nav-fit.js`, `inc/Design/MobileNav.php` |
+| Verwaltung | `src/admin/screens/toolbar.js`, `components/device-preview.js`, `hooks/use-page-options.js` |
+| Editor-Prüfungen | `src/editor/checks.js`, `prepublish.js` |
+| Vorlage „Seite in Einfacher Sprache“ | `patterns/seite-einfache-sprache.php`, `abschnitt-einfache-sprache.php` |
+
+### 1.3 Plugin
+
+| Teil | Dateien |
+|---|---|
+| Sprachfassungen (Meta, Filter, Rückverweis) | `src/Modules/LanguageVersions.php`, `wpml-config.xml` |
+| Editor-Feld | `src-js/modules/language-versions.js` |
+| Block „Link zur ausführlichen Fassung“ | `src-js/blocks/original-version/` |
+| Slider hält bei „Bewegung aus“ | `src-js/blocks/slider/view.js`, `state.js` |
+| Datenschutz-Checkliste | `src/Modules/Privacy/Checklist.php` |
+
+### 1.4 Demos
+
+Alle vier Demo-Webseiten schalten die Leiste beim Import ein (Variante „Leiste über der Navigation“). Wo die Seite schon eigene Werte hat, bleiben diese (Zusammenführen).
+
+---
+
+## 2. Technische Entscheidungen
+
+- **ADR-035 angenommen** (Freigabe 16).
+- **Abweichungen vom Konzept** stehen im Konzept, §18:
+  - Logo-Breiten bleiben in px.
+  - Rückverweis zusätzlich automatisch.
+  - Hinweis „Leiste ist aus“ zählt nicht zur Einrichtung.
+  - `DevicePreview` und `usePageOptions` liegen im Verwaltungs-Code des Themes.
+  - Kontrast-CSS wird mit `blocking="render"` geladen.
+- **Auswirkung von OE-11 auf bestehende Seiten:** Hauptmenüs mit vielen Punkten zeigen auf breiten Bildschirmen jetzt den Menü-Button statt einer zweiten Zeile. Das ändert Referenzbilder der Designs und Demos; sie werden aus der CI neu erzeugt (`[visual-baseline]`).
+
+---
+
+## 3. Durchgeführte Tests
+
+| Art | Umfang | Durchführung |
+|---|---|---|
+| PHPUnit | 21 neue Tests (`ToolbarTest`, `ToolbarAssistantTest`, `LanguageVersionsTest`), ganze Suite | lokal, CI |
+| Vitest | 14 neue Tests (Speicher, Stimmen, Editor-Prüfungen, Slider) | lokal, CI |
+| E2E | `toolbar.spec.js` (13 Tests), `toolbar-admin.spec.js` (3) in Chromium, Firefox, WebKit; ganze Suite | lokal, CI |
+| axe | Varianten × Designs, Kontrastmodi, Verwaltung mit neuem Bereich | lokal, CI |
+| Bildvergleich | `toolbar.visual.js` (4 Designs × 5 Breiten, Bedienfeld, dunkel 200 %) | CI |
+| Größenbudget | `tools/check-toolbar-budget.mjs` | lokal, CI |
+| Screenreader, Zoom 400 %, echte Stimmen und Geräte | – | **nicht durchgeführt** (Phase 8) |
+
+Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Teilphase 7b-2“.
+
+---
+
+## 4. Testergebnisse
+
+| Prüfung | Ergebnis |
+|---|---|
+| PHPUnit (lokal) | **311 / 311** |
+| Vitest (lokal) | **101 / 101** |
+| E2E Chromium, ganze Suite (lokal) | **119 / 119**, dazu `toolbar-admin` und `a11y` 6 / 6 |
+| E2E Firefox und WebKit, neue Specs (lokal) | **26 / 26** (`toolbar`) und **6 / 6** (`toolbar-admin`) |
+| Größenbudget | Kopf-Skript 818 B (≤ 1 KB), CSS 3,9 KB, JS 4,0 KB gzip (≤ 4 / 6 KB) |
+| Lint, PHPCS, PHPStan, `npm run check` | ohne Fehler |
+| CI | wird nach dem Lauf nachgetragen |
+
+---
+
+## 5. Gefundene und behobene Fehler
+
+| Fehler | Fundstelle | Status |
+|---|---|---|
+| Infoleiste im Modus „dunkel“ weiß mit hellen Links (1,8 : 1) | Bildvergleich (Lebensfreude) | behoben; E2E misst jetzt auch die Infoleiste |
+| Kontrastmodi blieben trotz Systemkontrastdesign sichtbar (`[hidden]` von `display: grid` überdeckt) | E2E | behoben |
+| Test des Hauptmenüs fand zwei Elemente mit `vw-main-nav` (der Navigationsblock kennzeichnet auch die Liste) | E2E | Test präzisiert (`nav.vw-main-nav`); das Mess-Skript war nicht betroffen |
+| „Hoher Kontrast“ übersetzt als „Kontrastreich“ (vorhandener Text), „Start“ als „Beginn“ | Sichtprüfung | behoben (eigener Kontext) |
+| Feld „Fassungen“ im Editor nicht sichtbar, solange die Seitenleiste „Seitenaufbau“ offen ist | E2E | Test öffnet die Einstellungen; Verhalten des Editors unverändert |
+| Hinweis „Leiste ist aus“ zählte als offener Einrichtungsschritt (4 → 5) | PHPUnit `AdminRestTest` | behoben (Gruppe „Inhalte“) |
+
+---
+
+## 6. Verbleibende Einschränkungen
+
+- **Vorlesen** hängt von den Stimmen des Browsers ab. Unter Linux gibt es oft keine deutsche lokale Stimme; dann erscheint ein Hinweis. Ob mobile Browser Stimmen als lokal melden, ist in Phase 8 zu prüfen.
+- **Kontrast-CSS:** Firefox und Safari kennen `blocking="render"` nicht. Beim allerersten Aufruf mit gespeichertem Kontrastmodus können dort kurz die Designfarben erscheinen.
+- **Lighthouse** gibt es im Projekt noch nicht (Phase 8). Das Größenbudget ist automatisiert geprüft.
+- **Handbücher** (W13.05–07) folgen in Phase 9.
+
+---
+
+## 7. Offene Anforderungen
+
+- **W12.08, W12.14:** Screenreader, Zoom 400 %.
+- **Manuelle Teile in W01, W03, W12:** Browser und Geräte, Phase 8.
+- **W13.05–07:** Handbücher, Phase 9.
+- **Aus Freigabe 15 weiterhin offen:** Phase 7, A17–A19, Tradition-Menü mit 5 Punkten, Designbewertung, Fragen aus den Bögen, Nutzertests, Merge.
+
+---
+
+## 8. Nächste Schritte (nach deiner Freigabe)
+
+**Bitte prüfen und entscheiden (Freigabe 17):**
+1. **Teilphase 7b-2 und Version 0.10.0** freigeben? ZIPs liegen bei; die Leiste ist nach dem Update aus und wird unter „Webseite gestalten › Barrierefreiheits-Werkzeugleiste“ eingeschaltet. Mit den Demo-Webseiten ist sie gleich an.
+2. **Hauptmenü (OE-11):** Passt der Menü-Button auf breiten Bildschirmen, wenn das Menü nicht in eine Zeile passt?
+3. **Logo bleibt in px** statt rem (Konzept §18): einverstanden?
+4. **Automatischer Rückverweis** auf Fassungen in Einfacher und Leichter Sprache (zusätzlich zum Block): einverstanden?
+5. Danach: die übrigen Punkte von Freigabe 15 und der Übergang zu Phase 8.
+
+---
+
+## 9. Git-Commits (Branch `claude/phase-7b-werkzeugleiste`)
+
+| Commit | Inhalt |
+|---|---|
+| `0af316c` | Freigabe 16 dokumentiert, ADR-035 angenommen |
+| `f7b50cb` | Theme: Leiste, Kopf-Skript, Skriptmodul, CSS, Kontrastmodi, Menü-Button bei Umbruch |
+| `444b20b` | Plugin: Sprachfassungen, Block, Slider, Datenschutz; Vorlage „Seite in Einfacher Sprache“ |
+| `0f1282c` | Verwaltung mit Vorschau, Hinweise in Cockpit, Assistent und Editor |
+| `bcc73f9` | Demos mit Leiste, Übersetzungen |
+| (folgende) | Tests, Version 0.10.0, Doku, Bericht, Referenzbilder |

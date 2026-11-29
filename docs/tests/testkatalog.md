@@ -871,3 +871,32 @@ Geprüft wurden nur die klickbaren Entwürfe (`docs/ux/werkzeugleiste/`, `docs/u
 | `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
 | CI-Job „UX-Entwürfe“ | Lauf 46306967172 fehlgeschlagen (Dateien durch `.gitignore` ausgeschlossen), nach Fix Lauf 46308039796: 17/17 Jobs grün |
 
+
+## Ergebnisse Teilphase 7b-2 (29.11.2026): Barrierefreiheits-Werkzeugleiste, Version 0.10.0
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Ergebnis im Bericht `docs/berichte/phase-7b.md`). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit); Vorlesen mit **nachgebildeter** Sprachausgabe.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-TOOLBAR-SETTINGS` | PHPUnit `ToolbarTest` (11 Tests): Abschnitt und Standards (aus, Smartphone im Menü, nur lokale Stimmen), Schema lehnt ungültige Werte ab, keine Ausgabe wenn aus, Markup und Kopf-Skript (≤ 1 KB) wenn an, Varianten an den Einhängestellen, abgeschaltete Funktionen fehlen, Farben nur als Tokens, Sprachlinks ohne Vortäuschen, `<noscript>`-Links, Vorschau zeigt die Leiste auch wenn aus |
+| `T-UNIT-TOOLBAR-ASSISTANT` | PHPUnit `ToolbarAssistantTest` (6): Kontrastformel, Hinweis „aus“ ohne Einfluss auf die Einrichtung, Funktionen und „kein WCAG-Nachweis“, fehlende Sprachfassung, schwache Farben, nur mit Recht „Gestalten“; Vitest `checks.test.js` (feste Höhen, Bedienelemente ohne Namen, iframe ohne Titel) |
+| `T-UNIT-TOOLBAR-LANGVERSIONS` | PHPUnit `LanguageVersionsTest` (4): Meta und Rechte, Fassungen und Rückverweis, nur veröffentlichte Seiten, Selbstverweis ignoriert, Block und automatischer Rückverweis |
+| `T-UNIT-TOOLBAR-SPEECH` | Vitest `toolbar.test.js` (11): nur lokale Stimmen in der Seitensprache, Online nur wenn erlaubt, lange Absätze an Satzgrenzen; Speicher: Sitzung, merken, gesperrt, alte Daten, Zurücksetzen |
+| `T-E2E-TOOLBAR-VARIANTS` | 4 Varianten × 4 Designs × 1440/390 px (Chromium; Firefox und WebKit mit Design Gemeinschaft): sichtbar, Bedienfeld öffnet, kein Überlauf, keine Skriptfehler; Smartphone-Eintrag im Menü und Schaltfläche am Rand mit Abstand |
+| `T-E2E-TOOLBAR-KEYBOARD` | Öffnen mit Enter, Fokus im Bedienfeld, Escape schließt mit Fokus zurück, Schalter mit Leertaste, Ansage in der Live-Region |
+| `T-E2E-TOOLBAR-FONTSIZE` | Stufen 125–200 % gemessen (Wurzelschrift), kein Überlauf bei 1440 und 390 px, Menü-Button ab 150 % |
+| `T-E2E-TOOLBAR-CONTRAST` | Kontraste im Browser gemessen (`packages/contrast`): Text, Links und Infoleiste ≥ 7 : 1 in hell, dunkel, gelb; Links unterstrichen; Bilder ohne Filter; axe je Modus (Chromium); Kontrastdesign des Systems blendet die Modi aus |
+| `T-E2E-TOOLBAR-READING` | Zeilen-, Buchstaben-, Wortabstand gemessen (1,8 / 0,12 em / 0,16 em), Links hervorheben, Leselinie, Bewegung aus hält den Slider an, kombiniert mit 150 % ohne Überlauf |
+| `T-E2E-TOOLBAR-SPEECH` | nachgebildete `speechSynthesis`: liest Hauptinhalt ohne Leiste/Navigation mit lokaler Stimme, Steuerung erscheint, Ende bei `pagehide`; nur Online-Stimme → Hinweis, nichts gesprochen; Online erlaubt → erst nach Rückfrage |
+| `T-E2E-TOOLBAR-PERSIST` | Sitzung über Seiten, neuer Tab ohne Wahl, „merken“ dauerhaft, Zurücksetzen löscht beide Speicher, gesperrter Speicher ohne Fehler |
+| `T-E2E-TOOLBAR-NOJS` | ohne JavaScript keine Leiste, Link zur Informationsseite in Leichter Sprache vorhanden |
+| `T-E2E-TOOLBAR-LANGUAGE` | Feld im Editor, Zuordnung, Links in Leiste und Bedienfeld, Rückverweis auf der Fassung |
+| `T-E2E-TOOLBAR-ADMIN` | Bereich in beiden Modi, Vorschau mit Leiste, Einschalten und Veröffentlichen, Rückfrage bei schwachem Kontrast, Hinweis in der Übersicht, Suche/Übersicht/Export (Chromium, Firefox, WebKit) |
+| `T-A11Y-TOOLBAR` | axe ohne schwere Verstöße: Varianten in allen Designs (1440/390), Kontrastmodi; Verwaltung inkl. neuem Bereich in 4 Breiten × 2 Modi (`a11y.spec.js`) |
+| `T-SEC-TOOLBAR-PRIVACY` | Anfragen mitgeschnitten: nur der eigene Host, kein Cookie, Speicher leer bis zur Wahl, kein `localStorage` ohne Häkchen |
+| `T-VIS-TOOLBAR` | Bildvergleich `toolbar.visual.js`: 4 Designs × 5 Breiten, Bedienfeld 1440/390, dunkel mit 200 %; Referenzbilder aus der CI (`[visual-baseline]`) |
+| `T-PERF-TOOLBAR` | **teilweise:** Größenbudget automatisiert (`tools/check-toolbar-budget.mjs`: Kopf-Skript 818 B, CSS 3,9 KB, JS 4,0 KB gzip), nichts geladen wenn aus (E2E); Lighthouse **nicht durchgeführt** (Phase 8) |
+| OE-11 (Hauptmenü) | E2E „Hauptmenü“: 4 Menüpunkte bleiben, 11 Menüpunkte → Menü-Button, ohne JavaScript Umbruch |
+| `T-MAN-TOOLBAR-CONCEPT` | Freigabe 16 (29.11.2026) |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
+| Gesamte E2E-Suite Chromium | 119/119 bestanden (lokal), neue Specs zusätzlich in Firefox und WebKit |
