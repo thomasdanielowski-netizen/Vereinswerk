@@ -674,6 +674,17 @@
 		"hochformat": "hochformat",
 		"video-poster": "video-poster"
 	},
+	"gallery": [
+		"gemeinschaft",
+		"garten",
+		"fest",
+		"hochformat",
+		"p1",
+		"p2",
+		"p3",
+		"e1",
+		"e2"
+	],
 	"replace": {},
 	"links": {
 		"Jetzt beantragen": "{{page:kontakt}}",

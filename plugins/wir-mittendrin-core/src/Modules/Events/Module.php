@@ -322,9 +322,13 @@ final class Module implements ModuleInterface {
 		if ( $tz->getName() !== wp_timezone()->getName() ) {
 			$time .= ' (' . $start->format( 'T' ) . ')';
 		}
-		// Format, damit Übersetzungen ergänzen können (Deutsch: „… Uhr“).
+		// Format, damit Übersetzungen ergänzen können (Deutsch: „… Uhr“) – nur beim
+		// 24-Stunden-Format; bei „am/pm“ ergäbe das „3:00 p.m. Uhr“.
 		/* translators: %s: Uhrzeit(en), z. B. „19:00–21:00“. */
 		$format = _x( '%s', 'event time, e.g. 19:00–21:00 (German adds “Uhr”)', 'wir-mittendrin-core' ); // phpcs:ignore WordPress.WP.I18n.NoEmptyStrings
+		if ( preg_match( '/(?<!\\\\)[aA]/', $tfmt ) ) {
+			$format = '%s';
+		}
 		return array(
 			'date'     => $day( $start ),
 			'time'     => sprintf( $format, $time ),

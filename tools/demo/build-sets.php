@@ -130,6 +130,31 @@ foreach ( $files as $file ) {
 		// Ausgefüllte Platzhalter (Impressum, Datenschutz) verlieren die Markierung – Blockkommentar
 		// und Klasse zusammen, damit der Block gültig bleibt.
 		$html = (string) preg_replace( '#<!-- wp:paragraph \{"className":"wm-placeholder"\} -->\s*<p class="wm-placeholder">(?!\[)#', "<!-- wp:paragraph -->\n<p>", $html );
+		// Galerien: Die Vorlagen kennen nur fünf Bilder, deshalb wiederholen sie sich. Hier
+		// bekommen die Bilder einer Galerie reihum die Fotos des Sets (`gallery`), über alle
+		// Galerien einer Seite fortlaufend; die Bildunterschrift wird zum Titel des Fotos.
+		$pool = (array) ( $config['gallery'] ?? array() );
+		$next = 0;
+		if ( $pool ) {
+			$html = (string) preg_replace_callback(
+				'~<!-- wp:gallery .*?<!-- /wp:gallery -->~s',
+				static function ( array $g ) use ( $pool, &$next, $manifest ): string {
+					return (string) preg_replace_callback(
+						'~<img src="https?://[^"]+/assets/images/vorlagen/[a-z0-9-]+\.(?:jpg|png|webp)"([^>]*)/?>(?:<figcaption class="wp-element-caption">[^<]*</figcaption>)?~',
+						static function ( array $m ) use ( $pool, &$next, $manifest ): string {
+							$key = $pool[ $next++ % count( $pool ) ];
+							$out = '<img src="{{img:' . $key . '}}"' . $m[1] . '/>';
+							if ( str_contains( $m[0], '<figcaption' ) ) {
+								$out .= '<figcaption class="wp-element-caption">' . esc_html( (string) ( $manifest['media'][ $key ]['title'] ?? '' ) ) . '</figcaption>';
+							}
+							return $out;
+						},
+						$g[0]
+					);
+				},
+				$html
+			);
+		}
 		// Bilder der Vorlagen → Bilder des Sets.
 		$html = (string) preg_replace_callback(
 			'#https?://[^"\')\s]+/assets/images/vorlagen/([a-z0-9-]+)\.(?:jpg|png|webp|svg)#',

@@ -257,6 +257,8 @@ def config(set_id, c):
             },
         },
         "images": {k: k for k in ("banner", "fest", "garten", "gemeinschaft", "hochformat", "video-poster")},
+        # Galerien reihum mit allen Fotos des Sets (build-sets.php), damit sich nichts wiederholt.
+        "gallery": ["gemeinschaft", "garten", "fest", "hochformat", "p1", "p2", "p3", "e1", "e2"],
         "replace": c.get("replace_all", {}),
         "links": links(c),
         "documents": {title: "doc-" + key for key, title in DOCUMENTS.items()},

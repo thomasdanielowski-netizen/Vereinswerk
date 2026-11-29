@@ -190,6 +190,25 @@ class EventsTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( ' – ', $when['date'] );
 	}
 
+	public function test_when_adds_uhr_only_for_24_hour_format(): void {
+		$uhr = static fn( $translation, $text, $context ) => 'event time, e.g. 19:00–21:00 (German adds “Uhr”)' === $context ? '%s Uhr' : $translation;
+		add_filter( 'gettext_with_context_wir-mittendrin-core', $uhr, 10, 3 );
+		$id = $this->event(
+			array(
+				'wm_start' => '2026-07-04T15:00',
+				'wm_end'   => '2026-07-04T17:00',
+			)
+		);
+		update_option( 'time_format', 'H:i' );
+		$this->assertSame( '15:00–17:00 Uhr', Module::when( $id, Occurrences::next( $id ) )['time'] );
+		update_option( 'time_format', 'g:i a' );
+		$this->assertSame( '3:00 pm–5:00 pm', Module::when( $id, Occurrences::next( $id ) )['time'] );
+		update_option( 'time_format', 'G \\U\\h\\r' );
+		$this->assertStringEndsWith( 'Uhr', Module::when( $id, Occurrences::next( $id ) )['time'] );
+		remove_filter( 'gettext_with_context_wir-mittendrin-core', $uhr, 10 );
+		update_option( 'time_format', 'H:i' );
+	}
+
 	public function test_ics_with_timezone_escaping_and_folding(): void {
 		$id  = $this->event(
 			array(

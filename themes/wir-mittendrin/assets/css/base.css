@@ -240,6 +240,18 @@ header.wp-block-template-part .vw-site-header {
 	line-height: 1.2;
 }
 
+/*
+ * Button im Kopfbereich: nie mitten im Wort umbrechen,
+ * auch bei langem Vereinsnamen (Phase 7, Demo-Prüfung).
+ */
+.vw-site-header .vw-header-button {
+	flex-shrink: 0;
+}
+
+.vw-site-header .vw-header-button .wp-block-button__link {
+	white-space: nowrap;
+}
+
 @media (max-width: 599px) {
 
 	/* Kleine Bildschirme: Menü statt zusätzlichem Button. */
