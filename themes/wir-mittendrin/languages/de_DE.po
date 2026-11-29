@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T00:31:33+00:00\n"
+"POT-Creation-Date: 2026-11-29T00:46:18+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -1804,361 +1804,361 @@ msgstr "Viele Fotos verschiedener Veranstaltungen auf einer Seite."
 msgid "Show results in a lively way, e.g. on the home page."
 msgstr "Ergebnisse lebendig zeigen, zum Beispiel auf der Startseite."
 
-#: inc/Editor/pattern-meta.php:61
+#: inc/Editor/pattern-meta.php:62
 msgid "On the home page or an overview page. New projects appear automatically."
 msgstr "Auf der Startseite oder einer Übersichtsseite. Neue Projekte erscheinen automatisch."
 
-#: inc/Editor/pattern-meta.php:62
+#: inc/Editor/pattern-meta.php:66
 msgid "When the texts of your projects matter more than the pictures."
 msgstr "Wenn die Texte eurer Projekte wichtiger sind als die Bilder."
 
-#: inc/Editor/pattern-meta.php:63
+#: inc/Editor/pattern-meta.php:70
 msgid "To show many projects in little space."
 msgstr "Um viele Projekte auf wenig Platz zu zeigen."
 
-#: inc/Editor/pattern-meta.php:64
+#: inc/Editor/pattern-meta.php:74
 msgid "Shows the project you marked as “highlighted”."
 msgstr "Zeigt das Projekt, das ihr als „hervorgehoben“ markiert habt."
 
-#: inc/Editor/pattern-meta.php:65
+#: inc/Editor/pattern-meta.php:78
 msgid "For the page “Projects”: visitors can choose a category or status."
 msgstr "Für die Seite „Projekte“: Besucher können Kategorie oder Status wählen."
 
-#: inc/Editor/pattern-meta.php:66
+#: inc/Editor/pattern-meta.php:82
 msgid "On the home page or the event page. Past events disappear by themselves."
 msgstr "Auf der Startseite oder der Veranstaltungsseite. Vergangene Termine verschwinden von selbst."
 
-#: inc/Editor/pattern-meta.php:67
+#: inc/Editor/pattern-meta.php:86
 msgid "When your events have good pictures."
 msgstr "Wenn eure Veranstaltungen gute Bilder haben."
 
-#: inc/Editor/pattern-meta.php:68
+#: inc/Editor/pattern-meta.php:90
 msgid "For many events in little space."
 msgstr "Für viele Termine auf wenig Platz."
 
-#: inc/Editor/pattern-meta.php:69
+#: inc/Editor/pattern-meta.php:94
 msgid "For your summer festival or the annual general meeting."
 msgstr "Für euer Sommerfest oder die Jahreshauptversammlung."
 
-#: inc/Editor/pattern-meta.php:70
+#: inc/Editor/pattern-meta.php:98
 msgid "As a review below the upcoming events."
 msgstr "Als Rückblick unter den kommenden Terminen."
 
-#: inc/Editor/pattern-meta.php:71
+#: inc/Editor/pattern-meta.php:102
 msgid "For clubs with many dates. Works without JavaScript."
 msgstr "Für Vereine mit vielen Terminen. Funktioniert ohne JavaScript."
 
-#: inc/Editor/pattern-meta.php:72
+#: inc/Editor/pattern-meta.php:106
 msgid "Introduce your team. The order follows the “Order” of the people."
 msgstr "Euer Team vorstellen. Die Reihenfolge folgt der „Reihenfolge“ der Personen."
 
-#: inc/Editor/pattern-meta.php:73
+#: inc/Editor/pattern-meta.php:110
 msgid "Shows all people of the group “Board”."
 msgstr "Zeigt alle Personen der Gruppe „Vorstand“."
 
-#: inc/Editor/pattern-meta.php:74
+#: inc/Editor/pattern-meta.php:114
 msgid "When you want to say a few sentences about each person."
 msgstr "Wenn ihr zu jeder Person ein paar Sätze sagen möchtet."
 
-#: inc/Editor/pattern-meta.php:75
+#: inc/Editor/pattern-meta.php:118
 msgid "On the contact page or below a project."
 msgstr "Auf der Kontaktseite oder unter einem Projekt."
 
-#: inc/Editor/pattern-meta.php:76
+#: inc/Editor/pattern-meta.php:122
 msgid "For a large team or many volunteers."
 msgstr "Für ein großes Team oder viele Ehrenamtliche."
 
-#: inc/Editor/pattern-meta.php:77
+#: inc/Editor/pattern-meta.php:126
 msgid "To thank your supporters. Logos of different sizes are shown evenly."
 msgstr "Um euren Unterstützern zu danken. Logos unterschiedlicher Größe erscheinen gleichmäßig."
 
-#: inc/Editor/pattern-meta.php:78
+#: inc/Editor/pattern-meta.php:130
 msgid "For many partners in one row."
 msgstr "Für viele Partner in einer Reihe."
 
-#: inc/Editor/pattern-meta.php:79
+#: inc/Editor/pattern-meta.php:134
 msgid "For a partner page that explains how each partner helps."
 msgstr "Für eine Partnerseite, die erklärt, wie jeder Partner hilft."
 
-#: inc/Editor/pattern-meta.php:80
+#: inc/Editor/pattern-meta.php:138
 msgid "Introduce your board."
 msgstr "Euren Vorstand vorstellen."
 
-#: inc/Editor/pattern-meta.php:81
+#: inc/Editor/pattern-meta.php:142
 msgid "Show the people who make your club."
 msgstr "Die Menschen zeigen, die euren Verein ausmachen."
 
-#: inc/Editor/pattern-meta.php:82
+#: inc/Editor/pattern-meta.php:146
 msgid "Present everything your club supports."
 msgstr "Alles vorstellen, was euer Verein unterstützt."
 
-#: inc/Editor/pattern-meta.php:83
+#: inc/Editor/pattern-meta.php:150
 msgid "One page with all your dates."
 msgstr "Eine Seite mit allen euren Terminen."
 
-#: inc/Editor/pattern-meta.php:84
+#: inc/Editor/pattern-meta.php:154
 msgid "Thank your partners and invite new ones."
 msgstr "Euren Partnern danken und neue einladen."
 
-#: inc/Editor/pattern-meta.php:85
+#: inc/Editor/pattern-meta.php:158
 msgid "Insert into a new project and replace the texts."
 msgstr "In ein neues Projekt einfügen und die Texte ersetzen."
 
-#: inc/Editor/pattern-meta.php:86
+#: inc/Editor/pattern-meta.php:162
 msgid "Insert into a new event and replace the texts. Date and venue come from the event details."
 msgstr "In eine neue Veranstaltung einfügen und die Texte ersetzen. Datum und Ort kommen aus den Veranstaltungsangaben."
 
-#: inc/Editor/pattern-meta.php:87
-#: inc/Editor/pattern-meta.php:88
-#: inc/Editor/pattern-meta.php:89
-#: inc/Editor/pattern-meta.php:90
-#: inc/Editor/pattern-meta.php:91
-#: inc/Editor/pattern-meta.php:92
+#: inc/Editor/pattern-meta.php:165
+#: inc/Editor/pattern-meta.php:166
+#: inc/Editor/pattern-meta.php:167
+#: inc/Editor/pattern-meta.php:168
+#: inc/Editor/pattern-meta.php:169
+#: inc/Editor/pattern-meta.php:170
 msgid "Template part."
 msgstr "Template-Teil."
 
-#: inc/Editor/pattern-meta.php:93
+#: inc/Editor/pattern-meta.php:171
 msgid "Start a sub-page such as “About us” or “Become a member” with a few welcoming sentences."
 msgstr "Eine Unterseite wie „Über uns“ oder „Mitglied werden“ mit ein paar einladenden Sätzen beginnen."
 
-#: inc/Editor/pattern-meta.php:94
+#: inc/Editor/pattern-meta.php:172
 msgid "Show what members get – or what a project offers."
 msgstr "Zeigen, was Mitglieder bekommen – oder was ein Projekt bietet."
 
-#: inc/Editor/pattern-meta.php:95
+#: inc/Editor/pattern-meta.php:173
 msgid "Present the different types of membership side by side."
 msgstr "Die verschiedenen Mitgliedschaftsarten nebeneinander vorstellen."
 
-#: inc/Editor/pattern-meta.php:96
+#: inc/Editor/pattern-meta.php:174
 msgid "Show fees or prices in a table that can also be read on smartphones."
 msgstr "Beiträge oder Preise in einer Tabelle zeigen, die auch auf Smartphones lesbar ist."
 
-#: inc/Editor/pattern-meta.php:97
+#: inc/Editor/pattern-meta.php:175
 msgid "Show bank details for donations or fees. Changes in “Manage website › Club data” appear here automatically."
 msgstr "Die Bankverbindung für Spenden oder Beiträge zeigen. Änderungen unter „Webseite verwalten › Vereinsdaten“ erscheinen hier automatisch."
 
-#: inc/Editor/pattern-meta.php:98
+#: inc/Editor/pattern-meta.php:176
 msgid "The legal notice of your website. Name, address and contact come from the club data; everything highlighted must be completed."
 msgstr "Das Impressum eurer Webseite. Name, Adresse und Kontakt kommen aus den Vereinsdaten; alles Markierte musst du ergänzen."
 
-#: inc/Editor/pattern-meta.php:99
+#: inc/Editor/pattern-meta.php:177
 msgid "Basis for the privacy policy. WordPress also offers text suggestions under Settings › Privacy."
 msgstr "Grundlage für die Datenschutzerklärung. WordPress bietet zusätzlich Textvorschläge unter Einstellungen › Datenschutz."
 
-#: inc/Editor/pattern-meta.php:100
+#: inc/Editor/pattern-meta.php:178
 msgid "Explain the most important things about your club in easy-to-read language."
 msgstr "Das Wichtigste über euren Verein in Leichter Sprache erklären."
 
-#: inc/Editor/pattern-meta.php:101
+#: inc/Editor/pattern-meta.php:179
 msgid "For a news page where texts matter more than pictures."
 msgstr "Für eine Neuigkeiten-Seite, auf der Texte wichtiger sind als Bilder."
 
-#: inc/Editor/pattern-meta.php:102
+#: inc/Editor/pattern-meta.php:180
 msgid "Highlight the most important news, for example on the home page."
 msgstr "Die wichtigste Neuigkeit hervorheben, zum Beispiel auf der Startseite."
 
-#: inc/Editor/pattern-meta.php:103
+#: inc/Editor/pattern-meta.php:181
 msgid "Above a list of posts so that visitors can choose a topic."
 msgstr "Über einer Beitragsliste, damit Besucher ein Thema wählen können."
 
-#: inc/Editor/pattern-meta.php:104
+#: inc/Editor/pattern-meta.php:182
 msgid "On the error page and the search results: help visitors find their way."
 msgstr "Auf der Fehlerseite und bei den Suchergebnissen: Besuchern weiterhelfen."
 
-#: inc/Editor/pattern-meta.php:105
-#: inc/Editor/pattern-meta.php:106
-#: inc/Editor/pattern-meta.php:107
-#: inc/Editor/pattern-meta.php:108
-#: inc/Editor/pattern-meta.php:109
+#: inc/Editor/pattern-meta.php:183
+#: inc/Editor/pattern-meta.php:184
+#: inc/Editor/pattern-meta.php:185
+#: inc/Editor/pattern-meta.php:186
+#: inc/Editor/pattern-meta.php:187
 msgid "Replace the sample entries with your own files from the media library."
 msgstr "Ersetze die Beispieleinträge durch eure eigenen Dateien aus der Mediathek."
 
-#: inc/Editor/pattern-meta.php:110
+#: inc/Editor/pattern-meta.php:188
 msgid "Introduce your club as a whole."
 msgstr "Euren Verein als Ganzes vorstellen."
 
-#: inc/Editor/pattern-meta.php:111
+#: inc/Editor/pattern-meta.php:189
 msgid "Tell how your club came about."
 msgstr "Erzählen, wie euer Verein entstanden ist."
 
-#: inc/Editor/pattern-meta.php:112
+#: inc/Editor/pattern-meta.php:190
 msgid "Explain what your club wants to achieve."
 msgstr "Erklären, was euer Verein erreichen will."
 
-#: inc/Editor/pattern-meta.php:113
+#: inc/Editor/pattern-meta.php:191
 msgid "A page with all news from the club."
 msgstr "Eine Seite mit allen Neuigkeiten aus dem Verein."
 
-#: inc/Editor/pattern-meta.php:114
+#: inc/Editor/pattern-meta.php:192
 msgid "For clubs that write regularly."
 msgstr "Für Vereine, die regelmäßig schreiben."
 
-#: inc/Editor/pattern-meta.php:115
+#: inc/Editor/pattern-meta.php:193
 msgid "Everything people need to know before joining."
 msgstr "Alles, was Menschen vor dem Beitritt wissen müssen."
 
-#: inc/Editor/pattern-meta.php:116
+#: inc/Editor/pattern-meta.php:194
 msgid "Ask for donations and show what they make possible."
 msgstr "Um Spenden bitten und zeigen, was sie möglich machen."
 
-#: inc/Editor/pattern-meta.php:117
+#: inc/Editor/pattern-meta.php:195
 msgid "Thank the people and companies who support you."
 msgstr "Den Menschen und Firmen danken, die euch unterstützen."
 
-#: inc/Editor/pattern-meta.php:118
+#: inc/Editor/pattern-meta.php:196
 msgid "Show how people can reach you. A contact form follows with the forms module."
 msgstr "Zeigen, wie man euch erreicht. Ein Kontaktformular folgt mit dem Formular-Modul."
 
-#: inc/Editor/pattern-meta.php:119
+#: inc/Editor/pattern-meta.php:197
 msgid "Show photos of festivals, projects or the club rooms."
 msgstr "Fotos von Festen, Projekten oder den Vereinsräumen zeigen."
 
-#: inc/Editor/pattern-meta.php:120
+#: inc/Editor/pattern-meta.php:198
 msgid "Answer the questions you are asked again and again."
 msgstr "Die Fragen beantworten, die euch immer wieder gestellt werden."
 
-#: inc/Editor/pattern-meta.php:121
+#: inc/Editor/pattern-meta.php:199
 msgid "Offer forms and documents in one place."
 msgstr "Formulare und Dokumente an einer Stelle anbieten."
 
-#: inc/Editor/pattern-meta.php:122
+#: inc/Editor/pattern-meta.php:200
 msgid "Report transparently on your work."
 msgstr "Transparent über eure Arbeit berichten."
 
-#: inc/Editor/pattern-meta.php:123
+#: inc/Editor/pattern-meta.php:201
 msgid "The mandatory legal notice of your website."
 msgstr "Das vorgeschriebene Impressum eurer Webseite."
 
-#: inc/Editor/pattern-meta.php:124
+#: inc/Editor/pattern-meta.php:202
 msgid "The privacy policy of your website."
 msgstr "Die Datenschutzerklärung eurer Webseite."
 
-#: inc/Editor/pattern-meta.php:125
+#: inc/Editor/pattern-meta.php:203
 msgid "Make your club understandable for everyone."
 msgstr "Euren Verein für alle verständlich machen."
 
-#: inc/Editor/pattern-meta.php:126
+#: inc/Editor/pattern-meta.php:204
 msgid "For a campaign, an event or an appeal. The page uses the template without page title."
 msgstr "Für eine Aktion, eine Veranstaltung oder einen Aufruf. Die Seite nutzt das Template ohne Seitentitel."
 
-#: inc/Editor/pattern-meta.php:127
+#: inc/Editor/pattern-meta.php:205
 msgid "When you have strong photos and stories."
 msgstr "Wenn ihr starke Fotos und Geschichten habt."
 
-#: inc/Editor/pattern-meta.php:128
+#: inc/Editor/pattern-meta.php:206
 msgid "When your work consists of several projects."
 msgstr "Wenn eure Arbeit aus mehreren Projekten besteht."
 
-#: inc/Editor/pattern-meta.php:129
+#: inc/Editor/pattern-meta.php:207
 msgid "When donations are the most important goal of the website."
 msgstr "Wenn Spenden das wichtigste Ziel der Webseite sind."
 
-#: inc/Editor/pattern-meta.php:130
+#: inc/Editor/pattern-meta.php:208
 msgid "For counselling services and clubs that mainly inform."
 msgstr "Für Beratungsangebote und Vereine, die vor allem informieren."
 
-#: inc/Editor/pattern-meta.php:131
+#: inc/Editor/pattern-meta.php:209
 msgid "For clubs with many meetings and events."
 msgstr "Für Vereine mit vielen Treffen und Veranstaltungen."
 
-#: inc/Editor/pattern-meta.php:132
+#: inc/Editor/pattern-meta.php:210
 msgid "Greet visitors on the home page with a strong photo."
 msgstr "Besucher auf der Startseite mit einem starken Foto begrüßen."
 
-#: inc/Editor/pattern-meta.php:133
+#: inc/Editor/pattern-meta.php:211
 msgid "Introduce a page with a photo that tells a story."
 msgstr "Eine Seite mit einem Foto einleiten, das eine Geschichte erzählt."
 
-#: inc/Editor/pattern-meta.php:134
-#: inc/Editor/pattern-meta.php:135
+#: inc/Editor/pattern-meta.php:212
+#: inc/Editor/pattern-meta.php:213
 msgid "A calm start for pages such as “About us”."
 msgstr "Ein ruhiger Einstieg für Seiten wie „Über uns“."
 
-#: inc/Editor/pattern-meta.php:136
+#: inc/Editor/pattern-meta.php:214
 msgid "When there is no suitable photo yet, or for calm subpages."
 msgstr "Wenn noch kein passendes Foto da ist, oder für ruhige Unterseiten."
 
-#: inc/Editor/pattern-meta.php:137
+#: inc/Editor/pattern-meta.php:215
 msgid "Show opening hours, place and contact right at the start."
 msgstr "Öffnungszeiten, Ort und Kontakt gleich zu Beginn zeigen."
 
-#: inc/Editor/pattern-meta.php:138
+#: inc/Editor/pattern-meta.php:216
 msgid "For donation campaigns or a donation page."
 msgstr "Für Spendenaktionen oder eine Spendenseite."
 
-#: inc/Editor/pattern-meta.php:139
+#: inc/Editor/pattern-meta.php:217
 msgid "Draw attention to a festival or the annual meeting. With the events module, use the section “Featured event” for a date that updates itself."
 msgstr "Auf ein Fest oder die Mitgliederversammlung hinweisen. Mit dem Modul „Veranstaltungen“ nimm den Abschnitt „Hervorgehobene Veranstaltung“ für einen Termin, der sich selbst aktualisiert."
 
-#: inc/Editor/pattern-meta.php:140
+#: inc/Editor/pattern-meta.php:218
 msgid "Use a short, calm video without sound. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Nimm ein kurzes, ruhiges Video ohne Ton. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:141
+#: inc/Editor/pattern-meta.php:219
 msgid "Create a pause between two text sections with a strong photo."
 msgstr "Mit einem starken Foto eine Pause zwischen zwei Textabschnitten schaffen."
 
-#: inc/Editor/pattern-meta.php:142
+#: inc/Editor/pattern-meta.php:220
 msgid "For longer texts that read better in two columns on large screens."
 msgstr "Für längere Texte, die sich auf großen Bildschirmen in zwei Spalten besser lesen."
 
-#: inc/Editor/pattern-meta.php:143
+#: inc/Editor/pattern-meta.php:221
 msgid "Explain three steps or three topics side by side."
 msgstr "Drei Schritte oder drei Themen nebeneinander erklären."
 
-#: inc/Editor/pattern-meta.php:144
+#: inc/Editor/pattern-meta.php:222
 msgid "Let members, volunteers or partners tell what the club means to them."
 msgstr "Mitglieder, Ehrenamtliche oder Partner erzählen lassen, was ihnen der Verein bedeutet."
 
-#: inc/Editor/pattern-meta.php:145
+#: inc/Editor/pattern-meta.php:223
 msgid "Tell the history of the club or the progress of a project."
 msgstr "Die Geschichte des Vereins oder den Verlauf eines Projekts erzählen."
 
-#: inc/Editor/pattern-meta.php:146
+#: inc/Editor/pattern-meta.php:224
 msgid "Invite visitors to become members, for example at the end of “About us”."
 msgstr "Besucher zur Mitgliedschaft einladen, zum Beispiel am Ende von „Über uns“."
 
-#: inc/Editor/pattern-meta.php:147
+#: inc/Editor/pattern-meta.php:225
 msgid "Answer frequent questions about membership, donations or events."
 msgstr "Häufige Fragen zu Mitgliedschaft, Spenden oder Veranstaltungen beantworten."
 
-#: inc/Editor/pattern-meta.php:148
+#: inc/Editor/pattern-meta.php:226
 msgid "Show offers for different groups without making the page long."
 msgstr "Angebote für verschiedene Gruppen zeigen, ohne die Seite lang zu machen."
 
-#: inc/Editor/pattern-meta.php:149
+#: inc/Editor/pattern-meta.php:227
 msgid "For the contact page or the end of any page. The data update automatically."
 msgstr "Für die Kontaktseite oder das Ende jeder Seite. Die Angaben aktualisieren sich automatisch."
 
-#: inc/Editor/pattern-meta.php:150
+#: inc/Editor/pattern-meta.php:228
 msgid "Show the way without loading anything from Google Maps or OpenStreetMap beforehand."
 msgstr "Den Weg zeigen, ohne vorab etwas von Google Maps oder OpenStreetMap zu laden."
 
-#: inc/Editor/pattern-meta.php:151
+#: inc/Editor/pattern-meta.php:229
 msgid "Show a short film about the club. Videos from YouTube or Vimeo follow with the privacy-friendly embedding."
 msgstr "Einen kurzen Film über den Verein zeigen. Videos von YouTube oder Vimeo folgen mit der datenschutzfreundlichen Einbettung."
 
-#: inc/Editor/pattern-meta.php:152
+#: inc/Editor/pattern-meta.php:230
 msgid "Separate two topics on a long page."
 msgstr "Zwei Themen auf einer langen Seite voneinander trennen."
 
-#: inc/Editor/pattern-meta.php:153
+#: inc/Editor/pattern-meta.php:231
 msgid "Lead to important pages at the end of a section."
 msgstr "Am Ende eines Abschnitts zu wichtigen Seiten führen."
 
-#: inc/Editor/pattern-meta.php:154
+#: inc/Editor/pattern-meta.php:232
 msgid "Show current news on the home page."
 msgstr "Aktuelle Neuigkeiten auf der Startseite zeigen."
 
-#: inc/Editor/pattern-meta.php:156
+#: inc/Editor/pattern-meta.php:234
 msgid "A clear home page for most clubs."
 msgstr "Eine übersichtliche Startseite für die meisten Vereine."
 
-#: inc/Editor/pattern-meta.php:157
+#: inc/Editor/pattern-meta.php:235
 msgid "When there are few photos yet: a calm home page that is quickly filled."
 msgstr "Wenn es noch wenige Fotos gibt: eine ruhige Startseite, die schnell gefüllt ist."
 
-#: inc/Editor/pattern-meta.php:158
+#: inc/Editor/pattern-meta.php:236
 msgid "For clubs with a lot to tell and photos to show."
 msgstr "Für Vereine mit viel zu erzählen und Fotos zum Zeigen."
 

@@ -134,6 +134,7 @@ final class ModuleRegistry {
 		Query::register();
 		Templates::register();
 		Editor::register();
+		Ordering::register();
 		\WirMittendrin\Core\Demo\ModuleSamples::register();
 		add_action( 'init', array( self::class, 'maybe_flush' ), 99 );
 	}

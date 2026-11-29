@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T00:31:35+00:00\n"
+"POT-Creation-Date: 2026-11-29T00:46:21+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -243,59 +243,59 @@ msgstr ""
 msgid "%d images shown"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:321
+#: src/Demo/ModuleSamples.php:332
 msgid "Anna Beispiel"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:321
+#: src/Demo/ModuleSamples.php:332
 msgid "Chair"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:321
+#: src/Demo/ModuleSamples.php:332
 msgid "Anna has been leading the club since 2019 and is the first point of contact for partners and the press."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:322
+#: src/Demo/ModuleSamples.php:333
 msgid "Ben Muster"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:322
+#: src/Demo/ModuleSamples.php:333
 msgid "Deputy chair"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:322
+#: src/Demo/ModuleSamples.php:333
 msgid "Ben looks after the projects and the volunteers."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:323
+#: src/Demo/ModuleSamples.php:334
 msgid "Clara Probe"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:323
+#: src/Demo/ModuleSamples.php:334
 msgid "Treasurer"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:323
+#: src/Demo/ModuleSamples.php:334
 msgid "Clara keeps an eye on the money and answers questions about donations and membership fees."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:335
 msgid "David Vorlage"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:335
 msgid "Garden project"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:335
 msgid "David coordinates the school garden together with the pupils."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:336
 msgid "Emma Entwurf"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:336
 #: src/Modules/Events/Module.php:67
 #: src/Modules/Events/Module.php:78
 #: src/Modules/Events/Module.php:79
@@ -304,66 +304,66 @@ msgstr ""
 msgid "Events"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:336
 msgid "Emma plans the festivals and the regular get-togethers."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:326
+#: src/Demo/ModuleSamples.php:337
 msgid "Finn Platzhalter"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:326
-#: src/Demo/ModuleSamples.php:426
+#: src/Demo/ModuleSamples.php:337
+#: src/Demo/ModuleSamples.php:437
 msgid "Neighbourhood help"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:326
+#: src/Demo/ModuleSamples.php:337
 msgid "Finn helps out wherever a hand is needed."
 msgstr ""
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:339
+#: src/Demo/ModuleSamples.php:350
 #, php-format
 msgid "Sample picture for %s (no real person)"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:362
+#: src/Demo/ModuleSamples.php:373
 msgid "Bakery Example"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:362
-#: src/Demo/ModuleSamples.php:363
-#: src/Demo/ModuleSamples.php:364
+#: src/Demo/ModuleSamples.php:373
+#: src/Demo/ModuleSamples.php:374
+#: src/Demo/ModuleSamples.php:375
 msgid "Sponsors"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:362
+#: src/Demo/ModuleSamples.php:373
 msgid "Provides bread and cakes for our festivals."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:363
+#: src/Demo/ModuleSamples.php:374
 msgid "Sample Savings Bank"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:363
+#: src/Demo/ModuleSamples.php:374
 msgid "Supports the school garden with a donation."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:364
+#: src/Demo/ModuleSamples.php:375
 msgid "Sample Town Utilities"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:364
+#: src/Demo/ModuleSamples.php:375
 msgid "Pays the water for the garden."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:365
+#: src/Demo/ModuleSamples.php:376
 msgid "Greenfinch Garden Centre"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:365
-#: src/Demo/ModuleSamples.php:366
-#: src/Demo/ModuleSamples.php:367
+#: src/Demo/ModuleSamples.php:376
+#: src/Demo/ModuleSamples.php:377
+#: src/Demo/ModuleSamples.php:378
 #: src/Modules/Details.php:54
 #: src/Modules/Partners/Module.php:51
 #: src/Modules/Partners/Module.php:62
@@ -371,178 +371,178 @@ msgstr ""
 msgid "Partners"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:365
+#: src/Demo/ModuleSamples.php:376
 msgid "Advises us on plants and seeds."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:366
+#: src/Demo/ModuleSamples.php:377
 msgid "Paper Plane Print Shop"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:366
+#: src/Demo/ModuleSamples.php:377
 msgid "Prints our flyers at a reduced price."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:367
+#: src/Demo/ModuleSamples.php:378
 msgid "Sample Village Sports Club"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:367
+#: src/Demo/ModuleSamples.php:378
 msgid "Organises the children’s games at the summer festival with us."
 msgstr ""
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:379
+#: src/Demo/ModuleSamples.php:390
 #, php-format
 msgid "Sample logo of %s"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:403
-#: src/Demo/ModuleSamples.php:551
+#: src/Demo/ModuleSamples.php:414
+#: src/Demo/ModuleSamples.php:562
 msgid "School garden"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:404
+#: src/Demo/ModuleSamples.php:415
 msgid "Pupils plant a garden and learn where food comes from."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:405
+#: src/Demo/ModuleSamples.php:416
 msgid "Together with the primary school we are creating a garden with raised beds, a herb spiral and a small greenhouse. The children sow, water and harvest – and cook together at the end of the season."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:407
+#: src/Demo/ModuleSamples.php:418
 msgid "Environment"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:418
+#: src/Demo/ModuleSamples.php:429
 msgid "Report in the local newspaper"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:427
+#: src/Demo/ModuleSamples.php:438
 msgid "Volunteers help older neighbours with shopping and small errands."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:428
+#: src/Demo/ModuleSamples.php:439
 msgid "Our volunteers go shopping, accompany people to the doctor or simply come by for a chat. Anyone who needs help or wants to help can contact us."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:430
+#: src/Demo/ModuleSamples.php:441
 msgid "Social"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:438
+#: src/Demo/ModuleSamples.php:449
 msgid "Playground on Linden Street"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:439
+#: src/Demo/ModuleSamples.php:450
 msgid "A new, accessible playground for the neighbourhood."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:440
+#: src/Demo/ModuleSamples.php:451
 msgid "The old playground is to be replaced by a new one that children with and without disabilities can use together. Planning is under way with the town."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:442
+#: src/Demo/ModuleSamples.php:453
 msgid "Children and young people"
 msgstr ""
 
 #. translators: %s: Projekt.
-#: src/Demo/ModuleSamples.php:464
+#: src/Demo/ModuleSamples.php:475
 #, php-format
 msgid "Sample picture for the project “%s”"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:491
+#: src/Demo/ModuleSamples.php:502
 msgid "Summer festival"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:492
+#: src/Demo/ModuleSamples.php:503
 msgid "Music, games for children, cake and a lot of good company."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:493
+#: src/Demo/ModuleSamples.php:504
 msgid "Our big summer festival on the meadow behind the club house. There is live music, a children’s programme and a cake buffet. Everyone is welcome."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:495
+#: src/Demo/ModuleSamples.php:506
 msgid "Festivals"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:499
+#: src/Demo/ModuleSamples.php:510
 msgid "Meadow behind the club house"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:500
-#: src/Demo/ModuleSamples.php:517
-#: src/Demo/ModuleSamples.php:537
+#: src/Demo/ModuleSamples.php:511
+#: src/Demo/ModuleSamples.php:528
+#: src/Demo/ModuleSamples.php:548
 msgid ""
 "Sample Street 1\n"
 "12345 Sample Town"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:501
+#: src/Demo/ModuleSamples.php:512
 msgid "Free admission"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:502
+#: src/Demo/ModuleSamples.php:513
 msgid "No registration needed. If you would like to bring a cake, please let us know."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:508
+#: src/Demo/ModuleSamples.php:519
 msgid "Open get-together"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:509
+#: src/Demo/ModuleSamples.php:520
 msgid "Every Tuesday evening: meet, talk, plan."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:510
+#: src/Demo/ModuleSamples.php:521
 msgid "Members and everyone interested meet every Tuesday in the club house. No registration, just drop by."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:512
-#: src/Demo/ModuleSamples.php:532
+#: src/Demo/ModuleSamples.php:523
+#: src/Demo/ModuleSamples.php:543
 msgid "Meetings"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:516
-#: src/Demo/ModuleSamples.php:536
+#: src/Demo/ModuleSamples.php:527
+#: src/Demo/ModuleSamples.php:547
 msgid "Club house"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:518
+#: src/Demo/ModuleSamples.php:529
 msgid "Free"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:528
+#: src/Demo/ModuleSamples.php:539
 msgid "Annual general meeting"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:529
+#: src/Demo/ModuleSamples.php:540
 msgid "Review of the year, report of the board, elections."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:530
+#: src/Demo/ModuleSamples.php:541
 msgid "All members are cordially invited. The agenda will be sent by email two weeks in advance."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:538
+#: src/Demo/ModuleSamples.php:549
 msgid "Only members are entitled to vote."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:543
+#: src/Demo/ModuleSamples.php:554
 msgid "Autumn clean-up in the school garden"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:544
+#: src/Demo/ModuleSamples.php:555
 msgid "We prepared the beds for the winter together."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:545
+#: src/Demo/ModuleSamples.php:556
 msgid "Thank you to the 25 helpers who came along!"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:547
+#: src/Demo/ModuleSamples.php:558
 #: src/Modules/Projects/Module.php:66
 #: src/Modules/Projects/Module.php:77
 #: src/Modules/Projects/Module.php:78
@@ -551,7 +551,7 @@ msgid "Projects"
 msgstr ""
 
 #. translators: %s: Veranstaltung.
-#: src/Demo/ModuleSamples.php:565
+#: src/Demo/ModuleSamples.php:576
 #, php-format
 msgid "Sample picture for “%s”"
 msgstr ""
@@ -890,32 +890,32 @@ msgid "Website"
 msgstr ""
 
 #. translators: 1: gesammelter Betrag, 2: Ziel.
-#: src/Modules/Details.php:156
+#: src/Modules/Details.php:157
 #: src/Modules/Projects/Progress.php:41
 #, php-format
 msgid "%1$s of %2$s raised"
 msgstr ""
 
-#: src/Modules/Details.php:178
+#: src/Modules/Details.php:179
 msgid "Donate to this project"
 msgstr ""
 
-#: src/Modules/Details.php:219
+#: src/Modules/Details.php:220
 msgid "Register"
 msgstr ""
 
-#: src/Modules/Details.php:227
+#: src/Modules/Details.php:228
 msgid "Add to calendar (ICS)"
 msgstr ""
 
 #. translators: %s: Datum.
-#: src/Modules/Details.php:259
+#: src/Modules/Details.php:265
 #, php-format
 msgid "since %s"
 msgstr ""
 
 #. translators: %s: Datum.
-#: src/Modules/Details.php:262
+#: src/Modules/Details.php:268
 #, php-format
 msgid "until %s"
 msgstr ""
@@ -940,7 +940,7 @@ msgstr ""
 msgid "Next month: %s"
 msgstr ""
 
-#: src/Modules/Events/Calendar.php:112
+#: src/Modules/Events/Calendar.php:113
 msgid "No events this month."
 msgstr ""
 
@@ -1036,21 +1036,21 @@ msgstr ""
 msgid "All day"
 msgstr ""
 
-#. translators: %s: Uhrzeit(en).
-#: src/Modules/Events/Module.php:324
+#. translators: %s: Uhrzeit(en), z. B. „19:00–21:00“.
+#: src/Modules/Events/Module.php:323
 #, php-format
 msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
 msgid "%s"
 msgstr ""
 
 #. translators: %d: Anzahl Tage.
-#: src/Modules/Events/Recurrence.php:293
+#: src/Modules/Events/Recurrence.php:320
 #: src-js/modules/recurrence.js:117
 msgid "Every day"
 msgstr ""
 
 #. translators: %d: Anzahl Tage.
-#: src/Modules/Events/Recurrence.php:293
+#: src/Modules/Events/Recurrence.php:320
 #: src-js/modules/recurrence.js:120
 #, php-format,js-format
 msgid "Every %d days"
@@ -1058,14 +1058,14 @@ msgstr ""
 
 #. translators: 1: Wochentage, 2: Anzahl Wochen.
 #. translators: %s: Wochentage.
-#: src/Modules/Events/Recurrence.php:299
+#: src/Modules/Events/Recurrence.php:326
 #: src-js/modules/recurrence.js:137
 #, php-format,js-format
 msgid "Every week on %s"
 msgstr ""
 
 #. translators: 1: Wochentage, 2: Anzahl Wochen.
-#: src/Modules/Events/Recurrence.php:299
+#: src/Modules/Events/Recurrence.php:326
 #: src-js/modules/recurrence.js:142
 #, php-format,js-format
 msgid "Every %2$d weeks on %1$s"
@@ -1073,47 +1073,47 @@ msgstr ""
 
 #. translators: 1: Tag des Monats, 2: Anzahl Monate.
 #. translators: %1$d: Tag des Monats.
-#: src/Modules/Events/Recurrence.php:304
+#: src/Modules/Events/Recurrence.php:331
 #: src-js/modules/recurrence.js:151
 #, php-format,js-format
 msgid "Every month on day %1$d"
 msgstr ""
 
 #. translators: 1: Tag des Monats, 2: Anzahl Monate.
-#: src/Modules/Events/Recurrence.php:304
+#: src/Modules/Events/Recurrence.php:331
 #: src-js/modules/recurrence.js:156
 #, php-format,js-format
 msgid "Every %2$d months on day %1$d"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:308
+#: src/Modules/Events/Recurrence.php:335
 #: src-js/modules/recurrence.js:166
 msgid "first"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:309
+#: src/Modules/Events/Recurrence.php:336
 #: src-js/modules/recurrence.js:167
 msgid "second"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:310
+#: src/Modules/Events/Recurrence.php:337
 #: src-js/modules/recurrence.js:168
 msgid "third"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:311
+#: src/Modules/Events/Recurrence.php:338
 #: src-js/modules/recurrence.js:169
 msgid "fourth"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:312
+#: src/Modules/Events/Recurrence.php:339
 #: src-js/modules/recurrence.js:170
 msgid "last"
 msgstr ""
 
 #. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
 #. translators: 1: Ordnungszahl, 2: Wochentag.
-#: src/Modules/Events/Recurrence.php:316
+#: src/Modules/Events/Recurrence.php:343
 #: src-js/modules/recurrence.js:178
 #, php-format,js-format
 msgid "Every month on the %1$s %2$s"
@@ -1121,20 +1121,20 @@ msgstr ""
 
 #. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
 #. translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate.
-#: src/Modules/Events/Recurrence.php:316
+#: src/Modules/Events/Recurrence.php:343
 #: src-js/modules/recurrence.js:184
 #, php-format,js-format
 msgid "Every %3$d months on the %1$s %2$s"
 msgstr ""
 
-#: src/Modules/Events/Recurrence.php:320
+#: src/Modules/Events/Recurrence.php:347
 msgctxt "yearly recurrence date"
 msgid "F j"
 msgstr ""
 
 #. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
 #. translators: %1$s: Datum.
-#: src/Modules/Events/Recurrence.php:322
+#: src/Modules/Events/Recurrence.php:349
 #: src-js/modules/recurrence.js:200
 #, php-format,js-format
 msgid "Every year on %1$s"
@@ -1142,21 +1142,21 @@ msgstr ""
 
 #. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
 #. translators: 1: Datum, 2: Anzahl Jahre.
-#: src/Modules/Events/Recurrence.php:322
+#: src/Modules/Events/Recurrence.php:349
 #: src-js/modules/recurrence.js:205
 #, php-format,js-format
 msgid "Every %2$d years on %1$s"
 msgstr ""
 
 #. translators: 1: Regel, 2: Enddatum.
-#: src/Modules/Events/Recurrence.php:328
+#: src/Modules/Events/Recurrence.php:355
 #: src-js/modules/recurrence.js:213
 #, php-format,js-format
 msgid "%1$s, until %2$s"
 msgstr ""
 
 #. translators: 1: Regel, 2: Anzahl Termine.
-#: src/Modules/Events/Recurrence.php:332
+#: src/Modules/Events/Recurrence.php:359
 #: src-js/modules/recurrence.js:220
 #, php-format,js-format
 msgid "%1$s, %2$d time"
@@ -1233,6 +1233,36 @@ msgstr ""
 
 #: src/Modules/ModuleRegistry.php:93
 msgid "Switch the functions of Wir-mittendrin Core on or off. Switching a module off hides it but never deletes its content."
+msgstr ""
+
+#: src/Modules/Ordering.php:45
+#: src-js/blocks/downloads/index.js:133
+msgid "Move up"
+msgstr ""
+
+#: src/Modules/Ordering.php:46
+#: src-js/blocks/downloads/index.js:141
+msgid "Move down"
+msgstr ""
+
+#. translators: 1: Aktion, 2: Name.
+#: src/Modules/Ordering.php:50
+#, php-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: src/Modules/Ordering.php:106
+msgid "You are not allowed to change the order."
+msgstr ""
+
+#. translators: %s: Name.
+#: src/Modules/Ordering.php:142
+#, php-format
+msgid "“%s” was moved."
+msgstr ""
+
+#: src/Modules/Ordering.php:143
+msgid "The entry is already at the edge of the list."
 msgstr ""
 
 #: src/Modules/Partners/Module.php:52
@@ -1657,14 +1687,6 @@ msgstr ""
 #: src-js/blocks/downloads/index.js:114
 #, js-format
 msgid "Name of file %d"
-msgstr ""
-
-#: src-js/blocks/downloads/index.js:133
-msgid "Move up"
-msgstr ""
-
-#: src-js/blocks/downloads/index.js:141
-msgid "Move down"
 msgstr ""
 
 #: src-js/blocks/downloads/index.js:153

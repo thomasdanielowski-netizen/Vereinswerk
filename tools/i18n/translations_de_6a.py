@@ -387,4 +387,11 @@ PHASE6A = {
     "filter": "Filter",
     "category": "Kategorie",
     "query": "Abfrage",
+    # Reihenfolge (Modules\Ordering)
+    "Move up": "Nach oben",
+    "Move down": "Nach unten",
+    "%1$s: %2$s": "%1$s: %2$s",
+    "You are not allowed to change the order.": "Du darfst die Reihenfolge nicht ändern.",
+    "“%s” was moved.": "„%s“ wurde verschoben.",
+    "The entry is already at the edge of the list.": "Der Eintrag steht schon am Rand der Liste.",
 }

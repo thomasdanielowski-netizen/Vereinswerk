@@ -26,6 +26,7 @@ use WirMittendrin\Core\Modules\QueryFilter;
  * @covers \WirMittendrin\Core\Modules\QueryFilter
  * @covers \WirMittendrin\Core\Modules\Content
  * @covers \WirMittendrin\Core\Demo\ModuleSamples
+ * @covers \WirMittendrin\Core\Modules\Ordering
  */
 class ContentModulesTest extends WP_UnitTestCase {
 
@@ -445,6 +446,37 @@ class ContentModulesTest extends WP_UnitTestCase {
 			)
 		);
 		$this->assertLessThanOrEqual( 1, count( $demo_media ), 'Bilder entfernter Einträge sind weg' );
+	}
+
+	public function test_order_people_and_partners_with_buttons(): void {
+		$ids = array();
+		foreach ( array( 'A', 'B', 'C' ) as $i => $name ) {
+			$ids[] = self::factory()->post->create(
+				array(
+					'post_type'  => Partners::TYPE,
+					'post_title' => $name,
+					'menu_order' => $i,
+				)
+			);
+		}
+		$this->assertTrue( \WirMittendrin\Core\Modules\Ordering::move( $ids[2], 'up' ) );
+		$order = get_posts(
+			array(
+				'post_type' => Partners::TYPE,
+				'fields'    => 'ids',
+				'orderby'   => 'menu_order',
+				'order'     => 'ASC',
+			)
+		);
+		$this->assertSame( array( $ids[0], $ids[2], $ids[1] ), $order );
+		$this->assertFalse( \WirMittendrin\Core\Modules\Ordering::move( $ids[0], 'up' ), 'schon oben' );
+		$this->assertFalse( \WirMittendrin\Core\Modules\Ordering::move( $this->project(), 'up' ) );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'editor' ) ) );
+		$actions = \WirMittendrin\Core\Modules\Ordering::row_actions( array(), get_post( $ids[1] ) );
+		$this->assertArrayHasKey( 'wm-up', $actions );
+		$this->assertStringContainsString( '_wpnonce=', $actions['wm-down'] );
+		wp_set_current_user( self::factory()->user->create( array( 'role' => 'author' ) ) );
+		$this->assertSame( array(), \WirMittendrin\Core\Modules\Ordering::row_actions( array(), get_post( $ids[1] ) ) );
 	}
 
 	public function test_samples_rest_needs_manage_options(): void {
