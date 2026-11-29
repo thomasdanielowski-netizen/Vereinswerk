@@ -62,7 +62,12 @@ def links(s):
         if href.startswith('/fileadmin/') and href in MEDIA:
             return 'href="{{url:%s}}"' % media_key(href)
         if href.startswith('/') and not href.startswith('//'):
-            return 'href="{{home}}%s"' % href
+            # Seitenadresse erst beim Import auflösen (Permalink-Struktur der Installation, z. B. /index.php/…).
+            path, _, frag = href.partition('#')
+            slug = path.strip('/')
+            if not slug:
+                return 'href="{{home}}/%s"' % (('#' + frag) if frag else '')
+            return 'href="{{page:%s}}%s"' % (slug, ('#' + frag) if frag else '')
         if href.startswith('mailto:'):
             return m.group(0)
         return m.group(0)
@@ -201,15 +206,18 @@ def cover(img, children, fallback_alt, hero=False, minh=520):
     attrs = {'url': '{{img:%s}}' % name, 'id': '__ID__', 'dimRatio': 50 if hero else 80, 'isDark': False,
              'minHeight': minh, 'minHeightUnit': 'px', 'align': 'full',
              'className': 'vw-hero is-style-welle-unten' if hero else 'is-style-welle-oben', 'layout': {'type': 'constrained'}}
-    head = '<!-- wp:cover ' + a(attrs).replace('"__ID__"', '{{id:%s}}' % name) + ' -->'
     if not hero:
         attrs['overlayColor'] = 'base'
+    head = '<!-- wp:cover ' + a(attrs).replace('"__ID__"', '{{id:%s}}' % name) + ' -->'
     dim = attrs['dimRatio']
+    dim_cls = '' if dim == 50 else f' has-background-dim-{dim}'
     cls = 'wp-block-cover alignfull is-light ' + attrs['className']
     bg = ' has-base-background-color' if not hero else ''
     inner = group(children, style=None, align='wide', layout={'type': 'constrained', 'contentSize': '760px', 'justifyContent': 'center' if not hero else 'left'})
-    return (f'{head}\n<div class="{cls}" style="min-height:{minh}px"><span aria-hidden="true" class="wp-block-cover__background{bg} has-background-dim-{dim} has-background-dim"></span>'
+    # Reihenfolge und Klassen wie die save-Funktion von core/cover (WordPress 7.1), sonst meldet der Editor „ungültiger Inhalt“.
+    return (f'{head}\n<div class="{cls}" style="min-height:{minh}px">'
             f'<img class="wp-block-cover__image-background wp-image-{{{{id:{name}}}}}" alt="" src="{{{{img:{name}}}}}" data-object-fit="cover"/>'
+            f'<span aria-hidden="true" class="wp-block-cover__background{bg}{dim_cls} has-background-dim"></span>'
             f'<div class="wp-block-cover__inner-container">{inner}</div></div>\n<!-- /wp:cover -->')
 
 
@@ -220,7 +228,7 @@ def downloads(files):
         name = media_key(f['href'])
         title = re.sub(r'\s*zum Download$', '', f['text']).strip()
         items.append({'id': '__%s__' % name, 'url': '{{url:%s}}' % name, 'title': title})
-        lis.append(f'<li class="wp-block-wir-mittendrin-downloads__item"><a class="wp-block-wir-mittendrin-downloads__link" href="{{{{url:{name}}}}}">{esc(title)}</a></li>')
+        lis.append(f'<li class="wp-block-wir-mittendrin-downloads__item"><a class="wp-block-wir-mittendrin-downloads__link" href="{{{{url:{name}}}}}" data-id="{{{{id:{name}}}}}">{esc(title)}</a></li>')
     attrs = a({'files': items})
     attrs = re.sub(r'"__(.+?)__"', lambda m: '{{id:%s}}' % m.group(1), attrs)
     return (f'<!-- wp:wir-mittendrin/downloads {attrs} -->\n<div class="wp-block-wir-mittendrin-downloads"><ul class="wp-block-wir-mittendrin-downloads__list">'
@@ -570,7 +578,7 @@ def page_contact():
         group([columns([
             [heading(element(p, 'c195')['items'][0]['html'], 2), '<!-- wp:wir-mittendrin/form {"formId":{{form:contact}}} /-->'],
             [heading('Zum Herunterladen', 2), downloads(files),
-             para('Sie möchten Mitglied werden? <a href="{{home}}/mitglied-werden/">Alles zur Mitgliedschaft</a>')],
+             para('Sie möchten Mitglied werden? <a href="{{page:mitglied-werden}}">Alles zur Mitgliedschaft</a>')],
         ], valign='top')]),
     ])
 
@@ -641,7 +649,7 @@ def main():
         'title': 'Wir mittendrin e.V.',
         'tagline': 'Wir Mittendrin statt außen vor',
         **organization(),
-        'layout': {'header_button_label': 'Jetzt spenden', 'header_button_url': '/spenden/'},
+        'layout': {'header_button_label': 'Jetzt spenden', 'header_button_url': '{{page:spenden}}'},
         'design': 'tradition',
         'people': people(),
         'projects': projects(),

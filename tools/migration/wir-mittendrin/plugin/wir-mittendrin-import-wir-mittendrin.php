@@ -107,12 +107,16 @@ function wir_mittendrin_import_kept( string $type, string $slug ): int {
 /**
  * Platzhalter im Inhalt ersetzen.
  *
+ * Interne Links `{{page:adresse}}` werden über die angelegte Seite aufgelöst, damit sie zur
+ * Permalink-Struktur dieser Installation passen (z. B. /index.php/ueber-uns/ ohne mod_rewrite).
+ * Ist die Seite noch nicht angelegt, bleibt der Platzhalter für den zweiten Durchgang stehen.
+ *
  * @param string              $content Inhalt.
- * @param array<string,mixed> $map     Medien, Formulare, synchronisierte Vorlagen.
+ * @param array<string,mixed> $map     Medien, Formulare, synchronisierte Vorlagen, Seiten.
  */
 function wir_mittendrin_import_render( string $content, array $map ): string {
 	return (string) preg_replace_callback(
-		'/\{\{(img|id|url|form|block|home|theme)(?::([^}]+))?\}\}/',
+		'/\{\{(img|id|url|form|block|home|theme|page)(?::([^}]+))?\}\}/',
 		static function ( array $m ) use ( $map ): string {
 			$key = $m[2] ?? '';
 			switch ( $m[1] ) {
@@ -126,11 +130,16 @@ function wir_mittendrin_import_render( string $content, array $map ): string {
 					return (string) ( $map['forms'][ $key ] ?? 0 );
 				case 'block':
 					return (string) ( $map['blocks'][ $key ] ?? 0 );
+				case 'page':
+					if ( isset( $map['pages'][ $key ] ) ) {
+						return (string) get_permalink( $map['pages'][ $key ] );
+					}
+					return empty( $map['final'] ) ? $m[0] : home_url( user_trailingslashit( $key, 'page' ) );
 				case 'home':
 					return untrailingslashit( home_url() );
 				case 'theme':
 					return get_template_directory_uri();
-			}
+			}//end switch
 			return '';
 		},
 		$content
@@ -178,7 +187,15 @@ function wir_mittendrin_import_import(): array {
 		'media'  => array(),
 		'forms'  => array(),
 		'blocks' => array(),
+		'pages'  => array(),
 	);
+
+	// Sprechende Adressen vor dem Anlegen, damit alle Links schon in der endgültigen Form entstehen.
+	// Eine vorhandene Struktur (z. B. /index.php/%postname%/ ohne mod_rewrite) bleibt unverändert.
+	if ( '' === (string) get_option( 'permalink_structure' ) ) {
+		global $wp_rewrite;
+		$wp_rewrite->set_permalink_structure( '/%postname%/' );
+	}
 
 	// 1. Medien.
 	foreach ( $site['media'] as $name => $info ) {
@@ -252,7 +269,8 @@ function wir_mittendrin_import_import(): array {
 				)
 			);
 		}
-		$state['posts'][] = $id;
+		$state['posts'][]              = $id;
+		$map['pages'][ $page['slug'] ] = $id;
 		if ( ! empty( $page['front'] ) ) {
 			update_option( 'show_on_front', 'page' );
 			update_option( 'page_on_front', $id );
@@ -312,6 +330,28 @@ function wir_mittendrin_import_import(): array {
 		wp_set_object_terms( $id, 'vorstand', 'vw_person_group' );
 	}
 
+	// 6b. Interne Links, deren Zielseite beim ersten Durchgang noch fehlte (synchronisierte Vorlagen,
+	// Seiten vor ihrer Zielseite). Behaltene, von dir geänderte Inhalte werden nicht angefasst.
+	$map['final'] = true;
+	foreach ( $state['posts'] as $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post || ! str_contains( $post->post_content, '{{page:' ) ) {
+			continue;
+		}
+		if ( get_post_meta( $post->ID, WIR_MITTENDRIN_IMPORT_HASH, true ) !== wir_mittendrin_import_hash( $post ) ) {
+			continue;
+		}
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post->ID,
+					'post_content' => wir_mittendrin_import_render( $post->post_content, $map ),
+				)
+			)
+		);
+		update_post_meta( $post->ID, WIR_MITTENDRIN_IMPORT_HASH, wir_mittendrin_import_hash( get_post( $post->ID ) ) );
+	}
+
 	// 7. Hauptmenü (Kopf- und Fußbereich nutzen das zuletzt angelegte Menü).
 	ksort( $menu );
 	$links            = array_map(
@@ -341,15 +381,21 @@ function wir_mittendrin_import_import(): array {
 		// Bildzeichen für dunkle Flächen (Fußbereich), wie auf der bisherigen Seite.
 		$site['organization']['logo_dark'] = $map['media']['logo-icon.png']['id'];
 	}
-	if ( '' === (string) get_option( 'permalink_structure' ) ) {
-		update_option( 'permalink_structure', '/%postname%/' );
-	}
 	flush_rewrite_rules();
 	$design = \WirMittendrin\Theme\Design\DesignManager::switch_to( $site['design'] );
 	if ( is_wp_error( $design ) ) {
 		$warnings[] = 'Design: ' . $design->get_error_message();
 	}
 	foreach ( array( 'organization', 'layout', 'donations' ) as $section ) {
+		// Platzhalter auch in Einstellungen auflösen (z. B. Knopf „Jetzt spenden“ im Kopfbereich).
+		array_walk_recursive(
+			$site[ $section ],
+			static function ( &$value ) use ( $map ): void {
+				if ( is_string( $value ) && str_contains( $value, '{{' ) ) {
+					$value = wir_mittendrin_import_render( $value, $map );
+				}
+			}
+		);
 		try {
 			wir_mittendrin_import_store( $section, $site[ $section ] );
 		} catch ( Throwable $e ) {

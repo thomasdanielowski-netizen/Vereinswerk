@@ -52,7 +52,8 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo und Bildzeichen (SVG
 | axe (WCAG 2.2 AA, „serious“/„critical“) | ohne Befund |
 | horizontaler Überlauf bei 390 px | ohne Befund (die alte Seite hatte Überlauf auf Kontakt und Datenschutz) |
 | Anfragen an fremde Hosts | keine – auch nicht an wir-mittendrin.de |
-| interne Links und Downloads | 16 geprüft, keiner kaputt |
+| interne Links und Downloads | 16 geprüft, keiner kaputt – mit `/%postname%/` und mit `/index.php/%postname%/` (Server ohne mod_rewrite) |
+| Editor: alle 16 importierten Inhalte (Seiten, Projekte, synchronisierte Vorlagen) geöffnet | keine ungültigen Blöcke (Gegenprobe: eine Seite mit dem alten Cover-Markup wird gemeldet) |
 | Kontaktformular ohne JavaScript | Bestätigung angezeigt; Nachricht kam beim SMTP-Testempfänger an – nur an die Admin-Adresse |
 | GiroCode | mit jsQR gelesen: Empfänger, IBAN und BIC stimmen mit den Bankdaten überein |
 | Wiederholter Abruf | zweiter Lauf von `extract.mjs`: keine Änderungen an Seiten und Dateien |
@@ -68,6 +69,8 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo und Bildzeichen (SVG
 | Erneuter Import legte eine geänderte Seite doppelt an | behoben (geänderte Inhalte werden übernommen) |
 | PayPal-Knopf doppelt; Überschrift „Mitglied werden“ doppelt; Menü brach um | behoben |
 | 5 px Überlauf bei 390 px durch eine lange URL | behoben (Umbruchstellen) |
+| **Rückmeldung Testinstallation (29.11.2026):** Interne Links und Knöpfe zeigten auf `/seite/`, die Installation nutzt aber `/index.php/seite/` | behoben: Links werden beim Import über die angelegte Seite aufgelöst (`{{page:…}}`), auch der Knopf „Jetzt spenden“ im Kopfbereich; eine vorhandene Permalink-Struktur bleibt unverändert |
+| **Rückmeldung Testinstallation:** Im Editor „Dieser Block enthält unerwarteten oder ungültigen Inhalt“ bei den Bannern (Cover) und den Downloads | behoben: Cover-Markup wie `core/cover` in WordPress 7.1 (Bild vor Abdunklung, Überlagerungsfarbe im Blockkommentar), Downloads mit `data-id`; `check.mjs` öffnet jetzt jeden Inhalt im Editor |
 | Logo im Fußbereich im Kreis abgeschnitten (Logo mit Schriftzug) | behoben: Bildzeichen der alten Seite (`logo-icon.svg`) als Logo für dunkle Flächen, wie im bisherigen Fußbereich |
 
 ## 4. Bitte prüfen (steht auch im Plugin)

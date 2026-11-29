@@ -254,6 +254,74 @@ for ( const f of fs.readdirSync( MAIL ) ) {
 	await context.close();
 }
 
+// Editor: Alle importierten Inhalte müssen ohne „Dieser Block enthält unerwarteten oder ungültigen
+// Inhalt“ öffnen (Markup des Generators = save-Ausgabe der Blöcke dieser WordPress-Version).
+{
+	const context = await browser.newContext( {
+		viewport: { width: 1400, height: 900 },
+	} );
+	const page = await context.newPage();
+	await page.goto( `${ BASE }/wp-login.php` );
+	await page.fill( '#user_login', process.env.WP_USER || 'admin' );
+	await page.fill( '#user_pass', process.env.WP_PASS || 'password' );
+	await page.click( '#wp-submit' );
+	await page.waitForURL( /wp-admin/ );
+	const nonce = await (
+		await page.request.get(
+			`${ BASE }/wp-admin/admin-ajax.php?action=rest-nonce`
+		)
+	).text();
+	const ids = [];
+	for ( const type of [ 'pages', 'vw_project', 'blocks' ] ) {
+		const r = await page.request.get(
+			`${ BASE }/?rest_route=/wp/v2/${ type }&per_page=100&context=edit&_fields=id,slug`,
+			{ headers: { 'X-WP-Nonce': nonce } }
+		);
+		const items = r.ok() ? await r.json() : [];
+		if ( ! r.ok() ) {
+			fail(
+				`Editor-Prüfung: ${ type } nicht abrufbar (Status ${ r.status() })`
+			);
+		}
+		ids.push( ...items.map( ( it ) => [ type, it.id, it.slug ] ) );
+	}
+	let checked = 0;
+	for ( const [ type, id, slug ] of ids ) {
+		await page.goto(
+			`${ BASE }/wp-admin/post.php?post=${ id }&action=edit`
+		);
+		await page
+			.waitForFunction(
+				() =>
+					window.wp?.data?.select( 'core/block-editor' )?.getBlocks()
+						.length > 0,
+				null,
+				{ timeout: 60000 }
+			)
+			.catch( () => {} );
+		const bad = await page.evaluate( () => {
+			const out = [];
+			const walk = ( blocks ) =>
+				blocks.forEach( ( b ) => {
+					if ( ! b.isValid || b.name === 'core/missing' ) {
+						out.push( b.name );
+					}
+					walk( b.innerBlocks );
+				} );
+			walk( window.wp.data.select( 'core/block-editor' ).getBlocks() );
+			return out;
+		} );
+		checked++;
+		if ( bad.length ) {
+			fail(
+				`Editor ${ type } ${ slug }: ungültige Blöcke ${ bad.join( ', ' ) }`
+			);
+		}
+	}
+	console.log( `✓ ${ checked } Inhalte im Editor geöffnet, Blöcke geprüft` );
+	await context.close();
+}
+
 await browser.close();
 console.log(
 	problems.length ? `\n${ problems.length } Befunde.` : '\nKeine Befunde.'
