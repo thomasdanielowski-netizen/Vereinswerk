@@ -6,6 +6,9 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+- Teilphase 7b-1: technisches Konzept der Barrierefreiheits-Werkzeugleiste für Besucher (`docs/konzepte/werkzeugleiste.md`), ADR-035 (vorgeschlagen), klickbare Entwürfe auf Demo-Seiten der vier Designs und des Einstellungsbereichs (`docs/ux/werkzeugleiste/`, `prototypes/werkzeugleiste/`), Aufnahme-Werkzeug `tools/ux/snapshot-demo.mjs`, UX-Tests. Noch keine Änderung an Theme oder Plugin.
+
 ## [0.9.0] – 29.11.2026 (Entwicklungsstand Phase 7 „Demoinhalte und Migration“, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added
