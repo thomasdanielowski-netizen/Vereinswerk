@@ -50,3 +50,9 @@
 - Plan Abschnitte 3, 4 (Prinzip 5), 12, 15, 16, 22
 - Projektauftrag Abschnitte 12, 14, 27, 29, 32; Ergänzung E6
 - Verwandt: ADR-001, ADR-012
+
+## Umsetzung QR-Bibliothek (Teilphase 6b, 29.11.2026)
+
+- `bacon/bacon-qr-code` 3.0.1 (BSD-2-Clause) mit `dasprid/enum` (BSD-2-Clause), Namensraum-Präfix `WirMittendrin\Core\Vendor\` per Strauss 0.22.4; übernommen nur Encoder, Common und Exception (`plugins/wir-mittendrin-core/lib/`, neu erzeugen mit `tools/vendor/qr/update.sh`). Die SVG-Ausgabe ist eigener Code (`Donations\Qr`), gecacht als Transient.
+- Plugin Check meldet in der Bibliothek Ausnahmetexte ohne Maskierung (`WordPress.Security.EscapeOutput.ExceptionNotEscaped`). `Donations\Qr` fängt alle Ausnahmen ab und gibt nie einen Ausnahmetext aus; deshalb schaltet `update.sh` genau diese Regel am Anfang jeder Bibliotheksdatei ab (`phpcs:disable … -- Begründung`). Der übrige Code der Bibliothek bleibt unverändert.
+- Frontend-Skripte der 6b-Blöcke (Formular, Spendenbox, Einbettungen) nutzen die Interactivity API; die Einbettungen laden ein Skriptmodul ohne Build-Schritt nur, wenn ein Platzhalter vorkommt.

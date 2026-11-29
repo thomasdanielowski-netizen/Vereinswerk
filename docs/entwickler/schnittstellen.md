@@ -287,3 +287,55 @@ Ausgeschaltete Module: Blöcke nicht registriert (`ModuleRegistry::disabled_bloc
 - Filter `wir_mittendrin_cockpit_data` (Theme): Daten der Übersicht ergänzen.
 - `PatternLibrary::module_variants()`: statische Boxen → modulgebundene Abschnitte in ganzen Seiten.
 - Beispieldaten: Meta `_wir_mittendrin_demo = modules-v1`, Fingerabdruck `_wir_mittendrin_demo_hash` (Beiträge, Begriffe, Medien).
+
+## Formulare, Spenden, Datenschutz, SEO, Integrationen (Teilphase 6b, ADR-006/008/014/015/017)
+
+**Inhaltstypen und Rechte**
+
+| Typ | Öffentlich | REST | Rechte |
+|---|---|---|---|
+| `vw_form` | nein (`public=false`) | `/wp/v2/vw_form` nur mit `edit_vw_forms` (`FormsController`) | `capability_type` `vw_form`/`vw_forms`, nur Administrator und Redakteur |
+| `vw_submission` | nein, Status `private` | keine | `wir_mittendrin_manage_submissions` (nur Administrator) |
+
+Metadaten von `vw_form`: `wm_form_kind` (contact, membership, application, event, volunteer, custom), `wm_recipients`, `wm_confirmation_message`, `wm_confirmation_mail`, `wm_confirmation_text`, `wm_store` (Standard aus), `wm_retention_days`, `wm_submit_label`. Metadaten einer Einsendung (nicht registriert, nur intern): `_wm_payload` (verschlüsselt), `_wm_key`, `_wm_expires`, `_wm_email` (HMAC der Adresse), `_wm_schema`.
+
+**Blöcke**
+
+| Block | Zweck |
+|---|---|
+| `wir-mittendrin/form` | bindet ein Formular ein (`formId`; ohne ID das erste veröffentlichte Formular der Art `kind`) |
+| `wir-mittendrin/form-field` | Feld eines Formulars (`type`: text, textarea, email, phone, select, choices, checkbox, date, privacy; nur im Formular-Editor) |
+| `wir-mittendrin/donation` | Spendenbox (`purpose`, `amounts`, `showQr`, `showLinks`, `showNotes`) |
+
+**REST (`wir-mittendrin/v1`, Antworten `Cache-Control: no-store, private`)**
+
+| Route | Methode | Recht |
+|---|---|---|
+| `/forms/{id}/token` | GET | öffentlich, nur veröffentlichte Formulare |
+| `/forms` | GET / POST (`kind`, `title`) | `edit_posts` / `publish_vw_forms` |
+| `/forms/{id}/test` | POST (Testversand) | `edit_post` am Formular |
+| `/forms/submissions[?form,page]`, `/forms/submissions/{id}` | GET, DELETE | `wir_mittendrin_manage_submissions` |
+| `/keys`, `/keys/{rotate-dek,rotate-kek,recovery,restore}` | GET, POST | `manage_options` |
+| `/privacy/checklist` | GET | `manage_options` |
+
+**Absenden:** POST an die Seite des Formulars mit `wm_form`, `wm_token`, `wm_pow`, Honeypot `wm_website` und `wm[<feldname>]`. Erfolg: 303 auf `?wm-sent=<id>`.
+
+**Filter und Aktionen**
+
+| Name | Zweck |
+|---|---|
+| `wir_mittendrin_form_spam_checks` | weitere Spamprüfung; `WP_Error` lehnt ab |
+| `wir_mittendrin_form_client_ip` | IP-Adresse für das Rate Limit (z. B. hinter einem Proxy) |
+| `wir_mittendrin_form_submitted` (Aktion) | nach dem Absenden (`$form_id`, `$values`, `$stored`); enthält personenbezogene Daten |
+| `wir_mittendrin_encryption_key`, `wir_mittendrin_encryption_key_previous` | Schlüssel statt der Konstanten |
+| `wir_mittendrin_membership_providers` | HTML eines externen Anbieters statt Mitgliedschaftsformular |
+| `wir_mittendrin_donation_providers` | HTML eines externen Anbieters statt Spendenbox |
+| `wir_mittendrin_seo_plugin`, `…_consent_plugin`, `…_cache_plugin`, `…_multilingual_plugin`, `…_smtp_plugin` | Erkennung anderer Plugins |
+
+**Konstanten:** `WIR_MITTENDRIN_ENCRYPTION_KEY`, `WIR_MITTENDRIN_ENCRYPTION_KEY_PREVIOUS`.
+
+**WP-CLI:** `wp wir-mittendrin keys status | generate-constant | rotate-dek | rotate-kek | recovery-key | restore <schlüssel>`.
+
+**Einstellungsbereiche:** `forms` (default_recipient, retention_days, rate_limit, proof_of_work), `donations` (default_purpose, paypal_url, platforms, receipt_note, charity_note, supporting_url), `privacy` (embed_mode: two-click | consent | direct), `seo` (enabled).
+
+**Datenschutz-API:** Exporter und Eraser `wir-mittendrin-forms` (Suche über den HMAC der E-Mail-Adresse); Textvorschlag für die Datenschutzerklärung.

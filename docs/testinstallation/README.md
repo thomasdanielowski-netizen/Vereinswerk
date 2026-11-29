@@ -2,7 +2,7 @@
 
 Mit dieser Anleitung probierst du Wir-mittendrin auf einer **eigenen Test-WordPress-Seite** aus. Die Live-Webseite deines Vereins bleibt dabei unberührt.
 
-> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.7.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 139 Vorlagen (darunter 22 ganze Seiten und 8 Startseiten), Beitragsübersicht, Downloads, Slider, Galerien, Boxen, mobile Navigation, Editor-Hilfen und die Module Förderprojekte, Veranstaltungen, Team und Partner sind bereit für den Test. Formulare, Spenden und Mitgliedschaft folgen in Teilphase 6b.
+> **Wichtig:** Bitte nicht auf der echten Vereinswebseite installieren. Wir-mittendrin ist noch in Entwicklung (Version 0.8.0). Verwaltung, Einrichtungsassistent, Schnellstart, Vorlagenbibliothek mit 139 Vorlagen (darunter 22 ganze Seiten und 8 Startseiten), Beitragsübersicht, Downloads, Slider, Galerien, Boxen, mobile Navigation, Editor-Hilfen und die Module Förderprojekte, Veranstaltungen, Team, Partner, Formulare, Spenden und Mitgliedschaft sowie Zwei-Klick-Einbettungen und Suchmaschinen-Grundangaben sind bereit für den Test.
 
 ## 1. Voraussetzungen
 
@@ -20,9 +20,9 @@ Eine Testseite bekommst du zum Beispiel so:
 
 | Datei | Inhalt |
 |---|---|
-| `wir-mittendrin-0.7.0.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
-| `wir-mittendrin-core-0.7.0.zip` | Begleitplugin „Wir-mittendrin Core“ (Projekte, Veranstaltungen mit Kalender, Team, Partner, Slider, Vorher-Nachher, Galerie mit Filter, Kennzahl, Downloads, Bildkategorien und Urheberangabe) |
-| `wir-mittendrin-beispielinhalte-0.7.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
+| `wir-mittendrin-0.8.0.zip` | Theme „Wir-mittendrin“ (Designs, Verwaltung, Assistent, Vorlagen, Editor-Hilfen) |
+| `wir-mittendrin-core-0.8.0.zip` | Begleitplugin „Wir-mittendrin Core“ (Projekte, Veranstaltungen mit Kalender, Team, Partner, Formulare mit Spamschutz und Verschlüsselung, Spendenbox mit QR-Code, Datenschutz-Einbettungen, Slider, Vorher-Nachher, Galerie mit Filter, Kennzahl, Downloads, Bildkategorien und Urheberangabe) |
+| `wir-mittendrin-beispielinhalte-0.8.0.zip` | optional: Hilfs-Plugin mit Beispielinhalten und Startzustand für Nutzertests (siehe Schritt 4) |
 
 So kommst du an die Dateien:
 - Ich schicke sie dir mit dem Phasenbericht.
@@ -30,8 +30,8 @@ So kommst du an die Dateien:
 
 ## 3. Installieren
 
-1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.7.0.zip` › Jetzt installieren › **Aktivieren**. **Aktualisieren von 0.4.1, 0.5.0 oder 0.6.0:** Theme und Plugin hochladen und „Aktuelle Version durch hochgeladene Version ersetzen“ wählen; Einstellungen bleiben erhalten. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
-2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.7.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
+1. **Theme:** In der Testseite: Design › Themes › Theme hinzufügen › Theme hochladen › `wir-mittendrin-0.8.0.zip` › Jetzt installieren › **Aktivieren**. **Aktualisieren von 0.4.1 bis 0.7.0:** Theme und Plugin hochladen und „Aktuelle Version durch hochgeladene Version ersetzen“ wählen; Einstellungen bleiben erhalten. **Umstieg von „Vereinswerk“ (0.4.0 und älter):** Das Produkt heißt seit 0.4.1 „Wir-mittendrin“ und wird von WordPress als neues Theme und neues Plugin erkannt. Aktiviere zuerst das neue Theme, deaktiviere und lösche dann das Plugin „Vereinswerk Core“ und das Theme „Vereinswerk“ (sowie gegebenenfalls „Vereinswerk Beispielinhalte“). Frühere Einstellungen werden nicht übernommen; der Startzustand „Beispielverein“ (Schritt 4) stellt die Testdaten wieder her.
+2. **Plugin:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-core-0.8.0.zip` › Jetzt installieren › **Aktivieren** (bei Aktualisierung ebenfalls ersetzen).
 3. **Sprache:** Einstellungen › Allgemein › Sprache der Website: **Deutsch** (die Verwaltung spricht dich mit „du“ an). Unter Benutzer › Profil sollte die Sprache „Website-Sprache“ oder „Deutsch“ sein.
 
 Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
@@ -40,7 +40,7 @@ Danach findest du links im WordPress-Menü den Eintrag **„Wir-mittendrin“**.
 
 Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beispielinhalten des fiktiven „Beispielverein Sonnenseite e. V.“ (6 Seiten, 3 Beiträge, 9 Bilder, Menü, Vereinsdaten; keine echten Daten).
 
-1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.7.0.zip` › Jetzt installieren › **Aktivieren**.
+1. Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-beispielinhalte-0.8.0.zip` › Jetzt installieren › **Aktivieren**.
 2. Einmal auf „Wir-mittendrin“ klicken: Die Inhalte werden angelegt, ein Hinweis bestätigt es.
 3. Für Nutzertests das Hilfs-Plugin aktiv lassen: Unter **Werkzeuge › Wir-mittendrin-Startzustand** stellst du vor jeder Testperson den Zustand „Leer“ (für den Einrichtungsassistenten) oder „Beispielverein“ her. Gelöscht werden dabei nur Beispielinhalte und Inhalte, die der Assistent oder der Schnellstart angelegt hat. Ohne Nutzertests kannst du das Plugin deaktivieren und löschen.
 
@@ -83,6 +83,16 @@ Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beis
 | E-Mail-Adresse einer Person zeigen (nur mit ihrem Einverständnis) | Team › Person öffnen › „E-Mail-Adresse auf der Webseite zeigen“ |
 | Reihenfolge der Partner ändern | Partner › Alle Partner › „Nach oben“/„Nach unten“ |
 | Ein Modul ausschalten und wieder einschalten (Inhalte bleiben) | Webseite verwalten › Module |
+| Eine Kontaktseite mit Formular anlegen und eine Nachricht schicken (kommt per E-Mail an; Testversand im Formular) | Übersicht › „Schnellstart“ › „Meine Kontaktseite“ |
+| Ein Formular ändern: Felder hinzufügen, verschieben, Pflicht setzen; Empfänger und Bestätigung | Formulare › Formular öffnen; rechts „Versand und Speicherung“ |
+| Ohne JavaScript absenden, absichtlich Fehler machen (Eingaben bleiben erhalten) | Browser-Einstellungen bzw. Entwicklerwerkzeuge |
+| Nachrichten verschlüsselt speichern, ansehen, löschen; Wiederherstellungsschlüssel erzeugen | Formular: „Nachrichten auch auf der Webseite speichern“; Webseite verwalten › Formulare |
+| Eine Spendenseite anlegen: Bankverbindung mit QR-Code (mit der Banking-App scannen, nicht überweisen), „IBAN kopieren“ | Vereinsdaten › Bankverbindung; Übersicht › „Schnellstart“ › „Meine Spendenseite“ |
+| PayPal-Link, Spendenplattformen, Hinweise zur Spendenbescheinigung | Webseite verwalten › Spenden |
+| Mitgliedschaftsanfrage und Beitrittsantrag | Vorlagenbibliothek › „Mitgliedschaftsanfrage“, „Beitrittsantrag“ |
+| Ein YouTube-Video einbetten und prüfen, dass es erst nach dem Klick lädt | im Editor › Block „YouTube“; Webseite verwalten › Datenschutz |
+| Datenschutz-Checkliste ansehen (keine Rechtsberatung) | Webseite verwalten › Datenschutz |
+| Beschreibung für Suchmaschinen eintragen | im Editor › rechts „Suchmaschinen“ |
 
 Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden der Nutzertest-Runde 1](../ux/testleitfaden.md) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
 

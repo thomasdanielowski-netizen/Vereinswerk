@@ -37,6 +37,9 @@ Lizenzen laut `npm view <paket> license`, abgefragt am 27.11.2026 (angegeben ist
 | `@axe-core/playwright` – Auslieferung: Entwicklung | 4.14.1 | MPL-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | `@lhci/cli` (Lighthouse CI) – Auslieferung: Entwicklung | 0.16.1 | Apache-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | ESLint, Stylelint, Prettier, Jest – Auslieferung: Entwicklung | über `@wordpress/scripts` | zu prüfen | zu prüfen | – | geplant, Lizenz zu prüfen |
+| `smtp-server` (SMTP-Testempfänger, ADR-024) – Auslieferung: Entwicklung | 3.21.7 | MIT-0 | ja | npm-Registry | **verwendet** (Teilphase 6b) |
+| `mailparser` (SMTP-Testempfänger) – Auslieferung: Entwicklung | 3.15.0 | MIT | ja | npm-Registry | **verwendet** (Teilphase 6b) |
+| `jsqr` (Prüfung der QR-Codes in Vitest und E2E) – Auslieferung: Entwicklung | 1.4.0 | Apache-2.0 | nur Entwicklung, nicht ausgeliefert | npm-Registry | **verwendet** (Teilphase 6b) |
 
 ## 3. Geplante PHP-Abhängigkeiten (Composer/Packagist)
 
@@ -44,9 +47,9 @@ Lizenzen laut Packagist-Metadaten (`https://repo.packagist.org/p2/<vendor>/<pake
 
 | Bestandteil | Version (Abfrage) | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 | --- | --- | --- | --- | --- | --- |
-| `bacon/bacon-qr-code` (EPC-QR-Code, ADR-008) – Auslieferung: Paket (Plugin, mit Namespace-Prefix via Strauss) | v3.1.1 | BSD-2-Clause | ja (permissive Lizenz; Copyright-Hinweis mitliefern) | Packagist p2 | geplant, Lizenz laut Registry geprüft; Bibliothekswahl noch offen |
-| `dasprid/enum` (Abhängigkeit von `bacon/bacon-qr-code` laut `require`) – Auslieferung: Paket (transitiv) | 1.0.7 | BSD-2-Clause | ja (Copyright-Hinweis mitliefern) | Packagist p2 | geplant, Lizenz laut Registry geprüft |
-| `brianhenryie/strauss` (Namespace-Prefixing) – Auslieferung: Entwicklung | 0.32.0 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |
+| `bacon/bacon-qr-code` (EPC-QR-Code, ADR-008) – Auslieferung: Paket (Plugin `lib/bacon-qr-code`, nur Encoder/Common/Exception, Namespace-Prefix `WirMittendrin\Core\Vendor\` via Strauss; einzige Änderung: Kommentarzeile `phpcs:disable` für die Plugin-Check-Regel zu Ausnahmetexten) | 3.0.1 | BSD-2-Clause | ja (Copyright-Hinweis mitgeliefert: `lib/bacon-qr-code/LICENSE`) | Packagist; `tools/vendor/qr/` | **ausgeliefert** (Teilphase 6b) |
+| `dasprid/enum` (Abhängigkeit von `bacon/bacon-qr-code`) – Auslieferung: Paket (Plugin `lib/dasprid-enum`, mit Prefix) | 1.0.7 | BSD-2-Clause | ja (Copyright-Hinweis mitgeliefert: `lib/dasprid-enum/LICENSE`) | Packagist | **ausgeliefert** (Teilphase 6b) |
+| `brianhenryie/strauss` (Namespace-Prefixing) – Auslieferung: Entwicklung | 0.22.4 | MIT | ja | Packagist; nur in `tools/vendor/qr/composer.json` | **verwendet** (Teilphase 6b) |
 | `wp-coding-standards/wpcs` – Auslieferung: Entwicklung | 3.4.1 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |
 | `phpcompatibility/phpcompatibility-wp` – Auslieferung: Entwicklung | 2.1.8 | LGPL-3.0-or-later (im minifizierten p2-Format vom Vorgängereintrag geerbt; im Repository zu bestätigen) | Bewertung zu prüfen; nur Entwicklung | Packagist p2 | geplant, Lizenz zu prüfen |
 | `phpstan/phpstan` – Auslieferung: Entwicklung | 2.3.7 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |

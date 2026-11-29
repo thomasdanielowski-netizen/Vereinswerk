@@ -36,6 +36,17 @@ Die mit **E2E** markierten Pfade sind als automatischer Test abgebildet (`tests/
 - Ohne gewählten Abschnitt fügt die Bibliothek am Ende der Seite ein; dann ist zusätzlich ein Verschieben nötig.
 - Im Einsteigermodus erscheint im Editor keine allgemeine WordPress-Begrüßung. Nach einem Schnellstart erscheint die kurze Wir-mittendrin-Einführung (ein Schritt zum Schließen).
 
-## Übrige Szenarien (Runde 2)
+## Szenarien der Nutzertest-Runde 2 (Stand 29.11.2026, Version 0.8.0)
 
-T-USER-04, 05, 07, 09, 16, 17, 20 und 22 brauchen Module oder Komponenten der Phasen 5 und 6. Ihre Referenzpfade folgen mit diesen Phasen.
+Startzustand laut [runde-2/README.md](runde-2/README.md). Die Wege für 04, 09 und 22 führen über den Schnellstart und sind bis zum Editor als E2E-Test abgebildet. Bei den übrigen ist die Schrittzahl ein Soll nach Durchsicht der Oberfläche, **nicht automatisch geprüft**.
+
+| Szenario | Aufgabe in Runde 2 | Referenzpfad | Soll | Geprüft |
+|---|---|---|---|---|
+| T-USER-04 Förderprojekt erstellen | 1 | Wir-mittendrin › „Schnellstart“ › „Mein erstes Förderprojekt“ › Name › Kurzbeschreibung › „Weiter“ › Status „Laufend“ › „Entwurf anlegen und öffnen“ › Einführung schließen › Ziel eingeben › bisher eingeben › „Beitragsbild festlegen“ › Bild wählen › „Beitragsbild festlegen“ › „Veröffentlichen“ › „Veröffentlichen“ | 15 (+1 bei Upload) | E2E bis zum Editor (`module.spec.js`) |
+| T-USER-09 Veranstaltung erstellen | 2 | Wir-mittendrin › „Schnellstart“ › „Meine erste Veranstaltung“ › Titel › Datum › Beginn › Ende › „Weiter“ › Ort › „Entwurf anlegen und öffnen“ › Einführung schließen › „Veröffentlichen“ › „Veröffentlichen“ › Seite ansehen › „In den Kalender übernehmen“ | 14 | E2E bis zum Editor (`module.spec.js`); ICS-Download E2E |
+| T-USER-07 Neue Box hinzufügen | 3 | Wir-mittendrin › „Startseite bearbeiten“ › Abschnitt wählen › „Abschnitt hinzufügen“ › Kategorie „Boxen“ › „Infobox“ › „Einfügen“ › Titel ändern › Text ändern › Symbol wählen › „Aktualisieren“ | 11 | – |
+| T-USER-16 Box individuell gestalten | 4 | Box anklicken › Seitenleiste „Gestaltung dieser Box“ › Hintergrundfarbe wählen › Eckenradius erhöhen › „Aktualisieren“ | 5 | – |
+| T-USER-17 Globale Einstellung wiederherstellen | 5 | Box anklicken › „Globale Einstellung verwenden“ › „Aktualisieren“ | 3 | – |
+| T-USER-05 Slideshow erstellen | 6 | Wir-mittendrin › „Inhalte pflegen“ › „Seiten“ › „Über uns“ › Einfügen („+“) › „Slider“ › „Bilder wählen“ › vier Bilder anklicken › „Auswählen“ › Reihenfolge („Nach oben/unten“ je Position) › „Aktualisieren“ | 10 + Positionen | – |
+| T-USER-20 Projektkarussell | 7 | Wir-mittendrin › „Startseite bearbeiten“ › „Abschnitt hinzufügen“ › Kategorie „Projekte, Termine und Team“ › „Projektkarussell“ › „Einfügen“ › „Aktualisieren“ | 7 | – |
+| T-USER-22 Galerie erstellen | 8 | Wir-mittendrin › „Schnellstart“ › „Meine erste Bildergalerie“ › „Bilder wählen“ › sechs Bilder hochladen und wählen › „Auswählen“ › je Bild Beschreibung (6 Eingaben) › Darstellung wählen › „Entwurf anlegen und öffnen“ › „Veröffentlichen“ › „Veröffentlichen“ | 17 (+ Upload) | E2E bis zum Editor (`quick-start.spec.js`) |

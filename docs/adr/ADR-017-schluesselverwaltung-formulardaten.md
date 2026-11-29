@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** (ersetzt den verworfenen `wp_salt`-Ansatz) |
+| Status | **umgesetzt** (Teilphase 6b, zur Freigabe mit Bericht 6b) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Plugin (Modul Formulare, `vw_submission`, Option `wir_mittendrin_keyring`) |
@@ -74,3 +74,16 @@ Ein aus `wp_salt()` abgeleiteter Schlüssel ist **ungeeignet**. Das Ändern der 
 - Plan Abschnitte 7, 13, 13.1, 13.2, 14
 - Projektauftrag Abschnitte 25, 30, 33; Ergänzung E7
 - Verwandt: ADR-006, ADR-018
+
+## Umsetzung (Teilphase 6b, 29.11.2026)
+
+- `Modules/Forms/Crypto/Keyring`: DEK 256 Bit, XChaCha20-Poly1305, AAD `form:<id>|submission:<id>`; Chiffrat `wm1:<key_id>:<base64>`. DEKs mit dem KEK verpackt in `wir_mittendrin_keyring` (nicht automatisch geladen), Prüfwert, `schema_version`.
+- KEK aus `WIR_MITTENDRIN_ENCRYPTION_KEY` (Base64 mit 32 Byte direkt, sonst BLAKE2b-Ableitung) bzw. Filter `wir_mittendrin_encryption_key`; sonst Zufallsschlüssel in `wir_mittendrin_kek` mit Hinweis im Cockpit. Nie `wp_salt()` (PHPUnit: Salt-Wechsel ohne Folgen).
+- **KEK-Wechsel:** Öffnet `WIR_MITTENDRIN_ENCRYPTION_KEY_PREVIOUS` oder die Option den Schlüsselbund, werden die DEKs sofort mit dem aktuellen KEK neu verpackt (Umzug von der Option in die wp-config.php ohne Zutun).
+- **DEK-Wechsel:** neuer aktiver DEK, Neuverschlüsselung in Stapeln (50) per Cron, Fortschritt im Status, alte DEKs werden erst entfernt, wenn sie nicht mehr vorkommen. Unlesbare Einträge werden markiert, nie gelöscht.
+- **Wiederherstellung (geändert gegenüber dem Vorschlag):** statt eines Schlüssels mit allen DEKs ein Schlüsselpaar (`crypto_box`). Der öffentliche Teil liegt im Schlüsselbund; jeder DEK wird zusätzlich dafür versiegelt – auch DEKs aus späteren Rotationen. Der geheime Teil ist der Wiederherstellungsschlüssel `WMR1-…` (Base64url mit Prüfsumme), einmal angezeigt. Er bleibt nach Rotationen gültig.
+- Gesperrt (falscher KEK): nichts wird gespeichert, Nachrichten gehen nur per E-Mail, Hinweis im Cockpit; keine Löschung.
+- Bedienung: Webseite verwalten › Formulare (Status, Wiederherstellungsschlüssel, Datenschlüssel wechseln, Wiederherstellen) und WP-CLI `wp wir-mittendrin keys status|generate-constant|rotate-dek|rotate-kek|recovery-key|restore`.
+- Nicht öffentlich: `vw_submission` mit den Argumenten oben, Status `private`, eigenes Recht `wir_mittendrin_manage_submissions` (nur Administrator), REST nur über `/wir-mittendrin/v1/forms/submissions` mit `no-store`. Negativtests: PHPUnit (`FormsTest::test_submissions_are_never_public`, alle Rollen) und E2E.
+- Dokumentation für Administratoren: `docs/testinstallation/schluesselverwaltung.md`.
+- Offen: Verfügbarkeit von sodium bei Hostern wird im Cockpit angezeigt, nicht verhindert; Sicherheitsaudit durch Dritte vor 1.0.

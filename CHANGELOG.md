@@ -6,6 +6,29 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.0] – 29.11.2026 (Entwicklungsstand Teilphase 6b „Formulare, Spenden, Datenschutz“, Abschluss Phase 6, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Added
+- Formulare (Modul „Formulare“, ADR-006): Kontaktformular, Mitgliedschaftsanfrage, Beitrittsantrag, Veranstaltungsanfrage, Anfrage Ehrenamt und eigene Formulare aus Feldblöcken (Text, mehrzeilig, E-Mail, Telefon, Auswahlliste, Mehrfachauswahl, Kästchen, Datum, Datenschutz-Einwilligung; Überschriften und Texte) mit Beschriftung, Platzhalter, Hilfetext und Pflichtfeld; keine Datei-Uploads
+- Absenden mit und ohne JavaScript, auch aus gecachten Seiten; verständliche Fehler mit Übersicht, Eingaben bleiben immer erhalten; Bestätigungsmeldung, optional Bestätigungs-E-Mail (nur mit eingestelltem Text), mehrere Empfänger, Testversand aus dem Editor
+- Spamschutz ohne externe Dienste: Honeypot, cachefestes Token, Mindestzeit, Herkunftsprüfung, Rate Limit mit verschlüsseltem Fingerabdruck statt IP-Adresse, optional Rechenaufgabe im Browser (standardmäßig aus)
+- Optionale Speicherung von Nachrichten, verschlüsselt (XChaCha20-Poly1305, Schlüssel in der wp-config.php oder Datenbank, nie aus den WordPress-Sicherheitsschlüsseln), automatische Löschung nach Frist (Standard 90 Tage), Datenschutz-Auskunft und -Löschung über die WordPress-Werkzeuge, Textvorschlag für die Datenschutzerklärung (ADR-017)
+- Schlüsselverwaltung: Wiederherstellungsschlüssel, Wechsel von Haupt- und Datenschlüssel, WP-CLI `wp wir-mittendrin keys …`
+- Spendenbox (Modul „Spenden“): Bankverbindung aus den Vereinsdaten, „IBAN kopieren“, QR-Code für Banking-Apps (GiroCode), Verwendungszweck (auf Projektseiten mit Projektname), Beispielbeträge nur als Vorschlag, PayPal und Spendenplattformen als Links, Hinweise zu Spendenbescheinigung und Gemeinnützigkeit; keine Zahlungsdaten
+- Datenschutzfreundliche Einbettungen: YouTube, Vimeo, Karten und Beiträge sozialer Netzwerke erst nach einem Klick (Zwei-Klick-Lösung, YouTube ohne Cookies) oder Übergabe an ein Cookie-Plugin (Complianz, Real Cookie Banner, Borlabs)
+- SEO-Basis ohne SEO-Plugin: Beschreibung (eigenes Feld im Editor), Vorschaubild für soziale Medien, strukturierte Daten zu Verein, Beiträgen und Brotkrumen; mit Yoast SEO, Rank Math u. a. keine eigenen Angaben
+- Zusammenarbeit: Erkennung von SEO-, Cookie-, Cache-, SMTP- und Mehrsprachigkeits-Plugins; Polylang und WPML (`wpml-config.xml`); Seiten-Cache aus für Formular-Antworten
+- Verwaltung: „Webseite verwalten“ mit Formulare (gespeicherte Nachrichten, Verschlüsselung), Spenden, Datenschutz (mit Checkliste „keine Rechtsberatung“), Suchmaschinen; Übersicht mit gespeicherten Nachrichten und Hinweisen zu Schlüssel und Mailversand
+- Schnellstart: „Meine Kontaktseite“ und „Meine Spendenseite“
+- Vorlagen: Kontaktformular (mit und ohne Kontaktdaten), Anfrage Ehrenamt, Veranstaltungsanfrage, Mitgliedschaftsanfrage, Beitrittsantrag, Spendenbox; Seiten „Kontakt mit Formular“, „Spenden mit Spendenbox“, „Mitglied werden mit Formular“
+- Beispielinhalte enthalten ein Kontaktformular
+- Material für die Nutzertest-Runde 2 (Szenarien 4, 5, 7, 9, 16, 17, 20, 22)
+
+### Changed
+- Ganze Seiten aus Assistent und Schnellstart nutzen bei eingeschaltetem Modul die Spendenbox statt der statischen Bankverbindung und das Kontaktformular statt der reinen Kontaktdaten
+- Veranstaltungen erkennen SEO-Plugins über dieselbe Prüfung wie die SEO-Basis (jetzt auch The SEO Framework)
+- Nach dem Speichern meldet der Editor „Formular aktualisiert“, „Projekt aktualisiert“ usw. statt „Beitrag aktualisiert“
+
 ## [0.7.0] – 29.11.2026 (Entwicklungsstand Teilphase 6a „Inhaltsmodule“, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added

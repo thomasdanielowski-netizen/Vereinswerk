@@ -52,3 +52,12 @@
 - Plan Abschnitte 0, 7, 12, 13, 13.1–13.3, 14, 22
 - Projektauftrag Abschnitte 25, 30, 33; Ergänzungen E7, E10
 - Verwandt: ADR-017
+
+## Umsetzung (Teilphase 6b, 29.11.2026)
+
+- Inhaltstyp `vw_form` (nicht öffentlich; REST nur mit Bearbeitungsrecht über `FormsController`), Feldblock `wir-mittendrin/form-field` mit Varianten je Feldtyp, Block `wir-mittendrin/form` (Formular wählen, aus einer Vorlage anlegen oder per Formularart aus einer Vorlage). Formulararten: Kontakt, Mitgliedschaftsanfrage, Beitrittsantrag, Veranstaltungsanfrage, Ehrenamt, individuell.
+- **Abweichung vom Plan:** Abgeschickt wird – mit und ohne JavaScript – per normalem POST an die Seite selbst (`template_redirect`), nicht an `admin-post.php` und nicht per `fetch`. Vorteil: Fehler und Eingaben erscheinen ohne Zwischenspeicher im Zusammenhang der Seite; es gibt keine zweite öffentliche Absende-Schnittstelle. JavaScript holt nur ein frisches, einmaliges Token (REST, `no-store`), wartet bei sehr schnellem Absenden kurz und rechnet den optionalen Proof-of-Work. Nach Erfolg: Weiterleitung (303) auf `?wm-sent=<id>`; Antworten auf POST und die Bestätigungsseite werden nicht gecacht (`nocache_headers`, `DONOTCACHEPAGE`, LiteSpeed-Hook).
+- **Token statt Nonce:** HMAC über Formular-ID und Zeit mit eigenem Geheimnis (Option `wir_mittendrin_form_secret`). Seiten-Token 7 Tage gültig, je Stunde gleich (cachefest, mehrfach verwendbar); frisches Token 2 Stunden, einmalig.
+- Schutz: Honeypot (für Bots „Erfolg“, keine E-Mail), Herkunftsprüfung (Origin/Referer, fehlend = erlaubt), Mindestausfüllzeit für frische Token, Rate Limit je Formular (Einstellung, Standard 5 je 10 Minuten) und je Webseite (30), Schlüssel aus täglich wechselndem HMAC der IP, Proof-of-Work optional (Standard aus, Freigabe 13; ohne JavaScript nur die übrigen Prüfungen).
+- Versand über `wp_mail`, Reply-To nur geprüft, Kopfzeilen ohne Zeilenumbrüche; Bestätigung an die einsendende Person nur mit dem eingestellten Text (kein Spam-Relais); Testversand aus dem Editor.
+- Tests: PHPUnit `FormsTest`, `KeyringTest`; E2E `forms.spec.js` (Cache-Matrix mit WP Super Cache und emuliertem Header-Cache).

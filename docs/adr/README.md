@@ -11,18 +11,18 @@ Stand: 28.11.2026 · Quelle der Liste: Entwicklungsplan Abschnitt 24 (ADR-001 bi
 | ADR-003 | Repository-Struktur als Monorepo | vorgeschlagen | [ADR-003-repo-struktur-monorepo.md](ADR-003-repo-struktur-monorepo.md) |
 | ADR-004 | Vertrieb über GitHub Releases mit eigenem Update-Kanal | entschieden | [ADR-004-vertrieb-github-releases.md](ADR-004-vertrieb-github-releases.md) |
 | ADR-005 | Designwechsel mit Snapshots, Global-Styles-Revisionen, Entwurfsebene und sicherer Vorschau (inkl. Q1) | entschieden (Spike S2), fortgeschrieben Phase 3 (Theme-Ebene, Template Parts) | [ADR-005-designwechsel-snapshots-entwurfsebene.md](ADR-005-designwechsel-snapshots-entwurfsebene.md) |
-| ADR-006 | Eigene Formularlösung im Plugin, keine Datei-Uploads in 1.0 | entschieden | [ADR-006-formulare-eigene-loesung.md](ADR-006-formulare-eigene-loesung.md) |
+| ADR-006 | Eigene Formularlösung im Plugin, keine Datei-Uploads in 1.0 | entschieden; umgesetzt in 6b (Absenden per POST an die Seite) | [ADR-006-formulare-eigene-loesung.md](ADR-006-formulare-eigene-loesung.md) |
 | ADR-007 | Veranstaltungen als Inhaltstyp mit eigener Termin-Tabelle | entschieden (Freigabe 13) | [ADR-007-termine-termin-tabelle.md](ADR-007-termine-termin-tabelle.md) |
-| ADR-008 | Frontend-JavaScript auf Basis der Interactivity API | vorgeschlagen | [ADR-008-frontend-js-interactivity-api.md](ADR-008-frontend-js-interactivity-api.md) |
+| ADR-008 | Frontend-JavaScript auf Basis der Interactivity API | vorgeschlagen; QR-Bibliothek umgesetzt in 6b | [ADR-008-frontend-js-interactivity-api.md](ADR-008-frontend-js-interactivity-api.md) |
 | ADR-009 | Englische Quellstrings mit deutscher Übersetzung in Du-Form | bestätigt | [ADR-009-sprache-uebersetzung.md](ADR-009-sprache-uebersetzung.md) |
 | ADR-010 | Schriften lokal eingebunden, OFL-lizenziert | entschieden (Phase 3, Nunito Sans statt Source Sans 3) | [ADR-010-schriften-lokal-ofl.md](ADR-010-schriften-lokal-ofl.md) |
 | ADR-011 | Demomedien nur CC0 oder selbst erstellt | vorgeschlagen | [ADR-011-demomedien-cc0.md](ADR-011-demomedien-cc0.md) |
 | ADR-012 | Lizenzierung (GPL-2.0-or-later) und Lizenzregister | bestätigt (vorläufig) | [ADR-012-lizenz.md](ADR-012-lizenz.md) |
 | ADR-013 | Mechanik des Einsteigermodus | entschieden (Spike S3) | [ADR-013-einsteigermodus-mechanik.md](ADR-013-einsteigermodus-mechanik.md) |
-| ADR-014 | SEO-Basis nur ohne erkanntes SEO-Plugin | vorgeschlagen | [ADR-014-seo-basis.md](ADR-014-seo-basis.md) |
-| ADR-015 | Unterstützte Integrationen mit anderen Plugins | vorgeschlagen | [ADR-015-unterstuetzte-integrationen.md](ADR-015-unterstuetzte-integrationen.md) |
+| ADR-014 | SEO-Basis nur ohne erkanntes SEO-Plugin | umgesetzt in 6b, zur Freigabe mit Bericht 6b | [ADR-014-seo-basis.md](ADR-014-seo-basis.md) |
+| ADR-015 | Unterstützte Integrationen mit anderen Plugins | teilweise umgesetzt in 6b (Matrix Phase 8) | [ADR-015-unterstuetzte-integrationen.md](ADR-015-unterstuetzte-integrationen.md) |
 | ADR-016 | Vereinfachte Seitenabschnittsverwaltung „Seitenaufbau“ | entschieden (Spike S1: Variante A + B, metadata) | [ADR-016-seitenaufbau-panel.md](ADR-016-seitenaufbau-panel.md) |
-| ADR-017 | Schlüsselverwaltung für Formulardaten (Umschlagverschlüsselung, `wp_salt` verworfen) | vorgeschlagen | [ADR-017-schluesselverwaltung-formulardaten.md](ADR-017-schluesselverwaltung-formulardaten.md) |
+| ADR-017 | Schlüsselverwaltung für Formulardaten (Umschlagverschlüsselung, `wp_salt` verworfen) | umgesetzt in 6b, zur Freigabe mit Bericht 6b | [ADR-017-schluesselverwaltung-formulardaten.md](ADR-017-schluesselverwaltung-formulardaten.md) |
 | ADR-018 | Updates mit Ed25519-signierten Manifesten und Paketen | entschieden für die Prüfung (Spike S5); Signierung Phase 9 | [ADR-018-updates-signierte-manifeste.md](ADR-018-updates-signierte-manifeste.md) |
 | ADR-019 | Vererbung globaler und individueller Gestaltung | entschieden (Spike S4) | [ADR-019-vererbung-gestaltung.md](ADR-019-vererbung-gestaltung.md) |
 | ADR-020 | Informationsarchitektur der Administrationsoberfläche (inkl. Q4, Q5) | bestätigt; Q4/Q5 mit den UX-Entwürfen freigegeben (Freigabe 6) | [ADR-020-admin-informationsarchitektur.md](ADR-020-admin-informationsarchitektur.md) |

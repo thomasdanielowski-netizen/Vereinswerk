@@ -53,3 +53,10 @@
 ## Verweise
 
 Entwicklungsplan Abschnitt 20 und Phase-2-Plan Schritt 2; ADR-002; `docs/projekt/kompatibilitaet.md`.
+
+## Ergänzung Teilphase 6b (29.11.2026)
+
+- **E-Mail-Tests:** Mailpit ist in der Umgebung nicht verfügbar (kein Docker, GitHub-Downloads gesperrt). Stattdessen startet `tools/local-env/local-env.mjs start` einen SMTP-Testempfänger in Node (`tools/local-env/smtp-sink.mjs`, `smtp-server` + `mailparser`, MIT/MIT-0) auf 127.0.0.1:2525; Nachrichten landen als JSON in `.local/mail/`. Ein mu-plugin (`tests/e2e/fixtures/vw-e2e-mail.php`) leitet PHPMailer dorthin, solange der Empfänger läuft – lokal und in der CI gleich.
+- **Plugins für Kompatibilitätstests:** `tools/local-env/test-plugins.mjs` installiert WP Super Cache, Yoast SEO, Complianz und WP Mail SMTP von downloads.wordpress.org (nicht aktiviert); die E2E-Tests schalten sie einzeln ein und aus.
+- **Header-Cache emuliert:** `tools/local-env/cache-proxy.mjs` (Proxy mit Seiten-Cache nach Art von LiteSpeed/Varnish); im Testkatalog als „emuliert“ gekennzeichnet.
+- **wp-env mit MariaDB:** bleibt vorerst nicht blockierend. Der Job konnte in 6b nicht laufen (GitHub Actions wegen der Abrechnung gesperrt); er wird blockierend, sobald ein grüner Lauf vorliegt.
