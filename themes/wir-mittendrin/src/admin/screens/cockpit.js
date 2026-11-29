@@ -85,6 +85,50 @@ function ItemList( { items, empty } ) {
 }
 
 /**
+ * Einträge eines Inhaltsmoduls (A08.06/07) mit Schnellaktion (A08.16/17).
+ *
+ * @param {Object} props
+ * @param {Object} props.module { items, newUrl, allUrl }.
+ * @param {string} props.empty  Text ohne Einträge.
+ * @param {string} props.add    Beschriftung „hinzufügen“.
+ * @param {string} props.all    Beschriftung „alle“.
+ */
+function ModuleList( { module, empty, add, all } ) {
+	return (
+		<>
+			{ module.items.length ? (
+				<ul className="vw-list">
+					{ module.items.map( ( item ) => (
+						<li key={ item.id }>
+							<a href={ item.editUrl || item.viewUrl }>
+								{ item.title }
+							</a>
+							{ item.meta && (
+								<span className="vw-list__meta vw-muted">
+									{ item.meta }
+								</span>
+							) }
+						</li>
+					) ) }
+				</ul>
+			) : (
+				<p className="vw-muted">{ empty }</p>
+			) }
+			<div className="vw-quick">
+				{ module.newUrl && (
+					<Button variant="secondary" href={ module.newUrl }>
+						{ add }
+					</Button>
+				) }
+				<Button variant="tertiary" href={ module.allUrl }>
+					{ all }
+				</Button>
+			</div>
+		</>
+	);
+}
+
+/**
  * Einstieg in den Einrichtungsassistenten (A07.01/02): angeboten, nie erzwungen.
  *
  * @param {Object} props
@@ -478,6 +522,44 @@ export default function Cockpit() {
 						) }
 					/>
 				</Section>
+
+				{ data.modules?.projects && (
+					<Section
+						id="projects"
+						title={ __( 'Current projects', 'wir-mittendrin' ) }
+						hidden={ isHidden( 'projects' ) }
+						onHide={ ( id ) => hide( 'hiddenSections', id ) }
+					>
+						<ModuleList
+							module={ data.modules.projects }
+							empty={ __(
+								'No ongoing projects yet.',
+								'wir-mittendrin'
+							) }
+							add={ __( 'Add project', 'wir-mittendrin' ) }
+							all={ __( 'All projects', 'wir-mittendrin' ) }
+						/>
+					</Section>
+				) }
+
+				{ data.modules?.events && (
+					<Section
+						id="events"
+						title={ __( 'Upcoming events', 'wir-mittendrin' ) }
+						hidden={ isHidden( 'events' ) }
+						onHide={ ( id ) => hide( 'hiddenSections', id ) }
+					>
+						<ModuleList
+							module={ data.modules.events }
+							empty={ __(
+								'No upcoming events.',
+								'wir-mittendrin'
+							) }
+							add={ __( 'Add event', 'wir-mittendrin' ) }
+							all={ __( 'All events', 'wir-mittendrin' ) }
+						/>
+					</Section>
+				) }
 
 				<Section
 					id="drafts"

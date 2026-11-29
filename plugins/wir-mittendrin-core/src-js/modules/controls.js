@@ -28,7 +28,15 @@ export function useMeta() {
 	return [ meta || {}, set, postType ];
 }
 
-export const Text = ( { meta, set, name, label, help, type = 'text', ...rest } ) => (
+export const Text = ( {
+	meta,
+	set,
+	name,
+	label,
+	help,
+	type = 'text',
+	...rest
+} ) => (
 	<TextControl
 		__next40pxDefaultSize
 		__nextHasNoMarginBottom
@@ -65,7 +73,13 @@ export const Toggle = ( { meta, set, name, label, help } ) => (
 /**
  * Auswahl eines Eintrags eines anderen Typs (z. B. Ansprechperson).
  *
- * @param {Object} props Eigenschaften.
+ * @param {Object} props       Eigenschaften.
+ * @param {*}      props.meta
+ * @param {*}      props.set
+ * @param {*}      props.name
+ * @param {*}      props.label
+ * @param {*}      props.help
+ * @param {*}      props.type
  */
 export function PostPicker( { meta, set, name, label, help, type } ) {
 	const posts = useSelect(
@@ -97,7 +111,12 @@ export function PostPicker( { meta, set, name, label, help, type } ) {
 /**
  * Mehrere Einträge eines anderen Typs (z. B. Partner eines Projekts).
  *
- * @param {Object} props Eigenschaften.
+ * @param {Object} props       Eigenschaften.
+ * @param {*}      props.meta
+ * @param {*}      props.set
+ * @param {*}      props.name
+ * @param {*}      props.label
+ * @param {*}      props.type
  */
 export function PostList( { meta, set, name, label, type } ) {
 	const posts = useSelect(
@@ -163,7 +182,12 @@ export function PostList( { meta, set, name, label, type } ) {
 /**
  * Euro-Betrag (gespeichert in Cent).
  *
- * @param {Object} props Eigenschaften.
+ * @param {Object} props       Eigenschaften.
+ * @param {*}      props.meta
+ * @param {*}      props.set
+ * @param {*}      props.name
+ * @param {*}      props.label
+ * @param {*}      props.help
  */
 export function Money( { meta, set, name, label, help } ) {
 	const cents = meta[ name ] || 0;
@@ -184,8 +208,9 @@ export function Money( { meta, set, name, label, help } ) {
 					Math.max(
 						0,
 						Math.round(
-							parseFloat( String( v ).replace( ',', '.' ) || '0' ) *
-								100
+							parseFloat(
+								String( v ).replace( ',', '.' ) || '0'
+							) * 100
 						) || 0
 					)
 				)

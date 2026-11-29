@@ -26,8 +26,13 @@ function DateTime( { meta, set, name, label, allDay } ) {
 	const value = meta[ name ] || '';
 	const date = value.slice( 0, 10 );
 	const time = value.slice( 11, 16 );
-	const update = ( d, t ) =>
-		set( name, d ? ( allDay || ! t ? d : `${ d }T${ t }` ) : '' );
+	const update = ( d, t ) => {
+		if ( ! d ) {
+			set( name, '' );
+			return;
+		}
+		set( name, allDay || ! t ? d : `${ d }T${ t }` );
+	};
 	return (
 		<fieldset className="wm-meta-datetime">
 			<legend>{ label }</legend>
@@ -100,16 +105,43 @@ export function EventPanel( { meta, set } ) {
 				label={ __( 'Status', 'wir-mittendrin-core' ) }
 				value={ meta.wm_status || 'scheduled' }
 				options={ [
-					{ value: 'scheduled', label: __( 'Scheduled', 'wir-mittendrin-core' ) },
-					{ value: 'cancelled', label: __( 'Cancelled', 'wir-mittendrin-core' ) },
-					{ value: 'postponed', label: __( 'Postponed', 'wir-mittendrin-core' ) },
-					{ value: 'soldout', label: __( 'Fully booked', 'wir-mittendrin-core' ) },
+					{
+						value: 'scheduled',
+						label: __( 'Scheduled', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'cancelled',
+						label: __( 'Cancelled', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'postponed',
+						label: __( 'Postponed', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'soldout',
+						label: __( 'Fully booked', 'wir-mittendrin-core' ),
+					},
 				] }
 				onChange={ ( v ) => set( 'wm_status', v ) }
 			/>
-			<Text meta={ meta } set={ set } name="wm_venue_name" label={ __( 'Venue', 'wir-mittendrin-core' ) } />
-			<Area meta={ meta } set={ set } name="wm_venue_address" label={ __( 'Address', 'wir-mittendrin-core' ) } />
-			<Text meta={ meta } set={ set } name="wm_organizer" label={ __( 'Organiser', 'wir-mittendrin-core' ) } />
+			<Text
+				meta={ meta }
+				set={ set }
+				name="wm_venue_name"
+				label={ __( 'Venue', 'wir-mittendrin-core' ) }
+			/>
+			<Area
+				meta={ meta }
+				set={ set }
+				name="wm_venue_address"
+				label={ __( 'Address', 'wir-mittendrin-core' ) }
+			/>
+			<Text
+				meta={ meta }
+				set={ set }
+				name="wm_organizer"
+				label={ __( 'Organiser', 'wir-mittendrin-core' ) }
+			/>
 			<PostPicker
 				meta={ meta }
 				set={ set }
@@ -122,22 +154,42 @@ export function EventPanel( { meta, set } ) {
 				set={ set }
 				name="wm_cost"
 				label={ __( 'Cost', 'wir-mittendrin-core' ) }
-				help={ __( 'For example “free” or “5 €, members free”.', 'wir-mittendrin-core' ) }
+				help={ __(
+					'For example “free” or “5 €, members free”.',
+					'wir-mittendrin-core'
+				) }
 			/>
-			<Area meta={ meta } set={ set } name="wm_registration_info" label={ __( 'Registration information', 'wir-mittendrin-core' ) } />
+			<Area
+				meta={ meta }
+				set={ set }
+				name="wm_registration_info"
+				label={ __(
+					'Registration information',
+					'wir-mittendrin-core'
+				) }
+			/>
 			<Text
 				meta={ meta }
 				set={ set }
 				name="wm_registration_url"
 				type="url"
-				label={ __( 'External registration link', 'wir-mittendrin-core' ) }
+				label={ __(
+					'External registration link',
+					'wir-mittendrin-core'
+				) }
 			/>
 			<Text
 				meta={ meta }
 				set={ set }
 				name="wm_capacity_info"
-				label={ __( 'Limited places (information only)', 'wir-mittendrin-core' ) }
-				help={ __( 'For example “max. 20 people”. Registrations are not counted.', 'wir-mittendrin-core' ) }
+				label={ __(
+					'Limited places (information only)',
+					'wir-mittendrin-core'
+				) }
+				help={ __(
+					'For example “max. 20 people”. Registrations are not counted.',
+					'wir-mittendrin-core'
+				) }
 			/>
 			<Toggle
 				meta={ meta }
@@ -155,13 +207,21 @@ export function RecurrencePanel( { meta, set } ) {
 	const update = ( change ) =>
 		set( 'wm_recurrence', normalize( { ...rule, ...change } ) );
 	const names = dayNames();
-	const postId = useSelect( ( s ) => s( editorStore ).getCurrentPostId(), [] );
+	const postId = useSelect(
+		( s ) => s( editorStore ).getCurrentPostId(),
+		[]
+	);
 	const saving = useSelect( ( s ) => s( editorStore ).isSavingPost(), [] );
-	const dirty = useSelect( ( s ) => s( editorStore ).isEditedPostDirty(), [] );
+	const dirty = useSelect(
+		( s ) => s( editorStore ).isEditedPostDirty(),
+		[]
+	);
 	const [ data, setData ] = useState( null );
 	const [ message, setMessage ] = useState( '' );
 	const load = () =>
-		apiFetch( { path: `/wir-mittendrin/v1/events/${ postId }/occurrences` } )
+		apiFetch( {
+			path: `/wir-mittendrin/v1/events/${ postId }/occurrences`,
+		} )
 			.then( setData )
 			.catch( () => setData( null ) );
 	useEffect( () => {
@@ -199,11 +259,26 @@ export function RecurrencePanel( { meta, set } ) {
 				label={ __( 'Repeat', 'wir-mittendrin-core' ) }
 				value={ rule.freq }
 				options={ [
-					{ value: 'none', label: __( 'Does not repeat', 'wir-mittendrin-core' ) },
-					{ value: 'daily', label: __( 'Daily', 'wir-mittendrin-core' ) },
-					{ value: 'weekly', label: __( 'Weekly', 'wir-mittendrin-core' ) },
-					{ value: 'monthly', label: __( 'Monthly', 'wir-mittendrin-core' ) },
-					{ value: 'yearly', label: __( 'Yearly', 'wir-mittendrin-core' ) },
+					{
+						value: 'none',
+						label: __( 'Does not repeat', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'daily',
+						label: __( 'Daily', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'weekly',
+						label: __( 'Weekly', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'monthly',
+						label: __( 'Monthly', 'wir-mittendrin-core' ),
+					},
+					{
+						value: 'yearly',
+						label: __( 'Yearly', 'wir-mittendrin-core' ),
+					},
 				] }
 				onChange={ ( freq ) => update( { freq } ) }
 			/>
@@ -215,14 +290,22 @@ export function RecurrencePanel( { meta, set } ) {
 						type="number"
 						min="1"
 						max="99"
-						label={ __( 'Every … (interval)', 'wir-mittendrin-core' ) }
-						help={ __( '1 = every time, 2 = every second time …', 'wir-mittendrin-core' ) }
+						label={ __(
+							'Every … (interval)',
+							'wir-mittendrin-core'
+						) }
+						help={ __(
+							'1 = every time, 2 = every second time …',
+							'wir-mittendrin-core'
+						) }
 						value={ String( rule.interval ) }
 						onChange={ ( v ) => update( { interval: v } ) }
 					/>
 					{ rule.freq === 'weekly' && (
 						<fieldset className="wm-meta-days">
-							<legend>{ __( 'On these days', 'wir-mittendrin-core' ) }</legend>
+							<legend>
+								{ __( 'On these days', 'wir-mittendrin-core' ) }
+							</legend>
 							{ DAYS.map( ( code, i ) => (
 								<CheckboxControl
 									key={ code }
@@ -233,7 +316,9 @@ export function RecurrencePanel( { meta, set } ) {
 										update( {
 											byday: on
 												? [ ...rule.byday, code ]
-												: rule.byday.filter( ( d ) => d !== code ),
+												: rule.byday.filter(
+														( d ) => d !== code
+													),
 										} )
 									}
 								/>
@@ -244,12 +329,33 @@ export function RecurrencePanel( { meta, set } ) {
 						<SelectControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
-							label={ __( 'On which day', 'wir-mittendrin-core' ) }
+							label={ __(
+								'On which day',
+								'wir-mittendrin-core'
+							) }
 							value={ rule.monthly }
 							options={ [
-								{ value: 'day', label: __( 'Same day of the month', 'wir-mittendrin-core' ) },
-								{ value: 'weekday', label: __( 'Same weekday (e.g. 2nd Tuesday)', 'wir-mittendrin-core' ) },
-								{ value: 'last', label: __( 'Last such weekday of the month', 'wir-mittendrin-core' ) },
+								{
+									value: 'day',
+									label: __(
+										'Same day of the month',
+										'wir-mittendrin-core'
+									),
+								},
+								{
+									value: 'weekday',
+									label: __(
+										'Same weekday (e.g. 2nd Tuesday)',
+										'wir-mittendrin-core'
+									),
+								},
+								{
+									value: 'last',
+									label: __(
+										'Last such weekday of the month',
+										'wir-mittendrin-core'
+									),
+								},
 							] }
 							onChange={ ( monthly ) => update( { monthly } ) }
 						/>
@@ -258,24 +364,58 @@ export function RecurrencePanel( { meta, set } ) {
 						__next40pxDefaultSize
 						__nextHasNoMarginBottom
 						label={ __( 'Ends', 'wir-mittendrin-core' ) }
-						value={ rule.end === 'until' || meta.wm_recurrence?.end === 'until' ? 'until' : rule.end }
+						value={
+							rule.end === 'until' ||
+							meta.wm_recurrence?.end === 'until'
+								? 'until'
+								: rule.end
+						}
 						options={ [
-							{ value: 'never', label: __( 'Never', 'wir-mittendrin-core' ) },
-							{ value: 'until', label: __( 'On a date', 'wir-mittendrin-core' ) },
-							{ value: 'count', label: __( 'After a number of dates', 'wir-mittendrin-core' ) },
+							{
+								value: 'never',
+								label: __( 'Never', 'wir-mittendrin-core' ),
+							},
+							{
+								value: 'until',
+								label: __( 'On a date', 'wir-mittendrin-core' ),
+							},
+							{
+								value: 'count',
+								label: __(
+									'After a number of dates',
+									'wir-mittendrin-core'
+								),
+							},
 						] }
 						onChange={ ( end ) =>
-							set( 'wm_recurrence', { ...rule, end, count: end === 'count' && ! rule.count ? 10 : rule.count } )
+							set( 'wm_recurrence', {
+								...rule,
+								end,
+								count:
+									end === 'count' && ! rule.count
+										? 10
+										: rule.count,
+							} )
 						}
 					/>
-					{ ( rule.end === 'until' || meta.wm_recurrence?.end === 'until' ) && (
+					{ ( rule.end === 'until' ||
+						meta.wm_recurrence?.end === 'until' ) && (
 						<TextControl
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							type="date"
-							label={ __( 'Last possible date', 'wir-mittendrin-core' ) }
+							label={ __(
+								'Last possible date',
+								'wir-mittendrin-core'
+							) }
 							value={ rule.until }
-							onChange={ ( until ) => set( 'wm_recurrence', { ...rule, end: 'until', until } ) }
+							onChange={ ( until ) =>
+								set( 'wm_recurrence', {
+									...rule,
+									end: 'until',
+									until,
+								} )
+							}
 						/>
 					) }
 					{ rule.end === 'count' && (
@@ -285,20 +425,31 @@ export function RecurrencePanel( { meta, set } ) {
 							type="number"
 							min="1"
 							max="500"
-							label={ __( 'Number of dates', 'wir-mittendrin-core' ) }
+							label={ __(
+								'Number of dates',
+								'wir-mittendrin-core'
+							) }
 							value={ String( rule.count ) }
 							onChange={ ( count ) => update( { count } ) }
 						/>
 					) }
 					<p className="wm-meta-summary" aria-live="polite">
-						<strong>{ __( 'In words:', 'wir-mittendrin-core' ) }</strong>{ ' ' }
-						{ describe( rule, start ) || __( 'Please enter a start date first.', 'wir-mittendrin-core' ) }
+						<strong>
+							{ __( 'In words:', 'wir-mittendrin-core' ) }
+						</strong>{ ' ' }
+						{ describe( rule, start ) ||
+							__(
+								'Please enter a start date first.',
+								'wir-mittendrin-core'
+							) }
 					</p>
 				</>
 			) }
 			{ rule.exdates.length > 0 && (
 				<fieldset className="wm-meta-list">
-					<legend>{ __( 'Cancelled dates', 'wir-mittendrin-core' ) }</legend>
+					<legend>
+						{ __( 'Cancelled dates', 'wir-mittendrin-core' ) }
+					</legend>
 					<ul>
 						{ rule.exdates.map( ( d ) => (
 							<li key={ d }>
@@ -306,9 +457,18 @@ export function RecurrencePanel( { meta, set } ) {
 								<Button
 									size="small"
 									variant="tertiary"
-									onClick={ () => update( { exdates: rule.exdates.filter( ( x ) => x !== d ) } ) }
+									onClick={ () =>
+										update( {
+											exdates: rule.exdates.filter(
+												( x ) => x !== d
+											),
+										} )
+									}
 								>
-									{ __( 'Take place again', 'wir-mittendrin-core' ) }
+									{ __(
+										'Take place again',
+										'wir-mittendrin-core'
+									) }
 								</Button>
 							</li>
 						) ) }
@@ -317,10 +477,15 @@ export function RecurrencePanel( { meta, set } ) {
 			) }
 			{ rule.freq !== 'none' && data?.items?.length > 0 && (
 				<fieldset className="wm-meta-list wm-meta-occurrences">
-					<legend>{ __( 'Next dates', 'wir-mittendrin-core' ) }</legend>
+					<legend>
+						{ __( 'Next dates', 'wir-mittendrin-core' ) }
+					</legend>
 					{ dirty && (
 						<p className="wm-meta-hint">
-							{ __( 'Save first to see changed dates here.', 'wir-mittendrin-core' ) }
+							{ __(
+								'Save first to see changed dates here.',
+								'wir-mittendrin-core'
+							) }
 						</p>
 					) }
 					<ul>
@@ -334,12 +499,20 @@ export function RecurrencePanel( { meta, set } ) {
 										disabled={ dirty }
 										label={ sprintf(
 											/* translators: %s: Termin. */
-											__( 'Cancel the date %s', 'wir-mittendrin-core' ),
+											__(
+												'Cancel the date %s',
+												'wir-mittendrin-core'
+											),
 											item.label
 										) }
-										onClick={ () => act( 'skip', item.date ) }
+										onClick={ () =>
+											act( 'skip', item.date )
+										}
 									>
-										{ __( 'Cancel date', 'wir-mittendrin-core' ) }
+										{ __(
+											'Cancel date',
+											'wir-mittendrin-core'
+										) }
 									</Button>
 									<Button
 										size="small"
@@ -347,12 +520,20 @@ export function RecurrencePanel( { meta, set } ) {
 										disabled={ dirty }
 										label={ sprintf(
 											/* translators: %s: Termin. */
-											__( 'Edit the date %s separately', 'wir-mittendrin-core' ),
+											__(
+												'Edit the date %s separately',
+												'wir-mittendrin-core'
+											),
 											item.label
 										) }
-										onClick={ () => act( 'detach', item.date ) }
+										onClick={ () =>
+											act( 'detach', item.date )
+										}
 									>
-										{ __( 'Edit separately', 'wir-mittendrin-core' ) }
+										{ __(
+											'Edit separately',
+											'wir-mittendrin-core'
+										) }
 									</Button>
 								</span>
 							</li>
@@ -362,17 +543,29 @@ export function RecurrencePanel( { meta, set } ) {
 			) }
 			{ message && (
 				<Notice status="success" isDismissible={ false }>
-					{ __( 'The date is now a separate event (draft).', 'wir-mittendrin-core' ) }{ ' ' }
-					<a href={ message }>{ __( 'Open it', 'wir-mittendrin-core' ) }</a>
+					{ __(
+						'The date is now a separate event (draft).',
+						'wir-mittendrin-core'
+					) }{ ' ' }
+					<a href={ message }>
+						{ __( 'Open it', 'wir-mittendrin-core' ) }
+					</a>
 				</Notice>
 			) }
 			{ data?.detached?.length > 0 && (
 				<fieldset className="wm-meta-list">
-					<legend>{ __( 'Separately edited dates', 'wir-mittendrin-core' ) }</legend>
+					<legend>
+						{ __(
+							'Separately edited dates',
+							'wir-mittendrin-core'
+						) }
+					</legend>
 					<ul>
 						{ data.detached.map( ( d ) => (
 							<li key={ d.id }>
-								<a href={ d.edit }>{ `${ d.date } – ${ d.title }` }</a>
+								<a
+									href={ d.edit }
+								>{ `${ d.date } – ${ d.title }` }</a>
 							</li>
 						) ) }
 					</ul>

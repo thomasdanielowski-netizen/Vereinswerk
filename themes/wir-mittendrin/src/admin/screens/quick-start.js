@@ -18,13 +18,15 @@ import { useApp } from '../context';
 import { go } from '../router';
 import MediaPicker, { openMediaMultiple } from '../components/media-picker';
 import { LoadError, Loading } from '../components/screen-states';
+import { moduleFlows } from './quick-start-modules';
 
 /**
  * Verfügbare Abläufe je nach Rechten.
  *
- * @param {Object} can Rechte.
+ * @param {Object}   can     Rechte.
+ * @param {string[]} modules Eingeschaltete Inhaltsmodule, deren Einträge die Person anlegen darf.
  */
-export const flows = ( can ) =>
+export const flows = ( can, modules = [] ) =>
 	[
 		can.manage && {
 			id: 'startseite',
@@ -55,6 +57,30 @@ export const flows = ( can ) =>
 			title: __( 'My first image gallery', 'wir-mittendrin' ),
 			description: __(
 				'Choose photos and a layout – a page with your gallery is created.',
+				'wir-mittendrin'
+			),
+		},
+		modules.includes( 'projects' ) && {
+			id: 'projekt',
+			title: __( 'My first funded project', 'wir-mittendrin' ),
+			description: __(
+				'Name, short description and status – the project appears in all project overviews.',
+				'wir-mittendrin'
+			),
+		},
+		modules.includes( 'events' ) && {
+			id: 'veranstaltung',
+			title: __( 'My first event', 'wir-mittendrin' ),
+			description: __(
+				'Title, date and venue – the event appears in the calendar and the lists of dates.',
+				'wir-mittendrin'
+			),
+		},
+		modules.includes( 'people' ) && {
+			id: 'vorstand',
+			title: __( 'My first board member', 'wir-mittendrin' ),
+			description: __(
+				'Name and role – the person appears on the board page.',
 				'wir-mittendrin'
 			),
 		},
@@ -121,11 +147,11 @@ function Frame( { title, step, total, onBack, children, actions } ) {
 }
 
 function Choose() {
-	const { can } = useApp();
+	const { can, config } = useApp();
 	return (
 		<Frame title={ __( 'What would you like to do?', 'wir-mittendrin' ) }>
 			<ul className="vw-quickstart">
-				{ flows( can ).map( ( f ) => (
+				{ flows( can, config.modules ).map( ( f ) => (
 					<li key={ f.id }>
 						<a href={ `#/schnellstart/${ f.id }` }>
 							<strong>{ f.title }</strong>
@@ -142,11 +168,12 @@ function Choose() {
  * Gemeinsamer Ablauf: Schritte anzeigen, am Ende anlegen und den Editor öffnen.
  *
  * @param {Object}       props
- * @param {string}       props.type  Ablauf.
- * @param {Array}        props.steps [{ title, body, valid }].
- * @param {() => Object} props.data  Liefert die Daten für den Server.
+ * @param {string}       props.type   Ablauf.
+ * @param {Array}        props.steps  [{ title, body, valid }].
+ * @param {() => Object} props.data   Liefert die Daten für den Server.
+ * @param {Function=}    props.submit Eigene Anlage statt `/quickstart/{type}` (Inhaltsmodule).
  */
-function Flow( { type, steps, data } ) {
+export function Flow( { type, steps, data, submit } ) {
 	const { notify } = useApp();
 	const [ step, setStep ] = useState( 0 );
 	const [ busy, setBusy ] = useState( false );
@@ -156,10 +183,12 @@ function Flow( { type, steps, data } ) {
 	const create = async () => {
 		setBusy( true );
 		try {
-			const result = await api( `/quickstart/${ type }`, {
-				method: 'POST',
-				data: data(),
-			} );
+			const result = submit
+				? await submit( data() )
+				: await api( `/quickstart/${ type }`, {
+						method: 'POST',
+						data: data(),
+					} );
 			if ( result.editUrl ) {
 				window.location.href = result.editUrl;
 				return;
@@ -789,6 +818,7 @@ function GalleryFlow() {
 }
 
 const FLOWS = {
+	...moduleFlows( Flow ),
 	startseite: FrontPageFlow,
 	seite: PageFlow,
 	beitrag: PostFlow,
@@ -797,9 +827,9 @@ const FLOWS = {
 };
 
 export default function QuickStart( { route } ) {
-	const { can } = useApp();
+	const { can, config } = useApp();
 	const [ , , id = '', layout = '' ] = route.split( '/' );
-	const allowed = flows( can ).some( ( f ) => f.id === id );
+	const allowed = flows( can, config.modules ).some( ( f ) => f.id === id );
 	const Component = allowed ? FLOWS[ id ] : null;
 	const preset = /^[a-z0-9-]+$/.test( layout )
 		? `wir-mittendrin/${ layout }`

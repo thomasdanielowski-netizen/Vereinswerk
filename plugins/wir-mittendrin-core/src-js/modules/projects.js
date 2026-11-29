@@ -76,14 +76,20 @@ export function ProjectPanel( { meta, set } ) {
 			/>
 			{ endBeforeStart && (
 				<Notice status="warning" isDismissible={ false }>
-					{ __( 'The end date is before the start date.', 'wir-mittendrin-core' ) }
+					{ __(
+						'The end date is before the start date.',
+						'wir-mittendrin-core'
+					) }
 				</Notice>
 			) }
 			<Money
 				meta={ meta }
 				set={ set }
 				name="wm_funding_goal"
-				label={ __( 'Funding goal in euros (optional)', 'wir-mittendrin-core' ) }
+				label={ __(
+					'Funding goal in euros (optional)',
+					'wir-mittendrin-core'
+				) }
 				help={ __(
 					'Only with a goal does a progress bar appear. Enter real figures only.',
 					'wir-mittendrin-core'
@@ -93,7 +99,10 @@ export function ProjectPanel( { meta, set } ) {
 				meta={ meta }
 				set={ set }
 				name="wm_funding_raised"
-				label={ __( 'Already raised in euros (optional)', 'wir-mittendrin-core' ) }
+				label={ __(
+					'Already raised in euros (optional)',
+					'wir-mittendrin-core'
+				) }
 			/>
 			{ tooMuch && (
 				<Notice status="info" isDismissible={ false }>
@@ -108,15 +117,24 @@ export function ProjectPanel( { meta, set } ) {
 				set={ set }
 				name="wm_donation_url"
 				type="url"
-				label={ __( 'Donation link for this project', 'wir-mittendrin-core' ) }
-				help={ __( 'For example your donation page or an external donation platform.', 'wir-mittendrin-core' ) }
+				label={ __(
+					'Donation link for this project',
+					'wir-mittendrin-core'
+				) }
+				help={ __(
+					'For example your donation page or an external donation platform.',
+					'wir-mittendrin-core'
+				) }
 			/>
 			<Toggle
 				meta={ meta }
 				set={ set }
 				name="wm_featured"
 				label={ __( 'Highlight this project', 'wir-mittendrin-core' ) }
-				help={ __( 'Highlighted projects appear in the large “featured project” areas.', 'wir-mittendrin-core' ) }
+				help={ __(
+					'Highlighted projects appear in the large “featured project” areas.',
+					'wir-mittendrin-core'
+				) }
 			/>
 			<PostPicker
 				meta={ meta }
@@ -124,7 +142,10 @@ export function ProjectPanel( { meta, set } ) {
 				name="wm_contact_person"
 				type="vw_person"
 				label={ __( 'Contact person', 'wir-mittendrin-core' ) }
-				help={ __( 'From “Team”. Contact details only appear if they are released there.', 'wir-mittendrin-core' ) }
+				help={ __(
+					'From “Team”. Contact details only appear if they are released there.',
+					'wir-mittendrin-core'
+				) }
 			/>
 			<PostList
 				meta={ meta }
@@ -134,7 +155,9 @@ export function ProjectPanel( { meta, set } ) {
 				label={ __( 'Partners involved', 'wir-mittendrin-core' ) }
 			/>
 			<fieldset className="wm-meta-list">
-				<legend>{ __( 'External links', 'wir-mittendrin-core' ) }</legend>
+				<legend>
+					{ __( 'External links', 'wir-mittendrin-core' ) }
+				</legend>
 				{ links.map( ( link, i ) => (
 					<div className="wm-meta-link" key={ i }>
 						<TextControl
@@ -145,7 +168,9 @@ export function ProjectPanel( { meta, set } ) {
 							onChange={ ( label ) =>
 								set(
 									'wm_links',
-									links.map( ( l, j ) => ( j === i ? { ...l, label } : l ) )
+									links.map( ( l, j ) =>
+										j === i ? { ...l, label } : l
+									)
 								)
 							}
 						/>
@@ -153,12 +178,17 @@ export function ProjectPanel( { meta, set } ) {
 							__next40pxDefaultSize
 							__nextHasNoMarginBottom
 							type="url"
-							label={ __( 'Address (URL)', 'wir-mittendrin-core' ) }
+							label={ __(
+								'Address (URL)',
+								'wir-mittendrin-core'
+							) }
 							value={ link.url || '' }
 							onChange={ ( url ) =>
 								set(
 									'wm_links',
-									links.map( ( l, j ) => ( j === i ? { ...l, url } : l ) )
+									links.map( ( l, j ) =>
+										j === i ? { ...l, url } : l
+									)
 								)
 							}
 						/>
@@ -188,11 +218,13 @@ export function ProjectPanel( { meta, set } ) {
 			</fieldset>
 			<MediaUploadCheck>
 				<fieldset className="wm-meta-list">
-					<legend>{ __( 'Picture gallery', 'wir-mittendrin-core' ) }</legend>
+					<legend>
+						{ __( 'Picture gallery', 'wir-mittendrin-core' ) }
+					</legend>
 					<p>
 						{ gallery.length
 							? /* translators: %d: Anzahl Bilder. */
-							  `${ gallery.length } ${ __( 'pictures', 'wir-mittendrin-core' ) }`
+								`${ gallery.length } ${ __( 'pictures', 'wir-mittendrin-core' ) }`
 							: __( 'No pictures yet.', 'wir-mittendrin-core' ) }
 					</p>
 					<MediaUpload
@@ -209,8 +241,14 @@ export function ProjectPanel( { meta, set } ) {
 						render={ ( { open } ) => (
 							<Button variant="secondary" onClick={ open }>
 								{ gallery.length
-									? __( 'Edit gallery', 'wir-mittendrin-core' )
-									: __( 'Choose pictures', 'wir-mittendrin-core' ) }
+									? __(
+											'Edit gallery',
+											'wir-mittendrin-core'
+										)
+									: __(
+											'Choose pictures',
+											'wir-mittendrin-core'
+										) }
 							</Button>
 						) }
 					/>

@@ -1,4 +1,5 @@
-/* Block „Veranstaltungskalender“: Monatsraster; unter 600 px als Liste der Tage mit Terminen. */
+/* Block „Veranstaltungskalender“: Monatsraster; unter 600 px als Liste
+   der Tage mit Terminen. */
 .wm-calendar {
 	--wm-cal-line: color-mix(in srgb, currentcolor 22%, transparent);
 
@@ -114,7 +115,9 @@
 }
 
 @media (max-width: 599px) {
+
 	.wm-calendar {
+
 		.wm-calendar__table,
 		tbody,
 		tr,

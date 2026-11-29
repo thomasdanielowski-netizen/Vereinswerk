@@ -1,7 +1,8 @@
 /**
- * Darstellung der Inhaltsmodule (Phase 6a): Projekte, Veranstaltungen, Personen, Partner.
- * Die Blöcke des Plugins bringen ihre Grundgestaltung mit; hier passt das Theme sie in die
- * vier Designs ein (Farben, Radien und Abstände über die Tokens).
+ * Darstellung der Inhaltsmodule (Phase 6a): Projekte, Veranstaltungen,
+ * Personen, Partner. Die Blöcke des Plugins bringen ihre Grundgestaltung
+ * mit; hier passt das Theme sie in die vier Designs ein (Farben, Radien und
+ * Abstände über die Tokens).
  */
 
 /* Karten: „Weiterlesen“ links und am Kartenfuß. */
@@ -197,6 +198,7 @@
 }
 
 @media (max-width: 781px) {
+
 	.wm-entry-row > .wp-block-column {
 		flex-basis: 100% !important;
 	}

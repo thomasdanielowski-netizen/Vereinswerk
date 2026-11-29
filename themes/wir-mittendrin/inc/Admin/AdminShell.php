@@ -215,6 +215,8 @@ final class AdminShell {
 				'title' => (string) ( $designs[ $active ]['title'] ?? $active ),
 			) : null,
 			'pluginActive'    => defined( 'WIR_MITTENDRIN_CORE_VERSION' ),
+			// Inhaltsmodule, deren Einträge die Person anlegen darf (Schnellstart, Phase 6a).
+			'modules'         => self::creatable_modules(),
 			'draftPreviewUrl' => $can['design'] ? DesignManager::preview_url( $active, true ) : '',
 			'postsUrl'        => (string) ( get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : ( 'posts' === get_option( 'show_on_front' ) ? home_url( '/' ) : '' ) ),
 			'user'            => array(
@@ -268,5 +270,27 @@ final class AdminShell {
 			}
 		}
 		return $css;
+	}
+
+	/**
+	 * Inhaltsmodule, deren Einträge die Person anlegen darf.
+	 *
+	 * @return list<string>
+	 */
+	public static function creatable_modules(): array {
+		$map = array(
+			'projects' => 'vw_project',
+			'events'   => 'vw_event',
+			'people'   => 'vw_person',
+			'partners' => 'vw_partner',
+		);
+		$out = array();
+		foreach ( $map as $id => $type ) {
+			$object = get_post_type_object( $type );
+			if ( $object && current_user_can( (string) $object->cap->create_posts ) ) {
+				$out[] = $id;
+			}
+		}
+		return $out;
 	}
 }

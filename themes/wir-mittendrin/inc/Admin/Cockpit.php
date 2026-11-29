@@ -78,7 +78,7 @@ final class Cockpit {
 		$active     = DesignManager::active();
 		$manifest   = $can_design ? Manifest::get( $active ) : null;
 
-		return array(
+		$data = array(
 			'design'      => $can_design && $manifest ? array(
 				'slug'       => $active,
 				'title'      => $manifest['title'],
@@ -108,7 +108,77 @@ final class Cockpit {
 				'frontPage' => self::front_page_edit_url(),
 				'site'      => home_url( '/' ),
 			),
+			'modules'     => self::modules(),
 		);
+		/**
+		 * Daten der Übersicht (Erweiterungspunkt für das Begleitplugin und andere Plugins).
+		 *
+		 * @param array<string,mixed> $data Daten.
+		 */
+		return (array) apply_filters( 'wir_mittendrin_cockpit_data', $data );
+	}
+
+	/**
+	 * Aktuelle Förderprojekte und kommende Veranstaltungen (A08.06/07) mit Schnellaktionen
+	 * (A08.16/17), nur wenn das jeweilige Modul eingeschaltet ist und die Person Einträge anlegen darf.
+	 *
+	 * @return array<string,array<string,mixed>>
+	 */
+	public static function modules(): array {
+		$out = array();
+		$map = array(
+			'projects' => 'vw_project',
+			'events'   => 'vw_event',
+		);
+		foreach ( $map as $id => $type ) {
+			$object = get_post_type_object( $type );
+			if ( ! $object || ! current_user_can( (string) $object->cap->edit_posts ) ) {
+				continue;
+			}
+			$args = array(
+				'post_type'      => $type,
+				'post_status'    => 'publish',
+				'posts_per_page' => 5,
+				'no_found_rows'  => true,
+			);
+			if ( 'events' === $id && class_exists( '\\WirMittendrin\\Core\\Modules\\Events\\Occurrences' ) ) {
+				$ids              = array_slice( \WirMittendrin\Core\Modules\Events\Occurrences::event_ids( 'upcoming' ), 0, 5 );
+				$args['post__in'] = $ids ? $ids : array( 0 );
+				$args['orderby']  = 'post__in';
+			} else {
+				$args['tax_query'] = array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- fünf Einträge.
+					array(
+						'taxonomy' => 'vw_project_status',
+						'field'    => 'slug',
+						'terms'    => array( 'laufend', 'in-vorbereitung' ),
+					),
+				);
+			}
+			$items = array();
+			foreach ( get_posts( $args ) as $post ) {
+				$meta = '';
+				if ( 'events' === $id && class_exists( '\\WirMittendrin\\Core\\Modules\\Events\\Occurrences' ) ) {
+					$next = \WirMittendrin\Core\Modules\Events\Occurrences::next( $post->ID );
+					$meta = $next ? implode( ', ', array_slice( \WirMittendrin\Core\Modules\Events\Module::when( $post->ID, $next ), 0, 2 ) ) : '';
+				} else {
+					$terms = get_the_terms( $post->ID, 'vw_project_status' );
+					$meta  = is_array( $terms ) && $terms ? $terms[0]->name : '';
+				}
+				$items[] = array(
+					'id'       => $post->ID,
+					'title'    => get_the_title( $post ),
+					'meta'     => $meta,
+					'editUrl'  => current_user_can( 'edit_post', $post->ID ) ? (string) get_edit_post_link( $post->ID, 'raw' ) : '',
+					'viewUrl'  => (string) get_permalink( $post ),
+				);
+			}
+			$out[ $id ] = array(
+				'items'  => $items,
+				'newUrl' => current_user_can( (string) $object->cap->create_posts ) ? admin_url( 'post-new.php?post_type=' . $type ) : '',
+				'allUrl' => admin_url( 'edit.php?post_type=' . $type ),
+			);
+		}
+		return $out;
 	}
 
 	/**

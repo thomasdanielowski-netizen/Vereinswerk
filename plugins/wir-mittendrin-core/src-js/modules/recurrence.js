@@ -37,7 +37,10 @@ export function normalize( rule = {} ) {
 	}
 	return {
 		freq,
-		interval: Math.max( 1, Math.min( 99, parseInt( rule?.interval, 10 ) || 1 ) ),
+		interval: Math.max(
+			1,
+			Math.min( 99, parseInt( rule?.interval, 10 ) || 1 )
+		),
 		byday: DAYS.filter( ( d ) => ( rule?.byday || [] ).includes( d ) ),
 		monthly: [ 'weekday', 'last' ].includes( rule?.monthly )
 			? rule.monthly
@@ -86,12 +89,12 @@ export function nth( date ) {
 function formatDate( date, format ) {
 	const [ y, m, d ] = date.split( '-' ).map( Number );
 	const locale =
-		( typeof document !== 'undefined' &&
-			document.documentElement.lang ) ||
+		( typeof document !== 'undefined' && document.documentElement.lang ) ||
 		'de-DE';
-	return new Intl.DateTimeFormat( locale, { timeZone: 'UTC', ...format } ).format(
-		new Date( Date.UTC( y, m - 1, d ) )
-	);
+	return new Intl.DateTimeFormat( locale, {
+		timeZone: 'UTC',
+		...format,
+	} ).format( new Date( Date.UTC( y, m - 1, d ) ) );
 }
 
 /**
@@ -107,108 +110,113 @@ export function describe( raw, start ) {
 		return '';
 	}
 	const n = rule.interval;
+	const one = n === 1;
 	const names = dayNames();
 	let text;
 	if ( rule.freq === 'daily' ) {
-		text =
-			n === 1
-				? __( 'Every day', 'wir-mittendrin-core' )
-				: /* translators: %d: Anzahl Tage. */
-				  sprintf( __( 'Every %d days', 'wir-mittendrin-core' ), n );
+		text = __( 'Every day', 'wir-mittendrin-core' );
+		if ( ! one ) {
+			// translators: %d: Anzahl Tage.
+			text = sprintf( __( 'Every %d days', 'wir-mittendrin-core' ), n );
+		}
 	} else if ( rule.freq === 'weekly' ) {
 		const codes = rule.byday.length
 			? rule.byday
 			: [ DAYS[ weekdayIndex( start ) ] ];
 		const list = codes.map( ( c ) => names[ DAYS.indexOf( c ) ] );
-		const joined =
-			list.length > 1
-				? sprintf(
-						/* translators: 1: Aufzählung, 2: letzter Eintrag. */
-						__( '%1$s and %2$s', 'wir-mittendrin-core' ),
-						list.slice( 0, -1 ).join( ', ' ),
-						list[ list.length - 1 ]
-				  )
-				: list[ 0 ];
-		text =
-			n === 1
-				? /* translators: 1: Wochentage. */
-				  sprintf( __( 'Every week on %s', 'wir-mittendrin-core' ), joined )
-				: /* translators: 1: Wochentage, 2: Anzahl Wochen. */
-				  sprintf(
-						__( 'Every %2$d weeks on %1$s', 'wir-mittendrin-core' ),
-						joined,
-						n
-				  );
-	} else if ( rule.freq === 'monthly' ) {
-		const day = Number( start.slice( 8, 10 ) );
-		if ( rule.monthly === 'day' ) {
-			text =
-				n === 1
-					? /* translators: 1: Tag des Monats, 2: Anzahl Monate. */
-					  sprintf(
-							__( 'Every month on day %1$d', 'wir-mittendrin-core' ),
-							day
-					  )
-					: /* translators: 1: Tag des Monats, 2: Anzahl Monate. */
-					  sprintf(
-							__( 'Every %2$d months on day %1$d', 'wir-mittendrin-core' ),
-							day,
-							n
-					  );
-		} else {
-			const ordinals = [
-				'',
-				__( 'first', 'wir-mittendrin-core' ),
-				__( 'second', 'wir-mittendrin-core' ),
-				__( 'third', 'wir-mittendrin-core' ),
-				__( 'fourth', 'wir-mittendrin-core' ),
-				__( 'last', 'wir-mittendrin-core' ),
-			];
-			const which =
-				rule.monthly === 'last' || nth( start ) > 4 ? 5 : nth( start );
-			const name = names[ weekdayIndex( start ) ];
-			text =
-				n === 1
-					? /* translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate. */
-					  sprintf(
-							__( 'Every month on the %1$s %2$s', 'wir-mittendrin-core' ),
-							ordinals[ which ],
-							name
-					  )
-					: /* translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate. */
-					  sprintf(
-							__( 'Every %3$d months on the %1$s %2$s', 'wir-mittendrin-core' ),
-							ordinals[ which ],
-							name,
-							n
-					  );
+		let joined = list[ 0 ];
+		if ( list.length > 1 ) {
+			joined = sprintf(
+				// translators: 1: Aufzählung, 2: letzter Eintrag.
+				__( '%1$s and %2$s', 'wir-mittendrin-core' ),
+				list.slice( 0, -1 ).join( ', ' ),
+				list[ list.length - 1 ]
+			);
 		}
+		// translators: %s: Wochentage.
+		const weekly = __( 'Every week on %s', 'wir-mittendrin-core' );
+		text = one
+			? sprintf( weekly, joined )
+			: sprintf(
+					// translators: 1: Wochentage, 2: Anzahl Wochen.
+					__( 'Every %2$d weeks on %1$s', 'wir-mittendrin-core' ),
+					joined,
+					n
+				);
+	} else if ( rule.freq === 'monthly' && rule.monthly === 'day' ) {
+		const day = Number( start.slice( 8, 10 ) );
+		text = one
+			? sprintf(
+					// translators: %1$d: Tag des Monats.
+					__( 'Every month on day %1$d', 'wir-mittendrin-core' ),
+					day
+				)
+			: sprintf(
+					// translators: 1: Tag des Monats, 2: Anzahl Monate.
+					__(
+						'Every %2$d months on day %1$d',
+						'wir-mittendrin-core'
+					),
+					day,
+					n
+				);
+	} else if ( rule.freq === 'monthly' ) {
+		const ordinals = [
+			'',
+			__( 'first', 'wir-mittendrin-core' ),
+			__( 'second', 'wir-mittendrin-core' ),
+			__( 'third', 'wir-mittendrin-core' ),
+			__( 'fourth', 'wir-mittendrin-core' ),
+			__( 'last', 'wir-mittendrin-core' ),
+		];
+		const which =
+			rule.monthly === 'last' || nth( start ) > 4 ? 5 : nth( start );
+		const name = names[ weekdayIndex( start ) ];
+		text = one
+			? sprintf(
+					// translators: 1: Ordnungszahl, 2: Wochentag.
+					__( 'Every month on the %1$s %2$s', 'wir-mittendrin-core' ),
+					ordinals[ which ],
+					name
+				)
+			: sprintf(
+					// translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate.
+					__(
+						'Every %3$d months on the %1$s %2$s',
+						'wir-mittendrin-core'
+					),
+					ordinals[ which ],
+					name,
+					n
+				);
 	} else {
 		const date = formatDate( start.slice( 0, 10 ), {
 			day: 'numeric',
 			month: 'long',
 		} );
-		text =
-			n === 1
-				? /* translators: 1: Datum, 2: Anzahl Jahre. */
-				  sprintf( __( 'Every year on %1$s', 'wir-mittendrin-core' ), date )
-				: /* translators: 1: Datum, 2: Anzahl Jahre. */
-				  sprintf(
-						__( 'Every %2$d years on %1$s', 'wir-mittendrin-core' ),
-						date,
-						n
-				  );
+		text = one
+			? sprintf(
+					// translators: %1$s: Datum.
+					__( 'Every year on %1$s', 'wir-mittendrin-core' ),
+					date
+				)
+			: sprintf(
+					// translators: 1: Datum, 2: Anzahl Jahre.
+					__( 'Every %2$d years on %1$s', 'wir-mittendrin-core' ),
+					date,
+					n
+				);
 	}
 	if ( rule.end === 'until' ) {
 		text = sprintf(
-			/* translators: 1: Regel, 2: Enddatum. */
+			// translators: 1: Regel, 2: Enddatum.
 			__( '%1$s, until %2$s', 'wir-mittendrin-core' ),
 			text,
 			formatDate( rule.until, { dateStyle: 'long' } )
 		);
 	} else if ( rule.end === 'count' ) {
 		text = sprintf(
-			/* translators: 1: Regel, 2: Anzahl Termine. */
+			// translators: 1: Regel, 2: Anzahl Termine.
 			_n(
 				'%1$s, %2$d time',
 				'%1$s, %2$d times',
@@ -240,10 +248,13 @@ export function problems( meta ) {
 			)
 		);
 	}
-	if ( start && end && end.slice( 0, meta.wm_all_day ? 10 : 16 ) < start.slice( 0, meta.wm_all_day ? 10 : 16 ) ) {
-		out.push(
-			__( 'The end is before the start.', 'wir-mittendrin-core' )
-		);
+	if (
+		start &&
+		end &&
+		end.slice( 0, meta.wm_all_day ? 10 : 16 ) <
+			start.slice( 0, meta.wm_all_day ? 10 : 16 )
+	) {
+		out.push( __( 'The end is before the start.', 'wir-mittendrin-core' ) );
 	}
 	const rule = normalize( meta.wm_recurrence );
 	if (
@@ -261,10 +272,16 @@ export function problems( meta ) {
 	}
 	if ( rule.freq !== 'none' && rule.end === 'count' && rule.count < 1 ) {
 		out.push(
-			__( 'Please enter how many times it repeats.', 'wir-mittendrin-core' )
+			__(
+				'Please enter how many times it repeats.',
+				'wir-mittendrin-core'
+			)
 		);
 	}
-	if ( meta.wm_registration_url && ! /^https?:\/\//i.test( meta.wm_registration_url ) ) {
+	if (
+		meta.wm_registration_url &&
+		! /^https?:\/\//i.test( meta.wm_registration_url )
+	) {
 		out.push(
 			__(
 				'The registration link should start with https://.',

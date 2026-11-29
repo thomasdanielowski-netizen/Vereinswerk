@@ -66,7 +66,10 @@ function Edit( { attributes, setAttributes } ) {
 					/>
 				</PanelBody>
 			</InspectorControls>
-			<ServerSideRender block={ metadata.name } attributes={ attributes } />
+			<ServerSideRender
+				block={ metadata.name }
+				attributes={ attributes }
+			/>
 		</div>
 	);
 }
