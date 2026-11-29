@@ -46,6 +46,21 @@ Damit die Designs nicht leer aussehen, gibt es ein kleines Hilfs-Plugin mit Beis
 
 > **Achtung:** Das Hilfs-Plugin überschreibt Titel, Untertitel, Logo und Vereinsdaten der Seite und entfernt die WordPress-Beispielseiten („Hallo Welt“, „Beispiel-Seite“). Deshalb nur auf einer Testseite verwenden.
 
+## 4a. Die Seite „Wir mittendrin e. V.“ importieren (optional, Vorgriff Phase 7)
+
+Damit du die echte Vereinsseite mit dem Theme sehen und ausprobieren kannst, gibt es das Paket `wir-mittendrin-import-wir-mittendrin-0.8.0.zip`. Es enthält die Texte, Bilder und PDFs von www.wir-mittendrin.de (Stand 29.11.2026).
+
+1. **Theme und Core aktivieren:** Theme „Wir-mittendrin“ und Plugin „Wir-mittendrin Core“ müssen aktiv sein. Das Beispielinhalte-Plugin brauchst du dafür nicht.
+2. **Plugin installieren:** Plugins › Plugin hinzufügen › Plugin hochladen › `wir-mittendrin-import-wir-mittendrin-0.8.0.zip` › Jetzt installieren › **Aktivieren**.
+3. **Importieren:** **Werkzeuge › Wir mittendrin importieren** › „Jetzt importieren“. Das dauert etwa eine halbe Minute; danach führt „Webseite ansehen“ zur neuen Startseite.
+4. **Bitte prüfen:** Unten auf derselben Seite steht die Liste „Bitte prüfen“, z. B. zu Alternativtexten, Rechtstexten und Projektstatus.
+5. **Entfernen:** „Importierte Inhalte entfernen“ löscht alles, was du nicht geändert hast. Geänderte Seiten bleiben und werden bei einem erneuten Import übernommen.
+
+> **Achtung:**
+> - Der Import überschreibt Titel, Logo, Startseite, Vereinsdaten, Spendeneinstellungen und das Design (→ „Tradition“).
+> - Nachrichten aus dem Kontaktformular gehen an die Admin-Adresse der Testinstallation, nicht an den Verein.
+> - Nur auf einer Testseite verwenden.
+
 ## 5. Was du ausprobieren kannst
 
 | Aufgabe | Wo |

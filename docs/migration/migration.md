@@ -102,3 +102,17 @@ Siehe `docs/designs/tradition.md`, Abschnitt 12 (Logo-Varianten, Fotos in Origin
 6. Weiterleitungen importieren, Links prüfen (kein 404).
 7. Visueller Vergleich gemäß `tradition.md`, Abschnitt 13; Abweichungsliste aktualisieren.
 8. Abnahme durch den Verein; Umzug in die Live-Umgebung erst nach Freigabe (DNS/Hoster durch den Verein).
+
+## 10. Importpaket für die Testinstallation (Vorgriff, 29.11.2026)
+
+Auf Wunsch des Auftraggebers gibt es schon vor Phase 7 ein Importpaket, das die Seite mit den Wir-mittendrin-Bausteinen auf einer **Testinstallation** nachbaut: `dist/wir-mittendrin-import-wir-mittendrin-<version>.zip`.
+
+- **Neu bauen:**
+  1. `node tools/migration/wir-mittendrin/extract.mjs` (liest die Live-Seite, nur lesend)
+  2. `python3 tools/migration/wir-mittendrin/build.py`
+- **Prüfen:** `node tools/migration/wir-mittendrin/check.mjs <Basis-URL> <Admin-Adresse>`.
+- **Im Repository** stehen nur Werkzeuge und Zuordnung. Texte, Bilder und Dokumente des Vereins liegen im Cache `.local/migration/` und im ZIP.
+- **Zuordnung, Prüfergebnis und Liste „Bitte prüfen“:** `import-bericht.md`.
+
+Die Schritte 1–5 aus Abschnitt 9 sind damit für eine Testinstallation vorbereitet. Weiterleitungen, der Umzug auf die Staging-Instanz des Vereins und die Abnahme folgen in Phase 7.
+

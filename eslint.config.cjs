@@ -15,8 +15,8 @@ module.exports = [
 		},
 	},
 	{
-		// Analyse-Skript: Code in page.evaluate() läuft im Browser.
-		files: [ 'tools/analyse/**/*.js' ],
+		// Analyse- und Migrationsskripte: Code in page.evaluate() läuft im Browser.
+		files: [ 'tools/analyse/**/*.js', 'tools/migration/**/*.mjs' ],
 		languageOptions: { globals: { ...globals.node, ...globals.browser } },
 		rules: {
 			'no-shadow': 'off',
