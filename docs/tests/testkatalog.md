@@ -818,7 +818,7 @@ Geprüft am Produkt (Theme und Plugin 0.8.0), lokal (PHP 8.3, SQLite) und in CI-
 
 ## Ergebnisse Phase 7 (29.11.2026)
 
-Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und im CI-Lauf __CI_RUN__. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und in den CI-Läufen 46273668244 (Baseline neu erzeugt; danach behoben: PHPCS-Warnungen, Plugin Check `suppress_filters`, Theme Check `_n()`) und 46277270037 (Prüflauf gegen die neue Baseline: **18 von 18 Jobs grün** – PHPUnit PHP 8.3/8.4/8.5, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten, Pakete mit Theme Check und Plugin Check, wp-env mit MariaDB). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
 
 | Test-ID | Umfang des Nachweises |
 |---|---|
