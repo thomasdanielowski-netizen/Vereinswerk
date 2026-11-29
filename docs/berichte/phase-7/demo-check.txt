@@ -1,0 +1,42 @@
+# tools/demo/check.mjs – Lauf vom 29.11.2026 (lokale Testinstallation, WordPress 7.1.5, SQLite, Chromium, emuliert)
+
+
+=== gemeinschaft
+Import: 72 angelegt, 15 Seiten, 32 Medien, Hinweise: 0
+Editor: 24 von 24 Inhalten gültig (13 ohne Blöcke)
+Entfernen: keine Reste
+  · erwartet (Sicherung): Option wir_mittendrin_backup_donations: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_layout: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_organization: geändert
+
+=== lebensfreude
+Import: 72 angelegt, 15 Seiten, 32 Medien, Hinweise: 0
+Editor: 24 von 24 Inhalten gültig (13 ohne Blöcke)
+Entfernen: keine Reste
+  · erwartet (Sicherung): Option wir_mittendrin_backup_donations: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_layout: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_organization: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_backups: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_state: geändert
+
+=== klarheit
+Import: 72 angelegt, 15 Seiten, 32 Medien, Hinweise: 0
+Editor: 24 von 24 Inhalten gültig (13 ohne Blöcke)
+Entfernen: keine Reste
+  · erwartet (Sicherung): Option wir_mittendrin_backup_donations: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_layout: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_organization: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_backups: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_state: geändert
+
+=== tradition
+Import: 74 angelegt, 16 Seiten, 33 Medien, Hinweise: 0
+Editor: 25 von 25 Inhalten gültig (13 ohne Blöcke)
+Entfernen: keine Reste
+  · erwartet (Sicherung): Option wir_mittendrin_backup_donations: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_layout: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_backup_organization: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_backups: geändert
+  · erwartet (Sicherung): Option wir_mittendrin_design_state: geändert
+
+✓ alle Sets ohne Befund
