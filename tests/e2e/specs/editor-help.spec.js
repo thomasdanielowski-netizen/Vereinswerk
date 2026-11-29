@@ -175,6 +175,13 @@ test.describe( 'Layoutschutz im Einsteigermodus (A06.10)', () => {
 			'post.php',
 			`post=${ created.id }&action=edit&vw_panel=seitenaufbau`
 		);
+		// Ausgangszustand: gemerkte Einstellung auf den Standard (an) – ein abgebrochener
+		// früherer Lauf kann „aus“ hinterlassen haben.
+		await page.evaluate( () =>
+			window.wp.data
+				.dispatch( 'core/preferences' )
+				.set( 'wir-mittendrin', 'protectLayout', true )
+		);
 		const mode = () =>
 			page.evaluate( () => {
 				const store = window.wp.data.select( 'core/block-editor' );
