@@ -73,7 +73,7 @@ Details: Entwicklungsplan Abschnitt 5, ADR-003 und [`docs/entwickler/architektur
 
 ## Lizenz
 
-Code: **GPL-2.0-or-later** (vorläufig, bestätigt mit Freigabe 1; ADR-012). Schriften: OFL, Demomedien: CC0 oder selbst erstellt. Alle Abhängigkeiten, Schriften, Icons und Medien werden im [Lizenzregister](docs/projekt/lizenzen.md) geführt. Eine `LICENSE`-Datei ist laut Entwicklungsplan Abschnitt 5 vorgesehen und noch nicht angelegt.
+Code: **GPL-2.0-or-later** (endgültig mit Freigabe 14; ADR-012), Lizenztext in [`LICENSE`](LICENSE). Schriften: OFL, Demomedien: CC0 oder selbst erstellt. Alle Abhängigkeiten, Schriften, Icons und Medien werden im [Lizenzregister](docs/projekt/lizenzen.md) geführt.
 
 ## Abgrenzung zur Referenzseite
 

@@ -15,8 +15,8 @@ Stand: 28.11.2026 · Status: **in Pflege** (Phase 5b: Vorschaubilder ergänzt; P
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Theme `wir-mittendrin` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
-| Plugin `wir-mittendrin-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
+| Theme `wir-mittendrin` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; endgültig mit Freigabe 14 (29.11.2026) | entschieden |
+| Plugin `wir-mittendrin-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; endgültig mit Freigabe 14 (29.11.2026) | entschieden |
 | Interne Pakete `packages/*` (admin-ui, tokens, contrast, icons) | – | GPL-2.0-or-later (vorgesehen) | ja | Plan Abschnitt 5, ADR-012 | geplant |
 | Dokumentation `docs/` | – | offen (eigene Lizenz für Doku nicht festgelegt) | – | – | offen |
 

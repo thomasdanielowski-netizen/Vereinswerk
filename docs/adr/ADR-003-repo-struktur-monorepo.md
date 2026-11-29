@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 14, 29.11.2026; umgesetzt seit Phase 2) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Repository, Build, CI |

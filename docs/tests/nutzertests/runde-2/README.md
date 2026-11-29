@@ -1,6 +1,6 @@
 # Nutzertest-Runde 2 – Vorbereitung, Ablage und Auswertung
 
-**Status: vorbereitet, nicht durchgeführt** (Teilphase 6b, Version 0.8.0). Es liegen keine Protokolle vor. Die Runde braucht echte Testpersonen aus dem Verein; Claude kann sie nicht durchführen (BE-01).
+**Status: vorbereitet, nicht durchgeführt** (Teilphase 6b, Version 0.8.0). **Termin (Freigabe 14):** gemeinsam mit Runde 1 nach Phase 7, wenn die Demo-Webseiten vorliegen; die Unterlagen werden dafür auf Version 0.9.0 gebracht. Es liegen keine Protokolle vor. Die Runde braucht echte Testpersonen aus dem Verein; Claude kann sie nicht durchführen (BE-01).
 
 - **Leitfaden (Ablauf, Rollen, Einverständnis):** [docs/ux/testleitfaden.md](../../../ux/testleitfaden.md) – gilt unverändert auch für Runde 2.
 - **Protokollbogen:** [protokoll-vorlage.md](../protokoll-vorlage.md)

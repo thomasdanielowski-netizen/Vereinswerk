@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **umgesetzt** (Teilphase 6b, zur Freigabe mit Bericht 6b) |
+| Status | **entschieden** (umgesetzt in 6b, Freigabe 14, 29.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Plugin (Modul SEO-Basis), Theme (Breadcrumbs) |

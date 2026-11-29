@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **entschieden** |
+| Status | **entschieden**; umgesetzt in 6b mit Absenden per POST an die Seite, Abweichung angenommen (Freigabe 14, 29.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam (Verzicht auf Datei-Uploads bestätigt in E10) |
 | Betrifft | Plugin (Modul Formulare, Blöcke `wir-mittendrin/form` + `field-*`) |

@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **bestätigt (vorläufig)** |
+| Status | **entschieden** – GPL-2.0-or-later endgültig (Freigabe 14, 29.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam (bestätigt in E10) |
 | Betrifft | gesamtes Repository, Installationspakete |

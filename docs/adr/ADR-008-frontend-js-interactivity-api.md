@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Freigabe 14, 29.11.2026; umgesetzt seit Phase 5a, QR-Bibliothek in 6b) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme und Plugin (alle interaktiven Blöcke) |
