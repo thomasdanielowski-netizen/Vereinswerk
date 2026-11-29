@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T06:46:31+00:00\n"
+"POT-Creation-Date: 2026-11-29T10:00:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -571,7 +571,7 @@ msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Yo
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:43
-#: src/kernel/Organization/Organization.php:222
+#: src/kernel/Organization/Organization.php:235
 msgid "Organisation details"
 msgstr ""
 
@@ -676,18 +676,30 @@ msgstr ""
 msgid "BIC"
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:165
+#: src/kernel/Organization/Organization.php:139
+msgid "Legal notice page"
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:140
+msgid "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/."
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:178
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:179
+#: src/kernel/Organization/Organization.php:192
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr ""
 
-#: src/kernel/Organization/Organization.php:281
+#: src/kernel/Organization/Organization.php:329
 #: src/Modules/Privacy/Checklist.php:88
 #: src/Modules/Privacy/Embeds.php:210
 msgid "Privacy policy"
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:332
+msgid "Legal notice"
 msgstr ""
 
 #: src/kernel/Settings/RestController.php:142
@@ -1607,9 +1619,9 @@ msgstr ""
 
 #: src/Modules/Forms/Module.php:52
 #: src/Modules/Forms/Submissions.php:409
-#: src-js/blocks/form/index.js:81
-#: src-js/blocks/form/index.js:104
-#: src-js/blocks/form/index.js:175
+#: src-js/blocks/form/index.js:83
+#: src-js/blocks/form/index.js:106
+#: src-js/blocks/form/index.js:177
 msgid "Form"
 msgstr ""
 
@@ -2722,31 +2734,31 @@ msgstr ""
 msgid "Used internally and in stored submissions. Lowercase letters, digits and dashes."
 msgstr ""
 
-#: src-js/blocks/form/index.js:86
+#: src-js/blocks/form/index.js:88
 msgid "Choose a form"
 msgstr ""
 
-#: src-js/blocks/form/index.js:105
+#: src-js/blocks/form/index.js:107
 msgid "Choose an existing form or create a new one from a template. You can change the fields afterwards."
 msgstr ""
 
-#: src-js/blocks/form/index.js:117
+#: src-js/blocks/form/index.js:119
 msgid "New form from template"
 msgstr ""
 
-#: src-js/blocks/form/index.js:136
+#: src-js/blocks/form/index.js:138
 msgid "Name of the form (optional)"
 msgstr ""
 
-#: src-js/blocks/form/index.js:149
+#: src-js/blocks/form/index.js:151
 msgid "Create form"
 msgstr ""
 
-#: src-js/blocks/form/index.js:169
+#: src-js/blocks/form/index.js:171
 msgid "Edit fields"
 msgstr ""
 
-#: src-js/blocks/form/index.js:178
+#: src-js/blocks/form/index.js:180
 msgid "Fields, recipients and the confirmation message are set in the form itself (“Edit fields”). Changes apply wherever the form is used."
 msgstr ""
 

@@ -26,6 +26,9 @@ Bundled libraries (folder lib/, namespace prefixed with WirMittendrin\Core\Vendo
 
 == Changelog ==
 
+= 0.8.1 =
+* Fix: the footer now links the legal notice (Impressum) next to the privacy policy; the page is detected automatically or chosen in the organisation details.
+
 = 0.8.0 =
 * Forms built from field blocks (contact, membership enquiry, membership application, event enquiry, volunteering, custom): sending with and without JavaScript, works with page caches, spam protection without external services (token, honeypot, minimum time, rate limit, optional proof of work), optional encrypted storage with automatic deletion and key management (rotation, recovery key, WP-CLI), privacy export and erasure. Donation box with bank details and EPC QR code (GiroCode), no payment data. Embedded videos and maps only after a click (or via a consent plugin). Basic search engine information when no SEO plugin is active. Detection of SEO, consent, cache, translation and SMTP plugins.
 

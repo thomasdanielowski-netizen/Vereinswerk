@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T06:46:28+00:00\n"
+"POT-Creation-Date: 2026-11-29T10:00:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -313,7 +313,7 @@ msgstr "Webseite gestalten"
 #: src/admin/screens/index-entries.js:78
 #: src/admin/screens/index-entries.js:319
 #: src/admin/screens/modules.js:42
-#: src/admin/screens/organization.js:64
+#: src/admin/screens/organization.js:111
 #: src/admin/screens/plugin-settings.js:56
 #: src/admin/screens/tools.js:216
 msgid "Manage the website"
@@ -376,19 +376,20 @@ msgstr "Spenden"
 #: patterns/footer-4sp.php:26
 #: patterns/footer-umfangreich.php:27
 #: src/admin/screens/assistant.js:29
-#: src/admin/screens/organization.js:26
+#: src/admin/screens/organization.js:28
 #: src/admin/screens/quick-start-modules.js:349
 msgid "Contact"
 msgstr "Kontakt"
 
 #: inc/Admin/Assistant.php:240
+#: inc/kernel/Organization/Organization.php:332
 #: patterns/abschnitt-impressum.php:19
 msgid "Legal notice"
 msgstr "Impressum"
 
 #: inc/Admin/Assistant.php:245
-#: inc/Admin/Cockpit.php:346
-#: inc/kernel/Organization/Organization.php:281
+#: inc/Admin/Cockpit.php:340
+#: inc/kernel/Organization/Organization.php:329
 #: patterns/abschnitt-datenschutz.php:19
 msgid "Privacy policy"
 msgstr "Datenschutzerklärung"
@@ -496,154 +497,155 @@ msgid "Register of associations: [district court and register number]"
 msgstr "Vereinsregister: [Amtsgericht und Registernummer]"
 
 #: inc/Admin/Cockpit.php:232
+#: src/admin/screens/organization.js:81
 msgid "(no title)"
 msgstr "(ohne Titel)"
 
-#: inc/Admin/Cockpit.php:324
+#: inc/Admin/Cockpit.php:318
 msgid "Legal notice (imprint)"
 msgstr "Impressum"
 
-#: inc/Admin/Cockpit.php:325
+#: inc/Admin/Cockpit.php:319
 msgid "Your website has a published legal notice page."
 msgstr "Deine Webseite hat ein veröffentlichtes Impressum."
 
-#: inc/Admin/Cockpit.php:325
+#: inc/Admin/Cockpit.php:319
 msgid "Websites of clubs in Germany usually need a legal notice. Create a page called “Impressum”."
 msgstr "Webseiten von Vereinen in Deutschland brauchen in der Regel ein Impressum. Lege eine Seite „Impressum“ an."
 
-#: inc/Admin/Cockpit.php:327
+#: inc/Admin/Cockpit.php:321
 msgid "Create page"
 msgstr "Seite anlegen"
 
-#: inc/Admin/Cockpit.php:347
+#: inc/Admin/Cockpit.php:341
 msgid "A privacy policy page is published."
 msgstr "Eine Datenschutzerklärung ist veröffentlicht."
 
-#: inc/Admin/Cockpit.php:347
+#: inc/Admin/Cockpit.php:341
 msgid "Choose or publish the page with your privacy policy. WordPress links to it in forms and comments."
 msgstr "Wähle oder veröffentliche die Seite mit deiner Datenschutzerklärung. WordPress verlinkt sie bei Formularen und Kommentaren."
 
-#: inc/Admin/Cockpit.php:349
+#: inc/Admin/Cockpit.php:343
 msgid "Open privacy settings"
 msgstr "Datenschutz-Einstellungen öffnen"
 
-#: inc/Admin/Cockpit.php:366
+#: inc/Admin/Cockpit.php:360
 #: src/admin/screens/assistant.js:26
 #: src/admin/screens/header-settings.js:227
 msgid "Logo"
 msgstr "Logo"
 
-#: inc/Admin/Cockpit.php:367
+#: inc/Admin/Cockpit.php:361
 msgid "Your logo is shown in the header."
 msgstr "Dein Logo erscheint im Kopfbereich."
 
-#: inc/Admin/Cockpit.php:367
+#: inc/Admin/Cockpit.php:361
 msgid "Add your club’s logo. Until then, the name of the club is shown in the header."
 msgstr "Füge das Logo deines Vereins hinzu. Bis dahin steht der Vereinsname im Kopfbereich."
 
-#: inc/Admin/Cockpit.php:369
+#: inc/Admin/Cockpit.php:363
 msgid "Add logo"
 msgstr "Logo hinzufügen"
 
-#: inc/Admin/Cockpit.php:391
+#: inc/Admin/Cockpit.php:385
 msgid "Contact details"
 msgstr "Kontaktangaben"
 
-#: inc/Admin/Cockpit.php:392
+#: inc/Admin/Cockpit.php:386
 msgid "Visitors can see how to reach you."
 msgstr "Besucherinnen und Besucher sehen, wie sie euch erreichen."
 
-#: inc/Admin/Cockpit.php:392
+#: inc/Admin/Cockpit.php:386
 msgid "Enter an email address or phone number so visitors can reach you."
 msgstr "Gib eine E-Mail-Adresse oder Telefonnummer an, damit man euch erreicht."
 
-#: inc/Admin/Cockpit.php:394
+#: inc/Admin/Cockpit.php:388
 msgid "Enter contact details"
 msgstr "Kontaktangaben eintragen"
 
-#: inc/Admin/Cockpit.php:411
+#: inc/Admin/Cockpit.php:405
 msgid "Image descriptions"
 msgstr "Bildbeschreibungen"
 
-#: inc/Admin/Cockpit.php:413
+#: inc/Admin/Cockpit.php:407
 msgid "All images have a description for people who cannot see them."
 msgstr "Alle Bilder haben eine Beschreibung für Menschen, die sie nicht sehen können."
 
 #. translators: %d: number of images.
-#: inc/Admin/Cockpit.php:415
+#: inc/Admin/Cockpit.php:409
 #, php-format
 msgid "%d image has no description yet. Descriptions help people who cannot see the image."
 msgid_plural "%d images have no description yet. Descriptions help people who cannot see the images."
 msgstr[0] "%d Bild hat noch keine Beschreibung. Beschreibungen helfen Menschen, die das Bild nicht sehen können."
 msgstr[1] "%d Bilder haben noch keine Beschreibung. Beschreibungen helfen Menschen, die die Bilder nicht sehen können."
 
-#: inc/Admin/Cockpit.php:417
+#: inc/Admin/Cockpit.php:411
 msgid "Show images"
 msgstr "Bilder anzeigen"
 
-#: inc/Admin/Cockpit.php:438
+#: inc/Admin/Cockpit.php:432
 msgid "Readability of colours"
 msgstr "Lesbarkeit der Farben"
 
-#: inc/Admin/Cockpit.php:440
+#: inc/Admin/Cockpit.php:434
 msgid "All colours of the design are easy to read."
 msgstr "Alle Farben des Designs sind gut lesbar."
 
 #. translators: %s: name of the design option, e.g. "Original colour".
-#: inc/Admin/Cockpit.php:442
+#: inc/Admin/Cockpit.php:436
 #, php-format
 msgid "The option “%s” is switched on. Some text on it is harder to read."
 msgstr "Die Option „%s“ ist eingeschaltet. Mancher Text darauf ist schwerer lesbar."
 
-#: inc/Admin/Cockpit.php:444
+#: inc/Admin/Cockpit.php:438
 msgid "Check design"
 msgstr "Design prüfen"
 
-#: inc/Admin/Cockpit.php:462
+#: inc/Admin/Cockpit.php:456
 msgid "PHP version"
 msgstr "PHP-Version"
 
 #. translators: %s: PHP version.
-#: inc/Admin/Cockpit.php:465
+#: inc/Admin/Cockpit.php:459
 #, php-format
 msgid "Your server uses PHP %s."
 msgstr "Dein Server nutzt PHP %s."
 
 #. translators: 1: installed PHP version, 2: recommended version.
-#: inc/Admin/Cockpit.php:467
+#: inc/Admin/Cockpit.php:461
 #, php-format
 msgid "Your server uses PHP %1$s. PHP %2$s or newer is recommended; your hosting provider can usually change this in the customer area."
 msgstr "Dein Server nutzt PHP %1$s. Empfohlen ist PHP %2$s oder neuer; das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
-#: inc/Admin/Cockpit.php:492
+#: inc/Admin/Cockpit.php:486
 msgid "Sending emails"
 msgstr "E-Mail-Versand"
 
-#: inc/Admin/Cockpit.php:493
+#: inc/Admin/Cockpit.php:487
 msgid "Emails are sent through a configured mail service."
 msgstr "E-Mails werden über einen eingerichteten Mail-Dienst verschickt."
 
-#: inc/Admin/Cockpit.php:493
+#: inc/Admin/Cockpit.php:487
 msgid "No mail service (SMTP) is set up. Messages from contact forms may end up in spam. An SMTP plugin helps."
 msgstr "Es ist kein Mail-Dienst (SMTP) eingerichtet. Nachrichten aus Kontaktformularen landen dann womöglich im Spam. Ein SMTP-Plugin hilft."
 
-#: inc/Admin/Cockpit.php:495
+#: inc/Admin/Cockpit.php:489
 msgid "Find SMTP plugins"
 msgstr "SMTP-Plugins finden"
 
-#: inc/Admin/Cockpit.php:513
+#: inc/Admin/Cockpit.php:507
 msgid "Visible to search engines"
 msgstr "Für Suchmaschinen sichtbar"
 
-#: inc/Admin/Cockpit.php:514
+#: inc/Admin/Cockpit.php:508
 msgid "Search engines may show your website."
 msgstr "Suchmaschinen dürfen deine Webseite anzeigen."
 
-#: inc/Admin/Cockpit.php:514
+#: inc/Admin/Cockpit.php:508
 msgid "Search engines are asked not to show your website. Switch this off when the website is ready."
 msgstr "Suchmaschinen werden gebeten, deine Webseite nicht anzuzeigen. Schalte das ab, sobald die Webseite fertig ist."
 
-#: inc/Admin/Cockpit.php:516
+#: inc/Admin/Cockpit.php:510
 msgid "Open reading settings"
 msgstr "Einstellungen zum Lesen öffnen"
 
@@ -950,7 +952,7 @@ msgstr "Bilder aus der Mediathek. Mit dem Modul „Partner“ (später) können 
 #: patterns/box-info.php:27
 #: patterns/hero-infokarten.php:27
 #: patterns/karten-text.php:25
-#: src/admin/screens/organization.js:31
+#: src/admin/screens/organization.js:33
 msgid "Opening hours"
 msgstr "Öffnungszeiten"
 
@@ -969,7 +971,7 @@ msgid "The description from the organisation details."
 msgstr "Die Beschreibung aus den Vereinsdaten."
 
 #: inc/Design/FooterElements.php:147
-#: src/admin/screens/organization.js:21
+#: src/admin/screens/organization.js:23
 msgid "Address"
 msgstr "Adresse"
 
@@ -1005,8 +1007,8 @@ msgid "Legal links"
 msgstr "Rechtliche Links"
 
 #: inc/Design/FooterElements.php:151
-msgid "Link to the privacy policy. Hide it only if the links are in the footer menu."
-msgstr "Link zur Datenschutzerklärung. Blende ihn nur aus, wenn die Links im Menü des Fußbereichs stehen."
+msgid "Links to the legal notice and the privacy policy. Hide them only if both are in the footer menu."
+msgstr "Links zum Impressum und zur Datenschutzerklärung. Blende sie nur aus, wenn beide im Fußbereich-Menü stehen."
 
 #: inc/Design/FooterElements.php:152
 msgid "Copyright notice"
@@ -1035,7 +1037,7 @@ msgstr "Newsletter-Link"
 
 #: inc/Design/FooterElements.php:250
 #: inc/Design/Layout.php:781
-#: src/admin/screens/organization.js:36
+#: src/admin/screens/organization.js:38
 msgid "Social media"
 msgstr "Social Media"
 
@@ -2309,12 +2311,12 @@ msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Yo
 msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
 
 #: inc/kernel/Organization/Organization.php:43
-#: inc/kernel/Organization/Organization.php:222
+#: inc/kernel/Organization/Organization.php:235
 #: src/admin/app.js:192
 #: src/admin/screens/hubs.js:284
 #: src/admin/screens/index-entries.js:83
 #: src/admin/screens/index-entries.js:318
-#: src/admin/screens/organization.js:65
+#: src/admin/screens/organization.js:112
 #: src/admin/screens/tools.js:30
 msgid "Organisation details"
 msgstr "Vereinsdaten"
@@ -2406,11 +2408,19 @@ msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler gepr�
 msgid "BIC"
 msgstr "BIC"
 
-#: inc/kernel/Organization/Organization.php:165
+#: inc/kernel/Organization/Organization.php:139
+msgid "Legal notice page"
+msgstr "Seite für das Impressum"
+
+#: inc/kernel/Organization/Organization.php:140
+msgid "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/."
+msgstr "Wird im Fußbereich neben der Datenschutzerklärung verlinkt. Automatisch: die veröffentlichte Seite mit der Adresse /impressum/."
+
+#: inc/kernel/Organization/Organization.php:178
 msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
 msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
 
-#: inc/kernel/Organization/Organization.php:179
+#: inc/kernel/Organization/Organization.php:192
 msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
 msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
 
@@ -6660,7 +6670,7 @@ msgid "Off"
 msgstr "Aus"
 
 #. translators: %d: number of settings.
-#: src/admin/components/settings-fields.js:156
+#: src/admin/components/settings-fields.js:161
 #, js-format
 msgid "%d more setting in expert mode."
 msgid_plural "%d more settings in expert mode."
@@ -8918,31 +8928,45 @@ msgstr "Vollständigen Menü-Editor öffnen"
 msgid "The menu stays as it is on your website."
 msgstr "Das Menü bleibt so, wie es auf deiner Webseite ist."
 
-#: src/admin/screens/organization.js:16
+#: src/admin/screens/organization.js:18
 msgid "Name and description"
 msgstr "Name und Beschreibung"
 
-#: src/admin/screens/organization.js:46
+#: src/admin/screens/organization.js:48
 msgid "Bank details for donations"
 msgstr "Bankverbindung für Spenden"
 
-#: src/admin/screens/organization.js:70
+#: src/admin/screens/organization.js:53
+msgid "Legal"
+msgstr "Rechtliches"
+
+#: src/admin/screens/organization.js:73
+msgid "Automatic: the published page with the address /impressum/"
+msgstr "Automatisch: die veröffentlichte Seite mit der Adresse /impressum/"
+
+#. translators: %s: page title.
+#: src/admin/screens/organization.js:87
+#, js-format
+msgid "%s (draft – appears once published)"
+msgstr "%s (Entwurf – erscheint erst nach dem Veröffentlichen)"
+
+#: src/admin/screens/organization.js:117
 msgid "Name, address, contact and bank details of your organisation."
 msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins."
 
-#: src/admin/screens/organization.js:74
+#: src/admin/screens/organization.js:121
 msgid "The details appear automatically wherever they are used on your website."
 msgstr "Die Angaben erscheinen automatisch überall, wo sie auf deiner Webseite genutzt werden."
 
-#: src/admin/screens/organization.js:78
+#: src/admin/screens/organization.js:125
 msgid "Use general contact addresses rather than personal ones."
 msgstr "Nutze lieber allgemeine als persönliche Kontaktadressen."
 
-#: src/admin/screens/organization.js:82
+#: src/admin/screens/organization.js:129
 msgid "In the header and footer, in contact sections and on the donation page."
 msgstr "Im Kopf- und Fußbereich, bei Kontaktangaben und auf der Spendenseite."
 
-#: src/admin/screens/organization.js:86
+#: src/admin/screens/organization.js:133
 msgid "“Discard changes” before publishing; afterwards via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ vor dem Veröffentlichen; danach über die Sicherungen unter „Werkzeuge“."
 

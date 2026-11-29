@@ -480,6 +480,9 @@ final class Assistant {
 					if ( 'datenschutz' === $key && ( 0 === $privacy || ! get_post( $privacy ) instanceof WP_Post || 'trash' === get_post_status( $privacy ) ) ) {
 						update_option( 'wp_page_for_privacy_policy', $id );
 					}
+					if ( 'impressum' === $key ) {
+						self::remember_imprint( (int) $id );
+					}
 				}
 			}
 			if ( array() !== $created ) {
@@ -594,6 +597,27 @@ final class Assistant {
 			return self::line( 'organization', 'error', __( 'The club data could not be saved. Please enter them under “Manage website › Club data”.', 'wir-mittendrin' ) );
 		}
 		return self::line( 'organization', 'ok', __( 'Name, description and contact details were saved in the club data.', 'wir-mittendrin' ) );
+	}
+
+	/**
+	 * Neu angelegte Impressum-Seite in den Vereinsdaten eintragen (Link im Fußbereich, auch wenn
+	 * die Adresse wegen einer gleichnamigen Seite nicht /impressum/ ist). Nur, wenn noch keine Seite
+	 * gewählt ist und kein fremder Entwurf der Vereinsdaten offen ist.
+	 *
+	 * @param int $id Seite.
+	 */
+	private static function remember_imprint( int $id ): void {
+		$store = self::organization();
+		if ( null === $store || 0 !== (int) ( $store->effective( 'organization' )['imprint_page'] ?? 0 ) || ! empty( $store->draft( 'organization' )['changes'] ) ) {
+			return;
+		}
+		try {
+			$etag = $store->save_draft( 'organization', array( 'imprint_page' => $id ), $store->etag( 'organization' ) );
+			$store->publish( 'organization', $etag );
+		} catch ( \Throwable $e ) {
+			// Ohne Eintrag gilt die automatische Erkennung (/impressum/).
+			unset( $e );
+		}
 	}
 
 	/**

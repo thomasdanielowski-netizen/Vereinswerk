@@ -177,6 +177,11 @@ class AssistantTest extends WP_Test_REST_TestCase {
 		$this->assertStringContainsString( 'wm-legal-note', $imprint->post_content );
 		$this->assertStringNotContainsString( 'wp:pattern', $imprint->post_content );
 		$this->assertNotSame( 0, (int) get_option( 'wp_page_for_privacy_policy' ) );
+		// Impressum in den Vereinsdaten eingetragen: der Fußbereich verlinkt es nach dem Veröffentlichen.
+		$this->assertSame( $imprint->ID, (int) Kernel::instance()->store->get( 'organization', 'imprint_page' ) );
+		$this->assertNull( \WirMittendrin\Kernel\V1\Organization\Organization::binding_value( array( 'key' => 'imprint_link' ) ), 'Entwurf noch nicht verlinkt' );
+		wp_publish_post( $imprint );
+		$this->assertStringContainsString( get_permalink( $imprint ), (string) \WirMittendrin\Kernel\V1\Organization\Organization::binding_value( array( 'key' => 'imprint_link' ) ) );
 		$this->assertSame( 'info@example.org', Kernel::instance()->store->get( 'organization', 'email' ), (string) wp_json_encode( $data['report'] ) );
 
 		// Neue Startseite: Entwurf mit aufgelösten Vorlagen, wird erst beim Veröffentlichen eingetragen.

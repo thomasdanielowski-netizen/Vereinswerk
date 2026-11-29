@@ -22,6 +22,9 @@ Wir-mittendrin is distributed under the terms of the GNU GPL v2 or later.
 
 == Changelog ==
 
+= 0.8.1 =
+* Fix: the footer now links the legal notice (Impressum) next to the privacy policy; the page is detected automatically or chosen in the organisation details.
+
 = 0.8.0 =
 * Forms, donations and privacy: sections and page templates with contact form, membership enquiry, membership application, volunteering and room enquiry, donation box with bank details and GiroCode; administration screens for forms (keys, stored messages), donations, privacy checklist and search engines; quick start for a contact page and a donation page.
 

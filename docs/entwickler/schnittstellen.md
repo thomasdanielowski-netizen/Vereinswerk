@@ -101,7 +101,7 @@ Ein doppelt registrierter Schlüssel wirft im Debug-Modus eine Ausnahme (E5: ein
 
 `{"source":"wir-mittendrin/organization","args":{"key":"email"}}`: liefert den **veröffentlichten** Wert eines Feldes der Vereinsdaten (maskiert). Entwürfe erscheinen nie im Frontend.
 
-Abgeleitete Schlüssel (Phase 3): `postal_city`, `address`, `email_link` (`mailto:`, kodiert), `phone_link` (`tel:`), `copyright` („© Jahr Name“, Jahr zur Laufzeit), `privacy_link`, `iban_line`, `bic_line`. Ist der Wert leer, gibt das Theme den Block gar nicht aus (kein leerer Absatz).
+Abgeleitete Schlüssel (Phase 3): `postal_city`, `address`, `email_link` (`mailto:`, kodiert), `phone_link` (`tel:`), `copyright` („© Jahr Name“, Jahr zur Laufzeit), `privacy_link`, `imprint_link` (seit 0.8.1: gewählte Seite aus dem Feld `imprint_page`, sonst die veröffentlichte Seite `/impressum/`, `/imprint/` oder `/legal-notice/`; Filter `wir_mittendrin_imprint_url` für eine andere Adresse), `iban_line`, `bic_line`. Ist der Wert leer, gibt das Theme den Block gar nicht aus (kein leerer Absatz).
 
 ## Einstellungsbereich `layout` (Theme, Phase 3)
 

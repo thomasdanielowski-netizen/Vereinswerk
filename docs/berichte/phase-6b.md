@@ -222,3 +222,16 @@
 | `cbb3234` | MariaDB-Job blockierend, prüft Formularmodul und Termin-Tabelle |
 | `7c9785f` | 169 Referenzbilder aus Lauf 46236345107, Bericht, Backlog und Testkatalog mit CI-Ergebnis; Prüflauf 46238957537 (16/16 grün) |
 | (dieser) | Ergebnis des Prüflaufs im Bericht |
+
+---
+
+## Nachtrag: Korrektur 0.8.1 (29.11.2026)
+
+Beim Importpaket „Wir mittendrin“ fiel auf, dass kein Fußbereich das Impressum verlinkt. Auf deinen Auftrag ist das behoben:
+
+- Alle sieben Fußbereich-Varianten zeigen „Impressum“ neben „Datenschutzerklärung“, sobald eine Impressum-Seite veröffentlicht ist.
+- Erkannt wird automatisch die Seite /impressum/; unter Webseite verwalten › Vereinsdaten › Rechtliches lässt sich eine andere Seite wählen.
+- Der Schalter „Rechtliche Links“ gilt für beide Links. Der Cockpit-Hinweis „Impressum“ nutzt dieselbe Erkennung.
+- Grenze: Ein im Site Editor selbst gespeicherter Fußbereich bleibt unverändert; dort den Absatz mit der Bindung `imprint_link` einfügen oder den Fußbereich unter Webseite gestalten › Fußbereich neu wählen.
+- Tests: PHPUnit `ImprintLinkTest` (7), E2E „Impressum-Link automatisch und gewählt“; CI-Ergebnis im Abschnitt unten.
+

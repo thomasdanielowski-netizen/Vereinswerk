@@ -807,3 +807,11 @@ Geprüft am Produkt (Theme und Plugin 0.8.0), lokal (PHP 8.3, SQLite) und in CI-
 | `T-VIS-PATTERNS` (Formulare), `T-A11Y-FORMS` | forms.visual.js: 6 Vorlagen mit Formular bzw. Spendenbox, Einbettung und Formular mit Fehlern in 4 Designs × 1440/1024/768/390/320 px: Überlauf, fremde Hosts, axe (1440, 390), eine H1, Ebenen; Pixelvergleich 390 px (Referenzbilder aus CI-Lauf 46236345107) |
 | Abdeckung (Plan §22, ohne eigene Test-ID) | Modul-Logik (`src/Modules`, `src/Demo`) 86,1 % der Anweisungen in der CI (lokal 86,0 %; pcov, `tools/check-coverage.mjs`, Mindestwert 80 %) |
 | `T-USER-04/05/07/09/16/17/20/22` (Nutzertest-Runde 2, vorbereitet), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW`, Sicherheitsaudit durch Dritte | **nicht durchgeführt** |
+
+## Nachtrag 0.8.1 (29.11.2026): Impressum-Link im Fußbereich
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-E2E-FOOTER` | seiten.spec.js „Impressum-Link automatisch und gewählt“: veröffentlichte Seite /impressum/ erscheint als „Impressum“ im Fußbereich; andere Seite in den Vereinsdaten gewählt und veröffentlicht → Link zeigt dorthin; Schalter „Rechtliche Links“ blendet ihn aus |
+| `T-E2E-FOOTER` (Unit-Anteil) | PHPUnit ImprintLinkTest (7): ohne Seite und bei Entwurf kein Link; automatische Erkennung; gewählte Seite hat Vorrang; Bereinigung (nur vorhandene Seiten); Filter; alle Fußbereich-Varianten mit Impressum vor Datenschutz; Zusatzzeile vor der Rechtszeile; Cockpit mit derselben Erkennung |
+

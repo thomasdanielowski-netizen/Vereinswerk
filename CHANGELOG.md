@@ -6,6 +6,15 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.8.1] – 29.11.2026 (Korrektur zu 0.8.0; Freigabe von Teilphase 6b ausstehend; nicht für den Produktivbetrieb)
+
+### Fixed
+- Fußbereich: Link „Impressum“ neben der Datenschutzerklärung in allen sieben Fußbereich-Varianten. Erkannt wird automatisch die veröffentlichte Seite mit der Adresse /impressum/ (bzw. /imprint/, /legal-notice/); unter Webseite verwalten › Vereinsdaten › Rechtliches lässt sich eine andere Seite wählen. Der Schalter „Rechtliche Links“ blendet beide Links aus (A16.15)
+- Cockpit-Hinweis „Impressum“ nutzt dieselbe Erkennung wie der Fußbereich
+
+### Added
+- Bindung `imprint_link`, Vereinsdaten-Feld `imprint_page`, Filter `wir_mittendrin_imprint_url`
+
 ## [0.8.0] – 29.11.2026 (Entwicklungsstand Teilphase 6b „Formulare, Spenden, Datenschutz“, Abschluss Phase 6, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Added
