@@ -107,14 +107,13 @@ final class DemoSets {
 		}
 		return get_posts(
 			array(
-				'post_type'        => $types,
-				'post_status'      => array( 'publish', 'draft', 'pending', 'private', 'future', 'inherit' ),
-				'posts_per_page'   => 500,
-				'meta_key'         => Fingerprint::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Verwaltung.
-				'meta_value'       => $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Verwaltung.
-				'orderby'          => 'ID',
-				'order'            => 'ASC',
-				'suppress_filters' => true,
+				'post_type'      => $types,
+				'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future', 'inherit' ),
+				'posts_per_page' => 500, // phpcs:ignore WordPress.WP.PostsPerPage.posts_per_page_posts_per_page -- Ein Set hat unter 100 Einträge; die Grenze schützt nur vor Endlosmengen.
+				'meta_key'       => Fingerprint::META, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- Verwaltung.
+				'meta_value'     => $id, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- Verwaltung.
+				'orderby'        => 'ID',
+				'order'          => 'ASC',
 			)
 		);
 	}

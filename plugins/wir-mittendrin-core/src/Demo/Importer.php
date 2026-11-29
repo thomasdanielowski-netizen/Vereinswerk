@@ -565,12 +565,12 @@ final class Importer {
 	 * Platzhalter ersetzen.
 	 *
 	 * @param string $text  Text.
-	 * @param bool   $final Letzter Durchgang (unbekannte Ziele werden entfernt).
+	 * @param bool   $last Letzter Durchgang (unbekannte Ziele werden entfernt).
 	 */
-	private function render( string $text, bool $final = false ): string {
+	private function render( string $text, bool $last = false ): string {
 		return (string) preg_replace_callback(
 			'/\{\{(img|url|id|page|post|entry|form|home|theme|date)(?::([^}]+))?\}\}/',
-			function ( array $m ) use ( $final ): string {
+			function ( array $m ) use ( $last ): string {
 				$key = (string) ( $m[2] ?? '' );
 				switch ( $m[1] ) {
 					case 'img':
@@ -599,7 +599,7 @@ final class Importer {
 				if ( $id ) {
 					return (string) get_permalink( $id );
 				}
-				return $final ? home_url( '/' ) : $m[0];
+				return $last ? home_url( '/' ) : $m[0];
 			},
 			$text
 		);

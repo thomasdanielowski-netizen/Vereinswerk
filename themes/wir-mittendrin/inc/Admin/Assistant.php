@@ -575,13 +575,14 @@ final class Assistant {
 		if ( is_wp_error( $result ) ) {
 			return self::line( 'demo', 'skipped', $result->get_error_message() );
 		}
+		$count = (int) $result['created'];
 		return self::line(
 			'demo',
 			'ok',
 			sprintf(
 				/* translators: %d: number of entries. */
-				_n( 'Demo content added: %d entry. You can remove it again under “Manage website › Tools”.', 'Demo content added: %d entries. You can remove them again under “Manage website › Tools”.', (int) $result['created'], 'wir-mittendrin' ),
-				(int) $result['created']
+				_n( 'Demo content added: %d entry. You can remove it again under “Manage website › Tools”.', 'Demo content added: %d entries. You can remove them again under “Manage website › Tools”.', $count, 'wir-mittendrin' ),
+				$count
 			)
 		);
 	}

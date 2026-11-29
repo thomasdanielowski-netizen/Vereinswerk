@@ -55,7 +55,7 @@ final class UsageCheck {
 		self::scan_options( $ids, $add, $ignore );
 		self::scan_settings( $ids, $add, $ignore );
 
-		return array_map( static fn( array $list ): array => array_values( array_unique( $list ) ), $found );
+		return array_map( static fn( array $ids ): array => array_values( array_unique( $ids ) ), $found );
 	}
 
 	/**
