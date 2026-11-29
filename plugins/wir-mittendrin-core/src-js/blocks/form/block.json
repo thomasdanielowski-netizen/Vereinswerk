@@ -7,17 +7,41 @@
 	"category": "wir-mittendrin",
 	"icon": "feedback",
 	"description": "Shows a contact or enquiry form. Spam protection without external services; messages are sent by email and only stored if you switch it on.",
-	"keywords": [ "contact", "form", "enquiry", "membership", "volunteer" ],
+	"keywords": [
+		"contact",
+		"form",
+		"enquiry",
+		"membership",
+		"volunteer"
+	],
 	"textdomain": "wir-mittendrin-core",
 	"attributes": {
-		"formId": { "type": "number", "default": 0 }
+		"formId": {
+			"type": "number",
+			"default": 0
+		},
+		"kind": {
+			"type": "string",
+			"default": ""
+		}
 	},
 	"supports": {
 		"html": false,
 		"anchor": false,
-		"align": [ "wide" ],
-		"spacing": { "margin": [ "top", "bottom" ], "padding": true },
-		"color": { "background": true, "text": true },
+		"align": [
+			"wide"
+		],
+		"spacing": {
+			"margin": [
+				"top",
+				"bottom"
+			],
+			"padding": true
+		},
+		"color": {
+			"background": true,
+			"text": true
+		},
 		"interactivity": true
 	},
 	"editorScript": "file:./index.js",

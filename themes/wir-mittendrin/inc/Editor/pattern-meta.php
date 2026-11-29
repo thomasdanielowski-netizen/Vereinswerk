@@ -154,6 +154,46 @@ return array(
 		'use'    => __( 'Thank your partners and invite new ones.', 'wir-mittendrin' ),
 		'module' => 'partners',
 	),
+	'wir-mittendrin/abschnitt-kontakt-formular'         => array(
+		'use'    => __( 'For the contact page. Messages arrive by email; spam protection works without external services.', 'wir-mittendrin' ),
+		'module' => 'forms',
+	),
+	'wir-mittendrin/abschnitt-kontaktformular'          => array(
+		'use'    => __( 'At the end of any page where people should get in touch.', 'wir-mittendrin' ),
+		'module' => 'forms',
+	),
+	'wir-mittendrin/abschnitt-ehrenamt-formular'        => array(
+		'use'    => __( 'On a page “Join in”.', 'wir-mittendrin' ),
+		'module' => 'forms',
+	),
+	'wir-mittendrin/abschnitt-veranstaltung-anfrage'    => array(
+		'use'    => __( 'If people can book you or your rooms.', 'wir-mittendrin' ),
+		'module' => 'forms',
+	),
+	'wir-mittendrin/abschnitt-mitglied-anfrage'         => array(
+		'use'    => __( 'On the page “Become a member” when you would like to talk first.', 'wir-mittendrin' ),
+		'module' => 'membership',
+	),
+	'wir-mittendrin/abschnitt-beitrittsantrag'          => array(
+		'use'    => __( 'If people can apply directly online. Link your statutes in the form.', 'wir-mittendrin' ),
+		'module' => 'membership',
+	),
+	'wir-mittendrin/abschnitt-spendenbox'               => array(
+		'use'    => __( 'Wherever you ask for donations. The bank details come from the club data.', 'wir-mittendrin' ),
+		'module' => 'donations',
+	),
+	'wir-mittendrin/seite-kontakt-formular'             => array(
+		'use'    => __( 'Your contact page with a form.', 'wir-mittendrin' ),
+		'module' => 'forms',
+	),
+	'wir-mittendrin/seite-spenden-online'               => array(
+		'use'    => __( 'Ask for donations and make giving easy.', 'wir-mittendrin' ),
+		'module' => 'donations',
+	),
+	'wir-mittendrin/seite-mitglied-werden-formular'     => array(
+		'use'    => __( 'Everything before joining, with a form at the end.', 'wir-mittendrin' ),
+		'module' => 'membership',
+	),
 	'wir-mittendrin/inhalt-projekt'                     => array(
 		'use'    => __( 'Insert into a new project and replace the texts.', 'wir-mittendrin' ),
 		'module' => 'projects',

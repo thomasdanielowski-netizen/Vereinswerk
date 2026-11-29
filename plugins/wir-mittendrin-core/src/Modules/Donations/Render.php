@@ -144,7 +144,7 @@ final class Render {
 		$holder = $get( 'account_holder' );
 		return array(
 			'holder' => '' !== $holder ? $holder : ( '' !== $get( 'name' ) ? $get( 'name' ) : (string) get_bloginfo( 'name' ) ),
-			'iban'   => $get( 'iban' ),
+			'iban'   => trim( chunk_split( strtoupper( (string) preg_replace( '/\s+/', '', $get( 'iban' ) ) ), 4, ' ' ) ),
 			'bic'    => $get( 'bic' ),
 			'bank'   => $get( 'bank_name' ),
 		);

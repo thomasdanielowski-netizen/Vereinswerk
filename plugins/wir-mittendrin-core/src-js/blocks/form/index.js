@@ -40,11 +40,16 @@ function useForms() {
 function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps();
 	const [ data, reload ] = useForms();
-	const [ kind, setKind ] = useState( 'contact' );
+	const [ kind, setKind ] = useState( attributes.kind || 'contact' );
 	const [ title, setTitle ] = useState( '' );
 	const [ busy, setBusy ] = useState( false );
 	const [ error, setError ] = useState( '' );
-	const current = data?.forms?.find( ( f ) => f.id === attributes.formId );
+	// Ohne gewähltes Formular: erstes Formular der Art aus der Vorlage (wie auf der Webseite).
+	const current = attributes.formId
+		? data?.forms?.find( ( f ) => f.id === attributes.formId )
+		: ( data?.forms || [] )
+				.filter( ( f ) => !! attributes.kind && f.kind === attributes.kind )
+				.sort( ( a, b ) => a.id - b.id )[ 0 ];
 
 	const create = () => {
 		setBusy( true );
@@ -74,7 +79,7 @@ function Edit( { attributes, setAttributes } ) {
 			__next40pxDefaultSize
 			__nextHasNoMarginBottom
 			label={ __( 'Form', 'wir-mittendrin-core' ) }
-			value={ String( attributes.formId || '' ) }
+			value={ String( attributes.formId || current?.id || '' ) }
 			options={ [
 				{
 					value: '',
@@ -91,7 +96,7 @@ function Edit( { attributes, setAttributes } ) {
 		/>
 	);
 
-	if ( ! attributes.formId || ! current ) {
+	if ( ! current ) {
 		return (
 			<div { ...blockProps }>
 				<Placeholder
@@ -180,7 +185,10 @@ function Edit( { attributes, setAttributes } ) {
 			<div { ...blockProps }>
 				<ServerSideRender
 					block={ metadata.name }
-					attributes={ { formId: attributes.formId } }
+					attributes={ {
+						formId: attributes.formId,
+						kind: attributes.kind,
+					} }
 				/>
 			</div>
 		</>

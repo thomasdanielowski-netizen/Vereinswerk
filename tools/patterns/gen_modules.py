@@ -402,6 +402,84 @@ for slug, ti, ti_de, desc, desc_de, kw, kw_de, use, use_de, parts, module in MPA
     write(slug, f'Page: {ti}', f'Seite: {ti_de}', desc, desc_de, kw, kw_de, use, use_de, page(*parts), module=module, **PAGE)
 
 # --------------------------------------------------------------------------------------------
+# Teilphase 6b: Formulare, Spenden, Mitgliedschaft (A10.36, A23, A24.10/11, A25)
+# Formularblöcke tragen nur die Formularart: Ohne gewähltes Formular zeigt der Block das erste
+# veröffentlichte Formular dieser Art (z. B. aus dem Schnellstart); im Editor lässt sich eines
+# anlegen oder wählen.
+# --------------------------------------------------------------------------------------------
+def sec6b(module):
+    return dict(category=CAT, prefix='abschnitt-', note='Abschnitt der Vorlagenbibliothek für ein Inhaltsmodul (Phase 6b).', phase='6b', module=module)
+
+
+def columns(cols, align='wide'):
+    out = ['<!-- wp:column -->\n<div class="wp-block-column">' + '\n\n'.join(col) + '</div>\n<!-- /wp:column -->' for col in cols]
+    a = attrs({'align': align}) if align else ''
+    c = 'wp-block-columns' + (f' align{align}' if align else '')
+    return f'<!-- wp:columns{a} -->\n<div class="{c}">' + '\n\n'.join(out) + '</div>\n<!-- /wp:columns -->'
+
+
+def form(kind):
+    return f'<!-- wp:wir-mittendrin/form {{"kind":"{kind}"}} /-->'
+
+
+write('kontakt-formular', 'Contact form with contact details', 'Kontaktformular mit Kontaktdaten', 'A contact form next to address, email and phone from the club data.',
+      'Ein Kontaktformular neben Adresse, E-Mail und Telefon aus den Vereinsdaten.',
+      ['contact', 'form', 'message', 'address'], ['Kontakt', 'Formular', 'Nachricht', 'Adresse'],
+      'For the contact page. Messages arrive by email; spam protection works without external services.',
+      'Für die Kontaktseite. Nachrichten kommen per E-Mail an; der Spamschutz kommt ohne externe Dienste aus.',
+      plain_section(('Contact form with contact details', 'Kontaktformular mit Kontaktdaten'), [columns([
+          [h(t('Write to us', 'Schreib uns'), 2), p(t('We usually answer within a few days.', 'Wir antworten in der Regel innerhalb weniger Tage.')), form('contact')],
+          [h(t('Contact', 'Kontakt'), 2), bound('address'), bound('email_link'), bound('phone_link')]])]), bound=True, **sec6b('forms'))
+write('kontaktformular', 'Contact form', 'Kontaktformular', 'A contact form with a short introduction.',
+      'Ein Kontaktformular mit kurzer Einleitung.',
+      ['contact', 'form', 'message'], ['Kontakt', 'Formular', 'Nachricht'],
+      'At the end of any page where people should get in touch.', 'Am Ende jeder Seite, auf der Menschen Kontakt aufnehmen sollen.',
+      plain_section(('Contact form', 'Kontaktformular'), [h(t('Get in touch', 'Nimm Kontakt auf'), 2),
+          p(t('Questions, ideas or praise – we look forward to your message.', 'Fragen, Ideen oder Lob – wir freuen uns auf deine Nachricht.')), form('contact')]), **sec6b('forms'))
+write('ehrenamt-formular', 'Volunteering enquiry', 'Anfrage Ehrenamt', 'A form for people who would like to help, with areas of interest and availability.',
+      'Ein Formular für Menschen, die mithelfen möchten, mit Interessen und Zeit.',
+      ['volunteering', 'helping', 'form'], ['Ehrenamt', 'Mithelfen', 'Formular'],
+      'On a page “Join in”.', 'Auf einer Seite „Mitmachen“.',
+      plain_section(('Volunteering enquiry', 'Anfrage Ehrenamt'), [h(t('Join in', 'Mitmachen'), 2), form('volunteer')], style='abschnitt-akzent-hell'), **sec6b('forms'))
+write('veranstaltung-anfrage', 'Event enquiry', 'Veranstaltungsanfrage', 'A form to request an event or the use of your rooms.',
+      'Ein Formular, um eine Veranstaltung oder die Nutzung eurer Räume anzufragen.',
+      ['event', 'enquiry', 'rooms', 'form'], ['Veranstaltung', 'Anfrage', 'Räume', 'Formular'],
+      'If people can book you or your rooms.', 'Wenn man euch oder eure Räume buchen kann.',
+      plain_section(('Event enquiry', 'Veranstaltungsanfrage'), [h(t('Plan an event with us', 'Plane eine Veranstaltung mit uns'), 2), form('event')]), **sec6b('forms'))
+write('mitglied-anfrage', 'Membership enquiry', 'Mitgliedschaftsanfrage', 'A non-binding enquiry form for people interested in joining.',
+      'Ein unverbindliches Anfrageformular für Menschen, die Mitglied werden möchten.',
+      ['membership', 'joining', 'enquiry', 'form'], ['Mitgliedschaft', 'beitreten', 'Anfrage', 'Formular'],
+      'On the page “Become a member” when you would like to talk first.', 'Auf der Seite „Mitglied werden“, wenn ihr erst ins Gespräch kommen möchtet.',
+      plain_section(('Membership enquiry', 'Mitgliedschaftsanfrage'), [h(t('Interested? Just ask', 'Interesse? Frag einfach'), 2), form('membership')], style='abschnitt-akzent-hell'), **sec6b('membership'))
+write('beitrittsantrag', 'Membership application', 'Beitrittsantrag', 'A binding application to join with address, date of birth and acceptance of the statutes.',
+      'Ein verbindlicher Antrag auf Mitgliedschaft mit Adresse, Geburtsdatum und Anerkennung der Satzung.',
+      ['membership', 'application', 'joining', 'form'], ['Mitgliedschaft', 'Antrag', 'beitreten', 'Formular'],
+      'If people can apply directly online. Link your statutes in the form.', 'Wenn man direkt online beitreten kann. Verlinke eure Satzung im Formular.',
+      plain_section(('Membership application', 'Beitrittsantrag'), [h(t('Apply for membership', 'Mitgliedschaft beantragen'), 2), form('application')]), **sec6b('membership'))
+write('spendenbox', 'Donation box', 'Spendenbox', 'Bank details with “Copy IBAN”, a QR code for banking apps and links to PayPal or donation platforms.',
+      'Bankverbindung mit „IBAN kopieren“, QR-Code für Banking-Apps und Links zu PayPal oder Spendenplattformen.',
+      ['donation', 'IBAN', 'QR code', 'GiroCode', 'PayPal'], ['Spende', 'IBAN', 'QR-Code', 'GiroCode', 'PayPal'],
+      'Wherever you ask for donations. The bank details come from the club data.', 'Überall, wo ihr um Spenden bittet. Die Bankverbindung kommt aus den Vereinsdaten.',
+      plain_section(('Donation box', 'Spendenbox'), [h(t('Donate now', 'Jetzt spenden'), 2),
+          p(t('Every donation helps us directly. Thank you very much!', 'Jede Spende hilft uns direkt. Vielen Dank!')),
+          '<!-- wp:wir-mittendrin/donation {"amounts":"25, 50, 100"} /-->']), **sec6b('donations'))
+
+PAGE6B = dict(category='wir-mittendrin-seiten', prefix='seite-', note='Seitenvorlage der Vorlagenbibliothek für ein Inhaltsmodul (Phase 6b, A09).', post_types=['page'], phase='6b')
+MPAGES6B = [
+    ('kontakt-formular', 'Contact with form', 'Kontakt mit Formular', 'Contact form with contact details, contact persons and the way to you.', 'Kontaktformular mit Kontaktdaten, Ansprechpersonen und dem Weg zu euch.',
+     ['contact', 'form', 'directions'], ['Kontakt', 'Formular', 'Anfahrt'], 'Your contact page with a form.', 'Eure Kontaktseite mit Formular.',
+     ['abschnitt-kontakt-formular', 'abschnitt-kartenlink'], 'forms'),
+    ('spenden-online', 'Donate with donation box', 'Spenden mit Spendenbox', 'What donations achieve, donation box with QR code and voices.', 'Was Spenden bewirken, Spendenbox mit QR-Code und Stimmen.',
+     ['donate', 'donation', 'QR code'], ['Spenden', 'Spende', 'QR-Code'], 'Ask for donations and make giving easy.', 'Um Spenden bitten und das Spenden leicht machen.',
+     ['abschnitt-einstieg-bild', 'zahlen-hell', 'abschnitt-spendenbox', 'abschnitt-erfahrungsberichte'], 'donations'),
+    ('mitglied-werden-formular', 'Become a member with form', 'Mitglied werden mit Formular', 'Benefits, types of membership, fees, questions and a membership enquiry.', 'Vorteile, Mitgliedschaftsarten, Beiträge, Fragen und eine Mitgliedschaftsanfrage.',
+     ['membership', 'joining', 'form'], ['Mitgliedschaft', 'beitreten', 'Formular'], 'Everything before joining, with a form at the end.', 'Alles vor dem Beitritt, am Ende mit Formular.',
+     ['abschnitt-vorteile', 'abschnitt-mitgliedsarten', 'abschnitt-beitraege-tabelle', 'abschnitt-faq', 'abschnitt-mitglied-anfrage'], 'membership'),
+]
+for slug, ti, ti_de, desc, desc_de, kw, kw_de, use, use_de, parts, module in MPAGES6B:
+    write(slug, f'Page: {ti}', f'Seite: {ti_de}', desc, desc_de, kw, kw_de, use, use_de, page(*parts), module=module, **PAGE6B)
+
+# --------------------------------------------------------------------------------------------
 # Inhaltsvorlagen für neue Einträge (A09.10 Projekt-Detailseite, A09.14 Veranstaltungsdetailseite)
 # --------------------------------------------------------------------------------------------
 INHALT = dict(category=CAT, prefix='inhalt-', phase='6a')

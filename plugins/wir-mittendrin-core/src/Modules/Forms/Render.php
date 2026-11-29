@@ -31,7 +31,10 @@ final class Render {
 	 */
 	public static function form( array $attributes ): string {
 		$form_id = (int) ( $attributes['formId'] ?? 0 );
-		$form    = $form_id ? get_post( $form_id ) : null;
+		if ( ! $form_id && ! empty( $attributes['kind'] ) ) {
+			$form_id = self::first_of_kind( (string) $attributes['kind'] );
+		}
+		$form = $form_id ? get_post( $form_id ) : null;
 		if ( ! $form instanceof \WP_Post || Module::TYPE !== $form->post_type || 'publish' !== $form->post_status ) {
 			return '';
 		}
@@ -192,6 +195,27 @@ final class Render {
 				$control = '<input type="' . esc_attr( $type ) . '" id="' . esc_attr( $id ) . '" name="' . esc_attr( $name ) . '" value="' . esc_attr( is_string( $value ) ? $value : '' ) . '"' . $extra . $req . $aria . $ph . $auto . '>';
 		}//end switch
 		return '<div class="' . esc_attr( $class ) . '"><label for="' . esc_attr( $id ) . '">' . esc_html( $label ) . $mark . '</label>' . $help_html . $error_html . $control . '</div>';
+	}
+
+	/**
+	 * Erstes veröffentlichtes Formular einer Art (für Vorlagen ohne gewähltes Formular).
+	 *
+	 * @param string $kind Art.
+	 */
+	public static function first_of_kind( string $kind ): int {
+		$ids = get_posts(
+			array(
+				'post_type'      => Module::TYPE,
+				'post_status'    => 'publish',
+				'posts_per_page' => 1,
+				'orderby'        => 'date',
+				'order'          => 'ASC',
+				'fields'         => 'ids',
+				'meta_key'       => 'wm_form_kind', // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key -- eine kleine Abfrage.
+				'meta_value'     => sanitize_key( $kind ), // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_value -- eine kleine Abfrage.
+			)
+		);
+		return $ids ? (int) $ids[0] : 0;
 	}
 
 	/**
