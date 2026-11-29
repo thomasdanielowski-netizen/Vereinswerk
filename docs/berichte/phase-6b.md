@@ -5,11 +5,11 @@
 | Phase | 6b – zweiter und letzter Teil von Phase 6 „Module“ (Plan §6.2, §7, §12, §13–13.3, §14, §16, §22; Plan „Teilphase 6b“ mit Freigabe 13) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-6b-formulare` (von `claude/phase-6a-module`) |
-| Stand | Version **0.8.0**; **kein CI-Lauf möglich** – GitHub Actions startet wegen eines Abrechnungsproblems im GitHub-Konto keine Jobs (Läufe 46212110193 und 46229220082, Abschnitt 4). Alle Ergebnisse in diesem Bericht stammen aus **lokalen Läufen**. |
+| Stand | Version **0.8.0**; CI-Lauf **46236345107** mit Baseline: **16 von 16 Jobs grün** (GitHub Actions läuft wieder), Referenzbilder übernommen; Prüflauf {{PRUEF}} (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe von 6b | ausstehend |
 
-> **Hinweis zum Teststatus:** Alle Tests in diesem Bericht sind automatisiert. Sie liefen lokal in nachgebildeten Browsern (Chromium, Firefox, WebKit) – „emuliert“ – mit SQLite statt MariaDB. Es gab keine Tests mit Menschen, keine Screenreader-Stichproben und keine echten Geräte. Der Header-Cache (LiteSpeed-ähnlich) ist **emuliert**, WP Super Cache, Yoast SEO, Complianz und WP Mail SMTP liefen als **echte Plugins**.
+> **Hinweis zum Teststatus:** Alle Tests in diesem Bericht sind automatisiert. Sie liefen lokal und in der CI in nachgebildeten Browsern (Chromium, Firefox, WebKit) – „emuliert“ –, lokal mit SQLite, in der CI zusätzlich mit MariaDB. Es gab keine Tests mit Menschen, keine Screenreader-Stichproben und keine echten Geräte. Der Header-Cache (LiteSpeed-ähnlich) ist **emuliert**; WP Super Cache, Yoast SEO, Complianz und WP Mail SMTP liefen als **echte Plugins**.
 
 ---
 
@@ -23,7 +23,8 @@
 - **SEO-Basis** (Beschreibung, Vorschaubild, strukturierte Daten) nur, solange kein SEO-Plugin aktiv ist – mit Yoast SEO keine doppelten Angaben.
 - **Verwaltung:** vier neue Bildschirme (Formulare, Spenden, Datenschutz, Suchmaschinen), Hinweise im Cockpit, Schnellstart „Kontaktseite“ und „Spendenseite“, zehn neue Vorlagen.
 - **Tests (lokal):** PHPUnit 262 (Abdeckung der Modul-Logik **86,0 %**), Vitest 87, E2E Chromium 102/102 (alle Specs), neue Specs zusätzlich in Firefox und WebKit; visuelle Prüfung der neuen Vorlagen in 4 Designs × 5 Breiten.
-- **Offen:** CI-Lauf, Referenzbilder der neuen Vorlagen, MariaDB-Job blockierend schalten (alles wegen des GitHub-Kontos), Nutzertest-Runde 2 (vorbereitet).
+- **CI wieder verfügbar:** Lauf 46236345107 mit allen 16 Jobs grün (PHPUnit unter PHP 8.3/8.4/8.5, Abdeckung 86,1 %; E2E in drei Engines; MariaDB). Der MariaDB-Job ist jetzt **blockierend** und prüft zusätzlich Formularspeicherung und Termin-Tabelle.
+- **Offen:** Nutzertest-Runde 2 (vorbereitet), Screenreader, echte Geräte.
 
 ---
 
@@ -122,7 +123,10 @@
 | PHPCS, PHPStan, Lint | ohne Befund |
 | Vorlagen | 177 Muster gültig, 149 Vorschaubilder aktuell (0,82 MB) |
 | Pakete | `wir-mittendrin-0.8.0.zip` (490 Dateien), `wir-mittendrin-core-0.8.0.zip` (227 Dateien, QR-Bibliothek mit Präfix und Lizenzen in `lib/`), `wir-mittendrin-beispielinhalte-0.8.0.zip`. Frische Installation (SQLite): **Theme Check** nur mit der zugelassenen Meldung zu „Update URI“; **Plugin Check** ohne Fehler außer „Update URI“, dazu die zwei bekannten Leistungshinweise zu `post__not_in` (6a). Erst gemeldet: 26 Fehler „Ausnahmetext nicht maskiert“ in der QR-Bibliothek – die Texte werden nie ausgegeben; die Regel ist nur für diese Bibliotheksdateien abgeschaltet (ADR-008). **Durchlauf mit dem ZIP per WP-CLI:** Kontaktformular mit Speicherung abgeschickt (kein Klartext in der Datenbank), Datenschlüssel gewechselt (Einsendung danach mit `d2` lesbar), Plugin deaktiviert (Einsendungen und Schlüsselbund bleiben), wieder aktiviert (lesbar); deutsche Übersetzung aus dem ZIP („Formular aktualisiert.“). |
-| CI | **Nicht möglich.** Lauf 46229220082 (Commit `b8a2099`, `[visual-baseline]` für die 24 fehlenden 6a-Bilder) und alle späteren: GitHub meldet „The job was not started because recent account payments have failed or your spending limit needs to be increased.“ Das ist eine Einstellung deines GitHub-Kontos; ich kann sie nicht ändern. Damit fehlen: der Lauf mit PHP 8.4/8.5 und MariaDB, Theme Check im CI, die Referenzbilder und der Prüflauf. |
+| CI 1 (Baseline) | Lauf **46236345107** (Commit `f9aa472`, `[visual-baseline]`): **16 von 16 Jobs grün** – PHPUnit unter PHP 8.3/8.4/8.5 (262 Tests; Abdeckung der Modul-Logik mit PHP 8.3 **86,1 %**, Prüfung ≥ 80 % bestanden), PHPCS/PHPStan (PHP 8.3–8.6), **E2E Chromium, Firefox und WebKit (alle Specs)**, Lint/Unit/Build, Paketbau mit Theme- und Plugin-Check, UX-Entwurf, Projektprüfungen, visuelle Prüfung, wp-env mit **MariaDB 12.3**. Die vorher gesperrten Läufe 46212110193 und 46229220082 (Abrechnung im GitHub-Konto) sind damit erledigt. |
+| Baseline | Aus Lauf 46236345107 übernommen: **169 Referenzbilder**. Neu (96): die 24 fehlenden Veranstaltungs- und Kalenderbilder aus 6a, 32 aus `forms.visual` (390 px), 40 für die zehn neuen Vorlagen. Geändert (73), durchgesehen: neuer Menüpunkt „Formulare“ in der WordPress-Seitenleiste (alle Verwaltungsbilder, 0,13 %), vier neue Unterpunkte unter „Webseite verwalten“ (768 px: Menü bricht um), zehn statt acht Schnellstart-Abläufe, sonst Kantenglättung der Schrift unter 1 % (Inhaltsvorlagen „Veranstaltung“ und „Projekt“: 1–4 %, eine Zeile 1 px höher; Beitragslisten). Keine ungewollte Änderung. |
+| MariaDB blockierend | Nach dem grünen Lauf ohne `continue-on-error`. Neu im Job: Formularmodul (verschlüsselt speichern ohne Klartext, Datenschlüssel wechseln, Plugin deaktivieren und wieder aktivieren – Nachricht lesbar) und Termin-Tabelle (wöchentliche Serie über die Sommerzeit-Umstellung in UTC). Beide Schritte vorher lokal mit genau den Befehlen aus dem Workflow geprüft. |
+| CI 2 (Prüflauf) | {{PRUEF}} |
 
 ---
 
@@ -150,7 +154,7 @@
 
 ## 6. Verbleibende Einschränkungen
 
-- **Ohne CI** fehlen der Nachweis unter PHP 8.4/8.5 und mit MariaDB (wp-env), der Theme Check im CI und die Referenzbilder (Abschnitt 4). Der MariaDB-Job bleibt deshalb vorerst nicht blockierend (ADR-024: „vor Phase 6 blockierend“ – offen).
+- **MariaDB:** geprüft werden Aktivierung, Formularmodul und Termin-Tabelle; die übrigen Abfragen laufen in PHPUnit und E2E nur mit SQLite.
 - **Proof-of-Work** ist standardmäßig aus; ohne JavaScript gelten nur die übrigen Prüfungen (dokumentiert).
 - **sodium:** Fehlt die Erweiterung beim Hoster, bleibt das Speichern gesperrt (Hinweis im Cockpit), Nachrichten gehen per E-Mail.
 - **Einbettungen mit Einwilligungs-Plugin:** automatisch geprüft nur mit Complianz; Real Cookie Banner in Phase 8, Borlabs (kostenpflichtig) nicht in der CI.
@@ -168,35 +172,33 @@
 | A42 (Integrationen), A41.11 (Mehrsprachigkeit), A30.15, A31.15 | in Arbeit: in 6b mit den vier gewählten Plugins geprüft; Matrix in Phase 8 |
 | Q3.06 (Metadaten über die Beitragssperre) | Formulare angeschlossen |
 | A43.31–43, E11.05/06/09 (Nutzertest-Runde 2) | vorbereitet; Durchführung nur mit Menschen |
-| CI-Nachweise (MariaDB blockierend, Referenzbilder 6a und 6b) | offen, wegen des GitHub-Kontos |
+| CI-Nachweise (MariaDB blockierend, Referenzbilder 6a und 6b) | erledigt (Lauf 46236345107, Prüflauf siehe Abschnitt 4) |
 
-**Backlog gesamt:** 350 offen · 119 in Arbeit · 102 umgesetzt · 990 abgenommen · 1 verschoben → 1.1 (von 1562). Teststatus: 824 automatisiert – bestanden (in 6b nur lokal), 1 manuell – bestanden, 627 geplant, 110 ohne Test („–“).
+**Backlog gesamt:** 350 offen · 119 in Arbeit · 102 umgesetzt · 990 abgenommen · 1 verschoben → 1.1 (von 1562). Teststatus: 824 automatisiert – bestanden, 1 manuell – bestanden, 627 geplant, 110 ohne Test („–“).
 
 ### Bilanz Phase 6 (6a + 6b)
 
 - **Module im Begleitplugin:** Förderprojekte, Veranstaltungen, Team und Vorstand, Partner und Sponsoren (6a); Formulare, Spenden, Mitgliedschaft, Datenschutz-Einbettungen, SEO-Basis, Integrationen (6b) – alle einzeln abschaltbar, Inhalte bleiben beim Ausschalten und beim Theme-Wechsel erhalten.
 - **Vorlagen:** 177 Muster (36 davon neu in Phase 6: 26 in 6a, 10 in 6b); 149 Vorschaubilder.
 - **Schnellstart:** zehn Abläufe.
-- **Tests:** PHPUnit von 140 (Ende Phase 5) über 209 (6a) auf 262; E2E 102 Tests je Engine in Chromium (lokal); Abdeckung der Modul-Logik 87,6 % (6a, CI) bzw. 86,0 % (6b, lokal).
+- **Tests:** PHPUnit von 140 (Ende Phase 5) über 209 (6a) auf 262; E2E 102 Tests je Engine, in der CI in Chromium, Firefox und WebKit grün; Abdeckung der Modul-Logik 87,6 % (6a) bzw. 86,1 % (6b, CI).
 - **Abweichungen vom Plan:** 6a in ADR-034 (angenommen mit Freigabe 13); 6b: Absendeweg (ADR-006), Wiederherstellung per Schlüsselpaar (ADR-017), Mail-Empfänger in Node (ADR-024).
 
 ---
 
 ## 8. Nächste Schritte (nach deiner Freigabe)
 
-1. **GitHub Actions wieder freischalten.** Danach: ein Lauf mit `[visual-baseline]` (fehlende 6a-Bilder und neue 6b-Bilder), Durchsicht, Prüflauf; MariaDB-Job blockierend schalten. Das Ergebnis trage ich in diesen Bericht nach.
-2. **Phase 7 planen:** Demoinhalte und Migration (Demos je Design, Feinschliff Tradition, Mapping der Referenzseite, Import und Export) laut Plan §22.
+1. **Phase 7 planen:** Demoinhalte und Migration (Demos je Design, Feinschliff Tradition, Mapping der Referenzseite, Import und Export) laut Plan §22.
 
 **Bitte prüfen und entscheiden:**
-1. **GitHub-Konto:** Bitte unter „Settings › Billing and plans“ die Zahlung bzw. das Ausgabenlimit für Actions prüfen.
-2. **Freigabe von 6b:** Probier auf deiner Testinstallation (ZIP-Pakete 0.8.0 kommen mit diesem Bericht):
+1. **Freigabe von 6b:** Probier auf deiner Testinstallation (ZIP-Pakete 0.8.0 kommen mit diesem Bericht):
    - Schnellstart › „Meine Kontaktseite“, veröffentlichen und abschicken (auch mit ausgeschaltetem JavaScript).
    - Im Formular „Nachrichten auch auf der Webseite speichern“ einschalten; unter Webseite verwalten › Formulare den Wiederherstellungsschlüssel anlegen.
    - Schnellstart › „Meine Spendenseite“ und den GiroCode mit deiner Banking-App lesen.
    - Ein YouTube-Video einbetten und prüfen, dass erst der Klick lädt.
    - Anleitung: `docs/testinstallation/schluesselverwaltung.md`.
-3. **ADR-006 und ADR-017:** Einverstanden mit dem Absendeweg (POST an die Seite statt `admin-post.php`/`fetch`) und der Wiederherstellung per Schlüsselpaar?
-4. **Nutzertest-Runde 2:** Die Unterlagen liegen in `docs/tests/nutzertests/runde-2/`. Möchtest du die Runde vor Phase 7 durchführen oder gemeinsam mit Runde 3?
+2. **ADR-006 und ADR-017:** Einverstanden mit dem Absendeweg (POST an die Seite statt `admin-post.php`/`fetch`) und der Wiederherstellung per Schlüsselpaar?
+3. **Nutzertest-Runde 2:** Die Unterlagen liegen in `docs/tests/nutzertests/runde-2/`. Möchtest du die Runde vor Phase 7 durchführen oder gemeinsam mit Runde 3?
 
 ---
 
@@ -205,7 +207,7 @@
 | Commit | Inhalt |
 |---|---|
 | `551de37` | Freigabe 13 dokumentiert (6a abgenommen, ADR-034/007 entschieden, OE-04, Plan 6b) |
-| `b8a2099` | CI-Lauf mit Baseline für die fehlenden 6a-Bilder (nicht gestartet: GitHub-Konto) |
+| `b8a2099` | CI-Lauf mit Baseline für die fehlenden 6a-Bilder (nicht gestartet: Abrechnung im GitHub-Konto, später nachgeholt) |
 | `d1156af` | Schlüsselverwaltung und Formularmodul |
 | `649bfcc` | Spendenbox mit EPC-QR-Code, Modul Mitgliedschaft, Editor-Panel der Formulare |
 | `57beb29` | Vorlagen mit Formular und Spendenbox, Formularblock mit Formularart |
@@ -215,4 +217,7 @@
 | `66b2cdd` | E2E Formulare (Cache-Matrix, Spamschutz, Einsendungen privat) |
 | `7a4136d` | E2E Spenden, Einbettungen, SEO, Complianz, Yoast, WP Mail SMTP, Verwaltung, Schnellstart |
 | `3d66344` | E2E Formularaufbau im Editor, Rechteprüfung aller REST-Routen, visuelle Prüfung, Korrekturen (Fehlerübersicht, Meldungen nach dem Speichern, Plugin Check) |
-| (dieser) | Doku, Backlog, Testkatalog, Version 0.8.0, Bericht mit Bildschirmfotos |
+| `ceca8ab` | Doku, Backlog, Testkatalog, Version 0.8.0, Bericht mit Bildschirmfotos |
+| `f9aa472` | CI-Lauf 46236345107 mit Baseline (16/16 grün) |
+| `cbb3234` | MariaDB-Job blockierend, prüft Formularmodul und Termin-Tabelle |
+| (dieser) | 169 Referenzbilder aus Lauf 46236345107, Bericht, Backlog und Testkatalog mit CI-Ergebnis; Prüflauf |
