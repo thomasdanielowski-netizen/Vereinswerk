@@ -1,5 +1,5 @@
 /**
- * Phase 8-1: Extremdaten (T-E2E-EXTREME-CONTENT, automatisierter Teil von T-MAN-EXTREME-CONTENT;
+ * Phase 8-1: Extremdaten (automatisierter Teil von T-MAN-EXTREME-CONTENT;
  * A43.19–A43.25). Sehr lange Titel und Wörter, fehlende Bilder, viele Projekte und Beiträge und
  * leere Archive: Die Seiten antworten, haben genau eine H1 und laufen bei 390 und 1440 px nicht
  * seitlich über. PHP-Meldungen prüft der CI-Schritt nach den E2E-Tests (debug.log).
