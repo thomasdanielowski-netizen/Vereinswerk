@@ -23,7 +23,6 @@ class ToolbarTest extends WP_UnitTestCase {
 
 	private function reset_printed(): void {
 		$prop = new ReflectionProperty( Toolbar::class, 'printed' );
-		$prop->setAccessible( true );
 		$prop->setValue( null, false );
 	}
 

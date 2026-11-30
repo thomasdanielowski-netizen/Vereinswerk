@@ -147,6 +147,8 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 | „Hoher Kontrast“ übersetzt als „Kontrastreich“ (vorhandener Text), „Start“ als „Beginn“ | Sichtprüfung | behoben (eigener Kontext) |
 | Feld „Fassungen“ im Editor nicht sichtbar, solange die Seitenleiste „Seitenaufbau“ offen ist | E2E | Test öffnet die Einstellungen; Verhalten des Editors unverändert |
 | Hinweis „Leiste ist aus“ zählte als offener Einrichtungsschritt (4 → 5) | PHPUnit `AdminRestTest` | behoben (Gruppe „Inhalte“) |
+| Erzeugen der neuen Vorlage entfernte vorhandene Übersetzungen der Vorlagen (z. B. „Mitgliedschaft“ wurde zu „Art der Mitgliedschaft“) | Bildvergleich (CI-Lauf 46324934328) | behoben: alte Einträge wiederhergestellt; Abgleich aller Übersetzungen mit dem Stand vor 7b-2 ohne Abweichung |
+| PHP-Test nutzte `ReflectionProperty::setAccessible()` (in PHP 8.5 veraltet) | CI (PHPUnit, PHP 8.5) | behoben |
 
 ---
 
