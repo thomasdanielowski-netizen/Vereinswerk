@@ -323,4 +323,21 @@ class SecurityAuditTest extends WP_UnitTestCase {
 			$this->assertSame( $changes, $clean->invoke( null, $changes ), 'mit edit_css unverändert' );
 		}
 	}
+
+	public function test_retention_purge_runs_while_forms_module_is_off(): void {
+		$expired = self::factory()->post->create(
+			array(
+				'post_type'   => 'vw_submission',
+				'post_status' => 'private',
+			)
+		);
+		update_post_meta( $expired, '_wm_expires', time() - DAY_IN_SECONDS );
+		update_option( 'wir_mittendrin_settings_modules', array( 'values' => array( 'forms' => false ) ) );
+		remove_all_actions( \WirMittendrin\Core\Modules\Forms\Submissions::CRON );
+		\WirMittendrin\Core\Modules\ModuleRegistry::boot_modules();
+		$this->assertNotFalse( has_action( \WirMittendrin\Core\Modules\Forms\Submissions::CRON ), 'Auftrag registriert' );
+		do_action( \WirMittendrin\Core\Modules\Forms\Submissions::CRON );
+		$this->assertNull( get_post( $expired ), 'abgelaufene Einsendung gelöscht' );
+		delete_option( 'wir_mittendrin_settings_modules' );
+	}
 }

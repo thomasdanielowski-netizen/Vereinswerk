@@ -73,6 +73,10 @@ class DemoTest extends WP_Test_REST_TestCase {
 		$this->assertSame( self::SET, get_post_meta( $start->ID, Fingerprint::META, true ) );
 		$this->assertTrue( Fingerprint::unchanged( $start ) );
 		$this->assertStringNotContainsString( '{{', $start->post_content );
+		// Banner ohne Bild-ID: beim Import mit dem Anhang verknüpft (srcset, Laden nach Bedarf, Phase 8-3).
+		$cover = array_values( array_filter( parse_blocks( $start->post_content ), static fn( $b ) => 'core/cover' === $b['blockName'] ) )[0] ?? array();
+		$this->assertGreaterThan( 0, (int) ( $cover['attrs']['id'] ?? 0 ), 'Cover mit Anhang' );
+		$this->assertStringContainsString( 'wp-image-' . $cover['attrs']['id'], (string) $cover['innerHTML'] );
 		$this->assertStringContainsString( 'href="' . get_permalink( $this->page( 'demo-ueber-uns' ) ) . '"', $start->post_content, 'Link auf eine später angelegte Seite' );
 		$this->assertSame( 'page', get_option( 'show_on_front' ) );
 		$this->assertSame( $start->ID, (int) get_option( 'page_on_front' ) );

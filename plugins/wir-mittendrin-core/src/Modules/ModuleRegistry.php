@@ -131,6 +131,17 @@ final class ModuleRegistry {
 		if ( self::enabled( 'events' ) ) {
 			Events\Occurrences::install();
 		}
+		// Aufbewahrungsfrist der Einsendungen gilt auch bei ausgeschaltetem Formularmodul: Sonst
+		// blieben personenbezogene Daten über die zugesagte Frist hinaus gespeichert
+		// (Sicherheitsaudit Phase 8-2). Bei eingeschaltetem Modul registriert es den Auftrag selbst.
+		if ( ! self::enabled( 'forms' ) ) {
+			add_action(
+				Forms\Submissions::CRON,
+				static function (): void {
+					Forms\Submissions::purge_expired();
+				}
+			);
+		}
 		Query::register();
 		Templates::register();
 		Editor::register();

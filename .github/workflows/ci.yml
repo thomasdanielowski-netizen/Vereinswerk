@@ -207,6 +207,39 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: demo-ganzseiten, path: test-results/visual/demo/ }
+      # Ungeklärter Hänger bei Lebensfreude (Läufe 46424584418, 46429641741, Phase 8-1):
+      # Protokoll des PHP-Servers und die Fehlerkontexte sichern, wenn der Job scheitert.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: demo-fehlerkontext
+          path: |
+            .local/server.log
+            test-results/visual/demo-output/
+
+  # Phase 8-3 (Freigabe 19): Lighthouse gegen die vier Demo-Webseiten, mobil und am Computer.
+  # Nur die eigene CI, kein Upload. Vorerst nicht blockierend, bis die Messwerte stabil sind
+  # (Budgets: Entwicklungsplan §16); der Bericht liegt als Artefakt bei.
+  performance:
+    name: Performance (Lighthouse, Demo-Webseiten)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Wie ein üblicher Webhoster: Text und HTML komprimiert (Budgets gelten für gzip).
+      - run: WIR_MITTENDRIN_COMPRESS=1 npm run env:start
+      - name: Lighthouse, 4 Designs × 4 Seiten × mobil/Computer (T-PERF-LIGHTHOUSE)
+        run: WP_BASE_URL=http://localhost:8889 node tools/perf/lighthouse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse, path: test-results/perf/ }
 
   ux:
     name: UX-Entwürfe (Build, axe, Tastaturabläufe)
