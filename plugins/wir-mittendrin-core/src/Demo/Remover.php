@@ -322,7 +322,7 @@ final class Remover {
 				clean_post_cache( (int) $id );
 			}
 			$done[] = get_the_title( (int) $id );
-		}
+		}//end foreach
 		unset( $state['drafted'] );
 
 		// Optionen, die der Import gesetzt hat (z. B. Titel der Webseite): zurück, solange unverändert.

@@ -438,7 +438,7 @@ final class Importer {
 					'modified_gmt' => (string) $post->post_modified_gmt,
 				),
 			);
-		}
+		}//end foreach
 		return array();
 	}
 

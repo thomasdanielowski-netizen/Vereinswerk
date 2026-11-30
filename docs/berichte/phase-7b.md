@@ -299,3 +299,37 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 
 - CI: Lauf 46381174260 mit `[visual-baseline]`: 17/17. Referenzbilder übernommen (Commit ad7de54): 12 neue Bilder des Kopfbereichs beim Scrollen, Verwaltung „Kopfbereich“ mit neuer Karte, zwei Formular-Fehlerseiten (die Seite ist dort gescrollt: jetzt kompakter Kopf). In allen übrigen geänderten Bildern ist der normale Kopfbereich pixelgleich (Abweichung unter der Schwelle). **Kontrolllauf 46385603937 ohne Marker: 17/17 Jobs grün.**
 - ZIPs (`dist/`): `wir-mittendrin-0.10.2.zip`, `wir-mittendrin-core-0.10.2.zip`, `wir-mittendrin-beispielinhalte-0.10.2.zip`, `wir-mittendrin-import-wir-mittendrin-0.10.2.zip`. Sie enthalten auch Änderung W-1 (0.10.1).
+
+---
+
+## 12. Nachtrag: Freigaben 15 und 18, Nachbesserungen (Version 0.10.3, 30.11.2026)
+
+**Freigaben:** Freigegeben sind Phase 7 (Freigabe 15) sowie die Änderungen W-1 und K-1 mit Version 0.10.2 (Freigabe 18). Alle Entscheidungen stehen in `docs/projekt/ergaenzungen-freigaben.md`, Abschnitt „Freigabe 15 und Freigabe 18“.
+
+Im Backlog sind damit 69 Einträge abgenommen: 61 aus Phase 7, 8 aus W-1 und K-1.
+
+> **Teststatus:** emuliert (Playwright mit Chromium, Firefox, WebKit). Die Live-Webseite wurde nicht aufgerufen und nicht verändert.
+
+### 12.1 Nachbesserungen
+
+| Entscheidung | Umsetzung | Nachweis |
+|---|---|---|
+| Silbentrennung: nur lange Wörter | Überschriften: `hyphenate-limit-chars: 10 4 4` (Chromium, Firefox), `-webkit-hyphenate-limit-before/after: 4` (WebKit) | „außen“ bleibt in allen drei Browsern ganz, solange es in die Zeile passt (gemessen); H1 der Tradition-Demo bei 390 px: „Mittendrin statt / außen vor“ |
+| Tradition-Demo: 5 Menüpunkte | wie die Referenz: Haus Beispielhof · Über uns · Förderprojekte · Freunde & Förderer · Kontakt. Die Planskizze nannte Aktuelles und Mitmachen; die Referenz hat stattdessen „Freunde & Förderer“, dem folgt die Demo | bei 1440 px eine Zeile ohne Menü-Button (gemessen) |
+| Beitragstabelle (Mitgliedsbeiträge) als Karten | neuer Tabellenstil „Gestreift, auf Smartphones als Karten“. Ein Render-Filter setzt die Spaltenköpfe als `data-label`. CSS unter 600 px zeigt je Zeile eine Karte, mit der Überschrift vor jedem Wert. Angewendet in der Vorlage „Mitgliedsbeiträge“ und damit auf den Mitmachen-Seiten aller vier Demos | 390 px ohne seitliches Scrollen (gemessen; zuerst 13–17 px Überlauf durch `width: 100%` mit Rand, behoben); die Tabelle bleibt für Screenreader eine Tabelle |
+| „Hello world!“ beim Demo-Import | Ist der Beispielbeitrag unverändert, setzt der Import ihn auf Entwurf. Beim Entfernen wird er wieder veröffentlicht, mit seiner ursprünglichen Änderungszeit, damit er beim nächsten Import wieder als unverändert gilt. Bearbeitete Beispielbeiträge bleiben unberührt | Tradition und Klarheit nacheinander: Entwurf → veröffentlicht → Entwurf → veröffentlicht (lokal gemessen) |
+
+**Abweichung vom Plan:** Die Vorschau des Entfernens nennt den Beispielbeitrag nicht eigens. Er erscheint nach dem Entfernen in der Liste „zurückgenommen“; die Oberfläche musste dafür nicht geändert werden.
+
+### 12.2 Tests
+
+| Test | Ergebnis |
+|---|---|
+| PHPUnit | **323/323**. Neu: `TableCardsTest` (4) prüft Stil, Spaltenköpfe, `colspan` und unveränderte andere Tabellen. `DemoTest` hat 2 neue Fälle zum Beispielbeitrag |
+| Vitest, Lint, PHPStan, `npm run check` | bestanden; Vorschaubilder der drei betroffenen Vorlagen neu erzeugt |
+| Demo-Webseiten (`demo-sites.visual.js`) | ergänzt um Tradition-Menü, H1 ohne Trennung, Tabelle als Karten und den Beispielbeitrag nach Import und Entfernen; Lauf in der CI auf frischer Installation, siehe 12.3 |
+| E2E gesamt Chromium (lokal) | siehe 12.3 |
+
+### 12.3 CI und Pakete
+
+- folgt nach dem Lauf.

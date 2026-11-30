@@ -6,6 +6,20 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.3] – 30.11.2026 (Nachbesserungen nach Freigabe 15 und 18; nicht für den Produktivbetrieb)
+
+### Changed
+- Überschriften trennen nur noch lange Wörter (ab 10 Zeichen, mindestens 4 Zeichen vor und nach dem Trennstrich): kurze Wörter wie „außen“ bleiben ganz, lange wie „Nachbarschaftszentrum“ passen weiter auf schmale Bildschirme
+- Tradition-Demo: Hauptmenü mit 5 Punkten wie die Referenz (Haus Beispielhof, Über uns, Förderprojekte, Freunde & Förderer, Kontakt); auf dem Computer in einer Zeile ohne Menü-Button
+- Vorlage „Mitgliedsbeiträge“ und die Mitmachen-Seiten aller Demos: Tabelle auf Smartphones als Karten (je Zeile eine Karte mit Spaltenüberschrift vor jedem Wert) statt seitlich scrollbar
+
+### Added
+- Tabellenstil „Gestreift, auf Smartphones als Karten“: gestreifte Tabelle auf großen Bildschirmen, Karten unter 600 px; die Tabelle bleibt für Screenreader eine Tabelle
+- Demo-Import: Der unveränderte WordPress-Beispielbeitrag („Hello world!“ bzw. „Hallo Welt!“) wird Entwurf, damit er nicht zwischen den Demo-Beiträgen steht; beim Entfernen der Demo wird er wieder veröffentlicht (mit seiner ursprünglichen Änderungszeit). Bearbeitete Beispielbeiträge bleiben unberührt
+
+### Fixed
+- Tabellen im Stil „als Karten“ ohne seitlichen Überlauf auf 390 px (gemessen)
+
 ## [0.10.2] – 30.11.2026 (Änderung K-1 nach Freigabe 17, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Changed

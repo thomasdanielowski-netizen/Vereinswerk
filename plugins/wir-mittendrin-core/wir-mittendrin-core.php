@@ -3,7 +3,7 @@
  * Plugin Name:       Wir-mittendrin Core
  * Plugin URI:        https://github.com/thomasdanielowski-netizen/Vereinswerk
  * Description:       Companion plugin for the Wir-mittendrin theme: projects, events, team, partners, donations, membership and privacy-friendly forms. Content stays available when the theme is changed.
- * Version:           0.10.2
+ * Version:           0.10.3
  * Update URI:        https://github.com/thomasdanielowski-netizen/Vereinswerk
  * Requires at least: 7.1
  * Requires PHP:      8.3
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'WIR_MITTENDRIN_CORE_VERSION', '0.10.2' );
+define( 'WIR_MITTENDRIN_CORE_VERSION', '0.10.3' );
 define( 'WIR_MITTENDRIN_CORE_FILE', __FILE__ );
 define( 'WIR_MITTENDRIN_CORE_DIR', __DIR__ );
 

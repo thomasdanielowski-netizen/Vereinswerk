@@ -1,6 +1,6 @@
 # Nutzertest-Runde 2 – Vorbereitung, Ablage und Auswertung
 
-**Status: vorbereitet, nicht durchgeführt** (Teilphase 6b, Version 0.8.0; **auf Version 0.9.0 gebracht in Phase 7**, 29.11.2026). **Termin (Freigabe 14):** gemeinsam mit Runde 1 nach Phase 7. Es liegen keine Protokolle vor. Die Runde braucht echte Testpersonen aus dem Verein; Claude kann sie nicht durchführen (BE-01).
+**Status: vorbereitet, nicht durchgeführt** (Teilphase 6b, Version 0.8.0; **auf Version 0.9.0 gebracht in Phase 7**, 29.11.2026; **auf Version 0.10.3 gebracht am 30.11.2026**). **Durchführung (Freigabe 15): in Phase 8 zusammen mit Runde 1 und 3.** **Termin (Freigabe 14):** gemeinsam mit Runde 1 nach Phase 7. Es liegen keine Protokolle vor. Die Runde braucht echte Testpersonen aus dem Verein; Claude kann sie nicht durchführen (BE-01).
 
 - **Leitfaden (Ablauf, Rollen, Einverständnis):** [docs/ux/testleitfaden.md](../../../ux/testleitfaden.md) – gilt unverändert auch für Runde 2.
 - **Protokollbogen:** [protokoll-vorlage.md](../protokoll-vorlage.md)
@@ -23,7 +23,7 @@
 
 ## Startzustand
 
-1. Frische Testinstallation mit den Paketen 0.9.0 (siehe [docs/testinstallation](../../../testinstallation/README.md)), Sprache Deutsch, Design „Gemeinschaft“. **Keine Demo-Webseite importieren:** Die Aufgaben 4 und 5 brauchen die Box „Mitglied werden“ im Kartenraster des Beispielvereins; in der Demo „Gemeinschaft“ ist „Mitglied werden“ ein Abschnitt, keine Box.
+1. Frische Testinstallation mit den Paketen 0.10.3 (siehe [docs/testinstallation](../../../testinstallation/README.md)), Sprache Deutsch, Design „Gemeinschaft“. **Keine Demo-Webseite importieren:** Die Aufgaben 4 und 5 brauchen die Box „Mitglied werden“ im Kartenraster des Beispielvereins; in der Demo „Gemeinschaft“ ist „Mitglied werden“ ein Abschnitt, keine Box.
 2. Hilfs-Plugin „Wir-mittendrin – Beispielinhalte und Startzustand“ aktivieren und unter Werkzeuge › Wir-mittendrin-Startzustand „Beispielverein“ herstellen.
 3. Webseite verwalten › Module: alle Module an; „Beispielinhalte anlegen“ (3 Projekte, 4 Termine, 6 Personen, 6 Partner, ein Kontaktformular).
 4. Startseite aus dem Layout „Klassisch“ mit den Abschnitten „Projekte als Karten“, „Kommende Termine als Liste“ und dem Kartenraster mit der Box „Mitglied werden“.
