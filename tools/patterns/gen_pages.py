@@ -76,11 +76,11 @@ def placeholder(text_en, text_de):
     return p(t(text_en, text_de), cls='wm-placeholder')
 
 
-def table(head, rows, caption=None):
+def table(head, rows, caption=None, style='stripes'):
     th = ''.join(f'<th>{c}</th>' for c in head)
     tr = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
     cap = f'<figcaption class="wp-element-caption">{caption}</figcaption>' if caption else ''
-    return ('<!-- wp:table {"hasFixedLayout":false,"className":"is-style-stripes"} -->\n<figure class="wp-block-table is-style-stripes"><table>'
+    return (f'<!-- wp:table {{"hasFixedLayout":false,"className":"is-style-{style}"}} -->\n<figure class="wp-block-table is-style-{style}"><table>'
             f'<thead><tr>{th}</tr></thead><tbody>{tr}</tbody></table>{cap}</figure>\n<!-- /wp:table -->')
 
 
@@ -141,7 +141,8 @@ write('beitraege-tabelle', 'Membership fees', 'Mitgliedsbeiträge', 'A clear tab
                  [t('Family', 'Familie'), '36 €', t('all people in one household', 'alle Personen eines Haushalts')],
                  [t('Supporting member', 'Fördermitglied'), t('from 60 €', 'ab 60 €'), t('without voting rights', 'ohne Stimmrecht')]],
                 t('Fees are due once a year. The board can reduce or waive them in individual cases.',
-                  'Die Beiträge sind einmal im Jahr fällig. Der Vorstand kann sie im Einzelfall senken oder erlassen.'))]), **sec('informationen'))
+                  'Die Beiträge sind einmal im Jahr fällig. Der Vorstand kann sie im Einzelfall senken oder erlassen.'),
+                style='karten-mobil')]), **sec('informationen'))
 
 # Bankverbindung (A16.18, A23.01) – Werte aus den Vereinsdaten
 write('bankverbindung', 'Bank details', 'Bankverbindung', 'Account holder, IBAN and BIC from the club data with a note on the purpose of payment.',

@@ -137,6 +137,7 @@ final class Importer {
 		$this->second_pass();
 		$this->menu();
 		$this->options();
+		$state['drafted']       = $this->hide_sample_post();
 		$state['options_after'] = $this->site_title();
 		$state['settings']      = $this->settings();
 
@@ -399,6 +400,46 @@ final class Importer {
 		if ( ! is_wp_error( $id ) && $id ) {
 			$this->created[] = (int) $id;
 		}
+	}
+
+	/**
+	 * Beispielbeitrag einer frischen WordPress-Installation („Hello world!“ bzw. „Hallo Welt!“)
+	 * auf Entwurf setzen, damit er nicht zwischen den Demo-Beiträgen steht (Freigabe 15). Nur,
+	 * wenn er veröffentlicht und nie bearbeitet wurde; das Entfernen der Demo stellt ihn wieder
+	 * her (Remover::restore_state). Andere Inhalte bleiben unberührt (ADR-021).
+	 *
+	 * @return array<int,array{after:string,modified:string,modified_gmt:string}> Beitrags-ID =>
+	 *         Änderungszeit nach dem Umstellen und die ursprüngliche Änderungszeit.
+	 */
+	private function hide_sample_post(): array {
+		foreach ( array( 'hello-world', 'hallo-welt' ) as $slug ) {
+			$post = get_page_by_path( $slug, OBJECT, 'post' );
+			if ( ! $post instanceof \WP_Post || 'publish' !== $post->post_status || $post->post_modified_gmt !== $post->post_date_gmt || '' !== (string) get_post_meta( (int) $post->ID, Fingerprint::META, true ) ) {
+				continue;
+			}
+			$result = wp_update_post(
+				array(
+					'ID'          => (int) $post->ID,
+					'post_status' => 'draft',
+				),
+				true
+			);
+			if ( is_wp_error( $result ) || ! $result ) {
+				continue;
+			}
+			$after = get_post( (int) $post->ID );
+			if ( ! $after instanceof \WP_Post ) {
+				return array();
+			}
+			return array(
+				(int) $post->ID => array(
+					'after'        => (string) $after->post_modified_gmt,
+					'modified'     => (string) $post->post_modified,
+					'modified_gmt' => (string) $post->post_modified_gmt,
+				),
+			);
+		}
+		return array();
 	}
 
 	/**

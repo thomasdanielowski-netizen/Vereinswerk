@@ -731,8 +731,6 @@
 				"startseite-ausfuehrlich"
 			],
 			"front": true,
-			"menu": 1,
-			"menu_label": "Start",
 			"replace": {
 				"Willkommen in unserem Verein": "Mittendrin statt außen vor",
 				"Hier erfährst du, wer wir sind, was wir tun und wie du mitmachen kannst.": "Der Verein Miteinander im Haus Beispielhof fördert Teilhabe und Lebensfreude der Menschen, die hier wohnen.",
@@ -747,12 +745,12 @@
 			"patterns": [
 				"seite-ueber-uns"
 			],
-			"menu": 2,
 			"replace": {
 				"Beschreibe in zwei, drei Sätzen, worum es auf dieser Seite geht und was Besucherinnen und Besucher hier erwartet.": "Wir sind Angehörige, Mitarbeitende, Nachbarn und Freunde des Hauses Beispielhof.",
 				"Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eures Vereins sprechen würdest.": "Seit 1999 sammeln wir Spenden und packen mit an, damit die Menschen im Haus mittendrin im Leben stehen – mit Ausflügen, Festen und besonderen Angeboten, die über die normale Betreuung hinausgehen."
 			},
-			"append": "<!-- wp:group {\"align\":\"full\",\"className\":\"is-style-abschnitt-hell\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull is-style-abschnitt-hell\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Mehr über uns</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"{{page:vorstand}}\">Vorstand und Ansprechpersonen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:partner}}\">Partner und Förderer</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:galerie}}\">Bildergalerie</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:faq}}\">Häufige Fragen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:downloads}}\">Satzung und Formulare</a></li>\n<!-- /wp:list-item -->\n</ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->"
+			"append": "<!-- wp:group {\"align\":\"full\",\"className\":\"is-style-abschnitt-hell\",\"layout\":{\"type\":\"constrained\"}} -->\n<div class=\"wp-block-group alignfull is-style-abschnitt-hell\"><!-- wp:heading -->\n<h2 class=\"wp-block-heading\">Mehr über uns</h2>\n<!-- /wp:heading -->\n\n<!-- wp:list -->\n<ul class=\"wp-block-list\"><!-- wp:list-item -->\n<li><a href=\"{{page:vorstand}}\">Vorstand und Ansprechpersonen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:partner}}\">Partner und Förderer</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:galerie}}\">Bildergalerie</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:faq}}\">Häufige Fragen</a></li>\n<!-- /wp:list-item -->\n<!-- wp:list-item -->\n<li><a href=\"{{page:downloads}}\">Satzung und Formulare</a></li>\n<!-- /wp:list-item -->\n</ul>\n<!-- /wp:list --></div>\n<!-- /wp:group -->",
+			"menu": 2
 		},
 		{
 			"slug": "projekte",
@@ -760,26 +758,24 @@
 			"patterns": [
 				"seite-projekte"
 			],
-			"menu": 3,
 			"replace": {
 				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Förderprojekte</h2>",
 				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Was wir mit Ihrer und deiner Hilfe möglich machen.",
 				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Alle Projekte kommen direkt den Bewohnerinnen und Bewohnern zugute. Der Verein arbeitet ehrenamtlich."
-			}
+			},
+			"menu": 3
 		},
 		{
 			"slug": "aktuelles",
 			"title": "Aktuelles",
-			"posts_page": true,
-			"menu": 4
+			"posts_page": true
 		},
 		{
 			"slug": "termine",
 			"title": "Termine",
 			"patterns": [
 				"seite-kalender"
-			],
-			"menu": 5
+			]
 		},
 		{
 			"slug": "mitmachen",
@@ -787,8 +783,6 @@
 			"patterns": [
 				"seite-mitglied-werden-formular"
 			],
-			"menu": 6,
-			"menu_label": "Mitmachen",
 			"replace": {}
 		},
 		{
@@ -797,8 +791,8 @@
 			"patterns": [
 				"seite-kontakt-formular"
 			],
-			"menu": 7,
-			"replace": {}
+			"replace": {},
+			"menu": 5
 		},
 		{
 			"slug": "spenden",
@@ -833,7 +827,9 @@
 				"<h2 class=\"wp-block-heading\">Über uns</h2>": "<h2 class=\"wp-block-heading\">Freunde und Förderer</h2>",
 				"Ein kurzer, größerer Einleitungssatz sagt in einem Atemzug, worum es vor allem geht.": "Danke an alle, die uns unterstützen.",
 				"Hier ist Platz für Einzelheiten: was euer Verein anbietet, wie er organisiert ist und wer mitmacht. Auf großen Bildschirmen wird der Text automatisch auf zwei Spalten verteilt, auf dem Smartphone steht er in einer Spalte.": "Viele Menschen, Firmen und Vereine aus Beispielstadt helfen uns mit Spenden, Zeit und Ideen."
-			}
+			},
+			"menu": 4,
+			"menu_label": "Freunde & Förderer"
 		},
 		{
 			"slug": "galerie",
@@ -907,8 +903,6 @@
 			"patterns": [
 				"seite-vereinsgeschichte"
 			],
-			"menu": 2,
-			"menu_label": "Haus Beispielhof",
 			"replace": {
 				"Beschreibe in zwei, drei Sätzen, worum es auf dieser Seite geht und was Besucherinnen und Besucher hier erwartet.": "Im Haus Beispielhof leben 48 Menschen mit Behinderung in sechs Wohngruppen.",
 				"Schreib in deinen eigenen Worten, so wie du mit jemandem an der Tür eures Vereins sprechen würdest.": "Das Haus liegt am Stadtpark, mitten in Beispielstadt. Es gibt einen großen Garten, ein Café und viele Gelegenheiten, Nachbarn zu treffen.",
@@ -919,7 +913,9 @@
 				"Der Verein wurde 1998 von einer Handvoll Nachbarn gegründet, die etwas gegen die Einsamkeit im Viertel tun wollten.": "Der Verein wurde von Angehörigen gegründet, die den Alltag im Haus bunter machen wollten.",
 				"Heute tragen mehr als 250 Mitglieder unsere Angebote – vom Sonntagscafé bis zum Gemeinschaftsgarten.": "Heute unterstützen mehr als 150 Mitglieder unsere Projekte – vom Snoezelraum bis zur Fußgruppe im Karneval.",
 				"Sommerfest 2025 – Foto: Name der Fotografin oder des Fotografen": "Sommerfest – Foto: Platzhalter – hier kommt ein eigenes Vereinsfoto hin"
-			}
+			},
+			"menu": 1,
+			"menu_label": "Haus Beispielhof"
 		}
 	]
 }

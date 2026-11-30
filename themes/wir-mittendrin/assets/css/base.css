@@ -1302,8 +1302,13 @@ body.vw-links-underlined :where(.wp-block-post-content, .wp-block-comment-conten
 /*
  * Lange Wörter in Überschriften (z. B. „Nachbarschaftszentrum“) trennen
  * bzw. umbrechen statt abschneiden (A28.08; Titelbilder: overflow hidden).
+ * Nur Wörter ab 10 Zeichen, mindestens 4 Zeichen vor und nach dem
+ * Trennstrich: kurze Wörter wie „außen“ bleiben ganz (Freigabe 15).
  */
 :where(h1, h2, h3, h4, h5, h6, .wp-block-site-title, .vw-brand__title) {
+	-webkit-hyphenate-limit-before: 4;
+	-webkit-hyphenate-limit-after: 4;
+	hyphenate-limit-chars: 10 4 4;
 	hyphens: auto;
 	overflow-wrap: break-word;
 }

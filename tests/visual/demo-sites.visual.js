@@ -157,6 +157,84 @@ async function removeSet( utils, set, strict ) {
  * @param {RequestUtils} utils REST-Hilfe.
  * @param {string}       set   Set.
  */
+/**
+ * Nachbesserungen nach Freigabe 15: Tradition-Menü mit 5 Punkten (wie die Referenz), Beitrags-
+ * tabelle auf Smartphones als Karten, keine Trennung kurzer Wörter in Überschriften.
+ *
+ * @param {Object} page  Seite.
+ * @param {string} set   Demo-Set.
+ * @param {string} key   Seitentyp.
+ * @param {number} width Breite.
+ * @param {string} where Beschriftung.
+ */
+async function nachbesserungen( page, set, key, width, where ) {
+	if ( 'tradition' === set && 'start' === key && 1440 === width ) {
+		const nav = await page.evaluate( () => {
+			const items = document.querySelectorAll(
+				'.vw-site-header .wp-block-navigation__container > .wp-block-navigation-item'
+			);
+			const button = document.querySelector(
+				'.vw-site-header .wp-block-navigation__responsive-container-open'
+			);
+			return {
+				items: items.length,
+				button: !! button && button.offsetParent !== null,
+			};
+		} );
+		expect.soft( nav, `Menü ${ where }` ).toEqual( {
+			items: 5,
+			button: false,
+		} );
+	}
+	if ( 'tradition' === set && 'start' === key && 390 === width ) {
+		const split = await page.evaluate( () => {
+			const h1 = document.querySelector( 'h1' );
+			const walker = document.createTreeWalker(
+				h1,
+				window.NodeFilter.SHOW_TEXT
+			);
+			let node;
+			while ( ( node = walker.nextNode() ) ) {
+				const i = node.data.indexOf( 'außen' );
+				if ( i >= 0 ) {
+					const top = ( k ) => {
+						const r = document.createRange();
+						r.setStart( node, k );
+						r.setEnd( node, k + 1 );
+						return Math.round( r.getBoundingClientRect().top );
+					};
+					return top( i ) !== top( i + 4 );
+				}
+			}
+			return null;
+		} );
+		expect.soft( split, `„außen“ in der H1 ${ where }` ).toBe( false );
+	}
+	if ( 'mitmachen' === key && 390 === width ) {
+		const cards = await page.evaluate( () => {
+			const table = document.querySelector(
+				'.wp-block-table.is-style-karten-mobil'
+			);
+			if ( ! table ) {
+				return null;
+			}
+			const cell = table.querySelector( 'tbody td' );
+			return {
+				label: cell?.dataset.label || '',
+				row: window.getComputedStyle(
+					table.querySelector( 'tbody tr' )
+				).display,
+				scroll: table.scrollWidth > table.clientWidth + 1,
+			};
+		} );
+		expect
+			.soft( cards?.label, `Tabelle als Karten ${ where }` )
+			.toBeTruthy();
+		expect.soft( cards?.row, `Zeile als Karte ${ where }` ).toBe( 'block' );
+		expect.soft( cards?.scroll, `kein Scrollen ${ where }` ).toBe( false );
+	}
+}
+
 async function importSet( utils, set ) {
 	const res = await utils.rest( {
 		path: `/wir-mittendrin/v1/demo/${ set }`,
@@ -199,7 +277,21 @@ for ( const set of SETS ) {
 		for ( const other of SETS ) {
 			await removeSet( utils, other, false );
 		}
+		const sample = async () =>
+			(
+				await utils.rest( {
+					path: '/wp/v2/posts',
+					params: { slug: 'hello-world', status: 'any' },
+				} )
+			)[ 0 ]?.status;
+		const sampleBefore = await sample();
 		const targets = await importSet( utils, set );
+		// Freigabe 15: der unveränderte Beispielbeitrag steht nicht zwischen den Demo-Beiträgen.
+		if ( 'publish' === sampleBefore ) {
+			expect
+				.soft( await sample(), `${ set }: „Hello world!“` )
+				.toBe( 'draft' );
+		}
 		try {
 			fs.mkdirSync( SHOTS, { recursive: true } );
 			for ( const target of targets ) {
@@ -279,6 +371,13 @@ for ( const set of SETS ) {
 							window.innerWidth
 					);
 					expect.soft( overflow, `Überlauf ${ where }` ).toBe( 0 );
+					await nachbesserungen(
+						page,
+						set,
+						target.key,
+						width,
+						where
+					);
 					const broken = await page.evaluate( () =>
 						[ ...document.images ]
 							.filter(
@@ -338,6 +437,11 @@ for ( const set of SETS ) {
 		} finally {
 			// Immer entfernen – auch wenn eine Seite nicht bestanden hat.
 			await removeSet( utils, set, true );
+			if ( 'publish' === sampleBefore ) {
+				expect
+					.soft( await sample(), `${ set }: „Hello world!“ zurück` )
+					.toBe( 'publish' );
+			}
 			await api.dispose();
 		}
 	} );

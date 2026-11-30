@@ -29,6 +29,9 @@ final class Media {
 	 * @param string $content HTML.
 	 */
 	public static function table( string $content ): string {
+		if ( str_contains( $content, 'is-style-karten-mobil' ) ) {
+			return self::table_cards( $content );
+		}
 		$tags = new \WP_HTML_Tag_Processor( $content );
 		if ( ! $tags->next_tag( array( 'tag_name' => 'figure' ) ) || null !== $tags->get_attribute( 'tabindex' ) ) {
 			return $content;
@@ -36,6 +39,46 @@ final class Media {
 		$tags->set_attribute( 'tabindex', '0' );
 		$tags->set_attribute( 'role', 'region' );
 		$tags->set_attribute( 'aria-label', __( 'Table – scroll sideways on small screens', 'wir-mittendrin' ) );
+		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Stil „Auf Smartphones als Karten“ (Freigabe 15): jede Datenzelle bekommt die Überschrift
+	 * ihrer Spalte als `data-label`; das CSS zeigt sie unter 600 px vor dem Wert. Die Tabelle
+	 * bleibt eine Tabelle (Screenreader lesen weiter die Spaltenköpfe); ohne Kopfzeile bleibt
+	 * alles unverändert.
+	 *
+	 * @param string $content HTML.
+	 */
+	public static function table_cards( string $content ): string {
+		if ( ! preg_match( '#<thead[^>]*>(.*?)</thead>#is', $content, $head ) ) {
+			return $content;
+		}
+		preg_match_all( '#<th\b[^>]*>(.*?)</th>#is', $head[1], $cells );
+		$labels = array_map(
+			static fn( string $cell ): string => trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $cell ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) ),
+			$cells[1]
+		);
+		if ( array() === array_filter( $labels ) ) {
+			return $content;
+		}
+		$tags    = new \WP_HTML_Tag_Processor( $content );
+		$in_body = false;
+		$column  = 0;
+		while ( $tags->next_tag( array( 'tag_closers' => 'visit' ) ) ) {
+			$name = $tags->get_tag();
+			if ( 'TBODY' === $name || 'TFOOT' === $name ) {
+				$in_body = ! $tags->is_tag_closer();
+			} elseif ( 'TR' === $name && ! $tags->is_tag_closer() ) {
+				$column = 0;
+			} elseif ( $in_body && ! $tags->is_tag_closer() && ( 'TD' === $name || 'TH' === $name ) ) {
+				$label = $labels[ $column ] ?? '';
+				if ( 'TD' === $name && '' !== $label ) {
+					$tags->set_attribute( 'data-label', $label );
+				}
+				$column += max( 1, (int) $tags->get_attribute( 'colspan' ) );
+			}
+		}
 		return $tags->get_updated_html();
 	}
 

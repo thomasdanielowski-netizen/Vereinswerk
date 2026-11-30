@@ -17,3 +17,68 @@
 	text-align: start;
 	vertical-align: top;
 }
+
+/*
+ * Stil „Gestreift, auf Smartphones als Karten“ (Freigabe 15): auf großen
+ * Bildschirmen eine gestreifte Tabelle, unter 600 px je Zeile eine Karte
+ * mit der Spaltenüberschrift vor jedem Wert (data-label aus dem
+ * Render-Filter). Kein seitliches Scrollen; die Tabelle bleibt im DOM eine
+ * Tabelle.
+ */
+.wp-block-table.is-style-karten-mobil {
+	overflow-x: visible;
+}
+
+.wp-block-table.is-style-karten-mobil table {
+	min-width: 0;
+}
+
+.wp-block-table.is-style-karten-mobil tbody tr:nth-child(odd) {
+	background-color: var(--wp--preset--color--base-alt);
+}
+
+@media (max-width: 599px) {
+
+	.wp-block-table.is-style-karten-mobil :is(table, tbody) {
+		display: block;
+		width: 100%;
+	}
+
+	/* Zeilen und Zellen füllen die Breite von selbst (mit Rand und Polster). */
+	.wp-block-table.is-style-karten-mobil :is(tr, td) {
+		display: block;
+	}
+
+	.wp-block-table.is-style-karten-mobil thead {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+	}
+
+	.wp-block-table.is-style-karten-mobil table {
+		border: 0;
+	}
+
+	.wp-block-table.is-style-karten-mobil tbody tr,
+	.wp-block-table.is-style-karten-mobil tbody tr:nth-child(odd) {
+		margin-block-end: var(--wp--preset--spacing--20);
+		padding: 0.25em 0;
+		background-color: var(--wp--preset--color--base-alt);
+		border: 1px solid var(--wp--preset--color--border);
+		border-radius: var(--wp--custom--card--radius, var(--wp--custom--radius--medium));
+	}
+
+	.wp-block-table.is-style-karten-mobil td {
+		border: 0;
+	}
+
+	.wp-block-table.is-style-karten-mobil td[data-label]::before {
+		display: block;
+		font-size: var(--wp--preset--font-size--small);
+		font-weight: var(--wp--custom--font-weight--strong, 700);
+		content: attr(data-label);
+	}
+}

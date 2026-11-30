@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T07:35:42+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:28:09+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -261,19 +261,19 @@ msgid "The design could not be switched."
 msgstr "Das Design konnte nicht gewechselt werden."
 
 #. translators: %s: title of an entry.
-#: src/Demo/Importer.php:238
+#: src/Demo/Importer.php:239
 #, php-format
 msgid "“%s” was skipped because its module is switched off."
 msgstr "„%s“ wurde übersprungen, weil das Modul ausgeschaltet ist."
 
 #. translators: %s: page title.
-#: src/Demo/Importer.php:290
+#: src/Demo/Importer.php:291
 #, php-format
 msgid "The page “%s” already exists and was kept; the demo page was skipped."
 msgstr "Die Seite „%s“ gibt es schon; sie bleibt, und die Demo-Seite wurde übersprungen."
 
 #. translators: %s: name of the demo club.
-#: src/Demo/Importer.php:394
+#: src/Demo/Importer.php:395
 #, php-format
 msgid "Main menu (demo: %s)"
 msgstr "Hauptmenü (Demo: %s)"
@@ -598,7 +598,7 @@ msgstr "Beispielbild für „%s“"
 msgid "Front page"
 msgstr "Startseite"
 
-#: src/Demo/Remover.php:307
+#: src/Demo/Remover.php:342
 msgid "Design"
 msgstr "Design"
 

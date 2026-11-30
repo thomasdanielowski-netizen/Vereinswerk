@@ -123,6 +123,13 @@ final class BlockStyles {
 					'label' => __( 'Wave at the bottom', 'wir-mittendrin' ),
 				),
 			),
+			// Tabelle: auf Smartphones je Zeile eine Karte (Freigabe 15); Gestaltung in core--table.css.
+			'core/table'     => array(
+				array(
+					'name'  => 'karten-mobil',
+					'label' => __( 'Striped, as cards on smartphones', 'wir-mittendrin' ),
+				),
+			),
 			// Galerievarianten (A14.02–06, Phase 5a); Gestaltung in assets/css/blocks/core--gallery.css.
 			'core/gallery'   => array(
 				array(

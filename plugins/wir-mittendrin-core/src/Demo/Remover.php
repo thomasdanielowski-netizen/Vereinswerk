@@ -290,6 +290,41 @@ final class Remover {
 			}
 		}
 
+		// Beispielbeitrag („Hello world!“), den der Import auf Entwurf gesetzt hat: wieder
+		// veröffentlichen, solange ihn seitdem niemand bearbeitet hat (Freigabe 15).
+		foreach ( (array) ( $state['drafted'] ?? array() ) as $id => $times ) {
+			$times = (array) $times;
+			$post  = get_post( (int) $id );
+			if ( ! $post instanceof \WP_Post || 'draft' !== $post->post_status || (string) ( $times['after'] ?? '' ) !== (string) $post->post_modified_gmt ) {
+				continue;
+			}
+			$result = wp_update_post(
+				array(
+					'ID'          => (int) $id,
+					'post_status' => 'publish',
+				),
+				true
+			);
+			if ( is_wp_error( $result ) || ! $result ) {
+				continue;
+			}
+			// Ursprüngliche Änderungszeit zurück: Der Beitrag gilt wieder als unverändert.
+			if ( ! empty( $times['modified_gmt'] ) ) {
+				global $wpdb;
+				$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- wp_update_post() setzt die Änderungszeit immer neu.
+					$wpdb->posts,
+					array(
+						'post_modified'     => (string) $times['modified'],
+						'post_modified_gmt' => (string) $times['modified_gmt'],
+					),
+					array( 'ID' => (int) $id )
+				);
+				clean_post_cache( (int) $id );
+			}
+			$done[] = get_the_title( (int) $id );
+		}
+		unset( $state['drafted'] );
+
 		// Optionen, die der Import gesetzt hat (z. B. Titel der Webseite): zurück, solange unverändert.
 		foreach ( (array) ( $state['options_after'] ?? array() ) as $option => $after ) {
 			if ( array_key_exists( $option, $previous ) && get_option( (string) $option ) === $after ) {

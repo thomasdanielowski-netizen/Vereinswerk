@@ -309,4 +309,6 @@ PHASE7B = {
     "Wide (16 px)": "Weit (16 px)",
     "Preview of the website with the header when scrolling (draft)": "Vorschau der Webseite mit dem Kopfbereich beim Scrollen (Entwurf)",
     "The preview shows the draft with the header as it looks when scrolling.": "Die Vorschau zeigt den Entwurf mit dem Kopfbereich, wie er beim Scrollen aussieht.",
+    # Freigabe 15: Tabellenstil für Smartphones
+    "Striped, as cards on smartphones": "Gestreift, auf Smartphones als Karten",
 }

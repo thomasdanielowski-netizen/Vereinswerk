@@ -297,6 +297,53 @@ class DemoTest extends WP_Test_REST_TestCase {
 		$this->assertNotNull( get_post( $mine ) );
 	}
 
+	/**
+	 * Freigabe 15: Der unveränderte Beispielbeitrag einer frischen Installation wird beim
+	 * Import Entwurf und beim Entfernen wieder veröffentlicht; bearbeitete bleiben unberührt.
+	 */
+	public function test_sample_post_hidden_on_import_and_restored(): void {
+		$date   = '2026-11-01 10:00:00';
+		$sample = self::factory()->post->create(
+			array(
+				'post_name'         => 'hello-world',
+				'post_title'        => 'Hello world!',
+				'post_status'       => 'publish',
+				'post_date'         => $date,
+				'post_date_gmt'     => $date,
+				'post_modified'     => $date,
+				'post_modified_gmt' => $date,
+			)
+		);
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => $date ), array( 'ID' => $sample ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test: unveränderter Zustand einer frischen Installation.
+		clean_post_cache( $sample );
+		$this->import();
+		$this->assertSame( 'draft', get_post_status( $sample ) );
+		$this->assertSame( $date, get_post( $sample )->post_date_gmt, 'Datum bleibt' );
+		$result = Remover::remove( self::SET );
+		$this->assertSame( 'publish', get_post_status( $sample ) );
+		$this->assertContains( 'Hello world!', $result['restored'] );
+		$this->assertSame( $date, get_post( $sample )->post_modified_gmt, 'gilt wieder als unverändert' );
+	}
+
+	public function test_edited_sample_post_is_never_touched(): void {
+		$sample = self::factory()->post->create(
+			array(
+				'post_name'     => 'hello-world',
+				'post_status'   => 'publish',
+				'post_date'     => '2026-11-01 10:00:00',
+				'post_date_gmt' => '2026-11-01 10:00:00',
+			)
+		);
+		// Bearbeitet: Änderungszeit nach dem Erscheinen.
+		global $wpdb;
+		$wpdb->update( $wpdb->posts, array( 'post_modified_gmt' => '2026-11-20 08:00:00' ), array( 'ID' => $sample ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- Test.
+		clean_post_cache( $sample );
+		$this->import();
+		$this->assertSame( 'publish', get_post_status( $sample ) );
+		$this->assertSame( array(), DemoSets::state( self::SET )['drafted'] ?? array() );
+	}
+
 	public function test_rest_permissions_and_confirmation(): void {
 		$get = rest_get_server()->dispatch( new WP_REST_Request( 'GET', '/wir-mittendrin/v1/demo' ) );
 		$this->assertSame( 200, $get->get_status() );

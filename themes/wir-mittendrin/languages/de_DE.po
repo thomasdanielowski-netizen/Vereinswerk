@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T07:35:40+00:00\n"
+"POT-Creation-Date: 2026-11-30T10:28:06+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -1465,21 +1465,25 @@ msgid "Wave at the bottom"
 msgstr "Welle unten"
 
 #: inc/Design/BlockStyles.php:130
+msgid "Striped, as cards on smartphones"
+msgstr "Gestreift, auf Smartphones als Karten"
+
+#: inc/Design/BlockStyles.php:137
 #: src/admin/screens/quick-start.js:697
 msgid "Uniform tiles"
 msgstr "Einheitliche Kacheln"
 
-#: inc/Design/BlockStyles.php:134
+#: inc/Design/BlockStyles.php:141
 #: src/admin/screens/quick-start.js:702
 msgid "Masonry"
 msgstr "Masonry"
 
-#: inc/Design/BlockStyles.php:138
+#: inc/Design/BlockStyles.php:145
 #: src/admin/screens/quick-start.js:710
 msgid "Collage"
 msgstr "Collage"
 
-#: inc/Design/BlockStyles.php:142
+#: inc/Design/BlockStyles.php:149
 #: src/admin/screens/quick-start.js:718
 msgid "Horizontal row"
 msgstr "Waagerechte Reihe"
@@ -2377,11 +2381,11 @@ msgstr "Originalfarben"
 msgid "The original colours of the design"
 msgstr "Die Originalfarben des Designs"
 
-#: inc/Design/Media.php:38
+#: inc/Design/Media.php:41
 msgid "Table – scroll sideways on small screens"
 msgstr "Tabelle – auf kleinen Bildschirmen seitlich scrollen"
 
-#: inc/Design/Media.php:59
+#: inc/Design/Media.php:102
 msgid "Image gallery – scroll sideways for more images"
 msgstr "Bildergalerie – seitlich scrollen für weitere Bilder"
 
