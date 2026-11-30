@@ -258,3 +258,8 @@ from translations_de_7b import PHASE7B  # noqa: E402
 
 for _k, _v in PHASE7B.items():
     DE.setdefault(_k, _v)
+
+from translations_de_8 import PHASE8  # noqa: E402
+
+for _k, _v in PHASE8.items():
+    DE.setdefault(_k, _v)

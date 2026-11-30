@@ -134,7 +134,13 @@ final class Ordering {
 	public static function notice(): void {
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- nur Anzeige.
 		$id = isset( $_GET['wm-moved'] ) ? absint( $_GET['wm-moved'] ) : -1;
-		if ( $id < 0 ) {
+		// Nur in der Liste der sortierbaren Inhalte und nur für Einträge, die die Person bearbeiten
+		// darf – sonst ließe sich über ?wm-moved= jeder Titel auslesen (Sicherheitsaudit Phase 8-2).
+		$screen = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( $id < 0 || ! $screen || 'edit' !== $screen->base || ! in_array( $screen->post_type, self::TYPES, true ) ) {
+			return;
+		}
+		if ( $id > 0 && ( ! in_array( get_post_type( $id ), self::TYPES, true ) || ! current_user_can( 'edit_post', $id ) ) ) {
 			return;
 		}
 		$text = $id > 0

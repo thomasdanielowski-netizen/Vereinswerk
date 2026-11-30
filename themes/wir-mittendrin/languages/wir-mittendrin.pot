@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:28:56+00:00\n"
+"POT-Creation-Date: 2026-11-30T18:34:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -1537,37 +1537,37 @@ msgstr ""
 
 #: inc/Design/DesignManager.php:328
 #: inc/Design/DesignManager.php:390
-#: inc/Design/DesignManager.php:501
-#: inc/Design/DesignManager.php:577
+#: inc/Design/DesignManager.php:531
+#: inc/Design/DesignManager.php:607
 msgid "This design does not exist."
 msgstr ""
 
-#: inc/Design/DesignManager.php:460
+#: inc/Design/DesignManager.php:490
 msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
 msgstr ""
 
-#: inc/Design/DesignManager.php:516
+#: inc/Design/DesignManager.php:546
 msgid "Pages, posts and their texts"
 msgstr ""
 
-#: inc/Design/DesignManager.php:517
+#: inc/Design/DesignManager.php:547
 msgid "Menus"
 msgstr ""
 
-#: inc/Design/DesignManager.php:518
+#: inc/Design/DesignManager.php:548
 #: src/admin/screens/hubs.js:88
 msgid "Images and documents"
 msgstr ""
 
-#: inc/Design/DesignManager.php:519
+#: inc/Design/DesignManager.php:549
 msgid "Organisation details and logo"
 msgstr ""
 
-#: inc/Design/DesignManager.php:520
+#: inc/Design/DesignManager.php:550
 msgid "Forms and module settings"
 msgstr ""
 
-#: inc/Design/DesignManager.php:523
+#: inc/Design/DesignManager.php:553
 #: src/admin/app.js:183
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
@@ -1576,50 +1576,50 @@ msgstr ""
 msgid "Colours and fonts"
 msgstr ""
 
-#: inc/Design/DesignManager.php:524
+#: inc/Design/DesignManager.php:554
 msgid "Shapes of buttons, cards and images"
 msgstr ""
 
 #. translators: %s: header layout, e.g. "Logo left, menu right".
-#: inc/Design/DesignManager.php:526
+#: inc/Design/DesignManager.php:556
 #, php-format
 msgid "Header: %s"
 msgstr ""
 
 #. translators: %s: footer layout, e.g. "Four columns".
-#: inc/Design/DesignManager.php:528
+#: inc/Design/DesignManager.php:558
 #, php-format
 msgid "Footer: %s"
 msgstr ""
 
-#: inc/Design/DesignManager.php:614
-#: inc/Design/DesignManager.php:643
+#: inc/Design/DesignManager.php:644
+#: inc/Design/DesignManager.php:673
 msgid "There is an unpublished design draft. Publish or discard it first."
 msgstr ""
 
-#: inc/Design/DesignManager.php:623
+#: inc/Design/DesignManager.php:653
 msgid "This design is not active. The imported settings are saved for it and appear when you switch to it."
 msgstr ""
 
-#: inc/Design/DesignManager.php:679
+#: inc/Design/DesignManager.php:709
 msgid "The design in this file does not exist in this version of Wir-mittendrin."
 msgstr ""
 
-#: inc/Design/DesignManager.php:695
+#: inc/Design/DesignManager.php:725
 msgid "The layout values in this file are not valid."
 msgstr ""
 
-#: inc/Design/DesignManager.php:749
+#: inc/Design/DesignManager.php:779
 #: inc/kernel/Settings/RestController.php:236
 msgid "This backup no longer exists."
 msgstr ""
 
-#: inc/Design/DesignManager.php:812
-#: inc/Design/DesignManager.php:816
+#: inc/Design/DesignManager.php:842
+#: inc/Design/DesignManager.php:846
 msgid "This version no longer exists."
 msgstr ""
 
-#: inc/Design/DesignManager.php:1013
+#: inc/Design/DesignManager.php:1043
 msgid "The design settings could not be saved."
 msgstr ""
 
@@ -2380,33 +2380,33 @@ msgstr ""
 msgid "The original colours of the design"
 msgstr ""
 
-#: inc/Design/Media.php:41
+#: inc/Design/Media.php:127
 msgid "Table – scroll sideways on small screens"
 msgstr ""
 
-#: inc/Design/Media.php:102
+#: inc/Design/Media.php:188
 msgid "Image gallery – scroll sideways for more images"
 msgstr ""
 
-#: inc/Design/MobileNav.php:83
+#: inc/Design/MobileNav.php:108
 #: src/admin/screens/header-settings.js:642
 msgid "Menu on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:84
+#: inc/Design/MobileNav.php:109
 msgid "How the menu opens after tapping the menu button. The menu on computers stays unchanged."
 msgstr ""
 
-#: inc/Design/MobileNav.php:96
+#: inc/Design/MobileNav.php:121
 msgid "Fold submenus on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:97
+#: inc/Design/MobileNav.php:122
 msgid "Submenus open with an arrow button. Switched off, all entries are shown one below the other."
 msgstr ""
 
 #. translators: %s: Name des Menüpunkts.
-#: inc/Design/MobileNav.php:151
+#: inc/Design/MobileNav.php:176
 #, php-format
 msgid "Submenu of %s"
 msgstr ""
@@ -3296,36 +3296,46 @@ msgstr ""
 msgid "The values in the file are not valid: %s"
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:115
+#: inc/kernel/Updates/SignatureVerifier.php:119
+msgid "The update was offered over an insecure connection and was not installed. Wir-mittendrin updates are only loaded via HTTPS."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:124
 msgid "Checking the origin of the Wir-mittendrin update …"
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:121
+#: inc/kernel/Updates/SignatureVerifier.php:130
 msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:152
+#. translators: 1: offered version, 2: installed version.
+#: inc/kernel/Updates/SignatureVerifier.php:149
+#, php-format
+msgid "The offered version %1$s is older than the installed version %2$s. The update was not installed."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:175
 msgid "This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:156
+#: inc/kernel/Updates/SignatureVerifier.php:179
 msgid "The update signature is invalid. The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:170
+#: inc/kernel/Updates/SignatureVerifier.php:193
 msgid "The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:174
+#: inc/kernel/Updates/SignatureVerifier.php:197
 msgid "The update information does not belong to this package. The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:178
+#: inc/kernel/Updates/SignatureVerifier.php:201
 msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
 msgstr ""
 
 #. translators: 1: package name, 2: required version.
-#: inc/kernel/Updates/SignatureVerifier.php:207
+#: inc/kernel/Updates/SignatureVerifier.php:230
 #, php-format
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr ""

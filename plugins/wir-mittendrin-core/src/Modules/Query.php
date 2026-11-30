@@ -52,7 +52,7 @@ final class Query {
 	public static function selected( string $taxonomy, ?int $query_id ): string {
 		$key = self::param( $taxonomy, $query_id );
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- öffentlicher Filter, nur lesend.
-		return isset( $_GET[ $key ] ) ? sanitize_title( wp_unslash( (string) $_GET[ $key ] ) ) : '';
+		return isset( $_GET[ $key ] ) && is_string( $_GET[ $key ] ) ? sanitize_title( wp_unslash( $_GET[ $key ] ) ) : '';
 	}
 
 	/**

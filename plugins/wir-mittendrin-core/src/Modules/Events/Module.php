@@ -252,6 +252,20 @@ final class Module implements ModuleInterface {
 	}
 
 	/**
+	 * Darf die Kalenderdatei dieses Termins ausgeliefert werden? Nur für veröffentlichte oder für
+	 * die Person lesbare Termine, nie für passwortgeschützte ohne eingegebenes Passwort – sonst
+	 * stünden Inhalt und Ort darin (Sicherheitsaudit Phase 8-2).
+	 *
+	 * @param \WP_Post $post Termin.
+	 */
+	public static function ics_allowed( \WP_Post $post ): bool {
+		if ( self::TYPE !== $post->post_type || ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $post->ID ) ) ) {
+			return false;
+		}
+		return ! post_password_required( $post );
+	}
+
+	/**
 	 * Kalenderdatei ausliefern (nur veröffentlichte oder für die Person lesbare Termine).
 	 */
 	public static function serve_ics(): void {
@@ -260,7 +274,7 @@ final class Module implements ModuleInterface {
 			return;
 		}
 		$post = get_queried_object();
-		if ( ! $post instanceof \WP_Post || ( 'publish' !== $post->post_status && ! current_user_can( 'read_post', $post->ID ) ) ) {
+		if ( ! $post instanceof \WP_Post || ! self::ics_allowed( $post ) ) {
 			return;
 		}
 		$occ = preg_match( '/^\d{4}-\d{2}-\d{2}$/', $value ) ? Occurrences::on( $post->ID, $value ) : Occurrences::next( $post->ID );

@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:28:59+00:00\n"
+"POT-Creation-Date: 2026-11-30T18:34:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -878,36 +878,46 @@ msgstr "Importiert. Der bisherige Stand wurde gesichert und lässt sich wiederhe
 msgid "The values in the file are not valid: %s"
 msgstr "Die Werte in der Datei sind nicht gültig: %s"
 
-#: src/kernel/Updates/SignatureVerifier.php:115
+#: src/kernel/Updates/SignatureVerifier.php:119
+msgid "The update was offered over an insecure connection and was not installed. Wir-mittendrin updates are only loaded via HTTPS."
+msgstr "Das Update wurde über eine unsichere Verbindung angeboten und nicht installiert. Updates von Wir-mittendrin werden nur über HTTPS geladen."
+
+#: src/kernel/Updates/SignatureVerifier.php:124
 msgid "Checking the origin of the Wir-mittendrin update …"
 msgstr "Herkunft des Wir-mittendrin-Updates wird geprüft …"
 
-#: src/kernel/Updates/SignatureVerifier.php:121
+#: src/kernel/Updates/SignatureVerifier.php:130
 msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
 msgstr "Das Update konnte nicht geprüft werden, weil seine Signatur nicht geladen werden konnte. Es wurde nichts geändert. Bitte versuche es später noch einmal."
 
-#: src/kernel/Updates/SignatureVerifier.php:152
+#. translators: 1: offered version, 2: installed version.
+#: src/kernel/Updates/SignatureVerifier.php:149
+#, php-format
+msgid "The offered version %1$s is older than the installed version %2$s. The update was not installed."
+msgstr "Die angebotene Version %1$s ist älter als die installierte Version %2$s. Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:175
 msgid "This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page."
 msgstr "Diese Installation kennt noch keinen vertrauenswürdigen Schlüssel für Wir-mittendrin-Updates, deshalb wurde das Update nicht installiert. Bitte installiere Updates von Hand über die offizielle Release-Seite."
 
-#: src/kernel/Updates/SignatureVerifier.php:156
+#: src/kernel/Updates/SignatureVerifier.php:179
 msgid "The update signature is invalid. The update was not installed."
 msgstr "Die Signatur des Updates ist ungültig. Das Update wurde nicht installiert."
 
-#: src/kernel/Updates/SignatureVerifier.php:170
+#: src/kernel/Updates/SignatureVerifier.php:193
 msgid "The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed."
 msgstr "Das Update konnte nicht als offizielle Wir-mittendrin-Version bestätigt werden (Signaturprüfung fehlgeschlagen). Das Update wurde nicht installiert."
 
-#: src/kernel/Updates/SignatureVerifier.php:174
+#: src/kernel/Updates/SignatureVerifier.php:197
 msgid "The update information does not belong to this package. The update was not installed."
 msgstr "Die Update-Informationen gehören nicht zu diesem Paket. Das Update wurde nicht installiert."
 
-#: src/kernel/Updates/SignatureVerifier.php:178
+#: src/kernel/Updates/SignatureVerifier.php:201
 msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
 msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert (Prüfsumme stimmt nicht). Das Update wurde nicht installiert."
 
 #. translators: 1: package name, 2: required version.
-#: src/kernel/Updates/SignatureVerifier.php:207
+#: src/kernel/Updates/SignatureVerifier.php:230
 #, php-format
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
@@ -1369,12 +1379,12 @@ msgstr "Veranstaltungskategorie"
 msgid "Categories"
 msgstr "Kategorien"
 
-#: src/Modules/Events/Module.php:313
+#: src/Modules/Events/Module.php:327
 msgid "All day"
 msgstr "Ganztägig"
 
 #. translators: %s: Uhrzeit(en), z. B. „19:00–21:00“.
-#: src/Modules/Events/Module.php:328
+#: src/Modules/Events/Module.php:342
 #, php-format
 msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
 msgid "%s"
@@ -2097,12 +2107,12 @@ msgid "You are not allowed to change the order."
 msgstr "Du darfst die Reihenfolge nicht ändern."
 
 #. translators: %s: Name.
-#: src/Modules/Ordering.php:142
+#: src/Modules/Ordering.php:148
 #, php-format
 msgid "“%s” was moved."
 msgstr "„%s“ wurde verschoben."
 
-#: src/Modules/Ordering.php:143
+#: src/Modules/Ordering.php:149
 msgid "The entry is already at the edge of the list."
 msgstr "Der Eintrag steht schon am Rand der Liste."
 

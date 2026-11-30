@@ -96,8 +96,26 @@ class SignatureVerifierTest extends WP_UnitTestCase {
 		$this->assertNull( SignatureVerifier::own_slug( array( 'theme' => 'twentytwentyfive' ) ) );
 	}
 
-	public function test_full_download_flow_with_mocked_http(): void {
-		$manifest  = $this->manifest();
+	public function test_own_packages_over_plain_http_are_refused(): void {
+		$result = SignatureVerifier::pre_download( false, 'http://releases.example.org/wir-mittendrin-9.0.0.zip', null, array( 'theme' => 'wir-mittendrin' ) );
+		$this->assertWPError( $result );
+		$this->assertSame( 'wir_mittendrin_update_insecure', $result->get_error_code() );
+		$this->assertFalse( SignatureVerifier::pre_download( false, 'http://example.org/akismet.zip', null, array( 'plugin' => 'akismet/akismet.php' ) ), 'fremde Pakete unberührt' );
+	}
+
+	public function test_older_signed_release_is_refused(): void {
+		$this->mock_release( $this->manifest( array( 'version' => '0.0.1' ) ) );
+		$result = SignatureVerifier::pre_download( false, 'https://releases.example.org/wir-mittendrin-0.0.1.zip', null, array( 'theme' => 'wir-mittendrin' ) );
+		$this->assertWPError( $result );
+		$this->assertSame( 'wir_mittendrin_update_downgrade', $result->get_error_code() );
+	}
+
+	/**
+	 * HTTP-Antworten für Manifest, Signatur und Paket vortäuschen.
+	 *
+	 * @param string $manifest Manifest.
+	 */
+	private function mock_release( string $manifest ): void {
 		$signature = $this->sign( $manifest );
 		$zip_body  = (string) file_get_contents( $this->zip ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
 		add_filter(
@@ -121,7 +139,35 @@ class SignatureVerifierTest extends WP_UnitTestCase {
 			10,
 			3
 		);
-		$file = SignatureVerifier::pre_download( false, 'https://releases.example.org/wir-mittendrin-0.2.0.zip', null, array( 'theme' => 'wir-mittendrin' ) );
+	}
+
+	public function test_full_download_flow_with_mocked_http(): void {
+		// Neuer als die installierte Version (Zurückstufen ist gesperrt).
+		$manifest  = $this->manifest( array( 'version' => '99.0.0' ) );
+		$signature = $this->sign( $manifest );
+		$zip_body  = (string) file_get_contents( $this->zip ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents
+		add_filter(
+			'pre_http_request',
+			static function ( $pre, $args, $url ) use ( $manifest, $signature, $zip_body ) {
+				$body = str_ends_with( $url, '.zip.json.sig' ) ? $signature : ( str_ends_with( $url, '.zip.json' ) ? $manifest : $zip_body );
+				if ( ! empty( $args['filename'] ) ) {
+					file_put_contents( $args['filename'], $body ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_file_put_contents
+				}
+				return array(
+					'headers'  => array(),
+					'body'     => $body,
+					'response' => array(
+						'code'    => 200,
+						'message' => 'OK',
+					),
+					'cookies'  => array(),
+					'filename' => $args['filename'] ?? null,
+				);
+			},
+			10,
+			3
+		);
+		$file = SignatureVerifier::pre_download( false, 'https://releases.example.org/wir-mittendrin-99.0.0.zip', null, array( 'theme' => 'wir-mittendrin' ) );
 		$this->assertIsString( $file, is_wp_error( $file ) ? $file->get_error_message() : '' );
 		$this->assertSame( hash_file( 'sha256', $this->zip ), hash_file( 'sha256', $file ) );
 		wp_delete_file( $file );

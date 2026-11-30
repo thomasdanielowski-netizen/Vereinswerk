@@ -1,10 +1,8 @@
-/* Hauptmenü: Passt es nicht in eine Zeile, zeigt der Kopf den Menü-Button (OE-11, Freigabe 16). Inline direkt nach dem Menü ausgegeben, damit kein Umbruch aufblitzt; misst erneut, wenn sich die Größe ändert (auch bei größerer Schrift). Ohne JavaScript bleibt der Umbruch. */
+/* Hauptmenü: Passt es nicht in eine Zeile, zeigt der Kopf den Menü-Button (OE-11, Freigabe 16). Inline direkt nach dem ganzen Kopfbereich ausgegeben (vor dem ersten Bild, mit allen Nachbarn des Menüs), damit nichts umbricht und springt; misst erneut, wenn sich die Größe ändert (auch bei größerer Schrift). Ohne JavaScript bleibt der Umbruch. */
 /* global ResizeObserver */
 ( function ( s ) {
-	const n =
-		s &&
-		s.parentElement &&
-		s.parentElement.querySelector( '.vw-main-nav.is-responsive' );
+	const head = s && s.previousElementSibling;
+	const n = head && head.querySelector( '.vw-main-nav.is-responsive' );
 	const l = n && n.querySelector( '.wp-block-navigation__container' );
 	if ( ! l || ! window.ResizeObserver ) {
 		return;
