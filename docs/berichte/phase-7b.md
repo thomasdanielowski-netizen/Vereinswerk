@@ -328,8 +328,23 @@ Im Backlog sind damit 69 Einträge abgenommen: 61 aus Phase 7, 8 aus W-1 und K-1
 | PHPUnit | **323/323**. Neu: `TableCardsTest` (4) prüft Stil, Spaltenköpfe, `colspan` und unveränderte andere Tabellen. `DemoTest` hat 2 neue Fälle zum Beispielbeitrag |
 | Vitest, Lint, PHPStan, `npm run check` | bestanden; Vorschaubilder der drei betroffenen Vorlagen neu erzeugt |
 | Demo-Webseiten (`demo-sites.visual.js`) | ergänzt um Tradition-Menü, H1 ohne Trennung, Tabelle als Karten und den Beispielbeitrag nach Import und Entfernen; Lauf in der CI auf frischer Installation, siehe 12.3 |
-| E2E gesamt Chromium (lokal) | siehe 12.3 |
+| E2E gesamt Chromium (lokal) | 128/129. Rot war nur „Mobile Navigation (seitlich)“: ein Zustand der lokalen Umgebung. Der Test ist allein lokal grün und in der CI in allen drei Browsern grün |
 
 ### 12.3 CI und Pakete
 
-- folgt nach dem Lauf.
+| Lauf | Art | Ergebnis |
+|---|---|---|
+| 46403421267 | `[visual-baseline]` | 17/17. Referenzbilder übernommen (Commit 9a3424a) nach Durchsicht aller 269 echten Abweichungen: Überschriften ohne Trennung kurzer Wörter, Tabelle als Karten, Tradition-Menü, Demo-Beitragsseiten ohne „Hello world!“ |
+| 46408717524 | Kontrolllauf | 16/17. Rot: Bildvergleich „Formular-Fehlerseite Lebensfreude“, ein Zeitfehler: Die Fehlerübersicht wurde gescrollt, bevor der kompakte Kopf gemessen war. Test stabilisiert: erst warten, dann gezielt scrollen (Commit 07a3f70) |
+| 46413660793 | `[visual-baseline]` | 17/17. Neues Bild der Formular-Fehlerseite übernommen (Commit 34cade6) |
+| 46424584418 | Kontrolllauf | 16/17. Bildvergleich der Formularseiten jetzt grün. Rot: „Demo-Webseiten“, weil der Test für Lebensfreude nach 50 von 76 Aufnahmen 20 Minuten an einem einzigen Seitenaufruf hing (Downloads, 768 px). Der Aufruf antwortete nie; alle übrigen dauerten Sekunden, die drei anderen Demos waren grün. Ein Seitenaufruf hatte keine eigene Zeitgrenze. Jetzt: höchstens 90 s je Versuch und ein zweiter Versuch nach einer Zeitüberschreitung (Commit e9177d6) |
+| 46429641741 | Kontrolllauf | läuft (Ergebnis folgt) |
+
+**Pakete** (`dist/`, Paketprüfung `tools/local-env/check-packages.sh` bestanden):
+
+- `wir-mittendrin-0.10.3.zip`
+- `wir-mittendrin-core-0.10.3.zip`
+- `wir-mittendrin-beispielinhalte-0.10.3.zip`
+- `wir-mittendrin-import-wir-mittendrin-0.10.3.zip`
+
+**Anleitung:** neu `docs/anleitungen/seiten-in-einfacher-und-leichter-sprache.md` (Wunsch des Auftraggebers vom 30.11.2026), verlinkt aus der Testinstallation.
