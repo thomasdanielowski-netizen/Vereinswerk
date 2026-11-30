@@ -338,7 +338,10 @@ Im Backlog sind damit 69 Einträge abgenommen: 61 aus Phase 7, 8 aus W-1 und K-1
 | 46408717524 | Kontrolllauf | 16/17. Rot: Bildvergleich „Formular-Fehlerseite Lebensfreude“, ein Zeitfehler: Die Fehlerübersicht wurde gescrollt, bevor der kompakte Kopf gemessen war. Test stabilisiert: erst warten, dann gezielt scrollen (Commit 07a3f70) |
 | 46413660793 | `[visual-baseline]` | 17/17. Neues Bild der Formular-Fehlerseite übernommen (Commit 34cade6) |
 | 46424584418 | Kontrolllauf | 16/17. Bildvergleich der Formularseiten jetzt grün. Rot: „Demo-Webseiten“, weil der Test für Lebensfreude nach 50 von 76 Aufnahmen 20 Minuten an einem einzigen Seitenaufruf hing (Downloads, 768 px). Der Aufruf antwortete nie; alle übrigen dauerten Sekunden, die drei anderen Demos waren grün. Ein Seitenaufruf hatte keine eigene Zeitgrenze. Jetzt: höchstens 90 s je Versuch und ein zweiter Versuch nach einer Zeitüberschreitung (Commit e9177d6) |
-| 46429641741 | Kontrolllauf | läuft (Ergebnis folgt) |
+| 46429641741 | Kontrolllauf | 16/17. Wieder hing nur Lebensfreude, diesmal nach 28 Aufnahmen (vor „Spenden“), und nicht beim Seitenaufruf: Ein zweiter Versuch wurde nicht gemeldet. Lokal lief derselbe Test vollständig durch (76 Aufnahmen, kein Hänger). Jetzt hat jeder Schritt (Scrollen, Schriften, Prüfungen, axe, Aufnahme) eine Grenze von 60 s; ein hängender Schritt scheitert mit seinem Namen und den Anfragen ohne Antwort (Commit c6d3a2d) |
+| 46436345614 | Kontrolllauf | **17/17 Jobs grün.** Demo-Webseiten 4/4 in je etwa 1,6 Minuten, ohne zweiten Versuch und ohne Zeitgrenze |
+
+**Offen:** Die Ursache des Hängers ist nicht gefunden. Er trat in zwei Läufen nacheinander nur in der CI und nur bei Lebensfreude auf, an wechselnden Seiten; lokal und im letzten Lauf nicht. Tritt er wieder auf, nennt der Test jetzt Schritt und offene Anfragen. Das ist ein Punkt für Phase 8 (8-1).
 
 **Pakete** (`dist/`, Paketprüfung `tools/local-env/check-packages.sh` bestanden):
 

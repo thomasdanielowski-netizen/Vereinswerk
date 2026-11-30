@@ -929,12 +929,12 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kon
 
 ## Ergebnisse Nachbesserungen 0.10.3 (30.11.2026): Freigaben 15 und 18
 
-Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46429641741: Ergebnis folgt; Referenzbilder aus den Läufen 46403421267 und 46413660793). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit).
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46436345614: 17/17 Jobs grün; Referenzbilder aus den Läufen 46403421267 und 46413660793). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit).
 
 | Test | Umfang des Nachweises |
 |---|---|
 | `T-UNIT-*` (PHPUnit) | 323/323. Neu: `TableCardsTest` (4): Stil, Spaltenköpfe als `data-label`, `colspan`, andere Tabellen unverändert. `DemoTest` (+2): unveränderter Beispielbeitrag wird beim Import Entwurf und beim Entfernen wieder veröffentlicht, mit ursprünglicher Änderungszeit; ein bearbeiteter Beispielbeitrag bleibt unberührt |
-| `T-VIS-SITE-*` | `demo-sites.visual.js` ergänzt: Tradition-Menü mit 5 Punkten in einer Zeile bei 1440 px; H1 mit „außen“ bei 390 px ohne Trennung; Mitgliedsbeiträge als Karten bei 390 px ohne seitliches Scrollen; „Hello world!“ nach Import Entwurf, nach Entfernen veröffentlicht. Seitenaufruf jetzt mit Zeitgrenze 90 s und einem zweiten Versuch (Hänger im Lauf 46424584418) |
+| `T-VIS-SITE-*` | `demo-sites.visual.js` ergänzt: Tradition-Menü mit 5 Punkten in einer Zeile bei 1440 px; H1 mit „außen“ bei 390 px ohne Trennung; Mitgliedsbeiträge als Karten bei 390 px ohne seitliches Scrollen; „Hello world!“ nach Import Entwurf, nach Entfernen veröffentlicht. Seitenaufruf jetzt mit Zeitgrenze 90 s und einem zweiten Versuch, jeder weitere Schritt mit 60 s; ein hängender Schritt meldet Namen und offene Anfragen. Anlass: Lebensfreude hing in den Läufen 46424584418 und 46429641741 je 20 Minuten an wechselnden Seiten, lokal und im Lauf 46436345614 nicht; Ursache offen (Phase 8) |
 | `T-VIS-PATTERNS` (Formulare, forms.visual.js) | Formular-Fehlerseite: erst warten, bis der Kopf gemessen ist, dann die Fehlerübersicht gezielt in den Blick scrollen (Zeitfehler im Lauf 46408717524) |
 | Bildvergleich gesamt | 296 geänderte Referenzbilder durchgesehen: alle erwartet (Zeilenumbrüche durch die Silbentrennung, Karten, Tradition-Menü, Demo-Beitragslisten ohne „Hello world!“) |
 | E2E gesamt | Chromium lokal 128/129 (der eine Fehlschlag ist ein Zustand der lokalen Umgebung, allein und in der CI grün); CI in drei Browsern grün |
