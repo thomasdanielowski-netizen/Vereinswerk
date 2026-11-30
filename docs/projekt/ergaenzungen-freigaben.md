@@ -530,6 +530,18 @@ Wortlaut: „Freigabe 16 ok, Empfehlungen übernehmen, starte 7b-2“. Grundlage
 | Weiteres Vorgehen | Teilphase 7b-2: Umsetzung als Version 0.10.0, danach Freigabe 17 |
 | Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, Tradition-Menü, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
 
+### Freigabe 17 (30.11.2026): Umsetzung der Werkzeugleiste, Version 0.10.0
+
+Wortlaut: „Freigabe 17 ok, Empfehlungen übernehmen“. Grundlage: Bericht `docs/berichte/phase-7b.md` §8, CI-Lauf 46331957216 (17/17).
+
+| Punkt | Entscheidung |
+|---|---|
+| Teilphase 7b-2, Version 0.10.0 | **freigegeben**; die in 7b-2 umgesetzten W-Einträge sind abgenommen |
+| Hauptmenü (OE-11) | Menü-Button, wenn das Hauptmenü nicht in eine Zeile passt, **bleibt**; OE-11 damit erledigt (Tradition-Demo mit 5 Menüpunkten bleibt Punkt von Freigabe 15) |
+| Logo-Breiten | bleiben in px (Konzept §18) |
+| Rückverweis auf Fassungen | automatisch am Anfang einer Fassung **und** per Block |
+| Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, Tradition-Menü, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

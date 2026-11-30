@@ -373,3 +373,4 @@ Stand: Phase 7 (29.11.2026), aus dem Backlog neu berechnet (Einträge A und E; P
 | 29.11.2026 | Phase 7: Teststatus-Zusammenfassung aus dem Backlog neu berechnet (A01, A04, A06, A36–A38, A44, A46, A47, E02, Q2, Q6); Phasenübersicht Abschnitt 7 unverändert |
 | 29.11.2026 | Ergänzung W (Barrierefreiheits-Werkzeugleiste): Abschnitt 5a mit W01–W13 (171 Einträge); Phasenübersicht Abschnitt 7 zählt weiter nur A und E |
 | 29.11.2026 | Teilphase 7b-2: Teststatus W01–W13 aus dem Backlog neu berechnet |
+| 30.11.2026 | Freigabe 17: Teilphase 7b abgenommen; Teststatus W01–W13 unverändert |

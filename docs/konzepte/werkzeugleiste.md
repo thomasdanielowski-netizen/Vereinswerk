@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Stand | 29.11.2026, Teilphase 7b-2 (Freigabe 16 erteilt, Empfehlungen übernommen; §16) |
+| Stand | 30.11.2026, Teilphase 7b abgeschlossen (Freigabe 16 und 17 erteilt, Empfehlungen übernommen; §16, §18) |
 | Auftrag | Ergänzung W vom 29.11.2026 (Wortlaut: [Ergänzungen und Freigaben](../projekt/ergaenzungen-freigaben.md), Abschnitt „Ergänzung W“); Backlog W01–W13 |
 | Entscheidungen | Teil-Freigabe 15: Teilphase 7b; Leiste standardmäßig **aus**; Vorlesen **nur mit lokalen Stimmen**, Online-Stimmen nur nach Wahl des Administrators und Rückfrage beim Besucher |
 | Architektur | [ADR-035](../adr/ADR-035-barrierefreiheits-werkzeugleiste.md) (angenommen, Freigabe 16) |
@@ -371,6 +371,8 @@ Die klickbaren Entwürfe (`prototypes/werkzeugleiste/`) setzen §4–§10 bereit
 - **Was der Entwurf nicht zeigt:** Server-Ausgabe, `<noscript>`-Links, Einstellungen der Verwaltung in der echten Registry, Cockpit- und Editor-Hinweise, Sprachfassungen im Editor. Diese Teile kommen erst mit 7b-2.
 
 ## 18. Umsetzung in Teilphase 7b-2 (0.10.0): Abweichungen und Ergänzungen
+
+Mit Freigabe 17 (30.11.2026) bestätigt: Logo-Breiten in px, automatischer Rückverweis zusätzlich zum Block, Menü-Button bei Umbruch des Hauptmenüs (OE-11).
 
 | Punkt | Konzept | Umsetzung | Grund |
 |---|---|---|---|

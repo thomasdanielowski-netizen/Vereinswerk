@@ -6,7 +6,7 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
-## [0.10.0] – 29.11.2026 (Entwicklungsstand Teilphase 7b „Barrierefreiheits-Werkzeugleiste“, Freigabe ausstehend; nicht für den Produktivbetrieb)
+## [0.10.0] – 29.11.2026 (Entwicklungsstand Teilphase 7b „Barrierefreiheits-Werkzeugleiste“, freigegeben mit Freigabe 17 am 30.11.2026; nicht für den Produktivbetrieb)
 
 ### Added
 - Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, ADR-035), standardmäßig aus: Schrift 100–200 %, Hoher Kontrast hell, dunkel und „Gelb auf Schwarz“ (eine geprüfte Palette für alle Designs, Bilder unverändert, in dunklen Modi das Logo für dunkle Flächen), mehr Zeilen-, Buchstaben- und Wortabstand, Links hervorheben oder unterstreichen, Leselinie, Bewegung aus (Slider halten an), Vorlesen mit den Stimmen des Browsers (nur lokale Stimmen; Online-Stimmen nur nach Wahl des Administrators und Rückfrage), Links zu Fassungen in Einfacher und Leichter Sprache

@@ -7,7 +7,7 @@
 | Branch | `claude/phase-7b-werkzeugleiste` |
 | Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün |
 | Verfasst von | Claude (Projektteam) |
-| Freigabe | **ausstehend (Freigabe 17)** |
+| Freigabe | **erteilt (Freigabe 17, 30.11.2026)** – „Freigabe 17 ok, Empfehlungen übernehmen“ |
 
 > **Hinweis zum Teststatus:** Alle Browser-Tests laufen **emuliert** (Playwright mit Chromium, Firefox, WebKit). Das Vorlesen wird mit einer **nachgebildeten** Sprachausgabe geprüft. Echte Stimmen, Screenreader (NVDA, VoiceOver, TalkBack), echte Geräte und Browser-Zoom bis 400 % sind **nicht geprüft** (Phase 8). Die Live-Webseite wurde nicht aufgerufen und nicht verändert.
 
@@ -173,7 +173,7 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 
 ## 8. Nächste Schritte (nach deiner Freigabe)
 
-**Bitte prüfen und entscheiden (Freigabe 17):**
+**Entscheidungen der Freigabe 17 (30.11.2026):** 0.10.0 freigegeben; Menü-Button bei Umbruch bleibt (OE-11 erledigt); Logo bleibt in px; automatischer Rückverweis bleibt. Die Fragen, wie sie vorlagen:
 1. **Teilphase 7b-2 und Version 0.10.0** freigeben? ZIPs liegen bei; die Leiste ist nach dem Update aus und wird unter „Webseite gestalten › Barrierefreiheits-Werkzeugleiste“ eingeschaltet. Mit den Demo-Webseiten ist sie gleich an.
 2. **Hauptmenü (OE-11):** Passt der Menü-Button auf breiten Bildschirmen, wenn das Menü nicht in eine Zeile passt?
 3. **Logo bleibt in px** statt rem (Konzept §18): einverstanden?
