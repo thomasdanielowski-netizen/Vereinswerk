@@ -906,7 +906,7 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lau
 
 ## Ergebnisse Änderung W-1 (30.11.2026): Schnellfunktion „Vorlesen“, Version 0.10.1
 
-Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite), **emuliert** (Playwright: Chromium, Firefox, WebKit) mit **nachgebildeter** Sprachausgabe; CI siehe Bericht `docs/berichte/phase-7b.md` §10.4.
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46374354417: 17/17 Jobs grün; Referenzbilder aus Lauf 46369518398), **emuliert** (Playwright: Chromium, Firefox, WebKit) mit **nachgebildeter** Sprachausgabe.
 
 | Test | Umfang des Nachweises |
 |---|---|

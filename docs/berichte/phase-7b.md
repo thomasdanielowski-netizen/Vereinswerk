@@ -239,7 +239,7 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 ### 10.4 CI und Pakete
 
 - Paketprüfung lokal (`tools/local-env/check-packages.sh`): Pakete installiert, Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (zugelassen: „Update URI“, ADR-004).
-- CI: folgt nach dem Lauf.
+- CI: Lauf 46369518398 mit `[visual-baseline]` (16/17; E2E Chromium: Zeitlimit des axe-Tests der Verwaltung überschritten, 10 Minuten bei zuletzt 9,5 Minuten Laufzeit – kein Fehler der Änderung; Limit auf 20 Minuten erhöht). Referenzbilder übernommen (Commit 0b84951, 104 Bilder, davon die Werkzeugleiste mit neuer Schaltfläche). **Kontrolllauf 46374354417 ohne Marker: 17/17 Jobs grün.**
 - ZIPs (lokal gebaut, `dist/`): `wir-mittendrin-0.10.1.zip`, `wir-mittendrin-core-0.10.1.zip`, `wir-mittendrin-beispielinhalte-0.10.1.zip`, `wir-mittendrin-import-wir-mittendrin-0.10.1.zip`.
 
 ---
