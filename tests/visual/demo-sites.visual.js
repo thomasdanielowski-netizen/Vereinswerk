@@ -427,6 +427,40 @@ for ( const set of SETS ) {
 							window.scrollTo( 0, 0 );
 						} )
 					);
+					// Bilder mit loading="lazy" (Demo-Bilder mit Bild-ID, Phase 8-3) vor der
+					// Aufnahme vollständig laden – sonst fehlen sie im Bild (Lauf 46490403154).
+					await within(
+						`Bilder ${ where }`,
+						page.evaluate( async () => {
+							for ( const img of document.querySelectorAll(
+								'img[loading="lazy"]'
+							) ) {
+								img.loading = 'eager';
+							}
+							await Promise.all(
+								[ ...document.images ].map( ( img ) =>
+									img.complete
+										? img.decode().catch( () => {} )
+										: new Promise( ( resolve ) => {
+												img.addEventListener(
+													'load',
+													resolve,
+													{
+														once: true,
+													}
+												);
+												img.addEventListener(
+													'error',
+													resolve,
+													{
+														once: true,
+													}
+												);
+											} )
+								)
+							);
+						} )
+					);
 					await within(
 						`Schriften ${ where }`,
 						page.evaluate( () => document.fonts.ready )
