@@ -7,6 +7,7 @@
  * Alle Prüfungen laufen emuliert im Browser (Playwright); echte Geräte und Screenreader sind
  * manuelle Prüfungen in Phase 8.
  */
+const path = require( 'node:path' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 const { createPage, setMode } = require( './helpers' );
@@ -107,8 +108,21 @@ async function scrollTo( page, y ) {
 test.describe( 'Kopfbereich beim Scrollen (Änderung K-1)', () => {
 	let hero;
 	let plain;
+	let logoBefore = 0;
 
 	test.beforeAll( async ( { requestUtils } ) => {
+		// Eigener Ausgangszustand: ein Logo (andere Tests können es entfernen).
+		logoBefore =
+			( await requestUtils.rest( { path: '/wp/v2/settings' } ) )
+				.site_logo || 0;
+		const logo = await requestUtils.uploadMedia(
+			path.join( __dirname, '../../fixtures/review-site/media/logo.png' )
+		);
+		await requestUtils.rest( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { site_logo: logo.id },
+		} );
 		await resetSection( requestUtils, 'layout' );
 		await requestUtils.deleteAllPages();
 		hero = await createPage(
@@ -131,6 +145,11 @@ test.describe( 'Kopfbereich beim Scrollen (Änderung K-1)', () => {
 	} );
 
 	test.afterAll( async ( { requestUtils } ) => {
+		await requestUtils.rest( {
+			path: '/wp/v2/settings',
+			method: 'POST',
+			data: { site_logo: logoBefore },
+		} );
 		await resetDesign( requestUtils, 'gemeinschaft' );
 		await requestUtils.deleteAllPages();
 	} );
@@ -234,14 +253,26 @@ test.describe( 'Kopfbereich beim Scrollen (Änderung K-1)', () => {
 	} ) => {
 		await resetDesign( requestUtils, 'tradition' );
 		const v = await visitor( browser );
-		await v.page.goto( `${ plain.link }#ziel` );
-		await v.page.waitForTimeout( 900 );
-		const header = await measure( v.page );
-		expect( header.scrolled ).toBe( true );
-		const target = await v.page
-			.locator( '#ziel' )
-			.evaluate( ( el ) => el.getBoundingClientRect().top );
-		expect( target ).toBeGreaterThanOrEqual( header.bottom );
+		// Aufruf mit Sprungmarke, mit und ohne Logo (ohne Logo ändert sich nur der Innenabstand).
+		const logo = ( await requestUtils.rest( { path: '/wp/v2/settings' } ) )
+			.site_logo;
+		for ( const id of [ 0, logo ] ) {
+			await requestUtils.rest( {
+				path: '/wp/v2/settings',
+				method: 'POST',
+				data: { site_logo: id },
+			} );
+			await v.page.goto( `${ plain.link }#ziel` );
+			await v.page.waitForTimeout( 1200 );
+			const header = await measure( v.page );
+			expect( header.scrolled ).toBe( true );
+			const target = await v.page
+				.locator( '#ziel' )
+				.evaluate( ( el ) => el.getBoundingClientRect().top );
+			expect( target, `Logo ${ id }` ).toBeGreaterThanOrEqual(
+				header.bottom
+			);
+		}
 		// Mit der Tastatur durch die Links im Inhalt: jeder fokussierte Link liegt unter dem Kopf.
 		await v.page.locator( 'main a' ).first().focus();
 		for ( let i = 0; i < 12; i++ ) {
@@ -420,9 +451,10 @@ test.describe( 'Kopfbereich beim Scrollen (Änderung K-1)', () => {
 		} );
 		const v = await visitor( browser );
 		await v.page.goto( plain.link );
-		await scrollTo( v.page, 12 );
-		const down = await measure( v.page );
-		expect( Math.round( down.logo ) ).toBe( 40 );
+		await scrollTo( v.page, 400 );
+		await expect
+			.poll( async () => Math.round( ( await measure( v.page ) ).logo ) )
+			.toBe( 40 );
 		const style = await v.page
 			.locator( '.vw-site-header' )
 			.evaluate( ( el ) => ( {

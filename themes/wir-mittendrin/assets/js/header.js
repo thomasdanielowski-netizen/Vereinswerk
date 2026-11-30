@@ -118,18 +118,19 @@
 		window.clearTimeout( timer );
 		timer = window.setTimeout( function () {
 			moving = false;
-			root.classList.remove( 'vw-header-moving' );
 			measure();
 			apply();
+			root.classList.remove( 'vw-header-moving' );
 		}, 700 );
 	};
 
 	measure();
 	if ( 'ResizeObserver' in window ) {
 		const observer = new window.ResizeObserver( refresh );
-		observer.observe( header );
+		// Volle Höhe beobachten: Beim Wechsel ändert sich oft nur der Innenabstand.
+		observer.observe( header, { box: 'border-box' } );
 		if ( bar ) {
-			observer.observe( bar );
+			observer.observe( bar, { box: 'border-box' } );
 		}
 	}
 	apply();
@@ -144,5 +145,26 @@
 		},
 		{ passive: true }
 	);
+	// Schon gescrollt geladen (Sprungmarke, zurück im Verlauf): kompakter Zustand ohne Übergang
+	// und Sprungziel neu ausrichten – der Browser hat vor dem Skript mit dem Richtwert gescrollt.
+	if ( sticky && ( forced || window.scrollY > 8 ) ) {
+		root.classList.add( 'vw-header-measuring' );
+		scrolled = true;
+		toggle( true );
+		apply();
+		window.getComputedStyle( header ).paddingTop; // eslint-disable-line no-unused-expressions
+		root.classList.remove( 'vw-header-measuring' );
+		let target = null;
+		try {
+			target = document.getElementById(
+				decodeURIComponent( window.location.hash.slice( 1 ) )
+			);
+		} catch {
+			target = null;
+		}
+		if ( target ) {
+			target.scrollIntoView( { block: 'start', behavior: 'instant' } );
+		}
+	}
 	update();
 } )();
