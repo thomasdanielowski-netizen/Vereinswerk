@@ -267,6 +267,30 @@ async function importSet( utils, set ) {
 	return targets;
 }
 
+/**
+ * Seite aufrufen, höchstens 90 s je Versuch, ein zweiter Versuch nach einer Zeitüberschreitung.
+ * Ohne Grenze blieb der Test einmal 20 Minuten an einem einzelnen Aufruf hängen, der nie
+ * antwortete (CI-Lauf 46424584418, Lebensfreude, Downloads bei 768 px); alle übrigen Aufrufe
+ * desselben Laufs dauerten Sekunden. Ein zweiter Fehlschlag bricht den Test wie bisher ab.
+ *
+ * @param {import('@playwright/test').Page} page Seite.
+ * @param {string}                          url  Adresse.
+ */
+async function open( page, url ) {
+	try {
+		return await page.goto( url, {
+			waitUntil: 'networkidle',
+			timeout: 90_000,
+		} );
+	} catch ( error ) {
+		if ( 'TimeoutError' !== error?.name ) {
+			throw error;
+		}
+		console.warn( `Zeitüberschreitung, zweiter Versuch: ${ url }` );
+		return page.goto( url, { waitUntil: 'networkidle', timeout: 90_000 } );
+	}
+}
+
 for ( const set of SETS ) {
 	test( `Demo-Webseite ${ set } (T-VIS-SITE-${ set.toUpperCase() })`, async ( {
 		browser,
@@ -321,9 +345,7 @@ for ( const set of SETS ) {
 					const url = [ 'termine', 'termin' ].includes( target.key )
 						? `${ target.url }${ sep }wm-month=2030-06`
 						: target.url;
-					const res = await page.goto( url, {
-						waitUntil: 'networkidle',
-					} );
+					const res = await open( page, url );
 					const where = `${ set } ${ target.key } ${ width }px`;
 					if ( 'start' === target.key ) {
 						// Die Startseite der Demo, nicht die Beitragsübersicht.
