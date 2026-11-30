@@ -1,0 +1,69 @@
+// Freunde & Förderer in Leichter Sprache. Format: LIESMICH.md
+// Namen genau wie auf der Ausgangsseite (auch Abkürzungen in Namen).
+== banner Gruppe-mit-Luftballons-453061.jpg | Viele Menschen mit bunten Luft·ballons
+# Unsere Freunde und Förderer
+
+== abschnitt
+## Danke für jede Spende!
+Viele Menschen spenden Geld für den Verein.
+Darüber freuen wir uns sehr.
+Jede Spende ist wichtig.
+Eine Spende zeigt uns:
+Wir sind nicht allein.
+Mit den Spenden können junge Menschen mit Behinderung neue Dinge machen.
+
+== kasten
+## Diesen Menschen sagen wir Danke
+Diese Menschen haben dem Verein Geld gespendet:
+- Christiane Balshüsemann
+- Hartmut Brandt
+- Herr Eicker
+- Erich Fischer
+- Monika Gottmann
+- Dietmar Killimann
+- Harald und Monika Köster
+- Willi Koll
+- Johannes Keuser
+- Falk Langel
+- Michaela Mucke
+- Udo Robakowski
+- Cornelia Riethmüller
+- Ursula Schumacher
+- Jan Swoboda
+- Anna-Maia Trompertz
+- Vera Völlings
+
+## Diesen Firmen und Vereinen sagen wir Danke
+Auch Firmen und Vereine haben uns geholfen:
+- Billy Bottle GmbH, Getränkehandel
+- Citroen Niederlassung Köln, Filiale Köln-Porz
+- Kath. KG St. Laurentius
+- KG Grengeler Boore und Mädche e.V.
+- Kath. Kirchengemeinde St. Maria Geburt
+- Sparda-Bank West e.V., 40001 Düsseldorf
+- Freunde der Klarheit, Markenkommunikation & Design
+- Text und Konzept Daniel Halpern
+- Gewinnsparverein bei der Sparda-Bank West e.V. Düsseldorf
+- Mitarbeiter-/innen von ARD ZDF Deutschlandradio Beitragsservice
+- REWE-Markt Köln-Wahnheide
+
+== hintergrund Gruppe-83c197.jpg | Ein Gruppen·foto aus dem Verein
+## Bitte helfen Sie mit!
+Der Verein hilft den Menschen im Anna-Roles-Haus.
+Sie sollen in der Gemeinschaft dabei sein.
+Helfen Sie uns.
+Dann können wir weiter helfen.
+[Knopf2: Jetzt spenden -> /spenden-leichte-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## So erreichen Sie uns
+Schreiben Sie uns eine E-Mail.
+Das ist die E-Mail-Adresse:
+[info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Oder schreiben Sie uns einen Brief.
+Das ist die Adresse:
+Wir mittendrin e.V.
+Sportplatzstraße 64
+51147 Köln
+[Knopf: Zum Kontakt·formular -> /kontakt-leichte-sprache/]

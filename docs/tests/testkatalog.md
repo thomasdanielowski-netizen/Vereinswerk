@@ -940,6 +940,15 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kon
 | E2E gesamt | Chromium lokal 128/129 (der eine Fehlschlag ist ein Zustand der lokalen Umgebung, allein und in der CI grün); CI in drei Browsern grün |
 | `T-MAN-*` (echte Geräte, Screenreader, Zoom 400 %) | **nicht durchgeführt** (Phase 8) |
 
+## Ergebnisse Importpaket 0.10.3.1 (30.11.2026): Einfache und Leichte Sprache
+
+Ohne neue Test-ID: Werkzeuge des Importpakets, Nachweis in `docs/migration/import-bericht.md` (Nachtrag 0.10.3.1). Teststatus: **automatisiert, emuliert** (Chromium, WP-CLI, frische Testinstallation). Keine Prüfung durch Menschen, keine Prüfgruppe für Leichte Sprache.
+
+| Werkzeug | Umfang des Nachweises |
+|---|---|
+| `tools/migration/wir-mittendrin/check.mjs` | 39 Adressen in 1440/390 px (H1, Ebenen, axe, Überlauf, fremde Hosts); Links der Fassungen nur in derselben Sprachform; Rückverweis; Links der Werkzeugleiste; 20 Zuordnungen per REST; Menü und Startseite; 42 Inhalte im Editor gültig. Ergebnis: Fassungen ohne Befund. 8 Befunde axe `color-contrast` auf 4 Originalseiten, vorbestehend im Theme (Phase-8-Zwischenbericht A-1) |
+| `tools/migration/wir-mittendrin/ablauftest.sh` | 36 Prüfungen, bestanden: erneuter Import ohne Duplikate, bearbeitete Fassung bleibt beim Entfernen und wird wieder übernommen, „Als eigene Inhalte übernehmen“, „Sprachfassungen ergänzen“ nach einem Import mit 0.10.3 (Originale unverändert, keine neuen Medien), Entfernen mit Rücksetzen der Werkzeugleiste |
+
 ## Ergebnisse Phase 8, Pakete 8-0 bis 8-3 (30.11.2026, Zwischenstand)
 
 Lokal (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf: siehe Zwischenbericht `docs/berichte/phase-8-zwischenbericht.md`). Alle Browser-Tests laufen **emuliert**. Manuelle Prüfungen und Nutzertests sind **nicht durchgeführt**; sie werden vom Auftraggeber organisiert (Freigabe 19, Matrix `docs/tests/manuell.md`).

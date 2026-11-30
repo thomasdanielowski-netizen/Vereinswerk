@@ -1,0 +1,50 @@
+// Förderprojekte in Einfacher Sprache. Format: LIESMICH.md
+// Die Projektkarten sind feste Texte. Die Projektliste der Ausgangsseite zeigt die Originaltitel.
+== banner Gruppe-mit-Luftballons.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Förderprojekte von Wir mittendrin
+
+== spalten
+## Ziele des Fördervereins
+Unser Förderverein unterstützt Menschen mit Behinderung. Sie sollen am Leben in der Gemeinschaft teilhaben. Teilhaben heißt: dabei sein und mitmachen. Wir fördern vor allem die Bewohnerinnen und Bewohner des Anna-Roles-Hauses und der Einrichtungen, die dazugehören.
+
+Wir helfen zum Beispiel mit Geld:
+- bei Ferienfahrten
+- bei gemeinsamen Veranstaltungen
+- beim Kauf von Spielgeräten und Sportgeräten
+- beim Kauf eines Autos
+- bei der Einrichtung eines Snoezelraums
+- bei kleineren Wünschen der Bewohnerinnen und Bewohner
+--
+[bild: Gruppe-2-d7bd19.jpg | Gruppenfoto aus dem Vereinsleben]
+
+== spalten-oben abschnitt-alternativ
+## Sehen Sie sich unsere Förderprojekte an
+|||
+[bild: 2019-07-06_16.49.03-a4b716.jpg | Der Snoezelraum im Anna-Roles-Haus | 4/3]
+### Snoezelraum
+Ein Raum zum Entspannen. Hier werden die Sinne angesprochen. Unser Verein hat 10.000 € dazugegeben.
+[Knopf: Zum Projekt Snoezelraum -> /snoezelraum-einfache-sprache/]
+--
+[bild: image0-350730.jpeg | Ein Hühnerei in einer Hand | 4/3]
+### Hühner
+Seit 2022 leben Hühner im Garten des Anna-Roles-Hauses. Die Bewohnerinnen und Bewohner kümmern sich um sie.
+[Knopf: Zum Projekt Hühner -> /huehner-einfache-sprache/]
+--
+[bild: IMG_1107-1df700.jpg | Die Fußgruppe im Wahner Karnevalszug | 4/3]
+### Fußgruppe im Wahner Karnevalszug
+Das Anna-Roles-Haus geht im Karnevalszug in Wahn mit. Unser Verein bezahlt einen Teil der Kosten.
+[Knopf: Zum Projekt Karneval -> /karnevals-fussgruppe-einfache-sprache/]
+
+== hintergrund Gruppe-83c197.jpg | Gruppenfoto aus dem Vereinsleben
+## Geben, fördern und erhalten!
+Ihre Spende hilft uns, die Ziele und Aufgaben des Vereins zu erreichen. Damit auch weiterhin gilt: Wir mittendrin statt außen vor.
+[Knopf2: Jetzt spenden -> /spenden-einfache-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## Schreiben Sie uns
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+[Knopf: Zum Kontaktformular -> /kontakt-einfache-sprache/]

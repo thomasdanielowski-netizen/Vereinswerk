@@ -113,3 +113,76 @@ Ebenfalls übernommen: Titel und Untertitel der Seite, Logo und Bildzeichen (SVG
 | Entfernen nach ADR-021 (Vorschau, Papierkorb, Bilder erst nach Bestätigung, „Als eigene Inhalte übernehmen“) | Phase 7-2 |
 
 Die Extraktion wurde dafür **offline** aus den gespeicherten Seiten neu ausgewertet (`extract.mjs --offline`); die Live-Seite wurde nicht erneut abgerufen. Prüfung: alle 16 Inhalte (Seiten, Projekte, synchronisierte Blöcke) im Editor gültig (emuliert, Chromium).
+
+## Nachtrag Importpaket 0.10.3.1 (30.11.2026): Einfache und Leichte Sprache
+
+**Auftrag und Rahmen:**
+
+- Erweiterung nur des Import-Plugins. Theme, Core, Originalinhalte und Live-Seite sind unverändert.
+- Beschreibung für den Verein: [importpaket-beschreibung.md](importpaket-beschreibung.md) §3.4. Format der Texte: `tools/migration/wir-mittendrin/sprachfassungen/LIESMICH.md`.
+
+**Umfang:**
+
+- 26 Fassungen: 10 Seiten und 3 Förderprojekte, je Einfach und Leicht.
+- Redaktionelle Entwürfe, ohne KI und ohne automatische Übersetzung.
+- Im Paket ändern sich gegenüber 0.10.3 nur drei Dinge:
+  - die neuen Schlüssel `language_pages` und `toolbar` in `site.json`;
+  - fünf zusätzliche Punkte in „Bitte prüfen“;
+  - die Version.
+- Originalseiten, Projekte, Vorlagen und Medien in `site.json` sind Byte für Byte gleich (Vergleich mit dem Paket 0.10.3).
+
+### Prüfergebnis (emuliert, Chromium und WP-CLI, frische Testinstallation mit Theme und Core 0.10.3)
+
+**`check.mjs`:**
+
+| Prüfung | Ergebnis |
+|---|---|
+| 39 Adressen (10 Seiten, 3 Projekte, 26 Fassungen) in 1440 und 390 px: Status, eine H1, Ebenen, axe, Überlauf, fremde Hosts | Fassungen ohne Befund. 8 Befunde auf 4 **Originalseiten**, siehe unten |
+| Links im Inhalt der Fassungen | nur dieselbe Sprachform, Dateien oder bewusst das Original (vollständiges Impressum/Datenschutz, Förderprojekt) |
+| Rückverweis „Zur ausführlichen Fassung“ auf den 20 Seitenfassungen | vorhanden, zeigt auf das Original |
+| Werkzeugleiste auf den 10 Originalseiten | Links zu beiden Fassungen |
+| Hauptmenü | 5 Einträge, keine Fassung |
+| Zuordnung per REST (`wm_simple_language_page`, `wm_easy_language_page`) | 20 von 20 |
+| Startseite | unverändert |
+| interne Links und Downloads | 42, keiner kaputt |
+| Editor | 42 Inhalte geöffnet, keine ungültigen Blöcke |
+| Kontaktformular, GiroCode | wie bisher bestanden |
+
+**`ablauftest.sh`** (36 Prüfungen, alle bestanden):
+
+| Ablauf | Ergebnis |
+|---|---|
+| A: Import 0.10.3.1, eine Fassung bearbeiten, entfernen | Die bearbeitete Fassung bleibt, 25 kommen in den Papierkorb. Die Werkzeugleiste ist zurückgesetzt |
+| A: erneut importieren | 25 neu, die bearbeitete übernommen, keine doppelten Adressen, Zuordnung an die neue Originalseite |
+| A: übernehmen, entfernen | Die übernommene Fassung bleibt und gehört nicht mehr zum Import |
+| B: Import 0.10.3, dann Plugin 0.10.3.1 und „Sprachfassungen ergänzen“ | 26 angelegt, 20 zugeordnet, keine neuen Medien. Originale, Menü, Vorlagen und Projekte unverändert (Titel, Inhalt, Änderungszeit). Startseite unverändert. Alle 49 Einträge weiter „unverändert“ |
+| B: entfernen | alles entfernt; die Werkzeugleiste wieder wie vorher |
+
+**Sichtprüfung:** Bildschirmfotos von vier Fassungen bei 1440 und 390 px (emuliert). Gefunden und behoben:
+
+- Ein Alternativtext passte nicht zum Bild (Hühnerei statt „Hühner im Garten“).
+- Die Bankdaten standen doppelt (im Text und in der Spendenbox).
+
+### Beim Prüfen gefunden
+
+| Befund | Status |
+|---|---|
+| „Entfernen“ ließ alle Fassungen als „verwendet“ stehen. Ursache: Der zweite Durchgang für Links legte Revisionen der Originalseiten an. Die Revisionen übernahmen die neue Zuordnung (`wm_*`), und die Verwendungsprüfung zählt Revisionen mit | behoben im Import-Plugin: keine Revision im zweiten Durchgang |
+| Die Zuordnung zählt zum Fingerabdruck der Originalseite (`wm_*`-Meta). Beim Ergänzen wären unveränderte Originale sonst „geändert“ | Unveränderte Originale bekommen nach dem Eintragen einen neuen Fingerabdruck. Geänderte bleiben „geändert“. Der Plan hatte das anders angenommen („Meta zählt nicht“) |
+| Farbkontrast 2,85:1 beim Markenwort-Orange `#ea670c` auf hellgrauem Abschnitt (Startseite, Anna-Roles-Haus, Über uns, Förderprojekte; Originalseiten) | **offen, Theme**. Besteht schon mit Theme 0.10.3 und Importpaket 0.10.3, mit und ohne Werkzeugleiste. Die Fassungen nutzen das Markenwort nicht. Im Phase-8-Zwischenbericht als A-1 vermerkt |
+
+### Grenzen
+
+- **Förderprojekte:**
+  - Die vorhandene Zuordnung gilt nur für Seiten (`LanguageVersions::POST_TYPES`). Deshalb sind die Fassungen der Projekte eigene Seiten.
+  - Auf der Projektseite fehlt der Link in der Werkzeugleiste. Die Fassungen verlinken das Projekt im Text.
+- **Bausteine aus „Wir-mittendrin Core“** zeigen ihre Beschriftungen in Alltagssprache: Formularfelder, Spendenbox und Rollen in der Vorstandsliste.
+  - Die Fassungen erklären diese Bausteine davor.
+  - In Leichter Sprache steht der Vorstand als fester Text.
+- **Projektliste:** Die Abfrage der Projektliste zeigt Originaltitel und Auszüge. Die Fassungen haben deshalb feste Karten.
+- **Synchronisierte Vorlagen:** In den Fassungen stehen eigene, nicht synchronisierte Abschnitte. So ändern die Fassungen die Originale nicht.
+- **Prüfung durch Menschen steht aus:**
+  - sprachlich und inhaltlich;
+  - Leichte Sprache durch eine Prüfgruppe;
+  - Impressum und Datenschutz zusätzlich rechtlich.
+- **Teststatus:** Der Ablauftest prüft die Funktionen direkt über WP-CLI. Den Knopf „Sprachfassungen ergänzen“ prüft er nur als Ausgabe des Bildschirms, nicht per Klick im Browser.

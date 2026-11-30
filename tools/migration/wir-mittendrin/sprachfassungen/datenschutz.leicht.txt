@@ -1,0 +1,98 @@
+// Datenschutzerklärung in Leichter Sprache: erklärt nur, ersetzt die Datenschutzerklärung nicht. Format: LIESMICH.md
+// Vor der Veröffentlichung rechtlich prüfen lassen (keine Rechtsberatung).
+== banner Gruppe-mit-Luftballons-dbe0bf.jpg | Viele Menschen mit bunten Luft·ballons | 360
+# Daten·schutz
+
+== hinweis warnung
+**Wichtig:**
+Diese Seite erklärt den Daten·schutz.
+Es gibt auch einen Text in schwerer Sprache.
+Nur der Text in schwerer Sprache gilt vor dem Gesetz.
+[Knopf: Zum Text in schwerer Sprache -> /datenschutz/]
+
+== hinweis info
+**Hinweis für den Verein:** Die vollständige Datenschutzerklärung stammt noch von der bisherigen Webseite. Sie nennt zum Beispiel Matomo (Besucherstatistik) und MapBox (Karte). Diese Dienste sind in der neuen Webseite nicht eingebaut. Die Datenschutzerklärung muss vor der Veröffentlichung aktualisiert werden. Danach diese Seite anpassen und diesen Hinweis löschen.
+
+== abschnitt
+## Was sind Daten?
+Daten sind Angaben über Sie.
+Zum Beispiel:
+- Ihr Name
+- Ihre E-Mail-Adresse
+- Ihre Telefon·nummer
+
+Daten·schutz heißt:
+Wir passen gut auf Ihre Daten auf.
+Wir halten uns an die Gesetze.
+
+## Wer passt auf Ihre Daten auf?
+Der Verein passt auf Ihre Daten auf.
+Das ist die Adresse vom Verein:
+Wir mittendrin e.V.
+Sportplatzstraße 64
+51147 Köln
+
+Das ist die Telefon·nummer:
+02203 - 67905
+
+Das ist die E-Mail-Adresse:
+[info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+## Welche Daten bekommen wir?
+Sie schreiben uns eine Nachricht?
+Oder Sie rufen uns an?
+Dann bekommen wir Ihre Daten.
+Wir brauchen die Daten für die Antwort.
+Wir geben die Daten nicht weiter.
+Nur wenn Sie es erlauben.
+
+Sie besuchen diese Internet·seite?
+Dann bekommt der Computer von der Internet·seite auch Daten.
+Zum Beispiel:
+- die Uhr·zeit von Ihrem Besuch
+- welches Programm Sie für das Internet benutzen
+- die Adresse von Ihrem Gerät im Internet
+
+Diese Daten brauchen wir.
+Damit die Internet·seite richtig funktioniert.
+
+## Wie lange behalten wir Ihre Daten?
+Wir behalten Ihre Daten nur so lange wie nötig.
+Danach löschen wir die Daten.
+Manche Daten müssen wir länger behalten.
+Das steht so im Gesetz.
+
+## Das sind Ihre Rechte
+Sie dürfen fragen:
+Welche Daten haben Sie über mich?
+Wir müssen Ihnen dann antworten.
+Das kostet nichts.
+
+Sie dürfen sagen:
+Bitte ändern Sie falsche Daten.
+
+Sie dürfen sagen:
+Bitte löschen Sie meine Daten.
+
+Sie dürfen sagen:
+Bitte benutzen Sie meine Daten nicht mehr.
+
+Sie haben uns etwas erlaubt?
+Dann dürfen Sie die Erlaubnis zurück·nehmen.
+
+Sie finden:
+Der Verein macht etwas falsch mit Ihren Daten?
+Dann dürfen Sie sich beschweren.
+Es gibt ein Amt für Daten·schutz.
+Dort können Sie sich beschweren.
+
+Sie haben Fragen zum Daten·schutz?
+Dann schreiben Sie uns.
+
+## Ist die Internet·seite sicher?
+Die Internet·seite ist geschützt.
+Andere können Ihre Daten nicht mitlesen.
+Aber:
+Im Internet ist nichts ganz sicher.
+Zum Beispiel bei E-Mails.
+[Knopf: Zum Text in schwerer Sprache -> /datenschutz/]

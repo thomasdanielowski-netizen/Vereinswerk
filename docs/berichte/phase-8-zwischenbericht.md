@@ -30,6 +30,7 @@
 | P-4 | Performance | 8 blockierende Stylesheets | 2 kleine eingebettet |
 | E-1 | Darstellung | Überlange Wörter im Fließtext: 1591 px seitlicher Überlauf bei 390 px | `overflow-wrap` für Fließtext |
 | T-1 | Test | Demo-Bildvergleich hing in zwei CI-Läufen 20 Minuten (Lebensfreude) | Zeitgrenzen je Schritt mit Meldung, Serverprotokoll als Artefakt; Ursache offen |
+| A-1 | Barrierefreiheit (offen) | Design Tradition: Markenwort-Orange `#ea670c` in Überschriften auf hellgrauem Abschnitt `#f0f0f0` hat 2,85:1 (nötig 3:1 für große Schrift). Gefunden am 30.11.2026 beim Prüflauf des Importpakets (Startseite, Anna-Roles-Haus, Über uns, Förderprojekte); besteht schon mit Theme 0.10.3 und Importpaket 0.10.3, unabhängig von der Werkzeugleiste. `tools/check-contrast.mjs` prüft dieses Paar (Markenwort auf „Abschnitt alternativ“) nicht | **offen**, Behebung im Theme in Phase 8 (nicht Teil der Erweiterung des Importpakets, die das Theme nicht ändern darf) |
 
 ## 3. Tests
 

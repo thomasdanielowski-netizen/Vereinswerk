@@ -1,0 +1,54 @@
+// Kontakt in Leichter Sprache. Format: LIESMICH.md
+// Das Formular selbst kommt aus „Wir-mittendrin Core“; seine Beschriftungen stehen in Alltagssprache.
+== banner Gruppe-mit-Luftballons.jpg | Viele Menschen mit bunten Luft·ballons
+# Kontakt
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## So erreichen Sie uns
+Sie können uns einen Brief schreiben.
+Das ist die Adresse:
+Wir mittendrin e.V.
+Sportplatzstraße 64
+51147 Köln
+
+Sie können uns eine E-Mail schreiben.
+Das ist die E-Mail-Adresse:
+[info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+== spalten-oben
+## Schreiben Sie uns eine Nachricht
+Sie haben eine Frage?
+Dann schreiben Sie uns.
+Das geht mit diesem Formular.
+
+So geht das:
+- Schreiben Sie Ihren Namen in das Formular.
+- Schreiben Sie Ihre E-Mail-Adresse in das Formular.
+- Schreiben Sie Ihre Nachricht in das Formular.
+- Lesen Sie den Text zum Daten·schutz.
+- Klicken Sie dann auf den Knopf zum Senden.
+
+Felder mit einem Stern sind Pflicht.
+Das heißt:
+Diese Felder müssen Sie ausfüllen.
+Wir antworten Ihnen mit einer E-Mail.
+[formular: contact]
+--
+## Papiere zum Herunter·laden
+Hier gibt es 2 Papiere.
+Sie können die Papiere herunter·laden.
+Dann haben Sie die Papiere auf Ihrem Computer.
+Oder auf Ihrem Handy.
+
+Das 1. Papier heißt: Mitglieds·antrag.
+Damit werden Sie Mitglied im Verein.
+
+Das 2. Papier heißt: Einverständnis·erklärung Foto.
+Damit sagen Sie:
+Wir dürfen Fotos von Ihnen machen.
+Und wir dürfen die Fotos zeigen.
+[downloads: Mietgliedsantrag_neu_03.11.2025_mit_Eintragsfeldern_11.05.pdf = Mitgliedsantrag; Einverstaendniserklaerung_zu_Fotoaufnahmen.pdf = Einverständniserklärung Foto]
+
+Sie möchten Mitglied werden?
+Hier gibt es mehr Informationen:
+[Mitglied werden](/mitglied-werden-leichte-sprache/)

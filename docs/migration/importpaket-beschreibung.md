@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Paket | `wir-mittendrin-import-wir-mittendrin-<version>.zip` (zuletzt 0.10.3) |
+| Paket | `wir-mittendrin-import-wir-mittendrin-<version>.zip` (zuletzt 0.10.3.1: mit Fassungen in Einfacher und Leichter Sprache) |
 | Name in WordPress | „Wir-mittendrin – Import ‚Wir mittendrin e. V.‘ (nur Testinstallation)“ |
 | Wo in WordPress | **Werkzeuge › Wir mittendrin importieren** |
 | Zweck | baut die bisherige Vereinsseite www.wir-mittendrin.de mit den Bausteinen von Wir-mittendrin auf einer **Testinstallation** nach |
@@ -13,6 +13,8 @@
 Das Plugin ist ein **Umzugshelfer zum Ausprobieren**. Es enthält die Texte, Bilder und Dokumente der bisherigen Vereinswebseite (TYPO3) und legt daraus mit einem Klick eine fertige WordPress-Webseite an. Sie nutzt das Theme „Wir-mittendrin“ im Design „Tradition“ und die Module des Plugins „Wir-mittendrin Core“.
 
 So sieht der Verein, wie seine eigene Webseite mit dem neuen System aussehen würde. Er kann sie bearbeiten, prüfen und Rückmeldungen geben.
+
+Ab Version 0.10.3.1 legt das Plugin zu jeder Seite und jedem Förderprojekt zusätzlich eine Fassung in **Einfacher Sprache** und eine in **Leichter Sprache** an (Abschnitt 3.4). Die Texte sind Entwürfe zur Prüfung.
 
 **Wichtig:**
 
@@ -75,7 +77,71 @@ Die **Adressen der Seiten bleiben gleich** wie auf der bisherigen Webseite (z. B
 - Vereinsdaten: Anschrift, E-Mail, Bankverbindung, Impressum-Seite.
 - Spendeneinstellungen: PayPal, Hinweis zur Spendenbescheinigung.
 
+- Werkzeugleiste: eingeschaltet, mit der Funktion „Einfache und Leichte Sprache“ (ab 0.10.3.1).
+
 Das Plugin merkt sich vorher, wie diese Einstellungen waren. Beim Entfernen stellt es sie zurück.
+
+### 3.4 Fassungen in Einfacher und Leichter Sprache (ab 0.10.3.1)
+
+**26 zusätzliche Seiten:**
+
+- zu den 10 Seiten und den 3 Förderprojekten je eine Fassung in Einfacher Sprache und eine in Leichter Sprache;
+- Titel nach dem Muster „Über uns – Einfache Sprache“;
+- Adresse nach dem Muster `/ueber-uns-einfache-sprache/` oder `/huehner-leichte-sprache/`;
+- Titel und Adressen der Originale bleiben unverändert.
+
+**Die Texte:**
+
+- Ich habe sie selbst geschrieben, nach den Inhalten der bisherigen Webseite. Es gibt keine automatische Übersetzung und keine KI-Anbindung.
+- Namen, Jahreszahlen, Beträge, Anschrift, Bankdaten und Kontakte stehen genau wie im Original. Nichts ist erfunden.
+- Fachwörter sind erklärt, zum Beispiel „Snoezelen“, „Förderverein“ und „IBAN“.
+- **Einfache Sprache:** kurze Sätze, Zwischenüberschriften und Listen; möglichst vollständig.
+- **Leichte Sprache** (nach DIN SPEC 33429):
+  - ein Satz pro Zeile;
+  - lange Wörter mit Mediopunkt gegliedert („Förder·verein“);
+  - deutlich kürzer und einfacher als die Einfache Sprache.
+- Die Texte liegen im Repository unter `tools/migration/wir-mittendrin/sprachfassungen/`. Das Format ist dort in `LIESMICH.md` beschrieben.
+
+**Aufbau wie das Original:**
+
+- dasselbe Banner und dieselben Bilder aus der Mediathek, keine Kopien;
+- Slider, Spendenbox, Kontaktformular, Downloads und Vorstand wie im Original.
+
+**Hinweis „Entwurf“:**
+
+- Oben auf jeder Fassung steht ein Hinweis für den Verein. Er wird nach der Prüfung gelöscht.
+- Leichte Sprache sollte eine Prüfgruppe mit Menschen mit Lernschwierigkeiten prüfen.
+
+**Verknüpfung über die vorhandene Sprachzuordnung (Plugin „Wir-mittendrin Core“):**
+
+- An jeder Originalseite trägt das Plugin die beiden Fassungen ein. Dieselben Felder findest du im Editor unter „Einfache und Leichte Sprache“.
+- Hat eine Seite dort schon eine eigene Fassung, bleibt diese.
+- Auf der Originalseite zeigt die Werkzeugleiste „Diese Seite in Einfacher Sprache“ und „… in Leichter Sprache“.
+- Auf jeder Fassung steht oben automatisch „Zur ausführlichen Fassung“.
+
+**Links:**
+
+- Links in einer Fassung führen auf dieselbe Sprachform. Beispiel: „Kontakt“ in Leichter Sprache führt auf `/kontakt-leichte-sprache/`.
+- Ausnahmen sind bewusste Links auf das Original: das vollständige Impressum, die vollständige Datenschutzerklärung und das Förderprojekt.
+
+**Nicht im Menü:** Die Fassungen erscheinen nicht im Hauptmenü. Man erreicht sie über die Werkzeugleiste und über Links in anderen Fassungen.
+
+**Impressum und Datenschutz:**
+
+- Die Fassungen **erklären nur**. Sie verweisen deutlich auf die vollständige Fassung, denn rechtlich gilt nur diese.
+- Die Seite für die Datenschutzerklärung in WordPress und der Impressum-Link im Fußbereich zeigen weiter auf die Originale.
+
+**Grenzen:**
+
+- **Förderprojekte:**
+  - Die Zuordnung gibt es nur für Seiten. Deshalb sind die Fassungen der Projekte eigene Seiten.
+  - Auf der Projektseite zeigt die Werkzeugleiste keinen Link zu ihnen.
+  - Die Fassungen verlinken das Projekt, und die Projektkarten der Fassung „Förderprojekte“ führen zu ihnen.
+- **Bausteine aus „Wir-mittendrin Core“:** Sie zeigen ihre Beschriftungen in Alltagssprache. Das gilt für die Felder von Kontaktformular und Mitgliedschaftsanfrage, die Spendenbox und die Rollen in der Vorstandsliste.
+  - Die Fassungen erklären diese Bausteine im Text davor.
+  - In Leichter Sprache steht der Vorstand als fester Text mit Erklärung der Aufgaben. Ändert sich der Vorstand, muss diese Seite von Hand angepasst werden.
+- **Projektliste:** Die Liste „Förderprojekte“ im Original zeigt Titel und Auszug der Originalprojekte. Die Fassungen haben deshalb feste Projektkarten.
+- **Synchronisierte Vorlagen:** „Kontaktbox“ und „Geben, fördern und erhalten!“ stehen in den Fassungen als normale Abschnitte mit angepasstem Text. So ändert keine Fassung die Originalseiten.
 
 ## 4. Was vom bisherigen Aufbau übernommen und was verändert wird
 
@@ -104,13 +170,20 @@ Das Plugin merkt sich vorher, wie diese Einstellungen waren. Beim Entfernen stel
 Nach dem Import zeigt dieselbe Seite:
 
 1. **„Webseite ansehen“**: Link zur neuen Startseite.
-2. **Entfernen**: Vorschau, welche importierten Inhalte unverändert sind; diese kommen mit „In den Papierkorb legen“ in den Papierkorb.
-3. **Bleibt stehen**: Inhalte, die du seit dem Import **geändert** hast. Das Plugin rührt sie beim Entfernen nicht an. Mit „Als eigene Inhalte übernehmen“ gehören sie dir und werden nie mehr vom Entfernen erfasst.
-4. **Ungenutzte Bilder und Dokumente**: Dateien, die nirgends mehr verwendet werden. Sie werden erst gelöscht, wenn du ein Häkchen setzt und bestätigst.
-5. **Weiterleitungen**: Knopf „Weiterleitungen als CSV herunterladen“ (siehe Abschnitt 6).
-6. **Bitte prüfen**: eine Liste mit Punkten, die der Verein klären muss (siehe Abschnitt 7).
+2. **„Sprachfassungen ergänzen“** (nur wenn Fassungen fehlen, z. B. nach einem Import mit 0.10.3 oder älter):
+   - Das Plugin legt nur die fehlenden Fassungen an und trägt sie an den Originalseiten ein, wo noch nichts eingetragen ist.
+   - Es schaltet die Werkzeugleiste ein.
+   - Originalseiten, Menü, Startseite, Bilder und übrige Einstellungen bleiben unverändert.
+   - Die Originale gelten danach weiter als „unverändert“ und lassen sich wie bisher entfernen.
+3. **Entfernen**: Vorschau, welche importierten Inhalte unverändert sind; diese kommen mit „In den Papierkorb legen“ in den Papierkorb.
+4. **Bleibt stehen**: Inhalte, die du seit dem Import **geändert** hast. Das Plugin rührt sie beim Entfernen nicht an. Mit „Als eigene Inhalte übernehmen“ gehören sie dir und werden nie mehr vom Entfernen erfasst.
+5. **Ungenutzte Bilder und Dokumente**: Dateien, die nirgends mehr verwendet werden. Sie werden erst gelöscht, wenn du ein Häkchen setzt und bestätigst.
+6. **Weiterleitungen**: Knopf „Weiterleitungen als CSV herunterladen“ (siehe Abschnitt 6).
+7. **Bitte prüfen**: eine Liste mit Punkten, die der Verein klären muss (siehe Abschnitt 7).
 
-**Erneuter Import:** Wer das Plugin ein zweites Mal ausführt, bekommt keine doppelten Seiten. Was du geändert hast, wird übernommen statt neu angelegt.
+**Erneuter Import:** Wer das Plugin ein zweites Mal ausführt, bekommt keine doppelten Seiten. Was du geändert hast, wird übernommen statt neu angelegt. Das gilt auch für bearbeitete Sprachfassungen.
+
+**Entfernen** erfasst auch die Sprachfassungen. Bearbeitete und übernommene Fassungen bleiben stehen. Beim Entfernen geht die Werkzeugleiste auf den Stand vor dem Import zurück, soweit du sie nicht selbst geändert hast.
 
 ## 6. Weiterleitungen für den späteren Umzug
 
@@ -142,6 +215,11 @@ Das Plugin übernimmt die Inhalte so, wie sie öffentlich standen. Einiges muss 
 - **Impressum und Datenschutzerklärung:** vor der Veröffentlichung aktualisieren lassen, z. B. TMG → DDG und die neue Technik. Das ist keine Rechtsberatung.
 - **Mitglied werden:** Text, Beitragshöhen und Mitgliedsarten ergänzen.
 - **Formulare:** Den Empfänger vor dem echten Betrieb auf die Adresse des Vereins umstellen.
+- **Einfache und Leichte Sprache:**
+  - Alle 26 Fassungen sind ungeprüfte Entwürfe. Sie müssen inhaltlich und sprachlich geprüft werden, die Leichte Sprache am besten von einer Prüfgruppe. Danach den Hinweis „Entwurf“ löschen.
+  - **Impressum und Datenschutz** in Einfacher und Leichter Sprache zusätzlich **rechtlich prüfen** lassen, zusammen mit der Aktualisierung der Originale.
+  - Den Vorstand in Leichter Sprache bei Änderungen anpassen.
+  - Den Begriff „teilstationäre Einrichtung“ aus „Anna-Roles-Haus“ habe ich nicht übernommen, weil er ohne Rückfrage nicht sicher zu erklären ist.
 
 ## 8. Was das Plugin nicht tut
 
@@ -169,6 +247,9 @@ Das Plugin übernimmt die Inhalte so, wie sie öffentlich standen. Einiges muss 
 > - alle internen Links und Downloads funktionieren;
 > - alle Inhalte im Editor gültig;
 > - Formular und QR-Code geprüft;
-> - Entfernen getestet.
+> - Entfernen getestet;
+> - ab 0.10.3.1: alle 26 Sprachfassungen mit denselben Prüfungen, dazu Sprachform der Links, Zuordnung, Werkzeugleiste, Menü und Startseite; Ablauftest für erneuten Import, Bearbeiten, Entfernen, Übernehmen und „Sprachfassungen ergänzen“ nach einem Import mit 0.10.3.
+>
+> Bekannt und nicht Teil dieses Pakets: ein zu geringer Farbkontrast beim orangen Markenwort auf hellgrauem Grund auf vier Originalseiten (Theme, wird in Phase 8 behoben).
 >
 > Die inhaltliche Abnahme durch den Verein steht noch aus. Einzelheiten: `docs/migration/import-bericht.md`.

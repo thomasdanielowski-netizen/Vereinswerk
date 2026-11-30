@@ -1,0 +1,20 @@
+// Mitglied werden in Einfacher Sprache. Format: LIESMICH.md
+// Die Ausgangsseite ist neu (Migrationskonzept). Beitragshöhen und Mitgliedsarten fehlen noch.
+== banner Gruppe-mit-Luftballons.jpg | Eine Gruppe von Menschen mit bunten Luftballons | 360
+# Mitglied werden
+
+== abschnitt
+## Mitgliedsantrag
+Als Mitglied unterstützen Sie den Verein Wir mittendrin e.V. Mitgliedsbeiträge können Sie von der Steuer absetzen.
+
+So werden Sie Mitglied:
+- Laden Sie den Mitgliedsantrag herunter.
+- Oder schreiben Sie uns eine unverbindliche Anfrage. Unverbindlich heißt: Sie gehen damit keine Verpflichtung ein.
+
+Wir melden uns dann bei Ihnen.
+[downloads: Mietgliedsantrag_neu_03.11.2025_mit_Eintragsfeldern_11.05.pdf = Mitgliedsantrag]
+
+== abschnitt abschnitt-alternativ
+## Unverbindlich anfragen
+Schreiben Sie Ihren Namen und Ihre E-Mail-Adresse in das Formular. Sie können uns auch Fragen stellen. Felder mit Stern müssen Sie ausfüllen.
+[formular: membership]

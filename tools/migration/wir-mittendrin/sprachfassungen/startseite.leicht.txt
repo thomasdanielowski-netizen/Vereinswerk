@@ -1,0 +1,110 @@
+// Startseite in Leichter Sprache. Format: LIESMICH.md
+== banner Gruppe-mit-Luftballons-390a1d.jpg | Viele Menschen mit bunten Luft·ballons
+# Wir mittendrin
+Menschen mit Behinderung gehören dazu.
+Sie gehören mitten ins Leben.
+[Knopf: Mehr über den Verein -> /ueber-uns-leichte-sprache/]
+[Knopf2: Spenden -> /spenden-leichte-sprache/]
+
+== abschnitt
+## Wer sind wir?
+Wir sind ein Verein.
+Der Verein heißt: Wir mittendrin.
+
+Eltern haben den Verein gegründet.
+Das war im Jahr 2000.
+Die Kinder von diesen Eltern haben eine Behinderung.
+Die Eltern wollten:
+Unsere Kinder sollen später gut wohnen.
+Sie sollen ein gutes Zuhause haben.
+
+## Das Anna-Roles-Haus
+Im Jahr 2005 war ein neues Haus fertig.
+Das Haus heißt: Anna-Roles-Haus.
+Das Haus ist in Köln.
+Im Oktober 2005 sind die Bewohner und Bewohnerinnen eingezogen.
+Das Haus hat einen Träger.
+Der Träger kümmert sich um das Haus.
+Der Träger heißt: JOVITA Rheinland.
+
+## Was macht der Verein?
+Der Verein hilft dem Anna-Roles-Haus.
+Der Verein hilft den Menschen im Haus.
+Und der Verein hilft den Wohn·gruppen.
+Die Wohn·gruppen gehören zum Haus.
+Meistens hilft der Verein mit Geld.
+
+Das ist unser Ziel:
+Die Menschen im Haus sollen selbst bestimmen.
+Und sie sollen glücklich sein.
+
+## Machen Sie mit!
+Sie können Mitglied im Verein werden.
+Oder Sie können Geld spenden.
+Sie sind immer willkommen.
+[Knopf: Mitglied werden -> /mitglied-werden-leichte-sprache/]
+[Knopf2: Spenden -> /spenden-leichte-sprache/]
+
+== spalten
+[slider: Fotos vom Anna-Roles-Haus | Das Anna-Roles-Haus in Köln | 2006-10-30_16.32.24-22a978.jpg, 2006-10-30_16.33.41-7bcbb6.jpg, 2006-10-30_16.35.11-8d931d.jpg, 2006-10-30_16.35.32-6c9664.jpg]
+--
+## Ein Zuhause im Anna-Roles-Haus
+Im Anna-Roles-Haus wohnen junge Menschen.
+Sie bekommen dort Hilfe.
+Sie lernen neue Dinge.
+Sie gehören zu einer Gemeinschaft.
+Im Haus und auch draußen.
+[Knopf: Mehr über das Anna-Roles-Haus -> /anna-roles-haus-leichte-sprache/]
+
+== spalten
+## Unsere Förder·projekte
+Wir sind ein Förder·verein.
+Das heißt:
+Wir sammeln Geld.
+Mit dem Geld helfen wir Menschen mit Behinderung.
+Vor allem den Menschen im Anna-Roles-Haus.
+Die Menschen sollen überall dabei sein.
+Und sie sollen überall mitmachen können.
+[Knopf: Förder·projekte ansehen -> /foerderprojekte-leichte-sprache/]
+--
+[slider: Fotos der Hühner | Hühner und Küken im Anna-Roles-Haus | 2022-09-04_17.46.00-e0c49a.jpg, 2022-09-04_17.45.00-09d88a.jpg, 2022-09-11_22.21.58-1-c03636.jpg, 2022-09-11_22.21.58-99fbaf.jpg]
+
+== spalten abschnitt-alternativ
+## Danke für jede Spende!
+Jede Spende ist wichtig für uns.
+Eine Spende zeigt uns:
+Viele Menschen helfen mit.
+Wir sind nicht allein.
+Mit Spenden können junge Menschen mit Behinderung neue Dinge machen.
+[Knopf: Mehr über Spenden -> /spenden-leichte-sprache/]
+--
+[bild: Sommerfest_Mika_040-c81cb0.jpg | Ein Foto von einem Sommer·fest]
+
+== hintergrund Gruppe-83c197.jpg | Ein Gruppen·foto aus dem Verein
+## Bitte helfen Sie mit!
+Der Verein hilft den Menschen im Anna-Roles-Haus.
+Sie sollen in der Gemeinschaft dabei sein.
+Helfen Sie uns.
+Dann können wir weiter helfen.
+[Knopf2: Jetzt spenden -> /spenden-leichte-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## So erreichen Sie uns
+Schreiben Sie uns eine E-Mail.
+Das ist die E-Mail-Adresse:
+[info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Oder schreiben Sie uns einen Brief.
+Das ist die Adresse:
+Wir mittendrin e.V.
+Sportplatzstraße 64
+51147 Köln
+[Knopf: Zum Kontakt·formular -> /kontakt-leichte-sprache/]
+
+== karte
+## Wo ist der Verein?
+Das ist die Adresse vom Verein:
+[adresse]
+Der Knopf öffnet eine Karte im Internet.
+Auf der Karte sehen Sie die Adresse.
+[osm: Karte öffnen]

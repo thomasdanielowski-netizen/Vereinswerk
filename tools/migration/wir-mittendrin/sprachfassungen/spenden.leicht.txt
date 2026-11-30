@@ -1,0 +1,89 @@
+// Spenden in Leichter Sprache. Format: LIESMICH.md
+// Bankdaten, Steuernummer und Beträge genau wie auf der Ausgangsseite.
+== banner Gruppe-mit-Luftballons-453061.jpg | Viele Menschen mit bunten Luft·ballons
+# Spenden
+Der Verein hilft den Menschen im Anna-Roles-Haus.
+Dafür braucht der Verein Geld.
+Bitte helfen Sie mit.
+
+== spalten
+## Was ist eine Spende?
+Eine Spende ist Geld.
+Sie schenken das Geld dem Verein.
+Sie bekommen nichts dafür zurück.
+
+## Wofür ist das Geld?
+Mit dem Geld helfen wir dem Anna-Roles-Haus.
+Und wir helfen den Wohn·gruppen.
+Die Wohn·gruppen gehören zum Haus.
+--
+[bild: Gruppe-2-f6c6cb.jpg | Ein Gruppen·foto aus dem Verein]
+
+== abschnitt
+## Spenden und Steuern
+Viele Menschen bezahlen Steuern.
+Steuern sind Geld für den Staat.
+Wer spendet, muss vielleicht weniger Steuern bezahlen.
+Dafür braucht man oft einen Nach·weis.
+Der Nach·weis heißt: Spenden·bescheinigung.
+Sie möchten eine Spenden·bescheinigung?
+Dann sagen Sie uns Bescheid.
+Wir schicken Ihnen dann eine Spenden·bescheinigung.
+
+Manchmal brauchen Sie keine Spenden·bescheinigung.
+Das ist so:
+Sie spenden 300 Euro oder weniger.
+Dann erkennt das Finanz·amt die Spende auch ohne Spenden·bescheinigung an.
+Vielleicht fragt das Finanz·amt nach.
+Dann nennen Sie den Freistellungs·bescheid vom Verein.
+Den Freistellungs·bescheid hat der Verein vom Finanz·amt Köln Porz bekommen.
+Die Steuer·nummer ist: 216/5736/0188
+
+== abschnitt abschnitt-alternativ
+## So können Sie spenden
+Sie können Geld auf das Konto vom Verein überweisen.
+Die Angaben für die Überweisung stehen unten im Kasten.
+
+Die IBAN ist die Nummer vom Konto.
+Die BIC ist die Nummer von der Bank.
+
+Sie können auch den QR-Code benutzen.
+Der QR-Code ist ein Bild mit kleinen Quadraten.
+Sie halten Ihr Handy auf den QR-Code.
+Dann kann Ihre Banking-App die Angaben lesen.
+
+Oder Sie spenden mit PayPal.
+PayPal ist eine Firma im Internet.
+Mit PayPal kann man Geld schicken.
+[spendenbox]
+## Andere Hilfe
+Die Menschen im Anna-Roles-Haus freuen sich auch über Künstler.
+Künstler sind zum Beispiel Musiker.
+Die Künstler treten für die Menschen auf.
+Und sie nehmen dafür kein Geld.
+Die Menschen freuen sich auch über Feste für einen guten Zweck.
+
+== hintergrund Gruppe_mit_Luftballons-47e162.jpg | Viele Menschen mit bunten Luft·ballons
+## Danke!
+Jede Spende ist wichtig für uns.
+Eine Spende zeigt uns:
+Viele Menschen helfen mit.
+Wir sind nicht allein.
+Mit Spenden können junge Menschen mit Behinderung neue Dinge machen.
+
+== kasten Gruppe_Peters_GmbH_-0e8d46.jpg | Ein Gruppen·foto mit der Unternehmens·gruppe Peters
+## Danke an die Unternehmens·gruppe Peters
+Die Unternehmens·gruppe Peters hat viel Geld gespendet.
+Dafür sagen wir: Danke!
+
+== spalten
+[foto: Wirmittendrin_Logo_RGB-79a9f5.png | Das Logo von Wir mittendrin e.V.]
+--
+## Unser Logo für Spender
+Das ist das Logo vom Verein.
+Ein Logo ist ein Zeichen.
+Sie haben gespendet?
+Dann dürfen Sie das Logo auf Ihre Internet·seite stellen.
+So sehen andere:
+Sie helfen dem Verein.
+[Knopf: Logo herunter·laden -> /fileadmin/wirmittendrin/logo.svg]

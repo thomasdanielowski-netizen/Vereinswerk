@@ -1,0 +1,36 @@
+// Impressum in Einfacher Sprache: erklärt nur, ersetzt das Impressum nicht. Format: LIESMICH.md
+// Vor der Veröffentlichung rechtlich prüfen lassen (keine Rechtsberatung).
+== banner Gruppe-mit-Luftballons-dbe0bf.jpg | Eine Gruppe von Menschen mit bunten Luftballons | 360
+# Impressum
+
+== hinweis warnung
+**Wichtig:** Diese Seite erklärt das Impressum in einfachen Worten. Rechtlich gilt nur das vollständige Impressum.
+[Knopf: Zum vollständigen Impressum -> /impressum/]
+
+== abschnitt
+## Was ist ein Impressum?
+Im Impressum steht, wer für diese Internetseite verantwortlich ist. So können Sie sich an die richtige Person wenden.
+
+## Wer ist verantwortlich?
+Für den Verein und für die Inhalte dieser Internetseite ist verantwortlich:
+
+Claudia Schiepek
+Sportplatzstr. 64
+51147 Köln
+
+## Eintrag im Vereinsregister
+Unser Verein steht im Vereinsregister. Das Vereinsregister ist eine öffentliche Liste von Vereinen. Das Gericht führt diese Liste.
+- Registergericht: Amtsgericht Köln
+- Vereinsregisternummer: VR 13592
+
+## Was steht noch im vollständigen Impressum?
+**Haftung für Inhalte:** Wir haben die Inhalte sorgfältig erstellt. Trotzdem können wir nicht garantieren, dass alles richtig, vollständig und aktuell ist. Wenn wir von einem Rechtsverstoß erfahren, entfernen wir den Inhalt sofort.
+
+**Haftung für Links:** Manche Links führen zu fremden Internetseiten. Für diese Seiten ist immer ihr Anbieter verantwortlich. Wenn wir von einem Rechtsverstoß erfahren, entfernen wir den Link sofort.
+
+**Urheberrecht:** Die Inhalte dieser Seiten sind durch das deutsche Urheberrecht geschützt. Sie dürfen sie nur mit schriftlicher Erlaubnis verändern, verbreiten oder anders nutzen. Sie dürfen Inhalte herunterladen und kopieren, aber nur für sich privat und nicht für Geschäfte.
+
+**Streitschlichtung:** Bei einem Streit mit Verbrauchern nimmt der Verein nicht an einem Verfahren vor einer Verbraucherschlichtungsstelle teil.
+
+Außerdem nennt das vollständige Impressum, wer die Internetseite gestaltet hat, und woher Bilder stammen.
+[Knopf: Zum vollständigen Impressum -> /impressum/]

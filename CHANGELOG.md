@@ -6,6 +6,32 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Importpaket „Wir mittendrin e. V.“ 0.10.3.1 – 30.11.2026 (nur Testinstallationen; Theme und Core bleiben 0.10.3)
+
+#### Added
+- 26 Fassungen in Einfacher und Leichter Sprache: je eine Fassung zu den 10 Seiten und den 3 Förderprojekten
+  - Titel nach dem Muster „Über uns – Einfache Sprache“, Adresse nach dem Muster `/ueber-uns-leichte-sprache/`
+  - redaktionelle Entwürfe ohne KI und ohne automatische Übersetzung, mit dem Hinweis „Entwurf“ für den Verein
+  - Aufbau wie das Original, mit denselben Medien (keine Duplikate)
+  - Texte in `tools/migration/wir-mittendrin/sprachfassungen/`
+- Zuordnung über die vorhandene Sprachverwaltung von „Wir-mittendrin Core“ (Seiten-Meta der Originalseite)
+  - Eine eigene Zuordnung bleibt erhalten; übernommene Seiten bleiben unberührt
+  - Die Werkzeugleiste wird mit „Einfache und Leichte Sprache“ eingeschaltet; „Entfernen“ stellt den vorigen Stand wieder her
+- Aktion „Sprachfassungen ergänzen“ für Installationen mit einem Import aus 0.10.3 oder älter
+  - Sie legt nur Fehlendes an
+  - Originale, Menü, Startseite, Medien und übrige Einstellungen bleiben unverändert, die Originale gelten weiter als unverändert
+- Vorschau „Was angelegt wird“ mit den Fassungen; fünf neue Punkte in „Bitte prüfen“, u. a. die rechtliche Prüfung von Impressum und Datenschutz in Einfacher und Leichter Sprache
+- Prüflauf `check.mjs` für die Fassungen:
+  - Sprachform der Links
+  - Rückverweis
+  - Werkzeugleiste
+  - Zuordnung per REST
+  - Menü und Startseite
+- Ablauftest `ablauftest.php`: erneuter Import, Bearbeiten, Entfernen, Übernehmen, Ergänzen nach 0.10.3
+
+#### Fixed
+- Import: Der zweite Durchgang für interne Links legt keine Revisionen mehr an. Eine Revision hätte die Zuordnung mitgenommen, und „Entfernen“ hätte die Fassungen dann als verwendet stehen lassen
+
 ## [0.10.3] – 30.11.2026 (Nachbesserungen nach Freigabe 15 und 18; nicht für den Produktivbetrieb)
 
 ### Changed

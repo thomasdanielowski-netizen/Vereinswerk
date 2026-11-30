@@ -1,0 +1,70 @@
+// Startseite in Einfacher Sprache. Format: LIESMICH.md
+== banner Gruppe-mit-Luftballons-390a1d.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Wir mittendrin statt außen vor
+„Anders zu sein, ist längst normal.“ Das gilt auch für Menschen mit Behinderung.
+[Knopf: Mehr über den Verein -> /ueber-uns-einfache-sprache/]
+[Knopf2: Jetzt spenden -> /spenden-einfache-sprache/]
+
+== abschnitt
+## Wir mittendrin
+Eltern haben unseren Verein im Jahr 2000 gegründet. Ihre Kinder haben eine Behinderung. Die Eltern wollten, dass ihre Kinder später in einem Wohnprojekt leben können. Ein Wohnprojekt ist ein Haus, in dem Menschen zusammen wohnen und Unterstützung bekommen.
+
+So ein Haus ist das Anna-Roles-Haus. Es war im Jahr 2005 fertig. Im Oktober 2005 sind die Bewohnerinnen und Bewohner eingezogen. Der Träger des Hauses ist die JOVITA Rheinland. Das heißt: Die JOVITA Rheinland betreibt das Haus.
+
+Seitdem unterstützt unser Verein das Anna-Roles-Haus und die Wohneinrichtungen, die dazugehören. Wir unterstützen auch die Menschen, die dort wohnen. Meistens helfen wir mit Geld, auf ganz unterschiedliche Arten.
+
+Unser Ziel: Die Menschen aus dem Anna-Roles-Haus sollen möglichst selbst bestimmen, wie sie leben. Und sie sollen glücklich leben.
+
+### Machen Sie mit
+Sie sind herzlich willkommen: Werden Sie Mitglied in unserem Verein. Oder unterstützen Sie uns mit einer Spende.
+[Knopf: Mitglied werden -> /mitglied-werden-einfache-sprache/]
+[Knopf2: Spenden -> /spenden-einfache-sprache/]
+
+== spalten
+[slider: Fotos vom Anna-Roles-Haus | Das Anna-Roles-Haus in Köln | 2006-10-30_16.32.24-22a978.jpg, 2006-10-30_16.33.41-7bcbb6.jpg, 2006-10-30_16.35.11-8d931d.jpg, 2006-10-30_16.35.32-6c9664.jpg]
+--
+## Zuhause und Zukunft unter einem Dach
+Die jungen Menschen im Anna-Roles-Haus bekommen Förderung in allen Bereichen des Lebens. Das nennt man ganzheitliche Förderung.
+
+Sie sind Teil einer Gemeinschaft: im Haus und auch außerhalb vom Haus. Das hilft ihnen, sich zu entwickeln und ihr Leben zu gestalten.
+[Knopf: Mehr über das Anna-Roles-Haus -> /anna-roles-haus-einfache-sprache/]
+
+== spalten
+## Unsere Förderprojekte
+Wir sind ein Förderverein. Das heißt: Wir sammeln Geld und fördern damit Menschen und Projekte.
+
+Unser Ziel: Menschen mit Behinderung sollen am Leben in der Gemeinschaft teilhaben. Teilhaben heißt: dabei sein und mitmachen. Wir fördern vor allem die Bewohnerinnen und Bewohner des Anna-Roles-Hauses und der Einrichtungen, die dazugehören.
+[Knopf: Förderprojekte entdecken -> /foerderprojekte-einfache-sprache/]
+--
+[slider: Fotos der Hühner | Hühner und Küken des Vereins im Anna-Roles-Haus | 2022-09-04_17.46.00-e0c49a.jpg, 2022-09-04_17.45.00-09d88a.jpg, 2022-09-11_22.21.58-1-c03636.jpg, 2022-09-11_22.21.58-99fbaf.jpg]
+
+== spalten abschnitt-alternativ
+## Jede Spende ist etwas Großes
+Jede Spende freut uns sehr. Sie zeigt uns: Wir sind nicht allein. Viele Menschen setzen sich mit uns für ein gutes Leben mit Behinderung ein.
+
+Eine Spende öffnet dem Anna-Roles-Haus neue Türen. Junge Menschen mit geistiger und körperlicher Behinderung bekommen dadurch neue Möglichkeiten.
+[Knopf: Mehr zum Spenden -> /spenden-einfache-sprache/]
+--
+[bild: Sommerfest_Mika_040-c81cb0.jpg | Foto von einem Sommerfest]
+
+== hintergrund Gruppe-83c197.jpg | Gruppenfoto aus dem Vereinsleben
+## Geben, fördern und erhalten!
+Der Verein unterstützt die Bewohnerinnen und Bewohner. Sie sollen am Leben in der Gemeinschaft teilhaben.
+
+Helfen auch Sie. Dann können wir weiter helfen.
+[Knopf2: Jetzt spenden -> /spenden-einfache-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## Schreiben Sie uns
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+[Knopf: Zum Kontaktformular -> /kontakt-einfache-sprache/]
+
+== karte
+## So finden Sie uns
+[adresse]
+Der Knopf öffnet eine Karte im Internet. Dort sehen Sie, wo die Adresse liegt.
+[osm: Karte bei OpenStreetMap öffnen]

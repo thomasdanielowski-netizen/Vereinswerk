@@ -3,6 +3,8 @@
 Liest die mit extract.mjs erfassten Inhalte (.local/migration/wir-mittendrin/inhalt.json und
 medien/) und setzt sie nach der Zuordnung unten in Wir-mittendrin-Bausteine um. Diese Datei enthält
 nur die Zuordnung (welche Inhaltselemente der Live-Seite wohin gehören), keine Texte des Vereins.
+Ausnahme (ab 0.10.3.1, Entscheidung 30.11.2026): die selbst geschriebenen Fassungen in Einfacher und
+Leichter Sprache in sprachfassungen/.
 
 Ergebnis: dist/wir-mittendrin-import-wir-mittendrin-<version>.zip (Plugin, Inhalte, Medien).
 Aufruf: python3 tools/migration/wir-mittendrin/build.py
@@ -17,7 +19,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 CACHE = os.path.join(ROOT, '.local', 'migration', 'wir-mittendrin')
 SLUG = 'wir-mittendrin-import-wir-mittendrin'
-VERSION = json.load(open(os.path.join(ROOT, 'tools', 'requirements.json')))['packages']['theme']['version']
+# Eigene Nummer des Importpakets (Entscheidung 30.11.2026): 0.10.3.1 = Theme/Core 0.10.3 plus
+# Fassungen in Einfacher und Leichter Sprache. Theme und Core bleiben 0.10.3.
+VERSION = '0.10.3.1'
 
 data = json.load(open(os.path.join(CACHE, 'inhalt.json'), encoding='utf-8'))
 PAGES = {p['slug']: p for p in data['pages']}
@@ -636,6 +640,239 @@ def synced_blocks():
     ]
 
 
+# ---------------------------------------------------------------------------------------------
+# Fassungen in Einfacher und Leichter Sprache (Importpaket 0.10.3.1)
+# ---------------------------------------------------------------------------------------------
+# Die Texte stehen redaktionell geschrieben in sprachfassungen/<seite>.<einfach|leicht>.txt
+# (Ausnahme von „keine Vereinstexte im Repository“, Entscheidung des Auftraggebers vom 30.11.2026).
+# Format: siehe sprachfassungen/LIESMICH.md.
+
+LANG_DIR = os.path.join(HERE, 'sprachfassungen')
+LANG_FORMS = {
+    'einfach': {'form': 'simple', 'suffix': 'einfache-sprache', 'label': 'Einfache Sprache'},
+    'leicht': {'form': 'easy', 'suffix': 'leichte-sprache', 'label': 'Leichte Sprache'},
+}
+SRC_OF = {name: src for src, name in MEDIA.items()}
+language_media = set()
+
+
+def named(name, alt=''):
+    """Medium der Mediathek über seinen Dateinamen (dieselbe Datei wie im Original, kein Duplikat)."""
+    if name not in SRC_OF:
+        raise SystemExit(f'Sprachfassungen: unbekanntes Medium {name}')
+    language_media.add(name)
+    return {'src': SRC_OF[name], 'alt': alt}
+
+
+def inline(text):
+    """Text einer Zeile: HTML maskieren, **fett** und [Linktext](/adresse/) umsetzen."""
+    s = esc(text)
+    s = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', s)
+    s = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda m: f'<a href="{m.group(2)}">{m.group(1)}</a>', s)
+    # Projekte haben keine Seitenadresse: {{project:…}} löst das Import-Plugin auf.
+    return re.sub(r'href="projekt:([a-z0-9-]+)"', r'href="{{project:\1}}"', s)
+
+
+def map_image():
+    return ('<!-- wp:image {"aspectRatio":"16/10","scale":"cover","sizeSlug":"full","linkDestination":"none"} -->\n'
+            '<figure class="wp-block-image size-full"><img src="{{theme}}/assets/images/vorlagen/karte.svg" alt="Kartenausschnitt (Platzhalter)" '
+            'style="aspect-ratio:16/10;object-fit:cover"/></figure>\n<!-- /wp:image -->')
+
+
+def board_query(query_id):
+    return ('<!-- wp:query {"queryId":%d,"query":{"perPage":48,"pages":0,"offset":0,"postType":"vw_person","order":"asc","orderBy":"menu_order","author":"","search":"","exclude":[],"sticky":"","inherit":false,"wmGroup":"vorstand"},"align":"wide"} -->\n'
+            '<div class="wp-block-query alignwide"><!-- wp:post-template {"className":"vw-post-cards wm-person-grid","layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"14rem"}} -->\n'
+            '<!-- wp:group {"className":"is-style-karte vw-post-card wm-person-card","layout":{"type":"constrained"}} -->\n'
+            '<div class="wp-block-group is-style-karte vw-post-card wm-person-card"><!-- wp:post-title {"level":3} /-->\n\n'
+            '<!-- wp:wir-mittendrin/details {"fields":["role"],"layout":"inline","className":"wm-person-role"} /--></div>\n<!-- /wp:group -->\n'
+            '<!-- /wp:post-template --></div>\n<!-- /wp:query -->') % query_id
+
+
+def lang_blocks(lines, ctx):
+    """Zeilen eines Abschnitts → Blöcke (Absätze, Überschriften, Listen, Knöpfe, Bausteine)."""
+    out, para_lines, items, btns = [], [], [], []
+
+    def flush():
+        nonlocal para_lines, items, btns
+        if para_lines:
+            out.append(para('<br>'.join(inline(x) for x in para_lines)))
+        if items:
+            out.append(listing([inline(x) for x in items]))
+        if btns:
+            out.append(buttons(btns))
+        para_lines, items, btns = [], [], []
+
+    for raw in lines:
+        line = raw.rstrip()
+        if not line.strip():
+            flush()
+            continue
+        m = re.match(r'^(#{1,4}) (.+)$', line)
+        if m:
+            flush()
+            out.append(heading(inline(m.group(2)), len(m.group(1))))
+            continue
+        if line.startswith('- '):
+            if para_lines or btns:
+                flush()
+            items.append(line[2:])
+            continue
+        m = re.match(r'^\[(Knopf2?): (.+?) -> (\S+)\]$', line)
+        if m:
+            if para_lines or items:
+                flush()
+            btns.append({'text': m.group(2), 'href': m.group(3), 'secondary': m.group(1) == 'Knopf2'})
+            continue
+        m = re.match(r'^\[(\w[\w-]*)(?:: (.+))?\]$', line)
+        if m:
+            flush()
+            kind, arg = m.group(1), (m.group(2) or '')
+            parts = [p.strip() for p in arg.split('|')]
+            if kind == 'bild':
+                ratio = parts[2] if len(parts) > 2 else '1'
+                out.append(image(named(parts[0], parts[1]), parts[1], ratio, 'is-style-versetzter-schatten'))
+            elif kind == 'foto':
+                out.append(image(named(parts[0], parts[1]), parts[1], None, 'is-style-versetzter-schatten'))
+            elif kind == 'slider':
+                files = [f.strip() for f in parts[2].split(',')]
+                ratio = parts[3] if len(parts) > 3 else '1'
+                out.append(slider([named(f, parts[1]) for f in files], parts[0], parts[1], ratio))
+            elif kind == 'adresse':
+                out.append(bound('address'))
+            elif kind == 'osm':
+                geo = element('startseite', 'c246').get('geo') or {}
+                url = f'https://www.openstreetmap.org/?mlat={geo.get("lat")}&mlon={geo.get("lng")}#map=17/{geo.get("lat")}/{geo.get("lng")}'
+                out.append(buttons([{'href': url, 'text': parts[0], 'secondary': True}]))
+            elif kind == 'kartenbild':
+                out.append(map_image())
+            elif kind == 'spendenbox':
+                out.append('<!-- wp:wir-mittendrin/donation {"purpose":"Spende Wir mittendrin","showLinks":true} /-->')
+            elif kind == 'formular':
+                out.append('<!-- wp:wir-mittendrin/form {"formId":{{form:%s}}} /-->' % parts[0])
+            elif kind == 'downloads':
+                files = []
+                for entry in arg.split(';'):
+                    fname, title = [x.strip() for x in entry.split('=', 1)]
+                    named(fname)
+                    files.append({'href': SRC_OF[fname], 'text': title})
+                out.append(downloads(files))
+            elif kind == 'vorstand':
+                ctx['query'] += 1
+                out.append(board_query(ctx['query']))
+            else:
+                raise SystemExit(f'{ctx["file"]}: unbekannter Baustein [{kind}]')
+            continue
+        if items or btns:
+            flush()
+        para_lines.append(line.strip())
+    flush()
+    return out
+
+
+def draft_note(form):
+    if form == 'leicht':
+        text = ('<strong>Hinweis für den Verein:</strong> Diese Seite in Leichter Sprache ist ein Entwurf. '
+                'Bitte vor der Veröffentlichung prüfen lassen, am besten von einer Prüfgruppe mit Menschen mit Lernschwierigkeiten. '
+                'Danach diesen Hinweis löschen.')
+    else:
+        text = ('<strong>Hinweis für den Verein:</strong> Diese Seite in Einfacher Sprache ist ein Entwurf. '
+                'Bitte vor der Veröffentlichung inhaltlich und sprachlich prüfen lassen. Danach diesen Hinweis löschen.')
+    return group([para(text)], 'hinweis-info', name='Hinweis: Entwurf', align='wide')
+
+
+def lang_page(path):
+    """Eine Sprachfassung aus ihrer Textdatei bauen."""
+    fname = os.path.basename(path)
+    base, form, _ = fname.rsplit('.', 2)
+    ctx = {'file': fname, 'query': 90}
+    sections = []
+    current = None
+    for line in open(path, encoding='utf-8').read().split('\n'):
+        if line.startswith('== '):
+            current = {'head': line[3:].strip(), 'lines': []}
+            sections.append(current)
+        elif line.startswith('//') or current is None:
+            continue
+        else:
+            current['lines'].append(line)
+    blocks = []
+    for n, sec in enumerate(sections):
+        kind, _, arg = sec['head'].partition(' ')
+        parts = [p.strip() for p in arg.split('|')] if arg else []
+        if kind in ('spalten', 'spalten-oben'):
+            cols, col = [], []
+            lines = sec['lines']
+            intro = []
+            if '|||' in [x.strip() for x in lines]:
+                cut = [x.strip() for x in lines].index('|||')
+                intro, lines = lang_blocks(lines[:cut], ctx), lines[cut + 1:]
+            for line in lines:
+                if line.strip() == '--':
+                    cols.append(col)
+                    col = []
+                else:
+                    col.append(line)
+            cols.append(col)
+            children = intro + [columns([lang_blocks(c, ctx) for c in cols], 'top' if kind == 'spalten-oben' else 'center')]
+        else:
+            children = lang_blocks(sec['lines'], ctx)
+        if kind == 'banner':
+            minh = int(parts[2]) if len(parts) > 2 else 520
+            blocks.append(cover(named(parts[0], parts[1]), children, parts[1], hero=True, minh=minh))
+            blocks.append(group([draft_note(form)], 'abschnitt-hell'))
+        elif kind in ('abschnitt', 'spalten', 'spalten-oben'):
+            blocks.append(group(children, parts[0] if parts else 'abschnitt-hell'))
+        elif kind == 'hinweis':
+            blocks.append(group([group(children, 'hinweis-' + (parts[0] if parts else 'warnung'), align='wide')], 'abschnitt-hell'))
+        elif kind == 'hintergrund':
+            blocks.append(cover(named(parts[0], parts[1]), children, parts[1], hero=False, minh=420))
+        elif kind == 'kasten':
+            img = named(parts[0], parts[1]) if parts else None
+            blocks.append(orange_box(children, img, parts[1] if parts else ''))
+        elif kind == 'karte':
+            blocks.append(group([columns([[map_image()], children])]))
+        else:
+            raise SystemExit(f'{fname}: unbekannter Abschnitt == {kind}')
+    if not blocks or not sections[0]['head'].startswith('banner'):
+        raise SystemExit(f'{fname}: erste Zeile muss ein Banner sein')
+    return base, form, '\n\n'.join(blocks)
+
+
+def language_pages(pages, projects_):
+    """Alle Sprachfassungen: Titel „Original – Einfache Sprache“, Adresse „original-einfache-sprache“."""
+    titles = {p['slug']: p['title'] for p in pages}
+    titles.update({'projekt-' + p['slug']: p['title'] for p in projects_})
+    out = []
+    files = sorted(f for f in os.listdir(LANG_DIR) if f.endswith('.txt'))
+    for f in files:
+        base, form, content = lang_page(os.path.join(LANG_DIR, f))
+        if base not in titles:
+            raise SystemExit(f'Sprachfassungen: {f} gehört zu keiner Seite und keinem Projekt')
+        info = LANG_FORMS[form]
+        slug = (base[len('projekt-'):] if base.startswith('projekt-') else base) + '-' + info['suffix']
+        out.append({
+            'slug': slug,
+            'title': f'{titles[base]} – {info["label"]}',
+            'form': info['form'],
+            'original': ('project:' + base[len('projekt-'):]) if base.startswith('projekt-') else base,
+            'template': 'page-ohne-titel',
+            'content': content,
+        })
+    expected = len(titles) * 2
+    if len(out) != expected:
+        raise SystemExit(f'Sprachfassungen: {len(out)} statt {expected} Dateien')
+    known = {p['slug'] for p in pages} | {l['slug'] for l in out}
+    projects_known = {p['slug'] for p in projects_}
+    for l in out:
+        for target in re.findall(r'\{\{project:([^}]+)\}\}', l['content']):
+            if target not in projects_known:
+                raise SystemExit(f'Sprachfassungen: {l["slug"]} verlinkt das unbekannte Projekt {target}')
+        for target in re.findall(r'\{\{page:([^}#]+)\}\}', l['content']):
+            if target not in known:
+                raise SystemExit(f'Sprachfassungen: {l["slug"]} verlinkt die unbekannte Seite {target}')
+    return out
+
+
 def organization():
     spenden = element('spenden', 'c183')
     bank = [re.sub('<[^>]+>', '', x).strip() for x in spenden['items'][1]['html'].split('<br>')]
@@ -675,6 +912,24 @@ def main():
     review.append('Neue Seite „Mitglied werden“ (Vorschlag aus dem Migrationskonzept): Text, Beitragshöhen und Mitgliedsarten ergänzen.')
     review.append('Logo: aus der SVG-Datei der alten Seite als PNG erzeugt. Für die neue Seite das Logo als SVG/PNG in Originalqualität vom Verein verwenden.')
     review.append('Bilder: Es sind die verkleinerten Fassungen der alten Seite. Originale in voller Auflösung und Nutzungsrechte (Einverständnis abgebildeter Personen) beim Verein klären.')
+    project_list = projects()
+    original_media = set(used_media)
+    lang = language_pages(pages, project_list)
+    extra = sorted(language_media - original_media)
+    if extra:
+        # „Ergänzen“ in bestehenden Installationen legt keine Medien an: nur Medien der Originalseiten.
+        raise SystemExit(f'Sprachfassungen: Medien, die keine Originalseite nutzt: {extra}')
+    review.append('Einfache und Leichte Sprache: Alle 26 Fassungen (10 Seiten, 3 Projekte) sind redaktionelle Entwürfe ohne Prüfung. '
+                  'Bitte inhaltlich und sprachlich prüfen lassen; Leichte Sprache am besten von einer Prüfgruppe mit Menschen mit Lernschwierigkeiten. '
+                  'Danach den Hinweis „Entwurf“ oben auf jeder Fassung löschen.')
+    review.append('Impressum und Datenschutzerklärung in Einfacher und Leichter Sprache: erklären nur und verweisen auf die vollständige Fassung. '
+                  'Vor der Veröffentlichung rechtlich prüfen lassen (keine Rechtsberatung), zusammen mit der Aktualisierung der Originale.')
+    review.append('Einfache und Leichte Sprache: Formular, Spendenbox und Vorstandsliste kommen aus „Wir-mittendrin Core“ und sind in Alltagssprache beschriftet. '
+                  'Der Vorstand steht in Leichter Sprache als fester Text – bei Änderungen im Vorstand dort anpassen.')
+    review.append('Einfache und Leichte Sprache, Förderprojekte: Die Fassungen der Projekte sind eigene Seiten. Die Werkzeugleiste zeigt auf den Projektseiten '
+                  'keinen Link zu ihnen (die Zuordnung gibt es nur für Seiten); die Fassungen verlinken dafür auf das Projekt und zurück.')
+    review.append('Anna-Roles-Haus in Einfacher und Leichter Sprache: Den Begriff „teilstationäre Einrichtung“ der Originalseite habe ich nicht übernommen, '
+                  'weil er ohne Rückfrage nicht sicher zu erklären ist. Bitte ergänzen, falls wichtig.')
     site = {
         'title': 'Wir mittendrin e.V.',
         'tagline': 'Wir Mittendrin statt außen vor',
@@ -682,13 +937,16 @@ def main():
         'layout': {'header_button_label': 'Jetzt spenden', 'header_button_url': '{{page:spenden}}'},
         'design': 'tradition',
         'people': people(),
-        'projects': projects(),
+        'projects': project_list,
         'forms': [
             {'key': 'contact', 'kind': 'contact', 'title': 'Kontaktformular'},
             {'key': 'membership', 'kind': 'membership', 'title': 'Mitgliedschaftsanfrage'},
         ],
         'blocks': synced_blocks(),
         'pages': pages,
+        'language_pages': lang,
+        # Werkzeugleiste mit der Funktion „Einfache und Leichte Sprache“ einschalten (Entscheidung 30.11.2026).
+        'toolbar': {'enabled': True, 'f_language': True},
     }
     alt_missing = sorted(n for n, m in used_media.items() if m['review'])
     if alt_missing:
@@ -736,7 +994,7 @@ def main():
             target = os.path.join(CACHE, 'paket', arc)
             os.makedirs(os.path.dirname(target), exist_ok=True)
             open(target, 'wb').write(content)
-    print(f'✓ {os.path.relpath(out, ROOT)}: {len(pages)} Seiten, {len(site["projects"])} Projekte, {len(site["people"])} Personen, '
+    print(f'✓ {os.path.relpath(out, ROOT)}: {len(pages)} Seiten, {len(lang)} Sprachfassungen, {len(site["projects"])} Projekte, {len(site["people"])} Personen, '
           f'{len(used_media)} Medien, {len(review)} Punkte „Bitte prüfen“')
 
 
