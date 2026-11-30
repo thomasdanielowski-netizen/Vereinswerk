@@ -748,6 +748,22 @@ Wortlaut: „können wir die offenen fragen durchgehen?“; die Entscheidungen s
 | Branch | **Pull Request** nach `main` anlegen; zusammenführen tut der Auftraggeber |
 | Phase 8 | **Plan vorlegen** (ohne Umsetzung) |
 
+### Freigabe 19 – Plan Phase 8 (30.11.2026)
+
+Die Entscheidungen sind die Antworten des Auftraggebers auf die Auswahlfragen im Chat. Gewählt hat er jeweils die empfohlene Option, bei der letzten Frage „Ich organisiere es“.
+
+| Frage | Entscheidung |
+|---|---|
+| Plan Phase 8 (`docs/projekt/plan-phase-8.md`) | **freigegeben** |
+| Sicherheitsaudit | **nur durch Claude**: Durchsicht und automatische Prüfungen. Ein externer Audit bleibt später möglich |
+| Lighthouse CI | **in GitHub Actions einrichten**; läuft in der eigenen CI, ohne fremde Dienste |
+| Nutzertests und manuelle Prüfungen (Screenreader, echte Geräte) | **der Auftraggeber organisiert** Testpersonen, Termine und Geräte; Claude bereitet Protokolle, Testinstallation und Prüfseiten vor |
+
+**Umsetzung:** auf dem Branch `claude/phase-8-qualitaet`, abgezweigt vom Stand des PR thomasdanielowski-netizen/Vereinswerk#1, der noch nicht zusammengeführt ist.
+
+- **Erst** die Pakete 8-0 bis 8-3, die ohne Menschen laufen.
+- **Dann** ein Zwischenbericht mit Halt.
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

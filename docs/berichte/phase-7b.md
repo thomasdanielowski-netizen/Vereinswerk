@@ -351,3 +351,9 @@ Im Backlog sind damit 69 Einträge abgenommen: 61 aus Phase 7, 8 aus W-1 und K-1
 - `wir-mittendrin-import-wir-mittendrin-0.10.3.zip`
 
 **Anleitung:** neu `docs/anleitungen/seiten-in-einfacher-und-leichter-sprache.md` (Wunsch des Auftraggebers vom 30.11.2026), verlinkt aus der Testinstallation.
+
+### 12.4 Freigabe 19 und Übergang zu Phase 8
+
+Der Plan Phase 8 ist mit **Freigabe 19** vom 30.11.2026 freigegeben. Die Antworten stehen in `docs/projekt/ergaenzungen-freigaben.md`.
+
+Es geht weiter auf dem Branch `claude/phase-8-qualitaet`.

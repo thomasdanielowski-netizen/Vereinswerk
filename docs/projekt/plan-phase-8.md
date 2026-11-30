@@ -4,8 +4,8 @@
 |---|---|
 | Stand | 30.11.2026, Version 0.10.3 |
 | Grundlage | Entwicklungsplan §20 (Teststrategie), §22 (Phase 8), §23 (Abnahmekriterien); Backlog; Testkatalog |
-| Status | **Plan, nicht begonnen.** Die Umsetzung startet erst nach deiner Freigabe (Freigabe 19). |
-| Branch | neuer Branch `claude/phase-8-qualitaet` nach dem Zusammenführen des PR nach `main` |
+| Status | **Freigegeben (Freigabe 19, 30.11.2026).** In Arbeit: Pakete 8-0 bis 8-3, danach Zwischenbericht und Halt. |
+| Branch | `claude/phase-8-qualitaet`, abgezweigt vom Stand des PR #1 (noch nicht zusammengeführt) |
 
 ## 1. Ziel und Abnahmekriterien (Entwicklungsplan §22)
 
@@ -73,3 +73,12 @@
 3. **Lighthouse CI** in GitHub Actions einrichten (läuft in der eigenen CI, keine fremden Dienste)?
 4. **Nutzertests:** Wer organisiert Termine und Testpersonen, und gibt es schon einen Zeitraum?
 5. **Manuelle Prüfungen mit Screenreadern und echten Geräten:** Wer übernimmt sie (du, Vereinsmitglieder, externe Prüfperson)? Welche Geräte stehen zur Verfügung?
+
+**Antworten (Freigabe 19, 30.11.2026):**
+
+1. Plan freigegeben.
+2. Sicherheitsaudit nur durch Claude.
+3. Lighthouse CI in GitHub Actions einrichten.
+4. und 5. Der Auftraggeber organisiert Nutzertests und manuelle Prüfungen (Personen, Termine, Geräte); Claude bereitet die Unterlagen vor.
+
+Wortlaut in `docs/projekt/ergaenzungen-freigaben.md`, Abschnitt „Freigabe 19“.
