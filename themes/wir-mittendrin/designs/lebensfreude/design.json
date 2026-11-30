@@ -1,0 +1,47 @@
+{
+	"title": "Lebensfreude",
+	"description": "Emotional and image-led: large photos, expressive headings and coral accents.",
+	"suitableFor": [
+		"Cultural and carnival clubs",
+		"Youth work and leisure",
+		"Organisations with many photos"
+	],
+	"header": "transparent",
+	"footer": "3sp",
+	"hero": "vollflaechig",
+	"cards": "bildkarte",
+	"buttons": "kraeftig",
+	"images": "randlos",
+	"animation": "subtle",
+	"fonts": {
+		"heading": "Fraunces",
+		"body": "Inter"
+	},
+	"options": {},
+	"fontPair": {
+		"label": "Expressive",
+		"description": "Fraunces and Inter"
+	},
+	"colorSets": {
+		"meer": {
+			"label": "Sea",
+			"description": "Turquoise instead of coral",
+			"colors": {
+				"accent": "#3FB5A5",
+				"button-bg": "#3FB5A5",
+				"accent-strong": "#1D6E65",
+				"link": "#1D6E65"
+			}
+		},
+		"sonne": {
+			"label": "Sun",
+			"description": "Warm apricot",
+			"colors": {
+				"accent": "#F4A261",
+				"button-bg": "#F4A261",
+				"accent-strong": "#94440C",
+				"link": "#94440C"
+			}
+		}
+	}
+}

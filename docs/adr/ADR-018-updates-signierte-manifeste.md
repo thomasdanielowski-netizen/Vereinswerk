@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen; Signaturweg in Phase 1b geklärt (eigene Prüfung), Umsetzung Phase 2/9** |
+| Status | **entschieden** für die Prüfung (Spike S5, 28.11.2026); Schlüsselverwaltung und Release-Signierung folgen in Phase 9 |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme, Plugin, Release-Prozess |
@@ -24,7 +24,7 @@
 - Fehlende oder ungültige Signatur: Update wird **abgebrochen**, mit verständlicher Meldung.
 - Signierschlüssel nur offline bzw. als geschütztes CI-Secret; Rotation und Kompromittierung in `docs/entwickler/release.md`.
 
-**Kompatibilität Theme ↔ Plugin:** beide deklarieren eine Integrations-API-Version und einen kompatiblen Versionsbereich der Gegenseite. `upgrader_pre_install` stoppt Updates, die zu einer inkompatiblen Kombination führen („Bitte zuerst Vereinswerk Core auf 1.3 aktualisieren“). Zur Laufzeit wird bei Inkompatibilität nur die Integration deaktiviert, mit Cockpit-Hinweis.
+**Kompatibilität Theme ↔ Plugin:** beide deklarieren eine Integrations-API-Version und einen kompatiblen Versionsbereich der Gegenseite. `upgrader_pre_install` stoppt Updates, die zu einer inkompatiblen Kombination führen („Bitte zuerst Wir-mittendrin Core auf 1.3 aktualisieren“). Zur Laufzeit wird bei Inkompatibilität nur die Integration deaktiviert, mit Cockpit-Hinweis.
 
 **Hinweise:** deutsche Kurzinfo zu den wichtigsten Änderungen im Update-Dialog und Cockpit; Kennzeichnung von Sicherheitsupdates; Warnung bei Versionen mit Datenmigration.
 
@@ -58,6 +58,32 @@
 - **Phase 1b erledigt:** Core-Signaturprüfung greift im Upgrader nicht, daher eigene Prüfung (siehe oben). Rollback-Verhalten verifiziert (`docs/projekt/core-funktionen.md`).
 - **Phase 2:** Prototyp der eigenen Prüfung in `upgrader_pre_download` inklusive Negativtests.
 - Tests (Plan 18.1): PHPUnit-Migrationstests mit Fixtures jeder veröffentlichten Schema-Version; E2E: Installation N-1 und N-2 per ZIP, Inhalte anlegen, Update, Prüfung; Negativtests: manipuliertes ZIP, falsche Signatur, inkompatible Kombination, abgebrochene Migration. Test-IDs noch zu vergeben.
+
+## Ergebnis des Spikes S5 (Phase 2, 28.11.2026)
+
+**Umsetzung:** `packages/kernel-php/src/Updates/SignatureVerifier.php`
+- Filter `upgrader_pre_download` (nur für die eigenen Pakete per `hook_extra`)
+- Manifest `<zip>.json` mit Signatur `<zip>.json.sig` (Ed25519, Base64)
+- SHA-256 des ZIP gegen das Manifest
+- Filter `upgrader_pre_install` als Kompatibilitätssperre
+
+`tools/build-zip.mjs` erzeugt bereits das (noch unsignierte) Manifest.
+
+**Nachweise (PHPUnit, Schlüssel nur im Test erzeugt):**
+- gültiges Paket → wird angenommen (auch im kompletten Download-Ablauf mit gemocktem HTTP)
+- abgelehnt mit verständlicher Meldung:
+  - verändertes ZIP
+  - verändertes Manifest
+  - fremder Schlüssel
+  - ungültige Signatur
+  - Manifest eines anderen Pakets
+  - fehlende Schlüssel
+- fremde Pakete und manuelle ZIP-Uploads → bleiben unberührt
+- inkompatible Kombination (Plugin-Mindestversion) → Installation wird gestoppt
+
+**Sicherheitsentscheidung:** Solange keine echten öffentlichen Schlüssel eingebettet sind (Phase 9), werden automatische Updates der eigenen Pakete **abgelehnt** statt ungeprüft installiert.
+
+**Theme Check:** `base64_decode()` wurde durch `sodium_base642bin()` ersetzt.
 
 ## Verweise
 

@@ -1,0 +1,177 @@
+<title>Werkzeugleiste Entwurf 7b</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Einstiegsseite der Entwürfe 7b-1: ruhige Übersicht im Stil der Verwaltung, zwei Wege, Fragen. */
+:root {
+	--bg: #f5f6f8;
+	--surface: #ffffff;
+	--ink: #1d2230;
+	--muted: #4f5666;
+	--line: #d5d9e2;
+	--accent: #2c4ea8;
+	--accent-soft: #e8edfa;
+	--font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme="light"]) {
+		--bg: #14171f;
+		--surface: #1d212c;
+		--ink: #eef0f5;
+		--muted: #b3b9c7;
+		--line: #353b4a;
+		--accent: #9fb5ff;
+		--accent-soft: #263156;
+		color-scheme: dark;
+	}
+}
+:root[data-theme="dark"] {
+	--bg: #14171f;
+	--surface: #1d212c;
+	--ink: #eef0f5;
+	--muted: #b3b9c7;
+	--line: #353b4a;
+	--accent: #9fb5ff;
+	--accent-soft: #263156;
+	color-scheme: dark;
+}
+body {
+	background: var(--bg);
+	color: var(--ink);
+	font: 16px/1.55 var(--font);
+}
+.wrap {
+	max-width: 62rem;
+	margin: 0 auto;
+	padding-block: 2rem 3rem;
+	padding-left: max(16px, env(safe-area-inset-left, 0px));
+	padding-right: max(16px, env(safe-area-inset-right, 0px));
+	display: grid;
+	gap: 1.5rem;
+}
+.eyebrow {
+	margin: 0;
+	font-size: 0.85rem;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+h1 {
+	margin: 0.25rem 0 0.5rem;
+	font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem);
+	line-height: 1.15;
+	text-wrap: balance;
+}
+.lead {
+	margin: 0;
+	max-width: 65ch;
+	color: var(--muted);
+}
+.paths {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+	gap: 1rem;
+}
+.path {
+	display: grid;
+	gap: 0.5rem;
+	align-content: start;
+	padding: 1.25rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+}
+.path h2 {
+	margin: 0;
+	font-size: 1.15rem;
+}
+.path p {
+	margin: 0;
+	color: var(--muted);
+}
+.path a {
+	justify-self: start;
+	margin-top: 0.25rem;
+	padding: 0.6rem 1rem;
+	font-weight: 600;
+	color: var(--surface);
+	background: var(--accent);
+	border-radius: 6px;
+	text-decoration: none;
+}
+.path a:focus-visible,
+.questions a:focus-visible {
+	outline: 3px solid var(--accent);
+	outline-offset: 3px;
+}
+.box {
+	padding: 1.25rem;
+	background: var(--surface);
+	border: 1px solid var(--line);
+	border-radius: 10px;
+}
+.box h2 {
+	margin: 0 0 0.5rem;
+	font-size: 1.05rem;
+}
+.box ul,
+.box ol {
+	margin: 0;
+	padding-left: 1.25rem;
+	display: grid;
+	gap: 0.35rem;
+}
+.note {
+	margin: 0;
+	padding: 0.75rem 1rem;
+	background: var(--accent-soft);
+	border-radius: 8px;
+	font-size: 0.95rem;
+}
+</style>
+
+<main class="wrap">
+	<header>
+		<p class="eyebrow">Wir-mittendrin · Teilphase 7b-1 · Entwurf zur Freigabe 16</p>
+		<h1>Barrierefreiheits-Werkzeugleiste für Besucher</h1>
+		<p class="lead">Klickbare Entwürfe auf echten Demo-Seiten der vier Designs und der Einstellungsbereich in der Verwaltung. Alle Hilfen wirken; es wird nichts an einen Server übertragen.</p>
+	</header>
+
+	<section class="paths" aria-label="Entwürfe">
+		<article class="path">
+			<h2>Leiste auf den Demo-Seiten</h2>
+			<p>Design, Seite, Darstellung und Gerät wählen. Startseite, Kontakt mit Formular und eine Seite in Leichter Sprache.</p>
+			<a href="werkzeugleiste/index.html">Leiste ausprobieren</a>
+		</article>
+		<article class="path">
+			<h2>Einstellungsbereich</h2>
+			<p>„Webseite gestalten › Barrierefreiheits-Werkzeugleiste“ mit Live-Vorschau, Einsteiger- und Expertenmodus.</p>
+			<a href="entwurf/index.html#/gestalten/werkzeugleiste">Verwaltung öffnen</a>
+		</article>
+	</section>
+
+	<section class="box" aria-labelledby="probieren">
+		<h2 id="probieren">Was du ausprobieren kannst</h2>
+		<ul>
+			<li>Schrift größer bis 200 %: Ab 150 % zeigt die Navigation den Menü-Button.</li>
+			<li>Hoher Kontrast hell, dunkel und Gelb auf Schwarz: Fotos und Logos bleiben unverändert.</li>
+			<li>Mehr Zeilen-, Buchstaben- und Wortabstand, Links hervorheben, Leselinie.</li>
+			<li>Vorlesen mit den Stimmen deines Browsers. Gibt es keine Stimme, die auf deinem Gerät liest, erscheint ein Hinweis.</li>
+			<li>„Einstellungen auf diesem Gerät merken“ und „Alle Einstellungen zurücksetzen“.</li>
+			<li>Mit der Tastatur: Tab, Enter, Leertaste; Escape schließt das Bedienfeld.</li>
+		</ul>
+	</section>
+
+	<section class="box questions" aria-labelledby="fragen">
+		<h2 id="fragen">Zur Entscheidung (Freigabe 16)</h2>
+		<ol>
+			<li>Passt die Standardleiste in allen vier Designs? Welche Darstellung sollen die Demos zeigen?</li>
+			<li>Direkt in der schmalen Leiste: Schrift, Hoher Kontrast, Vorlesen, Sprache – passt das?</li>
+			<li>Paletten der Kontrastmodi und „Gelb auf Schwarz“ standardmäßig anbieten?</li>
+			<li>Menü-Button ab 150 % Schrift – auch als Lösung für das zweizeilige Hauptmenü?</li>
+			<li>In dunklen Modi das „Logo für dunkle Flächen“ zeigen?</li>
+			<li>Smartphone: Schaltfläche „Hilfen“ am Rand oder Eintrag im Menü als Standard?</li>
+		</ol>
+	</section>
+
+	<p class="note">Entwurf mit Beispielinhalten. Links auf nicht aufgenommene Seiten führen ins Leere. Konzept: <code>docs/konzepte/werkzeugleiste.md</code> im Repository.</p>
+</main>

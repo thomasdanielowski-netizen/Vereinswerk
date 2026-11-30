@@ -1,0 +1,117 @@
+/*
+ * Spendenbox (A23): klare Angaben, große Bedienflächen,
+ * QR-Code mit fester Ruhezone.
+ */
+.wm-donation {
+	display: grid;
+	gap: 1.25em;
+	grid-template-columns: minmax(0, 1fr);
+
+	@media (min-width: 700px) {
+
+		&:has(.wm-donation__qr) {
+			grid-template-columns: minmax(0, 1fr) minmax(10rem, 14rem);
+		}
+
+		> :not(.wm-donation__bank, .wm-donation__qr) {
+			grid-column: 1 / -1;
+		}
+	}
+
+	.wm-donation__bank {
+		display: grid;
+		gap: 0.6em;
+		margin: 0;
+
+		> div {
+			display: grid;
+			gap: 0.1em;
+		}
+
+		dt {
+			font-weight: 700;
+			font-size: var(--wp--preset--font-size--small, 0.9375rem);
+		}
+
+		dd {
+			margin: 0;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.wm-donation__iban {
+		font-family: var(--wp--preset--font-family--mono, ui-monospace, monospace);
+		font-size: 1.1em;
+		letter-spacing: 0.02em;
+	}
+
+	.wm-donation__copy {
+		min-height: 44px;
+		margin-inline-start: 0.5em;
+		padding: 0.35em 0.9em;
+		font: inherit;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+		color: inherit;
+		background: transparent;
+		border: 2px solid currentcolor;
+		border-radius: var(--wm-radius-small, 4px);
+		cursor: pointer;
+
+		&:focus-visible {
+			outline: 3px solid var(--wp--preset--color--focus, #005fcc);
+			outline-offset: 2px;
+		}
+	}
+
+	.wm-donation__copied:not(:empty) {
+		display: block;
+		margin-top: 0.25em;
+		font-weight: 700;
+	}
+
+	.wm-donation__qr {
+		margin: 0;
+
+		svg {
+			display: block;
+			width: 100%;
+			max-width: 14rem;
+			height: auto;
+			aspect-ratio: 1;
+		}
+
+		figcaption {
+			margin-top: 0.5em;
+			font-size: var(--wp--preset--font-size--small, 0.9375rem);
+		}
+	}
+
+	.wm-donation__amounts {
+		margin: 0;
+		font-weight: 700;
+	}
+
+	.wm-donation__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.75em;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+
+		a {
+			display: inline-flex;
+			align-items: center;
+			min-height: 44px;
+			text-decoration: none;
+		}
+	}
+
+	.wm-donation__notes {
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+
+		p {
+			margin: 0 0 0.5em;
+		}
+	}
+}

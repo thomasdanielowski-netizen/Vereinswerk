@@ -1,0 +1,45 @@
+{
+	"$comment": "Demo-Inhalte für die Bewertung der Designs (Phase 3, Q6). Alle Texte sind Beispiele; Bilder sind eigene Platzhalter (CC0).",
+	"title": "Beispielverein Sonnenseite e. V.",
+	"tagline": "Gemeinsam mittendrin",
+	"organization": {
+		"name": "Beispielverein Sonnenseite e. V.",
+		"description": "Wir bringen Menschen mit und ohne Behinderung zusammen – beim Wohnen, in der Freizeit und bei Festen.",
+		"street": "Lindenstraße 12",
+		"postal_code": "12345",
+		"city": "Musterstadt",
+		"email": "info@example.org",
+		"phone": "01234 567890",
+		"account_holder": "Beispielverein Sonnenseite e. V.",
+		"bank_name": "Beispielbank",
+		"iban": "DE02120300000000202051",
+		"bic": "BYLADEM1001"
+	},
+	"layout": {
+		"header_button_label": "Jetzt spenden",
+		"header_button_url": "/spenden/"
+	},
+	"media": {
+		"banner": "Platzhalterbild: Banner",
+		"gemeinschaft": "Platzhalterbild: Gemeinschaft",
+		"garten": "Platzhalterbild: Garten",
+		"fest": "Platzhalterbild: Fest",
+		"hochformat": "Platzhalterbild: Haus",
+		"beitrag-1": "Platzhalterbild: Sommerfest",
+		"beitrag-2": "Platzhalterbild: Garten",
+		"beitrag-3": "Platzhalterbild: Sinnesraum"
+	},
+	"pages": [
+		{ "slug": "startseite", "title": "Startseite", "file": "startseite.html", "front": true },
+		{ "slug": "ueber-uns", "title": "Über uns", "file": "ueber-uns.html", "menu": 1 },
+		{ "slug": "aktuelles", "title": "Aktuelles", "file": null, "posts": true, "menu": 2 },
+		{ "slug": "spenden", "title": "Spenden", "file": "spenden.html", "menu": 3 },
+		{ "slug": "kontakt", "title": "Kontakt", "file": "kontakt.html", "menu": 4 },
+		{ "slug": "datenschutz", "title": "Datenschutz", "file": "datenschutz.html", "privacy": true }
+	],
+	"posts": [
+		{ "slug": "sommerfest", "title": "Rückblick: Unser Sommerfest", "file": "beitrag-sommerfest.html", "image": "beitrag-1", "date": "2026-07-04 10:00:00", "excerpt": "Über 300 Gäste, Musik der Hausband und Kuchen aus der eigenen Backstube." },
+		{ "slug": "hochbeete", "title": "Neue Hochbeete im Garten", "file": "beitrag-garten.html", "image": "beitrag-2", "date": "2026-05-12 10:00:00", "excerpt": "Die Gartengruppe hat drei Hochbeete gebaut und den Hühnerstall erneuert." },
+		{ "slug": "sinnesraum", "title": "Der Sinnesraum ist finanziert", "file": "beitrag-sinnesraum.html", "image": "beitrag-3", "date": "2026-03-20 10:00:00", "excerpt": "Dank 214 Spenden ist der neue Sinnesraum fertig." }
+	]
+}

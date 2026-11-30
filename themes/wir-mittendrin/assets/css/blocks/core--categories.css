@@ -1,0 +1,40 @@
+/*
+ * Kategorien als Filter (Vorlage „Kategorien als Filter“, A19.14):
+ * eine Reihe von Links auf die Kategorie-Archive, ohne JavaScript;
+ * jedes Ziel mindestens 44 px hoch (WCAG 2.5.8).
+ */
+.wp-block-categories.wm-category-filter {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wp-block-categories.wm-category-filter li {
+	margin: 0;
+}
+
+.wp-block-categories.wm-category-filter a {
+	align-items: center;
+	border: 2px solid currentcolor;
+	border-radius: var(--wp--custom--radius--pill);
+	display: inline-flex;
+	min-height: 44px;
+	padding: 0 1rem;
+	text-decoration: none;
+}
+
+.wp-block-categories.wm-category-filter a:hover {
+	text-decoration: underline;
+}
+
+.wp-block-categories.wm-category-filter .current-cat > a {
+	background: var(--wp--preset--color--button-bg);
+	border-color: var(--wp--preset--color--button-bg);
+	color: var(--wp--preset--color--button-text);
+
+	/* Fett wie Buttons: deren Farben sind für fette Schrift geprüft. */
+	font-weight: 700;
+}

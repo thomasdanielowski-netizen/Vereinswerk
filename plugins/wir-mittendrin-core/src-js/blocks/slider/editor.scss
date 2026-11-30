@@ -1,0 +1,92 @@
+/* Editor: Slides als waagerechte Liste wie im Frontend, ausgeblendete blass. */
+.wp-block-wir-mittendrin-slider .wp-block-wir-mittendrin-slider__track > .block-list-appender {
+	align-self: center;
+	min-width: 3rem;
+}
+
+.wp-block-wir-mittendrin-slider .is-slide-hidden {
+	display: flex;
+	opacity: 0.35;
+	outline: 2px dashed #757575;
+}
+
+.wm-slider-inherit {
+	color: #50575e;
+	font-size: 12px;
+	margin: -8px 0 16px;
+}
+
+.wm-slider-inherit.is-individual {
+	color: #1e1e1e;
+	font-weight: 600;
+}
+
+.wm-slides {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.wm-slides__item {
+	align-items: center;
+	border: 1px solid #ddd;
+	border-radius: 4px;
+	cursor: grab;
+	display: grid;
+	gap: 8px;
+	grid-template-columns: 48px 1fr;
+	margin-bottom: 6px;
+	padding: 6px;
+}
+
+.wm-slides__item.is-hidden {
+	opacity: 0.6;
+}
+
+.wm-slides__thumb {
+	align-items: center;
+	background: #f0f0f0;
+	border: 0;
+	border-radius: 3px;
+	cursor: pointer;
+	display: flex;
+	height: 48px;
+	justify-content: center;
+	overflow: hidden;
+	padding: 0;
+	width: 48px;
+}
+
+.wm-slides__thumb img {
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.wm-slides__text {
+	font-size: 12px;
+	overflow-wrap: anywhere;
+}
+
+.wm-slides__actions {
+	display: flex;
+	gap: 2px;
+	grid-column: 1 / -1;
+	justify-content: flex-end;
+}
+
+/* Große Vorschau einer Slide (E06.05). */
+.wm-slide-preview {
+
+	&__devices {
+		display: flex;
+		gap: 8px;
+		margin-block-end: 16px;
+	}
+
+	&__frame {
+		border: 1px solid #dcdcde;
+		margin-inline: auto;
+		overflow: hidden;
+	}
+}

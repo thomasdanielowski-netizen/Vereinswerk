@@ -1,0 +1,90 @@
+/*
+ * Vorher-Nachher (A14.10). Ohne JavaScript: beide Bilder beschriftet
+ * untereinander. Mit JavaScript: übereinander mit Regler.
+ */
+.wp-block-wir-mittendrin-before-after {
+	margin-inline: 0;
+}
+
+.wp-block-wir-mittendrin-before-after__images {
+	display: grid;
+	gap: 1rem;
+	position: relative;
+}
+
+.wp-block-wir-mittendrin-before-after__item {
+	margin: 0;
+	position: relative;
+}
+
+.wp-block-wir-mittendrin-before-after__item img {
+	display: block;
+	height: auto;
+	width: 100%;
+}
+
+.wp-block-wir-mittendrin-before-after__label {
+	background: rgb(0 0 0 / 0.72);
+	border-radius: 4px;
+	color: #fff;
+	font-size: 0.875rem;
+	inset-block-start: 0.75rem;
+	inset-inline-start: 0.75rem;
+	padding: 0.2em 0.6em;
+	position: absolute;
+}
+
+.wp-block-wir-mittendrin-before-after__label:empty {
+	display: none;
+}
+
+.wp-block-wir-mittendrin-before-after.is-enhanced .wp-block-wir-mittendrin-before-after__images {
+	gap: 0;
+	overflow: hidden;
+}
+
+.wp-block-wir-mittendrin-before-after.is-enhanced .wp-block-wir-mittendrin-before-after__after {
+	clip-path: inset(0 0 0 var(--wm-position, 50%));
+	inset: 0;
+	position: absolute;
+}
+
+.wp-block-wir-mittendrin-before-after.is-enhanced .wp-block-wir-mittendrin-before-after__after img {
+	height: 100%;
+	object-fit: cover;
+}
+
+.wp-block-wir-mittendrin-before-after.is-enhanced .wp-block-wir-mittendrin-before-after__after .wp-block-wir-mittendrin-before-after__label {
+	inset-inline: auto 0.75rem;
+}
+
+.wp-block-wir-mittendrin-before-after.is-enhanced .wp-block-wir-mittendrin-before-after__images::after {
+	background: #fff;
+	box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35);
+	content: "";
+	inset-block: 0;
+	inset-inline-start: var(--wm-position, 50%);
+	pointer-events: none;
+	position: absolute;
+	width: 3px;
+}
+
+.wp-block-wir-mittendrin-before-after__range {
+	cursor: ew-resize;
+	height: 100%;
+	inset: 0;
+	margin: 0;
+	opacity: 0;
+	position: absolute;
+	width: 100%;
+	z-index: 2;
+}
+
+.wp-block-wir-mittendrin-before-after__range[hidden] {
+	display: none;
+}
+
+.wp-block-wir-mittendrin-before-after:has(.wp-block-wir-mittendrin-before-after__range:focus-visible) .wp-block-wir-mittendrin-before-after__images {
+	outline: 3px solid var(--wp--preset--color--focus, #1e66d0);
+	outline-offset: 2px;
+}

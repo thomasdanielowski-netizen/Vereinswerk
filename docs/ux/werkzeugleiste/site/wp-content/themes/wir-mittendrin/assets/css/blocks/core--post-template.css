@@ -1,0 +1,22 @@
+/*
+ * Beitragsübersichten (A19.15–17): Liste mit Bild neben dem Text;
+ * Magazin mit großem erstem Beitrag. Karten nutzen das Kartenraster
+ * aus core--group.css.
+ */
+.wm-post-list > li + li {
+	border-block-start: 1px solid color-mix(in srgb, currentcolor 20%, transparent);
+	margin-block-start: var(--wp--preset--spacing--40);
+	padding-block-start: var(--wp--preset--spacing--40);
+}
+
+.wm-post-list .wp-block-columns {
+	margin: 0;
+}
+
+.wm-post-list .wp-block-column:first-child {
+	flex-basis: 33%;
+}
+
+.wm-post-feature .wp-block-post-title {
+	margin-block-start: 0.25em;
+}

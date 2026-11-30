@@ -1,6 +1,6 @@
 """Konsistenzprüfung (Plan §27.2, E12.12): Backlog ↔ Anforderungsmatrix ↔ Testkatalog.
 
-Aufruf: python3 tools/projekt/check-backlog.py  (optional VEREINSWERK_PHASE=<phase>)
+Aufruf: python3 tools/projekt/check-backlog.py  (optional WIR_MITTENDRIN_PHASE=<phase>)
 Unabhängige Konsistenzprüfung Backlog ↔ Anforderungsmatrix ↔ Testkatalog (liest nur die Markdown-Dateien)."""
 import glob
 import os
@@ -13,11 +13,12 @@ MX = open(f"{D}/projekt/anforderungsmatrix.md", encoding="utf-8").read()
 TK = open(f"{D}/tests/testkatalog.md", encoding="utf-8").read()
 ADRS = {os.path.basename(p)[:7] for p in glob.glob(f"{D}/adr/ADR-*.md")}
 
-ID_RE = r"(?:A(?:0[1-9]|[1-3]\d|4[0-7])|E(?:0[1-9]|1[0-2]))\.\d\d|Q[1-6]\.\d\d"
+ID_RE = r"(?:A(?:0[1-9]|[1-3]\d|4[0-7])|E(?:0[1-9]|1[0-2])|W(?:0[1-9]|1[0-3]))\.\d\d|Q[1-6]\.\d\d"
 TEST_RE = r"T-(?:UNIT|E2E|A11Y|VIS|PERF|SEC|MAN|USER)-[A-Z0-9-]*[A-Z0-9]"
 STATUS = {"offen", "in Arbeit", "umgesetzt", "abgenommen", "zurückgestellt (mit Abstimmung)"}
 TSTATUS = {"geplant", "automatisiert – bestanden", "automatisiert – fehlgeschlagen", "manuell – bestanden",
            "manuell – fehlgeschlagen", "nicht durchgeführt", "–"}
+USER_SCENARIOS = 22  # Anzahl Nutzerszenarien (Plan §20; T-USER-22 seit 28.11.2026)
 PHASES = {"1", "1b", "2", "3", "4a", "4b", "5", "6", "7", "8", "9"}
 CATS = ("Theme+Plugin", "Theme", "Plugin", "Doku", "Build/CI", "Prozess")
 err, warn = [], []
@@ -64,7 +65,7 @@ for n, line in enumerate(BL.splitlines(), 1):
 groups = {}
 for rid in order:
     groups.setdefault(rid.split(".")[0], []).append(rid)
-expected = [f"A{i:02d}" for i in range(1, 48)] + [f"E{i:02d}" for i in range(1, 13)] + [f"Q{i}" for i in range(1, 7)]
+expected = [f"A{i:02d}" for i in range(1, 48)] + [f"E{i:02d}" for i in range(1, 13)] + [f"Q{i}" for i in range(1, 7)] + [f"W{i:02d}" for i in range(1, 14)]
 for g in expected:
     if g not in groups:
         err.append(f"Backlog: Bereich {g} fehlt")
@@ -118,7 +119,7 @@ for line in TK.splitlines():
         if c[2] not in ("automatisiert", "manuell", "Nutzertest"):
             err.append(f"Katalog: {m.group(1)} Art {c[2]!r}")
 user_sections = re.findall(r"^### (T-USER-\d\d) – ", TK, re.M)
-if user_sections != [f"T-USER-{i:02d}" for i in range(1, 22)]:
+if user_sections != [f"T-USER-{i:02d}" for i in range(1, USER_SCENARIOS + 1)]:
     err.append(f"Katalog: Nutzerszenarien unvollständig: {user_sections}")
 for us in user_sections:
     block = TK.split(f"### {us} – ", 1)[1].split("\n### ", 1)[0]
@@ -143,7 +144,7 @@ for t, c in cat_tests.items():
 # ---------------------------------------------------------------- Matrix
 mx_groups = {}
 for line in MX.splitlines():
-    m = re.match(rf"\| ((?:A\d\d|E\d\d|Q\d)): ({ID_RE})(?:–({ID_RE}))? \| (\d+) \|", line)
+    m = re.match(rf"\| ((?:A\d\d|E\d\d|Q\d|W\d\d)): ({ID_RE})(?:–({ID_RE}))? \| (\d+) \|", line)
     if m:
         g, a, b, n = m.group(1), m.group(2), m.group(3) or m.group(2), int(m.group(4))
         mx_groups[g] = (a, b, n)
@@ -167,7 +168,7 @@ for m in re.finditer(TEST_RE, MX):
         pass
 mx_tests = set(m.group(0) for m in re.finditer(TEST_RE, MX) if MX[m.end():m.end()+2] != "-*" and MX[m.end():m.end()+3] != "-\\*")  # Wildcards wie T-VIS-SITE-* ausgenommen
 for t in sorted(mx_tests - set(cat_tests)):
-    if t not in ("T-USER-01", "T-USER-21"):
+    if t not in ("T-USER-01", f"T-USER-{USER_SCENARIOS:02d}"):
         err.append(f"Matrix: Test-ID {t} fehlt im Katalog")
 
 # ---------------------------------------------------------------- inhaltliche Stichproben
@@ -183,7 +184,7 @@ for k in must_p2:
 # - Status „umgesetzt“/„abgenommen“ nur, wenn die erste Phase bereits begonnen hat (Phase-Reihenfolge).
 # - Teststatus „bestanden“ ist nur zulässig, wenn ein Nachweis in der Bemerkungsspalte steht (CI-Lauf/Protokoll).
 PHASE_ORDER = ["1", "1b", "2", "3", "4a", "4b", "5", "6", "7", "8", "9"]
-CURRENT_PHASE = os.environ.get("VEREINSWERK_PHASE", "1b")
+CURRENT_PHASE = os.environ.get("WIR_MITTENDRIN_PHASE", "1b")
 for rid, r in rows.items():
     first = re.split(r",\s*|–", r["phase"])[0].strip()
     if first in PHASE_ORDER and PHASE_ORDER.index(first) > PHASE_ORDER.index(CURRENT_PHASE) and r["st"] not in ("offen", "zurückgestellt (mit Abstimmung)") and not r["st"].startswith("verschoben"):
@@ -195,7 +196,7 @@ for sec in ("## 8. Offene Entscheidungen", "## 9. Bekannte Einschränkungen", "#
         err.append(f"Backlog: Abschnitt fehlt: {sec}")
 
 # ---------------------------------------------------------------- Ergebnis
-print(f"Backlog-Einträge: {len(rows)}  (A: {sum(1 for r in rows if r[0]=='A')}, E: {sum(1 for r in rows if r[0]=='E')}, Q: {sum(1 for r in rows if r[0]=='Q')})")
+print(f"Backlog-Einträge: {len(rows)}  (A: {sum(1 for r in rows if r[0]=='A')}, E: {sum(1 for r in rows if r[0]=='E')}, Q: {sum(1 for r in rows if r[0]=='Q')}, W: {sum(1 for r in rows if r[0]=='W')})")
 print(f"Bereiche im Backlog: {len(groups)} / erwartet {len(expected)}; in Matrix: {len(mx_groups)}")
 print(f"Test-IDs: Katalog {len(cat_tests)}, im Backlog verwendet {len(bl_tests)}, in Matrix {len(mx_tests & set(cat_tests))}")
 for w in warn:

@@ -1,0 +1,121 @@
+/* Block „Angaben“: Liste mit Beschriftungen oder eine Zeile für Karten. */
+.wm-details {
+	margin-block: 0;
+
+	&:not(.is-inline),
+	.wm-details__list-rows {
+		display: grid;
+		gap: 0.6em;
+	}
+
+	.wm-details__list-rows {
+		margin: 0;
+	}
+
+	.wm-details__row {
+		display: grid;
+		grid-template-columns: minmax(7.5em, max-content) minmax(0, 1fr);
+		gap: 0.25em 1em;
+		align-items: baseline;
+	}
+
+	dt {
+		font-weight: 700;
+	}
+
+	dd {
+		margin: 0;
+		overflow-wrap: anywhere;
+	}
+
+	.wm-details__list {
+		margin: 0;
+		padding-inline-start: 1.1em;
+	}
+
+	.wm-details__button {
+		display: inline-block;
+		margin-block-start: 0.5em;
+	}
+
+	.wm-details__action .wm-details__button {
+		margin-block-start: 0;
+	}
+
+	.wm-details__ics {
+		display: inline-flex;
+		align-items: center;
+		min-height: 44px;
+		font-weight: 700;
+	}
+
+	&.is-inline {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.25em 1em;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+
+		.wm-details__item {
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.screen-reader-text {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		margin: -1px;
+		padding: 0;
+		overflow: hidden;
+		clip-path: inset(50%);
+		white-space: nowrap;
+		border: 0;
+	}
+}
+
+@media (max-width: 480px) {
+
+	.wm-details .wm-details__row {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+
+.wm-details__gallery {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr));
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+
+	img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 4 / 3;
+		object-fit: cover;
+		border-radius: var(--wp--custom--radius--small, 6px);
+	}
+}
+
+.wm-details.wm-entry-gallery .wm-details__row {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.wm-badge {
+	display: inline-block;
+	padding: 0.1em 0.6em;
+	border-radius: 999px;
+	font-size: 0.875em;
+	font-weight: 700;
+	line-height: 1.5;
+	background: var(--wp--preset--color--surface, #f2f2f2);
+	color: var(--wp--preset--color--text, #1a1a1a);
+	border: 1px solid currentcolor;
+}
+
+.wm-badge--cancelled,
+.wm-badge--postponed {
+	text-decoration: none;
+	background: var(--wp--preset--color--background, #fff);
+}

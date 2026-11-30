@@ -1,0 +1,4204 @@
+# Copyright (C) 2026 Wir-mittendrin-Projekt
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Wir-mittendrin Core 0.10.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/wir-mittendrin-core\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: Deutsch (Du)\n"
+"MIME-Version: 1.0\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-30T10:28:59+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: wir-mittendrin-core\n"
+
+#. Plugin Name of the plugin
+#: wir-mittendrin-core.php
+#: src/Admin/AdminIntegration.php:70
+msgid "Wir-mittendrin Core"
+msgstr "Wir-mittendrin Core"
+
+#. Plugin URI of the plugin
+#: wir-mittendrin-core.php
+msgid "https://github.com/thomasdanielowski-netizen/Vereinswerk"
+msgstr ""
+
+#. Description of the plugin
+#: wir-mittendrin-core.php
+msgid "Companion plugin for the Wir-mittendrin theme: projects, events, team, partners, donations, membership and privacy-friendly forms. Content stays available when the theme is changed."
+msgstr "Begleitplugin zum Wir-mittendrin-Theme: Projekte, Veranstaltungen, Team, Partner, Spenden, Mitgliedschaft und datenschutzfreundliche Formulare. Die Inhalte bleiben bei einem Theme-Wechsel erhalten."
+
+#. Author of the plugin
+#: wir-mittendrin-core.php
+msgid "Wir-mittendrin-Projekt"
+msgstr ""
+
+#: src/Admin/AdminIntegration.php:37
+#: src/Modules/ModuleRegistry.php:92
+msgid "Modules"
+msgstr "Module"
+
+#: src/Admin/AdminIntegration.php:38
+msgid "Switch functions on or off without losing content."
+msgstr "Funktionen ein- oder ausschalten, ohne Inhalte zu verlieren."
+
+#: src/Admin/AdminIntegration.php:53
+#: src/Admin/AdminIntegration.php:54
+#: src/Blocks/Blocks.php:152
+msgid "Wir-mittendrin"
+msgstr "Wir-mittendrin"
+
+#: src/Admin/AdminIntegration.php:68
+msgid "You are not allowed to open this area."
+msgstr "Du darfst diesen Bereich nicht öffnen."
+
+#: src/Admin/AdminIntegration.php:71
+msgid "Wir-mittendrin Core is active. The full administration is available together with the Wir-mittendrin theme; with other themes, the content functions and blocks of the plugin can be used in the normal WordPress editor."
+msgstr "Wir-mittendrin Core ist aktiv. Die vollständige Verwaltung gibt es zusammen mit dem Wir-mittendrin-Theme; mit anderen Themes kannst du die Inhaltsfunktionen und Blöcke des Plugins im normalen WordPress-Editor nutzen."
+
+#: src/Blocks/Blocks.php:201
+msgid "Sliders"
+msgstr "Slider"
+
+#: src/Blocks/Blocks.php:202
+msgid "Standard settings for all slideshows and carousels. Each slider can deviate individually."
+msgstr "Standardeinstellungen für alle Slideshows und Karussells. Jeder Slider kann einzeln abweichen."
+
+#: src/Blocks/Blocks.php:215
+#: src-js/blocks/slider/edit.js:149
+msgid "Visible slides on large screens"
+msgstr "Sichtbare Slides auf großen Bildschirmen"
+
+#: src/Blocks/Blocks.php:216
+#: src-js/blocks/slider/edit.js:162
+msgid "Visible slides on tablets"
+msgstr "Sichtbare Slides auf Tablets"
+
+#: src/Blocks/Blocks.php:217
+#: src-js/blocks/slider/edit.js:175
+msgid "Visible slides on smartphones"
+msgstr "Sichtbare Slides auf Smartphones"
+
+#: src/Blocks/Blocks.php:218
+#: src-js/blocks/slider/edit.js:188
+msgid "Space between slides"
+msgstr "Abstand zwischen den Slides"
+
+#: src/Blocks/Blocks.php:219
+#: src-js/blocks/slider/edit.js:217
+msgid "Image aspect ratio"
+msgstr "Seitenverhältnis der Bilder"
+
+#: src/Blocks/Blocks.php:220
+#: src-js/blocks/slider/edit.js:248
+msgid "Height"
+msgstr "Höhe"
+
+#: src/Blocks/Blocks.php:221
+#: src-js/blocks/slider/edit.js:278
+msgid "Play automatically"
+msgstr "Automatisch abspielen"
+
+#: src/Blocks/Blocks.php:222
+msgid "Milliseconds per slide"
+msgstr "Millisekunden pro Slide"
+
+#: src/Blocks/Blocks.php:223
+#: src-js/blocks/slider/edit.js:333
+msgid "Duration of the transition (ms)"
+msgstr "Dauer des Übergangs (ms)"
+
+#: src/Blocks/Blocks.php:224
+#: src-js/blocks/slider/edit.js:312
+msgid "Transition"
+msgstr "Übergang"
+
+#: src/Blocks/Blocks.php:225
+#: src-js/blocks/slider/edit.js:346
+msgid "Start again after the last slide"
+msgstr "Nach der letzten Slide von vorn beginnen"
+
+#: src/Blocks/Blocks.php:226
+#: src-js/blocks/slider/edit.js:356
+msgid "Previous and next buttons"
+msgstr "Schaltflächen „Zurück“ und „Weiter“"
+
+#: src/Blocks/Blocks.php:227
+#: src-js/blocks/slider/edit.js:366
+msgid "Position dots"
+msgstr "Positionspunkte"
+
+#: src/Blocks/Blocks.php:336
+msgid "carousel"
+msgstr "Karussell"
+
+#: src/Blocks/Blocks.php:337
+msgid "Slideshow"
+msgstr "Slideshow"
+
+#: src/Blocks/Blocks.php:375
+#: src-js/blocks/slider/slides-panel.js:136
+msgid "Slides"
+msgstr "Slides"
+
+#: src/Blocks/Blocks.php:383
+msgid "slide"
+msgstr "Folie"
+
+#. translators: 1: Nummer der Slide, 2: Anzahl.
+#: src/Blocks/Blocks.php:385
+#, php-format
+msgid "%1$d of %2$d"
+msgstr "%1$d von %2$d"
+
+#: src/Blocks/Blocks.php:408
+msgid "Pause"
+msgstr "Pause"
+
+#: src/Blocks/Blocks.php:409
+msgid "Play"
+msgstr "Abspielen"
+
+#: src/Blocks/Blocks.php:413
+msgid "Previous slide"
+msgstr "Vorherige Folie"
+
+#: src/Blocks/Blocks.php:416
+msgid "Choose a slide"
+msgstr "Folie wählen"
+
+#. translators: %d: Nummer der Slide.
+#: src/Blocks/Blocks.php:419
+#, php-format
+msgid "Show slide %d"
+msgstr "Folie %d zeigen"
+
+#: src/Blocks/Blocks.php:424
+msgid "Next slide"
+msgstr "Nächste Folie"
+
+#. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
+#: src/Blocks/Blocks.php:428
+#, php-format
+msgid "Slide %1$d of %2$d"
+msgstr "Folie %1$d von %2$d"
+
+#: src/Blocks/Blocks.php:439
+#: src-js/blocks/before-after/index.js:60
+msgid "Before"
+msgstr "Vorher"
+
+#: src/Blocks/Blocks.php:439
+#: src-js/blocks/before-after/index.js:61
+msgid "After"
+msgstr "Nachher"
+
+#: src/Blocks/Blocks.php:461
+msgid "Comparison: move to show more of the first or the second image"
+msgstr "Vergleich: verschieben, um mehr vom ersten oder vom zweiten Bild zu zeigen"
+
+#. translators: %s: Anteil des ersten Bildes in Prozent.
+#: src/Blocks/Blocks.php:463
+#, php-format
+msgid "%s % of the first image"
+msgstr "%s % vom ersten Bild"
+
+#. translators: %s: Datum der letzten Änderung.
+#: src/Blocks/Blocks.php:532
+#, php-format
+msgid "updated %s"
+msgstr "aktualisiert am %s"
+
+#. translators: 1: Name der Datei, 2: Format und Größe.
+#: src/Blocks/Blocks.php:558
+#, php-format
+msgid "Download: %1$s (%2$s)"
+msgstr "Herunterladen: %1$s (%2$s)"
+
+#. translators: %s: Name der Datei.
+#: src/Blocks/Blocks.php:560
+#, php-format
+msgid "Download: %s"
+msgstr "Herunterladen: %s"
+
+#: src/Blocks/Blocks.php:562
+msgid "Download"
+msgstr "Herunterladen"
+
+#: src/Blocks/Blocks.php:603
+msgid "Filter images"
+msgstr "Bilder filtern"
+
+#: src/Blocks/Blocks.php:604
+#: src/Modules/QueryFilter.php:62
+#: src-js/blocks/query-filter/index.js:80
+msgid "All"
+msgstr "Alle"
+
+#. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
+#: src/Blocks/Blocks.php:610
+#, php-format
+msgid "%d images shown"
+msgstr "%d Bilder angezeigt"
+
+#: src/Demo/DemoRest.php:38
+msgid "Example"
+msgstr "Beispiel"
+
+#: src/Demo/Importer.php:79
+msgid "This demo website does not exist."
+msgstr "Diese Demo-Webseite gibt es nicht."
+
+#: src/Demo/Importer.php:82
+msgid "This demo website has already been imported. Remove it first if you want to import it again."
+msgstr "Diese Demo-Webseite wurde schon importiert. Entferne sie zuerst, wenn du sie noch einmal importieren möchtest."
+
+#: src/Demo/Importer.php:128
+msgid "The design could not be switched."
+msgstr "Das Design konnte nicht gewechselt werden."
+
+#. translators: %s: title of an entry.
+#: src/Demo/Importer.php:239
+#, php-format
+msgid "“%s” was skipped because its module is switched off."
+msgstr "„%s“ wurde übersprungen, weil das Modul ausgeschaltet ist."
+
+#. translators: %s: page title.
+#: src/Demo/Importer.php:291
+#, php-format
+msgid "The page “%s” already exists and was kept; the demo page was skipped."
+msgstr "Die Seite „%s“ gibt es schon; sie bleibt, und die Demo-Seite wurde übersprungen."
+
+#. translators: %s: name of the demo club.
+#: src/Demo/Importer.php:395
+#, php-format
+msgid "Main menu (demo: %s)"
+msgstr "Hauptmenü (Demo: %s)"
+
+#: src/Demo/ModuleSamples.php:280
+msgid "Anna Beispiel"
+msgstr "Anna Beispiel"
+
+#: src/Demo/ModuleSamples.php:280
+msgid "Chair"
+msgstr "Vorsitz"
+
+#: src/Demo/ModuleSamples.php:280
+msgid "Anna has been leading the club since 2019 and is the first point of contact for partners and the press."
+msgstr "Anna leitet den Verein seit 2019 und ist erste Ansprechpartnerin für Partner und Presse."
+
+#: src/Demo/ModuleSamples.php:281
+msgid "Ben Muster"
+msgstr "Ben Muster"
+
+#: src/Demo/ModuleSamples.php:281
+msgid "Deputy chair"
+msgstr "Stellvertretender Vorsitz"
+
+#: src/Demo/ModuleSamples.php:281
+msgid "Ben looks after the projects and the volunteers."
+msgstr "Ben kümmert sich um die Projekte und die Ehrenamtlichen."
+
+#: src/Demo/ModuleSamples.php:282
+msgid "Clara Probe"
+msgstr "Clara Probe"
+
+#: src/Demo/ModuleSamples.php:282
+msgid "Treasurer"
+msgstr "Kasse"
+
+#: src/Demo/ModuleSamples.php:282
+msgid "Clara keeps an eye on the money and answers questions about donations and membership fees."
+msgstr "Clara behält die Finanzen im Blick und beantwortet Fragen zu Spenden und Mitgliedsbeiträgen."
+
+#: src/Demo/ModuleSamples.php:283
+msgid "David Vorlage"
+msgstr "David Vorlage"
+
+#: src/Demo/ModuleSamples.php:283
+msgid "Garden project"
+msgstr "Gartenprojekt"
+
+#: src/Demo/ModuleSamples.php:283
+msgid "David coordinates the school garden together with the pupils."
+msgstr "David koordiniert den Schulgarten gemeinsam mit den Schülerinnen und Schülern."
+
+#: src/Demo/ModuleSamples.php:284
+msgid "Emma Entwurf"
+msgstr "Emma Entwurf"
+
+#: src/Demo/ModuleSamples.php:284
+#: src/Modules/Events/Module.php:67
+#: src/Modules/Events/Module.php:82
+#: src/Modules/Events/Module.php:83
+#: src/Modules/Forms/Kinds.php:170
+#: src/Modules/ModuleRegistry.php:44
+#: src/Modules/Templates.php:35
+msgid "Events"
+msgstr "Veranstaltungen"
+
+#: src/Demo/ModuleSamples.php:284
+msgid "Emma plans the festivals and the regular get-togethers."
+msgstr "Emma plant die Feste und die regelmäßigen Treffen."
+
+#: src/Demo/ModuleSamples.php:285
+msgid "Finn Platzhalter"
+msgstr "Finn Platzhalter"
+
+#: src/Demo/ModuleSamples.php:285
+#: src/Demo/ModuleSamples.php:385
+msgid "Neighbourhood help"
+msgstr "Nachbarschaftshilfe"
+
+#: src/Demo/ModuleSamples.php:285
+msgid "Finn helps out wherever a hand is needed."
+msgstr "Finn packt mit an, wo eine helfende Hand gebraucht wird."
+
+#. translators: %s: Name.
+#: src/Demo/ModuleSamples.php:298
+#, php-format
+msgid "Sample picture for %s (no real person)"
+msgstr "Beispielbild für %s (keine echte Person)"
+
+#: src/Demo/ModuleSamples.php:321
+msgid "Bakery Example"
+msgstr "Bäckerei Beispiel"
+
+#: src/Demo/ModuleSamples.php:321
+#: src/Demo/ModuleSamples.php:322
+#: src/Demo/ModuleSamples.php:323
+msgid "Sponsors"
+msgstr "Sponsoren"
+
+#: src/Demo/ModuleSamples.php:321
+msgid "Provides bread and cakes for our festivals."
+msgstr "Liefert Brot und Kuchen für unsere Feste."
+
+#: src/Demo/ModuleSamples.php:322
+msgid "Sample Savings Bank"
+msgstr "Musterbank"
+
+#: src/Demo/ModuleSamples.php:322
+msgid "Supports the school garden with a donation."
+msgstr "Unterstützt den Schulgarten mit einer Spende."
+
+#: src/Demo/ModuleSamples.php:323
+msgid "Sample Town Utilities"
+msgstr "Stadtwerke Musterstadt"
+
+#: src/Demo/ModuleSamples.php:323
+msgid "Pays the water for the garden."
+msgstr "Übernimmt das Wasser für den Garten."
+
+#: src/Demo/ModuleSamples.php:324
+msgid "Greenfinch Garden Centre"
+msgstr "Gartencenter Grünfink"
+
+#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:326
+#: src/Modules/Details.php:54
+#: src/Modules/Partners/Module.php:51
+#: src/Modules/Partners/Module.php:66
+#: src-js/blocks/details/fields.js:41
+msgid "Partners"
+msgstr "Partner"
+
+#: src/Demo/ModuleSamples.php:324
+msgid "Advises us on plants and seeds."
+msgstr "Berät uns bei Pflanzen und Saatgut."
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Paper Plane Print Shop"
+msgstr "Druckerei Papierflieger"
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Prints our flyers at a reduced price."
+msgstr "Druckt unsere Flyer zum Sonderpreis."
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Sample Village Sports Club"
+msgstr "Sportverein Beispielhausen"
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Organises the children’s games at the summer festival with us."
+msgstr "Organisiert mit uns die Kinderspiele beim Sommerfest."
+
+#. translators: %s: Name.
+#: src/Demo/ModuleSamples.php:338
+#, php-format
+msgid "Sample logo of %s"
+msgstr "Beispiel-Logo von %s"
+
+#: src/Demo/ModuleSamples.php:362
+#: src/Demo/ModuleSamples.php:510
+msgid "School garden"
+msgstr "Schulgarten"
+
+#: src/Demo/ModuleSamples.php:363
+msgid "Pupils plant a garden and learn where food comes from."
+msgstr "Schülerinnen und Schüler legen einen Garten an und lernen, woher Essen kommt."
+
+#: src/Demo/ModuleSamples.php:364
+msgid "Together with the primary school we are creating a garden with raised beds, a herb spiral and a small greenhouse. The children sow, water and harvest – and cook together at the end of the season."
+msgstr "Gemeinsam mit der Grundschule legen wir einen Garten mit Hochbeeten, einer Kräuterspirale und einem kleinen Gewächshaus an. Die Kinder säen, gießen und ernten – und kochen am Ende der Saison zusammen."
+
+#: src/Demo/ModuleSamples.php:366
+msgid "Environment"
+msgstr "Umwelt"
+
+#: src/Demo/ModuleSamples.php:377
+msgid "Report in the local newspaper"
+msgstr "Bericht in der Lokalzeitung"
+
+#: src/Demo/ModuleSamples.php:386
+msgid "Volunteers help older neighbours with shopping and small errands."
+msgstr "Ehrenamtliche helfen älteren Nachbarinnen und Nachbarn beim Einkaufen und bei kleinen Erledigungen."
+
+#: src/Demo/ModuleSamples.php:387
+msgid "Our volunteers go shopping, accompany people to the doctor or simply come by for a chat. Anyone who needs help or wants to help can contact us."
+msgstr "Unsere Ehrenamtlichen gehen einkaufen, begleiten zum Arzt oder kommen einfach auf einen Plausch vorbei. Wer Hilfe braucht oder helfen möchte, meldet sich bei uns."
+
+#: src/Demo/ModuleSamples.php:389
+msgid "Social"
+msgstr "Soziales"
+
+#: src/Demo/ModuleSamples.php:397
+msgid "Playground on Linden Street"
+msgstr "Spielplatz Lindenweg"
+
+#: src/Demo/ModuleSamples.php:398
+msgid "A new, accessible playground for the neighbourhood."
+msgstr "Ein neuer, barrierefreier Spielplatz für das Viertel."
+
+#: src/Demo/ModuleSamples.php:399
+msgid "The old playground is to be replaced by a new one that children with and without disabilities can use together. Planning is under way with the town."
+msgstr "Der alte Spielplatz soll einem neuen weichen, den Kinder mit und ohne Behinderung gemeinsam nutzen können. Die Planung mit der Stadt läuft."
+
+#: src/Demo/ModuleSamples.php:401
+msgid "Children and young people"
+msgstr "Kinder und Jugendliche"
+
+#. translators: %s: Projekt.
+#: src/Demo/ModuleSamples.php:423
+#, php-format
+msgid "Sample picture for the project “%s”"
+msgstr "Beispielbild für das Projekt „%s“"
+
+#: src/Demo/ModuleSamples.php:450
+msgid "Summer festival"
+msgstr "Sommerfest"
+
+#: src/Demo/ModuleSamples.php:451
+msgid "Music, games for children, cake and a lot of good company."
+msgstr "Musik, Spiele für Kinder, Kuchen und viel gute Gesellschaft."
+
+#: src/Demo/ModuleSamples.php:452
+msgid "Our big summer festival on the meadow behind the club house. There is live music, a children’s programme and a cake buffet. Everyone is welcome."
+msgstr "Unser großes Sommerfest auf der Wiese hinter dem Vereinsheim. Es gibt Livemusik, ein Kinderprogramm und ein Kuchenbuffet. Alle sind willkommen."
+
+#: src/Demo/ModuleSamples.php:454
+msgid "Festivals"
+msgstr "Feste"
+
+#: src/Demo/ModuleSamples.php:458
+msgid "Meadow behind the club house"
+msgstr "Wiese hinter dem Vereinsheim"
+
+#: src/Demo/ModuleSamples.php:459
+#: src/Demo/ModuleSamples.php:476
+#: src/Demo/ModuleSamples.php:496
+msgid ""
+"Sample Street 1\n"
+"12345 Sample Town"
+msgstr "Musterstraße 1\n12345 Musterstadt"
+
+#: src/Demo/ModuleSamples.php:460
+msgid "Free admission"
+msgstr "Eintritt frei"
+
+#: src/Demo/ModuleSamples.php:461
+msgid "No registration needed. If you would like to bring a cake, please let us know."
+msgstr "Keine Anmeldung nötig. Wenn du einen Kuchen mitbringen möchtest, sag uns bitte Bescheid."
+
+#: src/Demo/ModuleSamples.php:467
+msgid "Open get-together"
+msgstr "Offener Stammtisch"
+
+#: src/Demo/ModuleSamples.php:468
+msgid "Every Tuesday evening: meet, talk, plan."
+msgstr "Jeden Dienstagabend: treffen, reden, planen."
+
+#: src/Demo/ModuleSamples.php:469
+msgid "Members and everyone interested meet every Tuesday in the club house. No registration, just drop by."
+msgstr "Mitglieder und alle Interessierten treffen sich jeden Dienstag im Vereinsheim. Ohne Anmeldung, komm einfach vorbei."
+
+#: src/Demo/ModuleSamples.php:471
+#: src/Demo/ModuleSamples.php:491
+msgid "Meetings"
+msgstr "Treffen"
+
+#: src/Demo/ModuleSamples.php:475
+#: src/Demo/ModuleSamples.php:495
+msgid "Club house"
+msgstr "Vereinsheim"
+
+#: src/Demo/ModuleSamples.php:477
+msgid "Free"
+msgstr "Kostenlos"
+
+#: src/Demo/ModuleSamples.php:487
+msgid "Annual general meeting"
+msgstr "Mitgliederversammlung"
+
+#: src/Demo/ModuleSamples.php:488
+msgid "Review of the year, report of the board, elections."
+msgstr "Jahresrückblick, Bericht des Vorstands, Wahlen."
+
+#: src/Demo/ModuleSamples.php:489
+msgid "All members are cordially invited. The agenda will be sent by email two weeks in advance."
+msgstr "Alle Mitglieder sind herzlich eingeladen. Die Tagesordnung kommt zwei Wochen vorher per E-Mail."
+
+#: src/Demo/ModuleSamples.php:497
+msgid "Only members are entitled to vote."
+msgstr "Stimmberechtigt sind nur Mitglieder."
+
+#: src/Demo/ModuleSamples.php:502
+msgid "Autumn clean-up in the school garden"
+msgstr "Herbstputz im Schulgarten"
+
+#: src/Demo/ModuleSamples.php:503
+msgid "We prepared the beds for the winter together."
+msgstr "Gemeinsam haben wir die Beete winterfest gemacht."
+
+#: src/Demo/ModuleSamples.php:504
+msgid "Thank you to the 25 helpers who came along!"
+msgstr "Danke an die 25 Helferinnen und Helfer, die mitgemacht haben!"
+
+#: src/Demo/ModuleSamples.php:506
+#: src/Modules/Forms/Kinds.php:171
+#: src/Modules/Projects/Module.php:66
+#: src/Modules/Projects/Module.php:81
+#: src/Modules/Projects/Module.php:82
+#: src/Modules/Templates.php:34
+msgid "Projects"
+msgstr "Projekte"
+
+#. translators: %s: Veranstaltung.
+#: src/Demo/ModuleSamples.php:524
+#, php-format
+msgid "Sample picture for “%s”"
+msgstr "Beispielbild für „%s“"
+
+#: src/Demo/Remover.php:284
+#: src/Demo/UsageCheck.php:180
+msgid "Front page"
+msgstr "Startseite"
+
+#: src/Demo/Remover.php:342
+msgid "Design"
+msgstr "Design"
+
+#: src/Demo/UsageCheck.php:178
+msgid "Logo of the website"
+msgstr "Logo der Webseite"
+
+#: src/Demo/UsageCheck.php:179
+msgid "Site icon"
+msgstr "Website-Symbol"
+
+#: src/Demo/UsageCheck.php:181
+msgid "Page for posts"
+msgstr "Seite für Beiträge"
+
+#: src/Demo/UsageCheck.php:182
+msgid "Privacy policy page"
+msgstr "Seite für die Datenschutzerklärung"
+
+#. translators: %s: name of a setting.
+#: src/Demo/UsageCheck.php:222
+#, php-format
+msgid "Setting “%s”"
+msgstr "Einstellung „%s“"
+
+#. translators: 1: kind of content (page, menu …), 2: its title.
+#: src/Demo/UsageCheck.php:239
+#, php-format
+msgid "%1$s “%2$s”"
+msgstr "%1$s „%2$s“"
+
+#. translators: 1: installed WordPress version, 2: required version.
+#: src/kernel/Compat/Requirements.php:39
+#, php-format
+msgid "WordPress %1$s is installed, but Wir-mittendrin needs at least WordPress %2$s. Please update WordPress (Dashboard › Updates) or ask your hosting provider."
+msgstr "Installiert ist WordPress %1$s, Wir-mittendrin benötigt aber mindestens WordPress %2$s. Bitte aktualisiere WordPress (Dashboard › Aktualisierungen) oder frage deinen Webhoster."
+
+#. translators: 1: installed PHP version, 2: required version.
+#: src/kernel/Compat/Requirements.php:47
+#, php-format
+msgid "Your server uses PHP %1$s, but Wir-mittendrin needs at least PHP %2$s. Your hosting provider can usually change this in the customer area."
+msgstr "Dein Server nutzt PHP %1$s, Wir-mittendrin benötigt aber mindestens PHP %2$s. Das kannst du meist im Kundenbereich deines Webhosters umstellen."
+
+#: src/kernel/Organization/Organization.php:43
+#: src/kernel/Organization/Organization.php:241
+msgid "Organisation details"
+msgstr "Vereinsdaten"
+
+#: src/kernel/Organization/Organization.php:44
+msgid "Name, address, contact and bank details of your organisation. They are used in the header, footer, contact and donation sections."
+msgstr "Name, Adresse, Kontakt und Bankverbindung deines Vereins. Sie erscheinen im Kopf- und Fußbereich, bei den Kontaktangaben und im Spendenbereich."
+
+#: src/kernel/Organization/Organization.php:62
+msgid "Name of the organisation"
+msgstr "Name des Vereins"
+
+#: src/kernel/Organization/Organization.php:62
+msgid "Shown in the header (if no logo is used), in the footer and in search results."
+msgstr "Erscheint im Kopfbereich (wenn kein Logo verwendet wird), im Fußbereich und in Suchergebnissen."
+
+#: src/kernel/Organization/Organization.php:63
+msgid "Short description"
+msgstr "Kurzbeschreibung"
+
+#: src/kernel/Organization/Organization.php:63
+msgid "One or two sentences about what your organisation does."
+msgstr "Ein oder zwei Sätze darüber, was dein Verein macht."
+
+#: src/kernel/Organization/Organization.php:64
+#: src/Modules/Forms/Kinds.php:137
+msgid "Street and number"
+msgstr "Straße und Hausnummer"
+
+#: src/kernel/Organization/Organization.php:65
+#: src/Modules/Forms/Kinds.php:138
+msgid "Postal code"
+msgstr "Postleitzahl"
+
+#: src/kernel/Organization/Organization.php:66
+#: src/Modules/Forms/Kinds.php:139
+msgid "City"
+msgstr "Ort"
+
+#: src/kernel/Organization/Organization.php:68
+#: src-js/modules/people.js:28
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: src/kernel/Organization/Organization.php:69
+msgid "Public contact address. Use a general address rather than a personal one."
+msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine persönliche Adresse."
+
+#: src/kernel/Organization/Organization.php:87
+#: src/Modules/Forms/Kinds.php:103
+#: src-js/modules/people.js:56
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: src/kernel/Organization/Organization.php:89
+msgid "Facebook page"
+msgstr "Facebook-Seite"
+
+#: src/kernel/Organization/Organization.php:90
+#: src/kernel/Organization/Organization.php:101
+#: src/kernel/Organization/Organization.php:112
+#: src/kernel/Organization/Organization.php:123
+msgid "Full address of your page, e.g. https://… – shown as a link in the header bar and footer."
+msgstr "Vollständige Adresse deiner Seite, z. B. https://… – erscheint als Link in der Infoleiste und im Fußbereich."
+
+#: src/kernel/Organization/Organization.php:100
+msgid "Instagram profile"
+msgstr "Instagram-Profil"
+
+#: src/kernel/Organization/Organization.php:111
+msgid "YouTube channel"
+msgstr "YouTube-Kanal"
+
+#: src/kernel/Organization/Organization.php:122
+msgid "Mastodon profile"
+msgstr "Mastodon-Profil"
+
+#: src/kernel/Organization/Organization.php:132
+#: src/Modules/Donations/Render.php:46
+msgid "Account holder"
+msgstr "Kontoinhaber"
+
+#: src/kernel/Organization/Organization.php:132
+msgid "Exactly as registered with the bank."
+msgstr "Genau so, wie bei der Bank hinterlegt."
+
+#: src/kernel/Organization/Organization.php:133
+#: src/Modules/Donations/Render.php:58
+msgid "Bank"
+msgstr "Bank"
+
+#: src/kernel/Organization/Organization.php:134
+#: src/Modules/Donations/Render.php:48
+msgid "IBAN"
+msgstr "IBAN"
+
+#: src/kernel/Organization/Organization.php:134
+msgid "International bank account number. It is checked for typing errors when you save."
+msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler geprüft."
+
+#: src/kernel/Organization/Organization.php:135
+#: src/Modules/Donations/Render.php:55
+msgid "BIC"
+msgstr "BIC"
+
+#: src/kernel/Organization/Organization.php:140
+msgid "Legal notice page"
+msgstr "Seite für das Impressum"
+
+#: src/kernel/Organization/Organization.php:141
+msgid "Linked in the footer next to the privacy policy. Automatic: the published page with the address /impressum/."
+msgstr "Wird im Fußbereich neben der Datenschutzerklärung verlinkt. Automatisch: die veröffentlichte Seite mit der Adresse /impressum/."
+
+#: src/kernel/Organization/Organization.php:184
+msgid "The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement."
+msgstr "Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug."
+
+#: src/kernel/Organization/Organization.php:198
+msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgstr "Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33."
+
+#: src/kernel/Organization/Organization.php:342
+#: src/Modules/Privacy/Checklist.php:88
+#: src/Modules/Privacy/Embeds.php:210
+msgid "Privacy policy"
+msgstr "Datenschutzerklärung"
+
+#: src/kernel/Organization/Organization.php:345
+msgid "Legal notice"
+msgstr "Impressum"
+
+#: src/kernel/Settings/RestController.php:142
+msgid "This settings area does not exist."
+msgstr "Diesen Einstellungsbereich gibt es nicht."
+
+#: src/kernel/Settings/RestController.php:236
+msgid "This backup no longer exists."
+msgstr "Diese Sicherung gibt es nicht mehr."
+
+#: src/kernel/Settings/RestController.php:254
+msgid "The current state of the settings is missing. Please reload the page and try again."
+msgstr "Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal."
+
+#: src/kernel/Settings/RestController.php:262
+msgid "Someone else"
+msgstr "Jemand anderes"
+
+#. translators: %s: name of the person who changed the settings.
+#: src/kernel/Settings/RestController.php:267
+#, php-format
+msgid "%s has changed these settings in the meantime. Your changes were not saved so that nothing is overwritten. Review the changes and save again."
+msgstr "%s hat diese Einstellungen inzwischen geändert. Deine Änderungen wurden nicht gespeichert, damit nichts überschrieben wird. Sieh dir die Änderungen an und speichere erneut."
+
+#: src/kernel/Transfer/Envelope.php:69
+msgid "The file is larger than 2 MB. Export files of Wir-mittendrin are much smaller – please check that you chose the right file."
+msgstr "Die Datei ist größer als 2 MB. Export-Dateien von Wir-mittendrin sind viel kleiner – bitte prüfe, ob du die richtige Datei gewählt hast."
+
+#: src/kernel/Transfer/Envelope.php:73
+msgid "This is not an export file of Wir-mittendrin (no valid JSON)."
+msgstr "Das ist keine Export-Datei von Wir-mittendrin (kein gültiges JSON)."
+
+#: src/kernel/Transfer/Envelope.php:76
+msgid "This file has a different format. Choose an export file of Wir-mittendrin (settings, design or patterns)."
+msgstr "Diese Datei hat ein anderes Format. Wähle eine Export-Datei von Wir-mittendrin (Einstellungen, Design oder Muster)."
+
+#: src/kernel/Transfer/Envelope.php:79
+msgid "This file was created by a newer or unknown version of Wir-mittendrin and cannot be imported here. Please update Wir-mittendrin first."
+msgstr "Diese Datei stammt aus einer neueren oder unbekannten Version von Wir-mittendrin und lässt sich hier nicht importieren. Aktualisiere Wir-mittendrin bitte zuerst."
+
+#: src/kernel/Transfer/Envelope.php:82
+msgid "The file is incomplete."
+msgstr "Die Datei ist unvollständig."
+
+#: src/kernel/Transfer/Envelope.php:85
+msgid "The file was changed or damaged after the export (checksum does not match). Export it again."
+msgstr "Die Datei wurde nach dem Export verändert oder beschädigt (die Prüfsumme stimmt nicht). Exportiere sie bitte noch einmal."
+
+#: src/kernel/Transfer/SettingsTransfer.php:98
+msgid "Skipped."
+msgstr "Übersprungen."
+
+#: src/kernel/Transfer/SettingsTransfer.php:138
+msgid "This area does not exist here (for example a module of the companion plugin that is not installed). It is skipped."
+msgstr "Diesen Bereich gibt es hier nicht (zum Beispiel ein Modul des Begleitplugins, das nicht installiert ist). Er wird übersprungen."
+
+#. translators: %s: list of setting keys.
+#: src/kernel/Transfer/SettingsTransfer.php:150
+#, php-format
+msgid "Not known in this version and therefore not imported: %s"
+msgstr "In dieser Version unbekannt und deshalb nicht importiert: %s"
+
+#. translators: %s: setting label.
+#: src/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to an image of the other website and is not imported. Choose the image here again."
+msgstr "„%s“ verweist auf ein Bild der anderen Webseite und wird nicht übernommen. Wähle das Bild hier neu aus."
+
+#. translators: %s: setting label.
+#: src/kernel/Transfer/SettingsTransfer.php:156
+#, php-format
+msgid "“%s” refers to a page of the other website and is not imported. Choose the page here again."
+msgstr "„%s“ verweist auf eine Seite der anderen Webseite und wird nicht übernommen. Wähle die Seite hier neu aus."
+
+#: src/kernel/Transfer/SettingsTransfer.php:162
+#: src/kernel/Transfer/SettingsTransfer.php:211
+msgid "There is an unpublished draft in this area. Publish or discard it first."
+msgstr "In diesem Bereich gibt es einen nicht veröffentlichten Entwurf. Veröffentliche oder verwirf ihn zuerst."
+
+#: src/kernel/Transfer/SettingsTransfer.php:190
+#: src/kernel/Transfer/SettingsTransfer.php:208
+msgid "You are not allowed to change this area."
+msgstr "Du darfst diesen Bereich nicht ändern."
+
+#: src/kernel/Transfer/SettingsTransfer.php:205
+msgid "This area does not exist here."
+msgstr "Diesen Bereich gibt es hier nicht."
+
+#: src/kernel/Transfer/SettingsTransfer.php:220
+msgid "Already identical – nothing to do."
+msgstr "Schon gleich – nichts zu tun."
+
+#: src/kernel/Transfer/SettingsTransfer.php:226
+msgid "Someone changed this area at the same moment. Please try again."
+msgstr "Jemand hat diesen Bereich im selben Moment geändert. Bitte versuche es noch einmal."
+
+#: src/kernel/Transfer/SettingsTransfer.php:228
+msgid "Imported. The previous state was saved and can be restored."
+msgstr "Importiert. Der bisherige Stand wurde gesichert und lässt sich wiederherstellen."
+
+#. translators: %s: technical validation message.
+#: src/kernel/Transfer/SettingsTransfer.php:263
+#, php-format
+msgid "The values in the file are not valid: %s"
+msgstr "Die Werte in der Datei sind nicht gültig: %s"
+
+#: src/kernel/Updates/SignatureVerifier.php:115
+msgid "Checking the origin of the Wir-mittendrin update …"
+msgstr "Herkunft des Wir-mittendrin-Updates wird geprüft …"
+
+#: src/kernel/Updates/SignatureVerifier.php:121
+msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
+msgstr "Das Update konnte nicht geprüft werden, weil seine Signatur nicht geladen werden konnte. Es wurde nichts geändert. Bitte versuche es später noch einmal."
+
+#: src/kernel/Updates/SignatureVerifier.php:152
+msgid "This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page."
+msgstr "Diese Installation kennt noch keinen vertrauenswürdigen Schlüssel für Wir-mittendrin-Updates, deshalb wurde das Update nicht installiert. Bitte installiere Updates von Hand über die offizielle Release-Seite."
+
+#: src/kernel/Updates/SignatureVerifier.php:156
+msgid "The update signature is invalid. The update was not installed."
+msgstr "Die Signatur des Updates ist ungültig. Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:170
+msgid "The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed."
+msgstr "Das Update konnte nicht als offizielle Wir-mittendrin-Version bestätigt werden (Signaturprüfung fehlgeschlagen). Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:174
+msgid "The update information does not belong to this package. The update was not installed."
+msgstr "Die Update-Informationen gehören nicht zu diesem Paket. Das Update wurde nicht installiert."
+
+#: src/kernel/Updates/SignatureVerifier.php:178
+msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
+msgstr "Die heruntergeladene Update-Datei ist beschädigt oder wurde verändert (Prüfsumme stimmt nicht). Das Update wurde nicht installiert."
+
+#. translators: 1: package name, 2: required version.
+#: src/kernel/Updates/SignatureVerifier.php:207
+#, php-format
+msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
+msgstr "Dieses Update benötigt %1$s in Version %2$s oder neuer. Bitte aktualisiere zuerst %1$s. Es wurde nichts geändert."
+
+#: src/Media/Media.php:40
+msgid "Image categories"
+msgstr "Bildkategorien"
+
+#: src/Media/Media.php:41
+msgid "Image category"
+msgstr "Bildkategorie"
+
+#: src/Media/Media.php:42
+msgid "Add image category"
+msgstr "Bildkategorie hinzufügen"
+
+#: src/Media/Media.php:78
+msgid "Photo credit"
+msgstr "Urheber"
+
+#: src/Media/Media.php:81
+msgid "Name of the photographer or source, e.g. “Anna Muster” or “Pixabay”. Shown below the image."
+msgstr "Name der Fotografin, des Fotografen oder der Quelle, z. B. „Anna Muster“ oder „Pixabay“. Erscheint unter dem Bild."
+
+#. translators: %s: Name der Fotografin, des Fotografen oder der Quelle.
+#: src/Media/Media.php:116
+#, php-format
+msgid "Photo: %s"
+msgstr "Foto: %s"
+
+#: src/Modules/Content.php:248
+msgctxt "URL slug of the project archive"
+msgid "projects"
+msgstr "projekte"
+
+#: src/Modules/Content.php:249
+msgctxt "URL slug of the event archive"
+msgid "events"
+msgstr "veranstaltungen"
+
+#: src/Modules/Content.php:250
+msgctxt "URL slug of the partner overview"
+msgid "partners"
+msgstr "partner"
+
+#: src/Modules/Content.php:251
+msgctxt "URL slug"
+msgid "person"
+msgstr "person"
+
+#: src/Modules/Content.php:252
+msgctxt "URL slug"
+msgid "project-category"
+msgstr "projektkategorie"
+
+#: src/Modules/Content.php:253
+msgctxt "URL slug"
+msgid "project-status"
+msgstr "projektstatus"
+
+#: src/Modules/Content.php:254
+msgctxt "URL slug"
+msgid "event-category"
+msgstr "veranstaltungskategorie"
+
+#: src/Modules/Content.php:255
+msgctxt "URL slug"
+msgid "partner-category"
+msgstr "partnerkategorie"
+
+#: src/Modules/Details.php:50
+#: src/Modules/Projects/Module.php:116
+#: src-js/blocks/details/fields.js:37
+#: src-js/modules/events.js:105
+#: src-js/modules/projects.js:49
+msgid "Status"
+msgstr "Status"
+
+#: src/Modules/Details.php:51
+#: src-js/blocks/details/fields.js:38
+msgid "Period"
+msgstr "Zeitraum"
+
+#: src/Modules/Details.php:52
+#: src-js/blocks/details/fields.js:39
+#: src-js/blocks/event-calendar/index.js:32
+msgid "Category"
+msgstr "Kategorie"
+
+#: src/Modules/Details.php:53
+#: src-js/blocks/details/fields.js:40
+msgid "Funding"
+msgstr "Finanzierung"
+
+#: src/Modules/Details.php:55
+#: src-js/blocks/details/fields.js:42
+msgid "Contact"
+msgstr "Kontakt"
+
+#: src/Modules/Details.php:56
+#: src-js/blocks/details/fields.js:43
+msgid "Links"
+msgstr "Links"
+
+#: src/Modules/Details.php:57
+#: src-js/blocks/details/fields.js:44
+msgid "Donate"
+msgstr "Spenden"
+
+#: src/Modules/Details.php:58
+#: src-js/blocks/details/fields.js:45
+msgid "Pictures"
+msgstr "Bilder"
+
+#: src/Modules/Details.php:59
+#: src/Modules/Forms/Submissions.php:413
+#: src-js/blocks/details/fields.js:46
+#: src-js/modules/events.js:43
+msgid "Date"
+msgstr "Datum"
+
+#: src/Modules/Details.php:60
+#: src-js/blocks/details/fields.js:47
+#: src-js/modules/events.js:52
+msgid "Time"
+msgstr "Uhrzeit"
+
+#: src/Modules/Details.php:61
+#: src-js/blocks/details/fields.js:48
+msgid "Repeats"
+msgstr "Wiederholung"
+
+#: src/Modules/Details.php:62
+#: src-js/blocks/details/fields.js:49
+#: src-js/modules/events.js:131
+msgid "Venue"
+msgstr "Ort"
+
+#: src/Modules/Details.php:63
+#: src-js/blocks/details/fields.js:50
+#: src-js/modules/events.js:137
+msgid "Address"
+msgstr "Adresse"
+
+#: src/Modules/Details.php:64
+#: src-js/blocks/details/fields.js:51
+#: src-js/modules/events.js:143
+msgid "Organiser"
+msgstr "Veranstalter"
+
+#: src/Modules/Details.php:65
+#: src-js/blocks/details/fields.js:52
+#: src-js/modules/events.js:156
+msgid "Cost"
+msgstr "Kosten"
+
+#: src/Modules/Details.php:66
+#: src-js/blocks/details/fields.js:53
+msgid "Places"
+msgstr "Plätze"
+
+#: src/Modules/Details.php:67
+#: src-js/blocks/details/fields.js:54
+msgid "Registration"
+msgstr "Anmeldung"
+
+#: src/Modules/Details.php:68
+#: src-js/blocks/details/fields.js:55
+#: src-js/blocks/event-calendar/index.js:28
+msgid "Calendar"
+msgstr "Kalender"
+
+#: src/Modules/Details.php:69
+#: src-js/blocks/details/fields.js:56
+#: src-js/modules/people.js:17
+msgid "Role"
+msgstr "Funktion"
+
+#: src/Modules/Details.php:70
+#: src/Modules/People/Module.php:103
+#: src-js/blocks/details/fields.js:57
+msgid "Group"
+msgstr "Gruppe"
+
+#: src/Modules/Details.php:71
+#: src-js/blocks/details/fields.js:58
+msgid "Email"
+msgstr "E-Mail"
+
+#: src/Modules/Details.php:72
+#: src-js/blocks/details/fields.js:59
+msgid "Phone"
+msgstr "Telefon"
+
+#: src/Modules/Details.php:73
+#: src-js/blocks/details/fields.js:60
+#: src-js/modules/people.js:102
+msgid "Website"
+msgstr "Webseite"
+
+#. translators: 1: gesammelter Betrag, 2: Ziel.
+#: src/Modules/Details.php:157
+#: src/Modules/Projects/Progress.php:41
+#, php-format
+msgid "%1$s of %2$s raised"
+msgstr "%1$s von %2$s gesammelt"
+
+#: src/Modules/Details.php:179
+msgid "Donate to this project"
+msgstr "Für dieses Projekt spenden"
+
+#: src/Modules/Details.php:220
+msgid "Register"
+msgstr "Zur Anmeldung"
+
+#: src/Modules/Details.php:228
+msgid "Add to calendar (ICS)"
+msgstr "In den Kalender übernehmen (ICS)"
+
+#. translators: %s: Datum.
+#: src/Modules/Details.php:265
+#, php-format
+msgid "since %s"
+msgstr "seit %s"
+
+#. translators: %s: Datum.
+#: src/Modules/Details.php:268
+#, php-format
+msgid "until %s"
+msgstr "bis %s"
+
+#: src/Modules/Donations/Render.php:50
+msgid "IBAN copied"
+msgstr "IBAN kopiert"
+
+#: src/Modules/Donations/Render.php:50
+msgid "Copy IBAN"
+msgstr "IBAN kopieren"
+
+#: src/Modules/Donations/Render.php:61
+#: src/Modules/Donations/Settings.php:54
+#: src-js/blocks/donation/index.js:43
+msgid "Purpose of payment"
+msgstr "Verwendungszweck"
+
+#: src/Modules/Donations/Render.php:71
+msgid "QR code for the bank transfer (GiroCode)"
+msgstr "QR-Code für die Überweisung (GiroCode)"
+
+#: src/Modules/Donations/Render.php:74
+msgid "Scan with your banking app. The code contains the account holder, IBAN, BIC and purpose of payment shown here – you enter the amount yourself."
+msgstr "Mit der Banking-App scannen. Der Code enthält Kontoinhaber, IBAN, BIC und Verwendungszweck wie hier angezeigt – den Betrag gibst du selbst ein."
+
+#. translators: %s: list of example amounts, e.g. "25 €, 50 €, 100 €".
+#: src/Modules/Donations/Render.php:85
+#, php-format
+msgid "For example %s – every amount helps, you decide yourself."
+msgstr "Zum Beispiel %s – jeder Betrag hilft, du entscheidest selbst."
+
+#: src/Modules/Donations/Render.php:95
+msgid "Donate online for this project"
+msgstr "Online für dieses Projekt spenden"
+
+#: src/Modules/Donations/Render.php:99
+msgid "Donate with PayPal"
+msgstr "Mit PayPal spenden"
+
+#. translators: %s: name of the donation platform.
+#: src/Modules/Donations/Render.php:103
+#, php-format
+msgid "Donate via %s"
+msgstr "Über %s spenden"
+
+#: src/Modules/Donations/Render.php:109
+msgid "(external website)"
+msgstr "(externe Webseite)"
+
+#: src/Modules/Donations/Render.php:124
+msgid "Support us regularly as a supporting member"
+msgstr "Unterstütze uns regelmäßig als Fördermitglied"
+
+#: src/Modules/Donations/Render.php:165
+msgid "Donation"
+msgstr "Spende"
+
+#. translators: %s: amount.
+#: src/Modules/Donations/Render.php:187
+#, php-format
+msgid "%s €"
+msgstr "%s €"
+
+#: src/Modules/Donations/Settings.php:41
+#: src/Modules/ModuleRegistry.php:59
+msgid "Donations"
+msgstr "Spenden"
+
+#: src/Modules/Donations/Settings.php:42
+msgid "Purpose of payment, PayPal and donation platforms, and notes on donation receipts. The bank details are taken from the organisation details."
+msgstr "Verwendungszweck, PayPal und Spendenplattformen sowie Hinweise zu Spendenbescheinigungen. Die Bankverbindung kommt aus den Vereinsdaten."
+
+#: src/Modules/Donations/Settings.php:55
+msgid "Suggested text for the transfer, for example “Donation”. On project pages the project name is added."
+msgstr "Vorschlag für die Überweisung, zum Beispiel „Spende“. Auf Projektseiten kommt der Projektname dazu."
+
+#: src/Modules/Donations/Settings.php:59
+msgid "PayPal link"
+msgstr "PayPal-Link"
+
+#: src/Modules/Donations/Settings.php:60
+msgid "Full address of your PayPal donation page, starting with https://. Empty: no PayPal button."
+msgstr "Vollständige Adresse eurer PayPal-Spendenseite, beginnend mit https://. Leer: kein PayPal-Knopf."
+
+#: src/Modules/Donations/Settings.php:64
+msgid "Donation platforms"
+msgstr "Spendenplattformen"
+
+#: src/Modules/Donations/Settings.php:65
+msgid "One platform per line in the form “Name | https://…”, for example “betterplace | https://www.betterplace.org/…”."
+msgstr "Eine Plattform je Zeile in der Form „Name | https://…“, zum Beispiel „betterplace | https://www.betterplace.org/…“."
+
+#: src/Modules/Donations/Settings.php:69
+msgid "Note on donation receipts"
+msgstr "Hinweis zu Spendenbescheinigungen"
+
+#: src/Modules/Donations/Settings.php:70
+msgid "For example: “For donations of 300 € or more we send you a donation receipt. Please give your address in the purpose of payment.”"
+msgstr "Zum Beispiel: „Ab 300 € schicken wir dir eine Spendenbescheinigung. Gib dafür bitte deine Adresse im Verwendungszweck an.“"
+
+#: src/Modules/Donations/Settings.php:74
+msgid "Note on charitable status"
+msgstr "Hinweis zur Gemeinnützigkeit"
+
+#: src/Modules/Donations/Settings.php:75
+msgid "For example who recognised your organisation as charitable and when. Please check the wording yourself – not legal advice."
+msgstr "Zum Beispiel, wer euren Verein wann als gemeinnützig anerkannt hat. Bitte prüft den Wortlaut selbst – keine Rechtsberatung."
+
+#: src/Modules/Donations/Settings.php:79
+msgid "Page about supporting membership"
+msgstr "Seite zur Fördermitgliedschaft"
+
+#: src/Modules/Donations/Settings.php:80
+msgid "Address of the page where people can become supporting members. Empty: no link."
+msgstr "Adresse der Seite, auf der man Fördermitglied werden kann. Leer: kein Link."
+
+#: src/Modules/Events/Calendar.php:68
+msgid "Change month"
+msgstr "Monat wechseln"
+
+#. translators: %s: Monat und Jahr.
+#: src/Modules/Events/Calendar.php:70
+#, php-format
+msgid "Previous month: %s"
+msgstr "Voriger Monat: %s"
+
+#: src/Modules/Events/Calendar.php:71
+msgid "Today"
+msgstr "Heute"
+
+#. translators: %s: Monat und Jahr.
+#: src/Modules/Events/Calendar.php:73
+#, php-format
+msgid "Next month: %s"
+msgstr "Nächster Monat: %s"
+
+#: src/Modules/Events/Calendar.php:113
+msgid "No events this month."
+msgstr "In diesem Monat keine Veranstaltungen."
+
+#: src/Modules/Events/Module.php:52
+#: src-js/modules/events.js:110
+msgid "Scheduled"
+msgstr "Geplant"
+
+#: src/Modules/Events/Module.php:53
+#: src-js/modules/events.js:114
+msgid "Cancelled"
+msgstr "Abgesagt"
+
+#: src/Modules/Events/Module.php:54
+#: src-js/modules/events.js:118
+msgid "Postponed"
+msgstr "Verschoben"
+
+#: src/Modules/Events/Module.php:55
+#: src-js/modules/events.js:122
+msgid "Fully booked"
+msgstr "Ausgebucht"
+
+#: src/Modules/Events/Module.php:68
+#: src/Modules/Templates.php:35
+msgid "Event"
+msgstr "Veranstaltung"
+
+#: src/Modules/Events/Module.php:69
+#: src/Modules/Events/Module.php:70
+msgid "Add event"
+msgstr "Veranstaltung anlegen"
+
+#: src/Modules/Events/Module.php:71
+msgid "Edit event"
+msgstr "Veranstaltung bearbeiten"
+
+#: src/Modules/Events/Module.php:72
+msgid "New event"
+msgstr "Neue Veranstaltung"
+
+#: src/Modules/Events/Module.php:73
+msgid "View event"
+msgstr "Veranstaltung ansehen"
+
+#: src/Modules/Events/Module.php:74
+msgid "Search events"
+msgstr "Veranstaltungen durchsuchen"
+
+#: src/Modules/Events/Module.php:75
+msgid "No events yet."
+msgstr "Noch keine Veranstaltungen."
+
+#: src/Modules/Events/Module.php:76
+msgid "No events in the trash."
+msgstr "Keine Veranstaltungen im Papierkorb."
+
+#: src/Modules/Events/Module.php:77
+#: src-js/blocks/event-calendar/index.js:37
+msgid "All events"
+msgstr "Alle Veranstaltungen"
+
+#: src/Modules/Events/Module.php:78
+msgid "Event published."
+msgstr "Veranstaltung veröffentlicht."
+
+#: src/Modules/Events/Module.php:79
+msgid "Event updated."
+msgstr "Veranstaltung aktualisiert."
+
+#: src/Modules/Events/Module.php:80
+msgid "Event reverted to draft."
+msgstr "Veranstaltung ist wieder ein Entwurf."
+
+#: src/Modules/Events/Module.php:81
+msgid "Event scheduled."
+msgstr "Veranstaltung geplant."
+
+#: src/Modules/Events/Module.php:92
+msgid "Describe the event: programme, who it is for, what to bring."
+msgstr "Beschreibe die Veranstaltung: Programm, für wen sie ist, was man mitbringen sollte."
+
+#: src/Modules/Events/Module.php:102
+msgid "Event categories"
+msgstr "Veranstaltungskategorien"
+
+#: src/Modules/Events/Module.php:103
+msgid "Event category"
+msgstr "Veranstaltungskategorie"
+
+#: src/Modules/Events/Module.php:104
+#: src/Modules/Partners/Module.php:90
+#: src/Modules/Projects/Module.php:101
+msgid "Categories"
+msgstr "Kategorien"
+
+#: src/Modules/Events/Module.php:313
+msgid "All day"
+msgstr "Ganztägig"
+
+#. translators: %s: Uhrzeit(en), z. B. „19:00–21:00“.
+#: src/Modules/Events/Module.php:328
+#, php-format
+msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
+msgid "%s"
+msgstr "%s Uhr"
+
+#. translators: %d: Anzahl Tage.
+#: src/Modules/Events/Recurrence.php:320
+#: src-js/modules/recurrence.js:117
+msgid "Every day"
+msgstr "Jeden Tag"
+
+#. translators: %d: Anzahl Tage.
+#: src/Modules/Events/Recurrence.php:320
+#: src-js/modules/recurrence.js:120
+#, php-format,js-format
+msgid "Every %d days"
+msgstr "Alle %d Tage"
+
+#. translators: 1: Wochentage, 2: Anzahl Wochen.
+#. translators: %s: Wochentage.
+#: src/Modules/Events/Recurrence.php:326
+#: src-js/modules/recurrence.js:137
+#, php-format,js-format
+msgid "Every week on %s"
+msgstr "Jede Woche am %s"
+
+#. translators: 1: Wochentage, 2: Anzahl Wochen.
+#: src/Modules/Events/Recurrence.php:326
+#: src-js/modules/recurrence.js:142
+#, php-format,js-format
+msgid "Every %2$d weeks on %1$s"
+msgstr "Alle %2$d Wochen am %1$s"
+
+#. translators: 1: Tag des Monats, 2: Anzahl Monate.
+#. translators: %1$d: Tag des Monats.
+#: src/Modules/Events/Recurrence.php:331
+#: src-js/modules/recurrence.js:151
+#, php-format,js-format
+msgid "Every month on day %1$d"
+msgstr "Jeden Monat am %1$d."
+
+#. translators: 1: Tag des Monats, 2: Anzahl Monate.
+#: src/Modules/Events/Recurrence.php:331
+#: src-js/modules/recurrence.js:156
+#, php-format,js-format
+msgid "Every %2$d months on day %1$d"
+msgstr "Alle %2$d Monate am %1$d."
+
+#: src/Modules/Events/Recurrence.php:335
+#: src-js/modules/recurrence.js:166
+msgid "first"
+msgstr "ersten"
+
+#: src/Modules/Events/Recurrence.php:336
+#: src-js/modules/recurrence.js:167
+msgid "second"
+msgstr "zweiten"
+
+#: src/Modules/Events/Recurrence.php:337
+#: src-js/modules/recurrence.js:168
+msgid "third"
+msgstr "dritten"
+
+#: src/Modules/Events/Recurrence.php:338
+#: src-js/modules/recurrence.js:169
+msgid "fourth"
+msgstr "vierten"
+
+#: src/Modules/Events/Recurrence.php:339
+#: src-js/modules/recurrence.js:170
+msgid "last"
+msgstr "letzten"
+
+#. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
+#. translators: 1: Ordnungszahl, 2: Wochentag.
+#: src/Modules/Events/Recurrence.php:343
+#: src-js/modules/recurrence.js:178
+#, php-format,js-format
+msgid "Every month on the %1$s %2$s"
+msgstr "Jeden Monat am %1$s %2$s"
+
+#. translators: 1: Ordnungszahl (erste, zweite …), 2: Wochentag, 3: Anzahl Monate.
+#. translators: 1: Ordnungszahl, 2: Wochentag, 3: Anzahl Monate.
+#: src/Modules/Events/Recurrence.php:343
+#: src-js/modules/recurrence.js:184
+#, php-format,js-format
+msgid "Every %3$d months on the %1$s %2$s"
+msgstr "Alle %3$d Monate am %1$s %2$s"
+
+#: src/Modules/Events/Recurrence.php:347
+msgctxt "yearly recurrence date"
+msgid "F j"
+msgstr "j. F"
+
+#. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
+#. translators: %1$s: Datum.
+#: src/Modules/Events/Recurrence.php:349
+#: src-js/modules/recurrence.js:200
+#, php-format,js-format
+msgid "Every year on %1$s"
+msgstr "Jedes Jahr am %1$s"
+
+#. translators: 1: Datum (Tag und Monat), 2: Anzahl Jahre.
+#. translators: 1: Datum, 2: Anzahl Jahre.
+#: src/Modules/Events/Recurrence.php:349
+#: src-js/modules/recurrence.js:205
+#, php-format,js-format
+msgid "Every %2$d years on %1$s"
+msgstr "Alle %2$d Jahre am %1$s"
+
+#. translators: 1: Regel, 2: Enddatum.
+#: src/Modules/Events/Recurrence.php:355
+#: src-js/modules/recurrence.js:213
+#, php-format,js-format
+msgid "%1$s, until %2$s"
+msgstr "%1$s, bis %2$s"
+
+#. translators: 1: Regel, 2: Anzahl Termine.
+#: src/Modules/Events/Recurrence.php:359
+#: src-js/modules/recurrence.js:220
+#, php-format,js-format
+msgid "%1$s, %2$d time"
+msgid_plural "%1$s, %2$d times"
+msgstr[0] "%1$s, %2$d-mal"
+msgstr[1] "%1$s, %2$d-mal"
+
+#: src/Modules/Events/Rest.php:158
+msgid "There is no date on this day."
+msgstr "An diesem Tag gibt es keinen Termin."
+
+#: src/Modules/Forms/Crypto/Keyring.php:286
+msgid "This is not a valid recovery key."
+msgstr "Das ist kein gültiger Wiederherstellungsschlüssel."
+
+#: src/Modules/Forms/Crypto/Keyring.php:290
+msgid "The recovery key contains a typing error (checksum does not match)."
+msgstr "Der Wiederherstellungsschlüssel enthält einen Tippfehler (die Prüfsumme passt nicht)."
+
+#: src/Modules/Forms/Crypto/Keyring.php:295
+msgid "This recovery key does not belong to this website."
+msgstr "Dieser Wiederherstellungsschlüssel gehört nicht zu dieser Webseite."
+
+#: src/Modules/Forms/Crypto/Keyring.php:303
+msgid "A data key could not be recovered."
+msgstr "Ein Datenschlüssel konnte nicht wiederhergestellt werden."
+
+#: src/Modules/Forms/Crypto/Keyring.php:310
+msgid "No encryption key is available on this website."
+msgstr "Auf dieser Webseite ist kein Schlüssel verfügbar."
+
+#: src/Modules/Forms/FormsController.php:26
+#: src/Modules/Forms/FormsController.php:43
+msgid "Sorry, you are not allowed to do that."
+msgstr "Das darfst du leider nicht."
+
+#: src/Modules/Forms/Guard.php:111
+msgid "The form was open for a long time. Your entries are still here – please send the form again."
+msgstr "Das Formular war lange geöffnet. Deine Eingaben sind noch da – bitte schick das Formular noch einmal ab."
+
+#: src/Modules/Forms/Guard.php:113
+msgid "That was very fast. Please check your entries and send the form again."
+msgstr "Das ging sehr schnell. Bitte prüf deine Eingaben und schick das Formular noch einmal ab."
+
+#: src/Modules/Forms/Guard.php:115
+msgid "Many messages have been sent from your connection in a short time. Please try again in a few minutes."
+msgstr "Von deiner Verbindung wurden in kurzer Zeit viele Nachrichten gesendet. Bitte versuch es in ein paar Minuten noch einmal."
+
+#: src/Modules/Forms/Guard.php:117
+msgid "The automatic spam check in your browser did not finish. Please send the form again."
+msgstr "Die automatische Spamprüfung in deinem Browser ist nicht fertig geworden. Bitte schick das Formular noch einmal ab."
+
+#: src/Modules/Forms/Guard.php:119
+msgid "The form could not be sent from this address. Please open the page again and send the form from there."
+msgstr "Von dieser Adresse aus ließ sich das Formular nicht senden. Bitte öffne die Seite neu und schick das Formular von dort ab."
+
+#: src/Modules/Forms/Guard.php:121
+msgid "The message could not be accepted. Please try again later."
+msgstr "Die Nachricht konnte nicht angenommen werden. Bitte versuch es später noch einmal."
+
+#: src/Modules/Forms/Handler.php:99
+msgid "This form is not available."
+msgstr "Dieses Formular ist nicht verfügbar."
+
+#: src/Modules/Forms/Handler.php:112
+msgid "Please check the marked fields."
+msgstr "Bitte prüf die markierten Felder."
+
+#: src/Modules/Forms/Handler.php:123
+msgid "Your message could not be sent because of a technical problem. Your entries are still here – please try again later or contact us another way."
+msgstr "Deine Nachricht konnte wegen eines technischen Problems nicht gesendet werden. Deine Eingaben sind noch da – bitte versuch es später noch einmal oder melde dich auf anderem Weg bei uns."
+
+#: src/Modules/Forms/Handler.php:144
+msgid "Thank you! Your message has been sent."
+msgstr "Danke! Deine Nachricht wurde gesendet."
+
+#: src/Modules/Forms/Kinds.php:30
+msgid "Contact form"
+msgstr "Kontaktformular"
+
+#: src/Modules/Forms/Kinds.php:31
+msgid "Name, email address and message."
+msgstr "Name, E-Mail-Adresse und Nachricht."
+
+#: src/Modules/Forms/Kinds.php:34
+msgid "Membership enquiry"
+msgstr "Mitgliedschaftsanfrage"
+
+#: src/Modules/Forms/Kinds.php:35
+msgid "Non-binding: someone is interested and would like to hear more."
+msgstr "Unverbindlich: Jemand hat Interesse und möchte mehr erfahren."
+
+#: src/Modules/Forms/Kinds.php:38
+msgid "Membership application"
+msgstr "Mitgliedsantrag"
+
+#: src/Modules/Forms/Kinds.php:39
+msgid "Binding application to join, with address, date of birth and acceptance of the statutes."
+msgstr "Verbindlicher Antrag auf Mitgliedschaft mit Adresse, Geburtsdatum und Anerkennung der Satzung."
+
+#: src/Modules/Forms/Kinds.php:42
+msgid "Event enquiry"
+msgstr "Veranstaltungsanfrage"
+
+#: src/Modules/Forms/Kinds.php:43
+msgid "Request for an event, with preferred date and number of people."
+msgstr "Anfrage für eine Veranstaltung mit Wunschtermin und Personenzahl."
+
+#: src/Modules/Forms/Kinds.php:46
+msgid "Volunteering enquiry"
+msgstr "Anfrage Ehrenamt"
+
+#: src/Modules/Forms/Kinds.php:47
+msgid "Someone would like to help: areas of interest and availability."
+msgstr "Jemand möchte mithelfen: Interessen und Zeit."
+
+#: src/Modules/Forms/Kinds.php:50
+msgid "Individual form"
+msgstr "Eigenes Formular"
+
+#: src/Modules/Forms/Kinds.php:51
+msgid "Starts with name and email address; add the fields you need."
+msgstr "Beginnt mit Name und E-Mail-Adresse; ergänze die Felder, die du brauchst."
+
+#: src/Modules/Forms/Kinds.php:98
+msgid "Your name"
+msgstr "Dein Name"
+
+#: src/Modules/Forms/Kinds.php:99
+msgid "Your email address"
+msgstr "Deine E-Mail-Adresse"
+
+#: src/Modules/Forms/Kinds.php:106
+msgid "Optional – only if you would like us to call you."
+msgstr "Freiwillig – nur wenn wir dich anrufen sollen."
+
+#: src/Modules/Forms/Kinds.php:109
+msgid "I have read the privacy information and agree that my details are used to answer my request."
+msgstr "Ich habe die Datenschutzhinweise gelesen und bin einverstanden, dass meine Angaben zur Beantwortung meiner Anfrage verwendet werden."
+
+#: src/Modules/Forms/Kinds.php:113
+msgid "Type of membership"
+msgstr "Mitgliedschaft"
+
+#: src/Modules/Forms/Kinds.php:115
+msgid "Full member"
+msgstr "Ordentliches Mitglied"
+
+#: src/Modules/Forms/Kinds.php:115
+msgid "Supporting member"
+msgstr "Fördermitglied"
+
+#: src/Modules/Forms/Kinds.php:121
+msgid "Interested in joining? Send us a non-binding enquiry – we will get in touch and answer your questions."
+msgstr "Du möchtest mitmachen? Schick uns eine unverbindliche Anfrage – wir melden uns und beantworten deine Fragen."
+
+#: src/Modules/Forms/Kinds.php:126
+msgid "Your questions or a few words about yourself"
+msgstr "Deine Fragen oder ein paar Worte zu dir"
+
+#: src/Modules/Forms/Kinds.php:133
+msgid "With this form you apply to become a member. The application is binding once we confirm it."
+msgstr "Mit diesem Formular beantragst du die Mitgliedschaft. Der Antrag wird verbindlich, sobald wir ihn bestätigen."
+
+#: src/Modules/Forms/Kinds.php:134
+msgid "First name"
+msgstr "Vorname"
+
+#: src/Modules/Forms/Kinds.php:135
+msgid "Last name"
+msgstr "Nachname"
+
+#: src/Modules/Forms/Kinds.php:136
+msgid "Date of birth"
+msgstr "Geburtsdatum"
+
+#: src/Modules/Forms/Kinds.php:143
+msgid "I accept the statutes of the organisation."
+msgstr "Ich erkenne die Satzung des Vereins an."
+
+#: src/Modules/Forms/Kinds.php:152
+msgid "Preferred date"
+msgstr "Wunschtermin"
+
+#: src/Modules/Forms/Kinds.php:153
+msgid "Number of people"
+msgstr "Anzahl Personen"
+
+#: src/Modules/Forms/Kinds.php:154
+msgid "What are you planning?"
+msgstr "Was hast du vor?"
+
+#: src/Modules/Forms/Kinds.php:160
+msgid "Great that you would like to help! Tell us what interests you – there is no obligation."
+msgstr "Schön, dass du mithelfen möchtest! Erzähl uns, was dich interessiert – ganz unverbindlich."
+
+#: src/Modules/Forms/Kinds.php:167
+msgid "Where would you like to help?"
+msgstr "Wo möchtest du mithelfen?"
+
+#: src/Modules/Forms/Kinds.php:172
+msgid "Public relations"
+msgstr "Öffentlichkeitsarbeit"
+
+#: src/Modules/Forms/Kinds.php:173
+msgid "Wherever needed"
+msgstr "Wo Hilfe gebraucht wird"
+
+#: src/Modules/Forms/Kinds.php:177
+msgid "When do you have time?"
+msgstr "Wann hast du Zeit?"
+
+#: src/Modules/Forms/Kinds.php:189
+msgid "Your message"
+msgstr "Deine Nachricht"
+
+#. translators: 1: website name, 2: form title.
+#: src/Modules/Forms/Mailer.php:84
+#, php-format
+msgid "[%1$s] New message via “%2$s”"
+msgstr "[%1$s] Neue Nachricht über „%2$s“"
+
+#: src/Modules/Forms/Mailer.php:93
+msgid "yes"
+msgstr "ja"
+
+#: src/Modules/Forms/Mailer.php:93
+msgid "no"
+msgstr "nein"
+
+#. translators: %s: page address.
+#: src/Modules/Forms/Mailer.php:98
+#, php-format
+msgid "Sent from: %s"
+msgstr "Gesendet von: %s"
+
+#: src/Modules/Forms/Mailer.php:100
+msgid "A copy is stored encrypted in the administration of the website (Manage website › Forms)."
+msgstr "Eine Kopie ist verschlüsselt in der Verwaltung der Webseite gespeichert (Webseite verwalten › Formulare)."
+
+#: src/Modules/Forms/Mailer.php:101
+msgid "This message is not stored on the website."
+msgstr "Diese Nachricht wird nicht auf der Webseite gespeichert."
+
+#. translators: %s: website name.
+#: src/Modules/Forms/Mailer.php:131
+#, php-format
+msgid ""
+"Thank you for your message. We have received it and will get back to you as soon as possible.\n"
+"\n"
+"Kind regards\n"
+"%s"
+msgstr "Danke für deine Nachricht. Sie ist bei uns angekommen, wir melden uns so bald wie möglich.\n\nViele Grüße\n%s"
+
+#. translators: %s: website name.
+#: src/Modules/Forms/Mailer.php:134
+#, php-format
+msgid "Your message to %s"
+msgstr "Deine Nachricht an %s"
+
+#. translators: 1: website name, 2: form title.
+#: src/Modules/Forms/Mailer.php:148
+#, php-format
+msgid "[%1$s] Test message for “%2$s”"
+msgstr "[%1$s] Testnachricht für „%2$s“"
+
+#: src/Modules/Forms/Mailer.php:149
+msgid "This is a test message. If you can read it, messages from this form reach you."
+msgstr "Das ist eine Testnachricht. Wenn du sie lesen kannst, kommen Nachrichten aus diesem Formular bei dir an."
+
+#: src/Modules/Forms/Module.php:51
+#: src/Modules/Forms/Module.php:65
+#: src/Modules/Forms/Settings.php:50
+#: src/Modules/ModuleRegistry.php:69
+msgid "Forms"
+msgstr "Formulare"
+
+#: src/Modules/Forms/Module.php:52
+#: src/Modules/Forms/Submissions.php:409
+#: src-js/blocks/form/index.js:83
+#: src-js/blocks/form/index.js:106
+#: src-js/blocks/form/index.js:177
+msgid "Form"
+msgstr "Formular"
+
+#: src/Modules/Forms/Module.php:53
+#: src/Modules/Forms/Module.php:54
+msgid "Add form"
+msgstr "Formular hinzufügen"
+
+#: src/Modules/Forms/Module.php:55
+msgid "Edit form"
+msgstr "Formular bearbeiten"
+
+#: src/Modules/Forms/Module.php:56
+msgid "New form"
+msgstr "Neues Formular"
+
+#: src/Modules/Forms/Module.php:57
+msgid "Search forms"
+msgstr "Formulare durchsuchen"
+
+#: src/Modules/Forms/Module.php:58
+msgid "No forms yet."
+msgstr "Noch keine Formulare."
+
+#: src/Modules/Forms/Module.php:59
+msgid "No forms in the trash."
+msgstr "Keine Formulare im Papierkorb."
+
+#: src/Modules/Forms/Module.php:60
+msgid "All forms"
+msgstr "Alle Formulare"
+
+#: src/Modules/Forms/Module.php:61
+msgid "Form published."
+msgstr "Formular veröffentlicht."
+
+#: src/Modules/Forms/Module.php:62
+msgid "Form updated."
+msgstr "Formular aktualisiert."
+
+#: src/Modules/Forms/Module.php:63
+msgid "Form reverted to draft."
+msgstr "Formular ist wieder ein Entwurf."
+
+#: src/Modules/Forms/Module.php:64
+msgid "Form scheduled."
+msgstr "Formular geplant."
+
+#: src/Modules/Forms/Render.php:56
+msgid "Send another message"
+msgstr "Weitere Nachricht senden"
+
+#: src/Modules/Forms/Render.php:89
+msgid "Checking for spam protection …"
+msgstr "Spamschutz wird geprüft …"
+
+#: src/Modules/Forms/Render.php:93
+msgid "Please leave this field empty"
+msgstr "Bitte lass dieses Feld leer"
+
+#: src/Modules/Forms/Render.php:96
+#: src-js/blocks/form-field/index.js:120
+msgid "Required field"
+msgstr "Pflichtfeld"
+
+#: src/Modules/Forms/Render.php:97
+#: src-js/modules/forms.js:102
+msgid "Send"
+msgstr "Senden"
+
+#: src/Modules/Forms/Render.php:144
+msgid "Error:"
+msgstr "Fehler:"
+
+#: src/Modules/Forms/Render.php:171
+msgid "Privacy policy (opens in a new tab)"
+msgstr "Datenschutzerklärung (öffnet in neuem Tab)"
+
+#: src/Modules/Forms/Render.php:177
+#: src-js/blocks/form-field/index.js:47
+msgid "Please choose"
+msgstr "Bitte wählen"
+
+#: src/Modules/Forms/Rest.php:265
+#: src/Modules/Forms/Rest.php:279
+msgid "Submission not found."
+msgstr "Einsendung nicht gefunden."
+
+#: src/Modules/Forms/Rest.php:326
+msgid "The encryption key does not match the stored data. Nothing was changed. Restore the previous key or use the recovery key."
+msgstr "Der Schlüssel passt nicht zu den gespeicherten Daten. Es wurde nichts geändert. Stelle den bisherigen Schlüssel wieder her oder nutze den Wiederherstellungsschlüssel."
+
+#: src/Modules/Forms/Settings.php:51
+msgid "Default recipient, spam protection and how long stored submissions are kept."
+msgstr "Standard-Empfänger, Spamschutz und wie lange gespeicherte Einsendungen aufbewahrt werden."
+
+#: src/Modules/Forms/Settings.php:63
+msgid "Default recipient"
+msgstr "Standard-Empfänger"
+
+#: src/Modules/Forms/Settings.php:64
+msgid "Email address that receives messages when a form has no recipient of its own. Empty: the email address of the organisation, otherwise that of the website."
+msgstr "E-Mail-Adresse, an die Nachrichten gehen, wenn ein Formular keinen eigenen Empfänger hat. Leer: die E-Mail-Adresse des Vereins, sonst die der Webseite."
+
+#: src/Modules/Forms/Settings.php:65
+msgid "email"
+msgstr "E-Mail"
+
+#: src/Modules/Forms/Settings.php:65
+msgid "contact"
+msgstr "Kontakt"
+
+#: src/Modules/Forms/Settings.php:75
+msgid "Keep stored submissions for (days)"
+msgstr "Gespeicherte Einsendungen aufbewahren (Tage)"
+
+#: src/Modules/Forms/Settings.php:76
+msgid "Only applies to forms where storing is switched on (off by default). Older submissions are deleted automatically once a day."
+msgstr "Gilt nur für Formulare mit eingeschalteter Speicherung (standardmäßig aus). Ältere Einsendungen werden einmal täglich automatisch gelöscht."
+
+#: src/Modules/Forms/Settings.php:89
+msgid "Messages per visitor and form within 10 minutes"
+msgstr "Nachrichten je Besucher und Formular innerhalb von 10 Minuten"
+
+#: src/Modules/Forms/Settings.php:90
+msgid "Protects against floods of messages. Visitors are recognised by a short-lived, encrypted fingerprint of their address, never by the address itself."
+msgstr "Schützt vor Nachrichtenfluten. Besucher werden an einem kurzlebigen, verschlüsselten Fingerabdruck ihrer Adresse erkannt, nie an der Adresse selbst."
+
+#: src/Modules/Forms/Settings.php:104
+msgid "Additional spam check in the browser"
+msgstr "Zusätzliche Spamprüfung im Browser"
+
+#: src/Modules/Forms/Settings.php:105
+msgid "The browser of the visitor solves a small arithmetic task before sending (usually under a second, no external service). Without JavaScript the form still works with the other checks."
+msgstr "Der Browser der Besucher löst vor dem Senden eine kleine Rechenaufgabe (meist unter einer Sekunde, ohne externen Dienst). Ohne JavaScript funktioniert das Formular weiter mit den übrigen Prüfungen."
+
+#: src/Modules/Forms/Submissions.php:37
+#: src/Modules/Forms/Submissions.php:431
+msgid "Form submissions"
+msgstr "Formular-Einsendungen"
+
+#: src/Modules/Forms/Submissions.php:38
+#: src/Modules/Forms/Submissions.php:120
+msgid "Form submission"
+msgstr "Formular-Einsendung"
+
+#: src/Modules/Forms/Submissions.php:113
+#: src/Modules/Forms/Submissions.php:144
+msgid "Submissions cannot be stored because the encryption key is not available."
+msgstr "Einsendungen können nicht gespeichert werden, weil der Schlüssel nicht verfügbar ist."
+
+#: src/Modules/Forms/Submissions.php:377
+#: src/Modules/Forms/Submissions.php:391
+msgid "Form submissions (Wir-mittendrin)"
+msgstr "Formular-Einsendungen (Wir-mittendrin)"
+
+#: src/Modules/Forms/Submissions.php:425
+msgid "Note"
+msgstr "Hinweis"
+
+#: src/Modules/Forms/Submissions.php:426
+msgid "The content cannot be decrypted at the moment (encryption key not available)."
+msgstr "Der Inhalt lässt sich gerade nicht entschlüsseln (Schlüssel nicht verfügbar)."
+
+#: src/Modules/Forms/Submissions.php:468
+msgid "If you send us a message using a form on this website, we use your details to answer your request. The message is sent to us by email. Forms ask only for what is needed to answer you; required fields are marked."
+msgstr "Wenn du uns über ein Formular auf dieser Webseite schreibst, verwenden wir deine Angaben, um deine Anfrage zu beantworten. Die Nachricht wird uns per E-Mail zugestellt. Formulare fragen nur, was für die Antwort nötig ist; Pflichtfelder sind gekennzeichnet."
+
+#: src/Modules/Forms/Submissions.php:469
+msgid "Storing messages on the website is switched off by default. If it is switched on for a form, the message is stored encrypted and deleted automatically after the period set for that form (90 days by default)."
+msgstr "Das Speichern von Nachrichten auf der Webseite ist standardmäßig ausgeschaltet. Ist es für ein Formular eingeschaltet, wird die Nachricht verschlüsselt gespeichert und nach der für das Formular eingestellten Frist automatisch gelöscht (standardmäßig 90 Tage)."
+
+#: src/Modules/Forms/Submissions.php:470
+msgid "To protect against spam, a short-lived, encrypted fingerprint of your connection is kept for up to 10 minutes; your IP address itself is not stored. No external services are used for spam protection."
+msgstr "Zum Schutz vor Spam wird ein kurzlebiger, verschlüsselter Fingerabdruck deiner Verbindung bis zu 10 Minuten aufbewahrt; deine IP-Adresse selbst wird nicht gespeichert. Für den Spamschutz werden keine externen Dienste genutzt."
+
+#: src/Modules/Forms/Submissions.php:471
+msgid "Suggested text – not legal advice. Please check and adapt it to your organisation."
+msgstr "Textvorschlag – keine Rechtsberatung. Bitte prüft und passt ihn an euren Verein an."
+
+#: src/Modules/Forms/Submissions.php:472
+msgid "Wir-mittendrin forms"
+msgstr "Wir-mittendrin-Formulare"
+
+#: src/Modules/Forms/Validator.php:92
+msgid "Please confirm that you have read the privacy information."
+msgstr "Bitte bestätige, dass du die Datenschutzhinweise gelesen hast."
+
+#: src/Modules/Forms/Validator.php:94
+msgid "Please tick this box to continue."
+msgstr "Bitte setz hier einen Haken, um fortzufahren."
+
+#: src/Modules/Forms/Validator.php:97
+msgid "Please choose an option."
+msgstr "Bitte wähl eine Möglichkeit aus."
+
+#: src/Modules/Forms/Validator.php:99
+msgid "Please fill in this field."
+msgstr "Bitte füll dieses Feld aus."
+
+#: src/Modules/Forms/Validator.php:105
+#: src/Modules/Forms/Validator.php:120
+msgid "Please choose from the options shown."
+msgstr "Bitte wähl aus den angezeigten Möglichkeiten."
+
+#. translators: %d: maximum number of characters.
+#: src/Modules/Forms/Validator.php:112
+#, php-format
+msgid "Please use at most %d characters."
+msgstr "Bitte nutze höchstens %d Zeichen."
+
+#: src/Modules/Forms/Validator.php:116
+msgid "Please enter a valid email address, for example name@example.org."
+msgstr "Bitte gib eine gültige E-Mail-Adresse ein, zum Beispiel name@example.org."
+
+#: src/Modules/Forms/Validator.php:118
+msgid "Please enter a phone number using digits, spaces and + ( ) / - only."
+msgstr "Bitte gib eine Telefonnummer nur mit Ziffern, Leerzeichen und + ( ) / - ein."
+
+#: src/Modules/Forms/Validator.php:136
+msgid "Please enter a date in the form YYYY-MM-DD."
+msgstr "Bitte gib ein Datum in der Form JJJJ-MM-TT ein."
+
+#. translators: %s: earliest date.
+#: src/Modules/Forms/Validator.php:140
+#, php-format
+msgid "Please choose a date on or after %s."
+msgstr "Bitte wähl ein Datum ab dem %s."
+
+#. translators: %s: latest date.
+#: src/Modules/Forms/Validator.php:144
+#, php-format
+msgid "Please choose a date on or before %s."
+msgstr "Bitte wähl ein Datum bis zum %s."
+
+#: src/Modules/LanguageVersions.php:229
+#: src-js/blocks/original-version/index.js:21
+#: src-js/blocks/original-version/index.js:33
+msgid "To the full version"
+msgstr "Zur ausführlichen Fassung"
+
+#: src/Modules/ModuleRegistry.php:39
+msgid "Funded projects"
+msgstr "Förderprojekte"
+
+#: src/Modules/ModuleRegistry.php:40
+msgid "Present the projects your organisation supports, with status, pictures and optional funding progress."
+msgstr "Stelle die Projekte vor, die dein Verein unterstützt – mit Status, Bildern und optionalem Finanzierungsstand."
+
+#: src/Modules/ModuleRegistry.php:45
+msgid "Publish dates with calendar, list and calendar download (ICS)."
+msgstr "Veröffentliche Termine mit Kalender, Liste und Kalender-Download (ICS)."
+
+#: src/Modules/ModuleRegistry.php:49
+msgid "Team and board"
+msgstr "Team und Vorstand"
+
+#: src/Modules/ModuleRegistry.php:50
+msgid "Show board members, team and contact persons. Contact details are only shown if you allow it."
+msgstr "Zeige Vorstand, Team und Ansprechpersonen. Kontaktdaten erscheinen nur, wenn du das erlaubst."
+
+#: src/Modules/ModuleRegistry.php:54
+#: src/Modules/Partners/Module.php:65
+#: src/Modules/Templates.php:37
+msgid "Partners and sponsors"
+msgstr "Partner und Sponsoren"
+
+#: src/Modules/ModuleRegistry.php:55
+msgid "Show logos and descriptions of partners and sponsors."
+msgstr "Zeige Logos und Beschreibungen von Partnern und Sponsoren."
+
+#: src/Modules/ModuleRegistry.php:60
+msgid "Donation box with bank details, copy button for the IBAN and payment QR code."
+msgstr "Spendenbox mit Bankverbindung, Kopierknopf für die IBAN und Überweisungs-QR-Code."
+
+#: src/Modules/ModuleRegistry.php:64
+msgid "Membership"
+msgstr "Mitgliedschaft"
+
+#: src/Modules/ModuleRegistry.php:65
+msgid "Membership enquiry and membership application as forms (requires the forms module)."
+msgstr "Mitgliedschaftsanfrage und Beitrittsantrag als Formulare (braucht das Modul „Formulare“)."
+
+#: src/Modules/ModuleRegistry.php:70
+msgid "Contact and enquiry forms with spam protection that does not use external services."
+msgstr "Kontakt- und Anfrageformulare mit Spamschutz ohne externe Dienste."
+
+#: src/Modules/ModuleRegistry.php:74
+#: src-js/blocks/downloads/index.js:82
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/Modules/ModuleRegistry.php:75
+msgid "Download lists with file type, size and date."
+msgstr "Downloadlisten mit Dateityp, Größe und Datum."
+
+#: src/Modules/ModuleRegistry.php:93
+msgid "Switch the functions of Wir-mittendrin Core on or off. Switching a module off hides it but never deletes its content."
+msgstr "Schalte die Funktionen von Wir-mittendrin Core ein oder aus. Ein ausgeschaltetes Modul wird ausgeblendet, seine Inhalte werden aber nie gelöscht."
+
+#: src/Modules/Ordering.php:45
+#: src-js/blocks/downloads/index.js:133
+msgid "Move up"
+msgstr "Nach oben"
+
+#: src/Modules/Ordering.php:46
+#: src-js/blocks/downloads/index.js:141
+msgid "Move down"
+msgstr "Nach unten"
+
+#. translators: 1: Aktion, 2: Name.
+#: src/Modules/Ordering.php:50
+#, php-format
+msgid "%1$s: %2$s"
+msgstr "%1$s: %2$s"
+
+#: src/Modules/Ordering.php:106
+msgid "You are not allowed to change the order."
+msgstr "Du darfst die Reihenfolge nicht ändern."
+
+#. translators: %s: Name.
+#: src/Modules/Ordering.php:142
+#, php-format
+msgid "“%s” was moved."
+msgstr "„%s“ wurde verschoben."
+
+#: src/Modules/Ordering.php:143
+msgid "The entry is already at the edge of the list."
+msgstr "Der Eintrag steht schon am Rand der Liste."
+
+#: src/Modules/Partners/Module.php:52
+#: src-js/modules/index.js:109
+msgid "Partner"
+msgstr "Partner"
+
+#: src/Modules/Partners/Module.php:53
+#: src/Modules/Partners/Module.php:54
+msgid "Add partner"
+msgstr "Partner hinzufügen"
+
+#: src/Modules/Partners/Module.php:55
+msgid "Edit partner"
+msgstr "Partner bearbeiten"
+
+#: src/Modules/Partners/Module.php:56
+msgid "New partner"
+msgstr "Neuer Partner"
+
+#: src/Modules/Partners/Module.php:57
+msgid "Search partners"
+msgstr "Partner durchsuchen"
+
+#: src/Modules/Partners/Module.php:58
+msgid "No partners yet."
+msgstr "Noch keine Partner."
+
+#: src/Modules/Partners/Module.php:59
+msgid "No partners in the trash."
+msgstr "Keine Partner im Papierkorb."
+
+#: src/Modules/Partners/Module.php:60
+msgid "All partners"
+msgstr "Alle Partner"
+
+#: src/Modules/Partners/Module.php:61
+msgid "Partner published."
+msgstr "Partner veröffentlicht."
+
+#: src/Modules/Partners/Module.php:62
+msgid "Partner updated."
+msgstr "Partner aktualisiert."
+
+#: src/Modules/Partners/Module.php:63
+msgid "Partner reverted to draft."
+msgstr "Partner ist wieder ein Entwurf."
+
+#: src/Modules/Partners/Module.php:64
+msgid "Partner scheduled."
+msgstr "Partner geplant."
+
+#: src/Modules/Partners/Module.php:67
+msgid "Logo"
+msgstr "Logo"
+
+#: src/Modules/Partners/Module.php:68
+msgid "Set logo"
+msgstr "Logo festlegen"
+
+#: src/Modules/Partners/Module.php:78
+msgid "Optional: a short description of the partner and how they support you."
+msgstr "Optional: eine kurze Beschreibung des Partners und wie er euch unterstützt."
+
+#: src/Modules/Partners/Module.php:88
+msgid "Partner categories"
+msgstr "Partnerkategorien"
+
+#: src/Modules/Partners/Module.php:89
+msgid "Partner category"
+msgstr "Partnerkategorie"
+
+#. translators: %s: Name des Partners.
+#: src/Modules/Partners/Module.php:163
+#, php-format
+msgid "Website of %s"
+msgstr "Webseite von %s"
+
+#: src/Modules/People/Module.php:50
+msgid "Board"
+msgstr "Vorstand"
+
+#: src/Modules/People/Module.php:51
+#: src/Modules/People/Module.php:80
+msgid "Team"
+msgstr "Team"
+
+#: src/Modules/People/Module.php:52
+msgid "Volunteers"
+msgstr "Ehrenamtliche"
+
+#: src/Modules/People/Module.php:53
+msgid "Contact persons"
+msgstr "Ansprechpersonen"
+
+#: src/Modules/People/Module.php:65
+msgid "People"
+msgstr "Personen"
+
+#: src/Modules/People/Module.php:66
+#: src/Modules/Templates.php:36
+#: src-js/modules/index.js:99
+msgid "Person"
+msgstr "Person"
+
+#: src/Modules/People/Module.php:67
+#: src/Modules/People/Module.php:68
+msgid "Add person"
+msgstr "Person hinzufügen"
+
+#: src/Modules/People/Module.php:69
+msgid "Edit person"
+msgstr "Person bearbeiten"
+
+#: src/Modules/People/Module.php:70
+msgid "New person"
+msgstr "Neue Person"
+
+#: src/Modules/People/Module.php:71
+msgid "View person"
+msgstr "Person ansehen"
+
+#: src/Modules/People/Module.php:72
+msgid "Search people"
+msgstr "Personen durchsuchen"
+
+#: src/Modules/People/Module.php:73
+msgid "No people yet."
+msgstr "Noch keine Personen."
+
+#: src/Modules/People/Module.php:74
+msgid "No people in the trash."
+msgstr "Keine Personen im Papierkorb."
+
+#: src/Modules/People/Module.php:75
+msgid "All people"
+msgstr "Alle Personen"
+
+#: src/Modules/People/Module.php:76
+msgid "Person published."
+msgstr "Person veröffentlicht."
+
+#: src/Modules/People/Module.php:77
+msgid "Person updated."
+msgstr "Person aktualisiert."
+
+#: src/Modules/People/Module.php:78
+msgid "Person reverted to draft."
+msgstr "Person ist wieder ein Entwurf."
+
+#: src/Modules/People/Module.php:79
+msgid "Person scheduled."
+msgstr "Person geplant."
+
+#: src/Modules/People/Module.php:81
+msgid "Photo"
+msgstr "Foto"
+
+#: src/Modules/People/Module.php:82
+msgid "Set photo"
+msgstr "Foto festlegen"
+
+#: src/Modules/People/Module.php:92
+msgid "Optional: a few sentences about the person (only shown on the detail page)."
+msgstr "Optional: ein paar Sätze über die Person (nur auf der eigenen Seite sichtbar)."
+
+#: src/Modules/People/Module.php:102
+msgid "Groups"
+msgstr "Gruppen"
+
+#: src/Modules/Privacy/Checklist.php:69
+msgid "Fonts"
+msgstr "Schriften"
+
+#: src/Modules/Privacy/Checklist.php:70
+msgid "The fonts of the Wir-mittendrin theme are loaded from your own website, not from Google or other services."
+msgstr "Die Schriften des Wir-mittendrin-Themes werden von eurer eigenen Webseite geladen, nicht von Google oder anderen Diensten."
+
+#: src/Modules/Privacy/Checklist.php:71
+msgid "Another theme is active. Please check whether it loads fonts from external services."
+msgstr "Ein anderes Theme ist aktiv. Bitte prüf, ob es Schriften von externen Diensten lädt."
+
+#: src/Modules/Privacy/Checklist.php:78
+msgid "Videos, maps and posts from other services"
+msgstr "Videos, Karten und Beiträge anderer Dienste"
+
+#. translators: %s: name of the consent plugin.
+#: src/Modules/Privacy/Checklist.php:81
+#, php-format
+msgid "Embedded content is handled by %s."
+msgstr "Eingebettete Inhalte übernimmt %s."
+
+#: src/Modules/Privacy/Checklist.php:82
+msgid "Embedded content is only loaded after a click (two-click solution)."
+msgstr "Eingebettete Inhalte werden erst nach einem Klick geladen (Zwei-Klick-Lösung)."
+
+#: src/Modules/Privacy/Checklist.php:83
+msgid "Embedded content is loaded immediately. Data is sent to the services without asking the visitors."
+msgstr "Eingebettete Inhalte werden sofort geladen. Daten gehen an die Dienste, ohne die Besucher zu fragen."
+
+#: src/Modules/Privacy/Checklist.php:89
+msgid "A privacy policy page is set (Settings › Privacy). Forms and placeholders link to it."
+msgstr "Eine Datenschutzerklärung ist festgelegt (Einstellungen › Datenschutz). Formulare und Platzhalter verlinken darauf."
+
+#: src/Modules/Privacy/Checklist.php:90
+msgid "No privacy policy page is set. Create one under Settings › Privacy – WordPress offers suggested text, including text for Wir-mittendrin forms."
+msgstr "Es ist keine Datenschutzerklärung festgelegt. Leg sie unter Einstellungen › Datenschutz an – WordPress schlägt Text vor, auch für die Wir-mittendrin-Formulare."
+
+#: src/Modules/Privacy/Checklist.php:98
+msgid "Stored form messages"
+msgstr "Gespeicherte Formularnachrichten"
+
+#: src/Modules/Privacy/Checklist.php:100
+msgid "No form stores messages on the website; they are only sent by email."
+msgstr "Kein Formular speichert Nachrichten auf der Webseite; sie gehen nur per E-Mail."
+
+#. translators: %d: number of forms.
+#: src/Modules/Privacy/Checklist.php:102
+#, php-format
+msgid "%d form stores messages – encrypted and deleted automatically after the set period."
+msgid_plural "%d forms store messages – encrypted and deleted automatically after the set period."
+msgstr[0] "%d Formular speichert Nachrichten – verschlüsselt und nach der eingestellten Frist automatisch gelöscht."
+msgstr[1] "%d Formulare speichern Nachrichten – verschlüsselt und nach der eingestellten Frist automatisch gelöscht."
+
+#. translators: %d: number of forms.
+#: src/Modules/Privacy/Checklist.php:104
+#, php-format
+msgid "%d form stores messages, but the encryption key is not yet in wp-config.php. See “Manage website › Forms”."
+msgid_plural "%d forms store messages, but the encryption key is not yet in wp-config.php. See “Manage website › Forms”."
+msgstr[0] "%d Formular speichert Nachrichten, aber der Schlüssel steht noch nicht in der wp-config.php. Siehe „Webseite verwalten › Formulare“."
+msgstr[1] "%d Formulare speichern Nachrichten, aber der Schlüssel steht noch nicht in der wp-config.php. Siehe „Webseite verwalten › Formulare“."
+
+#: src/Modules/Privacy/Checklist.php:110
+msgid "Spam protection"
+msgstr "Spamschutz"
+
+#: src/Modules/Privacy/Checklist.php:111
+msgid "Forms are protected without external services (no reCAPTCHA). Only a short-lived, encrypted fingerprint of the connection is kept for up to 10 minutes."
+msgstr "Formulare sind ohne externe Dienste geschützt (kein reCAPTCHA). Nur ein kurzlebiger, verschlüsselter Fingerabdruck der Verbindung wird bis zu 10 Minuten aufbewahrt."
+
+#: src/Modules/Privacy/Checklist.php:117
+msgid "Sending emails"
+msgstr "E-Mail-Versand"
+
+#. translators: %s: name of the plugin.
+#: src/Modules/Privacy/Checklist.php:119
+#, php-format
+msgid "Emails are sent through %s."
+msgstr "E-Mails werden über %s verschickt."
+
+#: src/Modules/Privacy/Checklist.php:120
+msgid "Emails are sent by the web server. With an SMTP plugin (for example WP Mail SMTP) they arrive more reliably – mention the mail provider in your privacy policy."
+msgstr "E-Mails verschickt der Webserver. Mit einem SMTP-Plugin (zum Beispiel WP Mail SMTP) kommen sie zuverlässiger an – nennt den Mail-Anbieter in eurer Datenschutzerklärung."
+
+#: src/Modules/Privacy/Checklist.php:128
+msgid "Contact details of people"
+msgstr "Kontaktdaten von Personen"
+
+#. translators: %d: number of people.
+#: src/Modules/Privacy/Checklist.php:130
+#, php-format
+msgid "Email address or phone number of %d person is published. Only publish them with consent."
+msgid_plural "Email addresses or phone numbers of %d people are published. Only publish them with consent."
+msgstr[0] "E-Mail-Adresse oder Telefonnummer von %d Person ist veröffentlicht. Veröffentliche sie nur mit Einverständnis."
+msgstr[1] "E-Mail-Adressen oder Telefonnummern von %d Personen sind veröffentlicht. Veröffentliche sie nur mit Einverständnis."
+
+#: src/Modules/Privacy/Checklist.php:139
+msgid "Accessibility toolbar"
+msgstr "Barrierefreiheits-Werkzeugleiste"
+
+#: src/Modules/Privacy/Checklist.php:140
+msgid "The accessibility toolbar stores the choices of visitors only in their browser (for the session, or permanently only if they tick “Remember settings on this device”). Nothing is sent to the server, no cookie is set. WordPress offers suggested text for your privacy policy."
+msgstr "Die Barrierefreiheits-Werkzeugleiste speichert die Wahl der Besucher nur in deren Browser (für die Sitzung, dauerhaft nur, wenn sie „Einstellungen auf diesem Gerät merken“ anhaken). Nichts geht an den Server, es wird kein Cookie gesetzt. WordPress bietet einen Textvorschlag für deine Datenschutzerklärung."
+
+#: src/Modules/Privacy/Checklist.php:147
+msgid "Online voices for reading aloud"
+msgstr "Online-Stimmen zum Vorlesen"
+
+#: src/Modules/Privacy/Checklist.php:149
+msgid "You allow online voices. Visitors are asked first; if they agree, their browser sends the text of the page to the provider of the voice (for example Google or Microsoft). Mention this in your privacy policy."
+msgstr "Du erlaubst Online-Stimmen. Besucher werden vorher gefragt; stimmen sie zu, sendet ihr Browser den Text der Seite an den Anbieter der Stimme (zum Beispiel Google oder Microsoft). Erwähne das in deiner Datenschutzerklärung."
+
+#: src/Modules/Privacy/Checklist.php:157
+msgid "Comments"
+msgstr "Kommentare"
+
+#: src/Modules/Privacy/Checklist.php:158
+msgid "Comments are switched off for new posts."
+msgstr "Kommentare sind für neue Beiträge ausgeschaltet."
+
+#: src/Modules/Privacy/Checklist.php:159
+msgid "Comments are open for new posts. WordPress then stores name, email address and IP address of commenters."
+msgstr "Kommentare sind für neue Beiträge geöffnet. WordPress speichert dann Name, E-Mail-Adresse und IP-Adresse der Kommentierenden."
+
+#: src/Modules/Privacy/Checklist.php:193
+msgid "Encryption not available"
+msgstr "Verschlüsselung nicht verfügbar"
+
+#: src/Modules/Privacy/Checklist.php:193
+msgid "The PHP extension “sodium” is missing. Form messages are only sent by email, not stored. Ask your hosting provider."
+msgstr "Die PHP-Erweiterung „sodium“ fehlt. Formularnachrichten werden nur per E-Mail verschickt, nicht gespeichert. Frag euren Hosting-Anbieter."
+
+#: src/Modules/Privacy/Checklist.php:195
+msgid "Encryption key does not match"
+msgstr "Schlüssel passt nicht"
+
+#: src/Modules/Privacy/Checklist.php:195
+msgid "Stored form messages cannot be read and new ones are not stored. Restore the previous key or use the recovery key. Nothing has been deleted."
+msgstr "Gespeicherte Formularnachrichten sind nicht lesbar und neue werden nicht gespeichert. Stell den bisherigen Schlüssel wieder her oder nutze den Wiederherstellungsschlüssel. Es wurde nichts gelöscht."
+
+#: src/Modules/Privacy/Checklist.php:197
+msgid "Store the encryption key in wp-config.php"
+msgstr "Schlüssel in der wp-config.php hinterlegen"
+
+#: src/Modules/Privacy/Checklist.php:197
+msgid "Form messages are encrypted, but the key is stored in the database. It is safer in wp-config.php – the forms page shows how."
+msgstr "Formularnachrichten sind verschlüsselt, der Schlüssel liegt aber in der Datenbank. Sicherer ist er in der wp-config.php – wie das geht, zeigt die Seite „Formulare“."
+
+#: src/Modules/Privacy/Checklist.php:200
+msgid "Create a recovery key"
+msgstr "Wiederherstellungsschlüssel erzeugen"
+
+#: src/Modules/Privacy/Checklist.php:200
+msgid "Without a recovery key, stored messages cannot be read again if the encryption key is lost."
+msgstr "Ohne Wiederherstellungsschlüssel lassen sich gespeicherte Nachrichten nicht mehr lesen, wenn der Schlüssel verloren geht."
+
+#: src/Modules/Privacy/Checklist.php:205
+msgid "A form message could not be sent"
+msgstr "Eine Formularnachricht konnte nicht gesendet werden"
+
+#: src/Modules/Privacy/Checklist.php:205
+msgid "The last attempt to send a form message by email failed. Please check the email settings (for example with an SMTP plugin) and send a test message from the form."
+msgstr "Der letzte Versuch, eine Formularnachricht per E-Mail zu senden, ist fehlgeschlagen. Bitte prüf die E-Mail-Einstellungen (zum Beispiel mit einem SMTP-Plugin) und schick aus dem Formular eine Testnachricht."
+
+#: src/Modules/Privacy/Checklist.php:320
+msgid "Open forms"
+msgstr "Formulare öffnen"
+
+#: src/Modules/Privacy/Embeds.php:76
+msgid "Privacy"
+msgstr "Datenschutz"
+
+#: src/Modules/Privacy/Embeds.php:77
+msgid "How content from other services (videos, maps, social media) is embedded, and what your website loads and stores."
+msgstr "Wie Inhalte anderer Dienste (Videos, Karten, soziale Medien) eingebettet werden und was eure Webseite lädt und speichert."
+
+#: src/Modules/Privacy/Embeds.php:89
+msgid "Embedded videos, maps and posts"
+msgstr "Eingebettete Videos, Karten und Beiträge"
+
+#: src/Modules/Privacy/Embeds.php:90
+msgid "“Two clicks” (recommended): visitors first see a placeholder and decide themselves whether content is loaded from the other service. “Cookie plugin”: an installed consent plugin (Complianz, Real Cookie Banner, Borlabs) takes over. “Directly”: content loads immediately – data is sent to the service without being asked."
+msgstr "„Zwei Klicks“ (empfohlen): Besucher sehen zuerst einen Platzhalter und entscheiden selbst, ob Inhalte vom anderen Dienst geladen werden. „Cookie-Plugin“: Ein installiertes Einwilligungs-Plugin (Complianz, Real Cookie Banner, Borlabs) übernimmt. „Direkt“: Inhalte laden sofort – Daten gehen ungefragt an den Dienst."
+
+#: src/Modules/Privacy/Embeds.php:91
+msgid "map"
+msgstr "Karte"
+
+#: src/Modules/Privacy/Embeds.php:91
+msgid "cookies"
+msgstr "Cookies"
+
+#: src/Modules/Privacy/Embeds.php:91
+msgid "consent"
+msgstr "Einwilligung"
+
+#. translators: %s: name of the service, e.g. YouTube.
+#: src/Modules/Privacy/Embeds.php:200
+#, php-format
+msgid "This content is provided by %s. When it is loaded, data such as your IP address is sent to the service."
+msgstr "Dieser Inhalt wird von %s bereitgestellt. Beim Laden werden Daten wie deine IP-Adresse an den Dienst übertragen."
+
+#. translators: %s: name of the service.
+#: src/Modules/Privacy/Embeds.php:207
+#, php-format
+msgid "Content from %s"
+msgstr "Inhalt von %s"
+
+#. translators: %s: name of the service.
+#: src/Modules/Privacy/Embeds.php:215
+#, php-format
+msgid "Load content from %s"
+msgstr "Inhalt von %s laden"
+
+#. translators: %s: name of the service.
+#: src/Modules/Privacy/Embeds.php:218
+#, php-format
+msgid "Open on %s"
+msgstr "Auf %s öffnen"
+
+#: src/Modules/Privacy/Embeds.php:253
+msgid "an external service"
+msgstr "einem externen Dienst"
+
+#: src/Modules/Projects/Module.php:51
+msgid "Planned"
+msgstr "Geplant"
+
+#: src/Modules/Projects/Module.php:52
+msgid "In preparation"
+msgstr "In Vorbereitung"
+
+#: src/Modules/Projects/Module.php:53
+msgid "Ongoing"
+msgstr "Laufend"
+
+#: src/Modules/Projects/Module.php:54
+msgid "Completed"
+msgstr "Abgeschlossen"
+
+#: src/Modules/Projects/Module.php:67
+#: src/Modules/Templates.php:34
+#: src-js/blocks/progress/index.js:30
+#: src-js/blocks/progress/index.js:34
+msgid "Project"
+msgstr "Projekt"
+
+#: src/Modules/Projects/Module.php:68
+#: src/Modules/Projects/Module.php:69
+msgid "Add project"
+msgstr "Projekt hinzufügen"
+
+#: src/Modules/Projects/Module.php:70
+msgid "Edit project"
+msgstr "Projekt bearbeiten"
+
+#: src/Modules/Projects/Module.php:71
+msgid "New project"
+msgstr "Neues Projekt"
+
+#: src/Modules/Projects/Module.php:72
+msgid "View project"
+msgstr "Projekt ansehen"
+
+#: src/Modules/Projects/Module.php:73
+msgid "Search projects"
+msgstr "Projekte durchsuchen"
+
+#: src/Modules/Projects/Module.php:74
+msgid "No projects yet."
+msgstr "Noch keine Projekte."
+
+#: src/Modules/Projects/Module.php:75
+msgid "No projects in the trash."
+msgstr "Keine Projekte im Papierkorb."
+
+#: src/Modules/Projects/Module.php:76
+msgid "All projects"
+msgstr "Alle Projekte"
+
+#: src/Modules/Projects/Module.php:77
+msgid "Project published."
+msgstr "Projekt veröffentlicht."
+
+#: src/Modules/Projects/Module.php:78
+msgid "Project updated."
+msgstr "Projekt aktualisiert."
+
+#: src/Modules/Projects/Module.php:79
+msgid "Project reverted to draft."
+msgstr "Projekt ist wieder ein Entwurf."
+
+#: src/Modules/Projects/Module.php:80
+msgid "Project scheduled."
+msgstr "Projekt geplant."
+
+#: src/Modules/Projects/Module.php:99
+msgid "Project categories"
+msgstr "Projektkategorien"
+
+#: src/Modules/Projects/Module.php:100
+msgid "Project category"
+msgstr "Projektkategorie"
+
+#: src/Modules/Projects/Module.php:114
+#: src/Modules/Projects/Module.php:115
+msgid "Project status"
+msgstr "Projektstatus"
+
+#: src/Modules/Projects/Module.php:186
+msgid "Describe the project: what is it about, who benefits, how can people help?"
+msgstr "Beschreibe das Projekt: Worum geht es, wer profitiert, wie kann man helfen?"
+
+#. translators: %d: Prozent.
+#: src/Modules/Projects/Progress.php:43
+#, php-format
+msgid "%d %%"
+msgstr "%d %%"
+
+#: src/Modules/Projects/Progress.php:44
+#: src-js/blocks/progress/index.js:52
+msgid "Funding progress"
+msgstr "Finanzierungsstand"
+
+#: src/Modules/QueryFilter.php:81
+msgid "Reset filters"
+msgstr "Filter zurücksetzen"
+
+#: src/Modules/QueryFilter.php:83
+#: src-js/blocks/gallery-filter/index.js:25
+#: src-js/blocks/query-filter/index.js:44
+#: src-js/blocks/query-filter/index.js:61
+msgid "Filter"
+msgstr "Filter"
+
+#: src/Modules/QueryFilter.php:85
+#: src-js/blocks/query-filter/index.js:91
+msgid "Apply filter"
+msgstr "Filtern"
+
+#: src/Modules/Seo/Seo.php:47
+#: src-js/modules/index.js:38
+msgid "Search engines"
+msgstr "Suchmaschinen"
+
+#: src/Modules/Seo/Seo.php:48
+msgid "Descriptions and preview pictures for search engines and social media. If you use an SEO plugin, it takes over."
+msgstr "Beschreibungen und Vorschaubilder für Suchmaschinen und soziale Medien. Nutzt ihr ein SEO-Plugin, übernimmt es diese Aufgabe."
+
+#: src/Modules/Seo/Seo.php:60
+msgid "Basic search engine information"
+msgstr "Grundangaben für Suchmaschinen"
+
+#: src/Modules/Seo/Seo.php:61
+msgid "Adds a description, a preview picture for social media and structured data about your organisation. Switched off automatically while an SEO plugin such as Yoast SEO or Rank Math is active."
+msgstr "Ergänzt eine Beschreibung, ein Vorschaubild für soziale Medien und strukturierte Daten über euren Verein. Schaltet sich automatisch ab, solange ein SEO-Plugin wie Yoast SEO oder Rank Math aktiv ist."
+
+#: src/Modules/Seo/Seo.php:62
+msgid "description"
+msgstr "Beschreibung"
+
+#: src/Modules/Seo/Seo.php:318
+msgid "Home"
+msgstr "Startseite"
+
+#. translators: %s: Inhaltstyp.
+#: src/Modules/Templates.php:48
+#, php-format
+msgid "Single: %s"
+msgstr "Einzelseite: %s"
+
+#: src/Modules/Templates.php:49
+msgid "Detail page provided by Wir-mittendrin Core."
+msgstr "Detailseite aus Wir-mittendrin Core."
+
+#. translators: %s: Inhaltstyp.
+#: src/Modules/Templates.php:60
+#, php-format
+msgid "Archive: %s"
+msgstr "Übersicht: %s"
+
+#: src/Modules/Templates.php:61
+msgid "Overview provided by Wir-mittendrin Core."
+msgstr "Übersicht aus Wir-mittendrin Core."
+
+#: src/Modules/Templates.php:103
+msgid "Nothing here yet."
+msgstr "Hier gibt es noch nichts."
+
+#: src-js/blocks/before-after/index.js:44
+msgid "Replace image"
+msgstr "Bild ersetzen"
+
+#: src-js/blocks/before-after/index.js:65
+msgid "Comparison"
+msgstr "Vergleich"
+
+#: src-js/blocks/before-after/index.js:69
+msgid "Label of the first image"
+msgstr "Beschriftung des ersten Bildes"
+
+#: src-js/blocks/before-after/index.js:82
+msgid "Label of the second image"
+msgstr "Beschriftung des zweiten Bildes"
+
+#: src-js/blocks/before-after/index.js:93
+msgid "Alternative text of the first image"
+msgstr "Alternativtext des ersten Bildes"
+
+#: src-js/blocks/before-after/index.js:103
+msgid "Alternative text of the second image"
+msgstr "Alternativtext des zweiten Bildes"
+
+#: src-js/blocks/before-after/index.js:113
+msgid "Starting position (%)"
+msgstr "Startposition (%)"
+
+#: src-js/blocks/counter/edit.js:19
+msgid "Key figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/edit.js:23
+msgid "Number"
+msgstr "Zahl"
+
+#: src-js/blocks/counter/edit.js:24
+msgid "For example 250 or 1.250. Other entries such as 3,5 or 24/7 are shown as they are."
+msgstr "Zum Beispiel 250 oder 1.250. Andere Angaben wie 3,5 oder 24/7 werden so angezeigt, wie sie sind."
+
+#: src-js/blocks/counter/edit.js:36
+msgid "Before the number"
+msgstr "Vor der Zahl"
+
+#: src-js/blocks/counter/edit.js:48
+msgid "After the number"
+msgstr "Nach der Zahl"
+
+#: src-js/blocks/counter/edit.js:52
+msgid "For example +, % or a unit."
+msgstr "Zum Beispiel +, % oder eine Einheit."
+
+#: src-js/blocks/counter/edit.js:63
+msgid "Count up when the number comes into view"
+msgstr "Hochzählen, sobald die Zahl sichtbar wird"
+
+#: src-js/blocks/counter/edit.js:69
+msgid "Only for visitors who allow motion. The final number is always readable."
+msgstr "Nur für Besucher, die Bewegung zulassen. Die endgültige Zahl ist immer lesbar."
+
+#: src-js/blocks/counter/edit.js:73
+msgid "This entry is not a whole number, so it is shown without counting."
+msgstr "Diese Angabe ist keine ganze Zahl und wird deshalb ohne Hochzählen angezeigt."
+
+#: src-js/blocks/counter/edit.js:96
+msgid "What is counted, e.g. members"
+msgstr "Was wird gezählt, z. B. Mitglieder"
+
+#: src-js/blocks/details/index.js:37
+#: src-js/blocks/details/index.js:89
+#: src-js/blocks/downloads/index.js:56
+msgid "Details"
+msgstr "Details"
+
+#: src-js/blocks/details/index.js:41
+msgid "Layout"
+msgstr "Aufbau"
+
+#: src-js/blocks/details/index.js:46
+msgid "List with labels"
+msgstr "Liste mit Beschriftungen"
+
+#: src-js/blocks/details/index.js:53
+msgid "One line (for cards)"
+msgstr "Eine Zeile (für Karten)"
+
+#: src-js/blocks/details/index.js:79
+msgid "No details entered yet. Fill them in on the right side of the editor of this entry."
+msgstr "Noch keine Angaben eingetragen. Fülle sie rechts im Editor dieses Eintrags aus."
+
+#: src-js/blocks/details/index.js:90
+msgid "Use this block in a project, event, person or partner, or inside a query loop showing them."
+msgstr "Nutze diesen Block in einem Projekt, einer Veranstaltung, einer Person oder einem Partner – oder in einem Abfrage-Loop, der sie zeigt."
+
+#: src-js/blocks/donation/index.js:15
+msgid "Enter the bank details under “Manage website › Organisation details” – then they appear here."
+msgstr "Trag die Bankverbindung unter „Webseite verwalten › Vereinsdaten“ ein – dann erscheint sie hier."
+
+#: src-js/blocks/donation/index.js:38
+msgid "Donation box"
+msgstr "Spendenbox"
+
+#: src-js/blocks/donation/index.js:47
+msgid "Empty: the default from “Manage website › Donations”; on project pages with the project name."
+msgstr "Leer: die Vorgabe aus „Webseite verwalten › Spenden“; auf Projektseiten mit dem Projektnamen."
+
+#: src-js/blocks/donation/index.js:57
+msgid "Example amounts"
+msgstr "Beispielbeträge"
+
+#: src-js/blocks/donation/index.js:58
+msgid "For example “25, 50, 100”. Shown as a suggestion only – never as donations received."
+msgstr "Zum Beispiel „25, 50, 100“. Nur als Vorschlag – nie als eingegangene Spenden."
+
+#: src-js/blocks/donation/index.js:67
+msgid "QR code for banking apps"
+msgstr "QR-Code für Banking-Apps"
+
+#: src-js/blocks/donation/index.js:71
+msgid "PayPal and donation platforms"
+msgstr "PayPal und Spendenplattformen"
+
+#: src-js/blocks/donation/index.js:78
+msgid "Notes on donation receipts and charitable status"
+msgstr "Hinweise zu Spendenbescheinigung und Gemeinnützigkeit"
+
+#: src-js/blocks/downloads/index.js:41
+msgid "Show document title"
+msgstr "Dokumenttitel zeigen"
+
+#: src-js/blocks/downloads/index.js:42
+msgid "Show file format"
+msgstr "Dateiformat zeigen"
+
+#: src-js/blocks/downloads/index.js:43
+msgid "Show file size"
+msgstr "Dateigröße zeigen"
+
+#: src-js/blocks/downloads/index.js:44
+msgid "Show date of last update"
+msgstr "Datum der letzten Aktualisierung zeigen"
+
+#: src-js/blocks/downloads/index.js:47
+msgid "Show description from the media library"
+msgstr "Beschreibung aus der Mediathek zeigen"
+
+#: src-js/blocks/downloads/index.js:52
+msgid "Show “Download” button"
+msgstr "Schaltfläche „Herunterladen“ zeigen"
+
+#: src-js/blocks/downloads/index.js:67
+msgid "Format, size, date and description are taken from the media library and always stay up to date."
+msgstr "Format, Größe, Datum und Beschreibung kommen aus der Mediathek und sind immer aktuell."
+
+#: src-js/blocks/downloads/index.js:83
+msgid "Choose files from the media library or upload new ones, for example the statutes or a membership form as PDF."
+msgstr "Wähle Dateien aus der Mediathek oder lade neue hoch, zum Beispiel die Satzung oder einen Mitgliedsantrag als PDF."
+
+#. translators: %d: Nummer der Datei.
+#: src-js/blocks/downloads/index.js:114
+#, js-format
+msgid "Name of file %d"
+msgstr "Name der Datei %d"
+
+#: src-js/blocks/downloads/index.js:153
+#: src-js/modules/controls.js:149
+#: src-js/modules/controls.js:157
+msgid "Remove"
+msgstr "Entfernen"
+
+#: src-js/blocks/downloads/index.js:173
+msgid "Add files"
+msgstr "Dateien hinzufügen"
+
+#: src-js/blocks/event-calendar/index.js:54
+msgid "Heading level of the month"
+msgstr "Überschriftenebene des Monats"
+
+#: src-js/blocks/form-field/index.js:28
+msgid "(no label yet)"
+msgstr "(noch keine Beschriftung)"
+
+#: src-js/blocks/form-field/index.js:98
+msgid "Field"
+msgstr "Feld"
+
+#: src-js/blocks/form-field/index.js:104
+msgid "Text next to the box"
+msgstr "Text neben dem Kästchen"
+
+#: src-js/blocks/form-field/index.js:108
+#: src-js/blocks/progress/index.js:51
+msgid "Label"
+msgstr "Beschriftung"
+
+#: src-js/blocks/form-field/index.js:110
+msgid "Visible above the field. Say clearly what you are asking for."
+msgstr "Steht über dem Feld. Sag deutlich, wonach du fragst."
+
+#: src-js/blocks/form-field/index.js:132
+msgid "Always required. A link to your privacy policy (Settings › Privacy) is added automatically."
+msgstr "Immer Pflicht. Ein Link zu eurer Datenschutzerklärung (Einstellungen › Datenschutz) wird automatisch ergänzt."
+
+#: src-js/blocks/form-field/index.js:141
+msgid "Help text"
+msgstr "Hilfetext"
+
+#: src-js/blocks/form-field/index.js:142
+msgid "Optional hint below the label, for example what the information is used for."
+msgstr "Freiwilliger Hinweis unter der Beschriftung, zum Beispiel wofür die Angabe gebraucht wird."
+
+#: src-js/blocks/form-field/index.js:155
+msgid "Placeholder"
+msgstr "Platzhalter"
+
+#: src-js/blocks/form-field/index.js:156
+msgid "Example inside the empty field. Does not replace the label."
+msgstr "Beispiel im leeren Feld. Ersetzt nicht die Beschriftung."
+
+#: src-js/blocks/form-field/index.js:169
+msgid "Options"
+msgstr "Auswahlmöglichkeiten"
+
+#: src-js/blocks/form-field/index.js:170
+msgid "One option per line."
+msgstr "Eine Möglichkeit je Zeile."
+
+#: src-js/blocks/form-field/index.js:188
+msgid "Earliest date"
+msgstr "Frühestes Datum"
+
+#: src-js/blocks/form-field/index.js:199
+msgid "Latest date"
+msgstr "Spätestes Datum"
+
+#: src-js/blocks/form-field/index.js:210
+msgid "Advanced"
+msgstr "Erweitert"
+
+#: src-js/blocks/form-field/index.js:216
+msgid "Technical name"
+msgstr "Technischer Name"
+
+#: src-js/blocks/form-field/index.js:217
+msgid "Used internally and in stored submissions. Lowercase letters, digits and dashes."
+msgstr "Wird intern und in gespeicherten Einsendungen verwendet. Kleinbuchstaben, Ziffern und Bindestriche."
+
+#: src-js/blocks/form/index.js:88
+msgid "Choose a form"
+msgstr "Formular wählen"
+
+#: src-js/blocks/form/index.js:107
+msgid "Choose an existing form or create a new one from a template. You can change the fields afterwards."
+msgstr "Wähl ein vorhandenes Formular oder leg ein neues aus einer Vorlage an. Die Felder kannst du danach ändern."
+
+#: src-js/blocks/form/index.js:119
+msgid "New form from template"
+msgstr "Neues Formular aus Vorlage"
+
+#: src-js/blocks/form/index.js:138
+msgid "Name of the form (optional)"
+msgstr "Name des Formulars (freiwillig)"
+
+#: src-js/blocks/form/index.js:151
+msgid "Create form"
+msgstr "Formular anlegen"
+
+#: src-js/blocks/form/index.js:171
+msgid "Edit fields"
+msgstr "Felder bearbeiten"
+
+#: src-js/blocks/form/index.js:180
+msgid "Fields, recipients and the confirmation message are set in the form itself (“Edit fields”). Changes apply wherever the form is used."
+msgstr "Felder, Empfänger und die Bestätigung stellst du im Formular selbst ein („Felder bearbeiten“). Änderungen gelten überall, wo das Formular verwendet wird."
+
+#: src-js/blocks/gallery-filter/index.js:27
+msgid "The filter buttons are created from the image categories. Assign one or more categories to each image in the media library (field “Image categories”). Images without a category are only shown under “All”."
+msgstr "Die Filter-Schaltflächen entstehen aus den Bildkategorien. Gib jedem Bild in der Mediathek eine oder mehrere Kategorien (Feld „Bildkategorien“). Bilder ohne Kategorie erscheinen nur unter „Alle“."
+
+#: src-js/blocks/original-version/index.js:16
+msgid "Link"
+msgstr "Link"
+
+#: src-js/blocks/original-version/index.js:20
+#: src-js/modules/projects.js:166
+msgid "Link text"
+msgstr "Linktext"
+
+#: src-js/blocks/original-version/index.js:37
+msgid "Shown only when this page is assigned as a version in plain or easy-to-read language of another page."
+msgstr "Erscheint nur, wenn diese Seite einer anderen Seite als Fassung in Einfacher oder Leichter Sprache zugeordnet ist."
+
+#: src-js/blocks/progress/index.js:35
+msgid "Empty: the project this block is in."
+msgstr "Leer: das Projekt, in dem der Block steht."
+
+#: src-js/blocks/progress/index.js:67
+msgid "No funding goal entered for this project, so nothing is shown on the website."
+msgstr "Für dieses Projekt ist kein Finanzierungsziel eingetragen, deshalb erscheint auf der Webseite nichts."
+
+#: src-js/blocks/query-filter/index.js:57
+msgid "Name for screen readers"
+msgstr "Name für Screenreader"
+
+#: src-js/blocks/query-filter/index.js:96
+msgid "This content type has no categories to filter by."
+msgstr "Dieser Inhaltstyp hat keine Kategorien, nach denen gefiltert werden kann."
+
+#: src-js/blocks/slide/index.js:17
+msgid "Caption (optional)"
+msgstr "Bildunterschrift (optional)"
+
+#: src-js/blocks/slider/edit.js:35
+msgid "Global setting of the website"
+msgstr "Globale Einstellung der Webseite"
+
+#: src-js/blocks/slider/edit.js:41
+msgid "Individual for this slider"
+msgstr "Individuell für diesen Slider"
+
+#: src-js/blocks/slider/edit.js:46
+msgid "Use global setting"
+msgstr "Globale Einstellung verwenden"
+
+#: src-js/blocks/slider/edit.js:118
+msgid "Add images"
+msgstr "Bilder hinzufügen"
+
+#: src-js/blocks/slider/edit.js:131
+msgid "Display"
+msgstr "Darstellung"
+
+#: src-js/blocks/slider/edit.js:135
+msgid "Name of the slider"
+msgstr "Name des Sliders"
+
+#: src-js/blocks/slider/edit.js:139
+msgid "Read out by screen readers, e.g. “Photos of the summer festival”."
+msgstr "Wird von Screenreadern vorgelesen, z. B. „Fotos vom Sommerfest“."
+
+#: src-js/blocks/slider/edit.js:196
+msgid "None"
+msgstr "Keiner"
+
+#: src-js/blocks/slider/edit.js:200
+msgid "Small"
+msgstr "Klein"
+
+#: src-js/blocks/slider/edit.js:204
+#: src-js/blocks/slider/edit.js:261
+msgid "Medium"
+msgstr "Mittel"
+
+#: src-js/blocks/slider/edit.js:208
+msgid "Large"
+msgstr "Groß"
+
+#: src-js/blocks/slider/edit.js:225
+msgid "Original"
+msgstr "Original"
+
+#: src-js/blocks/slider/edit.js:232
+msgid "Square"
+msgstr "Eckig"
+
+#: src-js/blocks/slider/edit.js:236
+msgid "Portrait 3:4"
+msgstr "Hochformat 3:4"
+
+#: src-js/blocks/slider/edit.js:253
+msgid "Automatic"
+msgstr "Automatisch"
+
+#: src-js/blocks/slider/edit.js:257
+msgid "Low"
+msgstr "Niedrig"
+
+#: src-js/blocks/slider/edit.js:265
+msgid "High"
+msgstr "Hoch"
+
+#: src-js/blocks/slider/edit.js:273
+msgid "Behaviour"
+msgstr "Verhalten"
+
+#: src-js/blocks/slider/edit.js:282
+msgid "Off by default. If switched on, a clearly visible pause button appears, playback stops on mouse-over and focus, and never runs for visitors who reduce motion."
+msgstr "Standardmäßig aus. Eingeschaltet erscheint eine gut sichtbare Pause-Schaltfläche, die Wiedergabe hält bei Mauszeiger und Fokus an und läuft nie für Besucher, die Bewegung reduzieren."
+
+#: src-js/blocks/slider/edit.js:295
+msgid "Seconds per slide"
+msgstr "Sekunden pro Slide"
+
+#: src-js/blocks/slider/edit.js:317
+msgid "Slide"
+msgstr "Slide"
+
+#: src-js/blocks/slider/edit.js:321
+msgid "Fade (one slide at a time)"
+msgstr "Überblenden (eine Slide auf einmal)"
+
+#. translators: %s: Anzahl individueller Einstellungen.
+#: src-js/blocks/slider/edit.js:374
+#, js-format
+msgid "Individual settings: %s"
+msgstr "Individuelle Einstellungen: %s"
+
+#: src-js/blocks/slider/index.js:19
+msgid "Image slideshow"
+msgstr "Bild-Slideshow"
+
+#: src-js/blocks/slider/index.js:20
+msgid "Photos one after the other, with optional caption."
+msgstr "Fotos nacheinander, wahlweise mit Bildunterschrift."
+
+#: src-js/blocks/slider/index.js:34
+msgid "Hero slideshow"
+msgstr "Hero-Slideshow"
+
+#: src-js/blocks/slider/index.js:35
+msgid "Large header images with heading and button, for the top of a page."
+msgstr "Große Kopfbilder mit Überschrift und Schaltfläche, für den Anfang einer Seite."
+
+#: src-js/blocks/slider/index.js:59
+msgid "Image and text slideshow"
+msgstr "Bild-Text-Slideshow"
+
+#: src-js/blocks/slider/index.js:60
+msgid "Image beside text, one slide at a time."
+msgstr "Bild neben Text, eine Slide auf einmal."
+
+#: src-js/blocks/slider/index.js:72
+msgid "Card carousel"
+msgstr "Kartenkarussell"
+
+#: src-js/blocks/slider/index.js:73
+msgid "Several cards side by side that can be scrolled."
+msgstr "Mehrere Karten nebeneinander zum Weiterblättern."
+
+#: src-js/blocks/slider/index.js:90
+msgid "Information box carousel"
+msgstr "Infobox-Karussell"
+
+#: src-js/blocks/slider/index.js:91
+msgid "Boxes with short information, several visible at once."
+msgstr "Boxen mit kurzen Informationen, mehrere gleichzeitig sichtbar."
+
+#: src-js/blocks/slider/index.js:108
+msgid "Post carousel"
+msgstr "Beitragskarussell"
+
+#: src-js/blocks/slider/index.js:109
+msgid "The latest posts, updated automatically."
+msgstr "Die neuesten Beiträge, automatisch aktuell."
+
+#: src-js/blocks/slider/index.js:147
+msgid "Quote carousel"
+msgstr "Zitatkarussell"
+
+#: src-js/blocks/slider/index.js:148
+msgid "Short quotes, one after the other."
+msgstr "Kurze Zitate nacheinander."
+
+#: src-js/blocks/slider/index.js:160
+msgid "Testimonials"
+msgstr "Erfahrungsberichte"
+
+#: src-js/blocks/slider/index.js:161
+msgid "Photo, quote and name of members or partners."
+msgstr "Foto, Zitat und Name von Mitgliedern oder Partnern."
+
+#. translators: %s: Name der Slide.
+#: src-js/blocks/slider/slides-panel.js:39
+#, js-format
+msgid "Preview of %s"
+msgstr "Vorschau von %s"
+
+#: src-js/blocks/slider/slides-panel.js:49
+msgid "Screen size"
+msgstr "Bildschirmgröße"
+
+#: src-js/blocks/slider/slides-panel.js:56
+msgid "Computer"
+msgstr "Computer"
+
+#: src-js/blocks/slider/slides-panel.js:63
+msgid "Smartphone"
+msgstr "Smartphone"
+
+#: src-js/blocks/slider/slides-panel.js:138
+msgid "Drag to sort, or use the arrow buttons. Hidden slides stay saved but are not shown."
+msgstr "Zum Sortieren ziehen oder die Pfeil-Schaltflächen nutzen. Ausgeblendete Slides bleiben gespeichert, werden aber nicht gezeigt."
+
+#. translators: %d: Nummer der Slide.
+#: src-js/blocks/slider/slides-panel.js:149
+#, js-format
+msgid "Slide %d"
+msgstr "Slide %d"
+
+#. translators: %s: Name der Slide.
+#: src-js/blocks/slider/slides-panel.js:172
+#, js-format
+msgid "Show %s in the editor"
+msgstr "%s im Editor zeigen"
+
+#: src-js/blocks/slider/slides-panel.js:188
+msgid "hidden"
+msgstr "ausgeblendet"
+
+#: src-js/blocks/slider/slides-panel.js:197
+msgid "Large preview"
+msgstr "Große Vorschau"
+
+#: src-js/blocks/slider/slides-panel.js:208
+msgid "Move earlier"
+msgstr "Nach vorne"
+
+#: src-js/blocks/slider/slides-panel.js:221
+msgid "Move later"
+msgstr "Nach hinten"
+
+#: src-js/blocks/slider/slides-panel.js:234
+msgid "Duplicate"
+msgstr "Duplizieren"
+
+#: src-js/blocks/slider/slides-panel.js:250
+msgid "Show slide"
+msgstr "Slide zeigen"
+
+#: src-js/blocks/slider/slides-panel.js:254
+msgid "Hide slide"
+msgstr "Slide ausblenden"
+
+#: src-js/modules/controls.js:166
+msgid "Add"
+msgstr "Hinzufügen"
+
+#: src-js/modules/events.js:69
+msgid "All-day event"
+msgstr "Ganztägige Veranstaltung"
+
+#: src-js/modules/events.js:75
+msgid "Start"
+msgstr "Beginn"
+
+#: src-js/modules/events.js:82
+msgid "End"
+msgstr "Ende"
+
+#: src-js/modules/events.js:93
+msgid "Time zone"
+msgstr "Zeitzone"
+
+#: src-js/modules/events.js:94
+msgid "Empty: the time zone of the website. Summer and winter time are taken into account automatically."
+msgstr "Leer: die Zeitzone der Webseite. Sommer- und Winterzeit werden automatisch berücksichtigt."
+
+#: src-js/modules/events.js:150
+#: src-js/modules/projects.js:144
+msgid "Contact person"
+msgstr "Ansprechperson"
+
+#: src-js/modules/events.js:157
+msgid "For example “free” or “5 €, members free”."
+msgstr "Zum Beispiel „kostenlos“ oder „5 €, Mitglieder frei“."
+
+#: src-js/modules/events.js:166
+msgid "Registration information"
+msgstr "Hinweise zur Anmeldung"
+
+#: src-js/modules/events.js:176
+msgid "External registration link"
+msgstr "Externer Anmeldelink"
+
+#: src-js/modules/events.js:185
+msgid "Limited places (information only)"
+msgstr "Begrenzte Plätze (nur als Hinweis)"
+
+#: src-js/modules/events.js:189
+msgid "For example “max. 20 people”. Registrations are not counted."
+msgstr "Zum Beispiel „max. 20 Personen“. Anmeldungen werden nicht gezählt."
+
+#: src-js/modules/events.js:198
+msgid "Highlight this event"
+msgstr "Diese Veranstaltung hervorheben"
+
+#: src-js/modules/events.js:250
+msgid "This date was detached from a series. Changes here only affect this date."
+msgstr "Dieser Termin wurde aus einer Serie gelöst. Änderungen hier gelten nur für diesen Termin."
+
+#: src-js/modules/events.js:259
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: src-js/modules/events.js:264
+msgid "Does not repeat"
+msgstr "Keine Wiederholung"
+
+#: src-js/modules/events.js:268
+msgid "Daily"
+msgstr "Täglich"
+
+#: src-js/modules/events.js:272
+msgid "Weekly"
+msgstr "Wöchentlich"
+
+#: src-js/modules/events.js:276
+msgid "Monthly"
+msgstr "Monatlich"
+
+#: src-js/modules/events.js:280
+msgid "Yearly"
+msgstr "Jährlich"
+
+#: src-js/modules/events.js:293
+msgid "Every … (interval)"
+msgstr "Alle … (Abstand)"
+
+#: src-js/modules/events.js:297
+msgid "1 = every time, 2 = every second time …"
+msgstr "1 = jedes Mal, 2 = jedes zweite Mal …"
+
+#: src-js/modules/events.js:307
+msgid "On these days"
+msgstr "An diesen Tagen"
+
+#: src-js/modules/events.js:332
+msgid "On which day"
+msgstr "An welchem Tag"
+
+#: src-js/modules/events.js:340
+msgid "Same day of the month"
+msgstr "Am selben Tag des Monats"
+
+#: src-js/modules/events.js:347
+msgid "Same weekday (e.g. 2nd Tuesday)"
+msgstr "Am selben Wochentag (z. B. 2. Dienstag)"
+
+#: src-js/modules/events.js:354
+msgid "Last such weekday of the month"
+msgstr "Am letzten solchen Wochentag des Monats"
+
+#: src-js/modules/events.js:366
+msgid "Ends"
+msgstr "Endet"
+
+#: src-js/modules/events.js:376
+msgid "Never"
+msgstr "Nie"
+
+#: src-js/modules/events.js:380
+msgid "On a date"
+msgstr "An einem Datum"
+
+#: src-js/modules/events.js:384
+msgid "After a number of dates"
+msgstr "Nach einer Anzahl von Terminen"
+
+#: src-js/modules/events.js:407
+msgid "Last possible date"
+msgstr "Letztmöglicher Termin"
+
+#: src-js/modules/events.js:428
+msgid "Number of dates"
+msgstr "Anzahl der Termine"
+
+#: src-js/modules/events.js:438
+msgid "In words:"
+msgstr "In Worten:"
+
+#: src-js/modules/events.js:441
+msgid "Please enter a start date first."
+msgstr "Bitte trag zuerst einen Beginn ein."
+
+#: src-js/modules/events.js:451
+msgid "Cancelled dates"
+msgstr "Ausfallende Termine"
+
+#: src-js/modules/events.js:468
+msgid "Take place again"
+msgstr "Doch stattfinden lassen"
+
+#: src-js/modules/events.js:481
+msgid "Next dates"
+msgstr "Nächste Termine"
+
+#: src-js/modules/events.js:485
+msgid "Save first to see changed dates here."
+msgstr "Speichere zuerst, um geänderte Termine hier zu sehen."
+
+#. translators: %s: Termin.
+#: src-js/modules/events.js:502
+#, js-format
+msgid "Cancel the date %s"
+msgstr "Termin %s ausfallen lassen"
+
+#: src-js/modules/events.js:512
+msgid "Cancel date"
+msgstr "Ausfallen lassen"
+
+#. translators: %s: Termin.
+#: src-js/modules/events.js:523
+#, js-format
+msgid "Edit the date %s separately"
+msgstr "Termin %s einzeln bearbeiten"
+
+#: src-js/modules/events.js:533
+msgid "Edit separately"
+msgstr "Einzeln bearbeiten"
+
+#: src-js/modules/events.js:546
+msgid "The date is now a separate event (draft)."
+msgstr "Der Termin ist jetzt eine eigene Veranstaltung (Entwurf)."
+
+#: src-js/modules/events.js:551
+msgid "Open it"
+msgstr "Öffnen"
+
+#: src-js/modules/events.js:558
+msgid "Separately edited dates"
+msgstr "Einzeln bearbeitete Termine"
+
+#: src-js/modules/forms.js:39
+msgid "Send test message"
+msgstr "Testnachricht senden"
+
+#: src-js/modules/forms.js:43
+msgid "Save first – the test uses the saved recipients."
+msgstr "Erst speichern – der Test nutzt die gespeicherten Empfänger."
+
+#. translators: %s: email addresses.
+#: src-js/modules/forms.js:57
+#, js-format
+msgid "Test message sent to %s."
+msgstr "Testnachricht an %s gesendet."
+
+#: src-js/modules/forms.js:64
+msgid "The test message could not be sent. Please check the email settings of the website (for example with an SMTP plugin)."
+msgstr "Die Testnachricht konnte nicht gesendet werden. Bitte prüf die E-Mail-Einstellungen der Webseite (zum Beispiel mit einem SMTP-Plugin)."
+
+#: src-js/modules/forms.js:81
+msgid "Recipients"
+msgstr "Empfänger"
+
+#: src-js/modules/forms.js:82
+msgid "Email addresses that receive the messages, separated by commas. Empty: the default recipient from “Manage website › Forms”."
+msgstr "E-Mail-Adressen, die die Nachrichten bekommen, durch Kommas getrennt. Leer: der Standard-Empfänger aus „Webseite verwalten › Formulare“."
+
+#: src-js/modules/forms.js:91
+msgid "Message after sending"
+msgstr "Meldung nach dem Senden"
+
+#: src-js/modules/forms.js:92
+msgid "Shown on the page after the form has been sent. Empty: “Thank you! Your message has been sent.”"
+msgstr "Erscheint auf der Seite, nachdem das Formular gesendet wurde. Leer: „Danke! Deine Nachricht wurde gesendet.“"
+
+#: src-js/modules/forms.js:101
+msgid "Text on the button"
+msgstr "Text auf dem Knopf"
+
+#: src-js/modules/forms.js:108
+msgid "Send a confirmation email to the sender"
+msgstr "Bestätigungs-E-Mail an die Absenderin oder den Absender"
+
+#: src-js/modules/forms.js:112
+msgid "Only the text below is sent, never the entries – so the form cannot be misused to send spam."
+msgstr "Verschickt wird nur der Text unten, nie die Eingaben – so lässt sich das Formular nicht zum Spamversand missbrauchen."
+
+#: src-js/modules/forms.js:122
+msgid "Text of the confirmation email"
+msgstr "Text der Bestätigungs-E-Mail"
+
+#: src-js/modules/forms.js:132
+msgid "Also store messages on the website"
+msgstr "Nachrichten auch auf der Webseite speichern"
+
+#: src-js/modules/forms.js:136
+msgid "Off by default. If on, messages are stored encrypted under “Manage website › Forms” and deleted automatically after the period below."
+msgstr "Standardmäßig aus. Wenn an, werden Nachrichten verschlüsselt unter „Webseite verwalten › Formulare“ gespeichert und nach der Frist unten automatisch gelöscht."
+
+#: src-js/modules/forms.js:149
+msgid "Delete stored messages after (days)"
+msgstr "Gespeicherte Nachrichten löschen nach (Tagen)"
+
+#: src-js/modules/forms.js:153
+msgid "0: the default from “Manage website › Forms” (90 days)."
+msgstr "0: die Vorgabe aus „Webseite verwalten › Formulare“ (90 Tage)."
+
+#: src-js/modules/index.js:71
+msgid "Project details"
+msgstr "Projektangaben"
+
+#: src-js/modules/index.js:82
+msgid "Date and venue"
+msgstr "Termin und Ort"
+
+#: src-js/modules/index.js:89
+msgid "Repetition"
+msgstr "Wiederholung"
+
+#: src-js/modules/index.js:119
+msgid "Sending and storing"
+msgstr "Versand und Speicherung"
+
+#: src-js/modules/language-versions.js:18
+msgid "Versions in other language forms"
+msgstr "Fassungen in anderer Sprachform"
+
+#: src-js/modules/language-versions.js:24
+msgid "Visitors find these versions in the accessibility toolbar. Only published pages are shown. The version gets a link back to this page."
+msgstr "Besucher finden diese Fassungen in der Barrierefreiheits-Werkzeugleiste. Angezeigt werden nur veröffentlichte Seiten. Die Fassung bekommt einen Link zurück zu dieser Seite."
+
+#: src-js/modules/language-versions.js:32
+msgid "This page in plain language"
+msgstr "Diese Seite in Einfacher Sprache"
+
+#: src-js/modules/language-versions.js:40
+msgid "This page in easy-to-read language"
+msgstr "Diese Seite in Leichter Sprache"
+
+#: src-js/modules/people.js:18
+msgid "For example “Chair” or “Treasurer”."
+msgstr "Zum Beispiel „Vorsitz“ oder „Kasse“."
+
+#: src-js/modules/people.js:32
+msgid "This does not look like an email address."
+msgstr "Das sieht nicht nach einer E-Mail-Adresse aus."
+
+#: src-js/modules/people.js:42
+msgid "Show email address on the website"
+msgstr "E-Mail-Adresse auf der Webseite zeigen"
+
+#: src-js/modules/people.js:46
+#: src-js/modules/people.js:66
+msgid "Only switch on if the person has agreed."
+msgstr "Nur einschalten, wenn die Person einverstanden ist."
+
+#: src-js/modules/people.js:62
+msgid "Show phone number on the website"
+msgstr "Telefonnummer auf der Webseite zeigen"
+
+#: src-js/modules/people.js:75
+msgid "Own page for this person"
+msgstr "Eigene Seite für diese Person"
+
+#: src-js/modules/people.js:79
+msgid "Off: the person only appears in team overviews."
+msgstr "Aus: Die Person erscheint nur in Teamübersichten."
+
+#: src-js/modules/people.js:85
+msgid "Photo: “Set photo” in the sidebar. Order: “Order” under page attributes or by dragging in the list."
+msgstr "Foto: „Foto festlegen“ in der Seitenleiste. Reihenfolge: „Reihenfolge“ unter den Seiten-Attributen oder per Ziehen in der Liste."
+
+#: src-js/modules/people.js:108
+msgid "Link logo to the website"
+msgstr "Logo mit der Webseite verlinken"
+
+#: src-js/modules/people.js:117
+msgid "Highlight this partner"
+msgstr "Diesen Partner hervorheben"
+
+#: src-js/modules/people.js:118
+msgid "For example main sponsors: shown larger and first."
+msgstr "Zum Beispiel Hauptsponsoren: größer und zuerst gezeigt."
+
+#: src-js/modules/people.js:124
+msgid "Logo: “Set logo” in the sidebar. Logos of different sizes are shown evenly."
+msgstr "Logo: „Logo festlegen“ in der Seitenleiste. Logos unterschiedlicher Größe erscheinen gleichmäßig."
+
+#: src-js/modules/projects.js:67
+msgid "Start date"
+msgstr "Beginn"
+
+#: src-js/modules/projects.js:74
+msgid "End date"
+msgstr "Ende"
+
+#: src-js/modules/projects.js:75
+msgid "Optional."
+msgstr "Optional."
+
+#: src-js/modules/projects.js:79
+msgid "The end date is before the start date."
+msgstr "Das Ende liegt vor dem Beginn."
+
+#: src-js/modules/projects.js:89
+msgid "Funding goal in euros (optional)"
+msgstr "Finanzierungsziel in Euro (optional)"
+
+#: src-js/modules/projects.js:93
+msgid "Only with a goal does a progress bar appear. Enter real figures only."
+msgstr "Nur mit einem Ziel erscheint ein Fortschrittsbalken. Trag nur echte Zahlen ein."
+
+#: src-js/modules/projects.js:102
+msgid "Already raised in euros (optional)"
+msgstr "Bereits gesammelt in Euro (optional)"
+
+#: src-js/modules/projects.js:109
+msgid "More than the goal has been raised. The bar shows 100 %, the text shows the real amount."
+msgstr "Es wurde mehr als das Ziel gesammelt. Der Balken zeigt 100 %, der Text den echten Betrag."
+
+#: src-js/modules/projects.js:120
+msgid "Donation link for this project"
+msgstr "Spendenlink für dieses Projekt"
+
+#: src-js/modules/projects.js:124
+msgid "For example your donation page or an external donation platform."
+msgstr "Zum Beispiel eure Spendenseite oder eine externe Spendenplattform."
+
+#: src-js/modules/projects.js:133
+msgid "Highlight this project"
+msgstr "Dieses Projekt hervorheben"
+
+#: src-js/modules/projects.js:134
+msgid "Highlighted projects appear in the large “featured project” areas."
+msgstr "Hervorgehobene Projekte erscheinen in den großen Bereichen „Hervorgehobenes Projekt“."
+
+#: src-js/modules/projects.js:145
+msgid "From “Team”. Contact details only appear if they are released there."
+msgstr "Aus „Team“. Kontaktdaten erscheinen nur, wenn sie dort freigegeben sind."
+
+#: src-js/modules/projects.js:155
+msgid "Partners involved"
+msgstr "Beteiligte Partner"
+
+#: src-js/modules/projects.js:159
+msgid "External links"
+msgstr "Externe Links"
+
+#: src-js/modules/projects.js:181
+msgid "Address (URL)"
+msgstr "Adresse (URL)"
+
+#: src-js/modules/projects.js:206
+msgid "Remove link"
+msgstr "Link entfernen"
+
+#: src-js/modules/projects.js:216
+msgid "Add link"
+msgstr "Link hinzufügen"
+
+#: src-js/modules/projects.js:222
+msgid "Picture gallery"
+msgstr "Bildergalerie"
+
+#. translators: %d: Anzahl Bilder.
+#: src-js/modules/projects.js:227
+msgid "pictures"
+msgstr "Bilder"
+
+#: src-js/modules/projects.js:228
+msgid "No pictures yet."
+msgstr "Noch keine Bilder."
+
+#: src-js/modules/projects.js:244
+msgid "Edit gallery"
+msgstr "Galerie bearbeiten"
+
+#: src-js/modules/projects.js:248
+msgid "Choose pictures"
+msgstr "Bilder auswählen"
+
+#: src-js/modules/recurrence.js:10
+msgid "Monday"
+msgstr "Montag"
+
+#: src-js/modules/recurrence.js:11
+msgid "Tuesday"
+msgstr "Dienstag"
+
+#: src-js/modules/recurrence.js:12
+msgid "Wednesday"
+msgstr "Mittwoch"
+
+#: src-js/modules/recurrence.js:13
+msgid "Thursday"
+msgstr "Donnerstag"
+
+#: src-js/modules/recurrence.js:14
+msgid "Friday"
+msgstr "Freitag"
+
+#: src-js/modules/recurrence.js:15
+msgid "Saturday"
+msgstr "Samstag"
+
+#: src-js/modules/recurrence.js:16
+msgid "Sunday"
+msgstr "Sonntag"
+
+#. translators: 1: Aufzählung, 2: letzter Eintrag.
+#: src-js/modules/recurrence.js:131
+#, js-format
+msgid "%1$s and %2$s"
+msgstr "%1$s und %2$s"
+
+#: src-js/modules/recurrence.js:245
+msgid "Please enter a start date, otherwise the event will not appear in lists and the calendar."
+msgstr "Bitte trag einen Beginn ein, sonst erscheint die Veranstaltung nicht in Listen und im Kalender."
+
+#: src-js/modules/recurrence.js:257
+msgid "The end is before the start."
+msgstr "Das Ende liegt vor dem Beginn."
+
+#: src-js/modules/recurrence.js:267
+msgid "The repetition ends before the first date."
+msgstr "Die Wiederholung endet vor dem ersten Termin."
+
+#: src-js/modules/recurrence.js:275
+msgid "Please enter how many times it repeats."
+msgstr "Bitte trag ein, wie oft sie sich wiederholt."
+
+#: src-js/modules/recurrence.js:286
+msgid "The registration link should start with https://."
+msgstr "Der Anmeldelink sollte mit https:// beginnen."
+
+#: src-js/modules/seo.js:18
+msgid "Empty: the beginning of the text is used."
+msgstr "Leer: Der Anfang des Textes wird verwendet."
+
+#. translators: 1: number of characters, 2: recommended maximum.
+#: src-js/modules/seo.js:26
+#, js-format
+msgid "%1$d characters – search engines usually show about %2$d. The rest is cut off."
+msgstr "%1$d Zeichen – Suchmaschinen zeigen meist etwa %2$d. Der Rest wird abgeschnitten."
+
+#. translators: 1: number of characters, 2: recommended maximum.
+#: src-js/modules/seo.js:36
+#, js-format
+msgid "%1$d of about %2$d characters."
+msgstr "%1$d von etwa %2$d Zeichen."
+
+#: src-js/modules/seo.js:47
+msgid "Description for search engines"
+msgstr "Beschreibung für Suchmaschinen"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block title"
+msgid "Before and after"
+msgstr "Vorher-Nachher"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block description"
+msgid "Compare two images, e.g. before and after a renovation. Operable with mouse, finger and keyboard; without JavaScript both images are shown one below the other."
+msgstr "Zwei Bilder vergleichen, zum Beispiel vor und nach einer Renovierung. Mit Maus, Finger und Tastatur bedienbar; ohne JavaScript stehen beide Bilder untereinander."
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "comparison"
+msgstr "Vergleich"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "before"
+msgstr "vorher"
+
+#: src-js/blocks/before-after/block.json
+msgctxt "block keyword"
+msgid "after"
+msgstr "nachher"
+
+#: src-js/blocks/before-after/block.json
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block keyword"
+msgid "images"
+msgstr "Bilder"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block title"
+msgid "Key figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block description"
+msgid "A number with a short label, for example members or hours of volunteering. It counts up gently if visitors allow motion."
+msgstr "Eine Zahl mit kurzer Beschriftung, zum Beispiel Mitglieder oder Stunden Ehrenamt. Sie zählt sanft hoch, wenn Besucher Bewegung zulassen."
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "number"
+msgstr "Zahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "statistic"
+msgstr "Statistik"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "figure"
+msgstr "Kennzahl"
+
+#: src-js/blocks/counter/block.json
+msgctxt "block keyword"
+msgid "counter"
+msgstr "Zähler"
+
+#: src-js/blocks/details/block.json
+msgctxt "block title"
+msgid "Details"
+msgstr "Details"
+
+#: src-js/blocks/details/block.json
+msgctxt "block description"
+msgid "Shows the details of a project, event, person or partner, for example date, venue, status or contact. Empty details are left out."
+msgstr "Zeigt die Angaben eines Projekts, einer Veranstaltung, einer Person oder eines Partners, zum Beispiel Datum, Ort, Status oder Kontakt. Leere Angaben entfallen."
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "details"
+msgstr "Angaben"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "facts"
+msgstr "Fakten"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "date"
+msgstr "Termin"
+
+#: src-js/blocks/details/block.json
+msgctxt "block keyword"
+msgid "venue"
+msgstr "Ort"
+
+#: src-js/blocks/details/block.json
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "status"
+msgstr "Status"
+
+#: src-js/blocks/details/block.json
+#: src-js/blocks/form/block.json
+msgctxt "block keyword"
+msgid "contact"
+msgstr "Kontakt"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block title"
+msgid "Donation box"
+msgstr "Spendenbox"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block description"
+msgid "Bank details from your organisation details with “Copy IBAN”, a QR code for banking apps, example amounts as suggestions and links to PayPal or donation platforms. No payment data is processed on your website."
+msgstr "Bankverbindung aus euren Vereinsdaten mit „IBAN kopieren“, QR-Code für Banking-Apps, Beispielbeträgen als Vorschlag und Links zu PayPal oder Spendenplattformen. Auf eurer Webseite werden keine Zahlungsdaten verarbeitet."
+
+#: src-js/blocks/donation/block.json
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "donation"
+msgstr "Spende"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "donate"
+msgstr "spenden"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "iban"
+msgstr "IBAN"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "bank"
+msgstr "Bank"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "qr"
+msgstr "QR"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "girocode"
+msgstr "GiroCode"
+
+#: src-js/blocks/donation/block.json
+msgctxt "block keyword"
+msgid "paypal"
+msgstr "PayPal"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block title"
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block description"
+msgid "Files from the media library for download. Format, size, date and description are added automatically; each detail can be switched off."
+msgstr "Dateien aus der Mediathek zum Herunterladen. Format, Größe, Datum und Beschreibung werden automatisch ergänzt; jede Angabe lässt sich abschalten."
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "download"
+msgstr "Download"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "file"
+msgstr "Datei"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "PDF"
+msgstr "PDF"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "documents"
+msgstr "Dokumente"
+
+#: src-js/blocks/downloads/block.json
+msgctxt "block keyword"
+msgid "statutes"
+msgstr "Satzung"
+
+#: src-js/blocks/downloads/block.json
+#: src-js/blocks/form-field/block.json
+#: src-js/blocks/form/block.json
+msgctxt "block keyword"
+msgid "form"
+msgstr "Formular"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block title"
+msgid "Event calendar"
+msgstr "Veranstaltungskalender"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block description"
+msgid "Month view of your events. Works without JavaScript; on small screens only the days with events are listed."
+msgstr "Monatsansicht eurer Veranstaltungen. Funktioniert ohne JavaScript; auf kleinen Bildschirmen stehen nur die Tage mit Terminen untereinander."
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "calendar"
+msgstr "Kalender"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "events"
+msgstr "Veranstaltungen"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "month"
+msgstr "Monat"
+
+#: src-js/blocks/event-calendar/block.json
+msgctxt "block keyword"
+msgid "dates"
+msgstr "Termine"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block title"
+msgid "Form field"
+msgstr "Formularfeld"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block description"
+msgid "A field of the form with label, optional help text and required marker. Checked again on the server when the form is sent."
+msgstr "Ein Feld des Formulars mit Beschriftung, freiwilligem Hilfetext und Pflicht-Kennzeichnung. Wird beim Senden auf dem Server erneut geprüft."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block keyword"
+msgid "field"
+msgstr "Feld"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block keyword"
+msgid "input"
+msgstr "Eingabe"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Text field"
+msgstr "Textfeld"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "A single line of text, for example a name."
+msgstr "Eine Textzeile, zum Beispiel ein Name."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Multi-line text field"
+msgstr "Mehrzeiliges Textfeld"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Space for a longer message."
+msgstr "Platz für eine längere Nachricht."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Checked for a valid address; also used as reply address."
+msgstr "Wird auf eine gültige Adresse geprüft und als Antwortadresse verwendet."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Phone number"
+msgstr "Telefonnummer"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Digits, spaces and + ( ) / - only."
+msgstr "Nur Ziffern, Leerzeichen und + ( ) / -."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Dropdown"
+msgstr "Auswahlliste"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Choose one of several options."
+msgstr "Eine von mehreren Möglichkeiten wählen."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Multiple choice"
+msgstr "Mehrfachauswahl"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Tick several options."
+msgstr "Mehrere Möglichkeiten ankreuzen."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Checkbox"
+msgstr "Kästchen zum Ankreuzen"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "A single tick box, for example to accept something."
+msgstr "Ein einzelnes Kästchen, zum Beispiel um etwas zu bestätigen."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Date"
+msgstr "Datum"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "A date with an optional earliest and latest day."
+msgstr "Ein Datum, wahlweise mit frühestem und spätestem Tag."
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation title"
+msgid "Privacy consent"
+msgstr "Datenschutz-Einwilligung"
+
+#: src-js/blocks/form-field/block.json
+msgctxt "block variation description"
+msgid "Required consent with a link to the privacy policy."
+msgstr "Pflicht-Einwilligung mit Link zur Datenschutzerklärung."
+
+#: src-js/blocks/form/block.json
+msgctxt "block title"
+msgid "Form"
+msgstr "Formular"
+
+#: src-js/blocks/form/block.json
+msgctxt "block description"
+msgid "Shows a contact or enquiry form. Spam protection without external services; messages are sent by email and only stored if you switch it on."
+msgstr "Zeigt ein Kontakt- oder Anfrageformular. Spamschutz ohne externe Dienste; Nachrichten gehen per E-Mail und werden nur gespeichert, wenn du es einschaltest."
+
+#: src-js/blocks/form/block.json
+msgctxt "block keyword"
+msgid "enquiry"
+msgstr "Anfrage"
+
+#: src-js/blocks/form/block.json
+msgctxt "block keyword"
+msgid "membership"
+msgstr "Mitgliedschaft"
+
+#: src-js/blocks/form/block.json
+msgctxt "block keyword"
+msgid "volunteer"
+msgstr "Ehrenamt"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block title"
+msgid "Gallery with filter"
+msgstr "Galerie mit Filter"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block description"
+msgid "A gallery whose images can be filtered by image category. Assign categories in the media library; without JavaScript all images are shown."
+msgstr "Eine Galerie, deren Bilder sich nach Bildkategorie filtern lassen. Die Kategorien vergibst du in der Mediathek; ohne JavaScript sind alle Bilder sichtbar."
+
+#: src-js/blocks/gallery-filter/block.json
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "gallery"
+msgstr "Galerie"
+
+#: src-js/blocks/gallery-filter/block.json
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "filter"
+msgstr "Filter"
+
+#: src-js/blocks/gallery-filter/block.json
+msgctxt "block keyword"
+msgid "categories"
+msgstr "Kategorien"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block title"
+msgid "Link to the full version"
+msgstr "Link zur ausführlichen Fassung"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block description"
+msgid "On a page in plain or easy-to-read language: link back to the full version. Appears only if this page is assigned as a version of another page."
+msgstr "Auf einer Seite in Einfacher oder Leichter Sprache: Link zurück zur ausführlichen Fassung. Erscheint nur, wenn diese Seite einer anderen Seite als Fassung zugeordnet ist."
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "easy-to-read"
+msgstr "leicht verständlich"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "plain language"
+msgstr "einfache Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "Leichte Sprache"
+msgstr "Leichte Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "Einfache Sprache"
+msgstr "Einfache Sprache"
+
+#: src-js/blocks/original-version/block.json
+msgctxt "block keyword"
+msgid "back"
+msgstr "zurück"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block title"
+msgid "Funding progress"
+msgstr "Finanzierungsstand"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block description"
+msgid "Shows how much of a project’s funding goal has been raised. Only real figures from the project are shown; without a goal nothing appears."
+msgstr "Zeigt, wie viel vom Finanzierungsziel eines Projekts gesammelt ist. Es erscheinen nur echte Zahlen aus dem Projekt; ohne Ziel erscheint nichts."
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "progress"
+msgstr "Fortschritt"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "funding"
+msgstr "Förderung"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "goal"
+msgstr "Ziel"
+
+#: src-js/blocks/progress/block.json
+msgctxt "block keyword"
+msgid "project"
+msgstr "Projekt"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block title"
+msgid "Filter"
+msgstr "Filter"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block description"
+msgid "Lets visitors filter the entries of the query loop it is in, for example by category or status. Works without JavaScript."
+msgstr "Lässt Besucher die Einträge des Abfrage-Loops filtern, in dem der Block steht, zum Beispiel nach Kategorie oder Status. Funktioniert ohne JavaScript."
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "category"
+msgstr "Kategorie"
+
+#: src-js/blocks/query-filter/block.json
+msgctxt "block keyword"
+msgid "query"
+msgstr "Abfrage"
+
+#: src-js/blocks/slide/block.json
+msgctxt "block title"
+msgid "Slide"
+msgstr "Slide"
+
+#: src-js/blocks/slide/block.json
+msgctxt "block description"
+msgid "One slide of a slider. It can contain images, text, buttons or a whole section."
+msgstr "Eine Slide eines Sliders. Sie kann Bilder, Text, Schaltflächen oder einen ganzen Abschnitt enthalten."
+
+#: src-js/blocks/slider/block.json
+msgctxt "block title"
+msgid "Slider"
+msgstr "Slider"
+
+#: src-js/blocks/slider/block.json
+msgctxt "block description"
+msgid "Slideshow or carousel for images, cards, quotes or posts. Accessible by keyboard, without dragging and without JavaScript; automatic playback is off by default."
+msgstr "Slideshow oder Karussell für Bilder, Karten, Zitate oder Beiträge. Per Tastatur, ohne Ziehen und ohne JavaScript bedienbar; automatisches Abspielen ist standardmäßig aus."
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "slideshow"
+msgstr "Slideshow"
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "carousel"
+msgstr "Karussell"
+
+#: src-js/blocks/slider/block.json
+msgctxt "block keyword"
+msgid "slides"
+
+msgstr "Slides"

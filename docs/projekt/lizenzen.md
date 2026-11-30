@@ -1,6 +1,6 @@
 # Lizenzregister
 
-Stand: 27.11.2026 · Status: **Gerüst** (Phase 1b). Es ist noch kein Code und keine Abhängigkeit im Repository installiert. Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
+Stand: 29.11.2026 · Status: **in Pflege** (Phase 7: Demo-Sets ergänzt; Phase 5b: Vorschaubilder ergänzt; Phase 5a: Vorlagenmedien ergänzt; Phase 3: Schriften, Wellenform, Platzhalterbilder; zuvor Gerüst aus Phase 1b). Grundlage: ADR-012 (Lizenz), ADR-010 (Schriften), ADR-011 (Demomedien), Projektauftrag Abschnitt 45, Ergänzung E10.
 
 ## Regeln
 
@@ -15,8 +15,8 @@ Stand: 27.11.2026 · Status: **Gerüst** (Phase 1b). Es ist noch kein Code und k
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Theme `vereinswerk` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
-| Plugin `vereinswerk-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; Bestätigung in E10 | vorläufig bestätigt |
+| Theme `wir-mittendrin` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; endgültig mit Freigabe 14 (29.11.2026) | entschieden |
+| Plugin `wir-mittendrin-core` | – (noch kein Release) | GPL-2.0-or-later | ja | ADR-012; endgültig mit Freigabe 14 (29.11.2026) | entschieden |
 | Interne Pakete `packages/*` (admin-ui, tokens, contrast, icons) | – | GPL-2.0-or-later (vorgesehen) | ja | Plan Abschnitt 5, ADR-012 | geplant |
 | Dokumentation `docs/` | – | offen (eigene Lizenz für Doku nicht festgelegt) | – | – | offen |
 
@@ -37,6 +37,9 @@ Lizenzen laut `npm view <paket> license`, abgefragt am 27.11.2026 (angegeben ist
 | `@axe-core/playwright` – Auslieferung: Entwicklung | 4.14.1 | MPL-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | `@lhci/cli` (Lighthouse CI) – Auslieferung: Entwicklung | 0.16.1 | Apache-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | ESLint, Stylelint, Prettier, Jest – Auslieferung: Entwicklung | über `@wordpress/scripts` | zu prüfen | zu prüfen | – | geplant, Lizenz zu prüfen |
+| `smtp-server` (SMTP-Testempfänger, ADR-024) – Auslieferung: Entwicklung | 3.21.7 | MIT-0 | ja | npm-Registry | **verwendet** (Teilphase 6b) |
+| `mailparser` (SMTP-Testempfänger) – Auslieferung: Entwicklung | 3.15.0 | MIT | ja | npm-Registry | **verwendet** (Teilphase 6b) |
+| `jsqr` (Prüfung der QR-Codes in Vitest und E2E) – Auslieferung: Entwicklung | 1.4.0 | Apache-2.0 | nur Entwicklung, nicht ausgeliefert | npm-Registry | **verwendet** (Teilphase 6b) |
 
 ## 3. Geplante PHP-Abhängigkeiten (Composer/Packagist)
 
@@ -44,9 +47,9 @@ Lizenzen laut Packagist-Metadaten (`https://repo.packagist.org/p2/<vendor>/<pake
 
 | Bestandteil | Version (Abfrage) | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 | --- | --- | --- | --- | --- | --- |
-| `bacon/bacon-qr-code` (EPC-QR-Code, ADR-008) – Auslieferung: Paket (Plugin, mit Namespace-Prefix via Strauss) | v3.1.1 | BSD-2-Clause | ja (permissive Lizenz; Copyright-Hinweis mitliefern) | Packagist p2 | geplant, Lizenz laut Registry geprüft; Bibliothekswahl noch offen |
-| `dasprid/enum` (Abhängigkeit von `bacon/bacon-qr-code` laut `require`) – Auslieferung: Paket (transitiv) | 1.0.7 | BSD-2-Clause | ja (Copyright-Hinweis mitliefern) | Packagist p2 | geplant, Lizenz laut Registry geprüft |
-| `brianhenryie/strauss` (Namespace-Prefixing) – Auslieferung: Entwicklung | 0.32.0 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |
+| `bacon/bacon-qr-code` (EPC-QR-Code, ADR-008) – Auslieferung: Paket (Plugin `lib/bacon-qr-code`, nur Encoder/Common/Exception, Namespace-Prefix `WirMittendrin\Core\Vendor\` via Strauss; einzige Änderung: Kommentarzeile `phpcs:disable` für die Plugin-Check-Regel zu Ausnahmetexten) | 3.0.1 | BSD-2-Clause | ja (Copyright-Hinweis mitgeliefert: `lib/bacon-qr-code/LICENSE`) | Packagist; `tools/vendor/qr/` | **ausgeliefert** (Teilphase 6b) |
+| `dasprid/enum` (Abhängigkeit von `bacon/bacon-qr-code`) – Auslieferung: Paket (Plugin `lib/dasprid-enum`, mit Prefix) | 1.0.7 | BSD-2-Clause | ja (Copyright-Hinweis mitgeliefert: `lib/dasprid-enum/LICENSE`) | Packagist | **ausgeliefert** (Teilphase 6b) |
+| `brianhenryie/strauss` (Namespace-Prefixing) – Auslieferung: Entwicklung | 0.22.4 | MIT | ja | Packagist; nur in `tools/vendor/qr/composer.json` | **verwendet** (Teilphase 6b) |
 | `wp-coding-standards/wpcs` – Auslieferung: Entwicklung | 3.4.1 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |
 | `phpcompatibility/phpcompatibility-wp` – Auslieferung: Entwicklung | 2.1.8 | LGPL-3.0-or-later (im minifizierten p2-Format vom Vorgängereintrag geerbt; im Repository zu bestätigen) | Bewertung zu prüfen; nur Entwicklung | Packagist p2 | geplant, Lizenz zu prüfen |
 | `phpstan/phpstan` – Auslieferung: Entwicklung | 2.3.7 | MIT | ja | Packagist p2 | geplant, Lizenz laut Registry geprüft |
@@ -58,31 +61,40 @@ Hinweis: Die Versionsangaben aus den Registry-Abfragen sind nicht mit der Kompat
 
 ## 4. Schriften
 
-Geprüft am 27.11.2026 im Repository `google/fonts` (Branch `main`): `ofl/<familie>/METADATA.pb` (Feld `license: "OFL"`) und `ofl/<familie>/OFL.txt` („licensed under the SIL Open Font License, Version 1.1“). Die Schriften werden **nicht** über Google Fonts geladen, sondern lokal ausgeliefert (ADR-010). Bezugsquelle und Version der gebündelten Dateien werden in Phase 3 festgelegt.
+Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit `5026800714d07231937d92eb4cceabf06e05d74e` (`tools/fonts/fonts.json`). **Verarbeitung:** `tools/fonts/build-fonts.py` (fonttools 4.60.1, brotli 1.1.0): Achsen außer `wght` fixiert, Teilmenge Latin + Latin-Ext (Unicode-Bereiche in `fonts.json`), WOFF2 ohne Hinting. Nach OFL-1.1 ist das Ergebnis eine „Modified Version“; keine der gebündelten Familien führt einen Reserved Font Name (geprüft in `OFL.txt`), die Namen dürfen also bleiben. Ausgeliefert wird je Familie `OFL.txt` mit Copyright-Zeile in `themes/wir-mittendrin/assets/fonts/<familie>/`. Die Schriften werden **nicht** über Google Fonts geladen (keine externen Anfragen, geprüft in `tests/visual/`).
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Figtree (Design 1, Überschriften) | offen | OFL-1.1 | nicht als Codelizenz zu bewerten; OFL-1.1 erlaubt die Bündelung mit Software bei Beilage des Lizenztexts (Bedingung 2 der OFL-1.1) – Einordnung zu bestätigen | google/fonts `ofl/figtree`; Upstream github.com/erikdkennedy/figtree; Copyright 2022 The Figtree Project Authors | geplant, Lizenz geprüft |
-| Source Sans 3 (Design 1, Text) | offen | OFL-1.1, **Reserved Font Name „Source“** | wie Figtree; **zusätzlich zu prüfen:** ob ein Subset (Latin + Latin-Ext, Plan 16) als „Modified Version“ den reservierten Namen nicht tragen darf (Bedingung 3 der OFL-1.1: gilt nur für den primären, Nutzern angezeigten Schriftnamen) | google/fonts `ofl/sourcesans3`; Upstream github.com/adobe-fonts/source-sans; Copyright 2010–2020 Adobe | geplant, Lizenz geprüft, RFN-Frage offen |
-| Fraunces (Design 2, Überschriften) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/fraunces`; Upstream github.com/undercasetype/Fraunces; Copyright 2018 The Fraunces Project Authors | geplant, Lizenz geprüft |
-| Inter (Design 2, Text) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/inter`; Upstream github.com/rsms/inter; Copyright 2020 The Inter Project Authors | geplant, Lizenz geprüft |
-| Atkinson Hyperlegible Next (Design 3) | offen | OFL-1.1 | wie Figtree | google/fonts `ofl/atkinsonhyperlegiblenext`; Upstream github.com/googlefonts/atkinson-hyperlegible-next; Copyright 2020–2024 The Atkinson Hyperlegible Next Project Authors | geplant, Lizenz geprüft |
-| Open Sans (Design 4 „Tradition“, Text und Überschriften; ersetzt die Schriftdateien der Referenzseite) | offen (variable Schrift `OpenSans[wdth,wght]`) | OFL-1.1 (kein Reserved Font Name im Lizenztext) | wie Figtree | google/fonts `ofl/opensans` (METADATA.pb `license: "OFL"`, OFL.txt: „Copyright 2020 The Open Sans Project Authors“), geprüft am 27.11.2026 | geplant, Lizenz geprüft |
-| Schrift Design 4 „Tradition“ | offen | zu prüfen | zu prüfen | ergibt sich aus der Analyse der Referenzseite (Phase 1b); Originalschrift nur bei nachgewiesener Lizenz, sonst OFL-Alternative | offen |
-
-Bei Auslieferung: `assets/fonts/{familie}/LICENSE` (OFL-Text inkl. Copyright-Zeile) je Familie (Plan Abschnitt 5).
+| Figtree (Gemeinschaft, Überschriften) | google/fonts `5026800714`, Figtree[wght].ttf → `figtree-normal.woff2` (wght 400–800) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/figtree` am angegebenen Commit; Copyright 2022 The Figtree Project Authors | **ausgeliefert** (Phase 3) |
+| Nunito Sans (Gemeinschaft, Text; ersetzt Source Sans 3, ADR-010) | google/fonts `5026800714`, NunitoSans[YTLC,opsz,wdth,wght] + Italic → `nunito-sans-{normal,italic}.woff2` (wght 400–700; opsz 12, YTLC 500, wdth 100 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/nunitosans` am angegebenen Commit; Copyright 2016 The Nunito Sans Project Authors; kein Reserved Font Name | **ausgeliefert** (Phase 3) |
+| Fraunces (Lebensfreude, Überschriften) | google/fonts `5026800714`, Fraunces[SOFT,WONK,opsz,wght] → `fraunces-normal.woff2` (wght 400–800; opsz 72, SOFT 50, WONK 0 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/fraunces` am angegebenen Commit; Copyright 2018 The Fraunces Project Authors | **ausgeliefert** (Phase 3) |
+| Inter (Lebensfreude, Text) | google/fonts `5026800714`, Inter[opsz,wght] + Italic → `inter-{normal,italic}.woff2` (wght 400–700; opsz 14 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/inter` am angegebenen Commit; Copyright 2020 The Inter Project Authors | **ausgeliefert** (Phase 3) |
+| Atkinson Hyperlegible Next (Klarheit) | google/fonts `5026800714`, AtkinsonHyperlegibleNext[wght] + Italic → `atkinson-hyperlegible-next-{normal,italic}.woff2` (wght 400–800) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/atkinsonhyperlegiblenext` am angegebenen Commit; Copyright 2020–2024 The Atkinson Hyperlegible Next Project Authors | **ausgeliefert** (Phase 3) |
+| Open Sans (Tradition; ersetzt die Schriftdateien der Referenzseite) | google/fonts `5026800714`, OpenSans[wdth,wght] + Italic → `open-sans-{normal,italic}.woff2` (wght 400–700; wdth 100 fest) | OFL-1.1 | Bündelung mit Software erlaubt bei Beilage des Lizenztexts (OFL-1.1 Bedingung 2); keine Codelizenz-Kollision | `ofl/opensans` am angegebenen Commit; Copyright 2020 The Open Sans Project Authors; kein Reserved Font Name | **ausgeliefert** (Phase 3) |
+| Source Sans 3 | – | OFL-1.1, Reserved Font Name „Source“ | – | – | **nicht verwendet** (ersetzt durch Nunito Sans, ADR-010) |
 
 ## 5. Icons
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Eigenes lokales Icon-Set (`themes/vereinswerk/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen |
+| Eigenes lokales Icon-Set (`themes/wir-mittendrin/assets/icons/`, Registrierung über die Icon-API, Plan 3) | – | zu prüfen | zu prüfen | Quelle (selbst erstellt oder Drittset) noch nicht festgelegt | offen; **in Phase 3 werden keine Icons ausgeliefert** (die Designs nutzen keine Symbole). Festlegung mit den Modulen in Phase 5 |
+| Icons der WordPress-Oberfläche (`@wordpress/icons`, Menü-Button, Editor) | mit WordPress 7.1 | GPL-2.0-or-later | ja | Teil von WordPress, nicht von Wir-mittendrin ausgeliefert | genutzt |
 
 ## 6. Demomedien
 
 | Bestandteil | Version | Lizenz | GPL-kompatibel | Quelle/Nachweis | Status |
 |---|---|---|---|---|---|
-| Demo-Sets `demo/{design}/` | – | CC0 oder selbst erstellt (ADR-011) | – | Lizenznachweis je Datei in `demo/{design}/` | noch keine Medien vorhanden |
+| Fotos der Demo-Sets Gemeinschaft, Lebensfreude, Klarheit (`plugins/wir-mittendrin-core/demo/{set}/medien/*.webp`, je 10 Fotos, zusammen 4,6 MB) | Phase 7 | CC0 1.0 (WordPress-Fotoverzeichnis, wordpress.org/photos) | ja | Auswahl von Hand über Kontaktbögen (`tools/demo/find-photos.mjs`), IDs in `tools/demo/fetch-media.mjs`; Quelle je Datei in `tools/demo/sets/{set}.credits.json` und `demo/{set}/LIZENZEN.md`; ohne Gesichter und ohne Marken; zugeschnitten und nach WebP umgewandelt (`tools/demo/convert-media.py`, Budget 2 MB je Set). Grundlage ist die Lizenzangabe des Verzeichnisses, keine Rechtsprüfung | **ausgeliefert** |
+| Bilder des Demo-Sets Tradition (`demo/tradition/medien/*.webp`), Logos aller Sets (`demo/{set}/medien/logo.png`) | Phase 7 | CC0 (selbst erstellt) | ja | `tools/demo/placeholders.py`: gestaltete Platzhalter mit sichtbarem Hinweis „Platzhalter“; Tradition bewusst ohne Fotos, weil dort die Bilder des Vereins hingehören (A37.17) | **ausgeliefert** |
+| Gemeinsame Dateien der Demo-Sets (`demo/_shared/`: person-1…6.jpg, partner-1…6.png, `dokumente/*.pdf`) | Phase 7 | CC0 (selbst erstellt) | ja | Personenbilder als abstrakte Silhouetten, Partnerlogos aus Grundformen, PDFs mit `tools/demo/make-pdfs.py` (als Beispiel gekennzeichnet) | **ausgeliefert** |
+| Platzhalterbilder der Bewertungsseite (`tests/fixtures/review-site/media/*.jpg`, `logo.png`) | Phase 3 | CC0 (selbst erstellt, abstrakte Formen, sichtbarer Platzhalterhinweis) | ja | erzeugt mit `tools/fixtures/make-placeholders.py` (reproduzierbar); nur Testdaten, nicht im Produkt | **vorhanden** |
+| Wellenform `themes/wir-mittendrin/assets/images/welle.svg` | Phase 3 | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet; Abweichung A14) | ja | eigene Pfaddefinition, keine Übernahme von der Referenzseite | **ausgeliefert** |
+| Platzhalterbilder der Vorlagen `themes/wir-mittendrin/assets/images/vorlagen/*.jpg` (banner, fest, garten, gemeinschaft, hochformat) | Phase 4b-2 | CC0 (selbst erstellt aus den Platzhaltern der Bewertungsseite, abstrakte Formen) | ja | abgeleitet aus `tests/fixtures/review-site/media/` (`tools/fixtures/make-placeholders.py`); die Prüfung vor dem Veröffentlichen erkennt sie als Platzhalter | **ausgeliefert** |
+| Bilder der Beispielinhalte `plugins/wir-mittendrin-core/assets/samples/` (avatar-1…6.jpg, logo-1…6.png, projekt-1…3.jpg, termin-1…2.jpg; zusammen 176 KB) | Phase 6a | CC0 (selbst erstellt) | ja | `tools/fixtures/make-module-samples.py`: Personen als abstrakte Silhouetten (keine echten Personen), Logos aus Grundformen ohne Text und ohne echte Marken; Projekt- und Terminbilder sind Kopien der Platzhalterbilder der Vorlagen | **ausgeliefert** |
+| Partner-Logos `vorlagen/logo-1.svg` … `logo-3.svg` und Kartenbild `vorlagen/karte.svg` | Phase 5a | GPL-2.0-or-later (Teil des Themes, selbst gezeichnet: einfache Formen und Text „Logo“ bzw. stilisierte Karte ohne echte Geodaten) | ja | eigene SVG-Pfade, keine Übernahme fremder Logos oder Kartendienste | **ausgeliefert** |
+| Vorlagenvideo `themes/wir-mittendrin/assets/videos/vorlage.mp4` (52 KB, ohne Ton) und Standbild `vorlagen/video-poster.jpg` | Phase 5a | CC0 (selbst erzeugt) | ja | mit FFmpeg aus synthetischen Quellen (`lavfi`, Farbverläufe und Formen) erzeugt, H.264; Standbild = Bild bei Sekunde 2; kein fremdes Material | **ausgeliefert** |
+| Vorschaubilder der Vorlagen `themes/wir-mittendrin/assets/previews/*.webp` (113 Dateien, 0,55 MB) und `manifest.json` | Phase 5b | GPL-2.0-or-later (Teil des Themes) | ja | Bildschirmfotos der eigenen Vorlagen im Design „Gemeinschaft“, erzeugt mit `tools/patterns/previews.mjs`; enthalten nur die oben genannten eigenen Platzhalterbilder, eigene Schriften (OFL, siehe oben) und Beispieltexte | **ausgeliefert** |
+| Test-PDF `tests/fixtures/files/satzung.pdf` (193 Byte) | Phase 5b | CC0 (selbst erstellt, leere Seite) | ja | minimale PDF-Datei für die E2E-Tests des Blocks „Downloads“; nur Testdaten, nicht im Produkt | **vorhanden** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

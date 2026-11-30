@@ -1,0 +1,29 @@
+/* Vorschau eines Formularfelds im Editor. */
+.wm-field {
+	display: grid;
+	gap: 0.25em;
+	margin-block: 0 1em;
+
+	.wm-field__label {
+		font-weight: 700;
+	}
+
+	.wm-field__help {
+		font-size: 0.875em;
+		opacity: 0.85;
+	}
+
+	input:not([type="checkbox"]),
+	select,
+	textarea {
+		width: 100%;
+		min-height: 44px;
+		pointer-events: none;
+	}
+
+	.wm-field__option {
+		display: flex;
+		gap: 0.5em;
+		align-items: flex-start;
+	}
+}

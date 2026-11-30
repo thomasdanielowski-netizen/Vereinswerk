@@ -1,14 +1,14 @@
-# Testkatalog Vereinswerk
+# Testkatalog Wir-mittendrin
 
-Stand: 27.11.2026 · Projektphase: 1b · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
+Stand: 28.11.2026 · Projektphase: 5a (Ergebnisse in den Abschnitten „Ergebnisse Phase 3“, „Ergebnisse Phase 4a“ und „Ergebnisse Phase 5a“; Ergebnisse 4b stehen in den Phasenberichten 4b-1 und 4b-2) · Grundlage: Entwicklungsplan Abschnitt 20 (Teststrategie) und 27.2
 
 Verwandte Dokumente: [Backlog](../projekt/backlog.md) · [Anforderungsmatrix](../projekt/anforderungsmatrix.md) · [Entwicklungsplan](../entwicklungsplan.md) · Protokolle: `docs/tests/manuell.md`, `docs/tests/nutzertests/`, `docs/tests/performance.md` (entstehen ab Phase 2)
 
 ## 1. Zweck
 
-Der Testkatalog beschreibt **alle Test-IDs**, die im Backlog und in der Anforderungsmatrix als Abnahmetests verwendet werden: Kurzbeschreibung, Art (automatisiert / manuell / Nutzertest), Werkzeug, Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird, aktueller Status und die zugeordneten Anforderungen. Die 21 Nutzerszenarien sind in Abschnitt 5 vollständig ausformuliert.
+Der Testkatalog beschreibt **alle Test-IDs**, die im Backlog und in der Anforderungsmatrix als Abnahmetests verwendet werden: Kurzbeschreibung, Art (automatisiert / manuell / Nutzertest), Werkzeug, Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird, aktueller Status und die zugeordneten Anforderungen. Die 22 Nutzerszenarien sind in Abschnitt 5 vollständig ausformuliert.
 
-Zum Stand 27.11.2026 ist **kein Test durchgeführt**; alle Tests haben den Status „geplant“. Es existiert noch kein Programmcode (Phase 1b).
+Seit Phase 2 werden Tests durchgeführt. Dieser Katalog definiert die Tests (Spalte „Status“ = Definitionsstand); der Teststatus je Anforderung steht im Backlog, die Nachweise (CI-Lauf) im jeweiligen Phasenbericht und im Abschnitt „Ergebnisse Phase 3“.
 
 ## 2. Ehrliche Statuskennzeichnung (verbindlich, Plan §20 und Ergänzung 11)
 
@@ -17,7 +17,7 @@ Jeder Test trägt in Backlog, Katalog und Phasenberichten **genau einen** Status
 | Status | Pflichtangaben |
 |---|---|
 | geplant | – |
-| automatisiert – bestanden | CI-Lauf bzw. Commit-Hash |
+| geplant | CI-Lauf bzw. Commit-Hash |
 | automatisiert – fehlgeschlagen | CI-Lauf bzw. Commit-Hash, Verweis auf Fehler/Backlog |
 | manuell – bestanden | Person (ggf. Pseudonym), Datum, Gerät/Browser/Hilfstechnik |
 | manuell – fehlgeschlagen | Person, Datum, Gerät/Browser/Hilfstechnik, Befund |
@@ -41,7 +41,7 @@ Regeln:
 | T-PERF-\* | automatisiert | Lighthouse CI gegen wp-env mit festen Demoinhalten, Asset-Inventar | Core Web Vitals, Budgets, bedarfsabhängiges Laden |
 | T-SEC-\* | automatisiert | PHPUnit-/Playwright-Negativtests, PHPCS-Security, PHPStan, composer/npm audit, Secret-Scan | Sicherheit und Nicht-Öffentlichkeit |
 | T-MAN-\* | manuell | Checklisten (docs/tests/manuell.md), echte Browser/Geräte/Hilfstechnik, Reviews | Was nicht (vollständig) automatisierbar ist |
-| T-USER-01 … T-USER-21 | Nutzertest | Protokolle in docs/tests/nutzertests/ mit 3–5 realen Testpersonen ohne Technikkenntnisse | Benutzerfreundlichkeit (12 Szenarien PA 43 + 9 Szenarien E11) |
+| T-USER-01 … T-USER-22 | Nutzertest | Protokolle in docs/tests/nutzertests/ mit 3–5 realen Testpersonen ohne Technikkenntnisse | Benutzerfreundlichkeit (12 Szenarien PA 43 + 9 Szenarien E11 + T-USER-22 „Galerie erstellen“) |
 
 Wildcard-Verweise in anderen Dokumenten (z. B. ADRs) bedeuten: `T-VIS-SITE-*` = T-VIS-SITE-GEMEINSCHAFT, T-VIS-SITE-LEBENSFREUDE, T-VIS-SITE-KLARHEIT, T-VIS-SITE-TRADITION; `T-UNIT-DEMO-*` = T-UNIT-DEMO-FINGERPRINT, T-UNIT-DEMO-USAGE.
 
@@ -49,7 +49,7 @@ Wildcard-Verweise in anderen Dokumenten (z. B. ADRs) bedeuten: `T-VIS-SITE-*` = 
 
 Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgeführt wird; danach läuft er in jeder folgenden Phase mit (Regressionsschutz). Spalte „Anforderungen“: Backlog-IDs, die den Test als Abnahmetest nennen.
 
-### 4.1 Unit-, Integrations- und statische Prüfungen (T-UNIT-\*) – 64 Tests
+### 4.1 Unit-, Integrations- und statische Prüfungen (T-UNIT-\*) – 69 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -69,11 +69,11 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-LICENSE-REGISTER | Jede Abhängigkeit, Schrift, Icon- und Mediendatei ist in docs/projekt/lizenzen.md mit Lizenz eingetragen | automatisiert | CI-Skript (composer/npm licenses, Dateiscan) | 3 | geplant | A04.87, A17.25, A32.15, A37.18, A45.12, A46.33, E10.08 |
 | T-UNIT-CONTRAST | Kontrastberechnung korrekt; alle Token-Kontrastpaare jedes Designs ≥ WCAG AA | automatisiert | Jest (@wordpress/scripts) + Kontrast-Validator (packages/contrast) | 3 | geplant | A04.03, A04.30–A04.35, A04.45, A04.52, A17.16, A29.10, A43.02, A44.19 |
 | T-UNIT-TOKENS | Alle Style Variations definieren denselben semantischen Token-Satz mit gültigen Werten | automatisiert | PHPUnit/JSON-Prüfskript | 3 | geplant | A04.30–A04.34, A04.92, A17.02–A17.14, A44.09 |
-| T-UNIT-DESIGN-MANIFEST | design.json gegen Schema gültig; Testdesign per Filter vereinswerk_designs registrierbar | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 3 | geplant | A41.08, A41.16 |
+| T-UNIT-DESIGN-MANIFEST | design.json gegen Schema gültig; Testdesign per Filter wir_mittendrin_designs registrierbar | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 3 | geplant | A41.08, A41.16 |
 | T-UNIT-DESIGN-SNAPSHOT | Design-Manager: Snapshot und Wiederherstellung von Global Styles, Template Parts und Designeinstellungen | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A04.95–A04.96, A43.03, E09.02–E09.04, E09.06–E09.08 |
 | T-UNIT-DESIGN-RESET | Design-Reset löscht nur Snapshot/Global-Styles-Anpassungen dieses Designs und legt Backup an | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A04.99 |
 | T-UNIT-MODE | Moduswechsel Einsteiger/Experte ändert keine gespeicherten Werte; Standard ist Einsteiger | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A06.01–A06.02, A06.22 |
-| T-UNIT-ORG | Organisationskern vereinswerk_organization: versionsgeführte Registrierung, neuere Version gewinnt, Block-Bindings-Quelle | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.18 |
+| T-UNIT-ORG | Organisationskern wir_mittendrin_organization: versionsgeführte Registrierung, neuere Version gewinnt, Block-Bindings-Quelle | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.18 |
 | T-UNIT-CPT-PROJECT | vw_project: Registrierung, Meta-Schema, Sanitizing, Capabilities, feste Statusbegriffe | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A03.30, A18.01–A18.22, A43.03 |
 | T-UNIT-CPT-EVENT | vw_event: Registrierung, Meta-Schema, Termin-Tabelle (dbDelta, Indizes) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A03.31, A20.01–A20.18 |
 | T-UNIT-EVENT-RECURRENCE | Wiederholungsregeln inkl. Ausnahmen, Ablösung und Sommerzeit-Grenzfällen | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A20.18, A20.28–A20.29 |
@@ -89,9 +89,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-CRYPTO-KEYRING | Umschlagverschlüsselung: Ver-/Entschlüsselung, KEK-/DEK-Rotation, Wiederherstellungsschlüssel, Prüfwert, Salt-Änderung | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A25.33, E07.02–E07.06 |
 | T-UNIT-MAIL-HEADER | Schutz vor Header-Injection bei Bestätigungs- und Benachrichtigungs-E-Mails | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A25.29 |
 | T-UNIT-IMPORT-VALIDATION | Importdateien gegen versioniertes Schema; ungültige/fremde Formate abgelehnt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.03, A36.05, A36.07, A36.10 |
-| T-UNIT-EXPORT-FORMAT | Exportformate vereinswerk-settings/-design/-patterns v1 mit schema_version, generator, Prüfsumme | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.02–A36.07 |
+| T-UNIT-EXPORT-FORMAT | Exportformate wir-mittendrin-settings/-design/-patterns v1 mit schema_version, generator, Prüfsumme | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A36.02–A36.07 |
 | T-UNIT-BACKUP-SETTINGS | Automatisches Einstellungs-Backup vor Import/Veröffentlichen; Aufbewahrung der letzten 10 | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | A35.08, A36.09 |
-| T-UNIT-DEMO-FINGERPRINT | Demo-Import speichert _vereinswerk_demo und Fingerabdruck je Objekt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A37.21, Q2.01 |
+| T-UNIT-DEMO-FINGERPRINT | Demo-Import speichert _wir_mittendrin_demo und Fingerabdruck je Objekt | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | A37.21, Q2.01 |
 | T-UNIT-DEMO-USAGE | Verwendungsprüfung erkennt Nutzung von Demo-Objekten außerhalb der Demo (Blöcke, Bilder, Menüs, Parts, Optionen, Meta) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 7 | geplant | Q2.02–Q2.03 |
 | T-UNIT-MIGRATION-SCHEMA | Datenmigrationen idempotent, schrittweise, fortsetzbar; Backup und Rollback je Schritt; Fixtures je Schema-Version | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A41.03, A41.05, E07.05, E08.07, E08.12 |
 | T-UNIT-UPDATE-SIGNATURE | Ed25519-Signatur von Manifest und Paket sowie SHA-256 werden geprüft; ungültig = Abbruch | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | E08.01–E08.02 |
@@ -102,7 +102,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-SCHEMA-JSONLD | JSON-LD für Organisation, Beitrag, Veranstaltung, Breadcrumbs valide | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Schema-Validator | 6 | geplant | A31.10, A31.14 |
 | T-UNIT-CAPABILITIES | Capability-Matrix: keine neuen Rollen, eigene Caps je Inhaltstyp korrekt vergeben | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | A03.12, A34.03 |
 | T-UNIT-ESCAPING | Ausgaben aller Blöcke/Templates kontextbezogen escaped (Payload-Fixtures) | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 5 | geplant | A33.04 |
-| T-UNIT-USAGE-INDEX | Verwendungsindex _vereinswerk_usage zählt Komponenten/Stile korrekt bei save_post | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | E04.15 |
+| T-UNIT-USAGE-INDEX | Verwendungsindex _wir_mittendrin_usage zählt Komponenten/Stile korrekt bei save_post | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 4b | geplant | E04.15 |
 | T-UNIT-INHERITANCE | Vererbung: nur Überschreibungen gespeichert; CSS-Variablen mit globalem Fallback | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Jest (@wordpress/scripts) | 4b | geplant | E04.01–E04.02 |
 | T-UNIT-HELP-INDEX | Jede registrierte Einstellung hat Label, Hilfetext und help_anchor; Hilfe-Index baut fehlerfrei | automatisiert | PHPUnit + Build-Prüfskript | 4b | geplant | A05.33, A05.50, A06.06, A39.02–A39.06, A46.06, E05.03 |
 | T-UNIT-SEARCH-SETTINGS | Einstellungssuche findet Labels, Hilfetexte und Synonyme (z. B. „Logo größer“) | automatisiert | Jest (@wordpress/scripts) | 4b | geplant | A05.46 |
@@ -117,15 +117,20 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-UNIT-OPTIMISTIC-LOCK | Schreib-APIs verlangen revision/ETag (If-Match); Abweichung ergibt HTTP 409 | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 2 | geplant | Q3.03–Q3.04 |
 | T-UNIT-PREVIEW-NOWRITE | Designvorschau führt keine Datenbank-Schreibvorgänge aus | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Query-Log) | 4b | geplant | E09.11 |
 | T-UNIT-BACKLOG-CONSISTENCY | Backlog-IDs in Matrix vorhanden, Test-IDs im Testkatalog vorhanden, keine doppelten IDs | automatisiert | tools/check-backlog (ab Phase 2; in 1b einmalig per Skript) | 1b | geplant | E12.12 |
+| T-UNIT-HEADER-STICKY | Kopfbereich beim Scrollen: vier Einstellungen im Expertenmodus (leer = Design), Schemaprüfung, Körperklassen, Skript nur bei fixiertem Kopf, Tokens in allen Designs, keine festen Höhen im CSS | automatisiert | PHPUnit | 7 | geplant | A15.33, A15.35 |
+| T-UNIT-TOOLBAR-SETTINGS | Einstellungen der Werkzeugleiste in der Registry: Standardwerte, Validierung, Kontrastprüfung der gewählten Farben, keine doppelten Einstellungen | automatisiert | PHPUnit | 7 | geplant | W01.14, W02.05, W02.08, W09.02, W09.08–W09.10, W11.04, W11.10 |
+| T-UNIT-TOOLBAR-LANGVERSIONS | Zuordnung von Fassungen in Einfacher und Leichter Sprache: nur veröffentlichte Seiten, kein Schalter ohne Fassung, verträglich mit Polylang/WPML | automatisiert | PHPUnit | 7 | geplant | W07.03–W07.04, W07.06 |
+| T-UNIT-TOOLBAR-ASSISTANT | Hinweise des Barrierefreiheits-Assistenten zur Werkzeugleiste und Hinweis „kein Nachweis der WCAG-Konformität“ | automatisiert | PHPUnit | 7 | geplant | W10.01–W10.08 |
+| T-UNIT-TOOLBAR-SPEECH | Vorlesen: nur Stimmen mit localService, Sprache aus lang, Absatzliste ohne Navigation, dekorative und versteckte Inhalte | automatisiert | Vitest | 7 | geplant | W03.02, W03.12, W03.14, W03.18 |
 
-### 4.2 End-to-End-Tests (T-E2E-\*) – 84 Tests
+### 4.2 End-to-End-Tests (T-E2E-\*) – 95 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
 | T-E2E-THEME-NO-PLUGIN | Theme ohne Plugin: alle Templates/Core-Patterns fehlerfrei; plugin-abhängige Elemente gekennzeichnet | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 2 | geplant | A03.01, A03.20, A03.38–A03.39, A44.07, A44.13, A46.04, E03.14 |
 | T-E2E-PLUGIN-NO-THEME | Plugin mit fremdem Block-Theme (Twenty Twenty-Five): Blöcke und Module funktionsfähig, eigenes Menü | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 2 | geplant | A03.28–A03.29, A44.08 |
-| T-E2E-PLUGIN-DEACTIVATE | Plugin deaktivieren und reaktivieren: keine Daten verloren, keine Fehler | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.18, A05.28, E09.09 |
-| T-E2E-THEME-SWITCH | Wechsel zu Twenty Twenty-Five und zurück: Inhalte, Meta, Optionen, Menüs erhalten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.18, A03.37, A46.07, E09.10 |
+| T-E2E-PLUGIN-DEACTIVATE | Plugin deaktivieren und reaktivieren: keine Daten verloren, keine Fehler | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 6 | geplant | A03.18, A05.28, E09.09 |
+| T-E2E-THEME-SWITCH | Wechsel zu Twenty Twenty-Five und zurück: Inhalte, Meta, Optionen, Menüs erhalten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 6 | geplant | A03.18, A03.37, A46.07, E09.10 |
 | T-E2E-MODULES | Module einzeln (de)aktivierbar; deaktiviert keine Assets/Menüs, Daten bleiben | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 6 | geplant | A03.36, A18.01, A20.01, A21.01, A22.01, A25.01, A47.13, E02.18 |
 | T-E2E-INSTALL-ZIP | Frische Installation aus den ZIP-Paketen ohne weitere Plugins voll funktionsfähig | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 9 | geplant | A03.16–A03.17, A44.55, A45.08–A45.09 |
 | T-E2E-NO-ERRORS | 0 PHP-Notices/-Warnings (WP_DEBUG) und 0 JS-Konsolenfehler auf allen Demoseiten und Admin-Bildschirmen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) + Debug-Log-Auswertung | 2 | geplant | A46.30 |
@@ -135,7 +140,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-DESIGN-SUMMARY | Übersicht „Bleibt gleich / Ändert sich / wird wiederhergestellt“ vor Aktivierung korrekt | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.97 |
 | T-E2E-DESIGN-RESET | Design zurücksetzen nach Sicherheitsabfrage; Inhalte unverändert, Backup unter Werkzeuge | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.99 |
 | T-E2E-DESIGN-CUSTOM-PARTS | Im Site Editor angepasste Header/Footer bleiben pro Design erhalten und werden wiederhergestellt | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | E09.05 |
-| T-E2E-DRAFT-CONFLICT | Q1: Änderung im Site Editor während eines Vereinswerk-Entwurfs wird nicht überschrieben; Zusammenführung angeboten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | Q1.01–Q1.03, Q1.05 |
+| T-E2E-DRAFT-CONFLICT | Q1: Änderung im Site Editor während eines Wir-mittendrin-Entwurfs wird nicht überschrieben; Zusammenführung angeboten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | Q1.01–Q1.03, Q1.05 |
 | T-E2E-DRAFT-PUBLISH | Entwurfsebene: Autosave nach 2 s, Statusband, Veröffentlichen nur auf Klick, Revision/Backup entsteht | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A35.11, E05.05, E05.10 |
 | T-E2E-CONCURRENCY | Q3: Zwei Browser-Kontexte bearbeiten dieselben Einstellungen/Inhalte; 409-Meldung, weiche Sperre, kein stilles Überschreiben | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) (2 Kontexte) | 4b | geplant | A33.12, A34.01, Q3.01, Q3.03–Q3.06 |
 | T-E2E-ADMIN-NAV | Admin-Shell: drei Aufgabenbereiche, alle Unterseiten erreichbar, keine Dubletten, Plugin-Bereiche integriert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.01–A05.29, A30.17, A44.21, E02.01–E02.26, E02.28, Q4.05 |
@@ -147,9 +152,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-MODE-SWITCH | Umschalten Einsteiger/Experte blendet Optionen ein/aus, ohne Werte zu löschen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.51, A06.01, A06.12–A06.18, A06.20–A06.22, A44.25 |
 | T-E2E-BEGINNER-EDITOR | Einsteigermodus im Editor: kuratierter Inserter, nur Paletten/Presets, max. 5–7 Optionen, Werte bleiben gerendert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A06.03–A06.10, A10.55, Q5.03 |
 | T-E2E-EXPERT-CSS | Individuelles CSS nur für edit_css; Speicherung über Global Styles | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A06.19 |
-| T-E2E-WIZARD | Einrichtungsassistent: 13 Schritte, Fortschritt, Überspringen, Fortsetzen, Ergebnis gespeichert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.36, A04.88, A07.01–A07.15, A07.17–A07.18, A37.20, A41.18, A43.04, A44.24, E05.08 |
+| T-E2E-WIZARD | Einrichtungsassistent: 9 Bildschirme mit allen 13 Punkten aus A07.03–15 (Freigabe 8), Fortschritt, Überspringen, Fortsetzen, Ergebnis gespeichert | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A04.36, A04.88, A07.01–A07.15, A07.17–A07.18, A37.20, A41.18, A43.04, A44.24, E05.08 |
 | T-E2E-WIZARD-NO-OVERWRITE | Assistent mit vorhandenen Seiten/Menüs/Startseite: Rückfrage, nichts überschrieben, Seiten als Entwurf | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A07.10–A07.11, A07.19, E01.16 |
-| T-E2E-QUICKSTART | Alle 10 Schnellstart-Assistenten führen in 2–4 Schritten zu einem Entwurf im Editor | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A07.20–A07.30, A44.23 |
+| T-E2E-QUICKSTART | Schnellstart-Abläufe führen in 2–4 Schritten zu einem Entwurf im Editor; Phase 4b: Startseite, Unterseite, Beitrag, Navigation; Phase 5a: Galerie; Projekt, Veranstaltung, Vorstand, Spende und Kontakt in Phase 6 | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b, 5, 6 | geplant | A07.20–A07.30, A44.23 |
 | T-E2E-COCKPIT | Cockpit: Kacheln, Zähler, Listen, „Fehlt noch“, Systemhinweise, Schnellaktionen, abschaltbar, Hinweise ausblendbar | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A08.01–A08.23, A44.22, E02.27 |
 | T-E2E-LIBRARY | Vorlagenbibliothek: Kategorien, Suche, Favoriten, Zuletzt verwendet, Meine Vorlagen, Detailvorschau, Einfügen, fehlendes Modul | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A03.39, A06.07, A06.09, A09.01–A09.02, E03.01–E03.14 |
 | T-E2E-PAGE-STRUCTURE | Seitenaufbau: Liste, Vorschau, Zusammenfassung, Bearbeiten, Verschieben (Maus/Tastatur), Duplizieren, Ausblenden, Löschen, Als Vorlage, Hinzufügen; Undo/Revision | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A10.01–A10.02, A10.42–A10.45, E01.01–E01.14 |
@@ -171,6 +176,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-MEDIA-HINTS | Hinweise zu fehlenden Alternativtexten, Bildgröße und Format im Editor und Cockpit | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A08.12, A14.18, A14.25, A14.31–A14.32, A29.14, A29.23 |
 | T-E2E-PRE-PUBLISH-CHECKS | Pre-Publish-Prüfungen: Alternativtexte, Überschriftenhierarchie, Kontrast, Linktexte, PDF-Hinweis | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A14.32, A29.09, A29.23–A29.27 |
 | T-E2E-HEADER | Header-Funktionen (Logos, Logo-Größe mobil, Titel, Sticky, Infoleiste, Kontakt, Social, Suche, CTA, Breadcrumbs) | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 3 | geplant | A04.88, A15.01, A15.09–A15.21 |
+| T-E2E-HEADER-STICKY | Kopfbereich beim Scrollen (Änderung K-1): Höhe, Logo, Mitte, kein Sprung, zurück nach oben in 4 Designs × 3 Breiten × mit/ohne Banner; Sprungmarken und Fokus nicht verdeckt; Adminleiste, mitlaufende Werkzeugleiste, „aus“; 200 %, Kontrast dunkel, reduzierte Bewegung; Einstellungen und Vorschau in der Verwaltung; axe | automatisiert | Playwright | 7 | geplant | A15.33–A15.36 |
 | T-E2E-NAV-MOBILE | Mobile Navigation: Hamburger, Untermenüs, seitlich/vollflächig, Escape, Fokussteuerung, kein Überlauf | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 3 | geplant | A15.23–A15.32, A28.10 |
 | T-E2E-NAV-SIMPLE-EDITOR | Vereinfachter Menü-Editor: Seiten hinzufügen, Reihenfolge, Untermenü auf Basis wp_navigation | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | E02.14 |
 | T-E2E-BREADCRUMBS | Brotkrumennavigation korrekt je Seitentyp inkl. strukturierter Daten | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 3 | geplant | A15.22, A31.11 |
@@ -206,8 +212,18 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-UPDATE-NEGATIVE | Manipuliertes ZIP, falsche Signatur, inkompatible Kombination, abgebrochene Migration werden sicher abgefangen | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 9 | geplant | E08.02, E08.07, E08.09 |
 | T-E2E-HELP | Kontexthilfe, Schritt-für-Schritt-Anleitungen, Handbuchlinks, Suche in der Hilfe, Einführungshinweise | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | A05.34, A29.26, A39.07–A39.12, A39.14, A44.26 |
 | T-E2E-EMPTY-STATES | Alle leeren Zustände zeigen Erklärung und genau eine nächste Aktion | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 4b | geplant | E05.07 |
+| T-E2E-TOOLBAR-VARIANTS | Vier Darstellungsvarianten in 4 Designs, mobile Variante automatisch, Positionen, Scrollverhalten, Beschriftungen | automatisiert | Playwright (Chromium, Firefox, WebKit) | 7 | geplant | W01.01–W01.02, W01.08, W01.12, W02.01–W02.04, W02.06, W12.01, W12.10 |
+| T-E2E-TOOLBAR-KEYBOARD | Werkzeugleiste vollständig per Tastatur: Reihenfolge, Escape, Fokus beim Öffnen und Schließen, sichtbarer Fokus | automatisiert | Playwright | 7 | geplant | W01.09, W01.11, W12.07, W12.09 |
+| T-E2E-TOOLBAR-FONTSIZE | Schriftgrößen 100–200 %: Vergrößern, Verkleinern, Zurücksetzen; kein Überlauf, keine Überlappung; Browser-Zoom nicht gesperrt | automatisiert | Playwright | 7 | geplant | W04.01–W04.06, W10.05, W12.03 |
+| T-E2E-TOOLBAR-CONTRAST | Kontrastmodi (hell, dunkel, optional gelb): Kontraste gemessen, Medien unverändert, Bausteine bedienbar; prefers-contrast und forced-colors emuliert | automatisiert | Playwright | 7 | geplant | W05.01–W05.06, W05.08–W05.18, W12.04 |
+| T-E2E-TOOLBAR-READING | Zeilen-, Buchstaben- und Wortabstände, Linkhervorhebung, Animationen und Slideshows aus, Leseführung, Kombinationen | automatisiert | Playwright | 7 | geplant | W06.01–W06.11, W12.05 |
+| T-E2E-TOOLBAR-SPEECH | Vorlesen mit nachgebildeter Web Speech API: Start, Pause, Fortsetzen, Stopp, Absätze, Tempo, Stimmen, Hinweis ohne lokale Stimme, Ende beim Seitenwechsel, keine automatische Wiedergabe; Schnellfunktion der Leiste ohne Bedienfeld, synchron mit „Alle Hilfen“, konstante Breite, Hinweise in der Leiste (Änderung W-1) | automatisiert | Playwright | 7 | geplant | W03.01–W03.11, W03.13, W03.15–W03.16, W03.19, W03.21–W03.24, W12.11 |
+| T-E2E-TOOLBAR-PERSIST | Speichern nur auf Wunsch, Wiederherstellen ohne Aufblitzen, gesperrter Speicher, „Alle Einstellungen zurücksetzen“ | automatisiert | Playwright | 7 | geplant | W08.01–W08.08, W08.11–W08.12, W12.12–W12.13 |
+| T-E2E-TOOLBAR-NOJS | Ohne JavaScript: keine nutzlosen Bedienelemente, Seite vollständig nutzbar | automatisiert | Playwright | 7 | geplant | W12.18 |
+| T-E2E-TOOLBAR-LANGUAGE | Einfache und Leichte Sprache: Zuordnung im Editor, Schalter nur bei vorhandener Fassung, Rückkehr zur Ausgangsfassung, Vorlagen | automatisiert | Playwright | 7 | geplant | W07.01–W07.03, W07.05–W07.08 |
+| T-E2E-TOOLBAR-ADMIN | Einstellungsbereich: alle Einstellungen, Einsteiger/Experte, Hilfetexte, Kontrastwarnung, Live-Vorschau in drei Breiten | automatisiert | Playwright | 7 | geplant | W02.07–W02.08, W09.01–W09.19, W11.05, W11.08 |
 
-### 4.3 Automatisierte Barrierefreiheitstests (T-A11Y-\*) – 16 Tests
+### 4.3 Automatisierte Barrierefreiheitstests (T-A11Y-\*) – 18 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -227,8 +243,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-A11Y-CONTRAST | Kontraste auf gerenderten Seiten inkl. Text auf Bildern/Overlays ≥ AA | automatisiert | @axe-core/playwright + Kontrast-Validator | 3 | geplant | A04.35, A04.42, A11.03, A13.05, A13.28, A15.07, A29.10 |
 | T-A11Y-TARGET-SIZE | Zielgrößen ≥ 24×24 px (WCAG 2.5.8), Navigation/Buttons mobil 44×44 px | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) (Messskript) | 3 | geplant | A15.24, A28.07 |
 | T-A11Y-HEADINGS | Skip-Link als erstes Element, eine H1, korrekte Überschriftenhierarchie, Landmarks | automatisiert | @axe-core/playwright + Playwright | 3 | geplant | A29.03, A29.06–A29.08, A31.02–A31.03 |
+| T-A11Y-TOOLBAR | axe mit Werkzeugleiste in 4 Designs × Varianten × Kontrastmodi × Schriftstufen; Namen, Rollen, Zustände; Seite ohne Leiste unverändert | automatisiert | @axe-core/playwright | 7 | geplant | W01.10, W01.12–W01.13, W01.16, W05.02–W05.04, W05.08–W05.17, W06.09, W12.02, W12.19 |
 
-### 4.4 Visuelle Regressionstests (T-VIS-\*) – 20 Tests
+### 4.4 Visuelle Regressionstests (T-VIS-\*) – 22 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -252,8 +269,10 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-VIS-SITE-KLARHEIT | Q6: Vollständige Demowebsite Design 3, alle Seitentypen, Ganzseiten-Screenshots 1440/1024/768/390 | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | A01.05, A37.01, A46.02, A46.09–A46.17, A47.21, Q6.01–Q6.04 |
 | T-VIS-SITE-TRADITION | Q6: Vollständige Demowebsite Design 4, alle Seitentypen, Ganzseiten-Screenshots 1440/1024/768/390 | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | A01.05, A37.01, A37.17, A46.02, A46.09–A46.17, A47.21, Q6.01–Q6.04 |
 | T-VIS-ADMIN | Q4: Admin-App (Cockpit, Designs, Einstellungsseiten, Dialoge, Zustände) visuell gegen freigegebene Entwürfe | automatisiert | Playwright-Screenshots (visuelle Regression) | 4b | geplant | A05.30, A05.32, A35.13, E05.01–E05.02, E05.12, Q4.01–Q4.03 |
+| T-VIS-HEADER-STICKY | Kopfbereich beim Scrollen in 4 Designs × 1440/1024/390 px (oberer Bildschirmrand nach dem Scrollen) | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | A15.33 |
+| T-VIS-TOOLBAR | Werkzeugleiste und Beispielseiten (Formulare, Menüs, Slideshows, Galerien) in 4 Designs × Varianten × Modi × Stufen × Breiten | automatisiert | Playwright-Screenshots (visuelle Regression) | 7 | geplant | W01.02–W01.03, W01.08, W01.11, W02.01–W02.04, W02.06, W04.05, W05.02–W05.04, W05.07–W05.17, W06.11, W12.02, W12.06, W12.15 |
 
-### 4.5 Performance-Tests (T-PERF-\*) – 8 Tests
+### 4.5 Performance-Tests (T-PERF-\*) – 10 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -265,14 +284,15 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-PERF-FONTS | Max. 2 Schriftfamilien/4 Dateien, woff2, Subset, font-display: swap, Preload | automatisiert | Lighthouse CI (wp-env, feste Demoinhalte) + Playwright | 3 | geplant | A32.14, A44.18 |
 | T-PERF-QUERIES | Datenbankabfragen je Seite (Anzahl, Dauer) im Budget; no_found_rows, Cache-Priming | automatisiert | PHPUnit (Query-Zählung) / Query Monitor | 6 | geplant | A19.10, A32.10–A32.11 |
 | T-PERF-CACHE | Seiten-Cache (WP Super Cache, LiteSpeed) ohne Funktionsverlust; Formulare funktionsfähig | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) | 8 | geplant | A32.12 |
+| T-PERF-TOOLBAR | Bedarfsabhängiges Laden: Grundlast der Leiste im Budget, Vorlesen und Leseführung erst bei Nutzung; LCP und CLS unverändert | automatisiert | Lighthouse CI, Playwright | 7 | geplant | W01.14–W01.15, W12.16 |
 
-### 4.6 Sicherheitstests (T-SEC-\*) – 16 Tests
+### 4.6 Sicherheitstests (T-SEC-\*) – 18 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
 | T-SEC-STATIC | Statische Sicherheitsanalyse: PHPCS-Security-Sniffs, PHPStan (Level 6+, phpstan-wordpress) | automatisiert | PHPCS + PHPStan | 2 | geplant | A33.01, A33.03, A43.09 |
 | T-SEC-DEPS | Abhängigkeiten ohne bekannte Schwachstellen | automatisiert | composer audit + npm audit | 2 | geplant | A43.09, A46.29 |
-| T-SEC-REST-PERMISSIONS | Jede Vereinswerk-REST-Route hat permission_callback ≠ __return_true (außer Positivliste) und args-Schema | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Routen-Inventar) | 2 | geplant | A03.10, A33.07, A41.15, E07.09, E07.14 |
+| T-SEC-REST-PERMISSIONS | Jede Wir-mittendrin-REST-Route hat permission_callback ≠ __return_true (außer Positivliste) und args-Schema | automatisiert | PHPUnit + WP-Testsuite (wp-env) (Routen-Inventar) | 2 | geplant | A03.10, A33.07, A41.15, E07.09, E07.14 |
 | T-SEC-SUBMISSIONS-PRIVATE | Negativtests Einsendungen: REST inkl. ?rest_route, _embed, _fields, Suche, ?p=, post_type, Feeds, Sitemap, Export, Privacy-Exporter, Admin-AJAX | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A31.09, A33.13, E07.08–E07.12 |
 | T-SEC-PERSON-DATA | Personen-E-Mail/-Telefon ohne Freigabe weder im HTML noch in REST/_embed | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A13.12, A21.07–A21.08, A21.21, A33.13 |
 | T-SEC-PREVIEW | Anonyme Anfrage mit Vorschauparametern liefert veröffentlichte Seite; Vorschau nicht gecacht, noindex | automatisiert | Playwright + @wordpress/e2e-test-utils-playwright (wp-env) + Cache-Plugin | 4b | geplant | A04.98, A35.02, E05.11, E09.11–E09.12 |
@@ -286,8 +306,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-SEC-FORMS | Missbrauch öffentlicher Formulare (Spam, Flut, Header-Injection, Token-Wiederverwendung) abgewehrt | automatisiert | PHPUnit + WP-Testsuite (wp-env) + Playwright | 6 | geplant | A25.24 |
 | T-SEC-DEFAULTS | Sichere Standardkonfiguration: Speicherung aus, Einbettungen zwei-klick, Kontaktdaten nicht veröffentlicht | automatisiert | PHPUnit + WP-Testsuite (wp-env) | 6 | geplant | A33.16 |
 | T-SEC-PAYMENT | Keine Verarbeitung von Zahlungs-/Kreditkartendaten (Code-Suche nach Zahlungsfeldern, Review) | automatisiert | Prüfskript + Code-Review | 6 | geplant | A23.16 |
+| T-SEC-TOOLBAR-PRIVACY | Keine Anfragen an fremde Hosts oder den Server durch die Leiste, kein Cookie, lokaler Speicher nur nach Zustimmung, keine Online-Stimmen ohne Rückfrage | automatisiert | Playwright (Request-Interception) | 7 | geplant | W01.05, W01.07, W03.18, W08.09, W12.17 |
 
-### 4.7 Manuelle Prüfungen und Reviews (T-MAN-\*) – 28 Tests
+### 4.7 Manuelle Prüfungen und Reviews (T-MAN-\*) – 33 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -319,8 +340,12 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-MAN-PROCESS-REVIEW | Prozess-Review: Commits, ADRs, Backlog-Pflege, Änderungsprotokoll, Rangfolge der Grundsätze | manuell | Review-Checkliste je Phasenbericht | 2 | geplant | A01.09, A29.01, A39.01, A40.47, A45.01–A45.03, A47.01–A47.12, A47.16, E06.01–E06.02, E06.11, E12.10, E12.35 |
 | T-MAN-RELEASE | Release-Checkliste: SemVer, Changelog, Release-Notes, signiertes Manifest, Installationstest | manuell | Release-Checkliste (docs/entwickler/release.md) | 9 | geplant | A44.56–A44.57, A45.04–A45.06 |
 | T-MAN-PHASE-REPORT | Phasenbericht vollständig (9 Abschnitte) mit ehrlicher Teststatus-Kennzeichnung; Freigabe durch Auftraggeber | manuell | Vorlage docs/berichte/vorlage-phasenbericht.md | 2 | geplant | A43.44, A44.12, A44.45, A44.51, A44.59, A46.01, A46.36–A46.37, E01.15, E11.11–E11.13 |
+| T-MAN-TOOLBAR-CONCEPT | Technisches Konzept, ADR und klickbare Entwürfe der Werkzeugleiste und des Einstellungsbereichs durch den Auftraggeber freigegeben | manuell | Review | 7 | geplant | W03.17, W11.02, W13.04, W13.12–W13.13 |
+| T-MAN-TOOLBAR-SCREENREADER | Werkzeugleiste mit NVDA, VoiceOver und TalkBack: Ansage, Zustände, Bedienung (Protokoll) | manuell | Screenreader-Protokoll | 8 | geplant | W01.10, W01.13, W12.01, W12.08, W12.19 |
+| T-MAN-TOOLBAR-ZOOM | Browser-Zoom bis 400 % und Reflow bei 320 CSS-px mit aktiver Leiste in echten Browsern (Protokoll) | manuell | Prüfprotokoll | 8 | geplant | W04.06, W12.14 |
+| T-MAN-TOOLBAR-BROWSERS | Echte Browser und Geräte (Chrome, Firefox, Safari, Edge; Android, iOS): Leiste und verfügbare lokale Stimmen (Protokoll) | manuell | Prüfprotokoll | 8 | geplant | W03.18, W12.10–W12.11 |
 
-### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 21 Tests
+### 4.8 Nutzertests mit unerfahrenen Anwendern (T-USER-\*) – 23 Tests
 
 | Test-ID | Kurzbeschreibung | Art | Werkzeug | Phase | Status | Anforderungen |
 |---|---|---|---|---|---|---|
@@ -345,8 +370,9 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-USER-19 | Nutzertest-Szenario 19: Versehentliche Layoutänderung korrigieren | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 4b | geplant | A06.11, A34.21, A35.01, A46.28, E11.08 |
 | T-USER-20 | Nutzertest-Szenario 20: Slideshow ohne technische Vorkenntnisse erstellen | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 6 | geplant | A46.21, E11.09, Q5.08 |
 | T-USER-21 | Nutzertest-Szenario 21: Änderung zunächst nur in der Vorschau ansehen | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 4b | geplant | E05.11, E11.10 |
+| T-USER-22 | Nutzertest-Szenario 22: Galerie erstellen (ergänzt 28.11.2026, OE-05) | Nutzertest | Protokoll docs/tests/nutzertests/ (reale Testpersonen) | 6 | geplant | A46.22 |
 
-## 5. Nutzerszenarien T-USER-01 … T-USER-21 (ausformuliert)
+## 5. Nutzerszenarien T-USER-01 … T-USER-22 (ausformuliert)
 
 Gemeinsame Rahmenbedingungen für alle Szenarien:
 
@@ -663,8 +689,253 @@ Gemeinsame Rahmenbedingungen für alle Szenarien:
 | Backlog-Bezug | E05.11, E11.10 |
 | Status | geplant |
 
+### T-USER-22 – Galerie erstellen
+
+| Feld | Inhalt |
+|---|---|
+| Quelle | PA 46 (Benutzerfreundlichkeit: „Eine Galerie erstellen“), ergänzt mit Zustimmung des Auftraggebers am 28.11.2026 (OE-05) |
+| Aufgabe (an die Testperson) | Lege auf der Seite „Über uns“ eine Bildergalerie mit sechs Fotos vom Sommerfest an, ergänze bei jedem Foto eine kurze Beschreibung für blinde Menschen und prüfe die Galerie auf dem Smartphone. |
+| Startzustand | Eingerichtete Webseite (Demo Design 1); sechs Fotos liegen auf dem Testrechner, noch nicht in der Mediathek. |
+| Erwartetes Ergebnis | Galerie mit sechs Bildern veröffentlicht, Alternativtexte vorhanden, Vollbildansicht mit Blättern funktioniert, Darstellung auf dem Smartphone ohne Überlauf. |
+| Messgrößen | Schritte, Zeit (Abbruch nach 15 min), Fehler, Hilfebedarf (0–3), SEQ 1–7, Ergebnisqualität |
+| Beobachtungsschwerpunkt | Hochladen mehrerer Bilder, Galerie-Variante wählen, Verständnis „Alternativtext“, Hinweis auf fehlende Alternativtexte |
+| Runden | 2, 3 |
+| Backlog-Bezug | A46.22, A14.01–A14.30 (Auswahl) |
+| Status | geplant |
+
 ## 6. Änderungsprotokoll
 
 | Datum | Änderung |
 |---|---|
 | 27.11.2026 | Erstanlage: alle im Backlog und in der Anforderungsmatrix verwendeten Test-IDs, Nutzerszenarien T-USER-01 … T-USER-21 ausformuliert; Status aller Tests „geplant“ |
+| 28.11.2026 | T-USER-22 „Galerie erstellen“ ergänzt (Zustimmung Auftraggeber 28.11.2026, schließt OE-05) |
+| 28.11.2026 | T-E2E-PLUGIN-DEACTIVATE und T-E2E-THEME-SWITCH zusätzlich in Phase 4b (Designanteil, Plan §8.2 verlangt sie für 4b); Modulanteil weiter in Phase 6 |
+
+## Ergebnisse Phase 3 (28.11.2026)
+
+CI-Lauf siehe Phasenbericht 3 (Branch `claude/phase-3-design-system`). Emulierte Viewports; echte Geräte, Browser-Handtests und Hilfstechnik sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-CONTRAST` | Vitest contrast.test.js + tools/check-contrast.mjs (240 Paare) |
+| `T-UNIT-TOKENS` | tools/check-theme-json.mjs (Schema, 22 Farb-Slugs, Schriften, Manifest) |
+| `T-E2E-NO-EXTERNAL` | tests/visual (alle Seiten × Designs × Breiten) + frontend.spec.js |
+| `T-E2E-DESIGN-SWITCH` | design-system.spec.js: alle 12 gerichteten Wechsel, angepasster Kopfbereich; admin.spec.js |
+| `T-A11Y-TEMPLATES` | axe auf 6 Templates × 4 Designs × 4 Breiten; weitere Templates mit den Modulen |
+| `T-A11Y-CONTRAST` | axe color-contrast auf gerenderten Seiten + Kontrastprüfung der Tokens; Text auf Fotos prüft axe nicht (Editor-Warnung Phase 5) |
+| `T-A11Y-HEADINGS` | Sprunglink, genau eine H1, main-Landmark auf allen Seitentypen × Designs |
+| `T-VIS-DESIGNS` | 4 Designs + Option × 6 Seitentypen × 4 Breiten (tests/visual) |
+| `T-VIS-HEADER-FOOTER` | alle 7 + 7 Varianten × 4 Designs bei 1440/390 px (Überlauf, axe); Pixelvergleich nur Standardvarianten |
+| `T-VIS-RESPONSIVE` | Überlauf 320/390/768/1024/1440 px, alle Designs und Seitentypen |
+| `T-PERF-FONTS` | Playwright-Zählung: ≤ 2 Familien, ≤ 4 WOFF2-Dateien, lokal; Lighthouse CI folgt (Phase 9) |
+| `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** – Bewertung durch den Auftraggeber anhand Phasenbericht 3; Selbsteinschätzung im Bericht |
+| E2E in Firefox und WebKit | alle E2E-Tests (16) zusätzlich in Firefox und WebKit (Playwright-Engines, emuliert; ersetzt nicht T-MAN-BROWSER) |
+
+## Ergebnisse Phase 4a (28.11.2026)
+
+Geprüft wurde der klickbare Entwurf (`docs/ux/entwurf/`, Beispieldaten), nicht das Produkt. CI-Job „ux“ siehe Phasenbericht 4a (Branch `claude/phase-4a-ux-entwuerfe`). Alle Prüfungen laufen emuliert in Chromium. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-A11Y-ADMIN` | **Vorprüfung am Entwurf**: axe (keine „serious“/„critical“) auf 14 Bildschirmen × Einsteiger/Experte × 1440/1024/768/390 px (112 Prüfungen, tests/ux). Der Nachweis am Produkt folgt in 4b. |
+| `T-VIS-ADMIN` | Referenz für 4b: 56 Bildschirmfotos der Entwürfe (14 Bildschirme, beide Modi, 1440/768 px) in docs/berichte/phase-4a/. Der Pixelvergleich am Produkt folgt in 4b. |
+| `T-MAN-UX-REVIEW` | **nicht durchgeführt** – Selbstprüfung mit der Einsteiger-Checkliste (docs/ux/einsteiger-checkliste.md); Entwürfe vom Auftraggeber am 28.11.2026 freigegeben (Freigabe 6), ohne ausgefüllten Bewertungsbogen. |
+| Tastaturabläufe Entwurf | 7 Abläufe in tests/ux: Designwechsel mit Dialog und Rückgängig, Assistent komplett, Abschnitt ausblenden/verschieben und Rückgängig, Vorlage einfügen, Farbset als Entwurf und Veröffentlichen, Rollen, Suche (emuliert) |
+| Überlauf und Konsolenfehler Entwurf | kein horizontaler Überlauf und keine Konsolenfehler in allen 112 Kombinationen aus Bildschirm, Modus und Breite |
+| Logik der Bedienbausteine | Vitest tests/js/admin-ui.test.js (Kontrastampel, Suche mit Synonymen und Umlauten, Entwurfstext) |
+| Informeller Nutzertest | **nicht durchgeführt** – Entscheidung des Auftraggebers am 28.11.2026: erst am Produkt in 4b. Testleitfaden und Protokollvorlage liegen in docs/ux/ bereit; Protokolle gehören nach docs/tests/nutzertests/ |
+
+## Ergebnisse Phase 5a (28.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.5.0), lokal und in der CI (CI-Läufe 46169187281 und 46170302763). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-VIS-PATTERNS`, `T-A11Y-PATTERNS`, `T-VIS-HERO`, `T-VIS-BOX`, `T-VIS-GALLERY`, `T-VIS-SLIDER` | alle 71 Abschnittsvorlagen der Bibliothek (74 Vorlagen ohne die 3 Startseiten) in 4 Designs × 1440/390 px: kein Überlauf, axe ohne „serious“/„critical“, keine fremden Hosts, reduzierte Bewegung; Pixelvergleich 390 px, Sichtprüfung 1440 px (tests/visual/patterns.visual.js) |
+| `T-E2E-SLIDER-KEYBOARD`, `T-A11Y-SLIDER` | Pfeiltasten, Ansage „2 von 3“, Punkte mit `aria-current`, sichtbare Pause nur mit Autoplay, Live-Region still während Autoplay |
+| `T-E2E-SLIDER-NOJS` | ohne JavaScript: Bedienelemente verborgen, Spur per Tastatur erreichbar und waagerecht scrollbar, alle Slides im Markup |
+| `T-E2E-SLIDER-CREATE` | Slide-Verwaltung im Editor nur mit Schaltflächen: später/früher, duplizieren, ausblenden (Ziehen nicht automatisiert geprüft) |
+| `T-E2E-SLIDER-CONFIG` | geerbte globale Standards (2 je Ansicht, ohne Punkte), Abweichungen je Block (3 je Ansicht, Abstand 2 rem, 16:9, ohne Pfeile), 1 je Ansicht auf Smartphones |
+| `T-E2E-SLIDER-QUERY` | Beitragskarussell aus einer Abfrage, drei Slides, Weiterblättern |
+| `T-UNIT-SLIDER-ATTR` | PHPUnit SliderTest: Vererbung, Begrenzung, Autoplay aus ohne ausdrückliche Wahl, Bewegung global aus |
+| `T-A11Y-REDUCED-MOTION` | bei `prefers-reduced-motion` kein Autoplay, kein Einblenden; Animationen immer sichtbar |
+| `T-E2E-LIGHTBOX`, `T-A11Y-LIGHTBOX` | Core-Lightbox: Öffnen per Tastatur, Fokus im Dialog, Escape schließt, Fokus zurück auf das Bild (Wischen nicht geprüft) |
+| `T-E2E-BEFORE-AFTER` | Range-Regler per Tastatur (Ende → 100 %), Ansagetext; ohne JavaScript beide Bilder |
+| `T-E2E-GALLERY-FILTER` | mit JavaScript: Filter blendet aus, „Alle“ zeigt alles; ohne JavaScript alle Bilder sichtbar, keine Filterleiste |
+| `T-E2E-GALLERY`, `T-PERF-IMAGES` | Stile Kacheln, Masonry, Collage, waagerecht bei 1440/390 px ohne Überlauf; Bildunterschrift, Urheberangabe, Seitenverhältnis 4:3; `srcset`, `sizes`, `loading="lazy"` |
+| `T-E2E-HERO` | Mindesthöhe 75 vh, Bildfokus 20 %/30 % (Desktop) und 80 %/60 % (Smartphone), Überlagerung 60 %, Textposition unten links, drei Schaltflächen |
+| `T-E2E-SECTION-SUPPORTS` | Core-Unterstützungen der Gruppe (Hintergrund, Bild, Abstände, Layout, Ecken, Sichtbarkeit) und Animationsattribut; Sichtbarkeit pro Gerät im Frontend |
+| `T-E2E-ANIMATION` | Einblenden erst beim Scrollen, aus bei reduzierter Bewegung, auf Smartphones aus, global abschaltbar |
+| `T-E2E-BOX` | Panel „Box-Darstellung“: Ecken, Bild neben dem Text, gleich hohe Boxen; Kartenstile vorhanden |
+| `T-VIS-CARDS-EXTREME` | sehr lange Titel, sehr langes Wort, dreifacher Text in Spaltenkarten (4b-2) und Kartenraster mit Subgrid bei 1440/390/320 px (400 % Zoom **emuliert**): nichts abgeschnitten, kein Überlauf |
+| `T-PERF-CONDITIONAL-ASSETS` | Slider-Skript nur auf Seiten mit Slider; keine Block-Skripte auf Seiten ohne Block; keine fremden Hosts. Größe (gemessen): Slider 1,6 KB JS + 1,1 KB CSS gzip |
+| `T-E2E-THEME-NO-PLUGIN` | Plugin aus: Slider-Inhalte sichtbar, keine Fehler; Slider-Vorlagen gesperrt mit Grund „plugin“ |
+| `T-E2E-GLOBAL-STYLES`, `T-E2E-MODE-SWITCH` | Schrift und Layout: Expertenfelder nur im Expertenmodus, Entwurf ist nicht öffentlich, nach „Veröffentlichen“ wirken Klassen im Frontend; PHPUnit LayoutExtrasTest |
+| `T-E2E-HEADER`, `T-E2E-FOOTER` | Suche (auf Smartphones eigene Zeile) und Brotkrumen im Frontend; Infoleiste und Name per PHPUnit; Fußbereich-Reihenfolge per Schaltflächen als Entwurf |
+| `T-E2E-QUICKSTART` | fünfter Ablauf „Meine erste Bildergalerie“: Titel, Mehrfachauswahl aus der Mediathek, Darstellung, Entwurf im Editor |
+| `T-A11Y-ADMIN`, `T-VIS-ADMIN` | vier neue Bildschirme (Schrift und Layout, Bewegung und Slider, Mobile Darstellung, Barrierefreiheit) in beiden Modi und vier Breiten |
+| `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** |
+
+## Ergebnisse Phase 5b (28.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.6.0), lokal und in der CI (Lauf-IDs im Bericht 5b, Abschnitt 4). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**; ersetzt keine echten Geräte und Browser). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-VIS-PAGE-TEMPLATES`, `T-VIS-STARTPAGES`, `T-VIS-ARCHIVES`, `T-A11Y-HEADINGS` | 17 Seitenvorlagen, 8 Startseiten und 7 Archivansichten (Karten, Liste, Magazin, Kategorie, Suche, 404, Beitrag) in 4 Designs × 1440/1024/768/390/320 px: kein Überlauf, keine fremden Hosts; axe ohne „serious“/„critical“ bei 1440 und 390 px; genau eine H1 und keine übersprungenen Ebenen; Pixelvergleich 390 px (tests/visual/pages.visual.js) |
+| `T-E2E-PATTERNS-INSERT`, `T-E2E-LIBRARY` | ganze Seite „Mitglied werden“ über die Bibliothek eingefügt, Verweise aufgelöst; Übersicht mit statischem Vorschaubild |
+| `T-E2E-QUICKSTART` | Unterseite mit Seitenvorlage; Landingpage mit Template „Seite ohne Titel“ |
+| `T-E2E-POSTS` | Darstellung „Liste“ in der Verwaltung veröffentlicht, Kategorie-Archiv in der Liste, Autor am Beitrag, zwei ähnliche Beiträge, benannte Beitragsnavigation; PHPUnit BlogTest (Abfragen, Schalter, hervorgehobene Beiträge, Startseite mit neuesten Beiträgen) |
+| `T-E2E-DOWNLOADS` | Format und Beschreibung aus der Mediathek, Schaltfläche mit Namen „Download: Satzung (PDF …)“ und `download`; Angaben abgeschaltet, Titel als Link; PHPUnit DownloadsTest |
+| `T-E2E-NAV-MOBILE` | 390 px, vollflächig und seitlich: Öffnen per Tastatur, Untermenü per Tastatur auf und zu (`aria-expanded`), Zielgröße ≥ 44 px, kein Überlauf, Escape schließt, Fokus zurück auf die Menü-Schaltfläche – in Chromium, Firefox und WebKit |
+| `T-E2E-FOOTER` | Öffnungszeiten aus den Vereinsdaten im Fußbereich, Copyright ausgeblendet; PHPUnit FooterNavTest (Klassen, Zusatzzeile, Logo für dunkle Hintergründe) |
+| `T-E2E-LOCKING` (Nutzertest T-USER-19 steht aus) | Redakteur im Einsteigermodus: kein Schalter für den Layoutschutz, Abschnitt im Modus „contentOnly“ |
+| `T-E2E-BEGINNER-EDITOR`, `T-E2E-MODE-SWITCH` | Bereich „Erweitert“ im Einsteigermodus ausgeblendet; Schieberegler mit Zahlenfeld (Bewegung und Slider) |
+| `T-E2E-EXPERT-CSS`, `T-SEC-CAPS` | `edit_css` im Einsteigermodus verweigert, im Expertenmodus erlaubt (PHPUnit FooterNavTest) |
+| `T-PERF-QUERIES` | ähnliche und neueste Beiträge: je eine Abfrage ohne Seitenzählung, aktueller Beitrag ausgeschlossen (PHPUnit BlogTest) |
+| Vorschaubilder (ohne eigene Test-ID) | 113 Bilder vorhanden und aktuell, 0,58 MB; CI `check-previews` |
+| `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW`, Leichte Sprache durch Betroffene | **nicht durchgeführt** |
+
+## Ergebnisse Teilphase 6a (29.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.7.0), lokal und in der CI (Lauf-IDs im Bericht 6a, Abschnitt 4). E2E in Chromium, Firefox und WebKit (Playwright-Engines, **emuliert**). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-EVENT-RECURRENCE` | PHPUnit RecurrenceTest (17): wöchentliche Serie über Frühjahrs- und Herbstumstellung (lokale Zeit bleibt), nicht vorhandene (02:30 → 03:30) und doppelte Uhrzeit (Winterzeit), ganztägig über die Umstellung, Server-Zeitzone ≠ Webseite, Zeitzone der Webseite, Intervall mit Wochentagen und Ausnahme, Anzahl inkl. Ausnahmen (RRULE), 31. ohne kurze Monate, n-ter und letzter Wochentag, 29. Februar, Fenster, Serie seit 2000; Vitest recurrence (Klartext, Prüfung der Eingaben) |
+| `T-UNIT-CPT-EVENT`, `T-UNIT-EVENT-ICS` | PHPUnit EventsTest (17): Registrierung, Bereinigung, Termin-Tabelle (Papierkorb, Wiederherstellen, Löschen, Fenster und Cron), kommend/vergangen nur veröffentlicht, Abfrage-Loop nach Termin, Zeitformat, ICS (TZID, VTIMEZONE, Maskierung, Faltung ≤ 75 Oktette, UTF-8, ganztägig als DATE), Kalender (Monat, mehrtägig, abgesagt, Kategorie, ungültige Eingabe), Ausfallen lassen und Ablösen per REST, Rechte, JSON-LD, Archiv-Reihenfolge |
+| `T-UNIT-CPT-PROJECT`, `T-UNIT-PROGRESS`, `T-UNIT-CPT-PERSON`, `T-UNIT-CPT-PARTNER`, `T-SEC-PERSON-DATA` | PHPUnit ContentModulesTest (16) und ModulesTest (12): Fortschritt nur mit Ziel, über 100 % als 100 % mit echtem Betrag, Entwürfe nicht öffentlich; ein Status je Projekt, Standard „laufend“; Angaben (Links ohne `javascript:`, Galerie nur gewählt); Kontaktdaten ohne Freigabe weder im HTML noch in der öffentlichen REST-API noch im Feed; Personenseite nur mit Freigabe; Partnerlogo verlinkt auf die Webseite; Filter; Beispielinhalte (19 anlegen, geänderte bleiben); Rechte je Rolle serverseitig; feste Begriffe nicht löschbar; Deaktivierung, Theme-Wechsel und Deinstallation ohne Datenverlust; Fallback-Templates |
+| `T-E2E-PROJECT`, `T-E2E-EVENT`, `T-E2E-EVENT-CALENDAR`, `T-E2E-PERSON`, `T-E2E-PARTNER`, `T-E2E-MODULES` | module.spec.js in Chromium, Firefox und WebKit: Schnellstart Projekt bis Editor mit Panel; Wiederholung im Editor (Klartext, vier Termine nach dem Speichern), Detailseite, ICS-Download (`text/calendar`, TZID); Kalender blättern und Filter anwenden/zurücksetzen **ohne JavaScript**; Kontaktdaten erst nach Freigabe (Seite und REST); „Nach oben“ per Tastatur; Modul aus → 404, an → Seite wieder da |
+| `T-VIS-ARCHIVES`, `T-VIS-LOGOS`, `T-A11Y-HEADINGS` | modules.visual.js: 5 Modul-Seitenvorlagen, 5 weitere Abschnitte, Projekt-, Veranstaltungs- und Personenseite, Projekt mit Extremtexten, Projekt- und Veranstaltungsübersicht in 4 Designs × 1440/1024/768/390/320 px: kein Überlauf, keine fremden Hosts, axe ohne „serious“/„critical“ (1440, 390), genau eine H1, keine Ebenensprünge, Pixelvergleich 390 px |
+| Abdeckung (Plan §22, ohne eigene Test-ID) | Modul-Logik (`src/Modules`, `src/Demo`) 87,6 % der Anweisungen in der CI (pcov, `tools/check-coverage.mjs`, Mindestwert 80 %) |
+| `T-USER-04`, `T-USER-09` (Nutzertest-Runde 2), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` | **nicht durchgeführt** |
+
+## Ergebnisse Teilphase 6b (29.11.2026)
+
+Geprüft am Produkt (Theme und Plugin 0.8.0), lokal (PHP 8.3, SQLite) und in CI-Lauf 46236345107 (16 von 16 Jobs grün: PHPUnit PHP 8.3/8.4/8.5, E2E in Chromium, Firefox und WebKit – Playwright-Engines, **emuliert** –, visuelle Prüfung, wp-env mit MariaDB 12.3; Bericht 6b, Abschnitt 4). WP Super Cache 3.1.5, Yoast SEO 28.9, Complianz 7.5.9 und WP Mail SMTP 4.10.5 liefen als echte Plugins; der Header-Cache ist **emuliert** (`tools/local-env/cache-proxy.mjs`). E-Mails empfängt der SMTP-Testempfänger in Node (statt Mailpit, ADR-024). Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-CRYPTO-KEYRING` | PHPUnit KeyringTest (12): Hin und zurück mit Ersatzschlüssel in der Datenbank, Zusatzdaten (Formular/Einsendung) und Manipulation erkannt, falscher Hauptschlüssel sperrt ohne zu löschen, Wechsel der WordPress-Salts ohne Folgen, Umzug von der Option in die Konstante packt neu, Hauptschlüsselwechsel mit `…_PREVIOUS` und mit Option, Datenschlüsselwechsel mit Entfernen ungenutzter Schlüssel, Wiederherstellung nach Verlust des Hauptschlüssels, fremder Wiederherstellungsschlüssel abgelehnt, kurzes Geheimnis abgeleitet, keine Schreibzugriffe ohne Bedarf |
+| `T-UNIT-FORM-VALIDATION`, `T-UNIT-MEMBERSHIP` | PHPUnit FormsTest: alle neun Feldtypen (Pflicht, Länge, E-Mail, Telefon, Auswahl nur aus der Definition, Datum mit Grenzen, Einwilligung), unbekannte Feldtypen abgewiesen, eigene Pflichtangaben je Formularart (Mitgliedschaftsanfrage ≠ Beitrittsantrag) |
+| `T-UNIT-FORM-SPAM`, `T-UNIT-FORM-RATELIMIT`, `T-SEC-FORMS` | PHPUnit FormsTest: Tokens (Seiten-Token 7 Tage, frisches Token einmalig, fremdes Formular, manipuliert), Guard (Honeypot, Herkunft, Mindestzeit), Proof-of-Work, Rate Limit je Formular und Webseite mit gehashter IP; Vitest form-pow (Lösung, die der Server annimmt) |
+| `T-UNIT-MAIL-HEADER` | PHPUnit FormsTest: Zeilenumbrüche in Name, Betreff und Reply-To abgewiesen; Bestätigung nur mit eingestelltem Text |
+| `T-UNIT-FORM-RETENTION`, `T-UNIT-PRIVACY-API` | PHPUnit FormsTest: Speicherung verschlüsselt (kein Klartext in der Datenbank), Ablauf per Cron, gesperrter Schlüsselbund speichert nichts und sendet nur E-Mail, Neuverschlüsselung nach Datenschlüsselwechsel, Export und Löschung je E-Mail-Adresse, Textbaustein der Datenschutzerklärung |
+| `T-SEC-SUBMISSIONS-PRIVATE` | PHPUnit `test_submissions_are_never_public` (anonym, Mitarbeiter, Autor, Redakteur; `/wp/v2/*`, `?rest_route=`, `_embed`, `_fields`, Suche, `?p=`, `?post_type=`, Feed, Sitemap, WXR, Exporter, admin-ajax); E2E mit gespeicherter Nachricht über 9 öffentliche Wege ohne Anmeldung |
+| `T-SEC-REST-PERMISSIONS` | PHPUnit RestPermissionsTest (4): alle eigenen Routen von Theme und Plugin haben einen aufrufbaren `permission_callback` ≠ `__return_true`; ohne Anmeldung und als Abonnent lässt keine Route etwas durch; einzige öffentliche Route ist das Formular-Token für veröffentlichte Formulare. *Das `args`-Schema wird noch nicht geprüft.* |
+| `T-UNIT-DONATION`, `T-SEC-PAYMENT` | PHPUnit DonationsTest (6): EPC-Inhalt (Version 002, UTF-8, ≤ 331 Byte), QR-Matrix gleich der Referenz, Ausgabe (IBAN in Vierergruppen, Hinweise), Zweck auf Projektseiten, ohne Bankdaten bzw. mit Anbieter-Filter, **keine Zahlungsfelder** (Code-Suche nach Karten-/Zahlungsfeldern im Modul); Vitest donation-qr: QR-Codes mit jsQR zurückgelesen und inhaltlich geprüft |
+| `T-UNIT-SEO-DETECT` | PHPUnit PrivacySeoTest: Ausgaben ohne SEO-Plugin (Beschreibung, Open Graph, JSON-LD mit `JSON_HEX_TAG`), keine bei erkanntem SEO-Plugin (über den Filter `wir_mittendrin_seo_plugin` nachgestellt), Organisation auf der Startseite, Schalter, Feld „Beschreibung“; Polylang-Typen, `wpml-config.xml`. Die Erkennung der einzelnen Plugins ist mit echtem Plugin nur für Yoast SEO geprüft (E2E); Rank Math, SEOPress, The SEO Framework, AIOSEO in Phase 8 |
+| `T-E2E-FORM-SUBMIT`, `T-E2E-FORM-BUILDER`, `T-A11Y-FORMS` | forms.spec.js: ohne JavaScript absenden mit Bestätigung und beiden E-Mails; Feld im Editor einfügen, beschriften, Pflicht, nach oben schieben, Testversand an den Empfänger, Ergebnis auf der Seite (serverseitig Pflicht); Fehlerübersicht mit Fokus, `aria-invalid`, Eingaben bleiben |
+| `T-E2E-FORM-CACHE` | forms.spec.js: {kein Cache, WP Super Cache, Header-Cache emuliert} × {JavaScript an, aus} × {gültig, abgelaufenes Token, Honeypot, Rate Limit} – bei abgelaufenem Token verständliche Meldung, Eingaben bleiben, neues Token |
+| `T-E2E-DONATION`, `T-E2E-PRIVACY-EMBED`, `T-E2E-SEO`, `T-E2E-PLUGIN-COMPAT` | modules-6b.spec.js: Spendenbox (Bankdaten, IBAN kopieren, QR-Code im Browser gelesen), Einbettung ohne Anfrage an YouTube vor dem Klick, Complianz übernimmt, SEO-Basis ohne Plugin und keine doppelten Angaben mit Yoast SEO, WP Mail SMTP versendet; Firefox und WebKit wie Chromium |
+| `T-E2E-QUICKSTART`, `T-A11Y-ADMIN` | modules-6b.spec.js und quick-start.spec.js: zehn Abläufe, Kontaktseite (Formular mit Empfänger) und Spendenseite bis zum Editor; Verwaltungsbildschirme Formulare, Spenden, Datenschutz, Suchmaschinen mit axe |
+| `T-VIS-PATTERNS` (Formulare), `T-A11Y-FORMS` | forms.visual.js: 6 Vorlagen mit Formular bzw. Spendenbox, Einbettung und Formular mit Fehlern in 4 Designs × 1440/1024/768/390/320 px: Überlauf, fremde Hosts, axe (1440, 390), eine H1, Ebenen; Pixelvergleich 390 px (Referenzbilder aus CI-Lauf 46236345107) |
+| Abdeckung (Plan §22, ohne eigene Test-ID) | Modul-Logik (`src/Modules`, `src/Demo`) 86,1 % der Anweisungen in der CI (lokal 86,0 %; pcov, `tools/check-coverage.mjs`, Mindestwert 80 %) |
+| `T-USER-04/05/07/09/16/17/20/22` (Nutzertest-Runde 2, vorbereitet), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW`, Sicherheitsaudit durch Dritte | **nicht durchgeführt** |
+
+## Nachtrag 0.8.1 (29.11.2026): Impressum-Link im Fußbereich
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-E2E-FOOTER` | seiten.spec.js „Impressum-Link automatisch und gewählt“: veröffentlichte Seite /impressum/ erscheint als „Impressum“ im Fußbereich; andere Seite in den Vereinsdaten gewählt und veröffentlicht → Link zeigt dorthin; Schalter „Rechtliche Links“ blendet ihn aus |
+| `T-E2E-FOOTER` (Unit-Anteil) | PHPUnit ImprintLinkTest (7): ohne Seite und bei Entwurf kein Link; automatische Erkennung; gewählte Seite hat Vorrang; Bereinigung (nur vorhandene Seiten); Filter; alle Fußbereich-Varianten mit Impressum vor Datenschutz; Zusatzzeile vor der Rechtszeile; Cockpit mit derselben Erkennung |
+
+
+## Ergebnisse Phase 7 (29.11.2026)
+
+Geprüft am Produkt (Theme und Plugin, Stand Phase 7), lokal (PHP 8.3, SQLite; Chromium, **emuliert**) und in den CI-Läufen 46273668244 (Baseline neu erzeugt; danach behoben: PHPCS-Warnungen, Plugin Check `suppress_filters`, Theme Check `_n()`) und 46277270037 (Prüflauf gegen die neue Baseline: **17 von 17 Jobs grün** – PHPUnit PHP 8.3/8.4/8.5, E2E in Chromium, Firefox und WebKit, visuelle Prüfung, Demo-Webseiten, Pakete mit Theme Check und Plugin Check, wp-env mit MariaDB; früher hier als „18 von 18“ angegeben, die CI hat 17 Jobs). **Abschluss 0.9.0:** Läufe 46283186510, 46286070481, 46289355775 und 46292602955 mit je einem roten Job, behoben (siehe unten); Abschlusslauf **46299236219** (Commit b7c755c): **17 von 17 Jobs grün**. Tests mit Menschen, Screenreadern und echten Geräten sind nicht Teil dieser Ergebnisse (Plan §20).
+
+| Test-ID | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-EXPORT-FORMAT`, `T-UNIT-IMPORT-VALIDATION`, `T-SEC-IMPORT` | PHPUnit TransferTest: Hülle mit Format, `schema_version`, Generator und sha256-Prüfsumme; beschädigte, fremde, zu große und zu tief verschachtelte Dateien abgelehnt, nur `json_decode` (serialisierte Objekte bleiben Text); Muster werden nur hinzugefügt, nie überschrieben, Inhalt bereinigt |
+| `T-UNIT-BACKUP-SETTINGS` | PHPUnit TransferTest: Übernehmen, Zusammenführen und Überspringen je Bereich; Sicherung vor dem Import und Wiederherstellung; Verweise (Bilder, Seiten) werden nie übertragen; offene Entwürfe blockieren; jedes ID-Feld als Verweis gekennzeichnet |
+| `T-E2E-IMPORT-EXPORT` | import-export.spec.js: Einstellungen exportieren, ändern, mit Vorschau zurückholen; fremde oder veränderte Dateien abgelehnt |
+| `T-UNIT-DEMO-FINGERPRINT`, `T-UNIT-DEMO-USAGE` | PHPUnit DemoTest (6): markierte Inhalte mit aufgelösten Links, nichts Vorhandenes überschrieben, Fingerabdruck erkennt Änderungen (alte Hashes gelten weiter), Verwendungsprüfung findet jede Art von Verweis, Entfernen in Schritten mit Wiederherstellung des Zustands, REST-Rechte und Bestätigung |
+| `T-E2E-DEMO-REMOVE` | demo.spec.js: Vorschau, Papierkorb, Übernehmen, Bilder erst nach Bestätigung |
+| `T-E2E-DEMO-IMPORT` | `tools/demo/check.mjs` (Protokoll `docs/berichte/phase-7/demo-check.txt`): alle vier Sets ohne Hinweise importiert, jeder Inhalt mit Blöcken im Editor gültig (24/24 bzw. 25/25), nach dem Entfernen keine Reste – nur die beim Import angelegten Sicherungen ändern sich |
+| `T-VIS-SITE-GEMEINSCHAFT`, `-LEBENSFREUDE`, `-KLARHEIT`, `-TRADITION` | demo-sites.visual.js (eigener CI-Job „Demo-Webseiten“, frische Installation): je Set 19 Seitentypen × 1440/1024/768/390 px (Status, Überlauf, fremde Hosts, kaputte Bilder, statische Startseite), bei 1440/390 px axe, eine H1, Ebenen und Pixelvergleich (Datumsangaben abgedeckt); danach Entfernen ohne Reste. Lokal 4 × 76 Aufnahmen bestanden; Baseline aus der CI |
+| `T-MAN-DESIGN-REVIEW` | Bewertungsbögen `docs/designs/abnahme/` von Claude vorausgefüllt (Sichtprüfung der Ganzseiten-Bilder, emuliert); **Bewertung durch den Auftraggeber offen** |
+| Vergleich Tradition ↔ Referenz (A04.61, ohne eigene Test-ID) | `tools/migration/wir-mittendrin/compare.mjs`: 9 Referenzseiten × 4 Breiten, 16 Messpunkte, ±2 px bzw. Farben exakt; 354 → 32 Abweichungen, alle erklärt (`docs/designs/tradition.md` §13a) |
+| `T-E2E-MODE-SWITCH` (A06.15) | PHPUnit KernelFeaturesTest `test_responsive_and_state_editing_only_in_expert_mode`: im Einsteigermodus `responsiveEditingEnabled` und `blockStatesEditingEnabled` aus, im Expertenmodus WordPress-Standard; gespeicherte Werte je Gerät wirken weiter im Frontend |
+| `T-UNIT-EVENT-RECURRENCE` (Nachtrag Zeitangabe) | PHPUnit EventsTest `test_when_adds_uhr_only_for_24_hour_format`: „Uhr“ nur beim 24-Stunden-Format (vorher „3:00 pm Uhr“) |
+| Statische Prüfungen | `npm run check` (Systemvoraussetzungen, Kernel, theme.json, Vorschaubilder, Manifest-Texte, Kontrast, Backlog), lint:js, lint:css, PHPCS (0 Fehler), PHPStan (0 Fehler), PHPUnit 290 Tests, Vitest 87 Tests, E2E Chromium 106 Tests |
+| Abschluss 0.9.0: unzuverlässige Tests | `T-VIS-SITE-*`: Suchtreffer nach Titel sortiert (Reihenfolge bei gleicher Relevanz zufällig; Referenzbilder der Suche aus Lauf 46286070481). `T-E2E-FORM-BUILDER`: neuer Feldblock ausdrücklich ausgewählt (Firefox). `T-E2E-IMPORT-EXPORT`: Häkchen erst nach dem Laden gezählt (WebKit). Danach alle Engines grün (Lauf 46299236219) |
+| `T-USER-*` (Runde 1 und 2), `T-MAN-SCREENREADER`, `T-MAN-MOBILE-DEVICES`, `T-MAN-DESIGN-REVIEW` (Bewertung) | **nicht durchgeführt** – Unterlagen auf 0.9.0 gebracht |
+
+## Ergebnisse Teilphase 7b-1 (29.11.2026): Entwürfe der Werkzeugleiste
+
+Geprüft wurden nur die klickbaren Entwürfe (`docs/ux/werkzeugleiste/`, `docs/ux/entwurf/`), nicht das Produkt. Lokal in Chromium, **emuliert**; Vorlesen mit **nachgebildeter** Sprachausgabe.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-MAN-TOOLBAR-CONCEPT` | vorbereitet: Konzept, ADR-035 und Entwürfe liegen zur Freigabe 16 vor; **Freigabe ausstehend** |
+| UX-Tests (`tests/ux/werkzeugleiste.spec.js`, `tests/ux/entwurf.spec.js`) | 185/185: Leiste in 4 Designs × 4 Varianten × 3 Breiten ohne schwere axe-Verstöße, ohne Überlauf und Skriptfehler; Tastaturablauf; Sitzung, „merken“, gesperrter Speicher, Zurücksetzen; Kontrast dunkel; Sprachfassungen; Vorlesen (lokal, nur online, online nach Rückfrage); ohne JavaScript; neuer Verwaltungsbildschirm in 4 Breiten × 2 Modi |
+| `T-UNIT-TOOLBAR-*`, `T-E2E-TOOLBAR-*`, `T-A11Y-TOOLBAR`, `T-VIS-TOOLBAR`, `T-PERF-TOOLBAR`, `T-SEC-TOOLBAR-PRIVACY` | **nicht durchgeführt** – gelten für das Produkt (7b-2); die Entwurfstests nehmen die Abläufe vorweg |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
+| CI-Job „UX-Entwürfe“ | Lauf 46306967172 fehlgeschlagen (Dateien durch `.gitignore` ausgeschlossen), nach Fix Lauf 46308039796: 17/17 Jobs grün |
+
+
+## Ergebnisse Teilphase 7b-2 (29.11.2026): Barrierefreiheits-Werkzeugleiste, Version 0.10.0
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf 46331957216: 17/17 Jobs grün; Referenzbilder aus Lauf 46328662399). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit); Vorlesen mit **nachgebildeter** Sprachausgabe.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-TOOLBAR-SETTINGS` | PHPUnit `ToolbarTest` (11 Tests): Abschnitt und Standards (aus, Smartphone im Menü, nur lokale Stimmen), Schema lehnt ungültige Werte ab, keine Ausgabe wenn aus, Markup und Kopf-Skript (≤ 1 KB) wenn an, Varianten an den Einhängestellen, abgeschaltete Funktionen fehlen, Farben nur als Tokens, Sprachlinks ohne Vortäuschen, `<noscript>`-Links, Vorschau zeigt die Leiste auch wenn aus |
+| `T-UNIT-TOOLBAR-ASSISTANT` | PHPUnit `ToolbarAssistantTest` (6): Kontrastformel, Hinweis „aus“ ohne Einfluss auf die Einrichtung, Funktionen und „kein WCAG-Nachweis“, fehlende Sprachfassung, schwache Farben, nur mit Recht „Gestalten“; Vitest `checks.test.js` (feste Höhen, Bedienelemente ohne Namen, iframe ohne Titel) |
+| `T-UNIT-TOOLBAR-LANGVERSIONS` | PHPUnit `LanguageVersionsTest` (4): Meta und Rechte, Fassungen und Rückverweis, nur veröffentlichte Seiten, Selbstverweis ignoriert, Block und automatischer Rückverweis |
+| `T-UNIT-TOOLBAR-SPEECH` | Vitest `toolbar.test.js` (11): nur lokale Stimmen in der Seitensprache, Online nur wenn erlaubt, lange Absätze an Satzgrenzen; Speicher: Sitzung, merken, gesperrt, alte Daten, Zurücksetzen |
+| `T-E2E-TOOLBAR-VARIANTS` | 4 Varianten × 4 Designs × 1440/390 px (Chromium; Firefox und WebKit mit Design Gemeinschaft): sichtbar, Bedienfeld öffnet, kein Überlauf, keine Skriptfehler; Smartphone-Eintrag im Menü und Schaltfläche am Rand mit Abstand |
+| `T-E2E-TOOLBAR-KEYBOARD` | Öffnen mit Enter, Fokus im Bedienfeld, Escape schließt mit Fokus zurück, Schalter mit Leertaste, Ansage in der Live-Region |
+| `T-E2E-TOOLBAR-FONTSIZE` | Stufen 125–200 % gemessen (Wurzelschrift), kein Überlauf bei 1440 und 390 px, Menü-Button ab 150 % |
+| `T-E2E-TOOLBAR-CONTRAST` | Kontraste im Browser gemessen (`packages/contrast`): Text, Links und Infoleiste ≥ 7 : 1 in hell, dunkel, gelb; Links unterstrichen; Bilder ohne Filter; axe je Modus (Chromium); Kontrastdesign des Systems blendet die Modi aus |
+| `T-E2E-TOOLBAR-READING` | Zeilen-, Buchstaben-, Wortabstand gemessen (1,8 / 0,12 em / 0,16 em), Links hervorheben, Leselinie, Bewegung aus hält den Slider an, kombiniert mit 150 % ohne Überlauf |
+| `T-E2E-TOOLBAR-SPEECH` | nachgebildete `speechSynthesis`: liest Hauptinhalt ohne Leiste/Navigation mit lokaler Stimme, Steuerung erscheint, Ende bei `pagehide`; nur Online-Stimme → Hinweis, nichts gesprochen; Online erlaubt → erst nach Rückfrage |
+| `T-E2E-TOOLBAR-PERSIST` | Sitzung über Seiten, neuer Tab ohne Wahl, „merken“ dauerhaft, Zurücksetzen löscht beide Speicher, gesperrter Speicher ohne Fehler |
+| `T-E2E-TOOLBAR-NOJS` | ohne JavaScript keine Leiste, Link zur Informationsseite in Leichter Sprache vorhanden |
+| `T-E2E-TOOLBAR-LANGUAGE` | Feld im Editor, Zuordnung, Links in Leiste und Bedienfeld, Rückverweis auf der Fassung |
+| `T-E2E-TOOLBAR-ADMIN` | Bereich in beiden Modi, Vorschau mit Leiste, Einschalten und Veröffentlichen, Rückfrage bei schwachem Kontrast, Hinweis in der Übersicht, Suche/Übersicht/Export (Chromium, Firefox, WebKit) |
+| `T-A11Y-TOOLBAR` | axe ohne schwere Verstöße: Varianten in allen Designs (1440/390), Kontrastmodi; Verwaltung inkl. neuem Bereich in 4 Breiten × 2 Modi (`a11y.spec.js`) |
+| `T-SEC-TOOLBAR-PRIVACY` | Anfragen mitgeschnitten: nur der eigene Host, kein Cookie, Speicher leer bis zur Wahl, kein `localStorage` ohne Häkchen |
+| `T-VIS-TOOLBAR` | Bildvergleich `toolbar.visual.js`: 4 Designs × 5 Breiten, Bedienfeld 1440/390, dunkel mit 200 %; Referenzbilder aus der CI (`[visual-baseline]`) |
+| `T-PERF-TOOLBAR` | **teilweise:** Größenbudget automatisiert (`tools/check-toolbar-budget.mjs`: Kopf-Skript 818 B, CSS 3,9 KB, JS 4,0 KB gzip), nichts geladen wenn aus (E2E); Lighthouse **nicht durchgeführt** (Phase 8) |
+| OE-11 (Hauptmenü) | E2E „Hauptmenü“: 4 Menüpunkte bleiben, 11 Menüpunkte → Menü-Button, ohne JavaScript Umbruch |
+| `T-MAN-TOOLBAR-CONCEPT` | Freigabe 16 (29.11.2026) |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
+| Gesamte E2E-Suite Chromium | 119/119 bestanden (lokal), neue Specs zusätzlich in Firefox und WebKit |
+
+## Ergebnisse Änderung W-1 (30.11.2026): Schnellfunktion „Vorlesen“, Version 0.10.1
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46374354417: 17/17 Jobs grün; Referenzbilder aus Lauf 46369518398), **emuliert** (Playwright: Chromium, Firefox, WebKit) mit **nachgebildeter** Sprachausgabe.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-E2E-TOOLBAR-SPEECH` | zusätzlich: Schnellfunktion der Leiste mit Tastatur, Fokus bleibt, Bedienfeld bleibt zu, Ansagen; Pause/Fortsetzen ohne Neustart; Öffnen und Schließen von „Alle Hilfen“ unterbricht nicht; Status in Leiste und Bedienfeld gleich (Pause, Stopp, Tempo); Springen in der Pause; Ende und Fehler → „Vorlesen“; Hinweise ohne API und ohne Stimme in der Leiste; Online-Rückfrage im Bedienfeld; konstante Breite in vier Designs (≤ 1 px); axe (Chromium). Werkzeugleisten-Specs 54/54 in drei Browsern |
+| `T-UNIT-TOOLBAR-SETTINGS` | PHPUnit `ToolbarTest` (12): zusätzlich Markup der drei Zustände, Symbole, Hinweiszeile, nur in der Variante „Leiste“ |
+| `T-PERF-TOOLBAR` | Größenbudget: CSS 4093 / 4096 B, JS 4,4 / 6 KB gzip |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-BROWSERS` | **nicht durchgeführt** (Phase 8): Ansage des wechselnden Namens und echte Stimmen |
+
+## Ergebnisse Änderung K-1 (30.11.2026): Kopfbereich beim Scrollen, Version 0.10.2
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46385603937: 17/17 Jobs grün; Referenzbilder aus Lauf 46381174260). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit).
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-E2E-HEADER-STICKY` | `sticky-header.spec.js` (5 Tests, 3 Browser): Höhe nie größer als oben, Richtwerte bei 1440 px, Logo und Navigation mittig, nichts abgeschnitten, kein Sprung (±1 px), zurück nach oben – in 4 Designs (Firefox/WebKit: 2) × 1440/1024/390 px × mit/ohne Banner; Sprungmarke mit und ohne Logo, Tastaturfokus; Adminleiste (1440 und 390 px), mitlaufende Werkzeugleiste, „aus“; 200 % + Kontrast dunkel + reduzierte Bewegung; Einstellungen und Vorschau in der Verwaltung; axe |
+| `T-UNIT-HEADER-STICKY` | PHPUnit `StickyHeaderTest` (5): Einstellungen im Expertenmodus mit Designstandard, Schemaprüfung, Körperklassen, Skript nur bei fixiertem Kopf, Tokens in allen Designs, keine festen Höhen und kein Abschneiden im CSS |
+| `T-VIS-HEADER-STICKY` | `sticky-header.visual.js`: 4 Designs × 1440/1024/390 px im gescrollten Zustand; Referenzbilder aus der CI |
+| E2E gesamt | Chromium lokal 129/129; CI in drei Browsern grün |
+| `T-MAN-*` (echte Geräte, Screenreader, Zoom 400 %) | **nicht durchgeführt** (Phase 8) |
+
+## Ergebnisse Nachbesserungen 0.10.3 (30.11.2026): Freigaben 15 und 18
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46436345614: 17/17 Jobs grün; Referenzbilder aus den Läufen 46403421267 und 46413660793). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit).
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-*` (PHPUnit) | 323/323. Neu: `TableCardsTest` (4): Stil, Spaltenköpfe als `data-label`, `colspan`, andere Tabellen unverändert. `DemoTest` (+2): unveränderter Beispielbeitrag wird beim Import Entwurf und beim Entfernen wieder veröffentlicht, mit ursprünglicher Änderungszeit; ein bearbeiteter Beispielbeitrag bleibt unberührt |
+| `T-VIS-SITE-*` | `demo-sites.visual.js` ergänzt: Tradition-Menü mit 5 Punkten in einer Zeile bei 1440 px; H1 mit „außen“ bei 390 px ohne Trennung; Mitgliedsbeiträge als Karten bei 390 px ohne seitliches Scrollen; „Hello world!“ nach Import Entwurf, nach Entfernen veröffentlicht. Seitenaufruf jetzt mit Zeitgrenze 90 s und einem zweiten Versuch, jeder weitere Schritt mit 60 s; ein hängender Schritt meldet Namen und offene Anfragen. Anlass: Lebensfreude hing in den Läufen 46424584418 und 46429641741 je 20 Minuten an wechselnden Seiten, lokal und im Lauf 46436345614 nicht; Ursache offen (Phase 8) |
+| `T-VIS-PATTERNS` (Formulare, forms.visual.js) | Formular-Fehlerseite: erst warten, bis der Kopf gemessen ist, dann die Fehlerübersicht gezielt in den Blick scrollen (Zeitfehler im Lauf 46408717524) |
+| Bildvergleich gesamt | 296 geänderte Referenzbilder durchgesehen: alle erwartet (Zeilenumbrüche durch die Silbentrennung, Karten, Tradition-Menü, Demo-Beitragslisten ohne „Hello world!“) |
+| E2E gesamt | Chromium lokal 128/129 (der eine Fehlschlag ist ein Zustand der lokalen Umgebung, allein und in der CI grün); CI in drei Browsern grün |
+| `T-MAN-*` (echte Geräte, Screenreader, Zoom 400 %) | **nicht durchgeführt** (Phase 8) |

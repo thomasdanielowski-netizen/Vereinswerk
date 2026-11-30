@@ -1,0 +1,62 @@
+{
+	"name": "wir-mittendrin-monorepo",
+	"version": "0.10.3",
+	"private": true,
+	"description": "Wir-mittendrin – Block-Theme und Begleitplugin für Vereine (Monorepo)",
+	"license": "GPL-2.0-or-later",
+	"engines": {
+		"node": ">=22.22.2"
+	},
+	"workspaces": [
+		"themes/wir-mittendrin",
+		"plugins/wir-mittendrin-core",
+		"packages/admin-ui"
+	],
+	"scripts": {
+		"build": "npm run build --workspaces --if-present",
+		"start": "npm run start --workspaces --if-present",
+		"lint:js": "wp-scripts lint-js themes/wir-mittendrin/src themes/wir-mittendrin/assets/js plugins/wir-mittendrin-core/src-js tests/e2e tests/visual tests/js tools packages/contrast packages/admin-ui/src prototypes/admin/src prototypes/werkzeugleiste tests/ux",
+		"lint:css": "wp-scripts lint-style \"themes/wir-mittendrin/**/*.{css,scss}\" \"packages/admin-ui/src/**/*.scss\" \"plugins/wir-mittendrin-core/src-js/**/*.scss\" \"prototypes/admin/src/**/*.scss\" \"prototypes/werkzeugleiste/**/*.css\" \"!**/build/**\" \"!**/node_modules/**\"",
+		"test:js": "wp-scripts test-unit-js tests/js",
+		"test:e2e": "playwright test --config tests/e2e/playwright.config.js --project chromium",
+		"test:e2e:all": "playwright test --config tests/e2e/playwright.config.js",
+		"test:visual": "playwright test --config tests/visual/playwright.config.js",
+		"env:start": "node tools/local-env/local-env.mjs start",
+		"env:stop": "node tools/local-env/local-env.mjs stop",
+		"env:reset": "node tools/local-env/local-env.mjs reset",
+		"wp-env": "wp-env",
+		"sync:kernel": "node tools/sync-kernel.mjs",
+		"check:kernel": "node tools/sync-kernel.mjs --check",
+		"check:requirements": "node tools/check-requirements.mjs",
+		"check:backlog": "WIR_MITTENDRIN_PHASE=7 python3 tools/projekt/check-backlog.py",
+		"check:theme-json": "node tools/check-theme-json.mjs",
+		"check:contrast": "node tools/check-contrast.mjs",
+		"check:manifest-strings": "node tools/gen-manifest-strings.mjs --check",
+		"seed:review": "node tools/local-env/seed-review-site.mjs",
+		"check:previews": "node tools/patterns/check-previews.mjs",
+		"check:toolbar-budget": "node tools/check-toolbar-budget.mjs",
+		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:previews && npm run check:toolbar-budget && npm run check:manifest-strings && npm run check:contrast && npm run check:backlog",
+		"zip": "npm run build && node tools/build-zip.mjs",
+		"i18n": "node tools/i18n/build.mjs",
+		"build:ux": "node tools/ux/build.mjs",
+		"start:ux": "npx http-server docs/ux/entwurf -p 8890 -c-1 || python3 -m http.server 8890 -d docs/ux/entwurf",
+		"test:ux": "playwright test --config tests/ux/playwright.config.js",
+		"screenshot": "node tools/theme-screenshot.mjs"
+	},
+	"devDependencies": {
+		"@axe-core/playwright": "4.14.1",
+		"@playwright/test": "1.63.0",
+		"@wordpress/e2e-test-utils-playwright": "3.3.0",
+		"@wordpress/env": "12.2.0",
+		"@wordpress/scripts": "37.2.0",
+		"ajv": "8.17.1",
+		"ajv-formats": "3.0.1",
+		"jsqr": "1.4.0",
+		"mailparser": "3.15.0",
+		"react": "18.3.1",
+		"react-dom": "18.3.1",
+		"smtp-server": "3.21.7",
+		"vite": "8.4.0",
+		"vitest": "5.1.2"
+	}
+}

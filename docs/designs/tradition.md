@@ -4,11 +4,11 @@
 |---|---|
 | Stand | 27.11.2026, Phase 1b, Version 1.0 der Spezifikation |
 | Grundlage | `docs/analyse/referenz-wir-mittendrin/analyse.md` + `messwerte.json` (gemessen am 27.11.2026) |
-| Ziel | Besucher der bisherigen TYPO3-Seite finden nach dem Wechsel ein **weitgehend vertrautes Erscheinungsbild**. Die Seite wird mit der gemeinsamen Vereinswerk-Komponentenbibliothek umgesetzt und ist barriereärmer, schneller und sicherer. |
+| Ziel | Besucher der bisherigen TYPO3-Seite finden nach dem Wechsel ein **weitgehend vertrautes Erscheinungsbild**. Die Seite wird mit der gemeinsamen Wir-mittendrin-Komponentenbibliothek umgesetzt und ist barriereärmer, schneller und sicherer. |
 | Gilt für | Style Variation `styles/tradition.json`, `designs/tradition/design.json`, `designs/tradition/design.css`, Template-Part-Varianten `header-klassisch`, `footer-klassisch`, Demo-Set „Tradition“ |
 | Verbindliche Regeln | keine Übernahme von TYPO3-Code, CSS-Dateien oder Originalbildern; keine Ressourcen von der Live-Seite laden; Logo und Fotos lädt der Administrator rechtmäßig hoch; die Schrift wird aus der offiziellen OFL-Quelle neu eingebunden |
 
-Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen Vereinswerk-Tokens** abgebildet (Spalte „Token“). Abweichungen stehen in Abschnitt 11 mit Begründung.
+Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen Wir-mittendrin-Tokens** abgebildet (Spalte „Token“). Abweichungen stehen in Abschnitt 11 mit Begründung.
 
 ---
 
@@ -22,7 +22,7 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 
 ## 2. Farb-Tokens
 
-| Token (Vereinswerk) | Referenz | Tradition-Wert | Verwendung |
+| Token (Wir-mittendrin) | Referenz | Tradition-Wert | Verwendung |
 |---|---|---|---|
 | `primary` | `#EA670C` | `#EA670C` | Markenfarbe: Flächen, Rahmen, Symbole, große Hervorhebungen (≥ 24 px oder ≥ 18,66 px fett) |
 | `primary-strong` (neu, Textvariante) | `#B9520A` (im Referenz-CSS vorhanden) | `#B9520A` | orange Text in Normalgröße, Links auf Grau, Button-Hover, Flächen mit weißem Fließtext (Kontrast 4,91 : 1 zu Weiß) |
@@ -89,7 +89,7 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 | Aktiver Menüpunkt | Farbe `primary` **und** Unterstreichung 2 px (A4); `aria-current="page"` (Core) |
 | Hover Menülink | Farbe `primary-strong` |
 | Spenden-Button | Outline-Pille: Rahmen 2 px `primary`, Text `primary-strong` 700, Padding 9/40/11 px; Hover gefüllt `primary-strong` + Halo `accent`; auf der Spendenseite gefüllt |
-| Untermenüs | Die Referenz hat keine; Vereinswerk zeigt sie im Stil der Referenz-CSS: weiße Fläche, Schatten `shadow.header`, Trennlinien `#F0F0F0`, Links 18 px |
+| Untermenüs | Die Referenz hat keine; Wir-mittendrin zeigt sie im Stil der Referenz-CSS: weiße Fläche, Schatten `shadow.header`, Trennlinien `#F0F0F0`, Links 18 px |
 | ≤ 1200 px | weißer Header 70 px, Bildzeichen-Logo, **Menü-Button** (Core-Overlay-Schalter, Symbol: drei orange Striche/„X“, beschriftet „Menü“ für Screenreader) |
 | Mobiles Menü | Panel unter dem Header in voller Breite, weiß, Einträge 20 px mit 20 px vertikalem Abstand, Trennlinien `#F0F0F0`, Spenden-Button als letzter Eintrag; Schließen mit Escape, Fokusfalle (Core) |
 | Sprungziele | `scroll-padding-top: 90px` (Desktop) / `80px` (mobil), A9 |
@@ -101,24 +101,24 @@ Die Werte sind **gemessen** (Spalte „Referenz“) und auf die **semantischen V
 | Startseite (`hero-tradition-gross`) | Cover-Block, Mindesthöhe 830 px Desktop / 400 px Tablet / angepasst an den Inhalt mobil; Fokuspunkt einstellbar (Desktop und Smartphone getrennt); Overlay: kein Schleier (das Referenzbild ist hell), optional weißer Schleier 0–60 %; Inhalt linksbündig im Container, Abstand oben 100 px unterhalb des Headers; H1 52 px mit Markenwort; Unterzeile 20 px; 2 Buttons (gefüllt + Outline), mobil untereinander |
 | Unterseiten (`hero-tradition-seite`) | Mindesthöhe 550 px / 400 px / 250 px; **weißer Schleier ca. 60 %** über dem Bild; H1 in `primary` (Seitentitel), optional Einleitungstext |
 | Welle | eigene SVG-Form (neu gezeichnet), Farbe `accent`, Höhe `clamp(90px,10vw,164px)`, ragt 40 % in den nächsten Abschnitt; als Block-Style „Welle unten“ für Cover und Group verfügbar (dekorativ, `aria-hidden`) |
-| Einblenden | Text fährt sanft von links ein (Vereinswerk-Animation „Einschieben links“), nur ohne Reduced Motion |
+| Einblenden | Text fährt sanft von links ein (Wir-mittendrin-Animation „Einschieben links“), nur ohne Reduced Motion |
 | Lesbarkeit | Bei Text auf Bild prüft der Editor den Kontrast gegen den Schleier und warnt, falls der Schleier zu schwach ist |
 
 ## 7. Inhaltsbausteine (Abbildung auf die Komponentenbibliothek)
 
-| Referenzbaustein | Vereinswerk-Umsetzung | Tradition-Ausprägung |
+| Referenzbaustein | Wir-mittendrin-Umsetzung | Tradition-Ausprägung |
 |---|---|---|
 | Text zentriert mit Markenwort | Core Heading/Paragraph, Pattern „Überschrift mit Einleitung“ | H2 zentriert, Markenwort orange fett |
 | 2-spaltiger Text | Core Paragraph mit Block-Style „Zwei Spalten“ (CSS `column-count: 2`, Abstand 40 px, mobil einspaltig) | dto. |
-| Bild-Slider + Text (Raster 2-spaltig, Bild links/rechts) | Pattern „Bild mit Text“ / „Text mit Bild“: Core Columns + `vereinswerk/slider` (Bild-Slideshow) bzw. Core Image | Bild quadratisch 1:1, Radius `radius.image`, **versetzter Pfirsich-Schatten**, Slider-Steuerung: Punkte (aktiv `primary`) + Pfeile, unten im Bild, **beschriftet** („Vorheriges Bild“/„Nächstes Bild“/„Bild 2 von 4“), kein Autoplay, Überblendung |
+| Bild-Slider + Text (Raster 2-spaltig, Bild links/rechts) | Pattern „Bild mit Text“ / „Text mit Bild“: Core Columns + `wir-mittendrin/slider` (Bild-Slideshow) bzw. Core Image | Bild quadratisch 1:1, Radius `radius.image`, **versetzter Pfirsich-Schatten**, Slider-Steuerung: Punkte (aktiv `primary`) + Pfeile, unten im Bild, **beschriftet** („Vorheriges Bild“/„Nächstes Bild“/„Bild 2 von 4“), kein Autoplay, Überblendung |
 | Text-Bild mit Hintergrund | Pattern „Text mit Hochformatbild auf Hintergrund“: Cover (Bild + 90 % Weißschleier) mit Section Style „Linien oben/unten“ (3 px `accent`) | Hochformatbild rechts (1:2), Radius, Pfirsich-Schatten (statisch; Animation optional, A8) |
 | Text auf Bild | Pattern „Text auf Bild“: Cover mit hellem Schleier, Text `text-on-image`, Überschrift fett, großer Text `x-large`, Outline-Button, Welle unten | dto. |
 | Kontaktbox (orange Box überlappt Bild) | Pattern „Box mit Bild (überlappend)“: Group mit Section Style `abschnitt-akzent` + Image, CSS-Grid-Überlappung (Theme-CSS, ohne Positionierungs-Hacks) | Box `primary-strong` (Standard) bzw. `primary` (Option), Radius, Text weiß, Button weiß mit `heading`-Text; mobil: Bild oben, Box darunter |
-| Graue Box | Section Style `karte-flaeche` (`base-alt`, Radius, Innenabstand 80 px / 4 %) | dto.; Downloads als `vereinswerk/downloads` statt H1-Links (A5) |
-| Kartenbox mit Einwilligung | `vereinswerk/map-link` bzw. `vereinswerk/privacy-embed` | lokales Platzhalterbild (vom Verein: eigener Kartenausschnitt mit Lizenz, z. B. OpenStreetMap-Export), weiße Box mit Rahmen, Button `primary` |
+| Graue Box | Section Style `karte-flaeche` (`base-alt`, Radius, Innenabstand 80 px / 4 %) | dto.; Downloads als `wir-mittendrin/downloads` statt H1-Links (A5) |
+| Kartenbox mit Einwilligung | `wir-mittendrin/map-link` bzw. `wir-mittendrin/privacy-embed` | lokales Platzhalterbild (vom Verein: eigener Kartenausschnitt mit Lizenz, z. B. OpenStreetMap-Export), weiße Box mit Rahmen, Button `primary` |
 | Vorstandsliste | Personen-Modul, Darstellung „Kompakte Liste 3-spaltig“ | Funktion `primary-strong` klein (16 px, 600), Name 20 px |
 | Unterstützerliste (orange Box) | Partner-Modul (Darstellung „Namensliste“) oder Pattern „Dankesliste“ | Box `abschnitt-akzent`, zentriert |
-| Spendenbox | `vereinswerk/donation` | Box `abschnitt-akzent`; IBAN mit Kopieren-Button, BIC, Bank, EPC-QR-Code auf weißem Feld, PayPal-Button |
+| Spendenbox | `wir-mittendrin/donation` | Box `abschnitt-akzent`; IBAN mit Kopieren-Button, BIC, Bank, EPC-QR-Code auf weißem Feld, PayPal-Button |
 | Listen | Core List mit Block-Style „Punkte Marke“ | Punkte 14 px `primary`, Einzug 32 px; Unterlisten `primary-soft` |
 | Externe Links | Theme-CSS | Symbol „extern“ + Text „(öffnet externe Seite)“ für Screenreader |
 
@@ -154,7 +154,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 
 | Effekt | Referenz | Tradition |
 |---|---|---|
-| Einblenden beim Scrollen | fadeInLeft/Right/Up | Vereinswerk-Animation „sanft einblenden“ (Standard: an, Desktop); mobil aus; aus bei Reduced Motion |
+| Einblenden beim Scrollen | fadeInLeft/Right/Up | Wir-mittendrin-Animation „sanft einblenden“ (Standard: an, Desktop); mobil aus; aus bei Reduced Motion |
 | Animierter Bildschatten | Endlosschleife 8 s | **standardmäßig aus** (A8), optional „lebendiger Schatten“, nie bei Reduced Motion |
 | Header-Übergang | 0,3 s | dto., nicht bei Reduced Motion |
 | Slider | Überblenden, kein Autoplay | dto.; Autoplay nur optional mit Pause-Schalter |
@@ -175,7 +175,7 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 |---|---|---|---|
 | A1 | sichtbarer Fokusindikator: 3 px `#110A35` mit 2 px Abstand + Pfirsich-Halo | WCAG 2.4.7 / 2.4.11 / 1.4.11; das Original hat keinen sichtbaren Fokus (B1) | nur bei Tastaturbedienung |
 | A2 | Button-Beschriftung fett (700) statt 400; Hover dunkler (`#B9520A`) statt heller (`#F58334`) | Weiß auf `#EA670C` (3,26 : 1) ist nur für große bzw. fette Schrift ausreichend; Hover `#F58334` hätte 2,57 : 1 | gering |
-| A3 | Fußbereich und orange Boxen standardmäßig `#B9520A` statt `#EA670C`; Option „Originalfarbe“ mit Kontrastwarnung im Admin | Weißer Fließtext 20 px auf `#EA670C` = 3,26 : 1 < 4,5 : 1 | **deutlich** (dunkleres Orange) – Entscheidung des Vereins nötig |
+| A3 | Fußbereich und orange Boxen standardmäßig `#B9520A` statt `#EA670C`; Option „Originalfarbe“ mit Kontrastwarnung im Admin | Weißer Fließtext 20 px auf `#EA670C` = 3,26 : 1 < 4,5 : 1 | **deutlich** (dunkleres Orange) – **entschieden 28.11.2026** (Option „Originalfarbe“ bleibt) |
 | A4 | aktiver Menüpunkt zusätzlich unterstrichen | Information nicht nur über Farbe (WCAG 1.4.1) | gering |
 | A5 | Downloads als Download-Liste (mit Dateityp und -größe) statt als H1-Überschrift | Überschriftenhierarchie (B5), bessere Information | mittel |
 | A6 | Zeilenhöhe Fließtext 1,5 statt 1,35 | Lesbarkeit und WCAG 1.4.12 | gering |
@@ -188,6 +188,10 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 | A13 | Kartenplatzhalter: eigenes, lizenziertes Bild statt Google-Maps-Screenshot | Urheberrecht | gering |
 | A14 | Wellen-SVG neu gezeichnet (ähnliche Form) | keine Übernahme fremder Gestaltungsdateien | minimal |
 | A15 | Agentur-Link der bisherigen Seite entfällt (frei konfigurierbarer Zusatzlink) | gehört nicht zum Theme | – |
+| A16 | Links, Markenwort im Fließtext und orange Textstellen in `#A34709` statt `#B9520A` (Token `accent-strong`); aktiver Menüpunkt ebenfalls in dieser Farbe statt `#EA670C` | `#B9520A` erreicht auf Weiß 4,91 : 1, auf den grauen Boxen (`#F0F0F0`) aber nur 4,30 : 1; `#EA670C` als Menütext in 20 px/400 nur 3,25 : 1. Ergänzt in Phase 3 (Befund der Kontrastprüfung); **entschieden 28.11.2026, Auftraggeber** | gering (etwas dunkleres Orange in Texten) |
+| A17 | Startseiten-Banner mit weißem Schleier 60 % (Token `on-image.scrim`) statt ohne Schleier | Text bleibt auf jedem Foto lesbar, nicht nur auf dem hellen Referenzbild (§6 erlaubt 0–60 %). **Vorschlag Phase 7**, Entscheidung bei Freigabe 15 | mittel (Bild wirkt heller als im Original) |
+| A18 | Seitentitel im Unterseiten-Banner in `accent-strong` (`#A34709`) statt `primary` (`#EA670C`) | dasselbe Token wie das Markenwort auf Bildern (A16): Orange auf dem Schleier über einem Foto erreicht nicht sicher 3 : 1. **Vorschlag Phase 7**, Entscheidung bei Freigabe 15 | gering (etwas dunkleres Orange) |
+| A19 | Spenden-Button im Kopfbereich bleibt zwischen 600 und 1199 px neben dem Menü-Button sichtbar (Referenz: nur im Menü) | „Spenden“ steht nicht im Hauptmenü und wäre sonst auf Tablets nicht erreichbar. **Vorschlag Phase 7** | gering |
 
 ## 12. Benötigte Originalressourcen (vom Verein bereitzustellen)
 
@@ -204,9 +208,59 @@ Diese Komponenten gibt es auf der Referenzseite nicht. Sie folgen denselben Rege
 
 Bis diese Ressourcen vorliegen, verwendet die Demo **deutlich gekennzeichnete Platzhalter** („Platzhalter – Foto vom Verein einsetzen“).
 
+## 12a. Umsetzungsstand Phase 3 (28.11.2026)
+
+| Bereich | Stand |
+|---|---|
+| Tokens (Farben, Typografie, Abstände, Formen) | umgesetzt in `designs/tradition/theme.json` gemäß §2–4, inkl. A16 |
+| Kopfbereich „klassisch“ | umgesetzt: transparent über dem Banner, beim Scrollen weiß mit Schatten und kompaktem Logo (70 px); Spenden-Button als Kontur-Pille. **Offen:** kompaktes Bildzeichen-Logo als zweites Logo-Feld (Phase 4, Vereinsdaten); ~~Menü-Umbruch bei 1200 px~~ (erledigt Phase 7: unter 1200 px Menü-Button, Kopfbereich 70 px) |
+| Banner | Mindesthöhe 830 px ab 1200 px Breite, weißer Schleier 60 %, Markenwort orange; die Banner-Patterns „Tradition groß/Seite“ folgen in Phase 5; **Phase 7:** 830 px nur auf der Startseite (ab 1000 px), Unterseiten 550 / 400 / 250 px, Seitentitel orange (A18) |
+| Welle | eigene SVG (A14) als Trenner, „Welle unten“ für Gruppe/Banner und im Fußbereich |
+| Bilder | Block-Style „Versetzter Schatten“ (Pfirsich 44 %), Radius `clamp(1.25rem, 3vw, 2.5rem)` |
+| Fußbereich „klassisch“ | Welle, drei Spalten (Logo + Name, Kontakt aus den Vereinsdaten, Menü mit weißen Punkten), Unterzeile; Fläche `#B9520A` (A3) |
+| Option „Originalfarbe“ | im Manifest (`design.json`), Kontrastwarnung in der Kontrastprüfung und im visuellen Test; Anzeige in der Verwaltung ab Phase 4b |
+| Vergleich mit der Referenz | erster Bildschirm bei 1440 und 390 px in `docs/berichte/phase-3/tradition-vergleich-*.jpg`; Ganzseiten-Vergleich mit dem Demo-Set „Tradition“ (Phase 5/7) |
+
 ## 13. Abnahme
 
 - **Visueller Vergleich (T-VIS-SITE-TRADITION):** Für jede der 10 Referenzseiten wird die Tradition-Demo bei 1440, 1024, 768 und 390 px aufgenommen und neben bzw. über die Referenz-Screenshots (`docs/analyse/.../screenshots/`) gelegt. Bewertet werden Gesamteindruck, Header, Banner, Typografie, Farben, Abstände, Bilder, Boxen und Fußbereich nach dem Bogen aus ADR-023.
 - **Messbarer Abgleich:** Die Abweichung der gemessenen Werte (Schriftgrößen, Breiten, Radien, Farben) bleibt innerhalb von ±2 px bzw. identischen Farbwerten, außer bei den Abweichungen A1–A15.
 - **Bewertung an vollständig gerenderten Seiten** (Q6), nicht an Einzelkomponenten.
-- **Offen bis zur Entscheidung des Vereins:** A3 (Standard dunkleres Orange gegenüber Originalorange mit Warnhinweis).
+- **A3 entschieden (28.11.2026, Auftraggeber):** Standard `#B9520A` für Flächen mit weißem Fließtext; Originalorange `#EA670C` als wählbare Option mit Kontrastwarnung im Admin. Abstimmung mit dem Verein bleibt empfohlen.
+
+## 13a. Vergleich mit der Referenz (Phase 7, 29.11.2026, emuliert)
+
+**Vorgehen:** `tools/migration/wir-mittendrin/compare.mjs` nimmt eine Testinstallation mit dem Importpaket und dem Design Tradition in 1440, 1024, 768 und 390 px auf (Chromium, Bewegung reduziert) und vergleicht 16 Messpunkte mit den Messwerten der Analyse vom 27.11.2026 (die Live-Seite wurde dafür nicht erneut abgerufen). Toleranz ±2 px, Farben exakt; A1–A19 gelten als begründet. Neun Referenzseiten; `/sitemap/` wird laut Migrationskonzept nicht importiert.
+
+**Ergebnis:** Erster Lauf 354 Abweichungen außerhalb der Toleranz, nach den Korrekturen 32 (alle erklärt, siehe unten). Messwerte: `docs/designs/abnahme/tradition-vergleich/messwerte.md`; Bildpaare (erster Bildschirm 1440 und 390 px): `docs/designs/abnahme/tradition-vergleich/*.jpg`; alle Breiten und ganze Seiten nur lokal (`.local/compare/`).
+
+**Korrigiert (Theme, Design Tradition):**
+
+| Befund | Korrektur |
+|---|---|
+| Unterseiten-Banner 830 statt 550 px hoch | Höhen nach §6: Startseite 830 px ab 1000 px, Unterseiten 550 / 400 / 250 px |
+| zwischen 600 und 1199 px volles Menü in zwei Zeilen, Kopfbereich 162–198 px | Menü-Button unter 1200 px, Kopfbereich und Logo 70 px (§10) |
+| Überschriften bei 768 px 13 % kleiner (fließende Größen bis 1440 px) | Größen erreichen den Höchstwert bei 768 px (52 / 48 / 44 px), wie die Referenz |
+| gefüllte Buttons 48 statt 51 px hoch; Kontur-Buttons 55 px | Innenabstand 0,575em; Kontur-Buttons nutzen dieselben Innenabstände (gilt für alle Designs) |
+| Kontur-Buttons fett (700) statt halbfett | 600 wie die Referenz (A2 betrifft nur Weiß auf Orange) |
+| Text im Banner `#323232` statt `#110A35` | Banner-Text in `text`; `#323232` bleibt für „Text auf Bild“ |
+| orange und graue Boxen eckig | runde Ecken (Karten-Radius), wenn die Box nicht die volle Breite hat |
+| Smartphone: lange Button-Beschriftungen zweizeilig | schmalere Innenabstände unter 600 px |
+
+**Korrigiert (Importpaket):** Markenwörter (`maincolortext`) als Stil „Markenwort“ statt fett-dunkel; Banner-Inhalt über die volle Containerbreite (H1 einzeilig); Banner-Unterzeile in Fließtextgröße; Rechtstexte mit Unterseiten-Banner (A10); Text in zwei Spalten (`textcolumns`) mit dem Absatzstil „Zwei Spalten“; große Schrift (`largetext`) als „Großer Text“. Die Extraktion wurde dafür offline aus den gespeicherten Seiten neu ausgewertet.
+
+**Verbleibende Abweichungen:**
+
+| Bereich | Abweichung | Einordnung |
+|---|---|---|
+| Logo (1440 px) | 130 statt 138 px hoch, ohne Schriftzug „WIR MITTENDRIN“ | Ressource: Logo voll als SVG fehlt noch (§12) |
+| Bannerhöhe Smartphone | 250 statt 307 px | Referenz misst den darüberliegenden Kopfbereich mit; bei uns liegt er erst ab 782 px über dem Banner (70 + 250 = 320 px) |
+| Bannerhöhe einzelne Seiten | 572 / 652 statt 550 px (Über uns, Spenden) | inhaltsabhängig (längerer Text im Banner) |
+| Button auf „Freunde & Förderer“ | erster gefüllter Button weiß statt orange | Messartefakt: Der synchronisierte Block „Geben“ stammt von der Startseite (dort Kontur-Button) |
+| Slider | Steuerung unter dem Bild mit Vor/Zurück | A11 |
+| Text-Bild mit Hintergrundbild | graue Fläche statt Foto im Hintergrund | Ressource: Lizenz des AdobeStock-Bildes offen (§12) |
+| Karte auf „Freunde & Förderer“ | fehlt (nur auf der Startseite) | A13; Mapbox-Einwilligung entfällt |
+| „Werden auch Sie ein Teil dieses Weges.“ | dunkel statt blau (`secondary`) | nicht übernommen (Extraktion kennt `secondarycolortext` nicht) – kleiner Nachtrag möglich |
+| Silbentrennung | lange Wörter in Überschriften werden getrennt („För-derprojekte“) | gewollt für schmale Spalten; in der Referenz ohne Trennung |
+
+Alle Werte sind emuliert (Chromium); keine echten Geräte. Die Bewertung des Gesamteindrucks (ADR-023) triffst du im Bewertungsbogen.

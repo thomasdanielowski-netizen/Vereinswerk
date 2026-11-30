@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **teilweise umgesetzt** (Teilphase 6b; Matrix in Phase 8) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme, Plugin, CI |
@@ -20,10 +20,10 @@
 | **grundsätzlich möglich** | WPML, Borlabs Cookie (kostenpflichtig, nicht in CI), GiveWP, The Events Calendar (als Alternative), WooCommerce (nur Basis-Styling, nach 1.0) |
 
 Ergänzende Festlegungen aus dem Plan:
-- Consent-Plugins: Wird eines der unterstützten Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie), delegiert Vereinswerk die Einbettungs-Einwilligung an dieses; **kein eigenes Cookie-Banner** (Plan 14).
+- Consent-Plugins: Wird eines der unterstützten Plugins erkannt (Ziel: Complianz, Real Cookie Banner, Borlabs Cookie), delegiert Wir-mittendrin die Einbettungs-Einwilligung an dieses; **kein eigenes Cookie-Banner** (Plan 14).
 - Backups: kein eigenes Backup-System; Dokumentation von UpdraftPlus, BackWPup und hosterseitigen Backups (Plan 18, 18.1).
 - Weiterleitungen: Empfehlung „Redirection“ oder Serverregel (Plan 19).
-- Erweiterungspunkte für Spenden, Mitgliedschaft und Veranstaltungsanmeldung über Filter (`vereinswerk_donation_providers`, `vereinswerk_membership_providers`, `vereinswerk_event_registration_providers`).
+- Erweiterungspunkte für Spenden, Mitgliedschaft und Veranstaltungsanmeldung über Filter (`wir_mittendrin_donation_providers`, `wir_mittendrin_membership_providers`, `wir_mittendrin_event_registration_providers`).
 
 ## Betrachtete Alternativen
 
@@ -51,3 +51,10 @@ Ergänzende Festlegungen aus dem Plan:
 - Plan Abschnitte 3, 13.3, 14, 18, 18.1, 19, 24
 - Projektauftrag Abschnitte 3, 42
 - Verwandt: ADR-014, ADR-007
+
+## Umsetzung (Teilphase 6b, 29.11.2026)
+
+- `Modules\Integrations`: Erkennung von SEO-, Einwilligungs- (Complianz, Real Cookie Banner, Borlabs), Cache- (WP Super Cache, LiteSpeed Cache, W3 Total Cache, WP Rocket), Mehrsprachigkeits- (Polylang, WPML) und SMTP-Plugins, je mit Filter. Polylang: Inhaltstypen und Taxonomien übersetzbar; WPML: `wpml-config.xml` im Plugin (Einsendungen nie übersetzbar).
+- Einbettungen: Einstellung „Zwei Klicks“ (Standard), „Cookie-Plugin entscheidet“, „Direkt“ (Webseite verwalten › Datenschutz). Kein eigenes Cookie-Banner.
+- Anbieter-Filter: `wir_mittendrin_donation_providers`, `wir_mittendrin_membership_providers` (HTML statt eigener Box bzw. eigenem Formular), `wir_mittendrin_event_registration_providers` (6a).
+- In 6b automatisch geprüft (Freigabe 13): WP Super Cache 3.1.5, Yoast SEO 28.9, Complianz 7.5.9, WP Mail SMTP 4.10.5. Übrige „getestete“ Integrationen (Rank Math, LiteSpeed Cache, Real Cookie Banner, Polylang, UpdraftPlus) und Wordfence (OE-04) in Phase 8. Liste für Anwender: `docs/testinstallation/integrationen.md`.

@@ -1,0 +1,28 @@
+{
+	"title": "Testset",
+	"club": "Testverein Demo e. V.",
+	"description": "Kleines Set für die automatischen Tests (T-UNIT-DEMO-*).",
+	"design": "klarheit",
+	"logo": "logo",
+	"media": {
+		"garten": { "file": "medien/garten.jpg", "alt": "Beete im Garten", "title": "Garten", "credit": "Testbild" },
+		"logo": { "file": "medien/logo.png", "alt": "Logo Testverein", "title": "Logo" }
+	},
+	"forms": [ { "key": "kontakt", "kind": "contact", "title": "Kontakt (Demo)" } ],
+	"entries": [
+		{ "type": "vw_person", "key": "anna", "title": "Anna Demo", "excerpt": "Vorsitzende", "order": 1, "meta": { "wm_role_title": "Vorsitz" }, "terms": { "vw_person_group": { "vorstand-demo": "Vorstand Demo" } } },
+		{ "type": "vw_project", "key": "garten", "title": "Gemeinschaftsgarten", "excerpt": "Wir gärtnern gemeinsam.", "content": "Ein Garten für alle.\n\nMach mit!", "image": "garten", "meta": { "wm_contact_person": "@anna", "wm_start_date": "{{date:-1 year}}" } },
+		{ "type": "vw_event", "key": "fest", "title": "Gartenfest", "excerpt": "Feiern im Garten.", "meta": { "wm_start": "{{date:+3 weeks|saturday this week}}T14:00", "wm_end": "{{date:+3 weeks|saturday this week}}T18:00", "wm_contact_person": "@anna" } }
+	],
+	"pages": [
+		{ "slug": "demo-start", "title": "Willkommen", "file": "content/start.html", "front": true, "menu": 1, "menu_label": "Start" },
+		{ "slug": "demo-ueber-uns", "title": "Über uns", "file": "content/ueber-uns.html", "menu": 2 },
+		{ "slug": "demo-kontakt", "title": "Kontakt", "content": "Schreib uns.", "menu": 3 }
+	],
+	"posts": [
+		{ "slug": "demo-gartentag", "title": "Gartentag war ein Erfolg", "content": "Danke an alle!", "image": "garten", "date": "{{date:-10 days}}", "category": "Demo-Neuigkeiten" }
+	],
+	"settings": {
+		"organization": { "name": "Testverein Demo e. V.", "email": "demo@example.org", "logo_dark": "@media:logo" }
+	}
+}

@@ -191,17 +191,17 @@ Die vollständige Seiten-, Bild- und Dokumentliste steht in `docs/migration/best
 - Bis 1200 px gilt das mobile Header-Muster (Hamburger). Bei 1024 px wirkt das auf einem Laptop-Bildschirm ungewohnt.
 - Bei 1024 px bleiben die Raster zweispaltig, bei 768 px einspaltig.
 
-## 7. Inhalte mit Strukturpotenzial für Vereinswerk
+## 7. Inhalte mit Strukturpotenzial für Wir-mittendrin
 
-| Inhalt heute | Vereinswerk-Entsprechung |
+| Inhalt heute | Wir-mittendrin-Entsprechung |
 |---|---|
 | Förderprojekte als Text-Bild-Abschnitte (Snoezelraum, Hühner, Karnevals-Fußgruppe) | Inhaltstyp **Projekte** (`vw_project`) mit Galerie, Status, Übersicht |
 | Vorstandsliste (Funktion + Name) | Inhaltstyp **Personen** (`vw_person`), Gruppe „Vorstand“ |
 | Namensliste „Freunde & Förderer“ | Inhaltstyp **Partner** (`vw_partner`) oder Text-Pattern „Dankesliste“ |
-| Bankdaten + QR + PayPal | Block **Spendenbox** (`vereinswerk/donation`) mit IBAN-Kopierfunktion und EPC-QR |
-| Mitgliedsantrag / Foto-Einverständnis (PDF) | Block **Downloads** (`vereinswerk/downloads`) + Seite „Mitglied werden“ |
-| Kontaktformular (Powermail) | Formular-Block (`vereinswerk/form`) |
-| Mapbox mit Einwilligung | Block **Kartenlink / Datenschutz-Einbettung** (`vereinswerk/map-link`, `privacy-embed`) |
+| Bankdaten + QR + PayPal | Block **Spendenbox** (`wir-mittendrin/donation`) mit IBAN-Kopierfunktion und EPC-QR |
+| Mitgliedsantrag / Foto-Einverständnis (PDF) | Block **Downloads** (`wir-mittendrin/downloads`) + Seite „Mitglied werden“ |
+| Kontaktformular (Powermail) | Formular-Block (`wir-mittendrin/form`) |
+| Mapbox mit Einwilligung | Block **Kartenlink / Datenschutz-Einbettung** (`wir-mittendrin/map-link`, `privacy-embed`) |
 | wiederkehrende Kontaktbox und „Geben, fördern …“ | **synchronisierte Patterns** (Core) |
 
 ## 8. Ressourcen, die der Verein bereitstellen muss
@@ -223,7 +223,7 @@ Die Schrift Open Sans wird **nicht** von der Live-Seite übernommen, sondern aus
 | B7 | Horizontaler Überlauf bei 390 px auf `/kontakt/` und `/datenschutz/` | WCAG 1.4.10 | Responsive-Tests |
 | B8 | Slider-Pfeile mit englischem Text „prev/next“, Punkte ohne Beschriftung | WCAG 2.4.6, 4.1.2 | barrierefreier Slider-Block |
 | B9 | Rechtstexte nennen das TMG (seit 14.05.2024 durch das DDG abgelöst); die Datenschutzerklärung erwähnt Google Fonts, obwohl die Schriften lokal geladen werden | Aktualität (keine Rechtsberatung) | Hinweis an den Verein, Prüfung durch Fachleute |
-| B10 | Matomo wird ohne erkennbare Einwilligungsabfrage geladen (ob es cookielos/anonymisiert konfiguriert ist, ist von außen nicht feststellbar) | Datenschutz (Prüfung durch den Verein) | Vereinswerk: Tracking nur optional über externe Lösungen |
+| B10 | Matomo wird ohne erkennbare Einwilligungsabfrage geladen (ob es cookielos/anonymisiert konfiguriert ist, ist von außen nicht feststellbar) | Datenschutz (Prüfung durch den Verein) | Wir-mittendrin: Tracking nur optional über externe Lösungen |
 | B11 | Der Dateiname des Mitgliedsantrags enthält einen Tippfehler („Mietgliedsantrag“) | Redaktion | bei Migration neue URL + Weiterleitung |
 | B12 | Der feste Header (198 px) verdeckt Sprungziele; eine Ausgleichsregel gibt es nur für `.anchor` | WCAG 2.4.11 (Fokus nicht verdeckt) | `scroll-padding-top` |
 | B13 | 125 kB JavaScript inklusive jQuery für Slider und Animationen | Performance | Interactivity API, bedarfsabhängiges Laden |

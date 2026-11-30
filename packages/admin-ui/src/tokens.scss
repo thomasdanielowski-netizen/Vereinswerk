@@ -1,0 +1,69 @@
+/*
+ * Admin-Designsystem Wir-mittendrin (ADR-026): Tokens als CSS-Variablen.
+ * Grundlage ist wp-admin (Systemschrift, Admin-Farbschema als Akzent);
+ * die Premium-Wirkung
+ * entsteht durch Weißraum, klare Hierarchie, Karten und ruhige Bewegung.
+ */
+.vwa-app,
+.vwa-scope {
+
+	/* Typografie */
+	--vwa-font: -apple-system, blinkmacsystemfont, "Segoe UI", roboto, oxygen-sans, ubuntu, cantarell, "Helvetica Neue", sans-serif;
+	--vwa-text-xs: 12px;
+	--vwa-text-sm: 13px;
+	--vwa-text-md: 14px;
+	--vwa-text-lg: 16px;
+	--vwa-text-xl: 20px;
+	--vwa-text-2xl: 26px;
+	--vwa-text-3xl: 32px;
+	--vwa-leading: 1.55;
+	--vwa-leading-tight: 1.25;
+
+	/* Farben (Kontraste ≥ 4,5 : 1 auf --vwa-surface bzw. --vwa-canvas) */
+	--vwa-accent: var(--wp-admin-theme-color, #3858e9);
+	--vwa-accent-strong: var(--wp-admin-theme-color-darker-10, #2145e6);
+	--vwa-accent-soft: #eef1fd;
+	--vwa-ink: #1e1e1e;
+	--vwa-muted: #50575e;
+	--vwa-canvas: #f4f5f7;
+	--vwa-surface: #fff;
+	--vwa-surface-alt: #f9fafb;
+	--vwa-border: #dcdcde;
+	--vwa-border-strong: #8c8f94;
+	--vwa-good: #007017;
+	--vwa-good-soft: #edfaef;
+	--vwa-warn: #8a5a00;
+	--vwa-warn-soft: #fcf9e8;
+	--vwa-bad: #cc1818;
+	--vwa-bad-soft: #fcf0f1;
+	--vwa-draft: #8a5a00;
+	--vwa-draft-soft: #fff8e5;
+
+	/* Abstände (4er-Raster) */
+	--vwa-space-1: 4px;
+	--vwa-space-2: 8px;
+	--vwa-space-3: 12px;
+	--vwa-space-4: 16px;
+	--vwa-space-5: 24px;
+	--vwa-space-6: 32px;
+	--vwa-space-7: 48px;
+
+	/* Formen */
+	--vwa-radius-sm: 6px;
+	--vwa-radius: 10px;
+	--vwa-radius-lg: 16px;
+	--vwa-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 1px 3px rgb(16 24 40 / 0.08);
+	--vwa-shadow-lg: 0 12px 32px rgb(16 24 40 / 0.12);
+
+	/* Bewegung */
+	--vwa-duration: 160ms;
+	--vwa-ease: cubic-bezier(0.2, 0, 0, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.vwa-app,
+	.vwa-scope {
+		--vwa-duration: 0ms;
+	}
+}

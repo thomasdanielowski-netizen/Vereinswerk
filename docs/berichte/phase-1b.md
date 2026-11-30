@@ -57,7 +57,7 @@
 | ADR-010 Schriften | ergänzt | Design 4 nutzt **Open Sans** (wie die Referenz, OFL-1.1, aus offizieller Quelle). Offen: Der Reserved Font Name von Source Sans 3 verträgt sich womöglich nicht mit Subsetting (Entscheidung in Phase 3). |
 | ADR-018 Updates | präzisiert | Die Core-Signaturprüfung greift bei Theme- und Plugin-Updates **nicht** (`WP_Upgrader::run()` übergibt immer `false`, geprüft in 7.0.0, 7.1.5 und Branch 7.2). Deshalb wird die Signatur selbst in `upgrader_pre_download` geprüft. Der Auto-Update-Rollback bei Fatal Error gilt nur für aktive Plugins, nicht für Themes. |
 | ADR-022 Gleichzeitige Bearbeitung | bestätigt notwendig | Echtzeit-Zusammenarbeit ist **nicht** im Core (aus 7.0 entfernt, in 7.1 nicht aktiv, nicht auf der 7.2-Roadmap). |
-| Plan Abschnitt 3 und 12 | angepasst | Core statt Eigenentwicklung: Accordion (seit 6.9), Breadcrumbs (seit 7.0, ohne JSON-LD), Icon (seit 7.0), Tabs (seit 7.1), Lightbox mit Galerie-Navigation, Pfeiltasten, Wischen, Escape und Fokussteuerung (seit 7.0). **Damit entfallen `vereinswerk/tabs`, `vereinswerk/breadcrumbs` und `vereinswerk/gallery-lightbox`.** Die Anforderungen bleiben vollständig im Umfang (Backlog-Änderungsprotokoll). |
+| Plan Abschnitt 3 und 12 | angepasst | Core statt Eigenentwicklung: Accordion (seit 6.9), Breadcrumbs (seit 7.0, ohne JSON-LD), Icon (seit 7.0), Tabs (seit 7.1), Lightbox mit Galerie-Navigation, Pfeiltasten, Wischen, Escape und Fokussteuerung (seit 7.0). **Damit entfallen `wir-mittendrin/tabs`, `wir-mittendrin/breadcrumbs` und `wir-mittendrin/gallery-lightbox`.** Die Anforderungen bleiben vollständig im Umfang (Backlog-Änderungsprotokoll). |
 | Plan 9.1 (Seitenaufbau) | präzisiert | Die Core-Blocksichtbarkeit (7.0) arbeitet nur per CSS mit festen Breakpoints (Markup bleibt im DOM). Für „Abschnitt ausblenden“ bleibt das eigene Attribut über `render_block` vorgesehen (Spike in Phase 2). |
 | Plan / Q6 | vereinheitlicht | Visuelle Abnahme in **4 Breiten** (1440/1024/768/390 px) statt 3 Viewports |
 
@@ -77,7 +77,7 @@
 ## 4. Testergebnisse
 
 - **Produkttests:** keine (kein Code). Alle 257 Tests im Katalog stehen auf `geplant`.
-- **Analyseprüfungen:** siehe Abschnitt 3, alle erfolgreich durchgeführt. Die Ergebnisse sind Befunde über die Referenzseite und keine Tests von Vereinswerk.
+- **Analyseprüfungen:** siehe Abschnitt 3, alle erfolgreich durchgeführt. Die Ergebnisse sind Befunde über die Referenzseite und keine Tests von Wir-mittendrin.
 
 ## 5. Gefundene und behobene Fehler
 
@@ -90,7 +90,7 @@
 | Abweichende Viewport-Anzahl (3 im Plan, 4 in Q6) | auf 4 Breiten vereinheitlicht |
 | Dateiname der Freigabedokumente im Plan falsch | korrigiert (`ergaenzungen-freigaben.md`) |
 
-**Befunde über die Referenzseite** (keine Fehler von Vereinswerk; Details in Analyse Abschnitt 9):
+**Befunde über die Referenzseite** (keine Fehler von Wir-mittendrin; Details in Analyse Abschnitt 9):
 - kein sichtbarer Tastaturfokus
 - Menü-Schalter nicht per Tastatur bedienbar
 - Kontrast Weiß auf Orange 3,26 : 1
@@ -101,7 +101,7 @@
 - Rechtstexte mit TMG-Bezug
 - Matomo ohne erkennbare Einwilligung
 
-Diese Punkte sollte der Verein unabhängig von Vereinswerk kennen.
+Diese Punkte sollte der Verein unabhängig von Wir-mittendrin kennen.
 
 ## 6. Verbleibende Einschränkungen
 

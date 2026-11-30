@@ -1,0 +1,137 @@
+/*
+ * Galerievarianten (A14.02–06). Grundlage ist die Galerie von Core mit
+ * Lightbox; die Stile ändern nur die Anordnung, nie die Bilder selbst.
+ */
+
+/* Einheitliches Kachelraster: quadratisch, auch in der letzten Reihe gleich. */
+.wp-block-gallery.is-style-kacheln > .wp-block-image {
+	flex-grow: 0 !important;
+}
+
+.wp-block-gallery.is-style-kacheln .wp-block-image img {
+	aspect-ratio: 1;
+	height: 100%;
+	object-fit: cover;
+}
+
+/* Masonry: Bilder in Spalten, jedes in seinem Format. */
+.wp-block-gallery.is-style-masonry {
+	column-gap: var(--wp--style--unstable-gallery-gap, 1rem);
+	columns: 3 14rem;
+	display: block !important;
+}
+
+.wp-block-gallery.is-style-masonry > .wp-block-image {
+	break-inside: avoid;
+	display: block;
+	margin: 0 0 var(--wp--style--unstable-gallery-gap, 1rem) !important;
+	width: 100% !important;
+}
+
+.wp-block-gallery.is-style-masonry > .wp-block-image img {
+	aspect-ratio: auto !important;
+	height: auto !important;
+}
+
+/* Collage: ein großes Bild, die übrigen darum herum. */
+.wp-block-gallery.is-style-collage {
+	display: grid !important;
+	gap: var(--wp--style--unstable-gallery-gap, 1rem);
+	grid-auto-rows: 11rem;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.wp-block-gallery.is-style-collage > .wp-block-image {
+	margin: 0 !important;
+	width: auto !important;
+}
+
+.wp-block-gallery.is-style-collage > .wp-block-image:first-child {
+	grid-column: span 2;
+	grid-row: span 2;
+}
+
+.wp-block-gallery.is-style-collage > .wp-block-image:nth-child(4) {
+	grid-column: span 2;
+}
+
+.wp-block-gallery.is-style-collage > .wp-block-image img {
+	height: 100% !important;
+	object-fit: cover;
+	width: 100%;
+}
+
+@media (max-width: 599px) {
+
+	.wp-block-gallery.is-style-collage {
+		grid-auto-rows: 8rem;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.wp-block-gallery.is-style-collage > .wp-block-image:nth-child(4) {
+		grid-column: auto;
+	}
+}
+
+/* Waagerechte Reihe: wischen oder mit der Tastatur scrollen. */
+.wp-block-gallery.is-style-waagerecht {
+	flex-wrap: nowrap !important;
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	padding-bottom: 0.75rem;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: thin;
+}
+
+.wp-block-gallery.is-style-waagerecht > .wp-block-image {
+	flex: 0 0 min(75%, 24rem) !important;
+	scroll-snap-align: start;
+	width: auto !important;
+}
+
+.wp-block-gallery.is-style-waagerecht:focus-visible {
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+/* Lightbox im Design: Schaltflächen gut sichtbar mit Fokusrahmen. */
+.wp-lightbox-overlay button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--focus);
+	outline-offset: 2px;
+}
+
+/*
+ * Bildunterschriften auf schmalen Bildschirmen unter dem Bild statt darüber:
+ * Core legt sie mit begrenzter Höhe und eigenem Scrollbereich auf das Bild;
+ * auf schmalen Kacheln wird der Text dann abgeschnitten (axe:
+ * scrollable-region-focusable).
+ */
+@media (max-width: 600px) {
+
+	.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+		background: none;
+		color: inherit;
+		max-height: none;
+		overflow: visible;
+		padding: 0.25rem 0 0;
+		position: static;
+		text-shadow: none;
+	}
+}
+
+/*
+ * Bildunterschriften auf dem Bild: Der WordPress-Standard
+ * (Verlauf bis 40 % Schwarz, 13 px) ist auf hellen Fotos nicht
+ * lesbar (Phase 7, Demo-Prüfung). Kräftigerer Verlauf, etwas
+ * größere Schrift; die Farbe bleibt Weiß.
+ */
+@media (min-width: 601px) {
+
+	/* Nur, solange die Unterschrift auf dem Bild liegt (darunter: siehe oben). */
+	.wp-block-gallery.has-nested-images figure.wp-block-image figcaption {
+		background: linear-gradient(0deg, #000c, #0008 55%, #0000);
+		font-size: var(--wp--preset--font-size--small, 0.875rem);
+		padding-top: 1.5em;
+		text-shadow: 0 1px 2px rgb(0 0 0 / 60%);
+	}
+}

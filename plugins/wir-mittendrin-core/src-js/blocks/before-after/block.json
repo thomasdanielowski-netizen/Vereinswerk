@@ -1,0 +1,32 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/before-after",
+	"version": "0.10.3",
+	"title": "Before and after",
+	"category": "wir-mittendrin",
+	"icon": "image-flip-horizontal",
+	"description": "Compare two images, e.g. before and after a renovation. Operable with mouse, finger and keyboard; without JavaScript both images are shown one below the other.",
+	"keywords": [ "comparison", "before", "after", "images" ],
+	"textdomain": "wir-mittendrin-core",
+	"attributes": {
+		"beforeId": { "type": "number" },
+		"beforeUrl": { "type": "string", "default": "" },
+		"beforeAlt": { "type": "string", "default": "" },
+		"afterId": { "type": "number" },
+		"afterUrl": { "type": "string", "default": "" },
+		"afterAlt": { "type": "string", "default": "" },
+		"beforeLabel": { "type": "string", "default": "" },
+		"afterLabel": { "type": "string", "default": "" },
+		"position": { "type": "number", "default": 50 }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": [ "top", "bottom" ] },
+		"interactivity": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js"
+}

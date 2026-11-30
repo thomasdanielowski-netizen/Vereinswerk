@@ -1,0 +1,10 @@
+/* Spalte als Karte: gleich hoch, Buttons am Kartenfuß. */
+.wp-block-column[class*="is-style-karte"] {
+	display: flex;
+	flex-direction: column;
+}
+
+.wp-block-column[class*="is-style-karte"] > .wp-block-buttons:last-child {
+	margin-top: auto;
+	padding-top: var(--wp--preset--spacing--30);
+}

@@ -13,12 +13,12 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ## 1. Versionen und Rahmendaten
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | Aktuelle stabile Version: **WordPress 7.1.5** vom 18.11.2026 (Sicherheitsrelease) | – | verifiziert | Q1 (`"current":"7.1.5"`), Q2 (`7.1.5: latest`), Q3, Q4 | `Tested up to` derzeit 7.1 | – |
 | Vorherige Hauptversionen: 7.1 am 19.08.2026, 7.0 am 20.05.2026, 6.9 am 02.12.2025. Aktuelle Wartungsstände: 7.0.9 und 6.9.12 (je 18.11.2026 bzw. laut API) | – | verifiziert | Q3, Q4, Q5, Q6, Q1 | N-1-Regel (Plan 2): Am 27.11.2026 sind das 7.1 und 7.0, ab 08.12.2026 7.2 und 7.1 | siehe `kompatibilitaet.md` |
 | **WordPress 7.2**: Beta 1 am 20.10.2026, RC1 am 17.11.2026, RC3 am 24.11.2026 (RC2 entfiel und wurde mit 7.1.5 zusammengelegt). Geplanter Release **08.12.2026** | geplant 08.12.2026 | verifiziert (Planung) | Q7, Q8, Q4; Branch `7.2`: `version.php` = `7.2-RC3-65760-src` | CI-Matrix ab Release ergänzen | Termin kann sich noch verschieben |
-| Mindest-PHP von WP 7.0, 7.1 und 7.2: **7.4** (7.0 hat 7.2.24 abgelöst) | 7.0 | verifiziert | `src/wp-includes/version.php@7.0.0`, `@7.1.5`, Branch `7.2` (`$required_php_version = '7.4'`); Q1 (`php_version: 7.4`); Q17; Q15 | Nur Information. Vereinswerk setzt ein eigenes, höheres Minimum | – |
+| Mindest-PHP von WP 7.0, 7.1 und 7.2: **7.4** (7.0 hat 7.2.24 abgelöst) | 7.0 | verifiziert | `src/wp-includes/version.php@7.0.0`, `@7.1.5`, Branch `7.2` (`$required_php_version = '7.4'`); Q1 (`php_version: 7.4`); Q17; Q15 | Nur Information. Wir-mittendrin setzt ein eigenes, höheres Minimum | – |
 | Mindest-MySQL von WP 7.x: **5.5.5** | – | verifiziert | `version.php@7.0.0`, `@7.1.5`, Branch `7.2`; Q1; Q15 | eigene Tabelle (Termine) | – |
 | Empfehlungen von wordpress.org: PHP **8.3+**, MariaDB **10.11+** oder MySQL **8.4+**, HTTPS | – | verifiziert | Q13 | Systemvoraussetzungen in der Doku | – |
 | Empfehlung im Hosting-Handbuch: PHP **8.4 oder neuer** für Produktivumgebungen. WP 7.0 und 7.1 sind „fully compatible“ mit PHP 7.4 bis 8.5 | – | verifiziert | Q14 (Stand 24.11.2026) | Empfehlung in der Doku | – |
@@ -29,7 +29,7 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ## 2. theme.json und Gestaltung
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | **Section Styles** (Block-Style-Variationen per theme.json, Partials in `styles/` mit `blockTypes`) | 6.6 | verifiziert | `class-wp-theme-json-resolver.php@7.0.0` (`style_variation_has_scope()`, `get_style_variations( $scope )`, beide `@since 6.6.0`); `block-supports/block-style-variations.php@7.0.0` (`wp_register_block_style_variations_from_theme_json_partials`, `@since 6.6.0`); D-FG66 | Boxenvarianten, Abschnittsstile je Design (Plan 8, 12) | – |
 | **Teil-Variationen** für Farben bzw. Typografie („color or font sets“) | 6.6 | verifiziert | Q-R66 („Create color or font sets …“) | Farb- und Schriftsets innerhalb eines Designs | – |
@@ -44,7 +44,7 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ## 3. Editor und Blöcke
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | **Content-only-Bearbeitung** für **unsynced Patterns und Template Parts** (Standard). Opt-out per `disableContentOnlyForUnsyncedPatterns`. Template Parts und synced Patterns bleiben immer Section-Blöcke | **7.0** | verifiziert | D1; Q9 | Kern des Fehlbedienungsschutzes (Plan 10.1, ADR-013). Alle Patterns brauchen `role: content` für die bearbeitbaren Attribute | Opt-out nur für Experten. Patterns bei Buttons, Liste, Social Icons und Navigation gezielt testen (D1) |
 | `supports.contentRole` | 6.9 | verifiziert | H1 („Since WordPress 6.9“), D1 | eigene Blöcke ohne passendes Content-Attribut | – |
@@ -55,7 +55,7 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 | **Block-Sichtbarkeit**: global ausblenden (`blockVisibility: false`, nicht gerendert) | 6.9 | verifiziert | D3; H1 (`supports.visibility`, „Since WordPress 6.9“); `block-supports/block-visibility.php@6.9.0` | Abschnitte ausblenden im Seitenaufbau (Plan 9.1) | – |
 | Block-Sichtbarkeit **pro Gerät** (`blockVisibility.viewport.{mobile,tablet,desktop}`). Ausblenden per CSS, das Markup bleibt im DOM. 7.0 mit festen Breakpoints 480 px/782 px, ab 7.1 konfigurierbar | **7.0** | verifiziert | D3; Q9; `block-supports/block-visibility.php@7.0.0` (`@since 7.0.0 Added support for viewport visibility`); `@7.1.5` (liest `settings.viewport`) | Hero-Varianten mobil/Desktop | Hinweis in der Doku: ausgeblendete Inhalte werden trotzdem geladen (Performance, Screenreader-Prüfung im Spike) |
 | **Grid**: Layout-Typ `grid` und Variante „Grid“ des Group-Blocks. **Kein eigener Grid-Block, nicht neu in 7.0** | Layout-Typ 6.3, Variante spätestens 6.6.1 | teilweise verifiziert (Erstversion der Variante nicht verifiziert) | `block-supports/layout.php@7.0.0` (`@since 6.3.0 Added grid layout type`, `@since 6.6.1 Removed inner container from Grid variations`); Gutenberg `packages/block-library/src/group/variations.js@a2a354c` (`group-grid`); D-FG66 („Grid layout type“) | Karten- und Boxenraster | Plan 2/ADR-002 korrigieren: Grid ist kein Argument für das Minimum 7.0 |
-| Video im Cover-Block: neu in 7.0 sind **eingebettete Videos** (Embed) als Hintergrund | 7.0 | teilweise verifiziert (dass hochgeladene Hintergrundvideos schon früher möglich waren, ist hier nicht verifiziert) | Q9 („Videos can now be embedded as section backgrounds in the Cover block“) | Hero „Video“. **Datenschutz:** Embeds laden Drittinhalte. Zwei-Klick-Lösung prüfen (Plan 14) | Spike: Verhalten mit `vereinswerk/privacy-embed` |
+| Video im Cover-Block: neu in 7.0 sind **eingebettete Videos** (Embed) als Hintergrund | 7.0 | teilweise verifiziert (dass hochgeladene Hintergrundvideos schon früher möglich waren, ist hier nicht verifiziert) | Q9 („Videos can now be embedded as section backgrounds in the Cover block“) | Hero „Video“. **Datenschutz:** Embeds laden Drittinhalte. Zwei-Klick-Lösung prüfen (Plan 14) | Spike: Verhalten mit `wir-mittendrin/privacy-embed` |
 | **Zoom-out-Modus** | 6.7 | verifiziert | Q-R67 („The new Zoom Out feature …“) | Abschnittsweise Bearbeitung, Seitenaufbau (ADR-016) | – |
 | **Block umbenennen** (`metadata.name`, Support `renaming`, Standard true) | 6.5 | verifiziert | H1 („renaming – Since WordPress 6.5“) | Abschnittsnamen im Seitenaufbau (Plan 9.1) | Speicherung in `metadata.name` (kein eigenes Datenmodell) |
 | **Echtzeit-Zusammenarbeit** (gemeinsames Bearbeiten) | **nicht im Core** (7.0 entfernt, 7.1 nicht aktiviert, nicht auf der Roadmap 7.2; nur im Gutenberg-Plugin) | verifiziert | D12 („hard decision … to remove collaborative editing from WordPress 7.0“); Q10 („not enabled in the final release“); Q12 („intentionally not on the roadmap for 7.2“) | – | ADR-022 (optimistisches Sperren) bleibt nötig |
@@ -65,20 +65,20 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ### 3.1 Core-Blöcke
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | **Accordion-Block** (`core/accordion`, `accordion-item`, `accordion-heading`, `accordion-panel`) | **6.9** | verifiziert | `src/wp-includes/blocks/accordion*@6.9.0`; D-FG69 („Collapsible Content with the new Accordion“) | FAQ-Pattern, Block-Styles. Strukturierte Daten optional (ADR-014) | Kein eigener Block |
-| **Tabs-Block** (`core/tabs`, `tab-list`, `tab-panel`, `tab-panels`; Interactivity API, Tastatursteuerung, `aria-controls`/`aria-selected`) | **7.1** | verifiziert | `src/wp-includes/blocks/tabs*@7.1.5` (fehlt in `@7.0.0`); Q6 („Two new blocks, Playlist and Tabs“) | Tabs-Pattern | `vereinswerk/tabs` **entfällt**, wenn das Minimum auf 7.1 steigt (Abschnitt 6.3). A11y-Prüfung (Pfeiltasten, Plan 15) im Spike |
-| **Breadcrumbs-Block** (`core/breadcrumbs`, `<nav aria-label><ol>`, `aria-current="page"`; Filter `block_core_breadcrumbs_items`, `block_core_breadcrumbs_post_type_settings`) | **7.0** | verifiziert | `src/wp-includes/blocks/breadcrumbs.php@7.0.0`; D7; Q5; Q9 | Theme-Templates. JSON-LD `BreadcrumbList` ergänzt Vereinswerk nur ohne SEO-Plugin (ADR-014). Der Core-Block erzeugt kein JSON-LD | `vereinswerk/breadcrumbs` **entfällt**. Ob sich die Trail-Daten für JSON-LD über die Filter wiederverwenden lassen: Spike, nicht verifiziert |
+| **Tabs-Block** (`core/tabs`, `tab-list`, `tab-panel`, `tab-panels`; Interactivity API, Tastatursteuerung, `aria-controls`/`aria-selected`) | **7.1** | verifiziert | `src/wp-includes/blocks/tabs*@7.1.5` (fehlt in `@7.0.0`); Q6 („Two new blocks, Playlist and Tabs“) | Tabs-Pattern | `wir-mittendrin/tabs` **entfällt**, wenn das Minimum auf 7.1 steigt (Abschnitt 6.3). A11y-Prüfung (Pfeiltasten, Plan 15) im Spike |
+| **Breadcrumbs-Block** (`core/breadcrumbs`, `<nav aria-label><ol>`, `aria-current="page"`; Filter `block_core_breadcrumbs_items`, `block_core_breadcrumbs_post_type_settings`) | **7.0** | verifiziert | `src/wp-includes/blocks/breadcrumbs.php@7.0.0`; D7; Q5; Q9 | Theme-Templates. JSON-LD `BreadcrumbList` ergänzt Wir-mittendrin nur ohne SEO-Plugin (ADR-014). Der Core-Block erzeugt kein JSON-LD | `wir-mittendrin/breadcrumbs` **entfällt**. Ob sich die Trail-Daten für JSON-LD über die Filter wiederverwenden lassen: Spike, nicht verifiziert |
 | **Icon-Block** (`core/icon`) mit Core-Icons. Registry in 7.0 nur intern (`register()` ist `protected`) | **7.0** | verifiziert | `src/wp-includes/blocks/icon.php@7.0.0`, `class-wp-icons-registry.php@7.0.0`; Q9 | Icon-Boxen, Infoleisten | – |
 | **Öffentliche SVG-Icon-API** (`wp_register_icon_collection()`, `wp_register_icon()`, `wp_get_icon()`, REST-Endpunkte) | **7.1** | verifiziert | `src/wp-includes/icons.php@7.1.5` (`@since 7.1.0`), fehlt in `@7.0.0`; D11; Q6 | Eigenes lokales Icon-Set (Plan 3, „Icons“) | **Anlass für Minimum 7.1** (Abschnitt 6.3) |
 | **Navigation-Overlay anpassbar** (Template-Part-Bereich `navigation-overlay`, Block `core/navigation-overlay-close`, Overlays als Template Parts und Patterns im Theme mitlieferbar, Opt-in) | **7.0** | verifiziert | D6; Q9; `src/wp-includes/blocks/navigation-overlay-close@7.0.0` (fehlt in `@6.9.0`) | Varianten des mobilen Menüs (seitlich/vollflächig) als Overlay-Patterns statt Eigenbau | Eigenentwicklung des mobilen Menüs entfällt weitgehend. Fokusführung im Spike prüfen |
-| **Image-/Galerie-Lightbox mit Galerie-Navigation**: Vor/Zurück-Buttons, Zähler „Enlarged image X of Y“, Pfeiltasten, Wischgesten (horizontal > 50 px, < 800 ms), Escape, Fokusfalle, Fokus-Rückgabe, Attribut `navigationButtonType` | **7.0** (Einzelbild-Lightbox schon früher) | verifiziert | `src/wp-includes/blocks/image.php@7.0.0` (`showPreviousImage`, `galleryId`, fehlt in `@6.9.0`); Gutenberg `packages/block-library/src/image/view.js@a2a354c` (`handleKeydown`, `handleTouchEnd`, `buttonRef.focus`); `packages/block-library/src/gallery/block.json@a2a354c`; Q5, Q9 | Galerien | `vereinswerk/gallery-lightbox` **entfällt**. Plan 3 („nur Einzelbild“) ist überholt |
+| **Image-/Galerie-Lightbox mit Galerie-Navigation**: Vor/Zurück-Buttons, Zähler „Enlarged image X of Y“, Pfeiltasten, Wischgesten (horizontal > 50 px, < 800 ms), Escape, Fokusfalle, Fokus-Rückgabe, Attribut `navigationButtonType` | **7.0** (Einzelbild-Lightbox schon früher) | verifiziert | `src/wp-includes/blocks/image.php@7.0.0` (`showPreviousImage`, `galleryId`, fehlt in `@6.9.0`); Gutenberg `packages/block-library/src/image/view.js@a2a354c` (`handleKeydown`, `handleTouchEnd`, `buttonRef.focus`); `packages/block-library/src/gallery/block.json@a2a354c`; Q5, Q9 | Galerien | `wir-mittendrin/gallery-lightbox` **entfällt**. Plan 3 („nur Einzelbild“) ist überholt |
 | Playlist-Block | 7.1 | verifiziert | `src/wp-includes/blocks/playlist*@7.1.5`; Q6 | nicht benötigt | – |
 
 ## 4. Frontend, Medien, Performance
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | **Interactivity API** | 6.5 | verifiziert | `interactivity-api/class-wp-interactivity-api.php@7.0.0` (`@since 6.5.0`); D-FG65 | Alle interaktiven Blöcke (ADR-008) | – |
 | Interactivity API 7.0: `watch()`, `state.url` serverseitig befüllt, `state.navigation` im Router veraltet | 7.0 | verifiziert | D8 | Analyse- und State-Logik | Kein `state.navigation` verwenden |
@@ -92,14 +92,14 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ## 5. Updates, Sicherheit, Datenschutz
 
-| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Vereinswerk | Fallback/Entscheidung |
+| Funktion | verfügbar ab | Status | Primärquelle | Nutzung in Wir-mittendrin | Fallback/Entscheidung |
 |---|---|---|---|---|---|
 | **`Update URI`-Header** für Plugins und Filter `update_plugins_{$hostname}` | 5.8 | verifiziert | `wp-admin/includes/plugin.php@7.0.0` (`@since 5.8.0 Added support for Update URI header`); `wp-includes/update.php@7.0.0` (Filter `@since 5.8.0`) | Update-Kanal des Plugins (ADR-004, ADR-018) | – |
 | **`Update URI`-Header** für Themes und Filter `update_themes_{$hostname}` | 6.1 | verifiziert | `class-wp-theme.php@7.0.0` (`@since 6.1.0 Added Update URI header`); `update.php@7.0.0` (Filter `@since 6.1.0`) | Update-Kanal des Themes | – |
 | **`download_url( $url, $timeout, $signature_verification )`** mit Ed25519-Prüfung (`verify_file_signature()`, SHA-384 der Datei, Signatur aus Header `X-Content-Signature` oder `<url>.sig`). Filter `wp_signature_hosts` (Standard: wordpress.org, downloads.wordpress.org, s.w.org), `wp_signature_url`, `wp_trusted_keys`, `wp_signature_softfail` (Standard **true** = weich scheitern) | 5.2 | verifiziert | `wp-admin/includes/file.php@7.0.0` und `@7.1.5` (`download_url`, `verify_file_signature`, `wp_trusted_keys`, alle `@since 5.2.0`) | Basis für signierte Pakete (ADR-018) | siehe nächste Zeile |
 | **Greift die Signaturprüfung im Upgrader für Themes und Plugins? Nein.** `WP_Upgrader::run()` ruft `download_package( $package, false, … )` auf, also immer **ohne** Signaturprüfung. Auch der Core-Upgrader übergibt `false`. Zusätzlich liefert `wp_trusted_keys()` seit dem 01.04.2021 standardmäßig **keinen** Schlüssel (`// TODO: Add key #2`) | – | verifiziert | `class-wp-upgrader.php@7.0.0` Zeile 849, `@7.1.5` Zeile 880, Branch `7.2` Zeile 880; `class-core-upgrader.php@7.0.0` Zeile 128; `file.php@7.0.0` (`time() < 1617235200`) | ADR-018: Die „bevorzugte“ Variante (Core-Prüfung über Filter) **funktioniert nicht** | **Entscheidung:** eigene Prüfung im Filter `upgrader_pre_download` (`@since 3.7.0`, `$hook_extra` seit 5.5): nur für eigene Pakete selbst herunterladen (`download_url( $url, 300, false )`), `verify_file_signature()` mit eigenem Schlüssel aufrufen (Schlüssel nur lokal und nur für diesen Aufruf über `wp_trusted_keys` einbringen) und bei Fehler `WP_Error` zurückgeben (harter Abbruch). Den Spike auf diesen Weg beschränken |
 | Rollback **fehlgeschlagener** Updates (temporäre Sicherung in `upgrade-temp-backup`, Wiederherstellung bei Installationsfehler; Plugins und Themes) | 6.3 | verifiziert | `class-wp-upgrader.php@7.0.0` (`move_to_temp_backup_dir`, `restore_temp_backup`: `@since 6.3.0`); `class-plugin-upgrader.php` / `class-theme-upgrader.php@7.0.0` (`temp_backup`); D-FG63 („only applicable to failed manual updates“) | Sicherheitsnetz für Dateien | Gilt nicht für Datenmigrationen. Eigene Migrations-Backups bleiben (ADR-018) |
-| Rollback von **Auto-Updates bei PHP-Fatal-Error** | 6.6, **nur für aktive Plugins**, nicht für Themes | verifiziert | `class-wp-automatic-updater.php@7.0.0` (`has_fatal_error()` `@since 6.6.0`; Prüfung nur bei `'plugin' === $type` und aktivem Plugin); D-FG66 | Plugin „Vereinswerk Core“ | **Theme ohne Core-Absicherung:** Kompatibilitätssperre und Selbsttest nach dem Update im Theme (ADR-018) |
+| Rollback von **Auto-Updates bei PHP-Fatal-Error** | 6.6, **nur für aktive Plugins**, nicht für Themes | verifiziert | `class-wp-automatic-updater.php@7.0.0` (`has_fatal_error()` `@since 6.6.0`; Prüfung nur bei `'plugin' === $type` und aktivem Plugin); D-FG66 | Plugin „Wir-mittendrin Core“ | **Theme ohne Core-Absicherung:** Kompatibilitätssperre und Selbsttest nach dem Update im Theme (ADR-018) |
 | **`Requires Plugins`-Header** (nur Plugin-Header, wordpress.org-Slugs; Filter `wp_plugin_dependencies_slug`) | 6.5 | verifiziert | `wp-admin/includes/plugin.php@7.0.0` (`@since 6.5.0 Added support for Requires Plugins header`); `class-wp-plugin-dependencies.php@7.0.0`; `class-wp-theme.php@7.0.0` (Theme-Header ohne `Requires Plugins`) | Kaum relevant: Das Theme kann keine Plugin-Abhängigkeit deklarieren | Theme prüft das Plugin zur Laufzeit (Plan 2, „Konsistenz“) |
 | **Privacy-API**: Filter `wp_privacy_personal_data_exporters` / `wp_privacy_personal_data_erasers` | 4.9.6 | verifiziert | `wp-admin/includes/ajax-actions.php@7.0.0` (`@since 4.9.6`) | Export und Löschung von Formulareinsendungen und Personen (Plan 14) | – |
 | **`wp_add_privacy_policy_content()`** | 4.9.6 | verifiziert | `wp-admin/includes/plugin.php@7.0.0` (`@since 4.9.6`) | Textbausteine für die Datenschutzerklärung | – |
@@ -107,18 +107,18 @@ Die Quellenkürzel in der Tabelle werden in Abschnitt 7 aufgelöst. `Datei@Tag` 
 
 ---
 
-## 6. Konsequenzen für Vereinswerk
+## 6. Konsequenzen für Wir-mittendrin
 
 ### 6.1 Eigene Blöcke, die entfallen (Core deckt sie ab)
 
-| Bisher geplant (Plan 12) | Ersatz im Core | ab | Verbleibende Vereinswerk-Leistung |
+| Bisher geplant (Plan 12) | Ersatz im Core | ab | Verbleibende Wir-mittendrin-Leistung |
 |---|---|---|---|
-| `vereinswerk/breadcrumbs` | `core/breadcrumbs` | 7.0 | Block-Styles je Design. JSON-LD `BreadcrumbList` nur ohne SEO-Plugin (ADR-014) |
-| `vereinswerk/tabs` | `core/tabs` | 7.1 | Block-Styles, Tabs-Pattern, A11y-Abnahme |
-| `vereinswerk/gallery-lightbox` | Galerie-Lightbox im Core mit Vor/Zurück, Tasten, Wischen, Fokus-Rückgabe | 7.0 | Styles für die Lightbox-Buttons je Design. Eine Erweiterung nur, wenn der Abnahmetest Lücken zeigt (z. B. Bildunterschrift im Overlay, nicht verifiziert) |
+| `wir-mittendrin/breadcrumbs` | `core/breadcrumbs` | 7.0 | Block-Styles je Design. JSON-LD `BreadcrumbList` nur ohne SEO-Plugin (ADR-014) |
+| `wir-mittendrin/tabs` | `core/tabs` | 7.1 | Block-Styles, Tabs-Pattern, A11y-Abnahme |
+| `wir-mittendrin/gallery-lightbox` | Galerie-Lightbox im Core mit Vor/Zurück, Tasten, Wischen, Fokus-Rückgabe | 7.0 | Styles für die Lightbox-Buttons je Design. Eine Erweiterung nur, wenn der Abnahmetest Lücken zeigt (z. B. Bildunterschrift im Overlay, nicht verifiziert) |
 | Akkordeon als eigene Komponente (Plan 15: `<details>`) | `core/accordion` | 6.9 | FAQ-Pattern, Styles, optional FAQ-JSON-LD |
 | Eigene Varianten des mobilen Menüs | anpassbare Navigation-Overlays (Template Parts + Patterns) | 7.0 | Overlay-Patterns „seitlich“/„vollflächig“ je Design |
-| Eigene Icon-Mechanik | `core/icon` + SVG-Icon-API | 7.0 / 7.1 | lokales Icon-Set als Collection `vereinswerk` registrieren, Lizenzregister |
+| Eigene Icon-Mechanik | `core/icon` + SVG-Icon-API | 7.0 / 7.1 | lokales Icon-Set als Collection `wir-mittendrin` registrieren, Lizenzregister |
 
 Die übrigen eigenen Blöcke (Slider, Galerie-Filter, Vorher-Nachher, Termine, Formular, Spenden, Downloads, Privacy-Embed, Kennzahl, Fortschritt, Mitgliedschaften, Kartenlink, Query-Filter) bleiben, denn der Core hat dafür keine Entsprechung. Für die serverseitig gerenderten Blöcke ohne Interaktion (z. B. Kartenlink, Downloads) ist die PHP-only-Registrierung (7.0) zu prüfen.
 
@@ -138,7 +138,7 @@ Die übrigen eigenen Blöcke (Slider, Galerie-Filter, Vorher-Nachher, Termine, F
 | Funktion (ab 7.1) | Fallback auf 7.0 mit geringem Aufwand und ohne zweites Datenmodell? | Bewertung |
 |---|---|---|
 | Tabs-Block | Nein. Entweder eigener Block (zweites Datenmodell, später Migration nötig) oder Tabs auf 7.0 nicht anbieten (Pflicht-Pattern fehlt) | spricht für Anhebung |
-| Öffentliche Icon-API | Nein. Eigene Icons in Patterns (`vereinswerk/*`) würden auf 7.0 nicht gerendert (`render_block_core_icon` gibt bei unbekanntem Icon nichts aus). Ein Ersatz wäre eine eigene Icon-Mechanik (zweites Datenmodell) | spricht für Anhebung |
+| Öffentliche Icon-API | Nein. Eigene Icons in Patterns (`wir-mittendrin/*`) würden auf 7.0 nicht gerendert (`render_block_core_icon` gibt bei unbekanntem Icon nichts aus). Ein Ersatz wäre eine eigene Icon-Mechanik (zweites Datenmodell) | spricht für Anhebung |
 | Responsive Stile pro Block | Eingeschränkt möglich (Attribut `style.@mobile` bleibt gespeichert). Ob 7.0 die Schlüssel unverändert erhält oder beim Speichern entfernt, ist **nicht verifiziert** | Spike nötig, bei Anhebung hinfällig |
 | Konfigurierbare Breakpoints | ja (feste Werte 480/782 px auf 7.0) | Fallback möglich |
 | Pseudo-Zustände im Editor | ja (theme.json reicht ab 7.0) | Fallback möglich |
@@ -149,13 +149,13 @@ Die übrigen eigenen Blöcke (Slider, Galerie-Filter, Vorher-Nachher, Termine, F
 
 1. **Update-Signatur (ADR-018):** Prüfung in `upgrader_pre_download` inklusive Negativtests (manipuliertes ZIP, fehlende `.sig`). Klären, wie Auto-Updates und manuelle Updates gleich behandelt werden.
 2. **Content-only (ADR-013/016):** alle Patterns mit `role: content` prüfen. Verhalten von Buttons, Liste, Social Icons und Navigation in Content-only-Patterns (D1). Abschalten von Custom CSS, Pseudo-Zustands- und Responsive-Bearbeitung im Einsteigermodus (`blockStatesEditingEnabled`, `responsiveEditingEnabled`).
-3. **Pattern Overrides für eigene Blöcke** (Filter `block_bindings_supported_attributes`) an einem statischen und einem dynamischen Vereinswerk-Block.
+3. **Pattern Overrides für eigene Blöcke** (Filter `block_bindings_supported_attributes`) an einem statischen und einem dynamischen Wir-mittendrin-Block.
 4. **Block-Sichtbarkeit pro Gerät:** A11y (per CSS ausgeblendete Inhalte) und Performance (Bilder in ausgeblendeten Blöcken).
 5. **Navigation-Overlay:** Fokusführung und Escape in eigenen Overlay-Patterns, Abnahme nach Plan 15.
 6. **Galerie-Lightbox und Tabs im Core:** A11y-Abnahme (Tastatur, Screenreader, 400 % Zoom). Nur bei Lücken eine minimale Erweiterung.
 7. **Breadcrumbs:** JSON-LD aus `block_core_breadcrumbs_items` ableiten (nicht verifiziert, ob die Filterdaten reichen).
 8. **Speculative Loading** zusammen mit Formular-Nonces und Seiten-Cache (Plan 13.3).
-9. **Cover mit Embed-Video** zusammen mit `vereinswerk/privacy-embed`.
+9. **Cover mit Embed-Video** zusammen mit `wir-mittendrin/privacy-embed`.
 
 ---
 

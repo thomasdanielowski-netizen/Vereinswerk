@@ -1,0 +1,328 @@
+@use "@wir-mittendrin/admin-ui/src/style";
+
+// Editor-Oberfläche der Spikes.
+// Gestaltung folgt nach den UX-Entwürfen (Phase 4a).
+
+.vw-structure {
+	padding: 16px;
+
+	&__intro,
+	&__empty {
+		color: #3c434a;
+		margin-top: 0;
+	}
+
+	&__list {
+		list-style: none;
+		margin: 0 0 16px;
+		padding: 0;
+	}
+
+	&__item {
+		border: 1px solid #dcdcde;
+		border-radius: 4px;
+		display: grid;
+		gap: 12px;
+		grid-template-columns: 88px 1fr;
+		margin-bottom: 8px;
+		padding: 8px;
+
+		&.is-hidden {
+			background: repeating-linear-gradient(-45deg, #f6f7f7, #f6f7f7 6px, #fff 6px, #fff 12px);
+		}
+	}
+
+	&__preview {
+		background: none;
+		border: 0;
+		cursor: pointer;
+		padding: 0;
+	}
+
+	&__thumb {
+		border: 1px solid #dcdcde;
+		height: 66px;
+		overflow: hidden;
+		pointer-events: none;
+		width: 88px;
+	}
+
+	&__label {
+		display: block;
+	}
+
+	&__badge {
+		background: #1e1e1e;
+		border-radius: 2px;
+		color: #fff;
+		display: inline-block;
+		font-size: 11px;
+		margin: 2px 0;
+		padding: 0 6px;
+	}
+
+	&__summary {
+		color: #50575e;
+		font-size: 12px;
+		margin: 2px 0 4px;
+	}
+
+	&__add {
+		justify-content: center;
+		width: 100%;
+	}
+}
+
+.vw-badge {
+	border-radius: 2px;
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	padding: 0 6px;
+
+	&--global {
+		background: #f0f0f1;
+		color: #1e1e1e;
+	}
+
+	&--individual {
+		background: #fcf0e3;
+		color: #6b3a00;
+	}
+}
+
+.vw-inheritance__list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+
+	li {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 8px;
+		justify-content: space-between;
+		margin-bottom: 8px;
+	}
+}
+
+// Phase 4b-2: Bibliothek, Seitenaufbau, Einführung (ADR-029, ADR-026).
+
+.vw-structure {
+
+	&__note {
+		color: #50575e;
+		font-size: 12px;
+		margin: 8px 0 16px;
+	}
+
+	&__protect {
+		border-top: 1px solid #dcdcde;
+		margin-top: 8px;
+		padding-top: 12px;
+	}
+
+	&__revisions {
+		margin-top: 12px;
+	}
+
+	&__modal-actions {
+		margin-top: 16px;
+	}
+}
+
+.vw-inheritance__usage {
+	background: #f0f6fc;
+	border-left: 3px solid var(--wp-admin-theme-color, #3858e9);
+	margin: 12px 0;
+	padding: 8px 10px;
+}
+
+.vw-library-modal {
+
+	.components-modal__content {
+		background: #f6f7f7;
+	}
+}
+
+.vw-library {
+	display: grid;
+	gap: 24px;
+	grid-template-columns: 200px minmax(0, 1fr);
+
+	@media (max-width: 800px) {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	&__cats ul {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		list-style: none;
+		margin: 0;
+		padding: 0;
+
+		@media (max-width: 800px) {
+			flex-direction: row;
+			flex-wrap: wrap;
+		}
+
+		.components-button {
+			justify-content: flex-start;
+			width: 100%;
+		}
+	}
+
+	&__count,
+	&__empty {
+		color: #50575e;
+	}
+
+	&__grid {
+		display: grid;
+		gap: 16px;
+		grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	&__item {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+		overflow: hidden;
+		padding-bottom: 12px;
+
+		> span,
+		> p,
+		> .vw-library__actions {
+			padding: 0 12px;
+		}
+
+		&.is-locked .vw-library__thumb {
+			opacity: 0.5;
+		}
+	}
+
+	&__open {
+		background: none;
+		border: 0;
+		border-bottom: 1px solid #dcdcde;
+		cursor: pointer;
+		display: block;
+		padding: 0;
+
+		&:focus-visible {
+			outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+			outline-offset: -2px;
+		}
+	}
+
+	&__thumb {
+		aspect-ratio: 16 / 10;
+		display: block;
+		overflow: hidden;
+		pointer-events: none;
+		position: relative;
+		width: 100%;
+
+		> .components-spinner {
+			left: 50%;
+			position: absolute;
+			top: 50%;
+		}
+	}
+
+	&__title {
+		align-items: center;
+		display: flex;
+		font-weight: 600;
+		gap: 4px;
+		margin-top: 6px;
+	}
+
+	&__use,
+	&__lock {
+		color: #50575e;
+		font-size: 13px;
+		margin: 0;
+	}
+
+	&__actions {
+		align-items: center;
+		display: flex;
+		gap: 4px;
+		margin-top: auto;
+	}
+}
+
+.vw-library-detail {
+	margin: 0 auto;
+	max-width: 1200px;
+
+	&__frame {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		margin: 16px auto;
+		overflow: hidden;
+	}
+
+	&__actions {
+		align-items: center;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	h2:focus {
+		outline: none;
+	}
+}
+
+.vw-library__hint {
+	color: #50575e;
+}
+
+.vw-tour h2 {
+	font-size: 20px;
+	margin: 16px 32px 8px;
+}
+
+.vw-tour p {
+	margin: 0 32px 16px;
+}
+
+.vw-prepublish__list {
+	margin: 0;
+	padding-left: 1.2em;
+
+	li {
+		margin-bottom: 8px;
+	}
+
+	.components-button {
+		margin-left: 4px;
+	}
+}
+
+.vw-prepublish__ok {
+	color: #00733a;
+}
+
+/* Statische Vorschaubilder der Bibliothek (Phase 5b, A09.02). */
+.vw-library__thumb.is-static {
+	display: block;
+
+	img {
+		display: block;
+		height: 100%;
+		object-fit: cover;
+		object-position: top;
+		width: 100%;
+	}
+}

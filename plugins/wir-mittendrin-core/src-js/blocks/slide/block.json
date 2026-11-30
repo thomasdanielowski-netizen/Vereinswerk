@@ -1,0 +1,22 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/slide",
+	"version": "0.10.3",
+	"title": "Slide",
+	"category": "wir-mittendrin",
+	"icon": "format-image",
+	"description": "One slide of a slider. It can contain images, text, buttons or a whole section.",
+	"parent": [ "wir-mittendrin/slider" ],
+	"textdomain": "wir-mittendrin-core",
+	"attributes": {
+		"isHidden": { "type": "boolean", "default": false }
+	},
+	"supports": {
+		"html": false,
+		"reusable": false,
+		"color": { "background": true, "text": true },
+		"spacing": { "padding": true }
+	},
+	"editorScript": "file:./index.js"
+}

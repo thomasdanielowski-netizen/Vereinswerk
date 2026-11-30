@@ -1,0 +1,28 @@
+# Abhängigkeiten und Build-Ergebnisse
+node_modules/
+node_modules
+vendor/
+# Werkzeug zum Nachbauen der QR-Bibliothek (ADR-008) – enthält keine Abhängigkeiten.
+!tools/vendor/
+build/
+dist/
+*.zip
+# Lokale Test- und Laufzeitumgebung
+.wp-env.override.json
+.local/
+test-results/
+playwright-report/
+.phpunit.result.cache
+.phpunit.cache/
+# Editor/OS
+.DS_Store
+.idea/
+.vscode/
+# Lokaler Composer-Workaround (Proxy blockiert GitHub-Archive), siehe ADR-024
+composer.local.json
+composer.local.lock
+__pycache__/
+# Aufnahmen der Demo-Seiten für den Entwurf 7b (tools/ux/snapshot-demo.mjs) enthalten
+# gebaute WordPress-Dateien unter build/ und dist/; sie gehören zum Entwurf.
+!docs/ux/werkzeugleiste/**/build/
+!docs/ux/werkzeugleiste/**/dist/

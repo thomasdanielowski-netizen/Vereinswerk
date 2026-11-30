@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (umgesetzt in 6b, Freigabe 14, 29.11.2026) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Plugin (Modul SEO-Basis), Theme (Breadcrumbs) |
@@ -44,3 +44,9 @@
 - Plan Abschnitte 3, 7, 12, 13, 24
 - Projektauftrag Abschnitte 31, 42
 - Verwandt: ADR-015
+
+## Umsetzung (Teilphase 6b, 29.11.2026)
+
+- Erkennung `Modules\Integrations::seo_plugin()` über die Konstanten bzw. Klassen von Yoast SEO, Rank Math, SEOPress, The SEO Framework und All in One SEO; Filter `wir_mittendrin_seo_plugin` (offener Punkt „Erkennungsmethode“ damit entschieden).
+- `Modules\Seo\Seo` gibt nur ohne SEO-Plugin und bei eingeschaltetem Schalter (Webseite verwalten › Suchmaschinen) aus: Meta-Beschreibung (Feld im Editor, sonst Auszug, auf der Startseite die Kurzbeschreibung des Vereins), kanonische Adresse der Startseite, Open Graph mit Vorschaubild (Beitragsbild, sonst Logo), JSON-LD Organisation (Vereinsdaten), BlogPosting und BreadcrumbList; Veranstaltungen (6a) nutzen dieselbe Erkennung. Titel, Permalinks und Sitemaps kommen vom Core.
+- Tests: PHPUnit `PrivacySeoTest`; E2E mit Yoast SEO 28.9 (keine doppelten Angaben).

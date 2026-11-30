@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/query-filter",
+	"version": "0.10.3",
+	"title": "Filter",
+	"category": "wir-mittendrin",
+	"icon": "filter",
+	"description": "Lets visitors filter the entries of the query loop it is in, for example by category or status. Works without JavaScript.",
+	"keywords": [ "filter", "category", "status", "query" ],
+	"textdomain": "wir-mittendrin-core",
+	"ancestor": [ "core/query" ],
+	"usesContext": [ "queryId", "query" ],
+	"attributes": {
+		"taxonomies": { "type": "array", "default": [], "items": { "type": "string" } },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

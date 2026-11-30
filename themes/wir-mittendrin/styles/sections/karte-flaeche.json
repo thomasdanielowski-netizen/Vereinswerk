@@ -1,0 +1,43 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/theme.json",
+	"version": 3,
+	"title": "Card: tinted",
+	"slug": "karte-flaeche",
+	"blockTypes": [
+		"core/group",
+		"core/column"
+	],
+	"styles": {
+		"color": {
+			"background": "var(--wp--preset--color--base-alt)",
+			"text": "var(--wp--preset--color--text)"
+		},
+		"border": {
+			"radius": "var(--wp--custom--card--radius)",
+			"width": "0px",
+			"style": "solid",
+			"color": "var(--wp--custom--card--border-color)"
+		},
+		"shadow": "none",
+		"spacing": {
+			"padding": {
+				"top": "var(--wp--custom--card--padding)",
+				"right": "var(--wp--custom--card--padding)",
+				"bottom": "var(--wp--custom--card--padding)",
+				"left": "var(--wp--custom--card--padding)"
+			}
+		},
+		"elements": {
+			"heading": {
+				"color": {
+					"text": "var(--wp--preset--color--heading)"
+				}
+			},
+			"link": {
+				"color": {
+					"text": "var(--wp--preset--color--link)"
+				}
+			}
+		}
+	}
+}

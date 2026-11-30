@@ -1,0 +1,288 @@
+# Wir-mittendrin – kontinuierliche Integration (Plan §20, ADR-024).
+# PHPUnit und E2E laufen wie lokal gegen WordPress + SQLite (tools/local-env);
+# ein zusätzlicher wp-env-Job mit MariaDB ist vorerst nicht blockierend.
+name: CI
+
+on:
+  push:
+    branches: [ main, 'claude/**' ]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      update_baseline:
+        description: 'Visuelle Baseline in der CI neu erzeugen (Artefakt „visuelle-baseline“)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: Projektprüfungen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/sync-kernel.mjs --check
+      - run: node tools/check-requirements.mjs
+      - run: node tools/check-theme-json.mjs
+      - name: Vorschaubilder der Vorlagen (vorhanden, aktuell, ≤ 2 MB)
+        run: node tools/patterns/check-previews.mjs
+      - name: Größenbudget der Werkzeugleiste (T-PERF-TOOLBAR)
+        run: node tools/check-toolbar-budget.mjs
+      - name: Kontrastprüfung aller Designs (WCAG 2.2 AA, blockierend)
+        run: node tools/check-contrast.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: kontrastbericht, path: test-results/contrast/ }
+      - run: WIR_MITTENDRIN_PHASE=7 python3 tools/projekt/check-backlog.py
+      - name: Reproduzierbarer ZIP-Build
+        run: |
+          node tools/build-zip.mjs
+          sha256sum dist/*.zip > first.sha
+          node tools/build-zip.mjs
+          sha256sum -c first.sha
+      - uses: actions/upload-artifact@v4
+        with: { name: pakete, path: dist/ }
+
+  php-lint:
+    name: PHP ${{ matrix.php }} – Syntax, PHPCS, PHPStan
+    runs-on: ubuntu-latest
+    continue-on-error: ${{ matrix.experimental }}
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.3', '8.4', '8.5' ]
+        experimental: [ false ]
+        include:
+          - php: '8.6'
+            experimental: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: none, tools: composer }
+      - run: composer install --no-interaction --no-progress
+      - run: find themes plugins packages -name '*.php' -not -path '*/node_modules/*' -print0 | xargs -0 -n1 -P4 php -l
+      - run: vendor/bin/phpcs
+        if: matrix.php == '8.3'
+      - run: vendor/bin/phpstan analyse --memory-limit=1G --no-progress
+        if: matrix.php == '8.3'
+
+  js:
+    name: JavaScript/CSS – Lint, Unit-Tests, Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run lint:js
+      - run: npm run lint:css
+      - run: npm run test:js
+      - run: npm run build
+
+  phpunit:
+    name: PHPUnit (WP 7.1, PHP ${{ matrix.php }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php: [ '8.3', '8.4', '8.5' ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '${{ matrix.php }}', extensions: 'sodium, pdo_sqlite', coverage: "${{ matrix.php == '8.3' && 'pcov' || 'none' }}", tools: composer }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+      - run: npm run build
+      - run: node tools/local-env/local-env.mjs setup
+      - if: matrix.php != '8.3'
+        run: composer test
+      # Abdeckung der Modul-Logik (Plan §22, Phase 6: mindestens 80 %), gemessen mit pcov.
+      - if: matrix.php == '8.3'
+        run: vendor/bin/phpunit --coverage-clover .local/coverage.xml && node tools/check-coverage.mjs .local/coverage.xml 80
+      - if: matrix.php == '8.3' && always()
+        uses: actions/upload-artifact@v4
+        with: { name: phpunit-abdeckung, path: .local/coverage.xml, if-no-files-found: ignore }
+
+  e2e:
+    name: E2E (Playwright, ${{ matrix.browser }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [ chromium, firefox, webkit ]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npm run build
+      - run: npm run env:start
+      - run: npx playwright test --config tests/e2e/playwright.config.js --project ${{ matrix.browser }} --trace off
+      - name: Keine PHP-Meldungen aus Wir-mittendrin-Code
+        if: always()
+        run: |
+          touch .local/debug.log
+          echo "Alle Einträge (zur Information, z. B. aus dem WordPress-Core):"
+          cat .local/debug.log
+          if grep -E "themes/wir-mittendrin|plugins/wir-mittendrin-core|/kernel/" .local/debug.log; then
+            echo "::error::PHP-Meldungen aus Wir-mittendrin-Code gefunden"; exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: e2e-ergebnisse-${{ matrix.browser }}
+          path: test-results/
+
+  visual:
+    name: Visuelle Prüfung (Designs, Vorlagen, Seiten und Archive, Verwaltung)
+    runs-on: ubuntu-latest
+    env:
+      # Neu erzeugen: „Run workflow“ mit update_baseline oder „[visual-baseline]“ in der Commit-Nachricht.
+      UPDATE_BASELINE: ${{ inputs.update_baseline == true || contains(github.event.head_commit.message, '[visual-baseline]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      - run: npm run env:start
+      - name: Überlauf, externe Anfragen, axe und Pixelvergleich (Toleranz 1 %)
+        if: env.UPDATE_BASELINE != 'true'
+        run: npx playwright test --config tests/visual/playwright.config.js
+      # Maßgeblich ist die in der CI erzeugte Baseline (ADR-023): Schriftglättung lokal und in CI
+      # unterscheidet sich. Neu erzeugen per „Run workflow“ mit update_baseline, Artefakt übernehmen.
+      - name: Baseline neu erzeugen (nur auf Anforderung)
+        if: env.UPDATE_BASELINE == 'true'
+        run: npx playwright test --config tests/visual/playwright.config.js --update-snapshots all
+      - uses: actions/upload-artifact@v4
+        if: always() && env.UPDATE_BASELINE == 'true'
+        with: { name: visuelle-baseline, path: tests/visual/__snapshots__/ }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: designs-ganzseiten, path: test-results/visual/ }
+
+  demo-sites:
+    name: Demo-Webseiten (Ganzseiten-Abnahme, Import und Entfernen)
+    runs-on: ubuntu-latest
+    env:
+      UPDATE_BASELINE: ${{ inputs.update_baseline == true || contains(github.event.head_commit.message, '[visual-baseline]') }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Frische Installation ohne Bewertungsseite (die Demo legt nichts über vorhandene Seiten an).
+      - run: npm run env:start
+      - name: Vier Demo-Webseiten × 19 Seitentypen × 4 Breiten (T-VIS-SITE-*)
+        if: env.UPDATE_BASELINE != 'true'
+        run: npx playwright test --config tests/visual/demo.config.js
+      - name: Baseline neu erzeugen (nur auf Anforderung)
+        if: env.UPDATE_BASELINE == 'true'
+        run: npx playwright test --config tests/visual/demo.config.js --update-snapshots all
+      - uses: actions/upload-artifact@v4
+        if: always() && env.UPDATE_BASELINE == 'true'
+        with: { name: demo-baseline, path: tests/visual/__snapshots__/demo-*.png }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: demo-ganzseiten, path: test-results/visual/demo/ }
+
+  ux:
+    name: UX-Entwürfe (Build, axe, Tastaturabläufe)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build:ux
+      - run: npx playwright test --config tests/ux/playwright.config.js
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: ux-entwurf, path: "docs/ux/entwurf/\ndocs/ux/werkzeugleiste/" }
+
+  packages:
+    name: Installationspakete, Theme Check, Plugin Check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: node tools/build-zip.mjs
+      - run: node tools/local-env/local-env.mjs setup
+      - run: tools/local-env/check-packages.sh
+
+  # Seit Teilphase 6b blockierend (ADR-024): Aktivierung und Formularmodul auf MariaDB.
+  wp-env-mariadb:
+    name: wp-env mit MariaDB (Aktivierung, Formularmodul)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx wp-env start
+      - run: npx wp-env run tests-cli wp theme activate wir-mittendrin
+      - run: npx wp-env run tests-cli wp plugin activate wir-mittendrin-core
+      - run: npx wp-env run tests-cli wp eval 'echo \WirMittendrin\Kernel\V1\Kernel::instance()->version;'
+      - run: npx wp-env run tests-cli wp db query 'SELECT VERSION();'
+      - name: Termin-Tabelle auf MariaDB (Wiederholung über die Zeitumstellung, ADR-007)
+        env:
+          EVENTS: >-
+            $e = wp_insert_post( array( "post_type" => "vw_event", "post_status" => "publish", "post_title" => "CI Stammtisch" ) );
+            update_post_meta( $e, "wm_timezone", "Europe/Berlin" ); update_post_meta( $e, "wm_start", "2030-03-21T19:00" );
+            update_post_meta( $e, "wm_end", "2030-03-21T21:00" );
+            update_post_meta( $e, "wm_recurrence", array( "freq" => "weekly", "end" => "count", "count" => 4 ) );
+            \WirMittendrin\Core\Modules\Events\Occurrences::sync( $e, new DateTimeImmutable( "2030-03-01", new DateTimeZone( "UTC" ) ) );
+            global $wpdb; $rows = $wpdb->get_col( $wpdb->prepare( "SELECT start_utc FROM %i WHERE event_id = %d ORDER BY start_utc", \WirMittendrin\Core\Modules\Events\Occurrences::table(), $e ) );
+            wp_delete_post( $e, true );
+            if ( 4 !== count( $rows ) || "2030-03-28 18:00:00" !== $rows[1] || "2030-04-04 17:00:00" !== $rows[2] ) { WP_CLI::error( "Termine falsch: " . wp_json_encode( $rows ) ); }
+            WP_CLI::success( "Termin-Tabelle: " . implode( ", ", $rows ) );
+        run: npx wp-env run tests-cli wp eval "$EVENTS"
+      - name: Formularmodul auf MariaDB (verschlüsselt speichern, Schlüssel wechseln, deaktivieren)
+        env:
+          STORE: >-
+            $f = \WirMittendrin\Core\Modules\Forms\Kinds::create( "contact" ); update_post_meta( $f, "wm_store", true ); add_filter( "pre_wp_mail", "__return_true" ); $r = \WirMittendrin\Core\Modules\Forms\Handler::process( $f, array( "wm_form" => (string) $f, "wm_token" => \WirMittendrin\Core\Modules\Forms\Token::issue( $f ), "wm" => array( "name" => "Anna", "email" => "anna@example.org", "message" => "Geheimtext 4711", "privacy" => "1" ) ), array( "REMOTE_ADDR" => "203.0.113.9", "HTTP_ORIGIN" => home_url() ) ); if ( "sent" !== $r["status"] ) { WP_CLI::error( wp_json_encode( $r ) ); } global $wpdb; if ( (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->postmeta} WHERE meta_value LIKE \"%Geheimtext%\"" ) > 0 ) { WP_CLI::error( "Klartext in der Datenbank" ); } $l = \WirMittendrin\Core\Modules\Forms\Submissions::list( $f ); update_option( "ci_submission", $l["items"][0]["id"] ); update_option( "ci_form", $f ); WP_CLI::success( "verschlüsselt gespeichert" );
+          READ: >-
+            $r = \WirMittendrin\Core\Modules\Forms\Submissions::read( (int) get_option( "ci_submission" ) );
+            if ( ! $r || ! in_array( "Geheimtext 4711", array_column( $r, "value" ), true ) ) { WP_CLI::error( "Nachricht nicht lesbar" ); }
+            WP_CLI::success( "lesbar mit Datenschlüssel " . \WirMittendrin\Core\Modules\Forms\Crypto\Keyring::active() );
+          KEEP: >-
+            global $wpdb; $n = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->posts} WHERE post_type = \"vw_submission\"" );
+            if ( $n < 1 || ! get_option( "wir_mittendrin_keyring" ) ) { WP_CLI::error( "Daten nach dem Deaktivieren weg" ); }
+            WP_CLI::success( "$n Nachricht(en) und Schlüsselbund bleiben" );
+        run: |
+          npx wp-env run tests-cli wp eval "$STORE"
+          npx wp-env run tests-cli wp wir-mittendrin keys rotate-dek
+          npx wp-env run tests-cli wp eval "$READ"
+          npx wp-env run tests-cli wp plugin deactivate wir-mittendrin-core
+          npx wp-env run tests-cli wp eval "$KEEP"
+          npx wp-env run tests-cli wp plugin activate wir-mittendrin-core
+          npx wp-env run tests-cli wp eval "$READ"

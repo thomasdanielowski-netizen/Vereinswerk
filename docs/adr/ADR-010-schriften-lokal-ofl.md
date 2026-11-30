@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Status | **vorgeschlagen** |
+| Status | **entschieden** (Phase 3, 28.11.2026; Nunito Sans statt Source Sans 3) |
 | Datum | 27.11.2026 |
 | Entscheider | Auftraggeber/Projektteam |
 | Betrifft | Theme (`assets/fonts/`, Style Variations, Font Library) |
@@ -15,9 +15,9 @@
 
 ## Entscheidung (Vorschlag)
 
-- Schriften werden **lokal** ausgeliefert (`themes/vereinswerk/assets/fonts/{familie}/` mit woff2 + LICENSE), Lizenz **OFL**.
+- Schriften werden **lokal** ausgeliefert (`themes/wir-mittendrin/assets/fonts/{familie}/` mit woff2 + LICENSE), Lizenz **OFL**.
 - Paare je Design (Plan 8.3):
-  - Design 1 Gemeinschaft: Figtree (Überschriften) + Source Sans 3 (Text)
+  - Design 1 Gemeinschaft: Figtree (Überschriften) + **Nunito Sans** (Text; ersetzt Source Sans 3, siehe „Entscheidung Phase 3“)
   - Design 2 Lebensfreude: Fraunces (Überschriften) + Inter (Text)
   - Design 3 Klarheit: Atkinson Hyperlegible Next (Überschriften und Text)
   - Design 4 Tradition: **Open Sans** (Phase 1b: die Referenzseite nutzt Open Sans, lokal eingebunden). Open Sans ist selbst OFL-1.1; sie wird aus der offiziellen Quelle (`google/fonts`/`googlefonts/opensans`) neu eingebunden, nicht von der Referenzseite übernommen (`docs/designs/tradition.md`).
@@ -47,6 +47,23 @@
 - Phase 1b: Font-Library-Verfügbarkeit verifizieren (ADR-002).
 - Phase 3 Abnahme: keine externen Requests; Lizenzregister für Schriften vollständig.
 - Source Sans 3 hat den Reserved Font Name „Source“: Ein Subset gilt nach OFL als „Modified Version“ und dürfte den Namen dann womöglich nicht tragen. In Phase 3 ist zu entscheiden: Originaldateien ohne Subsetting ausliefern, das Subset umbenennen oder eine Alternative ohne RFN wählen.
+
+## Entscheidung Phase 3 (28.11.2026)
+
+- **Source Sans 3 wird ersetzt durch Nunito Sans.**
+  - Source Sans 3 führt den Reserved Font Name „Source“; ein verkleinertes Subset ist eine „Modified Version“ und dürfte den Namen nicht tragen. Die Originaldateien ohne Subset hätten das Budget gesprengt.
+  - Nunito Sans (OFL-1.1, **ohne** reservierten Namen, geprüft in `OFL.txt`) ist freundlich, sehr gut lesbar und passt zu Figtree.
+  - Auch die übrigen Familien haben keinen reservierten Namen (geprüft am 28.11.2026).
+- **Bezugsquelle:** `github.com/google/fonts`, fester Commit `5026800714d07231937d92eb4cceabf06e05d74e` (`tools/fonts/fonts.json`).
+- **Werkzeug:** `tools/fonts/build-fonts.py` (fonttools 4.60.1 + brotli 1.1.0, nur Entwicklungswerkzeug):
+  - Achsen außer `wght` werden auf feste Werte instanziert (z. B. Fraunces opsz 72, SOFT 50, WONK 0).
+  - Teilmenge Latin + Latin-Ext, WOFF2 ohne Hinting.
+  - `OFL.txt` wird je Familie mitkopiert.
+  - Ergebnis: 10 Dateien, zusammen 544 kB, davon pro Design höchstens 3 Dateien.
+- **Einbindung:**
+  - über `fontFace` in `designs/<slug>/theme.json`, `font-display: swap`;
+  - `<link rel="preload">` für höchstens 2 Dateien (Text- und Überschriftenschrift, normal) des wirksamen Designs.
+- **Budget:** Pro Seite werden höchstens 2 Familien und höchstens 3 Dateien geladen (normal + kursiv der Textschrift, Überschriftenschrift). Das Budget „4 Dateien“ ist eingehalten.
 
 ## Verweise
 

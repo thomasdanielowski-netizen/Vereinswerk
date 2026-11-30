@@ -1,0 +1,54 @@
+{
+	"title": "Tradition – Wir mittendrin",
+	"description": "The familiar look of the previous Wir mittendrin website: orange, peach waves and soft shapes.",
+	"suitableFor": [
+		"Wir mittendrin e. V.",
+		"Organisations that want to keep the established look of this site"
+	],
+	"header": "klassisch",
+	"footer": "klassisch",
+	"hero": "tradition-gross",
+	"cards": "karte-flaeche",
+	"buttons": "pill",
+	"images": "versetzter-schatten",
+	"animation": "subtle",
+	"fonts": {
+		"heading": "Open Sans",
+		"body": "Open Sans"
+	},
+	"options": {
+		"originalfarbe": {
+			"label": "Original colour",
+			"description": "Uses the original orange #EA670C for the footer and orange boxes. White body text on this colour does not reach the WCAG AA contrast ratio (3.26 : 1 instead of 4.5 : 1).",
+			"contrastWarning": true,
+			"sample": {
+				"foreground": "#FFFFFF",
+				"background": "#EA670C"
+			},
+			"theme": {
+				"settings": {
+					"color": {
+						"palette": [
+							{
+								"slug": "footer-bg",
+								"color": "#EA670C"
+							}
+						]
+					},
+					"custom": {
+						"scheme": {
+							"accent": {
+								"background": "#EA670C"
+							}
+						}
+					}
+				}
+			}
+		}
+	},
+	"fontPair": {
+		"label": "Classic",
+		"description": "Open Sans"
+	},
+	"colorSets": {}
+}

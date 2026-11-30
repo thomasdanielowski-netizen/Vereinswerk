@@ -1,0 +1,19 @@
+# Statische Analyse (Level 6). WordPress-Stubs über szepeviktor/phpstan-wordpress.
+parameters:
+	level: 6
+	paths:
+		- packages/kernel-php/src
+		- themes/wir-mittendrin/functions.php
+		- themes/wir-mittendrin/inc
+		- plugins/wir-mittendrin-core/wir-mittendrin-core.php
+		- plugins/wir-mittendrin-core/src
+	excludePaths:
+		- themes/wir-mittendrin/inc/kernel
+		- plugins/wir-mittendrin-core/src/kernel
+		- themes/wir-mittendrin/inc/Design/manifest-strings.php
+	scanDirectories:
+		- plugins/wir-mittendrin-core/lib
+	bootstrapFiles:
+		- tools/phpstan/bootstrap.php
+		- tools/phpstan/wp-cli-stubs.php
+	treatPhpDocTypesAsCertain: false

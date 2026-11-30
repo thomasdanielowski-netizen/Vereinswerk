@@ -1,0 +1,56 @@
+/*
+ * Design „Gemeinschaft“: warm, menschlich, einladend (ADR-025).
+ * Nur Gestaltung, die theme.json nicht abbilden kann. Werte aus Design-Tokens.
+ */
+
+/* Weiche, runde Form im Banner (dekorativ). */
+.wp-block-cover.vw-hero::after {
+	aspect-ratio: 1;
+	background: radial-gradient(circle at center, rgb(233 148 56 / 0.35), rgb(233 148 56 / 0) 70%);
+	border-radius: 50%;
+	content: "";
+	pointer-events: none;
+	position: absolute;
+	right: -8vw;
+	top: 10%;
+	width: min(48vw, 640px);
+	z-index: 1;
+}
+
+/* Zentrierte Abschnittsüberschriften mit kleinem Akzentstrich. */
+:is([class*="is-style-abschnitt"], .wp-block-post-content) > h2.has-text-align-center::after {
+	background: var(--wp--preset--color--accent);
+	border-radius: 2px;
+	content: "";
+	display: block;
+	height: 4px;
+	margin: 0.5em auto 0;
+	width: 3rem;
+}
+
+/*
+ * Karten: leichter Anhebe-Effekt beim Überfahren, nur ohne Bewegungsreduktion.
+ */
+@media (prefers-reduced-motion: no-preference) {
+
+	.wp-block-group[class*="is-style-karte"]:not(.is-style-karte-flaeche) {
+		transition: transform var(--wp--custom--animation--duration) ease, box-shadow var(--wp--custom--animation--duration) ease;
+	}
+
+	.wp-block-group[class*="is-style-karte"]:not(.is-style-karte-flaeche):hover {
+		transform: translateY(-3px);
+	}
+}
+
+/* Kopfbereich: aktueller Menüpunkt in der Akzent-Textfarbe. */
+.vw-main-nav .wp-block-navigation-item__content[aria-current="page"] {
+	color: var(--wp--preset--color--accent-strong);
+}
+
+/*
+ * Fußbereich: Überschriften der Spalten in der Akzentfarbe des dunklen Grunds.
+ */
+.vw-site-footer .vw-footer-heading {
+	color: #f4c58f;
+	letter-spacing: 0.02em;
+}

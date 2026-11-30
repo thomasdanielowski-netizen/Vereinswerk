@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
+	"apiVersion": 3,
+	"name": "wir-mittendrin/progress",
+	"version": "0.10.3",
+	"title": "Funding progress",
+	"category": "wir-mittendrin",
+	"icon": "chart-bar",
+	"description": "Shows how much of a project’s funding goal has been raised. Only real figures from the project are shown; without a goal nothing appears.",
+	"keywords": [ "progress", "funding", "donation", "goal", "project" ],
+	"textdomain": "wir-mittendrin-core",
+	"usesContext": [ "postId", "postType" ],
+	"attributes": {
+		"projectId": { "type": "integer", "default": 0 },
+		"label": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide" ],
+		"color": { "text": true, "background": true },
+		"spacing": { "padding": true, "margin": true }
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css"
+}

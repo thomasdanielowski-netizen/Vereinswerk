@@ -1,0 +1,270 @@
+/* Welle am unteren Rand (dekorativ, ohne Inhalt für Screenreader). */
+.wp-block-group.is-style-welle-unten {
+	padding-bottom: calc(var(--wp--custom--wave--height) + var(--wp--preset--spacing--40));
+	position: relative;
+}
+
+.wp-block-group.is-style-welle-unten::after {
+	background-color: var(--wp--custom--wave--color);
+	bottom: -1px;
+	content: "";
+	height: var(--wp--custom--wave--height);
+	inset-inline: 0;
+	-webkit-mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	mask: url(../../images/welle.svg) center / 100% 100% no-repeat;
+	pointer-events: none;
+	position: absolute;
+}
+
+/*
+ * Gleich hohe Karten in Spalten und Rastern; Buttons stehen am Kartenfuß (Plan
+ * §12).
+ */
+:is(.wp-block-column, .is-layout-grid > *, .wp-block-post) > .wp-block-group[class*="is-style-karte"]:only-child,
+.is-layout-grid:not(.wm-cards--natural) > .wp-block-group[class*="is-style-karte"] {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+}
+
+/* Einzelne Karten im Titelbild (z. B. Spendenkonto) behalten ihre Höhe. */
+.wp-block-cover .wp-block-column > [class*="is-style-karte"]:only-child {
+	height: auto;
+}
+
+.wp-block-group[class*="is-style-karte"] > .wp-block-buttons:last-child {
+	margin-top: auto;
+	padding-top: var(--wp--preset--spacing--30);
+}
+
+/*
+ * Box-Darstellung (A13.20–30, ADR-032): Klassen `wm-box--*` setzt das Panel
+ * „Box-Darstellung“ im Editor. Sie sind kombinierbar mit den Kartenstilen.
+ */
+.wp-block-group.wm-box--square,
+.wp-block-group.wm-box--square img {
+	border-radius: 0 !important;
+}
+
+.wp-block-group.wm-box--round {
+	border-radius: max(var(--wp--custom--card--radius), 1rem);
+}
+
+.wp-block-group.wm-box--round img {
+	border-radius: calc(max(var(--wp--custom--card--radius), 1rem) * 0.6);
+}
+
+/* Icons in Boxen und Hinweisen: groß genug, in der Akzentfarbe. */
+.wp-block-group:is([class*="is-style-karte"], [class*="is-style-hinweis"]) > .wp-block-icon {
+	color: var(--wp--preset--color--primary);
+	line-height: 0;
+}
+
+.wp-block-group:is([class*="is-style-karte"], [class*="is-style-hinweis"]) > .wp-block-icon svg {
+	fill: currentcolor;
+	height: 2.5rem;
+	width: 2.5rem;
+}
+
+/* Icon neben dem Text. */
+.wp-block-group.wm-box--icon-side {
+	align-content: start;
+	column-gap: var(--wp--preset--spacing--30);
+	display: grid !important;
+	grid-template-columns: auto minmax(0, 1fr);
+}
+
+.wp-block-group.wm-box--icon-side > * {
+	grid-column: 2;
+}
+
+.wp-block-group.wm-box--icon-side > .wp-block-icon:first-child {
+	grid-column: 1;
+	grid-row: 1 / span 12;
+	margin: 0;
+}
+
+/* Bild neben dem Text (ab mittlerer Breite; schmal untereinander). */
+@media (min-width: 600px) {
+
+	.wp-block-group.wm-box--media-side {
+		align-content: start;
+		column-gap: var(--wp--preset--spacing--40);
+		display: grid !important;
+		grid-template-columns: minmax(7rem, 38%) minmax(0, 1fr);
+	}
+
+	.wp-block-group.wm-box--media-side > * {
+		grid-column: 2;
+	}
+
+	.wp-block-group.wm-box--media-side > .wp-block-image:first-child {
+		grid-column: 1;
+		grid-row: 1 / span 12;
+		margin: 0;
+	}
+
+	.wp-block-group.wm-box--media-side > .wp-block-image:first-child img {
+		height: 100%;
+		object-fit: cover;
+		width: 100%;
+	}
+}
+
+/* Text auf dem Bild: dunkler Verlauf hält den Text lesbar (Kontrast). */
+.wp-block-group.wm-box--media-behind {
+	color: #fff;
+	display: flex !important;
+	flex-direction: column;
+	isolation: isolate;
+	justify-content: flex-end;
+	min-height: 18rem;
+	overflow: hidden;
+	position: relative;
+}
+
+.wp-block-group.wm-box--media-behind > .wp-block-image:first-child {
+	inset: 0;
+	margin: 0;
+	position: absolute;
+	z-index: -2;
+}
+
+.wp-block-group.wm-box--media-behind > .wp-block-image:first-child img {
+	aspect-ratio: auto !important;
+	border-radius: 0;
+	height: 100%;
+	object-fit: cover;
+	width: 100%;
+}
+
+.wp-block-group.wm-box--media-behind::before {
+	background: linear-gradient(to top, rgb(0 0 0 / 0.82), rgb(0 0 0 / 0.45) 55%, rgb(0 0 0 / 0.15));
+	content: "";
+	inset: 0;
+	position: absolute;
+	z-index: -1;
+}
+
+.wp-block-group.wm-box--media-behind :is(h2, h3, h4, p, a, .wp-block-button__link) {
+	color: #fff;
+}
+
+.wp-block-group.wm-box--media-behind > .wp-block-buttons:last-child {
+	margin-top: 0;
+}
+
+/* Personen: rundes Foto, zentriert. */
+.wp-block-group.wm-box--avatar {
+	text-align: center;
+}
+
+.wp-block-group.wm-box--avatar > .wp-block-image:first-child {
+	margin-inline: auto;
+	max-width: 9rem;
+}
+
+.wp-block-group.wm-box--avatar > .wp-block-image:first-child img {
+	border-radius: 50%;
+}
+
+.wp-block-group.wm-box--avatar > .wp-block-buttons {
+	justify-content: center;
+}
+
+/* Kleine Angaben in Boxen (Stand, Ort, Dateigröße) und Datum. */
+.wm-box__meta {
+	opacity: 0.85;
+}
+
+.wm-box__date {
+	color: var(--wp--preset--color--primary-strong);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.wm-box__figure {
+	line-height: 1.1;
+	margin-block: 0;
+}
+
+/*
+ * Kartenraster: Bild, Titel, Text und Button stehen in allen Karten einer
+ * Reihe auf derselben Linie (Subgrid). Ohne Unterstützung: gleich hohe Karten
+ * mit Buttons am Fuß (siehe oben).
+ */
+@supports (grid-template-rows: subgrid) {
+
+	.wm-cards:not(.wm-cards--natural) > .wp-block-group[class*="is-style-karte"]:not(.wm-box--media-side, .wm-box--icon-side, .wm-box--media-behind):has(> :nth-child(4):last-child) {
+		display: grid;
+		grid-row: span 4;
+		grid-template-rows: subgrid;
+		row-gap: var(--wp--preset--spacing--30);
+	}
+
+	.wm-cards:not(.wm-cards--natural) > .wp-block-group[class*="is-style-karte"]:not(.wm-box--media-side, .wm-box--icon-side, .wm-box--media-behind):has(> :nth-child(3):last-child) {
+		display: grid;
+		grid-row: span 3;
+		grid-template-rows: subgrid;
+		row-gap: var(--wp--preset--spacing--30);
+	}
+
+	.wm-cards:not(.wm-cards--natural) > .wp-block-group[class*="is-style-karte"] > * {
+		margin-block: 0;
+	}
+}
+
+/*
+ * Boxen als Grid (Subgrid, Icon oder Bild neben dem Text): Das Core-Layout
+ * setzt seitliche Ränder auf „auto“; im Grid würden die Inhalte dadurch
+ * schrumpfen und mittig stehen. Hier füllen sie ihre Spalte.
+ */
+.wm-cards > .wp-block-group[class*="is-style-karte"] > *,
+.wp-block-group:is(.wm-box--icon-side, .wm-box--media-side) > * {
+	justify-self: stretch;
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+}
+
+/*
+ * Lange Wörter (z. B. Vereinsnamen) brechen um statt aus der Karte zu ragen.
+ * „anywhere“ senkt auch die Mindestbreite, damit Karten im Raster ohne
+ * Silbentrennung (WebKit unter Linux) nicht breiter werden als ihre Spalte.
+ */
+.wp-block-group[class*="is-style-karte"] :is(h2, h3, h4, p) {
+	hyphens: auto;
+	overflow-wrap: anywhere;
+}
+
+.wm-cards > .wp-block-group[class*="is-style-karte"] {
+	min-width: 0;
+}
+
+/* Zeitleiste (A10.27): senkrechte Linie mit Punkten, Jahr hervorgehoben. */
+.wp-block-group.wm-timeline {
+	border-inline-start: 3px solid var(--wp--preset--color--border);
+	margin-inline-start: 0.5rem;
+	padding-inline-start: var(--wp--preset--spacing--40);
+}
+
+.wp-block-group.wm-timeline__item {
+	position: relative;
+}
+
+.wp-block-group.wm-timeline__item::before {
+	background: var(--wp--preset--color--primary);
+	border: 3px solid var(--wp--preset--color--base);
+	border-radius: 50%;
+	content: "";
+	height: 1.25rem;
+	inset-block-start: 0.15rem;
+	inset-inline-start: calc(-1 * var(--wp--preset--spacing--40) - 0.6rem - 1.5px);
+	position: absolute;
+	width: 1.25rem;
+}
+
+.wm-timeline__year {
+	color: var(--wp--preset--color--primary-strong);
+	font-size: var(--wp--preset--font-size--large);
+	margin-block-end: 0;
+}

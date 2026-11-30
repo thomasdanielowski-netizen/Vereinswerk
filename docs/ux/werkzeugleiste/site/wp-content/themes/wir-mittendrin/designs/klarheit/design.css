@@ -1,0 +1,62 @@
+/*
+ * Design „Klarheit“: ruhig, minimal, maximal lesbar (ADR-025).
+ * Keine Animationen; klare Linien; Links immer unterstrichen.
+ */
+
+.vw-site-header,
+.wp-block-group[class*="is-style-karte"],
+.wp-element-button {
+	transition: none !important;
+}
+
+a:where(:not(.wp-element-button)) {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+a:where(:not(.wp-element-button)):hover {
+	text-decoration-thickness: 3px;
+}
+
+/*
+ * Fokus: dunkler Ring mit gelbem Hof (Token focus/halo). Links zusätzlich gelb
+ * hinterlegt.
+ */
+a:where(:not(.wp-element-button)):focus-visible {
+	background-color: #ffbf47;
+	color: #111418;
+	text-decoration: none;
+}
+
+/* Infoleiste und Hauptzeile durch eine Linie getrennt. */
+.vw-header-topbar {
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+.vw-header-main {
+	border-bottom: 1px solid var(--wp--preset--color--border);
+}
+
+/*
+ * Abschnitte: dezente Trennlinie statt Farbwechsel, wo zwei helle Abschnitte
+ * aufeinandertreffen.
+ */
+.is-style-abschnitt-hell + .is-style-abschnitt-hell {
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+/* Bilder ohne Schatten; „Versetzter Schatten“ wird zur ruhigen Fläche. */
+.wp-block-image.is-style-versetzter-schatten img {
+	border: 1px solid var(--wp--preset--color--border);
+}
+
+/* Fußbereich kompakt mit oberer Linie. */
+.vw-site-footer {
+	border-top: 1px solid var(--wp--preset--color--border);
+}
+
+.vw-footer--kompakt .vw-footer-legal {
+	border-top: 0;
+	margin-block-start: 0;
+	padding-block-start: 0;
+}

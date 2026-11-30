@@ -1,0 +1,45 @@
+/* Block „Filter“: Auswahlfelder und Schaltfläche in einer Zeile,
+   auf schmalen Bildschirmen untereinander. */
+.wm-filter {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	gap: 0.75em 1em;
+	margin-block-end: var(--wp--preset--spacing--40, 1.5rem);
+
+	p {
+		margin: 0;
+	}
+
+	.wm-filter__field {
+		display: grid;
+		gap: 0.25em;
+		min-width: min(100%, 12rem);
+	}
+
+	label {
+		font-weight: 700;
+		font-size: var(--wp--preset--font-size--small, 0.9375rem);
+	}
+
+	select {
+		min-height: 44px;
+		padding: 0.4em 2em 0.4em 0.75em;
+		border: 1px solid color-mix(in srgb, currentcolor 45%, transparent);
+		border-radius: var(--wp--custom--radius--small, 6px);
+		background-color: var(--wp--preset--color--background, #fff);
+		color: inherit;
+		font: inherit;
+	}
+
+	.wm-filter__actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.75em;
+	}
+
+	button {
+		min-height: 44px;
+	}
+}

@@ -1,0 +1,11 @@
+/* Editor: Einrichtung und Vorschau des Formulars (nicht bedienbar). */
+.wm-form-setup {
+	display: grid;
+	gap: 1em;
+	width: 100%;
+	max-width: 32rem;
+}
+
+.wp-block-wir-mittendrin-form form {
+	pointer-events: none;
+}

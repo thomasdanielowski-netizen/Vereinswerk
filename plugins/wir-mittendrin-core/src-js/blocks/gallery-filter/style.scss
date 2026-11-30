@@ -1,0 +1,46 @@
+/* Galerie mit Filter (A14.11/12): große Schaltflächen, Auswahl deutlich. */
+.wp-block-wir-mittendrin-gallery-filter__filters {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	margin-bottom: 1rem;
+}
+
+.wp-block-wir-mittendrin-gallery-filter__filters[hidden] {
+	display: none;
+}
+
+.wp-block-wir-mittendrin-gallery-filter__filters button {
+	background: transparent;
+	border: 2px solid currentcolor;
+	border-radius: 999px;
+	color: inherit;
+	cursor: pointer;
+	font: inherit;
+	min-height: 44px;
+	padding: 0 1rem;
+}
+
+.wp-block-wir-mittendrin-gallery-filter__filters button[aria-pressed="true"] {
+	background: var(--wp--preset--color--primary, #1e1e1e);
+	border-color: var(--wp--preset--color--primary, #1e1e1e);
+	color: var(--wp--preset--color--base, #fff);
+}
+
+.wp-block-wir-mittendrin-gallery-filter__filters button:focus-visible {
+	outline: 3px solid var(--wp--preset--color--focus, #1e66d0);
+	outline-offset: 2px;
+}
+
+.wp-block-wir-mittendrin-gallery-filter .wp-block-image[hidden] {
+	display: none !important;
+}
+
+.wp-block-wir-mittendrin-gallery-filter__live {
+	clip-path: inset(50%);
+	height: 1px;
+	overflow: hidden;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}

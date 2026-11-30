@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+<ruleset name="Wir-mittendrin">
+	<description>Coding-Standards für Wir-mittendrin (WordPress Coding Standards + PHP-Kompatibilität).</description>
+
+	<file>themes/wir-mittendrin</file>
+	<file>plugins/wir-mittendrin-core</file>
+	<file>packages/kernel-php/src</file>
+	<file>tests/php</file>
+
+	<exclude-pattern>*/build/*</exclude-pattern>
+	<exclude-pattern>*/node_modules/*</exclude-pattern>
+	<exclude-pattern>*/vendor/*</exclude-pattern>
+	<!-- Synchronisierte Kopien des Kerns werden an der Quelle (packages/kernel-php) geprüft. -->
+	<exclude-pattern>themes/wir-mittendrin/inc/kernel/*</exclude-pattern>
+	<exclude-pattern>plugins/wir-mittendrin-core/src/kernel/*</exclude-pattern>
+	<!-- Mitgelieferte Bibliotheken (Strauss, ADR-008) -->
+	<exclude-pattern>plugins/wir-mittendrin-core/lib/bacon-qr-code/*</exclude-pattern>
+	<exclude-pattern>plugins/wir-mittendrin-core/lib/dasprid-enum/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="colors"/>
+	<arg value="sp"/>
+	<arg name="parallel" value="8"/>
+
+	<config name="testVersion" value="8.3-"/>
+	<config name="minimum_wp_version" value="7.1"/>
+
+	<rule ref="PHPCompatibilityWP"/>
+	<rule ref="WordPress">
+		<!-- PSR-4-Dateinamen (Klassenname.php) statt class-*.php. -->
+		<exclude name="WordPress.Files.FileName"/>
+	</rule>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="wir-mittendrin"/>
+				<element value="wir-mittendrin-core"/>
+				<element value="wir-mittendrin-kernel"/>
+			</property>
+		</properties>
+	</rule>
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="wir_mittendrin"/>
+				<element value="WirMittendrin"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!-- Tests dürfen Testklassen ohne Präfix und mit PHPUnit-Konventionen benennen. -->
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+	<rule ref="Squiz.Commenting">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+	<rule ref="Generic.Commenting.DocComment.MissingShort">
+		<exclude-pattern>tests/php/*</exclude-pattern>
+	</rule>
+</ruleset>

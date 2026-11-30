@@ -1,0 +1,104 @@
+{
+	"images": {
+		"banner": {
+			"id": 260738,
+			"description": "Panoramic aerial view of a hilly and wooded landscape under a vast sky filled with textured clouds, with a road and a few rooftops peeking through the vegetation.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/8496afdd02/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-banner.orig",
+			"title": "Blick über die Stadt",
+			"alt": "Blick über Baumkronen auf eine Stadt unter einem weiten Wolkenhimmel"
+		},
+		"fest": {
+			"id": 106184,
+			"description": "An empty conference room with rows of chairs facing a stage area. There are five gray chairs and two small tables on the stage, with a podium and microphone to the right. A large blank screen is mounted on the wall behind the stage. The room has gray walls and a ceiling-mounted projector.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/5176786995/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-fest.orig",
+			"title": "Saal",
+			"alt": "Ein leerer Saal mit Stuhlreihen, Rednerpult und Leinwand"
+		},
+		"garten": {
+			"id": 256590,
+			"description": "A view of the rural Orosi Valley in Cartago, Costa Rica, framed by dark green tree branches and tall grass in the foreground. Small houses, agricultural fields, cultivated hillsides, and clusters of trees spread across the sunlit valley below.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/5896af0a9d/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-garten.orig",
+			"title": "Blick ins Tal",
+			"alt": "Blick zwischen Bäumen hindurch auf ein grünes Tal mit Feldern und Häusern"
+		},
+		"gemeinschaft": {
+			"id": 16901,
+			"description": "Bookshelf with books organized by color",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/1906322013/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-gemeinschaft.orig",
+			"title": "Bücherregal",
+			"alt": "Ein Regal mit Büchern, nach Farben sortiert"
+		},
+		"hochformat": {
+			"id": 264179,
+			"description": "A wide stone staircase leads up between the old walls of Bengaluru Fort in Karnataka. The weathered steps and rough stone walls reflect the fort&#8217;s historic character.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/2756b06cd0/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-hochformat.orig",
+			"title": "Steintreppe",
+			"alt": "Eine breite Steintreppe zwischen alten Mauern"
+		},
+		"p1": {
+			"id": 178309,
+			"description": "A close-up view of a vibrant bunch of small, red flowers resting on an open textbook.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/739696f9f0/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-p1.orig",
+			"title": "Aufgeschlagenes Buch",
+			"alt": "Rote Blüten liegen auf einem aufgeschlagenen Buch"
+		},
+		"p2": {
+			"id": 223919,
+			"description": "A numbered wooden boat paddle (marked \"55\" in blue) leaning against a wire-caged sapling in a small lakeside garden, with a blue bench and circular stone fountain base in the background, Begnas Lake, Nepal.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/5556a294e6/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-p2.orig",
+			"title": "Junger Baum",
+			"alt": "Ein frisch gepflanzter junger Baum mit Schutzgitter auf einer Wiese"
+		},
+		"p3": {
+			"id": 259474,
+			"description": "A weathered stone table and curved benches sit on a circular concrete pad amid green grass, creating a quiet public garden seating area.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/6626afb2c5/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-p3.orig",
+			"title": "Sitzplatz",
+			"alt": "Ein runder Steintisch mit Bänken auf einer Rasenfläche"
+		},
+		"e1": {
+			"id": 55504,
+			"description": "The tip of a dynamic microphone.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/22965c09f8/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-e1.orig",
+			"title": "Mikrofon",
+			"alt": "Nahaufnahme eines Mikrofons"
+		},
+		"e2": {
+			"id": 215201,
+			"description": "A hand holding a rusty shovel in front of a tall cornfield.",
+			"license": "CC0 1.0",
+			"source": "https://wordpress.org/photos/photo/9996a195d4/",
+			"provider": "WordPress Photo Directory",
+			"file": ".local/demo-media/klarheit-e2.orig",
+			"title": "Schaufel",
+			"alt": "Eine Hand hält eine alte Schaufel vor einem Maisfeld"
+		}
+	}
+}

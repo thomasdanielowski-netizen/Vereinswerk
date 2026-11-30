@@ -1,0 +1,715 @@
+/*
+ * Entwurf Barrierefreiheits-Werkzeugleiste (Teilphase 7b-1, Konzept §6–§9).
+ * Nur Tokens des aktiven Designs (W11.03); eigene Farben des Administrators
+ * über --vwt-bg,
+ * --vwt-text, --vwt-icon (im Entwurf aus der Adresse).
+ */
+
+/* ------------------------------------------------------------ Grundwerte */
+
+.vwt {
+	--vwt-surface: var(--wp--preset--color--surface, #fff);
+	--vwt-ink: var(--vwt-text, var(--wp--preset--color--text, #111));
+	--vwt-symbol: var(--vwt-icon, var(--wp--preset--color--primary-strong, currentcolor));
+	--vwt-line: var(--wp--preset--color--border, #ccc);
+
+	/*
+	 * Gewählter Zustand: kräftige Designfarbe, in allen vier Designs mindestens
+	 * 4,9 : 1 zur Schrift.
+	 */
+	--vwt-on: var(--wp--preset--color--primary-strong, #333);
+	--vwt-on-text: var(--wp--preset--color--base, #fff);
+	--vwt-radius: var(--wp--custom--button--radius, 6px);
+
+	/* Flächen runden wie Karten, nie so stark wie Pillen-Buttons (Tradition). */
+	--vwt-panel-radius: min(var(--wp--custom--radius--large, 12px), 1.25rem);
+	--vwt-h: 2.75rem;
+	--vwt-gap: 0.5rem;
+	font-family: var(--wp--preset--font-family--body, system-ui, sans-serif);
+	font-size: var(--wp--preset--font-size--small, 1rem);
+	line-height: 1.4;
+	color: var(--vwt-ink);
+}
+
+.vwt--size-klein {
+	--vwt-h: 2.25rem;
+}
+
+.vwt--size-gross {
+	--vwt-h: 3.25rem;
+}
+
+.vwt--spacing-kompakt {
+	--vwt-gap: 0.25rem;
+}
+
+.vwt--spacing-weit {
+	--vwt-gap: 0.875rem;
+}
+
+.vwt *,
+.vwt *::before,
+.vwt *::after {
+	box-sizing: border-box;
+}
+
+.vwt-sr {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+	border: 0;
+}
+
+.vwt-icon {
+	display: inline-flex;
+	flex: none;
+	color: var(--vwt-symbol);
+}
+
+.vwt-icon svg {
+	width: 1.25em;
+	height: 1.25em;
+	fill: none;
+	stroke: currentcolor;
+	stroke-width: 2;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+
+/* ---------------------------------------------------------- Bedienelemente */
+
+.vwt-button,
+.vwt-opener,
+.vwt-switch,
+.vwt-close {
+	display: inline-flex;
+	gap: 0.4em;
+	align-items: center;
+	min-height: var(--vwt-h);
+	margin: 0;
+	padding: 0.35em 0.8em;
+	font: inherit;
+	color: var(--vwt-ink);
+	text-align: start;
+	cursor: pointer;
+	background: var(--vwt-surface);
+	border: 1px solid var(--vwt-line);
+	border-radius: var(--vwt-radius);
+}
+
+.vwt-button:hover,
+.vwt-opener:hover,
+.vwt-switch:hover {
+	border-color: var(--vwt-ink);
+}
+
+.vwt-button[aria-disabled="true"] {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.vwt-button[aria-pressed="true"],
+.vwt-opener[aria-expanded="true"],
+.vwt-button--primary {
+	color: var(--vwt-on-text);
+	background: var(--vwt-on);
+	border-color: var(--vwt-on);
+}
+
+.vwt-button[aria-pressed="true"] .vwt-icon,
+.vwt-opener[aria-expanded="true"] .vwt-icon,
+.vwt-button--primary .vwt-icon {
+	color: inherit;
+}
+
+.vwt-button--reset {
+	width: 100%;
+	justify-content: center;
+	font-weight: 700;
+	border-width: 2px;
+	border-color: var(--vwt-ink);
+}
+
+/*
+ * Schalter: Text bleibt sichtbar, der Zustand steht zusätzlich als Form
+ * (nicht nur Farbe).
+ */
+.vwt-switch {
+	width: 100%;
+	justify-content: flex-start;
+}
+
+.vwt-switch__track {
+	position: relative;
+	flex: none;
+	width: 2.5em;
+	height: 1.4em;
+	background: var(--vwt-surface);
+	border: 2px solid var(--vwt-ink);
+	border-radius: 999px;
+}
+
+.vwt-switch__track::after {
+	position: absolute;
+	top: 0.15em;
+	left: 0.15em;
+	width: 0.8em;
+	height: 0.8em;
+	content: "";
+	background: var(--vwt-ink);
+	border-radius: 50%;
+}
+
+.vwt-switch[aria-pressed="true"] .vwt-switch__track {
+	background: var(--vwt-on);
+	border-color: var(--vwt-on);
+}
+
+.vwt-switch[aria-pressed="true"] .vwt-switch__track::after {
+	left: auto;
+	right: 0.15em;
+	background: var(--vwt-on-text);
+}
+
+.vwt-bar .vwt-switch {
+	width: auto;
+}
+
+.vwt-font {
+	display: inline-flex;
+	gap: var(--vwt-gap);
+	align-items: center;
+}
+
+.vwt-font__value {
+	min-width: 3.5em;
+	font-weight: 700;
+	text-align: center;
+}
+
+.vwt-group {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.vwt-group__title {
+	margin-bottom: 0.4rem;
+	padding: 0;
+	font-weight: 700;
+}
+
+.vwt-switches,
+.vwt-radios,
+.vwt-links,
+.vwt-speech,
+.vwt-speech__controls {
+	display: grid;
+	gap: var(--vwt-gap);
+}
+
+.vwt-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vwt-gap);
+}
+
+.vwt-radio,
+.vwt-check {
+	display: flex;
+	gap: 0.6em;
+	align-items: center;
+	min-height: var(--vwt-h);
+	padding: 0.25em 0.6em;
+	cursor: pointer;
+	border: 1px solid var(--vwt-line);
+	border-radius: var(--vwt-radius);
+}
+
+.vwt-radio:has(input:checked) {
+	border: 2px solid var(--vwt-ink);
+	font-weight: 700;
+}
+
+.vwt-radio input,
+.vwt-check input {
+	width: 1.25em;
+	height: 1.25em;
+	margin: 0;
+	accent-color: var(--vwt-on);
+}
+
+.vwt-check small {
+	display: block;
+	font-size: 0.875em;
+}
+
+.vwt-field {
+	display: grid;
+	gap: 0.25em;
+}
+
+.vwt-select {
+	min-height: var(--vwt-h);
+	font: inherit;
+	color: var(--vwt-ink);
+	background: var(--vwt-surface);
+	border: 1px solid var(--vwt-ink);
+	border-radius: var(--vwt-radius);
+}
+
+.vwt-link {
+	color: var(--wp--preset--color--link, inherit);
+	font-weight: 700;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.vwt-note,
+.vwt-hint {
+	margin: 0;
+	font-size: 0.9em;
+}
+
+.vwt-ask {
+	display: grid;
+	gap: var(--vwt-gap);
+	padding: 0.75rem;
+	border: 2px solid var(--vwt-ink);
+	border-radius: var(--vwt-panel-radius);
+}
+
+.vwt-ask p {
+	margin: 0;
+}
+
+/* ------------------------------------------------------------- Bedienfeld */
+
+.vwt-panel {
+	color: var(--vwt-ink);
+	background: var(--vwt-surface);
+	border: 1px solid var(--vwt-line);
+}
+
+.vwt-panel[hidden] {
+	display: none;
+}
+
+.vwt-panel__head {
+	display: flex;
+	gap: 1rem;
+	align-items: center;
+	justify-content: space-between;
+	padding: 0.75rem 1rem;
+	border-bottom: 1px solid var(--vwt-line);
+}
+
+.vwt-panel__title {
+	margin: 0;
+	font-family: inherit;
+	font-size: var(--wp--preset--font-size--medium, 1.125rem);
+	line-height: 1.2;
+}
+
+.vwt-panel__body {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr));
+	gap: 1.25rem;
+	padding: 1rem;
+}
+
+.vwt-footer {
+	display: grid;
+	gap: var(--vwt-gap);
+	padding: 0 1rem 1rem;
+}
+
+/* ---------------------------------- Variante: Leiste über der Navigation */
+
+.vwt-bar {
+	position: relative;
+	z-index: 40;
+	color: var(--vwt-ink);
+	background: var(--vwt-bg, var(--wp--preset--color--base-alt, #f3f3f3));
+	border-bottom: 1px solid var(--vwt-line);
+}
+
+.vwt-bar__inner {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--vwt-gap) calc(var(--vwt-gap) * 2);
+	align-items: center;
+	max-width: var(--wp--style--global--wide-size, 1300px);
+	margin-inline: auto;
+	padding: 0.25rem var(--wp--style--root--padding-right, 1.25rem) 0.25rem var(--wp--style--root--padding-left, 1.25rem);
+}
+
+.vwt-bar__title {
+	display: inline-flex;
+	gap: 0.4em;
+	align-items: center;
+	margin-inline-end: auto;
+	font-weight: 700;
+}
+
+.vwt-bar .vwt-button:not(.vwt-button--primary),
+.vwt-bar .vwt-switch,
+.vwt-bar .vwt-opener {
+	background: transparent;
+}
+
+/* Bedienfeld unter Leiste bzw. Kopf: Inhalt so breit wie die Seite. */
+:is(.vwt-bar, .vwt--navigation) :is(.vwt-panel__head, .vwt-panel__body, .vwt-footer) {
+	max-width: calc(var(--wp--style--global--wide-size, 1300px) + 2rem);
+	margin-inline: auto;
+}
+
+.vwt-bar .vwt-button[aria-pressed="true"],
+.vwt-bar .vwt-opener[aria-expanded="true"] {
+	background: var(--vwt-on);
+}
+
+/*
+ * Die eingefügte Leiste erbt nicht den Blockabstand von WordPress (sonst
+ * Streifen über dem Kopf).
+ */
+.wp-site-blocks > .vwt,
+.wp-site-blocks > .vwt + * {
+	margin-block-start: 0;
+}
+
+.vwt-bar .vwt-panel {
+	position: absolute;
+	inset-inline: 0;
+	top: 100%;
+	max-height: min(80vh, 48rem);
+	overflow: auto;
+	border-inline: 0;
+	box-shadow: 0 12px 24px rgb(0 0 0 / 0.18);
+}
+
+.vwt--sticky {
+	position: sticky;
+	top: 0;
+	z-index: 40;
+}
+
+/* ------------------------------------------- Variante: in der Navigation */
+
+.vwt-nav-item {
+	display: flex;
+	flex-shrink: 0;
+	align-items: center;
+}
+
+.vwt-opener--nav {
+	min-height: 2.75rem;
+	font-family: var(--wp--preset--font-family--body, inherit);
+	font-size: var(--wp--preset--font-size--small, 1rem);
+	color: inherit;
+	background: transparent;
+	border-color: currentcolor;
+}
+
+.vwt-opener--nav .vwt-icon {
+	color: inherit;
+}
+
+.vwt--navigation {
+	position: relative;
+	z-index: 40;
+}
+
+.vwt--navigation .vwt-panel {
+	position: absolute;
+	inset-inline: 0;
+	top: 0;
+	max-height: min(80vh, 48rem);
+	overflow: auto;
+	box-shadow: 0 12px 24px rgb(0 0 0 / 0.18);
+}
+
+/* ------------------------------- Varianten: seitlich, Symbol, Smartphone */
+
+.vwt--seitlich,
+.vwt--symbol,
+.vwt--mobil-symbol {
+	position: fixed;
+	z-index: 99980;
+}
+
+.vwt-opener--float {
+	position: fixed;
+	z-index: 99981;
+	font-weight: 700;
+	box-shadow: 0 4px 14px rgb(0 0 0 / 0.25);
+}
+
+.vwt--seitlich .vwt-opener--float {
+	top: 50%;
+	right: 0;
+	border-radius: var(--vwt-radius) 0 0 var(--vwt-radius);
+	transform: translateY(-50%);
+}
+
+.vwt--seitlich.vwt--links .vwt-opener--float {
+	right: auto;
+	left: 0;
+	border-radius: 0 var(--vwt-radius) var(--vwt-radius) 0;
+}
+
+.vwt--seitlich .vwt-panel {
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	z-index: 99982;
+	width: min(24rem, 100vw);
+	overflow: auto;
+	box-shadow: -8px 0 24px rgb(0 0 0 / 0.2);
+}
+
+.vwt--seitlich.vwt--links .vwt-panel {
+	right: auto;
+	left: 0;
+}
+
+.vwt--seitlich .vwt-panel__body,
+.vwt--symbol .vwt-panel__body,
+.vwt--mobil-symbol .vwt-panel__body {
+	grid-template-columns: 1fr;
+}
+
+.vwt--symbol .vwt-opener--float {
+	right: 1rem;
+	bottom: 1rem;
+	border-radius: 999px;
+}
+
+.vwt--symbol.vwt--links .vwt-opener--float {
+	right: auto;
+	left: 1rem;
+}
+
+.vwt--symbol .vwt-panel {
+	position: fixed;
+	right: 1rem;
+	bottom: calc(1.5rem + var(--vwt-h));
+	z-index: 99982;
+	width: min(26rem, calc(100vw - 2rem));
+	max-height: calc(100vh - 6rem);
+	overflow: auto;
+	border-radius: var(--vwt-panel-radius);
+	box-shadow: 0 12px 32px rgb(0 0 0 / 0.25);
+}
+
+.vwt--symbol.vwt--links .vwt-panel {
+	right: auto;
+	left: 1rem;
+}
+
+.vwt--mobil-symbol .vwt-opener--float {
+	right: 0.75rem;
+	bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+	border-radius: 999px;
+}
+
+.vwt--mobil-symbol .vwt-panel {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	z-index: 99982;
+	max-height: 80vh;
+	padding-bottom: env(safe-area-inset-bottom, 0);
+	overflow: auto;
+	border-radius: var(--vwt-panel-radius) var(--vwt-panel-radius) 0 0;
+	box-shadow: 0 -8px 24px rgb(0 0 0 / 0.25);
+}
+
+/*
+ * Die feste Schaltfläche verdeckt nie das Ende der Seite oder den Fokus (WCAG
+ * 2.4.11).
+ */
+html:has(.vwt--mobil-symbol, .vwt--symbol) {
+	scroll-padding-bottom: 5rem;
+}
+
+body:has(.vwt--mobil-symbol, .vwt--symbol) {
+	padding-bottom: 4.5rem;
+}
+
+.vwt--mobil-menue {
+	display: grid;
+	gap: 0.5rem;
+	width: 100%;
+	margin-top: 1rem;
+}
+
+.vwt--mobil-menue .vwt-panel__body {
+	grid-template-columns: 1fr;
+}
+
+/* ------------------------------------------------------- Schriftstufen (§7) */
+
+:root {
+	--vw-type-base: 100%;
+}
+
+:root:has(body.vw-type-kompakt) {
+	--vw-type-base: 93.75%;
+}
+
+:root:has(body.vw-type-gross) {
+	--vw-type-base: 112.5%;
+}
+
+:root:has(body.vw-type-sehr-gross) {
+	--vw-type-base: 125%;
+}
+
+html:root[data-vw-text="125"][data-vw-text] {
+	font-size: calc(var(--vw-type-base) * 1.25);
+}
+
+html:root[data-vw-text="150"][data-vw-text] {
+	font-size: calc(var(--vw-type-base) * 1.5);
+}
+
+html:root[data-vw-text="175"][data-vw-text] {
+	font-size: calc(var(--vw-type-base) * 1.75);
+}
+
+html:root[data-vw-text="200"][data-vw-text] {
+	font-size: calc(var(--vw-type-base) * 2);
+}
+
+/* Ab 150 %: Kopfzeile darf umbrechen, die Navigation zeigt den Menü-Button. */
+html[data-vw-text]:not([data-vw-text="125"]) .vw-site-header .alignwide.is-layout-flex:has(> .vw-brand) {
+	flex-wrap: wrap;
+}
+
+html[data-vw-text]:not([data-vw-text="125"]) .vw-site-header .wp-block-navigation__responsive-container-open:not(.always-shown) {
+	display: flex !important;
+}
+
+html[data-vw-text]:not([data-vw-text="125"]) .vw-site-header .wp-block-navigation__responsive-container:not(.hidden-by-default):not(.is-menu-open) {
+	display: none !important;
+}
+
+html[data-vw-text]:not([data-vw-text="125"]) .vw-site-header .vw-header-button .wp-block-button__link {
+	white-space: normal;
+}
+
+/* ------------------------------------------------------- Lesehilfen (§9) */
+
+html[data-vw-read~="zeilen"] main :is(p, li, dd, dt, blockquote, figcaption, td, th) {
+	line-height: 1.8 !important;
+}
+
+html[data-vw-read~="zeilen"] main p:not(:last-child) {
+	margin-block-end: 2em !important;
+}
+
+html[data-vw-read~="buchstaben"] main :is(p, li, dd, dt, blockquote, figcaption, td, th, h1, h2, h3, h4, h5, h6, label) {
+	letter-spacing: 0.12em !important;
+}
+
+html[data-vw-read~="woerter"] main :is(p, li, dd, dt, blockquote, figcaption, td, th, h1, h2, h3, h4, h5, h6, label) {
+	word-spacing: 0.16em !important;
+}
+
+html[data-vw-links~="unterstreichen"] main a:not(.wp-element-button, .wp-block-button__link) {
+	text-decoration: underline !important;
+	text-decoration-thickness: 0.1em !important;
+	text-underline-offset: 0.18em !important;
+}
+
+html[data-vw-links~="hervorheben"] main a:not(.wp-element-button, .wp-block-button__link) {
+	padding-inline: 0.15em;
+	font-weight: 700 !important;
+	color: var(--wp--preset--color--base, #fff) !important;
+	text-decoration: underline !important;
+	background: var(--wp--preset--color--link, #003) !important;
+	border-radius: 2px;
+	box-decoration-break: clone;
+	-webkit-box-decoration-break: clone;
+}
+
+html[data-vw-motion="aus"] *,
+html[data-vw-motion="aus"] *::before,
+html[data-vw-motion="aus"] *::after {
+	scroll-behavior: auto !important;
+	transition-duration: 0.001ms !important;
+	transition-delay: 0s !important;
+	animation-duration: 0.001ms !important;
+	animation-delay: 0s !important;
+	animation-iteration-count: 1 !important;
+}
+
+.vwt-guide {
+	position: fixed;
+	inset: 0;
+	z-index: 99970;
+	pointer-events: none;
+	background: linear-gradient(to bottom, rgb(0 0 0 / 0.38) 0, rgb(0 0 0 / 0.38) calc(var(--vwt-guide-y) - 2.25rem), transparent calc(var(--vwt-guide-y) - 2.25rem), transparent calc(var(--vwt-guide-y) + 2.25rem), rgb(0 0 0 / 0.38) calc(var(--vwt-guide-y) + 2.25rem));
+}
+
+.vwt-guide[hidden] {
+	display: none;
+}
+
+.vwt-reading {
+	outline: 3px solid var(--vw-focus, var(--wp--preset--color--focus, #000)) !important;
+	outline-offset: 4px;
+	border-radius: 2px;
+}
+
+/* ----------------------------------------------------- Systemeinstellungen */
+
+@media (prefers-contrast: more) {
+
+	.vwt-button,
+	.vwt-opener,
+	.vwt-switch,
+	.vwt-radio,
+	.vwt-check {
+		border-width: 2px;
+		border-color: var(--vwt-ink);
+	}
+}
+
+@media (forced-colors: active) {
+
+	.vwt-button,
+	.vwt-opener,
+	.vwt-switch,
+	.vwt-radio,
+	.vwt-check,
+	.vwt-panel {
+		border: 1px solid ButtonText;
+	}
+
+	.vwt-button[aria-pressed="true"],
+	.vwt-switch[aria-pressed="true"],
+	.vwt-opener[aria-expanded="true"] {
+		outline: 3px solid Highlight;
+	}
+
+	.vwt-switch__track,
+	.vwt-switch__track::after {
+		forced-color-adjust: none;
+		border-color: ButtonText;
+		background: Canvas;
+	}
+
+	.vwt-switch[aria-pressed="true"] .vwt-switch__track::after {
+		background: Highlight;
+	}
+}

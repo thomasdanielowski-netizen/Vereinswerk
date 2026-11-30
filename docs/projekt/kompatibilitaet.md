@@ -1,4 +1,4 @@
-# Kompatibilitätsmatrix Vereinswerk (verifiziert)
+# Kompatibilitätsmatrix Wir-mittendrin (verifiziert)
 
 **Datum der Prüfung: 27.11.2026** · Grundlage: Plan Abschnitt 2, ADR-002, Ergänzung E10 · Belege im Einzelnen: `docs/projekt/core-funktionen.md` (Quellenkürzel Q…, D…, H… dort in Abschnitt 7).
 
@@ -46,7 +46,7 @@ WordPress und PHP:
 
 - theme.json-Schema: **Version 3** (Q20: `schemas.wp.org/trunk`, `/wp/7.0`, `/wp/7.1`; `LATEST_SCHEMA = 3` in `class-wp-theme-json.php@7.0.0`, `@7.1.5` und Branch `7.2`).
 - Browser-Policy von WordPress (Q21; identisch mit `@wordpress/browserslist-config` in Gutenberg): `> 1%`, last 1 Android, last 1 ChromeAndroid, last 2 Chrome, Firefox, Safari, iOS, Edge und Opera.
-- Hinweis aus Q11: Die clientseitige Bildverarbeitung in 7.1/7.2 läuft nur in Chromium ≥ 137, sonst serverseitig. Vereinswerk ist davon nicht abhängig.
+- Hinweis aus Q11: Die clientseitige Bildverarbeitung in 7.1/7.2 läuft nur in Chromium ≥ 137, sonst serverseitig. Wir-mittendrin ist davon nicht abhängig.
 
 ---
 
@@ -62,7 +62,7 @@ WordPress und PHP:
 | PHP 8.6 „für etwa November 2026 angekündigt“ | **8.6.0 erschienen am 19.11.2026** | **angepasst** |
 | Empfohlen MySQL 8.0+ / MariaDB 10.6+ | beide EOL. Empfehlung jetzt MySQL 8.4+ / MariaDB 10.11+ | **angepasst** |
 | theme.json Schema Version 3 | bestätigt | bestätigt |
-| Browser: letzte 2 Versionen Chrome, Firefox, Edge, Safari (macOS/iOS), Chrome Android | WordPress-Policy nennt zusätzlich Opera und `> 1%` und für Chrome Android nur die letzte Version | Vereinswerk-Policy ist strenger als WP für Chrome Android, aber vereinbar. Beibehalten |
+| Browser: letzte 2 Versionen Chrome, Firefox, Edge, Safari (macOS/iOS), Chrome Android | WordPress-Policy nennt zusätzlich Opera und `> 1%` und für Chrome Android nur die letzte Version | Wir-mittendrin-Policy ist strenger als WP für Chrome Android, aber vereinbar. Beibehalten |
 | Begründung WP 7.0: Content-only, Pattern Overrides eigene Blöcke, Sichtbarkeit, **Grid-Block**, **Video im Cover-Block**, PHP-only-Registrierung | Content-only, Overrides, Sichtbarkeit pro Gerät und PHP-only stimmen für 7.0. **Grid ist kein 7.0-Block** (Layout-Typ seit 6.3, Group-Variante). In 7.0 neu ist im Cover-Block das **eingebettete** Video | Begründung korrigieren |
 | Icon-API ab 7.1 | bestätigt (`icons.php@7.1.5`, `@since 7.1.0`) | bestätigt |
 
@@ -76,12 +76,12 @@ Benötigte Funktionen, die erst ab **7.1** vorliegen (Details in `core-funktione
 
 | Funktion | Fallback auf 7.0 ohne zweites Datenmodell? |
 |---|---|
-| Tabs-Block `core/tabs` (Pflicht-Pattern „Tabs“, Plan 12) | **nein**: Eigenbau `vereinswerk/tabs` wäre ein zweites Datenmodell mit späterer Migration |
+| Tabs-Block `core/tabs` (Pflicht-Pattern „Tabs“, Plan 12) | **nein**: Eigenbau `wir-mittendrin/tabs` wäre ein zweites Datenmodell mit späterer Migration |
 | Öffentliche Icon-API (eigenes lokales Icon-Set, Plan 3) | **nein**: Eigene Icons würden auf 7.0 nicht gerendert. Ersatz wäre eine eigene Icon-Mechanik |
 | Responsive Stile pro Block (Hero „Einstellungen pro Gerät“) | eingeschränkt. Verhalten von 7.0 bei `style.@mobile` ist **nicht verifiziert** |
 | Konfigurierbare Breakpoints, Pseudo-Zustände im Editor | ja |
 
-Zusätzlich spricht die **N-1-Regel** des Plans für die Anhebung: Mit dem Release von 7.2 (geplant 08.12.2026) sind die unterstützten Versionen 7.2 und 7.1. Version 7.0 fällt also ohnehin heraus, bevor Vereinswerk 1.0 erscheint. Plan 22 sieht dafür mehrere Phasen vor, ein Releasetermin ist noch nicht festgelegt.
+Zusätzlich spricht die **N-1-Regel** des Plans für die Anhebung: Mit dem Release von 7.2 (geplant 08.12.2026) sind die unterstützten Versionen 7.2 und 7.1. Version 7.0 fällt also ohnehin heraus, bevor Wir-mittendrin 1.0 erscheint. Plan 22 sieht dafür mehrere Phasen vor, ein Releasetermin ist noch nicht festgelegt.
 
 ### Ergebnis
 
@@ -100,7 +100,7 @@ Zusätzlich spricht die **N-1-Regel** des Plans für die Anhebung: Mit dem Relea
 - Ein höheres Minimum (8.4, Empfehlung des Hosting-Handbuchs) würde Hosting-Angebote ohne Not ausschließen. Laut Q17 lag der Anteil von PHP 8.3 im Januar 2026 bei 16,7 %, der von 8.4 bei 4,9 %. Das sind die neuesten verfügbaren Zahlen, aktuelle Werte sind nicht verifiziert.
 - **Vorausschau:** Für Releases nach dem 31.12.2027 ist das PHP-Minimum auf 8.4 zu prüfen (neue ADR).
 
-**Begründung WordPress 7.1 (angepasst):** Alle in Plan 2 genannten 7.0-Funktionen sind in 7.1 enthalten. Hinzu kommen Tabs-Block, Icon-API, responsive Stile, konfigurierbare Breakpoints und Pseudo-Zustände im Editor. Damit entfallen die Eigenentwicklungen `vereinswerk/tabs` und eine eigene Icon-Mechanik sowie zwei Fallbacks.
+**Begründung WordPress 7.1 (angepasst):** Alle in Plan 2 genannten 7.0-Funktionen sind in 7.1 enthalten. Hinzu kommen Tabs-Block, Icon-API, responsive Stile, konfigurierbare Breakpoints und Pseudo-Zustände im Editor. Damit entfallen die Eigenentwicklungen `wir-mittendrin/tabs` und eine eigene Icon-Mechanik sowie zwei Fallbacks.
 
 **Funktionen aus 7.2** (`data-wp-html`, Router-Zustände `state.navigating`/`state.initiator`, Text-Schatten-Presets): nicht voraussetzen, nur per Feature-Erkennung nutzen.
 
@@ -127,7 +127,7 @@ Zusätzlich spricht die **N-1-Regel** des Plans für die Anhebung: Mit dem Relea
 ## 5. Folgearbeiten
 
 1. ADR-002 fortschreiben: Minimum WP 7.1, PHP 8.3 bestätigt, DB-Empfehlung angepasst, Begründung „Grid/Video“ korrigiert. Status nach Freigabe „entschieden“.
-2. Plan Abschnitt 2, 3, 12 und 25 anpassen: Wegfall von `vereinswerk/tabs`, `vereinswerk/breadcrumbs` und `vereinswerk/gallery-lightbox`; Lightbox-Angabe „nur Einzelbild“ korrigieren (siehe `core-funktionen.md`, Abschnitt 6).
+2. Plan Abschnitt 2, 3, 12 und 25 anpassen: Wegfall von `wir-mittendrin/tabs`, `wir-mittendrin/breadcrumbs` und `wir-mittendrin/gallery-lightbox`; Lightbox-Angabe „nur Einzelbild“ korrigieren (siehe `core-funktionen.md`, Abschnitt 6).
 3. ADR-018 anpassen: Die Core-Signaturprüfung greift im Upgrader nicht, also eigene Prüfung in `upgrader_pre_download`. Der Rollback bei Fatal Error deckt nur aktive Plugins ab, nicht das Theme.
 4. Phase 2: `tools/requirements.json` mit den Werten aus Abschnitt 4 anlegen, CI-Matrix und Laufzeitprüfung entsprechend umsetzen.
-5. Erneute Prüfung am Tag des Releases von 7.2 (Versionen, PHP-8.6-Eintrag in Q16) und vor dem ersten stabilen Vereinswerk-Release.
+5. Erneute Prüfung am Tag des Releases von 7.2 (Versionen, PHP-8.6-Eintrag in Q16) und vor dem ersten stabilen Wir-mittendrin-Release.

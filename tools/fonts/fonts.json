@@ -1,0 +1,88 @@
+{
+	"$comment": "Schriftquellen (ADR-010). Quelle: github.com/google/fonts, fester Commit. Achsen außer wght werden auf den Standard fixiert, Teilmenge Latin + Latin-Ext.",
+	"source": "https://raw.githubusercontent.com/google/fonts",
+	"commit": "5026800714d07231937d92eb4cceabf06e05d74e",
+	"unicodes": "U+0000-00FF,U+0100-024F,U+0259,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD",
+	"families": {
+		"figtree": {
+			"dir": "ofl/figtree",
+			"files": {
+				"normal": "Figtree[wght].ttf"
+			},
+			"wght": [
+				400,
+				800
+			]
+		},
+		"nunito-sans": {
+			"dir": "ofl/nunitosans",
+			"files": {
+				"normal": "NunitoSans[YTLC,opsz,wdth,wght].ttf",
+				"italic": "NunitoSans-Italic[YTLC,opsz,wdth,wght].ttf"
+			},
+			"wght": [
+				400,
+				700
+			],
+			"pin": {
+				"opsz": 12,
+				"YTLC": 500,
+				"wdth": 100
+			}
+		},
+		"fraunces": {
+			"dir": "ofl/fraunces",
+			"files": {
+				"normal": "Fraunces[SOFT,WONK,opsz,wght].ttf"
+			},
+			"wght": [
+				400,
+				800
+			],
+			"pin": {
+				"opsz": 72,
+				"SOFT": 50,
+				"WONK": 0
+			}
+		},
+		"inter": {
+			"dir": "ofl/inter",
+			"files": {
+				"normal": "Inter[opsz,wght].ttf",
+				"italic": "Inter-Italic[opsz,wght].ttf"
+			},
+			"wght": [
+				400,
+				700
+			],
+			"pin": {
+				"opsz": 14
+			}
+		},
+		"atkinson-hyperlegible-next": {
+			"dir": "ofl/atkinsonhyperlegiblenext",
+			"files": {
+				"normal": "AtkinsonHyperlegibleNext[wght].ttf",
+				"italic": "AtkinsonHyperlegibleNext-Italic[wght].ttf"
+			},
+			"wght": [
+				400,
+				800
+			]
+		},
+		"open-sans": {
+			"dir": "ofl/opensans",
+			"files": {
+				"normal": "OpenSans[wdth,wght].ttf",
+				"italic": "OpenSans-Italic[wdth,wght].ttf"
+			},
+			"wght": [
+				400,
+				700
+			],
+			"pin": {
+				"wdth": 100
+			}
+		}
+	}
+}
