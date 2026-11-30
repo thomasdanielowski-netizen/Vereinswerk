@@ -133,7 +133,7 @@ Damit du die echte Vereinsseite mit dem Theme sehen und ausprobieren kannst, gib
 | Barrierefreiheits-Werkzeugleiste für Besucher einschalten (Standard: aus), Darstellung wählen, in der Vorschau ausprobieren | Webseite gestalten › Barrierefreiheits-Werkzeugleiste |
 | Als Besucher: Schrift bis 200 %, Hoher Kontrast hell/dunkel/gelb, mehr Abstand, Links hervorheben, Leselinie, Bewegung aus, „Einstellungen auf diesem Gerät merken“, „Alle Einstellungen zurücksetzen“ | Webseite › Leiste „Bedienungshilfen“ (Smartphone: im Menü) |
 | Vorlesen ausprobieren (hängt von den Stimmen deines Browsers ab; ohne Stimme auf dem Gerät erscheint ein Hinweis) | Webseite › „Vorlesen“ |
-| Eine Seite in Einfacher oder Leichter Sprache anlegen und der Ausgangsseite zuordnen | Vorlagenbibliothek › „Seite in Einfacher Sprache“ bzw. „Seite in Leichter Sprache“; im Editor der Ausgangsseite › rechts „Fassungen in anderer Sprachform“ |
+| Eine Seite in Einfacher oder Leichter Sprache anlegen und der Ausgangsseite zuordnen | Vorlagenbibliothek › „Seite in Einfacher Sprache“ bzw. „Seite in Leichter Sprache“; im Editor der Ausgangsseite › rechts „Fassungen in anderer Sprachform“. Schritt für Schritt: [Anleitung](../anleitungen/seiten-in-einfacher-und-leichter-sprache.md) |
 
 Wenn du eine Person ohne Vorkenntnisse zuschauen lässt, nimm den [Testleitfaden](../ux/testleitfaden.md) (Runde 1 und 2) mit dem [Protokollbogen](../tests/nutzertests/protokoll-vorlage.md).
 
