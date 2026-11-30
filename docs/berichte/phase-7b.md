@@ -297,4 +297,5 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 
 ### 11.4 CI und Pakete
 
-- CI: folgt nach dem Lauf.
+- CI: Lauf 46381174260 mit `[visual-baseline]`: 17/17. Referenzbilder übernommen (Commit ad7de54): 12 neue Bilder des Kopfbereichs beim Scrollen, Verwaltung „Kopfbereich“ mit neuer Karte, zwei Formular-Fehlerseiten (die Seite ist dort gescrollt: jetzt kompakter Kopf). In allen übrigen geänderten Bildern ist der normale Kopfbereich pixelgleich (Abweichung unter der Schwelle). **Kontrolllauf 46385603937 ohne Marker: 17/17 Jobs grün.**
+- ZIPs (`dist/`): `wir-mittendrin-0.10.2.zip`, `wir-mittendrin-core-0.10.2.zip`, `wir-mittendrin-beispielinhalte-0.10.2.zip`, `wir-mittendrin-import-wir-mittendrin-0.10.2.zip`. Sie enthalten auch Änderung W-1 (0.10.1).

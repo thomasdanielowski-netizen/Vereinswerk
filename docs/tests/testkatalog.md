@@ -914,3 +914,15 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kon
 | `T-UNIT-TOOLBAR-SETTINGS` | PHPUnit `ToolbarTest` (12): zusätzlich Markup der drei Zustände, Symbole, Hinweiszeile, nur in der Variante „Leiste“ |
 | `T-PERF-TOOLBAR` | Größenbudget: CSS 4093 / 4096 B, JS 4,4 / 6 KB gzip |
 | `T-MAN-TOOLBAR-SCREENREADER`, `-BROWSERS` | **nicht durchgeführt** (Phase 8): Ansage des wechselnden Namens und echte Stimmen |
+
+## Ergebnisse Änderung K-1 (30.11.2026): Kopfbereich beim Scrollen, Version 0.10.2
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kontrolllauf 46385603937: 17/17 Jobs grün; Referenzbilder aus Lauf 46381174260). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit).
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-E2E-HEADER-STICKY` | `sticky-header.spec.js` (5 Tests, 3 Browser): Höhe nie größer als oben, Richtwerte bei 1440 px, Logo und Navigation mittig, nichts abgeschnitten, kein Sprung (±1 px), zurück nach oben – in 4 Designs (Firefox/WebKit: 2) × 1440/1024/390 px × mit/ohne Banner; Sprungmarke mit und ohne Logo, Tastaturfokus; Adminleiste (1440 und 390 px), mitlaufende Werkzeugleiste, „aus“; 200 % + Kontrast dunkel + reduzierte Bewegung; Einstellungen und Vorschau in der Verwaltung; axe |
+| `T-UNIT-HEADER-STICKY` | PHPUnit `StickyHeaderTest` (5): Einstellungen im Expertenmodus mit Designstandard, Schemaprüfung, Körperklassen, Skript nur bei fixiertem Kopf, Tokens in allen Designs, keine festen Höhen und kein Abschneiden im CSS |
+| `T-VIS-HEADER-STICKY` | `sticky-header.visual.js`: 4 Designs × 1440/1024/390 px im gescrollten Zustand; Referenzbilder aus der CI |
+| E2E gesamt | Chromium lokal 129/129; CI in drei Browsern grün |
+| `T-MAN-*` (echte Geräte, Screenreader, Zoom 400 %) | **nicht durchgeführt** (Phase 8) |
