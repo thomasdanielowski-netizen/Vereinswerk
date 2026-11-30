@@ -199,6 +199,20 @@ test.describe( 'Formulare, Spenden, Einbettungen (T-VIS-PATTERNS, T-A11Y-FORMS)'
 							'*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}',
 					} );
 					await page.evaluate( () => document.fonts.ready );
+					if ( target.errors ) {
+						// Fester Ausschnitt: Der kompakte Kopf beim Scrollen (Änderung K-1) misst seine
+						// Höhe nach dem Laden; erst danach die Fehlerübersicht an den Anfang holen.
+						await page.waitForTimeout( 900 );
+						await page
+							.locator( '.wm-form__summary' )
+							.evaluate( ( el ) =>
+								el.scrollIntoView( {
+									block: 'start',
+									behavior: 'instant',
+								} )
+							);
+						await page.waitForTimeout( 900 );
+					}
 					expect
 						.soft( external, `fremde Hosts ${ where }` )
 						.toEqual( [] );
