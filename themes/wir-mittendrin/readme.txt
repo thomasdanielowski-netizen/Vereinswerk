@@ -3,7 +3,7 @@ Contributors: wir-mittendrin
 Requires at least: 7.1
 Tested up to: 7.1
 Requires PHP: 8.3
-Stable tag: 0.10.1
+Stable tag: 0.10.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Block theme for clubs, associations and non-profit organisations.
 
 Wir-mittendrin is a block theme with four complete designs, a simple guided administration and a strong focus on accessibility and privacy. It works on its own; the companion plugin "Wir-mittendrin Core" adds structured content such as projects, events, team, partners and forms.
 
-Development status: 0.10.1 (Phase 7b – accessibility toolbar). Not intended for production use yet.
+Development status: 0.10.2 (Phase 7b – accessibility toolbar). Not intended for production use yet.
 
 == Copyright ==
 
@@ -21,6 +21,9 @@ Wir-mittendrin, (C) 2026 Wir-mittendrin-Projekt.
 Wir-mittendrin is distributed under the terms of the GNU GPL v2 or later.
 
 == Changelog ==
+
+= 0.10.2 =
+* Sticky header: compact while scrolling – only as high as logo and menu plus balanced spacing, centred, without layout jumps; new expert settings for logo size, spacing, shadow and line with a live preview. The header at the top of the page is unchanged.
 
 = 0.10.1 =
 * Accessibility toolbar, bar above the navigation: “Read aloud” is a quick function of its own – one click starts, the next pauses, the next resumes, without opening “All aids”; both controls always show the same state; notes without a voice appear in the bar.

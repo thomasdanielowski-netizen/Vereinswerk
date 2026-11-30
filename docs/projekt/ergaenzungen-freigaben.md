@@ -634,6 +634,97 @@ Wortlaut: „Freigabe 17 ok, Empfehlungen übernehmen“. Grundlage: Bericht `do
 | Gestaltung | Breite konstant (drei Beschriftungen im selben Feld), während der Wiedergabe hervorgehoben wie ein gewählter Zustand |
 | Andere Varianten | unverändert (keine Schnellschaltfläche) |
 
+### Änderung K-1 (30.11.2026): Kompakter Kopfbereich beim Scrollen, Version 0.10.2
+
+> Wörtliche Ablage des Änderungswunsches des Auftraggebers vom 30.11.2026 (nach Änderung W-1, vor Freigabe 18). Backlog: A15.33–A15.36 (neu, P1); keine bestehende Anforderung entfällt. Analyse und Umsetzung: `docs/konzepte/kopfbereich-beim-scrollen.md`, Bericht `docs/berichte/phase-7b.md` (Nachtrag Änderung K-1).
+
+> ich habe noch eine änderung: Bitte optimiere die Darstellung des bereits vorhandenen Sticky Headers.
+> Aktuelles Problem
+> Beim Scrollen werden das Logo und die Navigation bereits verkleinert. Der Sticky Header selbst bleibt jedoch deutlich zu groß.
+> Unterhalb des Logos und der Navigation entsteht eine unnötig große freie Hintergrundfläche. Dadurch verdeckt der Sticky Header einen erheblichen Teil des eigentlichen Seiteninhalts.
+> Gewünschtes Ergebnis
+> Der Sticky Header soll beim Scrollen eine kompakte, hochwertige und optisch harmonische Darstellung erhalten.
+> Er soll nur so hoch sein, wie es für die enthaltenen Elemente und angemessene gestalterische Abstände erforderlich ist.
+> Dabei soll er nicht unmittelbar unterhalb der Menüpunkte enden oder gedrängt wirken. Es soll ein ausgewogener Innenabstand oberhalb und unterhalb der Navigation vorhanden sein.
+> Anforderungen an die Gestaltung
+>
+> * Logo und Navigation vertikal mittig ausrichten.
+> * Unnötige freie Flächen entfernen.
+> * Harmonische Innenabstände oberhalb und unterhalb der Inhalte.
+> * Kompakte und hochwertige Darstellung.
+> * Bestehende horizontale Ausrichtung beibehalten.
+> * Bestehende Farben und Schriftarten beibehalten.
+> * Optional einen sehr dezenten Schatten zur Abgrenzung vom Seiteninhalt verwenden.
+> * Sanfter Übergang zwischen normalem Header und Sticky Header.
+> * Keine störenden Layoutsprünge beim Scrollen.
+>
+> Als gestalterische Orientierung für die Desktop-Standarddarstellung dienen:
+>
+> * Logohöhe etwa 45–55 Pixel.
+> * Vertikale Innenabstände etwa 10–15 Pixel.
+> * Daraus resultierende Gesamthöhe etwa 65–85 Pixel.
+>
+> Diese Werte sind Richtwerte und keine zwingenden festen Abmessungen.
+> Die tatsächliche Höhe soll sich dynamisch aus den enthaltenen Elementen und den konfigurierten Innenabständen ergeben.
+> Technische Überprüfung
+> Analysiere zunächst die bestehende Implementierung des Sticky Headers.
+> Prüfe insbesondere:
+>
+> * Feste Höhen und Mindesthöhen.
+> * Innen- und Außenabstände.
+> * Vererbte Abstände des normalen Headers.
+> * Abstände verschachtelter Gutenberg-Blöcke.
+> * Block-Gaps.
+> * Leere Container.
+> * Platzhalter für die ursprüngliche Headerhöhe.
+> * CSS-Variablen und Design-Tokens.
+> * Verhalten beim Wechsel zwischen normalem und Sticky Header.
+>
+> Behebe die eigentliche Ursache der übermäßigen Headerhöhe, anstatt sie lediglich durch eine feste Höhe oder das Abschneiden überstehender Inhalte zu kaschieren.
+> Konfigurationsmöglichkeiten
+> Prüfe, ob die bestehende Einstellungsseite für den Kopfbereich bereits geeignete Einstellungen für den Sticky Header besitzt.
+> Falls nicht, ergänze im erweiterten Einstellungsbereich folgende Optionen:
+>
+> * Logogröße im Sticky Header.
+> * Vertikaler Innenabstand.
+> * Optionaler Schatten.
+> * Optionaler Rahmen unterhalb des Headers.
+>
+> Verwende sinnvolle, designspezifische Standardwerte, sodass unerfahrene Anwender normalerweise keine Anpassungen vornehmen müssen.
+> Die Änderungen sollen in der bestehenden Live-Vorschau nachvollziehbar sein.
+> Barrierefreiheit und responsive Darstellung
+> Berücksichtige weiterhin WCAG 2.2 AA als Entwicklungsziel.
+> Insbesondere:
+>
+> * Keine abgeschnittenen Inhalte bei vergrößerter Schrift.
+> * Kompatibilität mit der Barrierefreiheits-Werkzeugleiste.
+> * Unterstützung aller angebotenen Schriftgrößenstufen.
+> * Kompatibilität mit sämtlichen Kontrastmodi.
+> * Ausreichend große und gut erreichbare Navigationselemente.
+> * Sichtbare Fokusmarkierungen.
+> * Keine Verdeckung fokussierter Elemente durch den Sticky Header.
+> * Korrekte Positionierung beim Aufruf von Sprungmarken.
+> * Berücksichtigung von prefers-reduced-motion.
+> * Korrekte Darstellung mit und ohne WordPress-Adminleiste.
+>
+> Teste die Darstellung auf Desktop, Tablet und Smartphone.
+> Geltungsbereich
+> Die Änderung betrifft ausschließlich die Darstellung des Sticky Headers im gescrollten Zustand.
+> Der normale Header beim erstmaligen Aufruf einer Seite soll optisch unverändert bleiben.
+> Die bestehende Navigation, die Barrierefreiheits-Werkzeugleiste und sämtliche weiteren Funktionen dürfen nicht beeinträchtigt werden.
+> Die Anpassung muss mit allen vier Design-Presets funktionieren und die jeweiligen Header-Layouts berücksichtigen.
+> Verwende die vorhandene Architektur und das bestehende Design-Token-System.
+> Führe anschließend die erforderlichen Funktionstests und visuellen Regressionstests durch. Aktualisiere die betroffene Dokumentation und den Changelog.
+> Das Ziel ist ein kompakter, eleganter und professionell wirkender Sticky Header, der möglichst wenig Platz beansprucht, ohne gedrängt zu wirken.
+
+| Punkt | Umsetzung (zur Freigabe 18) |
+|---|---|
+| Hauptursachen | Mindesthöhe des normalen Kopfes galt auch beim Scrollen (Tradition 198 px); kein eigener Zustand für Abstand und Logo (Lebensfreude, Gemeinschaft); Infoleiste und Block-Gap im zweizeiligen Kopf (Klarheit); Polster des Suchfelds |
+| Ergebnis 1440 px | Gemeinschaft 72, Lebensfreude 72, Klarheit 65, Tradition 80 px; Logo 44–56 px; mittig; kein Sprung |
+| Einstellungen | Logogröße, Innenabstand, Schatten, Linie (Expertenmodus, leer = Design) mit echter Vorschau „beim Scrollen“ |
+| Barrierefreiheit | Sprungmarken und Fokus nicht verdeckt (Adminleiste und Werkzeugleiste eingerechnet), Schriftstufen bis 200 % ohne Abschneiden, Kontrastmodi, reduzierte Bewegung |
+| Normaler Kopfbereich | unverändert |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

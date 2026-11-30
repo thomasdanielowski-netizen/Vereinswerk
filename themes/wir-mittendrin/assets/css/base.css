@@ -21,8 +21,26 @@
 	min-height: calc(100dvh - var(--wp-admin--admin-bar--height, 0px));
 }
 
-html {
-	scroll-padding-top: calc(var(--wp--custom--header--height-compact, 4rem) + 1rem);
+/*
+ * Abstand für Sprungmarken und den Fokus (WCAG 2.4.11): Adminleiste,
+ * mitlaufende Werkzeugleiste und die Höhe des Kopfbereichs beim Scrollen
+ * (misst header.js; ohne Skript der Richtwert des Designs).
+ */
+:root {
+	--vw-sticky-top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--vw-toolbar-h, 0px));
+	scroll-padding-top: calc(var(--vw-sticky-top) + var(--vw-header-compact, var(--wp--custom--header--height-compact, 4rem)) + 1rem);
+}
+
+/* Unter 600 px scrollt die Adminleiste mit; die Werkzeugleiste ist zu. */
+@media (max-width: 600px) {
+
+	:root {
+		--vw-sticky-top: 0px;
+	}
+}
+
+.admin-bar .vwt--sticky {
+	top: var(--wp-admin--admin-bar--height, 0px);
 }
 
 /* Fokus: gut sichtbar für alle Bedienelemente (WCAG 2.4.7, 2.4.11, 1.4.11). */
@@ -140,11 +158,131 @@ mark:not(.has-inline-color) {
 
 .vw-site-header.vw-is-sticky {
 	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0);
+	top: var(--vw-sticky-top);
 }
 
-.vw-site-header.vw-is-scrolled {
-	box-shadow: var(--wp--custom--header--shadow);
+/*
+ * Kopfbereich beim Scrollen (Änderung K-1): nur so hoch wie Logo und Navigation
+ * plus ein ruhiger Innenabstand. Werte aus dem Design (custom.header.sticky-*),
+ * änderbar unter „Kopfbereich“ (Experten). Keine feste Höhe: Schriftstufen und
+ * Umbrüche vergrößern den Kopf, nichts wird abgeschnitten. Das Logo wird nie
+ * größer als oben auf der Seite (--vw-logo-full-h misst header.js).
+ */
+.vw-site-header {
+	--vw-sticky-logo: var(--wp--custom--header--sticky-logo, 48px);
+	--vw-sticky-pad: var(--wp--custom--header--sticky-padding, 12px);
+	--vw-sticky-shadow: var(--wp--custom--header--sticky-shadow, var(--wp--custom--header--shadow));
+	--vw-sticky-line: var(--wp--custom--header--sticky-line, 0 0 0 transparent);
+}
+
+body.vw-sticky-logo-klein .vw-site-header {
+	--vw-sticky-logo: 40px;
+}
+
+body.vw-sticky-logo-mittel .vw-site-header {
+	--vw-sticky-logo: 48px;
+}
+
+body.vw-sticky-logo-gross .vw-site-header {
+	--vw-sticky-logo: 56px;
+}
+
+body.vw-sticky-pad-eng .vw-site-header {
+	--vw-sticky-pad: 8px;
+}
+
+body.vw-sticky-pad-normal .vw-site-header {
+	--vw-sticky-pad: 12px;
+}
+
+body.vw-sticky-pad-weit .vw-site-header {
+	--vw-sticky-pad: 16px;
+}
+
+body.vw-sticky-shadow-on .vw-site-header {
+	--vw-sticky-shadow: var(--wp--custom--header--shadow);
+}
+
+body.vw-sticky-shadow-off .vw-site-header {
+	--vw-sticky-shadow: 0 0 0 transparent;
+}
+
+body.vw-sticky-border-on .vw-site-header {
+	--vw-sticky-line: inset 0 -1px 0 var(--wp--preset--color--border);
+}
+
+body.vw-sticky-border-off .vw-site-header {
+	--vw-sticky-line: 0 0 0 transparent;
+}
+
+/* Linie als Schatten nach innen: verändert die Höhe nicht. */
+:root .vw-site-header.vw-is-scrolled {
+	box-shadow: var(--vw-sticky-line), var(--vw-sticky-shadow);
+	min-height: 0;
+	padding-block: var(--vw-sticky-pad);
+}
+
+:root .vw-site-header.vw-is-scrolled .wp-block-site-logo img {
+	height: auto !important;
+	width: calc(min(var(--vw-sticky-logo), var(--vw-logo-full-h, 100vh)) * var(--vw-logo-ratio, 1)) !important;
+}
+
+.vw-site-header .wp-block-site-logo img {
+	transition: width var(--wp--custom--animation--duration) ease;
+}
+
+.vw-site-header.vw-is-scrolled .wp-block-site-logo {
+	flex-shrink: 0;
+}
+
+/* Suche beim Scrollen ohne eigene Polster; das Feld bleibt 44 px hoch. */
+.vw-site-header.vw-is-scrolled .wp-block-search__inside-wrapper {
+	padding-block: 0;
+}
+
+.vw-site-header.vw-is-scrolled :is(.wp-block-search__input, .wp-block-search__button) {
+	min-height: 2.75rem;
+	padding-block: 0;
+}
+
+/* Zweizeilig: beim Scrollen nur die Hauptzeile, Infoleiste bleibt oben. */
+:root .vw-site-header.vw-header--zweizeilig.vw-is-scrolled {
+	padding-block: 0;
+}
+
+.vw-site-header.vw-is-scrolled .vw-header-topbar {
+	display: none;
+}
+
+.vw-site-header.vw-is-scrolled .vw-header-main {
+	margin-block-start: 0;
+	padding-block: var(--vw-sticky-pad);
+}
+
+/*
+ * Kein Sprung beim Wechsel: Der Platz, den der Kopfbereich beim
+ * Verkleinern frei gibt, bleibt als Abstand darunter (--vw-header-shrink,
+ * header.js). Über einem Banner gilt die Regel für den transparenten Kopf.
+ */
+header.wp-block-template-part:has(.vw-is-scrolled) {
+	margin-bottom: var(--vw-header-shrink, 0px);
+}
+
+/* Messung ohne Übergänge; beim Wechsel keine Scroll-Verankerung. */
+.vw-header-measuring .vw-site-header,
+.vw-header-measuring .vw-site-header * {
+	transition: none !important;
+}
+
+.vw-header-moving {
+	overflow-anchor: none;
+}
+
+@media (forced-colors: active) {
+
+	.vw-site-header.vw-is-scrolled {
+		border-block-end: 1px solid CanvasText;
+	}
 }
 
 .vw-site-footer {
@@ -233,7 +371,7 @@ mark:not(.has-inline-color) {
 
 header.wp-block-template-part:has(.vw-is-sticky) {
 	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0);
+	top: var(--vw-sticky-top);
 	z-index: 30;
 }
 
@@ -253,12 +391,14 @@ header.wp-block-template-part .vw-site-header {
 		box-shadow: none;
 	}
 
-	.vw-has-hero .vw-site-header:is(.vw-header--transparent, .vw-header--klassisch) {
+	/* Mindesthöhe nur oben auf der Seite, nicht beim Scrollen (Änderung K-1). */
+	.vw-has-hero .vw-site-header:is(.vw-header--transparent, .vw-header--klassisch):where(:not(.vw-is-scrolled)) {
 		min-height: var(--wp--custom--header--height);
 	}
 
+	/* Banner: Abstand nach der Höhe oben, damit er beim Scrollen nicht springt. */
 	.vw-has-hero:has(.vw-header--transparent, .vw-header--klassisch) .vw-hero {
-		padding-top: calc(var(--vw-header-h, var(--wp--custom--header--height)) + var(--wp--preset--spacing--40));
+		padding-top: calc(var(--vw-header-full, var(--vw-header-h, var(--wp--custom--header--height))) + var(--wp--preset--spacing--40));
 	}
 }
 
@@ -748,7 +888,7 @@ img:not(.vw-logo-compact) {
 /* Kopfbereich beim Scrollen sichtbar halten bzw. bewusst nicht. */
 body.vw-sticky-on header.wp-block-template-part {
 	position: sticky;
-	top: var(--wp-admin--admin-bar--height, 0);
+	top: var(--vw-sticky-top);
 	z-index: 30;
 }
 

@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.10.1\n"
+"Project-Id-Version: Wir-mittendrin 0.10.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T06:48:37+00:00\n"
+"POT-Creation-Date: 2026-11-30T07:35:40+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -925,7 +925,7 @@ msgstr "Inhalte pflegen"
 #: src/admin/screens/fine-tuning.js:364
 #: src/admin/screens/fine-tuning.js:423
 #: src/admin/screens/footer-settings.js:296
-#: src/admin/screens/header-settings.js:193
+#: src/admin/screens/header-settings.js:206
 #: src/admin/screens/hubs.js:115
 #: src/admin/screens/index-entries.js:19
 #: src/admin/screens/index-entries.js:140
@@ -1187,7 +1187,7 @@ msgstr "Datenschutz-Einstellungen öffnen"
 
 #: inc/Admin/Cockpit.php:360
 #: src/admin/screens/assistant.js:26
-#: src/admin/screens/header-settings.js:227
+#: src/admin/screens/header-settings.js:240
 msgid "Logo"
 msgstr "Logo"
 
@@ -1391,7 +1391,7 @@ msgstr "Das Modul „Spenden“ ist ausgeschaltet."
 #: src/admin/app.js:252
 #: src/admin/screens/assistant.js:27
 #: src/admin/screens/boxes.js:172
-#: src/admin/screens/header-settings.js:254
+#: src/admin/screens/header-settings.js:267
 #: src/admin/screens/help.js:16
 #: src/admin/screens/help.js:35
 #: src/admin/screens/help.js:61
@@ -1772,13 +1772,13 @@ msgid "Newsletter link"
 msgstr "Newsletter-Link"
 
 #: inc/Design/FooterElements.php:251
-#: inc/Design/Layout.php:793
+#: inc/Design/Layout.php:823
 #: src/admin/screens/organization.js:37
 msgid "Social media"
 msgstr "Social Media"
 
 #: inc/Design/FooterElements.php:258
-#: inc/Design/Layout.php:557
+#: inc/Design/Layout.php:566
 #: patterns/abschnitt-spendenbox.php:19
 #: patterns/banner-bild.php:33
 #: patterns/hero-spenden.php:32
@@ -1843,8 +1843,8 @@ msgid "Address of the page the button leads to, for example /donate/."
 msgstr "Adresse der Seite, zu der der Button führt, zum Beispiel /spenden/."
 
 #: inc/Design/Layout.php:218
-#: src/admin/screens/header-settings.js:325
-#: src/admin/screens/header-settings.js:343
+#: src/admin/screens/header-settings.js:338
+#: src/admin/screens/header-settings.js:356
 msgid "Logo for dark backgrounds"
 msgstr "Logo für dunkle Hintergründe"
 
@@ -1861,7 +1861,7 @@ msgid "Optional: a small version of your logo, for example only the symbol. It i
 msgstr "Optional: eine kleine Fassung deines Logos, zum Beispiel nur das Bildzeichen. Sie erscheint auf Smartphones und wenn der Kopfbereich beim Scrollen kleiner wird."
 
 #: inc/Design/Layout.php:250
-#: src/admin/screens/header-settings.js:240
+#: src/admin/screens/header-settings.js:253
 msgid "Logo size"
 msgstr "Logo-Größe"
 
@@ -1973,100 +1973,132 @@ msgstr "Brotkrumen-Navigation unter dem Kopfbereich"
 msgid "Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page."
 msgstr "Zeigt, wo eine Seite liegt, z. B. „Startseite › Projekte › Schulgarten“. Nicht auf der Startseite."
 
+#: inc/Design/Layout.php:370
+msgid "Logo size in the sticky header"
+msgstr "Logogröße im mitlaufenden Kopfbereich"
+
+#: inc/Design/Layout.php:370
+msgid "Height of the logo while the header stays at the top when scrolling. Leave empty to use the size recommended by the design. The logo never becomes larger than at the top of the page."
+msgstr "Höhe des Logos, solange der Kopfbereich beim Scrollen oben bleibt. Leer lassen, um die Größe zu nutzen, die das Design empfiehlt. Das Logo wird nie größer als oben auf der Seite."
+
+#: inc/Design/Layout.php:371
+msgid "Space above and below in the sticky header"
+msgstr "Abstand oben und unten im mitlaufenden Kopfbereich"
+
+#: inc/Design/Layout.php:371
+msgid "Leave empty to use the spacing of the design."
+msgstr "Leer lassen, um die Abstände des Designs zu nutzen."
+
 #: inc/Design/Layout.php:372
+msgid "Shadow below the sticky header"
+msgstr "Schatten unter dem mitlaufenden Kopfbereich"
+
+#: inc/Design/Layout.php:372
+msgid "A very soft shadow separates the header from the content while scrolling. Leave empty to use the design."
+msgstr "Ein sehr dezenter Schatten trennt den Kopfbereich beim Scrollen vom Inhalt. Leer lassen, um das Design zu nutzen."
+
+#: inc/Design/Layout.php:373
+msgid "Line below the sticky header"
+msgstr "Linie unter dem mitlaufenden Kopfbereich"
+
+#: inc/Design/Layout.php:373
+msgid "A thin line in the border colour of the design below the header while scrolling. Leave empty to use the design."
+msgstr "Eine feine Linie in der Rahmenfarbe des Designs unter dem Kopfbereich beim Scrollen. Leer lassen, um das Design zu nutzen."
+
+#: inc/Design/Layout.php:377
 msgid "Order of the footer columns"
 msgstr "Reihenfolge der Spalten im Fußbereich"
 
-#: inc/Design/Layout.php:373
+#: inc/Design/Layout.php:378
 msgid "Change the order of the columns; on smartphones they appear one below the other in this order."
 msgstr "Ändere die Reihenfolge der Spalten; auf Smartphones erscheinen sie in dieser Reihenfolge untereinander."
 
-#: inc/Design/Layout.php:378
+#: inc/Design/Layout.php:383
 msgid "Font size overall"
 msgstr "Schriftgröße insgesamt"
 
-#: inc/Design/Layout.php:378
+#: inc/Design/Layout.php:383
 msgid "Makes all texts a little smaller or larger – helpful for older visitors."
 msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere Besucherinnen und Besucher."
 
-#: inc/Design/Layout.php:379
+#: inc/Design/Layout.php:384
 msgid "Weight of the headings"
 msgstr "Stärke der Überschriften"
 
-#: inc/Design/Layout.php:380
+#: inc/Design/Layout.php:385
 msgid "Line height of texts"
 msgstr "Zeilenabstand der Texte"
 
-#: inc/Design/Layout.php:380
+#: inc/Design/Layout.php:385
 msgid "More space between lines makes long texts easier to read."
 msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
 
-#: inc/Design/Layout.php:381
+#: inc/Design/Layout.php:386
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
 
-#: inc/Design/Layout.php:382
+#: inc/Design/Layout.php:387
 msgid "Responsive font sizes"
 msgstr "Mitwachsende Schriftgrößen"
 
-#: inc/Design/Layout.php:382
+#: inc/Design/Layout.php:387
 msgid "Headings grow and shrink smoothly with the screen width. Switched off, fixed sizes apply."
 msgstr "Überschriften wachsen und schrumpfen stufenlos mit der Bildschirmbreite. Ausgeschaltet gelten feste Größen."
 
-#: inc/Design/Layout.php:383
+#: inc/Design/Layout.php:388
 msgid "Width of text areas"
 msgstr "Breite der Textbereiche"
 
-#: inc/Design/Layout.php:383
+#: inc/Design/Layout.php:388
 msgid "Narrow text areas are easier to read; wide ones show more side by side."
 msgstr "Schmale Textbereiche lesen sich leichter, breite zeigen mehr nebeneinander."
 
-#: inc/Design/Layout.php:384
+#: inc/Design/Layout.php:389
 msgid "Maximum page width"
 msgstr "Größte Seitenbreite"
 
-#: inc/Design/Layout.php:384
+#: inc/Design/Layout.php:389
 msgid "Width of wide sections such as card grids."
 msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
 
-#: inc/Design/Layout.php:385
+#: inc/Design/Layout.php:390
 msgid "Space between sections"
 msgstr "Abstand zwischen Abschnitten"
 
-#: inc/Design/Layout.php:386
+#: inc/Design/Layout.php:391
 #: src/editor/index.js:196
 msgid "Button style"
 msgstr "Stil der Buttons"
 
-#: inc/Design/Layout.php:387
+#: inc/Design/Layout.php:392
 msgid "Image style"
 msgstr "Stil der Bilder"
 
-#: inc/Design/Layout.php:387
+#: inc/Design/Layout.php:392
 msgid "Applies to images in the content; header images and logos stay unchanged."
 msgstr "Gilt für Bilder im Inhalt; Titelbilder und Logos bleiben unverändert."
 
-#: inc/Design/Layout.php:388
+#: inc/Design/Layout.php:393
 msgid "Always underline links in texts"
 msgstr "Links in Texten immer unterstreichen"
 
-#: inc/Design/Layout.php:388
+#: inc/Design/Layout.php:393
 msgid "Recommended: links can then be recognised without colour."
 msgstr "Empfohlen: Links sind dann auch ohne Farbe erkennbar."
 
-#: inc/Design/Layout.php:515
+#: inc/Design/Layout.php:524
 msgid "Wir-mittendrin: header and footer"
 msgstr "Wir-mittendrin: Kopf- und Fußbereich"
 
-#: inc/Design/Layout.php:703
-#: inc/Design/Layout.php:705
+#: inc/Design/Layout.php:733
+#: inc/Design/Layout.php:735
 #: patterns/abschnitt-suche-hilfe.php:19
 #: patterns/hidden-404.php:20
 #: patterns/hidden-search-form.php:11
 msgid "Search"
 msgstr "Suchen"
 
-#: inc/Design/Layout.php:708
+#: inc/Design/Layout.php:738
 msgid "Search …"
 msgstr "Suchen …"
 
@@ -2354,7 +2386,7 @@ msgid "Image gallery – scroll sideways for more images"
 msgstr "Bildergalerie – seitlich scrollen für weitere Bilder"
 
 #: inc/Design/MobileNav.php:83
-#: src/admin/screens/header-settings.js:551
+#: src/admin/screens/header-settings.js:642
 msgid "Menu on smartphones"
 msgstr "Menü auf Smartphones"
 
@@ -7525,7 +7557,7 @@ msgid "The images are deleted for good. Pages you later restore from the trash w
 msgstr "Die Bilder werden endgültig gelöscht. Seiten, die du später aus dem Papierkorb zurückholst, zeigen dann keine Bilder mehr."
 
 #: src/admin/components/device-preview.js:11
-#: src/admin/screens/header-settings.js:594
+#: src/admin/screens/header-settings.js:685
 #: src/editor/library.js:32
 msgid "Computer"
 msgstr "Computer"
@@ -7653,13 +7685,15 @@ msgstr "Alle Einstellungen dieser Seite gehen auf den Standard des Designs zurü
 
 #: src/admin/components/settings-fields.js:41
 #: src/admin/screens/designs.js:333
-#: src/admin/screens/header-settings.js:491
+#: src/admin/screens/header-settings.js:199
+#: src/admin/screens/header-settings.js:504
 msgid "On"
 msgstr "An"
 
 #: src/admin/components/settings-fields.js:42
 #: src/admin/screens/designs.js:334
-#: src/admin/screens/header-settings.js:495
+#: src/admin/screens/header-settings.js:200
+#: src/admin/screens/header-settings.js:508
 #: src/admin/screens/plugin-settings.js:446
 msgid "Off"
 msgstr "Aus"
@@ -7688,7 +7722,7 @@ msgstr "Fertig: „%s“ ist aktiv. Deine Inhalte, Menüs und Bilder wurden nich
 
 #: src/admin/hooks/use-designs.js:91
 #: src/admin/screens/cockpit.js:214
-#: src/admin/screens/header-settings.js:80
+#: src/admin/screens/header-settings.js:82
 #: src/admin/screens/navigation.js:101
 #: src/admin/screens/navigation.js:140
 msgid "Undo"
@@ -7844,7 +7878,7 @@ msgid "Someone has already started changing the club data. Your entries will be 
 msgstr "Jemand hat schon begonnen, die Vereinsdaten zu ändern. Deine Angaben kommen in diesen Entwurf und werden nicht automatisch veröffentlicht."
 
 #: src/admin/screens/assistant.js:332
-#: src/admin/screens/header-settings.js:100
+#: src/admin/screens/header-settings.js:102
 msgid "Choose logo"
 msgstr "Logo wählen"
 
@@ -8198,7 +8232,7 @@ msgstr "Alle Karten nutzen die globale Einstellung."
 #: src/admin/screens/boxes.js:171
 #: src/admin/screens/colors-fonts.js:391
 #: src/admin/screens/colors-fonts.js:481
-#: src/admin/screens/header-settings.js:250
+#: src/admin/screens/header-settings.js:263
 msgid "Standard"
 msgstr "Standard"
 
@@ -8819,6 +8853,7 @@ msgstr "Deine Farb-, Schrift- und Kopfbereich-Anpassungen in diesem Design gehen
 #: src/admin/screens/fine-tuning.js:56
 #: src/admin/screens/fine-tuning.js:62
 #: src/admin/screens/fine-tuning.js:68
+#: src/admin/screens/header-settings.js:196
 #: src/editor/box-panel.js:42
 msgid "As in the design"
 msgstr "Wie im Design"
@@ -8888,19 +8923,19 @@ msgid "None"
 msgstr "Keiner"
 
 #: src/admin/screens/fine-tuning.js:78
-#: src/admin/screens/header-settings.js:264
+#: src/admin/screens/header-settings.js:277
 msgid "Small"
 msgstr "Klein"
 
 #: src/admin/screens/fine-tuning.js:79
 #: src/admin/screens/fine-tuning.js:93
-#: src/admin/screens/header-settings.js:274
+#: src/admin/screens/header-settings.js:287
 #: src/admin/screens/plugin-settings.js:448
 msgid "Medium"
 msgstr "Mittel"
 
 #: src/admin/screens/fine-tuning.js:80
-#: src/admin/screens/header-settings.js:284
+#: src/admin/screens/header-settings.js:297
 msgid "Large"
 msgstr "Groß"
 
@@ -9156,7 +9191,7 @@ msgid "“Discard changes” or “Restore default”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“."
 
 #: src/admin/screens/footer-settings.js:328
-#: src/admin/screens/header-settings.js:360
+#: src/admin/screens/header-settings.js:373
 #: src/admin/screens/quick-start.js:822
 msgid "Layout"
 msgstr "Aufbau"
@@ -9182,7 +9217,7 @@ msgid "Switch individual elements on or off. Contents such as address, opening h
 msgstr "Schalte einzelne Elemente ein oder aus. Inhalte wie Adresse, Öffnungszeiten und Social Media kommen aus den Vereinsdaten."
 
 #: src/admin/screens/footer-settings.js:419
-#: src/admin/screens/header-settings.js:484
+#: src/admin/screens/header-settings.js:497
 msgid "As in the layout"
 msgstr "Wie im Aufbau"
 
@@ -9191,152 +9226,198 @@ msgstr "Wie im Aufbau"
 msgid "Hide"
 msgstr "Ausblenden"
 
-#: src/admin/screens/header-settings.js:69
+#: src/admin/screens/header-settings.js:71
 msgid "The logo was changed. The previous logo remains in the media library."
 msgstr "Das Logo wurde geändert. Das bisherige Logo bleibt in der Mediathek erhalten."
 
-#: src/admin/screens/header-settings.js:73
+#: src/admin/screens/header-settings.js:75
 msgid "The logo was removed from the header. The image remains in the media library."
 msgstr "Das Logo wurde aus dem Kopfbereich entfernt. Das Bild bleibt in der Mediathek erhalten."
 
-#: src/admin/screens/header-settings.js:102
+#: src/admin/screens/header-settings.js:104
 msgid "Current logo"
 msgstr "Aktuelles Logo"
 
-#: src/admin/screens/header-settings.js:107
+#: src/admin/screens/header-settings.js:109
 msgid "The logo is used in all designs and also in the footer and as a small icon in the browser tab."
 msgstr "Das Logo gilt für alle Designs und wird auch im Fußbereich und als kleines Symbol im Browser-Tab genutzt."
 
-#: src/admin/screens/header-settings.js:194
+#: src/admin/screens/header-settings.js:207
 #: src/admin/screens/hubs.js:149
 #: src/admin/screens/index-entries.js:32
 #: src/admin/screens/index-entries.js:216
 msgid "Header"
 msgstr "Kopfbereich"
 
-#: src/admin/screens/header-settings.js:195
+#: src/admin/screens/header-settings.js:208
 msgid "Logo, layout and the highlighted button at the top of every page."
 msgstr "Logo, Aufbau und der hervorgehobene Button oben auf jeder Seite."
 
-#: src/admin/screens/header-settings.js:202
+#: src/admin/screens/header-settings.js:215
 msgid "Logo, layout and button in the header of your website."
 msgstr "Logo, Aufbau und Button im Kopfbereich deiner Webseite."
 
-#: src/admin/screens/header-settings.js:206
+#: src/admin/screens/header-settings.js:219
 msgid "The header changes on all pages at the same time."
 msgstr "Der Kopfbereich ändert sich auf allen Seiten gleichzeitig."
 
-#: src/admin/screens/header-settings.js:210
+#: src/admin/screens/header-settings.js:223
 msgid "The layout recommended by the design. A logo with little margin looks best in “Medium”."
 msgstr "Der vom Design empfohlene Aufbau. Ein Logo mit wenig Rand wirkt in „Mittel“ am besten."
 
-#: src/admin/screens/header-settings.js:214
+#: src/admin/screens/header-settings.js:227
 msgid "At the very top of every page, on smartphones with a menu button."
 msgstr "Ganz oben auf jeder Seite, auf dem Smartphone mit Menü-Button."
 
-#: src/admin/screens/header-settings.js:218
+#: src/admin/screens/header-settings.js:231
 msgid "“Discard changes” or “Restore default”; after publishing via the backups under “Tools”."
 msgstr "„Änderungen verwerfen“ oder „Standard wiederherstellen“; nach dem Veröffentlichen über die Sicherungen unter „Werkzeuge“."
 
-#: src/admin/screens/header-settings.js:234
+#: src/admin/screens/header-settings.js:247
 msgid "size of the design"
 msgstr "Größe des Designs"
 
-#: src/admin/screens/header-settings.js:297
+#: src/admin/screens/header-settings.js:310
 msgid "Further logos: compact and for dark backgrounds"
 msgstr "Weitere Logos: kompakt und für dunkle Hintergründe"
 
-#: src/admin/screens/header-settings.js:305
+#: src/admin/screens/header-settings.js:318
 msgid "Optional, for example only the symbol without lettering. Without a compact logo, the normal logo is shown smaller."
 msgstr "Optional, z. B. nur das Bildzeichen ohne Schriftzug. Ohne kompaktes Logo wird das normale Logo verkleinert."
 
-#: src/admin/screens/header-settings.js:313
+#: src/admin/screens/header-settings.js:326
 msgid "Choose compact logo"
 msgstr "Kompaktes Logo wählen"
 
-#: src/admin/screens/header-settings.js:317
+#: src/admin/screens/header-settings.js:330
 msgid "Compact logo"
 msgstr "Kompaktes Logo"
 
-#: src/admin/screens/header-settings.js:331
+#: src/admin/screens/header-settings.js:344
 msgid "Optional, a light version of your logo. It is shown in the footer and in a transparent header over a banner."
 msgstr "Optional eine helle Fassung eures Logos. Sie erscheint im Fußbereich und im transparenten Kopfbereich über einem Banner."
 
-#: src/admin/screens/header-settings.js:339
+#: src/admin/screens/header-settings.js:352
 msgid "Choose logo for dark backgrounds"
 msgstr "Logo für dunkle Hintergründe wählen"
 
-#: src/admin/screens/header-settings.js:369
+#: src/admin/screens/header-settings.js:382
 msgid "Layout of the header"
 msgstr "Aufbau des Kopfbereichs"
 
 #. translators: %s: design name.
-#: src/admin/screens/header-settings.js:390
+#: src/admin/screens/header-settings.js:403
 #, js-format
 msgid "Recommended for %s"
 msgstr "Empfohlen für %s"
 
-#: src/admin/screens/header-settings.js:408
+#: src/admin/screens/header-settings.js:421
 msgid "Show more layouts"
 msgstr "Weitere Varianten zeigen"
 
-#: src/admin/screens/header-settings.js:418
+#: src/admin/screens/header-settings.js:431
 msgid "Highlighted button"
 msgstr "Hervorgehobener Button"
 
-#: src/admin/screens/header-settings.js:429
+#: src/admin/screens/header-settings.js:442
 msgid "Label"
 msgstr "Beschriftung"
 
-#: src/admin/screens/header-settings.js:430
+#: src/admin/screens/header-settings.js:443
 msgid "e.g. Donate now"
 msgstr "z. B. Jetzt spenden"
 
-#: src/admin/screens/header-settings.js:451
+#: src/admin/screens/header-settings.js:464
 msgid "Leads to"
 msgstr "Führt zu"
 
-#: src/admin/screens/header-settings.js:453
+#: src/admin/screens/header-settings.js:466
 msgid "Address of the page, e.g. /donate/. Without a target no button is shown."
 msgstr "Adresse der Seite, z. B. /spenden/. Ohne Ziel wird kein Button angezeigt."
 
-#: src/admin/screens/header-settings.js:470
+#: src/admin/screens/header-settings.js:483
 msgid "behaviour of the layout"
 msgstr "Verhalten des Aufbaus"
 
-#: src/admin/screens/header-settings.js:476
+#: src/admin/screens/header-settings.js:489
 msgid "Stay at the top when scrolling"
 msgstr "Beim Scrollen oben bleiben"
 
-#: src/admin/screens/header-settings.js:509
+#: src/admin/screens/header-settings.js:522
 msgid "all pages, top right; on smartphones in the menu"
 msgstr "allen Seiten, oben rechts; auf dem Smartphone im Menü"
 
-#: src/admin/screens/header-settings.js:521
+#: src/admin/screens/header-settings.js:537
+msgid "Header when scrolling"
+msgstr "Kopfbereich beim Scrollen"
+
+#: src/admin/screens/header-settings.js:540
+msgid "If the header stays at the top, it becomes compact when visitors scroll: only as high as the logo and the menu need. The design sets suitable values; you normally do not need to change anything."
+msgstr "Bleibt der Kopfbereich oben, wird er beim Scrollen kompakt: nur so hoch, wie Logo und Menü es brauchen. Das Design gibt passende Werte vor; normalerweise musst du nichts ändern."
+
+#: src/admin/screens/header-settings.js:557
+msgid "Small (40 px)"
+msgstr "Klein (40 px)"
+
+#: src/admin/screens/header-settings.js:561
+msgid "Medium (48 px)"
+msgstr "Mittel (48 px)"
+
+#: src/admin/screens/header-settings.js:565
+msgid "Large (56 px)"
+msgstr "Groß (56 px)"
+
+#: src/admin/screens/header-settings.js:572
+msgid "Narrow (8 px)"
+msgstr "Eng (8 px)"
+
+#: src/admin/screens/header-settings.js:576
+msgid "Normal (12 px)"
+msgstr "Normal (12 px)"
+
+#: src/admin/screens/header-settings.js:580
+msgid "Wide (16 px)"
+msgstr "Weit (16 px)"
+
+#: src/admin/screens/header-settings.js:594
+#: src/admin/screens/toolbar.js:526
+#: src/editor/library.js:144
+msgid "Preview on"
+msgstr "Vorschau auf"
+
+#: src/admin/screens/header-settings.js:595
+msgid "Preview of the website with the header when scrolling (draft)"
+msgstr "Vorschau der Webseite mit dem Kopfbereich beim Scrollen (Entwurf)"
+
+#: src/admin/screens/header-settings.js:601
+msgid "The preview shows the draft with the header as it looks when scrolling."
+msgstr "Die Vorschau zeigt den Entwurf mit dem Kopfbereich, wie er beim Scrollen aussieht."
+
+#: src/admin/screens/header-settings.js:612
 msgid "Name, information bar and search"
 msgstr "Name, Infoleiste und Suche"
 
-#: src/admin/screens/header-settings.js:554
+#: src/admin/screens/header-settings.js:645
 msgid "The menu button opens the menu on smartphones. It can be designed independently of the menu on computers and is fully usable with the keyboard."
 msgstr "Die Menü-Schaltfläche öffnet auf Smartphones das Menü. Es lässt sich unabhängig vom Menü am Computer gestalten und vollständig mit der Tastatur bedienen."
 
-#: src/admin/screens/header-settings.js:565
+#: src/admin/screens/header-settings.js:656
 msgid "Full screen (standard)"
 msgstr "Vollflächig (Standard)"
 
-#: src/admin/screens/header-settings.js:569
+#: src/admin/screens/header-settings.js:660
 msgid "Slides in from the side"
 msgstr "Fährt seitlich herein"
 
-#: src/admin/screens/header-settings.js:580
+#: src/admin/screens/header-settings.js:671
 msgid "Reset header and footer to the design default"
 msgstr "Kopf- und Fußbereich auf den Standard des Designs zurücksetzen"
 
-#: src/admin/screens/header-settings.js:588
+#: src/admin/screens/header-settings.js:679
 msgid "Preview of the header"
 msgstr "Vorschau des Kopfbereichs"
 
-#: src/admin/screens/header-settings.js:600
+#: src/admin/screens/header-settings.js:691
 msgid "Schematic view. “Preview” shows your real website with the draft."
 msgstr "Schematische Ansicht. „Vorschau“ zeigt deine echte Webseite mit dem Entwurf."
 
@@ -11043,11 +11124,6 @@ msgstr "Farben, Größe, Abstände und Position stehen im Expertenmodus. Im Eins
 #: src/admin/screens/toolbar.js:517
 msgid "Preview of the toolbar"
 msgstr "Vorschau der Werkzeugleiste"
-
-#: src/admin/screens/toolbar.js:526
-#: src/editor/library.js:144
-msgid "Preview on"
-msgstr "Vorschau auf"
 
 #: src/admin/screens/toolbar.js:527
 msgid "Preview of the website with the toolbar (draft)"

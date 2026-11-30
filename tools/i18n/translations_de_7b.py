@@ -284,4 +284,29 @@ PHASE7B = {
     "Online voices for reading aloud": "Online-Stimmen zum Vorlesen",
     "You allow online voices. Visitors are asked first; if they agree, their browser sends the text of the page to the provider of the voice (for example Google or Microsoft). Mention this in your privacy policy.":
         "Du erlaubst Online-Stimmen. Besucher werden vorher gefragt; stimmen sie zu, sendet ihr Browser den Text der Seite an den Anbieter der Stimme (zum Beispiel Google oder Microsoft). Erwähne das in deiner Datenschutzerklärung.",
+    # ----------------------------------------------------------------------------------------
+    # Änderung K-1: Kopfbereich beim Scrollen (Einstellungen „Kopfbereich“, Expertenmodus)
+    # ----------------------------------------------------------------------------------------
+    "Logo size in the sticky header": "Logogröße im mitlaufenden Kopfbereich",
+    "Height of the logo while the header stays at the top when scrolling. Leave empty to use the size recommended by the design. The logo never becomes larger than at the top of the page.":
+        "Höhe des Logos, solange der Kopfbereich beim Scrollen oben bleibt. Leer lassen, um die Größe zu nutzen, die das Design empfiehlt. Das Logo wird nie größer als oben auf der Seite.",
+    "Space above and below in the sticky header": "Abstand oben und unten im mitlaufenden Kopfbereich",
+    "Leave empty to use the spacing of the design.": "Leer lassen, um die Abstände des Designs zu nutzen.",
+    "Shadow below the sticky header": "Schatten unter dem mitlaufenden Kopfbereich",
+    "A very soft shadow separates the header from the content while scrolling. Leave empty to use the design.":
+        "Ein sehr dezenter Schatten trennt den Kopfbereich beim Scrollen vom Inhalt. Leer lassen, um das Design zu nutzen.",
+    "Line below the sticky header": "Linie unter dem mitlaufenden Kopfbereich",
+    "A thin line in the border colour of the design below the header while scrolling. Leave empty to use the design.":
+        "Eine feine Linie in der Rahmenfarbe des Designs unter dem Kopfbereich beim Scrollen. Leer lassen, um das Design zu nutzen.",
+    "Header when scrolling": "Kopfbereich beim Scrollen",
+    "If the header stays at the top, it becomes compact when visitors scroll: only as high as the logo and the menu need. The design sets suitable values; you normally do not need to change anything.":
+        "Bleibt der Kopfbereich oben, wird er beim Scrollen kompakt: nur so hoch, wie Logo und Menü es brauchen. Das Design gibt passende Werte vor; normalerweise musst du nichts ändern.",
+    "Small (40 px)": "Klein (40 px)",
+    "Medium (48 px)": "Mittel (48 px)",
+    "Large (56 px)": "Groß (56 px)",
+    "Narrow (8 px)": "Eng (8 px)",
+    "Normal (12 px)": "Normal (12 px)",
+    "Wide (16 px)": "Weit (16 px)",
+    "Preview of the website with the header when scrolling (draft)": "Vorschau der Webseite mit dem Kopfbereich beim Scrollen (Entwurf)",
+    "The preview shows the draft with the header as it looks when scrolling.": "Die Vorschau zeigt den Entwurf mit dem Kopfbereich, wie er beim Scrollen aussieht.",
 }

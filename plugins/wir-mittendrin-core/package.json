@@ -1,6 +1,6 @@
 {
 	"name": "@wir-mittendrin/core",
-	"version": "0.10.1",
+	"version": "0.10.2",
 	"private": true,
 	"description": "Wir-mittendrin Core – Begleitplugin",
 	"license": "GPL-2.0-or-later",

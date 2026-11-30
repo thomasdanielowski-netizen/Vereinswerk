@@ -1,7 +1,8 @@
 /**
  * Kopfbereich (A15, Szenarien 02, 08): Logo und kompaktes Logo, Logo-Größe, Aufbau als
  * Bildkacheln, hervorgehobener Button, Fixierung. Einsteiger sehen höchstens sechs
- * Einstellungen (Freigabe 6); alles Weitere nur im Expertenmodus.
+ * Einstellungen (Freigabe 6); alles Weitere nur im Expertenmodus. Kopfbereich beim Scrollen
+ * mit echter Vorschau des Entwurfs (Änderung K-1).
  */
 import apiFetch from '@wordpress/api-fetch';
 import { Button, TextControl } from '@wordpress/components';
@@ -27,6 +28,7 @@ import SectionActions, {
 import MediaPicker from '../components/media-picker';
 import EditingNotice from '../components/editing-notice';
 import { SettingFields } from '../components/settings-fields';
+import DevicePreview from '../components/device-preview';
 
 const BEGINNER_VARIANTS = 4;
 
@@ -186,6 +188,17 @@ export default function HeaderSettings() {
 					] ),
 				];
 	const scale = { small: 0.75, medium: 1.1, large: 1.5 }[ v.logo_size ] ?? 1;
+	const stickyPreview = config.draftPreviewUrl
+		? config.draftPreviewUrl +
+			( config.draftPreviewUrl.includes( '?' ) ? '&' : '?' ) +
+			'vw_sticky_preview=1'
+		: '';
+	const fromDesign = __( 'As in the design', 'wir-mittendrin' );
+	const onOff = {
+		'': fromDesign,
+		on: __( 'On', 'wir-mittendrin' ),
+		off: __( 'Off', 'wir-mittendrin' ),
+	};
 
 	return (
 		<>
@@ -514,6 +527,84 @@ export default function HeaderSettings() {
 								openPreview( config.draftPreviewUrl )
 							}
 						/>
+					</section>
+
+					<section
+						className="vw-card"
+						aria-labelledby="vw-sticky-header"
+					>
+						<h2 id="vw-sticky-header" className="vw-card__title">
+							{ __( 'Header when scrolling', 'wir-mittendrin' ) }
+						</h2>
+						<p className="vw-muted">
+							{ __(
+								'If the header stays at the top, it becomes compact when visitors scroll: only as high as the logo and the menu need. The design sets suitable values; you normally do not need to change anything.',
+								'wir-mittendrin'
+							) }
+						</p>
+						<SettingFields
+							section="layout"
+							state={ layout }
+							names={ [
+								'sticky_logo',
+								'sticky_padding',
+								'sticky_shadow',
+								'sticky_border',
+							] }
+							options={ {
+								sticky_logo: {
+									'': fromDesign,
+									klein: __(
+										'Small (40 px)',
+										'wir-mittendrin'
+									),
+									mittel: __(
+										'Medium (48 px)',
+										'wir-mittendrin'
+									),
+									gross: __(
+										'Large (56 px)',
+										'wir-mittendrin'
+									),
+								},
+								sticky_padding: {
+									'': fromDesign,
+									eng: __(
+										'Narrow (8 px)',
+										'wir-mittendrin'
+									),
+									normal: __(
+										'Normal (12 px)',
+										'wir-mittendrin'
+									),
+									weit: __(
+										'Wide (16 px)',
+										'wir-mittendrin'
+									),
+								},
+								sticky_shadow: onOff,
+								sticky_border: onOff,
+							} }
+						/>
+						{ stickyPreview && (
+							<DevicePreview
+								scaled
+								src={ stickyPreview }
+								reloadKey={ `${ layout.state.etag }` }
+								label={ __( 'Preview on', 'wir-mittendrin' ) }
+								title={ __(
+									'Preview of the website with the header when scrolling (draft)',
+									'wir-mittendrin'
+								) }
+							>
+								<p className="vw-muted">
+									{ __(
+										'The preview shows the draft with the header as it looks when scrolling.',
+										'wir-mittendrin'
+									) }
+								</p>
+							</DevicePreview>
+						) }
 					</section>
 
 					<section className="vw-card" aria-labelledby="vw-extras">

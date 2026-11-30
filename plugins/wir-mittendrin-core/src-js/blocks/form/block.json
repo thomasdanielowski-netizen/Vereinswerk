@@ -2,7 +2,7 @@
 	"$schema": "https://schemas.wp.org/wp/7.1/block.json",
 	"apiVersion": 3,
 	"name": "wir-mittendrin/form",
-	"version": "0.10.1",
+	"version": "0.10.2",
 	"title": "Form",
 	"category": "wir-mittendrin",
 	"icon": "feedback",

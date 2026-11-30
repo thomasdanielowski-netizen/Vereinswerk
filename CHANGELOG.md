@@ -6,6 +6,24 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.2] – 30.11.2026 (Änderung K-1 nach Freigabe 17, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Changed
+- Kopfbereich beim Scrollen kompakt und ruhig: nur so hoch wie Logo und Navigation plus Innenabstand, beide mittig, mit dezentem Schatten (Klarheit: feine Linie). Auf dem Computer 65–80 px statt bis zu 198 px (Tradition), Logo 44–56 px. Der normale Kopfbereich oben auf der Seite bleibt unverändert
+- Ursachen behoben statt verdeckt: Die Mindesthöhe des normalen Kopfes galt auch beim Scrollen; Tradition setzte den Abstand auf 0; Lebensfreude und Gemeinschaft hatten keinen eigenen Zustand; im zweizeiligen Kopf (Klarheit) blieben Infoleiste und Abstände; das Suchfeld brachte eigene Polster mit
+- Kein Layoutsprung beim Wechsel: Der frei gewordene Platz bleibt als Abstand; der Abstand im Banner richtet sich nach der Höhe oben auf der Seite
+- „Beim Scrollen oben bleiben: an“ macht jetzt jeden Kopf kompakt; bei „aus“ verändert sich der Kopf nicht mehr
+
+### Added
+- Kopfbereich › „Kopfbereich beim Scrollen“ (Expertenmodus): Logogröße, Innenabstand, Schatten und Linie, jeweils mit Standard des Designs, und eine echte Vorschau des Entwurfs im gescrollten Zustand in drei Gerätebreiten
+- Design-Tokens `custom.header.sticky-logo`, `sticky-padding`, `sticky-shadow`, `sticky-line` in allen vier Designs
+- Tests: E2E in drei Browsern (Höhe, Mitte, kein Sprung in 4 Designs × 3 Breiten, Sprungmarken und Fokus, Adminleiste, mitlaufende Werkzeugleiste, 200 %, Kontrastmodus, reduzierte Bewegung, Einstellungen und Vorschau, axe), PHPUnit, Bildvergleich des gescrollten Kopfes
+
+### Fixed
+- Sprungmarken und fokussierte Elemente rechnen Adminleiste und mitlaufende Werkzeugleiste ein (WCAG 2.4.11)
+- Auf Smartphones bleibt der fixierte Kopf bei angemeldeten Personen nicht mehr 46 px unter dem Bildschirmrand stehen (die Adminleiste scrollt dort mit)
+- Mitlaufende Werkzeugleiste und fixierter Kopf liegen nicht mehr übereinander; die Werkzeugleiste bleibt unter der Adminleiste
+
 ## [0.10.1] – 30.11.2026 (Änderung W-1 nach Freigabe 17, Freigabe ausstehend; nicht für den Produktivbetrieb)
 
 ### Changed

@@ -366,6 +366,11 @@ final class Layout {
 			'topbar_social'     => $bool( __( 'Social media links in the information bar', 'wir-mittendrin' ), __( 'The addresses are entered under Organisation details › Social media.', 'wir-mittendrin' ), true, 'expert' ),
 			'header_search'     => $bool( __( 'Search in the header', 'wir-mittendrin' ), __( 'A search field next to the menu.', 'wir-mittendrin' ), false, 'beginner', array( 'search' ) ),
 			'breadcrumbs'       => $bool( __( 'Breadcrumb navigation below the header', 'wir-mittendrin' ), __( 'Shows where a page is located, e.g. “Home › Projects › School garden”. Not on the home page.', 'wir-mittendrin' ), false, 'expert', array( 'breadcrumbs', 'path' ) ),
+			// Kopfbereich beim Scrollen (Änderung K-1): leer = Wert des Designs (Token custom.header.sticky-*).
+			'sticky_logo'       => $enum( __( 'Logo size in the sticky header', 'wir-mittendrin' ), __( 'Height of the logo while the header stays at the top when scrolling. Leave empty to use the size recommended by the design. The logo never becomes larger than at the top of the page.', 'wir-mittendrin' ), array( 'klein', 'mittel', 'gross' ), 'expert', array( 'sticky', 'scroll', 'logo', 'header' ) ),
+			'sticky_padding'    => $enum( __( 'Space above and below in the sticky header', 'wir-mittendrin' ), __( 'Leave empty to use the spacing of the design.', 'wir-mittendrin' ), array( 'eng', 'normal', 'weit' ), 'expert', array( 'sticky', 'scroll', 'spacing', 'padding', 'header' ) ),
+			'sticky_shadow'     => $enum( __( 'Shadow below the sticky header', 'wir-mittendrin' ), __( 'A very soft shadow separates the header from the content while scrolling. Leave empty to use the design.', 'wir-mittendrin' ), array( 'on', 'off' ), 'expert', array( 'sticky', 'scroll', 'shadow', 'header' ) ),
+			'sticky_border'     => $enum( __( 'Line below the sticky header', 'wir-mittendrin' ), __( 'A thin line in the border colour of the design below the header while scrolling. Leave empty to use the design.', 'wir-mittendrin' ), array( 'on', 'off' ), 'expert', array( 'sticky', 'scroll', 'line', 'border', 'header' ) ),
 			'footer_order'      => array(
 				'type'     => 'string',
 				'default'  => '',
@@ -418,6 +423,10 @@ final class Layout {
 			'topbar_social'       => true,
 			'header_search'       => false,
 			'breadcrumbs'         => false,
+			'sticky_logo'         => '',
+			'sticky_padding'      => '',
+			'sticky_shadow'       => '',
+			'sticky_border'       => '',
 			'footer_order'        => '',
 			'type_scale'          => '',
 			'heading_weight'      => '',
@@ -603,10 +612,24 @@ final class Layout {
 	 */
 	public static function enqueue_header_script( string $content, array $block ): string {
 		$class = (string) ( $block['attrs']['className'] ?? '' );
-		if ( str_contains( $class, 'vw-is-sticky' ) && ! is_admin() ) {
+		if ( is_admin() || ! str_contains( $class, 'vw-site-header' ) ) {
+			return $content;
+		}
+		// Fixierte Variante (auch bei „aus“: misst die Höhe für den Kopf über dem Banner), die
+		// Einstellung „Beim Scrollen oben bleiben: an“ oder die Vorschau „Beim Scrollen“ (Änderung
+		// K-1). Ob der Kopf beim Scrollen kompakt wird, entscheidet das Skript (nur wenn fixiert).
+		if ( str_contains( $class, 'vw-is-sticky' ) || 'on' === (string) self::settings()['header_sticky'] || self::sticky_preview() ) {
 			wp_enqueue_script( 'wir-mittendrin-header' );
 		}
 		return $content;
+	}
+
+	/**
+	 * Vorschau des Kopfbereichs „beim Scrollen“ (Parameter `vw_sticky_preview`, nur in der
+	 * geprüften Vorschau einer angemeldeten Person mit dem Recht „Gestalten“).
+	 */
+	public static function sticky_preview(): bool {
+		return ! empty( $_GET['vw_sticky_preview'] ) && null !== DesignManager::requested_preview(); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Nonce in requested_preview() geprüft.
 	}
 
 	/**
@@ -631,6 +654,10 @@ final class Layout {
 		foreach ( array(
 			'logo_size'        => 'vw-logo-',
 			'header_sticky'    => 'vw-sticky-',
+			'sticky_logo'      => 'vw-sticky-logo-',
+			'sticky_padding'   => 'vw-sticky-pad-',
+			'sticky_shadow'    => 'vw-sticky-shadow-',
+			'sticky_border'    => 'vw-sticky-border-',
 			'card_look'        => 'vw-cards-',
 			'card_radius'      => 'vw-card-radius-',
 			'card_spacing'     => 'vw-card-space-',
@@ -651,6 +678,9 @@ final class Layout {
 		}
 		if ( ! empty( $settings['links_underlined'] ) ) {
 			$classes[] = 'vw-links-underlined';
+		}
+		if ( self::sticky_preview() ) {
+			$classes[] = 'vw-sticky-preview';
 		}
 		return $classes;
 	}

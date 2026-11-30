@@ -5,7 +5,8 @@
 
 /*
  * Kopfbereich „klassisch“: großes Logo oben, kompakt und weiß beim Scrollen
- * (§5).
+ * (§5; Größe und Abstände beim Scrollen über custom.header.sticky-*,
+ * Änderung K-1).
  */
 .vw-header--klassisch .wp-block-site-logo img {
 	height: auto;
@@ -13,13 +14,6 @@
 	width: clamp(70px, 9vw, 140px) !important;
 }
 
-.vw-header--klassisch.vw-is-scrolled {
-	padding-block: 0;
-}
-
-.vw-header--klassisch.vw-is-scrolled .wp-block-site-logo img {
-	width: 70px !important;
-}
 
 .vw-header--klassisch .wp-block-navigation-item__content:hover {
 	color: var(--wp--preset--color--accent-strong);
@@ -97,7 +91,7 @@
 		display: none;
 	}
 
-	.vw-has-hero .vw-site-header.vw-header--klassisch,
+	.vw-has-hero .vw-site-header.vw-header--klassisch:not(.vw-is-scrolled),
 	.vw-site-header.vw-header--klassisch {
 		min-height: 0;
 		padding-block: 0;
@@ -114,6 +108,11 @@
 	.vw-site-header.vw-header--klassisch .wp-block-site-logo img {
 		height: 70px;
 		width: auto;
+	}
+
+	/* Beim Scrollen so hoch wie der kompakte Kopf oben (70 px). */
+	.vw-site-header.vw-header--klassisch {
+		--vw-sticky-logo: 46px;
 	}
 }
 

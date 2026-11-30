@@ -5,7 +5,7 @@
 | Phase | 7b-2 – Umsetzung der Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, Freigabe 16) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-7b-werkzeugleiste` |
-| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün · **Nachtrag §10: Änderung W-1, Version 0.10.1 (Freigabe 18 ausstehend)** |
+| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün · **Nachträge §10: Änderung W-1 (0.10.1) und §11: Änderung K-1 (0.10.2), Freigabe 18 ausstehend** |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe | **erteilt (Freigabe 17, 30.11.2026)** – „Freigabe 17 ok, Empfehlungen übernehmen“ |
 
@@ -241,3 +241,56 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 - Paketprüfung lokal (`tools/local-env/check-packages.sh`): Pakete installiert, Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (zugelassen: „Update URI“, ADR-004).
 - CI: folgt nach dem Lauf.
 - ZIPs (lokal gebaut, `dist/`): `wir-mittendrin-0.10.1.zip`, `wir-mittendrin-core-0.10.1.zip`, `wir-mittendrin-beispielinhalte-0.10.1.zip`, `wir-mittendrin-import-wir-mittendrin-0.10.1.zip`.
+
+---
+
+## 11. Nachtrag: Änderung K-1 – kompakter Kopfbereich beim Scrollen (Version 0.10.2, 30.11.2026)
+
+**Auftrag:** Wunsch des Auftraggebers vom 30.11.2026, Wortlaut in `docs/projekt/ergaenzungen-freigaben.md` („Änderung K-1“). Analyse, Lösung und Messwerte: `docs/konzepte/kopfbereich-beim-scrollen.md`. Backlog: A15.33–A15.36 neu (P1, „umgesetzt“); keine Anforderung entfällt.
+
+> **Teststatus:** emuliert (Playwright mit Chromium, Firefox, WebKit). Echte Geräte, Screenreader und Zoom bis 400 % sind nicht geprüft (Phase 8). Die Live-Webseite wurde nicht aufgerufen und nicht verändert.
+
+### 11.1 Ursachen und Lösung
+
+| Ursache (gemessen) | Lösung |
+|---|---|
+| Tradition: Die Mindesthöhe des normalen Kopfes (12,375 rem) galt beim Scrollen über einem Banner weiter: 198 px hoch, Logo 70 px | Mindesthöhe nur noch oben auf der Seite |
+| Tradition ohne Banner: Innenabstand 0, Logo stößt an den Rand (gedrängt) | Innenabstand aus Token (12 px), Logo 56 px (unter 1200 px 46 px, damit der Kopf nicht höher wird als oben) |
+| Lebensfreude und Gemeinschaft: kein eigener Zustand für Abstand und Logo; Suchfeld mit eigenem Polster (72 px) | gemeinsame Regel für den gescrollten Zustand mit Design-Tokens; Suche ohne Polster, Feld 44 px |
+| Klarheit (zweizeilig): Infoleiste und Block-Gap im fixierten Kopf | beim Scrollen nur die Hauptzeile |
+| Kein Platzhalter: Inhalt sprang beim Verkleinern bis zu 120 px; Scroll-Verankerung konnte zurückschalten | frei gewordener Platz bleibt als Abstand; Banner-Abstand nach der Höhe oben; Verankerung während des Wechsels aus |
+| Adminleiste auf Smartphones, mitlaufende Werkzeugleiste, Sprungmarken | gemeinsamer Wert `--vw-sticky-top`; `scroll-padding-top` mit gemessener Höhe |
+| „an“ wirkte bei nicht fixierten Varianten nicht, „aus“ verkleinerte trotzdem | Skript bei „an“ geladen, schaltet nur bei wirklich fixiertem Kopf |
+
+**Ergebnis bei 1440 px (gescrollt):**
+
+| Design | Höhe | Logo |
+|---|---|---|
+| Gemeinschaft | 72 px | 48 px |
+| Lebensfreude | 72 px | 48 px |
+| Klarheit | 65 px | 44 px, mit Linie |
+| Tradition | 80 px | 56 px |
+
+- Logo und Navigation stehen mittig, ohne Sprung (±1 px).
+- Der normale Kopfbereich ist unverändert.
+- **Einstellungen:** „Kopfbereich › Kopfbereich beim Scrollen“ (Expertenmodus): Logogröße, Innenabstand, Schatten, Linie; leer = Design. Dazu eine echte Vorschau des Entwurfs im gescrollten Zustand.
+
+### 11.2 Tests
+
+| Test | Ergebnis |
+|---|---|
+| E2E `sticky-header.spec.js` (neu, 5 Tests) | Chromium, Firefox, WebKit **bestanden**. Geprüft werden: 4 Designs (Firefox und WebKit: Gemeinschaft und Tradition) × 1440/1024/390 px × mit und ohne Banner (Höhe nie größer als oben, Richtwerte bei 1440 px, Mitte, nichts abgeschnitten, kein Sprung, zurück nach oben, axe); Sprungmarke und Tastaturfokus nicht verdeckt; Adminleiste (auch 390 px), mitlaufende Werkzeugleiste, „aus“; 200 % mit Kontrast „dunkel“ und reduzierter Bewegung; Einstellungen und Vorschau in der Verwaltung |
+| PHPUnit `StickyHeaderTest` (neu, 5) | bestanden; PHPUnit gesamt **317/317** |
+| Bildvergleich `sticky-header.visual.js` (neu) | Referenzbilder aus der CI (`[visual-baseline]`), siehe 11.4 |
+| Lint JS/CSS/PHP, PHPStan, `npm run check` | bestanden |
+
+### 11.3 Fragen zur Freigabe 18
+
+1. **Änderung K-1 und Version 0.10.2** freigeben?
+2. **Klarheit (zweizeilig):** Beim Scrollen ist nur die Hauptzeile zu sehen, die Infoleiste mit Telefon und E-Mail bleibt oben auf der Seite. Einverstanden, oder soll sie mitlaufen?
+3. **Tradition:** Logo beim Scrollen 56 px (Richtwert 45–55 px), damit das runde Emblem lesbar bleibt; Höhe 80 px. Passt das, oder lieber 48 px (72 px Höhe)?
+4. **Schatten:** Alle Designs außer Klarheit nutzen den vorhandenen Schatten „Header“ (0 2 px 15 px, 10 % Schwarz); Klarheit eine feine Linie. Passt das?
+
+### 11.4 CI und Pakete
+
+- CI: folgt nach dem Lauf.

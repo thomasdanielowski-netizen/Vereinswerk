@@ -307,6 +307,10 @@
 			"header": {
 				"height": "5.5rem",
 				"height-compact": "4.25rem",
+				"sticky-logo": "48px",
+				"sticky-padding": "12px",
+				"sticky-shadow": "var(--wp--custom--header--shadow)",
+				"sticky-line": "0 0 0 transparent",
 				"shadow": "var(--wp--preset--shadow--header)",
 				"sticky": "1",
 				"focus": "var(--wp--preset--color--focus)"
