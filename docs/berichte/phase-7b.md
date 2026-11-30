@@ -5,7 +5,7 @@
 | Phase | 7b-2 – Umsetzung der Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, Freigabe 16) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-7b-werkzeugleiste` |
-| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün |
+| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün · **Nachtrag §10: Änderung W-1, Version 0.10.1 (Freigabe 18 ausstehend)** |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe | **erteilt (Freigabe 17, 30.11.2026)** – „Freigabe 17 ok, Empfehlungen übernehmen“ |
 
@@ -192,3 +192,52 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 | `0f1282c` | Verwaltung mit Vorschau, Hinweise in Cockpit, Assistent und Editor |
 | `bcc73f9` | Demos mit Leiste, Übersetzungen |
 | `4e9f4c5` … `4fe9180` | Tests, Version 0.10.0, Doku, Backlog, Bericht, Korrekturen aus der CI, Referenzbilder |
+
+---
+
+## 10. Nachtrag: Änderung W-1 – „Vorlesen“ in der Leiste als Schnellfunktion (Version 0.10.1, 30.11.2026)
+
+**Auftrag:** Wunsch des Auftraggebers vom 30.11.2026 nach Freigabe 17, Wortlaut in `docs/projekt/ergaenzungen-freigaben.md` („Änderung W-1“). Gezielte Änderung, keine Neugestaltung. Backlog: W03.21–W03.24 neu (P1, „umgesetzt“); keine Anforderung entfällt.
+
+> **Teststatus:** emuliert (Playwright mit Chromium, Firefox, WebKit) mit **nachgebildeter** Sprachausgabe. Echte Stimmen und Screenreader sind nicht geprüft (Phase 8). Die Live-Webseite wurde nicht aufgerufen und nicht verändert.
+
+### 10.1 Was sich ändert
+
+| Vorher | Nachher |
+|---|---|
+| „Vorlesen“ in der schmalen Leiste öffnete „Alle Hilfen“ und startete dort; der Fokus sprang ins Bedienfeld | Ein Klick startet, der nächste hält an, der nächste setzt fort: „Vorlesen“ → „Pause“ → „Fortsetzen“ mit Lautsprecher-, Pause- und Wiedergabesymbol. Bedienfeld bleibt zu, Fokus bleibt auf der Schaltfläche |
+| Status nur im Bedienfeld, aus `speechSynthesis.paused` gelesen | **ein** Status `idle`, `playing`, `paused` in `speech.js` mit eigener Benachrichtigung (`onChange`); Leiste und Bedienfeld zeigen ihn beide |
+| Hinweise (keine Stimme, keine Sprachausgabe) nur im Bedienfeld | zusätzlich als Zeile in der Leiste und angesagt, ohne das Bedienfeld zu öffnen |
+| – | Breite der Schaltfläche konstant (drei Beschriftungen im selben Rasterfeld); während der Wiedergabe hervorgehoben wie ein gewählter Zustand |
+
+- **Unverändert:** alle anderen Varianten (Navigation, seitlich, Symbol, Smartphone) – dort gibt es keine Schnellschaltfläche –, alle Funktionen in „Alle Hilfen“, Rückfrage vor Online-Stimmen, kein automatisches Vorlesen, Stopp bei Seitenwechsel und „Alle Einstellungen zurücksetzen“.
+- **Dabei behoben:**
+  - Ereignisse einer abgebrochenen Äußerung werden ignoriert. Manche Browser melden nach `cancel()` ein „Ende“, das sonst einen Absatz übersprungen hätte.
+  - Mehrfaches Klicken während der Stimmensuche startet nur einmal.
+  - Springen während der Pause bleibt angehalten, statt still weiterzulesen.
+- **Größenbudget:** CSS 4093 von 4096 B gzip; zwei doppelte `[hidden]`-Regeln wurden zusammengefasst, damit das Budget hält. JS 4,4 von 6 KB.
+
+### 10.2 Tests
+
+| Test | Ergebnis |
+|---|---|
+| E2E „Vorlesen in der Leiste“ (neu) | Chromium, Firefox, WebKit **bestanden**. Geprüft werden: Tastatur (Enter, Leertaste); Fokus bleibt; Bedienfeld bleibt zu; Ansage in der Live-Region; Pause und Fortsetzen ohne Neustart; Öffnen, Escape und Schließen unterbrechen nicht; das Bedienfeld zeigt denselben Status; Pause im Bedienfeld → Leiste „Fortsetzen“; Tempo 1,5 gilt nach Start aus der Leiste; Springen in der Pause; Stopp im Bedienfeld → „Vorlesen“; Ende und Fehler → „Vorlesen“; Hinweise ohne API und ohne lokale Stimme; Online-Rückfrage wartet in „Alle Hilfen“; axe im Zustand „Pause“ (Chromium) |
+| E2E „konstante Breite“ (neu) | alle vier Designs, drei Zustände, Abweichung ≤ 1 px, kein Überlauf: **bestanden** (3 Browser) |
+| Werkzeugleisten-Specs gesamt (`toolbar`, `toolbar-admin`) | **54/54 bestanden** (18 Tests × 3 Browser, lokal) |
+| PHPUnit | **312/312** (neu: Markup der drei Zustände, Hinweiszeile, nur in der Leiste) |
+| Vitest | 101/101 (unverändert; für den Status fehlt im Unit-Umfeld ein DOM, daher im E2E-Test in drei Browsern geprüft) |
+| Lint JS/CSS/PHP, PHPStan, `npm run check` (Kontraste, Budget, Backlog) | bestanden (49 JS-Warnungen wie vorher, keine in geänderten Dateien) |
+| CI | siehe 10.4 |
+
+### 10.3 Fragen zur Freigabe 18
+
+1. **Änderung W-1 und Version 0.10.1** freigeben?
+2. **Hervorhebung:** Während der Wiedergabe ist die Schaltfläche gefüllt in der Farbe des gewählten Zustands, bei „Fortsetzen“ wieder neutral. Passt das so, oder soll auch „Fortsetzen“ hervorgehoben sein?
+3. **Hinweiszeile:** Hinweise erscheinen als zweite Zeile der Leiste und verschwinden beim nächsten Klick auf „Vorlesen“ oder mit dem Start. Einverstanden?
+4. **Smartphone:** Unter 600 px gibt es die schmale Leiste nicht; dort bleibt das Vorlesen im Bedienfeld (wie bisher, laut Auftrag unverändert). Soll es dort später auch eine Schnellfunktion geben?
+
+### 10.4 CI und Pakete
+
+- Paketprüfung lokal (`tools/local-env/check-packages.sh`): Pakete installiert, Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (zugelassen: „Update URI“, ADR-004).
+- CI: folgt nach dem Lauf.
+- ZIPs (lokal gebaut, `dist/`): `wir-mittendrin-0.10.1.zip`, `wir-mittendrin-core-0.10.1.zip`, `wir-mittendrin-beispielinhalte-0.10.1.zip`, `wir-mittendrin-import-wir-mittendrin-0.10.1.zip`.

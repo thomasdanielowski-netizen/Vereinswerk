@@ -109,6 +109,7 @@ export function createSpeech( {
 	onStatus,
 	onReady,
 	onSettings,
+	onChange = () => {},
 } ) {
 	const synth = window.speechSynthesis;
 	const main = document.querySelector( 'main' ) || document.body;
@@ -116,10 +117,27 @@ export function createSpeech( {
 	let index = 0;
 	let parts = [];
 	let part = 0;
+	// Ein zentraler Wiedergabestatus für das Bedienfeld und die Schnellschaltfläche der Leiste:
+	// idle (nichts läuft), playing, paused. Eigener Merker statt synth.paused, weil manche
+	// Browser diesen Wert unzuverlässig melden.
 	let playing = false;
+	let paused = false;
+	// Läuft gerade eine Äußerung? Und welcher „Durchgang“ (nach cancel() veraltete Ereignisse
+	// werden ignoriert).
+	let pending = false;
+	let gen = 0;
+	let focusUi = true;
+	let waiting = false;
 	let chosen = null;
 	let onlineOk = false;
 	let ui = null;
+
+	const status = () => {
+		if ( ! playing ) {
+			return 'idle';
+		}
+		return paused ? 'paused' : 'playing';
+	};
 
 	const mark = ( on ) => {
 		main.querySelectorAll( '.vwt-reading' ).forEach( ( el ) =>
@@ -143,14 +161,14 @@ export function createSpeech( {
 	};
 
 	const speakPart = () => {
-		if ( ! playing ) {
+		if ( ! playing || paused ) {
 			return;
 		}
 		if ( part >= parts.length ) {
 			index++;
 			if ( index >= list.length ) {
 				stop();
-				onStatus( t.done );
+				onStatus( t.done, 'info' );
 				return;
 			}
 			parts = chunks( list[ index ].text );
@@ -163,34 +181,80 @@ export function createSpeech( {
 		if ( chosen ) {
 			u.voice = chosen;
 		}
+		const mine = gen;
 		u.onend = () => {
+			if ( mine !== gen ) {
+				return;
+			}
+			pending = false;
 			part++;
 			speakPart();
 		};
 		u.onerror = ( e ) => {
+			if ( mine !== gen ) {
+				return;
+			}
+			pending = false;
 			if ( e.error !== 'interrupted' && e.error !== 'canceled' ) {
-				onStatus( t.aborted );
+				// Fehler: zurück zum Ausgangszustand, Hinweis für beide Bedienelemente.
 				playing = false;
+				paused = false;
+				mark( false );
+				onStatus( t.aborted, 'warn' );
 				render();
 			}
 		};
+		pending = true;
 		synth.speak( u );
 	};
 
+	const cancel = () => {
+		gen++;
+		pending = false;
+		synth?.cancel();
+	};
+
+	// Springen hält den Zustand: läuft das Vorlesen, geht es am neuen Absatz weiter; ist es
+	// angehalten, bleibt es angehalten, bis „Fortsetzen“ gewählt wird.
 	const jump = ( to ) => {
-		synth.cancel();
+		cancel();
 		index = Math.max( 0, Math.min( list.length - 1, to ) );
 		parts = chunks( list[ index ].text );
 		part = 0;
 		mark( true );
-		if ( playing ) {
+		speakPart();
+	};
+
+	function pause() {
+		if ( status() !== 'playing' ) {
+			return;
+		}
+		paused = true;
+		synth.pause();
+		onStatus( t.paused, 'info' );
+		render();
+	}
+
+	function resume() {
+		if ( status() !== 'paused' ) {
+			return;
+		}
+		paused = false;
+		synth.resume();
+		// Nach einem Sprung während der Pause ist nichts mehr in der Warteschlange: an der
+		// gemerkten Stelle neu beginnen.
+		if ( ! pending ) {
 			speakPart();
 		}
-	};
+		onStatus( t.reading, 'info' );
+		render();
+	}
 
 	function stop() {
 		playing = false;
-		synth?.cancel();
+		paused = false;
+		cancel();
+		synth?.resume?.();
 		index = 0;
 		parts = [];
 		part = 0;
@@ -199,22 +263,22 @@ export function createSpeech( {
 	}
 
 	const buttons = {};
+	// Zeigt den Status im Bedienfeld und meldet ihn an die Leiste (onChange).
 	function render() {
-		if ( ! ui ) {
-			return;
+		const now = status();
+		if ( ui ) {
+			const labels = {
+				idle: t.start,
+				playing: t.pause,
+				paused: t.resume,
+			};
+			buttons.play.querySelector( 'span' ).textContent = labels[ now ];
+			buttons.play.setAttribute(
+				'aria-pressed',
+				String( now === 'playing' )
+			);
 		}
-		const paused = synth.paused;
-		let label = t.pause;
-		if ( ! playing ) {
-			label = t.start;
-		} else if ( paused ) {
-			label = t.resume;
-		}
-		buttons.play.querySelector( 'span' ).textContent = label;
-		buttons.play.setAttribute(
-			'aria-pressed',
-			String( playing && ! paused )
-		);
+		onChange( now );
 	}
 
 	function buildUi() {
@@ -230,18 +294,15 @@ export function createSpeech( {
 		buttons.play = btn( t.start, () => {
 			if ( ! playing ) {
 				begin();
-			} else if ( synth.paused ) {
-				synth.resume();
-				onStatus( t.reading );
+			} else if ( paused ) {
+				resume();
 			} else {
-				synth.pause();
-				onStatus( t.paused );
+				pause();
 			}
-			window.setTimeout( render, 50 );
 		} );
 		const stopBtn = btn( t.stop, () => {
 			stop();
-			onStatus( t.ended );
+			onStatus( t.ended, 'info' );
 		} );
 		const prev = btn( t.prev, () => jump( index - 1 ) );
 		const next = btn( t.next, () => jump( index + 1 ) );
@@ -306,7 +367,10 @@ export function createSpeech( {
 			voiceField
 		);
 		onReady( ui );
-		buttons.play.focus();
+		render();
+		if ( focusUi ) {
+			buttons.play.focus();
+		}
 	}
 
 	function begin() {
@@ -324,15 +388,17 @@ export function createSpeech( {
 				]
 			: paragraphs( main, t.image );
 		if ( ! list.length ) {
-			onStatus( t.nothing );
+			onStatus( t.nothing, 'warn' );
+			render();
 			return;
 		}
 		index = 0;
 		parts = chunks( list[ 0 ].text );
 		part = 0;
 		playing = true;
+		paused = false;
 		mark( ! selection );
-		onStatus( t.reading );
+		onStatus( t.reading, 'info' );
 		speakPart();
 		render();
 	}
@@ -371,10 +437,16 @@ export function createSpeech( {
 		} );
 		no.addEventListener( 'click', () => {
 			box.remove();
-			onStatus( t.declined );
+			onStatus( t.declined, 'warn' );
+			render();
 		} );
 		onReady( box );
-		yes.focus();
+		if ( focusUi ) {
+			yes.focus();
+		} else {
+			// Start aus der Leiste: das Bedienfeld nicht öffnen, nur darauf hinweisen.
+			onStatus( t.askHint, 'warn' );
+		}
 	}
 
 	function startWhenReady() {
@@ -388,25 +460,38 @@ export function createSpeech( {
 		} else if ( remote.length && ! onlineOk ) {
 			askOnline( remote );
 		} else {
-			onStatus( t.noVoice );
+			onStatus( t.noVoice, 'warn' );
+			render();
 		}
 	}
 
-	return {
-		start() {
+	const api = {
+		/**
+		 * Vorlesen beginnen.
+		 *
+		 * @param {Object}  options       Optionen.
+		 * @param {boolean} options.focus Fokus ins Bedienfeld setzen (nur beim Start aus dem
+		 *                                Bedienfeld; aus der Leiste bleibt der Fokus, wo er ist).
+		 */
+		start( { focus = true } = {} ) {
+			focusUi = focus;
 			if ( ! synth || ! window.SpeechSynthesisUtterance ) {
-				onStatus( t.noApi );
+				onStatus( t.noApi, 'warn' );
+				render();
 				return;
 			}
 			// Stimmen kommen in manchen Browsern erst nach einem Ereignis.
 			if ( synth.getVoices().length ) {
 				startWhenReady();
-			} else {
-				onStatus( t.searching );
+			} else if ( ! waiting ) {
+				// Mehrfaches Klicken während der Suche startet nur einmal.
+				waiting = true;
+				onStatus( t.searching, 'info' );
 				let done = false;
 				const go = () => {
 					if ( ! done ) {
 						done = true;
+						waiting = false;
 						startWhenReady();
 					}
 				};
@@ -415,5 +500,20 @@ export function createSpeech( {
 			}
 		},
 		stop,
+		pause,
+		resume,
+		/** Ein Klick: starten, anhalten oder fortsetzen (Schnellschaltfläche der Leiste). */
+		toggle() {
+			const now = status();
+			if ( now === 'idle' ) {
+				api.start( { focus: false } );
+			} else if ( now === 'playing' ) {
+				pause();
+			} else {
+				resume();
+			}
+		},
+		state: status,
 	};
+	return api;
 }

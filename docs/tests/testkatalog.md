@@ -215,7 +215,7 @@ Spalte „Phase“: Phase, in der der Test erstmals eingerichtet bzw. durchgefü
 | T-E2E-TOOLBAR-FONTSIZE | Schriftgrößen 100–200 %: Vergrößern, Verkleinern, Zurücksetzen; kein Überlauf, keine Überlappung; Browser-Zoom nicht gesperrt | automatisiert | Playwright | 7 | geplant | W04.01–W04.06, W10.05, W12.03 |
 | T-E2E-TOOLBAR-CONTRAST | Kontrastmodi (hell, dunkel, optional gelb): Kontraste gemessen, Medien unverändert, Bausteine bedienbar; prefers-contrast und forced-colors emuliert | automatisiert | Playwright | 7 | geplant | W05.01–W05.06, W05.08–W05.18, W12.04 |
 | T-E2E-TOOLBAR-READING | Zeilen-, Buchstaben- und Wortabstände, Linkhervorhebung, Animationen und Slideshows aus, Leseführung, Kombinationen | automatisiert | Playwright | 7 | geplant | W06.01–W06.11, W12.05 |
-| T-E2E-TOOLBAR-SPEECH | Vorlesen mit nachgebildeter Web Speech API: Start, Pause, Fortsetzen, Stopp, Absätze, Tempo, Stimmen, Hinweis ohne lokale Stimme, Ende beim Seitenwechsel, keine automatische Wiedergabe | automatisiert | Playwright | 7 | geplant | W03.01–W03.11, W03.13, W03.15–W03.16, W03.19, W12.11 |
+| T-E2E-TOOLBAR-SPEECH | Vorlesen mit nachgebildeter Web Speech API: Start, Pause, Fortsetzen, Stopp, Absätze, Tempo, Stimmen, Hinweis ohne lokale Stimme, Ende beim Seitenwechsel, keine automatische Wiedergabe; Schnellfunktion der Leiste ohne Bedienfeld, synchron mit „Alle Hilfen“, konstante Breite, Hinweise in der Leiste (Änderung W-1) | automatisiert | Playwright | 7 | geplant | W03.01–W03.11, W03.13, W03.15–W03.16, W03.19, W03.21–W03.24, W12.11 |
 | T-E2E-TOOLBAR-PERSIST | Speichern nur auf Wunsch, Wiederherstellen ohne Aufblitzen, gesperrter Speicher, „Alle Einstellungen zurücksetzen“ | automatisiert | Playwright | 7 | geplant | W08.01–W08.08, W08.11–W08.12, W12.12–W12.13 |
 | T-E2E-TOOLBAR-NOJS | Ohne JavaScript: keine nutzlosen Bedienelemente, Seite vollständig nutzbar | automatisiert | Playwright | 7 | geplant | W12.18 |
 | T-E2E-TOOLBAR-LANGUAGE | Einfache und Leichte Sprache: Zuordnung im Editor, Schalter nur bei vorhandener Fassung, Rückkehr zur Ausgangsfassung, Vorlagen | automatisiert | Playwright | 7 | geplant | W07.01–W07.03, W07.05–W07.08 |
@@ -900,3 +900,14 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lau
 | `T-MAN-TOOLBAR-CONCEPT` | Freigabe 16 (29.11.2026) |
 | `T-MAN-TOOLBAR-SCREENREADER`, `-ZOOM`, `-BROWSERS` | **nicht durchgeführt** (Phase 8) |
 | Gesamte E2E-Suite Chromium | 119/119 bestanden (lokal), neue Specs zusätzlich in Firefox und WebKit |
+
+## Ergebnisse Änderung W-1 (30.11.2026): Schnellfunktion „Vorlesen“, Version 0.10.1
+
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite), **emuliert** (Playwright: Chromium, Firefox, WebKit) mit **nachgebildeter** Sprachausgabe; CI siehe Bericht `docs/berichte/phase-7b.md` §10.4.
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-E2E-TOOLBAR-SPEECH` | zusätzlich: Schnellfunktion der Leiste mit Tastatur, Fokus bleibt, Bedienfeld bleibt zu, Ansagen; Pause/Fortsetzen ohne Neustart; Öffnen und Schließen von „Alle Hilfen“ unterbricht nicht; Status in Leiste und Bedienfeld gleich (Pause, Stopp, Tempo); Springen in der Pause; Ende und Fehler → „Vorlesen“; Hinweise ohne API und ohne Stimme in der Leiste; Online-Rückfrage im Bedienfeld; konstante Breite in vier Designs (≤ 1 px); axe (Chromium). Werkzeugleisten-Specs 54/54 in drei Browsern |
+| `T-UNIT-TOOLBAR-SETTINGS` | PHPUnit `ToolbarTest` (12): zusätzlich Markup der drei Zustände, Symbole, Hinweiszeile, nur in der Variante „Leiste“ |
+| `T-PERF-TOOLBAR` | Größenbudget: CSS 4093 / 4096 B, JS 4,4 / 6 KB gzip |
+| `T-MAN-TOOLBAR-SCREENREADER`, `-BROWSERS` | **nicht durchgeführt** (Phase 8): Ansage des wechselnden Namens und echte Stimmen |

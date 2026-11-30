@@ -5,4 +5,4 @@
  * @package WirMittendrin\Kernel
  */
 
-return '0.10.0';
+return '0.10.1';

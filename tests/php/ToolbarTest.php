@@ -116,6 +116,28 @@ class ToolbarTest extends WP_UnitTestCase {
 		$this->assertStringContainsString( 'speech.js', $data['urls']['speech'] );
 	}
 
+	/**
+	 * Änderung W-1: Schnellschaltfläche „Vorlesen“ der Leiste mit drei Zuständen im selben Feld,
+	 * sichtbar zu Beginn nur „Vorlesen“; Hinweiszeile in der Leiste, verborgen.
+	 */
+	public function test_speech_quick_button_with_three_states(): void {
+		$this->publish( array( 'enabled' => true ) );
+		$html = $this->header();
+		$this->assertMatchesRegularExpression( '/<button type="button" class="vwt-button vwt-quick" data-vwt-speech-quick data-state="idle">/', $html );
+		$this->assertStringNotContainsString( 'aria-pressed="false" data-vwt-speech-quick', $html, 'kein Umschalter mit wechselndem Namen' );
+		$this->assertSame( 1, preg_match_all( '/<span data-for="idle" data-on>/', $html ) );
+		$this->assertSame( 1, preg_match_all( '/<span data-for="playing">/', $html ) );
+		$this->assertSame( 1, preg_match_all( '/<span data-for="paused">/', $html ) );
+		$this->assertStringContainsString( '<path d="M8 5v14M16 5v14"/>', $html, 'Pausensymbol' );
+		$this->assertStringContainsString( '<path d="M7 5v14l12-7z"/>', $html, 'Wiedergabesymbol' );
+		$this->assertStringContainsString( '<p class="vwt-note vwt-bar__hint" data-vwt-speech-hint hidden></p>', $html );
+		$this->assertArrayHasKey( 'askHint', Toolbar::module_data( array() )['t'] );
+		// Andere Varianten haben keine Schnellschaltfläche.
+		$this->assertStringNotContainsString( 'data-vwt-speech-quick', Toolbar::markup( Toolbar::settings(), 'navigation' ) );
+		$this->assertStringNotContainsString( 'data-vwt-speech-quick', Toolbar::markup( Toolbar::settings(), 'seitlich' ) );
+		$this->assertStringNotContainsString( 'data-vwt-speech-hint', Toolbar::markup( Toolbar::settings(), 'symbol' ) );
+	}
+
 	public function test_functions_switched_off_are_not_output(): void {
 		$this->publish(
 			array(

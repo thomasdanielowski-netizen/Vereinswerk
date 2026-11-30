@@ -66,6 +66,83 @@ async function visitor( browser, options = {} ) {
 	return { context, page, errors };
 }
 
+/**
+ * Nachgebildete Sprachausgabe (emuliert, keine echte Stimme). Ohne `manual` endet jede
+ * Äußerung nach 30 ms; mit `manual` erst auf `window.__finish()` (`window.__fail()` meldet
+ * einen Fehler). `cancel()` meldet wie
+ * Browser ein „interrupted“. `window.__spoken` hält Text, Stimme und Tempo.
+ *
+ * @param {Object}  context        Browser-Kontext.
+ * @param {Array}   voices         Stimmen.
+ * @param {Object}  options        Optionen.
+ * @param {boolean} options.manual Äußerungen enden nur auf Kommando.
+ * @param {boolean} options.noApi  Keine Sprachausgabe im Browser.
+ */
+function speechMock( context, voices, { manual = false, noApi = false } = {} ) {
+	return context.addInitScript(
+		( [ list, byHand, none ] ) => {
+			if ( none ) {
+				Object.defineProperty( window, 'speechSynthesis', {
+					value: undefined,
+					configurable: true,
+				} );
+				return;
+			}
+			window.__spoken = [];
+			window.__cancelled = 0;
+			let current = null;
+			window.SpeechSynthesisUtterance = class {
+				constructor( text ) {
+					this.text = text;
+				}
+			};
+			const synth = {
+				paused: false,
+				getVoices: () => list,
+				speak( u ) {
+					window.__spoken.push( {
+						text: u.text,
+						voice: u.voice?.name,
+						rate: u.rate,
+					} );
+					current = u;
+					if ( ! byHand ) {
+						setTimeout( () => u.onend?.(), 30 );
+					}
+				},
+				cancel() {
+					window.__cancelled++;
+					const u = current;
+					current = null;
+					u?.onerror?.( { error: 'interrupted' } );
+				},
+				pause() {
+					this.paused = true;
+				},
+				resume() {
+					this.paused = false;
+				},
+				addEventListener() {},
+			};
+			window.__finish = () => {
+				const u = current;
+				current = null;
+				u?.onend?.();
+			};
+			window.__fail = () => {
+				const u = current;
+				current = null;
+				u?.onerror?.( { error: 'synthesis-failed' } );
+			};
+			Object.defineProperty( window, 'speechSynthesis', {
+				value: synth,
+				configurable: true,
+			} );
+		},
+		[ voices, manual, noApi ]
+	);
+}
+
 async function openPanel( page ) {
 	const opener = page.locator( '[data-vwt-open]:visible' ).first();
 	await opener.click();
@@ -459,41 +536,7 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 		browser,
 		requestUtils,
 	} ) => {
-		const mock = async ( context, voices ) =>
-			context.addInitScript( ( list ) => {
-				window.__spoken = [];
-				window.__cancelled = 0;
-				window.SpeechSynthesisUtterance = class {
-					constructor( text ) {
-						this.text = text;
-					}
-				};
-				const synth = {
-					paused: false,
-					getVoices: () => list,
-					speak( u ) {
-						window.__spoken.push( {
-							text: u.text,
-							voice: u.voice?.name,
-						} );
-						setTimeout( () => u.onend?.(), 30 );
-					},
-					cancel() {
-						window.__cancelled++;
-					},
-					pause() {
-						this.paused = true;
-					},
-					resume() {
-						this.paused = false;
-					},
-					addEventListener() {},
-				};
-				Object.defineProperty( window, 'speechSynthesis', {
-					value: synth,
-					configurable: true,
-				} );
-			}, voices );
+		const mock = ( context, voices ) => speechMock( context, voices );
 		await publish( requestUtils, { enabled: true } );
 
 		// Lokale deutsche Stimme: liest den Hauptinhalt, nicht die Navigation.
@@ -563,6 +606,217 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 		await expect
 			.poll( () => v.page.evaluate( () => window.__spoken.length ) )
 			.toBeGreaterThan( 0 );
+		await v.context.close();
+	} );
+
+	test( 'Vorlesen in der Leiste: Start, Pause, Fortsetzen ohne Bedienfeld, synchron mit „Alle Hilfen“ (Änderung W-1, T-E2E-TOOLBAR-SPEECH)', async ( {
+		browser,
+		browserName,
+		requestUtils,
+	} ) => {
+		test.setTimeout( 180000 );
+		const LOCAL = [ { name: 'Anna', lang: 'de-DE', localService: true } ];
+		await publish( requestUtils, { enabled: true, variant: 'leiste' } );
+		let v = await visitor( browser );
+		await speechMock( v.context, LOCAL, { manual: true } );
+		const { page } = v;
+		await page.goto( content.link );
+		const quick = page.locator( '[data-vwt-speech-quick]' );
+		const panel = page.locator( '#vwt-panel' );
+		const spoken = () => page.evaluate( () => window.__spoken.length );
+		await expect( quick ).toHaveAccessibleName( 'Vorlesen' );
+		await expect( quick ).toHaveAttribute( 'data-state', 'idle' );
+
+		// Tastatur: Fokus auf die Schaltfläche, Enter startet. Bedienfeld bleibt zu, Fokus bleibt.
+		await quick.focus();
+		await page.keyboard.press( 'Enter' );
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		await expect( quick ).toHaveAccessibleName( 'Pause' );
+		await expect( panel ).toBeHidden();
+		await expect( quick ).toBeFocused();
+		await expect.poll( spoken ).toBe( 1 );
+		await expect( page.locator( '[data-vwt-live]' ) ).toHaveText(
+			'Wird vorgelesen …'
+		);
+		if ( browserName === 'chromium' ) {
+			expect( await axe( page ) ).toEqual( [] );
+		}
+
+		// Pause: Stelle bleibt, nichts Neues wird gesprochen.
+		await quick.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'paused' );
+		await expect( quick ).toHaveAccessibleName( 'Fortsetzen' );
+		expect(
+			await page.evaluate( () => window.speechSynthesis.paused )
+		).toBe( true );
+		await expect( page.locator( '[data-vwt-live]' ) ).toHaveText(
+			'Angehalten.'
+		);
+
+		// Fortsetzen an derselben Stelle (kein neuer Start).
+		await page.keyboard.press( 'Space' );
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		expect(
+			await page.evaluate( () => window.speechSynthesis.paused )
+		).toBe( false );
+		expect( await spoken() ).toBe( 1 );
+		await page.evaluate( () => window.__finish() );
+		await expect.poll( spoken ).toBe( 2 );
+
+		// „Alle Hilfen“ öffnen und schließen unterbricht nicht; das Bedienfeld zeigt denselben Status.
+		await page.locator( '.vwt-opener--more' ).click();
+		await expect( panel ).toBeVisible();
+		const play = page.locator( '.vwt-speech__controls button' ).first();
+		await expect( play ).toHaveText( 'Pause' );
+		await page.keyboard.press( 'Escape' );
+		await expect( panel ).toBeHidden();
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		await page.locator( '.vwt-opener--more' ).click();
+
+		// Im Bedienfeld anhalten → Leiste zeigt „Fortsetzen“; dort fortsetzen → Bedienfeld „Pause“.
+		await play.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'paused' );
+		await expect( play ).toHaveText( 'Fortsetzen' );
+		await quick.click();
+		await expect( play ).toHaveText( 'Pause' );
+
+		// Tempo im Bedienfeld gilt auch für die Wiedergabe aus der Leiste.
+		await page.locator( '#vwt-rate' ).selectOption( '1.5' );
+		await page.evaluate( () => window.__finish() );
+		await expect.poll( spoken ).toBe( 3 );
+		expect(
+			await page.evaluate( () => window.__spoken.at( -1 ).rate )
+		).toBe( 1.5 );
+
+		// Absatz springen während der Pause: bleibt angehalten; Fortsetzen liest den neuen Absatz.
+		await play.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'paused' );
+		const before = await spoken();
+		await page.locator( '.vwt-speech__controls button' ).nth( 3 ).click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'paused' );
+		expect( await spoken() ).toBe( before );
+		await quick.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		await expect.poll( spoken ).toBe( before + 1 );
+
+		// Stopp im Bedienfeld → Leiste zeigt wieder „Vorlesen“.
+		await page.locator( '.vwt-speech__controls button' ).nth( 1 ).click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'idle' );
+		await expect( quick ).toHaveAccessibleName( 'Vorlesen' );
+		await expect( play ).toHaveText( 'Start' );
+
+		// Ende des Textes → „Vorlesen“.
+		await page.keyboard.press( 'Escape' );
+		await quick.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		for ( let i = 0; i < 40; i++ ) {
+			if ( ( await quick.getAttribute( 'data-state' ) ) !== 'playing' ) {
+				break;
+			}
+			await page.evaluate( () => window.__finish() );
+		}
+		await expect( quick ).toHaveAttribute( 'data-state', 'idle' );
+		await expect( panel ).toBeHidden();
+
+		// Fehler des Browsers: zurück zu „Vorlesen“, Hinweis in der Leiste.
+		await quick.click();
+		await expect( quick ).toHaveAttribute( 'data-state', 'playing' );
+		await page.evaluate( () => window.__fail() );
+		await expect( quick ).toHaveAttribute( 'data-state', 'idle' );
+		await expect( page.locator( '[data-vwt-speech-hint]' ) ).toBeVisible();
+		await expect( panel ).toBeHidden();
+		expect( v.errors ).toEqual( [] );
+		await v.context.close();
+
+		// Ohne Sprachausgabe und ohne passende Stimme: Hinweis in der Leiste, Bedienfeld bleibt zu.
+		for ( const [ voices, options ] of [
+			[ [], { noApi: true } ],
+			[
+				[
+					{
+						name: 'Google Deutsch',
+						lang: 'de-DE',
+						localService: false,
+					},
+				],
+				{},
+			],
+		] ) {
+			v = await visitor( browser );
+			await speechMock( v.context, voices, options );
+			await v.page.goto( content.link );
+			const button = v.page.locator( '[data-vwt-speech-quick]' );
+			await button.click();
+			await expect(
+				v.page.locator( '[data-vwt-speech-hint]' )
+			).toBeVisible();
+			await expect(
+				v.page.locator( '[data-vwt-speech-hint]' )
+			).not.toBeEmpty();
+			await expect( v.page.locator( '#vwt-panel' ) ).toBeHidden();
+			await expect( button ).toHaveAttribute( 'data-state', 'idle' );
+			await expect( button ).toBeFocused();
+			await v.context.close();
+		}
+
+		// Online-Stimmen erlaubt: Hinweis in der Leiste, die Rückfrage wartet im Bedienfeld.
+		await publish( requestUtils, {
+			enabled: true,
+			variant: 'leiste',
+			speech_online: true,
+		} );
+		v = await visitor( browser );
+		await speechMock( v.context, [
+			{ name: 'Google Deutsch', lang: 'de-DE', localService: false },
+		] );
+		await v.page.goto( content.link );
+		await v.page.locator( '[data-vwt-speech-quick]' ).click();
+		await expect(
+			v.page.locator( '[data-vwt-speech-hint]' )
+		).toContainText( 'Alle Hilfen' );
+		await expect( v.page.locator( '#vwt-panel' ) ).toBeHidden();
+		expect( await v.page.evaluate( () => window.__spoken.length ) ).toBe(
+			0
+		);
+		await v.page.locator( '.vwt-opener--more' ).click();
+		await expect( v.page.locator( '.vwt-ask' ) ).toBeVisible();
+		await v.page.locator( '.vwt-ask .vwt-button--primary' ).click();
+		await expect(
+			v.page.locator( '[data-vwt-speech-quick]' )
+		).toHaveAttribute( 'data-state', 'playing' );
+		await v.context.close();
+	} );
+
+	test( 'Vorlesen in der Leiste: konstante Breite in allen Designs (Änderung W-1)', async ( {
+		browser,
+		requestUtils,
+	} ) => {
+		test.setTimeout( 120000 );
+		await publish( requestUtils, { enabled: true, variant: 'leiste' } );
+		const v = await visitor( browser );
+		await speechMock(
+			v.context,
+			[ { name: 'Anna', lang: 'de-DE', localService: true } ],
+			{ manual: true }
+		);
+		for ( const design of DESIGNS ) {
+			await resetDesign( requestUtils, design );
+			await v.page.goto( content.link );
+			const quick = v.page.locator( '[data-vwt-speech-quick]' );
+			const widths = [];
+			for ( const state of [ 'idle', 'playing', 'paused' ] ) {
+				if ( state !== 'idle' ) {
+					await quick.click();
+				}
+				await expect( quick ).toHaveAttribute( 'data-state', state );
+				widths.push( ( await quick.boundingBox() ).width );
+			}
+			expect(
+				Math.max( ...widths ) - Math.min( ...widths ),
+				`${ design }: ${ widths.join( ' / ' ) }`
+			).toBeLessThanOrEqual( 1 );
+			expect( await noOverflow( v.page ), design ).toBe( true );
+		}
 		await v.context.close();
 	} );
 

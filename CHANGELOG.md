@@ -6,6 +6,21 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+## [0.10.1] – 30.11.2026 (Änderung W-1 nach Freigabe 17, Freigabe ausstehend; nicht für den Produktivbetrieb)
+
+### Changed
+- Werkzeugleiste, Variante „Leiste über der Navigation“: „Vorlesen“ ist jetzt eine eigene Schnellfunktion. Ein Klick startet das Vorlesen, der nächste hält an, der nächste setzt an derselben Stelle fort („Vorlesen“ → „Pause“ → „Fortsetzen“, mit Lautsprecher-, Pause- und Wiedergabesymbol). „Alle Hilfen“ öffnet sich nicht mehr von selbst, der Fokus bleibt auf der Schaltfläche; Öffnen und Schließen von „Alle Hilfen“ unterbricht nicht
+- Ein Wiedergabestatus für Leiste und Bedienfeld: Start, Pause, Stopp, Ende und Fehler zeigen beide gleich; nach Ende, Stopp oder Fehler wieder „Vorlesen“. Tempo und Stimme gelten für beide. Springen während der Pause bleibt angehalten
+- Die Schaltfläche behält ihre Breite in allen drei Zuständen und ist während der Wiedergabe hervorgehoben wie ein gewählter Zustand
+
+### Added
+- Hinweise ohne Sprachausgabe, ohne passende Stimme oder bei Abbruch erscheinen in einer Zeile der Leiste und werden angesagt, ohne das Bedienfeld zu öffnen; bei erlaubten Online-Stimmen der Hinweis auf die Rückfrage unter „Alle Hilfen“
+- Tests: E2E Schnellfunktion (Tastatur, Fokus, Ansagen, Synchronisierung, Tempo, Springen in der Pause, Ende, Fehler, Hinweise, Online-Rückfrage, axe) und konstante Breite in allen vier Designs; PHPUnit für das Markup der drei Zustände
+
+### Fixed
+- Nach `cancel()` gemeldete Ereignisse veralteter Äußerungen werden ignoriert (manche Browser melden dabei „Ende“ und würden sonst einen Absatz überspringen)
+- Mehrfaches Klicken, während der Browser noch Stimmen sucht, startet das Vorlesen nur einmal
+
 ## [0.10.0] – 29.11.2026 (Entwicklungsstand Teilphase 7b „Barrierefreiheits-Werkzeugleiste“, freigegeben mit Freigabe 17 am 30.11.2026; nicht für den Produktivbetrieb)
 
 ### Added

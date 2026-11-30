@@ -93,6 +93,9 @@ PHASE7B = {
     "Image: %s": "Bild: %s",
     "Reading aloud …": "Wird vorgelesen …",
     "Paused.": "Angehalten.",
+    # Änderung W-1: Hinweis der Schnellschaltfläche „Vorlesen“ in der Leiste.
+    "There is no voice on this device. Under “All aids” you can allow an online voice.":
+        "Auf diesem Gerät gibt es keine Stimme. Unter „Alle Hilfen“ kannst du eine Online-Stimme erlauben.",
     "Reading aloud stopped.": "Vorlesen beendet.",
     "Finished reading aloud.": "Fertig vorgelesen.",
     "The browser stopped reading aloud.": "Das Vorlesen wurde vom Browser abgebrochen.",

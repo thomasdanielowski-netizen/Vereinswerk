@@ -108,7 +108,7 @@ Die Leiste wird im HTML mit dem Attribut `hidden` ausgegeben und erst vom Skript
 
 | Variante | Ort | Aufbau |
 |---|---|---|
-| **Leiste über der Navigation** (Standard) [W02.01, W02.05] | über dem Kopfbereich, Einhängestelle `Layout::header_bars()` (vor der Infoleiste) | schmale Zeile (≈ 2,5 rem): Bezeichnung „Bedienungshilfen“, Schrift „A− 100 % A+“, Kontrast, Vorlesen, Sprache (nur wenn vorhanden), „Mehr …“ öffnet das volle Bedienfeld darunter |
+| **Leiste über der Navigation** (Standard) [W02.01, W02.05] | über dem Kopfbereich, Einhängestelle `Layout::header_bars()` (vor der Infoleiste) | schmale Zeile (≈ 2,5 rem): Bezeichnung „Bedienungshilfen“, Schrift „A− 100 % A+“, Kontrast, Vorlesen, Sprache (nur wenn vorhanden), „Mehr …“ öffnet das volle Bedienfeld darunter. **„Vorlesen“ ist eine eigene Schnellfunktion (Änderung W-1, §10.1):** ein Klick startet, hält an oder setzt fort, ohne das Bedienfeld zu öffnen |
 | **In der Navigation** [W02.02] | Schaltfläche „Bedienungshilfen“ in `Layout::header_extras()` (vor dem Kopf-Button), im mobilen Menü als letzter Eintrag | Bedienfeld klappt unter dem Kopfbereich in voller Breite auf |
 | **Seitlich aufklappbar** [W02.03] | Lasche am rechten (oder linken) Rand, senkrecht mittig, waagerechte Beschriftung | Bedienfeld fährt als Leiste (22 rem breit) vom Rand ein; überdeckt Inhalt nur, solange es offen ist |
 | **Symbol mit Menü** [W02.04] | runde bzw. Pillen-Schaltfläche unten rechts (oder links) | Bedienfeld öffnet als Kasten über der Schaltfläche |
@@ -235,6 +235,7 @@ Alle Textpaare mindestens 7 : 1 (berechnet mit `packages/contrast` am 29.11.2026
 - **Markierter Text [W03.03, P2]:** Ist beim Start Text markiert, wird nur dieser gelesen.
 - **Steuerung [W03.04–W03.10]:** Start, Pause, Fortsetzen, Stopp, vorheriger/nächster Absatz, Tempo (0,75 / 1 / 1,25 / 1,5). Pro Absatz eine Äußerung; lange Absätze werden an Satzgrenzen geteilt (einige Browser brechen lange Äußerungen nach etwa 15 Sekunden ab).
 - **Hervorhebung [W03.13, P2]:** Der gelesene Absatz bekommt einen Rahmen in der Fokusfarbe und wird bei Bedarf in den sichtbaren Bereich gerollt (ohne Animation, wenn Bewegung aus ist).
+- **Ein Wiedergabestatus [W03.22]:** `createSpeech()` hält genau einen Status `idle | playing | paused` (eigener Merker, nicht `speechSynthesis.paused`, das manche Browser unzuverlässig melden) und meldet jeden Wechsel über `onChange`. Bedienfeld und Schnellschaltfläche der Leiste lesen denselben Status; es gibt keine zweite Vorlesefunktion. Springen während einer Pause bleibt angehalten; „Fortsetzen“ liest dann ab dem neuen Absatz. Ende, Stopp und Fehler führen immer zu `idle`.
 - **Ende beim Seitenwechsel [W03.15]:** `pagehide` → `speechSynthesis.cancel()`. **Kein automatisches Vorlesen** beim Aufruf, auch nicht mit gespeicherten Einstellungen [W03.16].
 - **Bekannte Unterschiede (Stand: Herstellerangaben, zu prüfen in Phase 8 mit T-MAN-TOOLBAR-BROWSERS):**
 
@@ -245,6 +246,23 @@ Alle Textpaare mindestens 7 : 1 (berechnet mit `packages/contrast` am 29.11.2026
 | Firefox | Systemstimmen (unter Linux über Speech Dispatcher, oft keine deutsche Stimme) |
 | Safari (macOS, iOS) | Systemstimmen lokal |
 | Chrome (Android) | Stimmen der installierten Sprachausgabe; ob als lokal gemeldet, ist zu prüfen |
+
+### 10.1 Schnellfunktion „Vorlesen“ in der Leiste (Änderung W-1, 0.10.1)
+
+Gilt nur für die Variante „Leiste über der Navigation“; alle anderen Varianten haben keine Schnellschaltfläche und bleiben unverändert.
+
+| Zustand | Beschriftung | Symbol | Nächster Klick |
+|---|---|---|---|
+| `idle` (nichts läuft) | „Vorlesen“ | Lautsprecher | startet das Vorlesen [W03.21] |
+| `playing` | „Pause“ | Pause, Schaltfläche hervorgehoben wie ein gewählter Zustand (`--vwt-on`, in allen Designs ≥ 4,5 : 1; im Systemkontrastdesign Rahmen in `Highlight`) [W03.23] | hält an, die Stelle bleibt |
+| `paused` | „Fortsetzen“ | Wiedergabe | setzt an derselben Stelle fort |
+
+- **Kein Bedienfeld, kein Fokuswechsel [W03.21]:** Der Klick öffnet „Alle Hilfen“ nicht und lässt den Fokus auf der Schaltfläche (`start( { focus: false } )`). „Alle Hilfen“ öffnet sich nur auf ausdrücklichen Klick; Öffnen, Schließen und Escape unterbrechen die Wiedergabe nicht.
+- **Synchron [W03.22]:** Start, Pause, Fortsetzen und Stopp im Bedienfeld ändern die Schnellschaltfläche und umgekehrt. Tempo und Stimme aus dem Bedienfeld gelten für die nächste Äußerung, gleich wo gestartet wurde. „Alle Einstellungen zurücksetzen“ und der Seitenwechsel stoppen wie bisher.
+- **Konstante Breite [W03.23]:** Alle drei Beschriftungen liegen übereinander im selben Rasterfeld; sichtbar ist nur die aktuelle (`data-on`), die anderen sind `visibility: hidden`. Die Breite richtet sich nach der längsten Beschriftung, in jeder Sprache. Der zugängliche Name ist immer nur der sichtbare Text; die Schaltfläche hat bewusst kein `aria-pressed`, weil sich ihre Beschriftung ändert.
+- **Ansagen:** Bei geschlossenem Bedienfeld meldet die vorhandene Live-Region der Leiste „Wird vorgelesen …“, „Angehalten.“, „Vorlesen beendet.“ usw.; bei offenem Bedienfeld meldet es dessen Statuszeile wie bisher.
+- **Hinweise ohne Bedienfeld [W03.24]:** Keine Sprachausgabe im Browser, keine passende Stimme, nichts zu lesen oder ein Abbruch durch den Browser → der Hinweis steht sichtbar in einer Zeile der Leiste (`[data-vwt-speech-hint]`) und wird angesagt; das Bedienfeld bleibt zu, die Schaltfläche zeigt wieder „Vorlesen“. Gibt es nur Online-Stimmen und hat der Administrator sie erlaubt, sagt der Hinweis: „Unter ‚Alle Hilfen‘ kannst du eine Online-Stimme erlauben.“ Die Rückfrage wartet dort; ohne ausdrückliches Ja wird nichts gesendet.
+- **Kein automatisches Vorlesen**, auch nicht nach dem Neuladen; der Zustand wird nicht gespeichert.
 
 ## 11. Einfache und Leichte Sprache
 
@@ -385,6 +403,7 @@ Mit Freigabe 17 (30.11.2026) bestätigt: Logo-Breiten in px, automatischer Rück
 | Kontrast-CSS (§14) | bei Bedarf laden | Kopf-Skript setzt es mit `blocking="render"` vor dem ersten Zeichnen ein (Chromium blockiert bis zum Laden; andere Browser können beim ersten Aufruf kurz die Designfarben zeigen) | ohne Server-Zustand nicht anders lösbar; nach dem ersten Laden aus dem Cache |
 | Navigation (§7, OE-11) | Menü-Button ab 150 % | zusätzlich gemessen: passt das Hauptmenü nicht in eine Zeile, erscheint der Menü-Button (`vw-nav-collapsed`, Skript direkt nach dem Menü) | Freigabe 16 |
 | Budget (§14) | CSS ≤ 4 KB, JS ≤ 6 KB gzip | CSS 3,9 KB, JS 4,0 KB, Kopf-Skript 0,8 KB (`tools/check-toolbar-budget.mjs`, CI) | – |
+| Vorlesen in der Leiste (Änderung W-1, 0.10.1) | „Vorlesen“ in der schmalen Leiste öffnete das Bedienfeld und startete dort | eigene Schnellfunktion Start/Pause/Fortsetzen ohne Bedienfeld, synchron mit „Alle Hilfen“ (§10.1); Budget danach: CSS 4,0 von 4,0 KB (4093 B), JS 4,4 KB | Wunsch des Auftraggebers vom 30.11.2026; für das Budget wurden zwei doppelte `[hidden]`-Regeln zusammengefasst |
 
 ---
 
@@ -436,6 +455,10 @@ Mit Freigabe 17 (30.11.2026) bestätigt: Logo-Breiten in px, automatischer Rück
 | W03.18 | Nur nachweislich lokale Stimmen; Stimmen mit möglicher Übertragung an externe Dienste nicht ungefragt | P1 | §10 |
 | W03.19 | Verständlicher Hinweis ohne geeignete lokale Stimme oder Browserfunktion | P1 | §10 |
 | W03.20 | Hinweis: Die Vorlesefunktion ersetzt keinen Screenreader | P1 | §1, §10 |
+| W03.21 | Schnellfunktion „Vorlesen“ in der Leiste: Start, Pause, Fortsetzen ohne Bedienfeld und ohne Fokuswechsel (Änderung W-1) | P1 | §10.1 |
+| W03.22 | Schnellfunktion und „Alle Hilfen“ über einen Wiedergabestatus synchron, Tempo und Stimme gelten für beide (Änderung W-1) | P1 | §10, §10.1 |
+| W03.23 | Schnellfunktion: konstante Breite, dezente Hervorhebung während der Wiedergabe (Änderung W-1) | P1 | §10.1 |
+| W03.24 | Schnellfunktion: Hinweise ohne API oder Stimme in der Leiste, ohne das Bedienfeld zu öffnen (Änderung W-1) | P1 | §10.1 |
 | W04.01 | Schriftgrößenstufen 100 %, 125 %, 150 %, 175 % und 200 % | P1 | §7 |
 | W04.02 | Leicht erkennbare Schaltflächen für Vergrößern, Verkleinern und Zurücksetzen | P1 | §7 |
 | W04.03 | Relative CSS-Einheiten und bestehendes Design-Token-System | P1 | §7 |

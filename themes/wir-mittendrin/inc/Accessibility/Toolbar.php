@@ -390,6 +390,7 @@ final class Toolbar {
 			'paused'       => __( 'Paused.', 'wir-mittendrin' ),
 			'ended'        => __( 'Reading aloud stopped.', 'wir-mittendrin' ),
 			'done'         => __( 'Finished reading aloud.', 'wir-mittendrin' ),
+			'askHint'      => __( 'There is no voice on this device. Under “All aids” you can allow an online voice.', 'wir-mittendrin' ),
 			'aborted'      => __( 'The browser stopped reading aloud.', 'wir-mittendrin' ),
 			'nothing'      => __( 'There is nothing to read aloud on this page.', 'wir-mittendrin' ),
 			'searching'    => __( 'Looking for voices …', 'wir-mittendrin' ),
@@ -482,10 +483,32 @@ final class Toolbar {
 			'minus'    => '<path d="M5 12h14"/>',
 			'contrast' => '<circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/>',
 			'speak'    => '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/>',
+			'pause'    => '<path d="M8 5v14M16 5v14"/>',
+			'play'     => '<path d="M7 5v14l12-7z"/>',
 			'close'    => '<path d="M6 6l12 12M18 6 6 18"/>',
 			'reset'    => '<path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/>',
 		);
 		return '<span class="vwt-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" focusable="false">' . ( $paths[ $name ] ?? '' ) . '</svg></span>';
+	}
+
+	/**
+	 * Schnellschaltfläche „Vorlesen“ der Leiste (Änderung W-1): ein Klick startet, hält an oder
+	 * setzt fort, ohne das Bedienfeld zu öffnen. Alle drei Beschriftungen liegen übereinander im
+	 * selben Rasterfeld; sichtbar ist nur die zum Zustand (`data-state`). So bleibt die Breite
+	 * konstant, und der zugängliche Name ist immer nur der sichtbare Text (die anderen sind per
+	 * `visibility: hidden` aus dem Namen ausgenommen).
+	 */
+	private static function speech_quick(): string {
+		$states = array(
+			'idle'    => array( 'speak', __( 'Read aloud', 'wir-mittendrin' ) ),
+			'playing' => array( 'pause', __( 'Pause', 'wir-mittendrin' ) ),
+			'paused'  => array( 'play', __( 'Resume', 'wir-mittendrin' ) ),
+		);
+		$inner  = '';
+		foreach ( $states as $state => $item ) {
+			$inner .= '<span data-for="' . esc_attr( $state ) . '"' . ( 'idle' === $state ? ' data-on' : '' ) . '>' . self::icon( $item[0] ) . '<span>' . esc_html( $item[1] ) . '</span></span>';
+		}
+		return '<button type="button" class="vwt-button vwt-quick" data-vwt-speech-quick data-state="idle">' . $inner . '</button>';
 	}
 
 	/**
@@ -668,7 +691,7 @@ final class Toolbar {
 				$quick .= self::switch_button( _x( 'High contrast', 'accessibility toolbar', 'wir-mittendrin' ), 'contrast-quick' );
 			}
 			if ( $has( 'speech' ) ) {
-				$quick .= '<button type="button" class="vwt-button" data-vwt-speech-quick>' . self::icon( 'speak' ) . '<span>' . esc_html__( 'Read aloud', 'wir-mittendrin' ) . '</span></button>';
+				$quick .= self::speech_quick();
 			}
 			if ( array() !== $links ) {
 				$quick .= '<a class="vwt-link vwt-link--quick" href="' . esc_url( $links[0]['url'] ) . '">' . esc_html( $links[0]['short'] ) . '</a>';
@@ -677,6 +700,7 @@ final class Toolbar {
 				. '<span class="vwt-bar__title" aria-hidden="true">' . ( 'text' === $settings['labels'] ? '' : self::icon( 'person' ) ) . esc_html( $label ) . '</span>'
 				. $quick
 				. self::opener( $settings, __( 'All aids', 'wir-mittendrin' ), 'vwt-opener--more' )
+				. ( $has( 'speech' ) ? '<p class="vwt-note vwt-bar__hint" data-vwt-speech-hint hidden></p>' : '' )
 				. '</div></div>';
 		} elseif ( in_array( $variant, array( 'seitlich', 'symbol' ), true ) ) {
 			$html .= self::opener( $settings, $label, 'vwt-opener--float vwt-opener--desktop' );

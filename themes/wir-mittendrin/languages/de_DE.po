@@ -2,7 +2,7 @@
 # This file is distributed under the GNU General Public License v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Wir-mittendrin 0.10.0\n"
+"Project-Id-Version: Wir-mittendrin 0.10.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/wir-mittendrin\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: Deutsch (Du)\n"
@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T00:23:34+00:00\n"
+"POT-Creation-Date: 2026-11-30T06:48:37+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -274,7 +274,7 @@ msgid "Only when the button at the edge is chosen for smartphones."
 msgstr "Nur, wenn auf Smartphones die Schaltfläche am Rand gewählt ist."
 
 #: inc/Accessibility/Toolbar.php:125
-#: inc/Accessibility/Toolbar.php:533
+#: inc/Accessibility/Toolbar.php:556
 msgid "Text size"
 msgstr "Schriftgröße"
 
@@ -283,7 +283,7 @@ msgid "Visitors can enlarge all text in steps up to 200 %."
 msgstr "Besucher können alle Texte in Stufen bis 200 % vergrößern."
 
 #: inc/Accessibility/Toolbar.php:126
-#: inc/Accessibility/Toolbar.php:668
+#: inc/Accessibility/Toolbar.php:691
 msgctxt "accessibility toolbar"
 msgid "High contrast"
 msgstr "Hoher Kontrast"
@@ -301,7 +301,7 @@ msgid "More space between lines, letters and words – helps with dyslexia and l
 msgstr "Mehr Abstand zwischen Zeilen, Buchstaben und Wörtern – hilft bei Lese-Rechtschreib-Schwäche und Sehschwäche."
 
 #: inc/Accessibility/Toolbar.php:128
-#: inc/Accessibility/Toolbar.php:738
+#: inc/Accessibility/Toolbar.php:762
 msgid "Highlight links"
 msgstr "Links hervorheben"
 
@@ -318,7 +318,7 @@ msgid "Turns off animations and automatic slideshows."
 msgstr "Schaltet Animationen und automatische Slideshows aus."
 
 #: inc/Accessibility/Toolbar.php:130
-#: inc/Accessibility/Toolbar.php:745
+#: inc/Accessibility/Toolbar.php:769
 msgid "Reading guide"
 msgstr "Leselinie"
 
@@ -327,8 +327,8 @@ msgid "A horizontal band follows the mouse and the keyboard focus and makes it e
 msgstr "Ein waagerechtes Band folgt der Maus und dem Tastaturfokus und hilft, in der Zeile zu bleiben."
 
 #: inc/Accessibility/Toolbar.php:131
-#: inc/Accessibility/Toolbar.php:671
-#: inc/Accessibility/Toolbar.php:759
+#: inc/Accessibility/Toolbar.php:503
+#: inc/Accessibility/Toolbar.php:783
 msgid "Read aloud"
 msgstr "Vorlesen"
 
@@ -491,10 +491,12 @@ msgid "Start"
 msgstr "Start"
 
 #: inc/Accessibility/Toolbar.php:376
+#: inc/Accessibility/Toolbar.php:504
 msgid "Pause"
 msgstr "Pause"
 
 #: inc/Accessibility/Toolbar.php:377
+#: inc/Accessibility/Toolbar.php:505
 msgid "Resume"
 msgstr "Fortsetzen"
 
@@ -553,214 +555,218 @@ msgid "Finished reading aloud."
 msgstr "Fertig vorgelesen."
 
 #: inc/Accessibility/Toolbar.php:393
+msgid "There is no voice on this device. Under “All aids” you can allow an online voice."
+msgstr "Auf diesem Gerät gibt es keine Stimme. Unter „Alle Hilfen“ kannst du eine Online-Stimme erlauben."
+
+#: inc/Accessibility/Toolbar.php:394
 msgid "The browser stopped reading aloud."
 msgstr "Das Vorlesen wurde vom Browser abgebrochen."
 
-#: inc/Accessibility/Toolbar.php:394
+#: inc/Accessibility/Toolbar.php:395
 msgid "There is nothing to read aloud on this page."
 msgstr "Auf dieser Seite gibt es nichts zum Vorlesen."
 
-#: inc/Accessibility/Toolbar.php:395
+#: inc/Accessibility/Toolbar.php:396
 msgid "Looking for voices …"
 msgstr "Stimmen werden gesucht …"
 
-#: inc/Accessibility/Toolbar.php:396
+#: inc/Accessibility/Toolbar.php:397
 msgid "Your browser cannot read texts aloud."
 msgstr "Dein Browser kann keine Texte vorlesen."
 
-#: inc/Accessibility/Toolbar.php:397
+#: inc/Accessibility/Toolbar.php:398
 msgid "Your browser offers no voice that reads on your device. That is why this page cannot be read aloud here. Tip: many devices have a built-in read-aloud function in their accessibility settings."
 msgstr "Dein Browser bietet keine Stimme an, die auf deinem Gerät liest. Deshalb kann diese Seite hier nicht vorgelesen werden. Tipp: Viele Geräte haben eine eingebaute Vorlesefunktion in den Einstellungen für Bedienungshilfen."
 
 #. translators: %s: Name der Online-Stimme.
-#: inc/Accessibility/Toolbar.php:399
+#: inc/Accessibility/Toolbar.php:400
 #, php-format
 msgid "There is no voice for this language on your device. Your browser offers an online voice (“%s”). Your browser then sends the text of the page to the provider of this voice. Do you want that?"
 msgstr "Auf deinem Gerät gibt es keine Stimme für diese Sprache. Dein Browser bietet eine Online-Stimme an („%s“). Dabei sendet dein Browser den Text der Seite an den Anbieter dieser Stimme. Möchtest du das?"
 
-#: inc/Accessibility/Toolbar.php:400
+#: inc/Accessibility/Toolbar.php:401
 msgid "Yes, use the online voice"
 msgstr "Ja, Online-Stimme nutzen"
 
-#: inc/Accessibility/Toolbar.php:401
+#: inc/Accessibility/Toolbar.php:402
 msgid "No"
 msgstr "Nein"
 
-#: inc/Accessibility/Toolbar.php:402
+#: inc/Accessibility/Toolbar.php:403
 msgid "Without an online voice this page cannot be read aloud. Tip: many devices have a built-in read-aloud function in their accessibility settings."
 msgstr "Ohne Online-Stimme kann diese Seite nicht vorgelesen werden. Tipp: Viele Geräte haben eine eingebaute Vorlesefunktion in den Einstellungen für Bedienungshilfen."
 
-#: inc/Accessibility/Toolbar.php:403
-#: inc/Accessibility/Toolbar.php:754
+#: inc/Accessibility/Toolbar.php:404
+#: inc/Accessibility/Toolbar.php:778
 msgid "On – this is how your device is set up."
 msgstr "An – so ist es auf deinem Gerät eingestellt."
 
-#: inc/Accessibility/Toolbar.php:455
-#: inc/Accessibility/Toolbar.php:661
-#: inc/Accessibility/Toolbar.php:781
+#: inc/Accessibility/Toolbar.php:456
+#: inc/Accessibility/Toolbar.php:684
+#: inc/Accessibility/Toolbar.php:805
 msgid "Accessibility aids"
 msgstr "Bedienungshilfen"
 
-#: inc/Accessibility/Toolbar.php:534
+#: inc/Accessibility/Toolbar.php:557
 msgid "Smaller text"
 msgstr "Schrift kleiner"
 
-#: inc/Accessibility/Toolbar.php:536
+#: inc/Accessibility/Toolbar.php:559
 msgid "Larger text"
 msgstr "Schrift größer"
 
-#: inc/Accessibility/Toolbar.php:586
+#: inc/Accessibility/Toolbar.php:609
 msgid "This page in easy-to-read language"
 msgstr "Diese Seite in Leichter Sprache"
 
-#: inc/Accessibility/Toolbar.php:587
-#: inc/Accessibility/Toolbar.php:596
+#: inc/Accessibility/Toolbar.php:610
+#: inc/Accessibility/Toolbar.php:619
 msgid "Easy-to-read"
 msgstr "Leichte Sprache"
 
-#: inc/Accessibility/Toolbar.php:595
+#: inc/Accessibility/Toolbar.php:618
 msgid "Information in easy-to-read language"
 msgstr "Informationen in Leichter Sprache"
 
-#: inc/Accessibility/Toolbar.php:604
+#: inc/Accessibility/Toolbar.php:627
 msgid "This page in plain language"
 msgstr "Diese Seite in Einfacher Sprache"
 
-#: inc/Accessibility/Toolbar.php:605
-#: inc/Accessibility/Toolbar.php:614
+#: inc/Accessibility/Toolbar.php:628
+#: inc/Accessibility/Toolbar.php:637
 msgid "Plain language"
 msgstr "Einfache Sprache"
 
-#: inc/Accessibility/Toolbar.php:613
+#: inc/Accessibility/Toolbar.php:636
 msgid "Information in plain language"
 msgstr "Informationen in Einfacher Sprache"
 
-#: inc/Accessibility/Toolbar.php:625
+#: inc/Accessibility/Toolbar.php:648
 msgid "To the full version"
 msgstr "Zur ausführlichen Fassung"
 
-#: inc/Accessibility/Toolbar.php:626
+#: inc/Accessibility/Toolbar.php:649
 msgid "Full version"
 msgstr "Ausführliche Fassung"
 
-#: inc/Accessibility/Toolbar.php:679
+#: inc/Accessibility/Toolbar.php:702
 msgid "All aids"
 msgstr "Alle Hilfen"
 
-#: inc/Accessibility/Toolbar.php:685
+#: inc/Accessibility/Toolbar.php:709
 msgid "Aids"
 msgstr "Hilfen"
 
-#: inc/Accessibility/Toolbar.php:710
+#: inc/Accessibility/Toolbar.php:734
 msgctxt "accessibility toolbar group"
 msgid "Text"
 msgstr "Schrift"
 
-#: inc/Accessibility/Toolbar.php:714
+#: inc/Accessibility/Toolbar.php:738
 msgid "Standard (design)"
 msgstr "Standard (Design)"
 
-#: inc/Accessibility/Toolbar.php:715
+#: inc/Accessibility/Toolbar.php:739
 msgid "High contrast light"
 msgstr "Hoher Kontrast hell"
 
-#: inc/Accessibility/Toolbar.php:716
+#: inc/Accessibility/Toolbar.php:740
 msgid "High contrast dark"
 msgstr "Hoher Kontrast dunkel"
 
-#: inc/Accessibility/Toolbar.php:719
+#: inc/Accessibility/Toolbar.php:743
 msgid "Yellow on black"
 msgstr "Gelb auf Schwarz"
 
-#: inc/Accessibility/Toolbar.php:726
+#: inc/Accessibility/Toolbar.php:750
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: inc/Accessibility/Toolbar.php:728
+#: inc/Accessibility/Toolbar.php:752
 msgid "Your device is currently setting the colours (contrast theme). The contrast modes are therefore hidden."
 msgstr "Dein Gerät bestimmt gerade die Farben (Kontrastdesign). Die Kontrastmodi sind deshalb ausgeblendet."
 
-#: inc/Accessibility/Toolbar.php:733
+#: inc/Accessibility/Toolbar.php:757
 msgid "More line spacing"
 msgstr "Mehr Zeilenabstand"
 
-#: inc/Accessibility/Toolbar.php:734
+#: inc/Accessibility/Toolbar.php:758
 msgid "More letter spacing"
 msgstr "Mehr Buchstabenabstand"
 
-#: inc/Accessibility/Toolbar.php:735
+#: inc/Accessibility/Toolbar.php:759
 msgid "More word spacing"
 msgstr "Mehr Wortabstand"
 
-#: inc/Accessibility/Toolbar.php:741
-#: inc/Accessibility/Toolbar.php:742
+#: inc/Accessibility/Toolbar.php:765
+#: inc/Accessibility/Toolbar.php:766
 msgid "Underline links"
 msgstr "Links unterstreichen"
 
-#: inc/Accessibility/Toolbar.php:741
+#: inc/Accessibility/Toolbar.php:765
 msgid "On – the website always underlines links."
 msgstr "An – die Webseite unterstreicht Links immer."
 
-#: inc/Accessibility/Toolbar.php:748
+#: inc/Accessibility/Toolbar.php:772
 msgid "Reading"
 msgstr "Lesen"
 
-#: inc/Accessibility/Toolbar.php:752
+#: inc/Accessibility/Toolbar.php:776
 #: inc/Design/Effects.php:66
 #: src/admin/screens/fine-tuning.js:404
 #: src/editor/effects.js:123
 msgid "Motion"
 msgstr "Bewegung"
 
-#: inc/Accessibility/Toolbar.php:753
+#: inc/Accessibility/Toolbar.php:777
 msgid "Turn off animations and automatic slideshows"
 msgstr "Animationen und automatische Slideshows aus"
 
-#: inc/Accessibility/Toolbar.php:761
+#: inc/Accessibility/Toolbar.php:785
 msgid "Read page aloud"
 msgstr "Seite vorlesen"
 
-#: inc/Accessibility/Toolbar.php:763
+#: inc/Accessibility/Toolbar.php:787
 msgid "Uses the voices of your browser. Reading aloud does not replace a screen reader."
 msgstr "Nutzt die Stimmen deines Browsers. Das Vorlesen ersetzt keinen Screenreader."
 
-#: inc/Accessibility/Toolbar.php:771
+#: inc/Accessibility/Toolbar.php:795
 msgid "Language"
 msgstr "Sprache"
 
-#: inc/Accessibility/Toolbar.php:775
+#: inc/Accessibility/Toolbar.php:799
 msgid "Remember settings on this device"
 msgstr "Einstellungen auf diesem Gerät merken"
 
-#: inc/Accessibility/Toolbar.php:776
+#: inc/Accessibility/Toolbar.php:800
 msgid "Stored only in your browser, not sent to us."
 msgstr "Nur in deinem Browser gespeichert, nicht an uns übertragen."
 
-#: inc/Accessibility/Toolbar.php:778
+#: inc/Accessibility/Toolbar.php:802
 msgid "Reset all settings"
 msgstr "Alle Einstellungen zurücksetzen"
 
-#: inc/Accessibility/Toolbar.php:779
+#: inc/Accessibility/Toolbar.php:803
 msgid "These aids only change how the website looks. They do not replace a screen reader."
 msgstr "Diese Hilfen ändern nur die Darstellung. Sie ersetzen keinen Screenreader."
 
-#: inc/Accessibility/Toolbar.php:782
+#: inc/Accessibility/Toolbar.php:806
 msgid "Close accessibility aids"
 msgstr "Bedienungshilfen schließen"
 
-#: inc/Accessibility/Toolbar.php:795
+#: inc/Accessibility/Toolbar.php:819
 msgid "Our website offers accessibility aids for visitors (for example larger text, high contrast, reading aloud). If you switch on an aid, your choice is stored in your browser for this session (sessionStorage) so that it also applies on the next page. Only if you tick “Remember settings on this device” is it stored permanently in your browser (localStorage, key “wir-mittendrin-bedienungshilfen”). The choice is not transmitted to us, no cookie is set and no profile is created. You can delete it at any time with “Reset all settings” or in your browser settings."
 msgstr "Unsere Webseite bietet Bedienungshilfen für Besucher an (zum Beispiel größere Schrift, hoher Kontrast, Vorlesen). Schaltest du eine Hilfe ein, wird deine Wahl für diese Sitzung in deinem Browser gespeichert (sessionStorage), damit sie auch auf der nächsten Seite gilt. Nur wenn du „Einstellungen auf diesem Gerät merken“ anhakst, wird sie dauerhaft in deinem Browser gespeichert (localStorage, Schlüssel „wir-mittendrin-bedienungshilfen“). Die Wahl wird nicht an uns übertragen, es wird kein Cookie gesetzt und kein Profil gebildet. Du kannst sie jederzeit mit „Alle Einstellungen zurücksetzen“ oder in den Einstellungen deines Browsers löschen."
 
-#: inc/Accessibility/Toolbar.php:796
+#: inc/Accessibility/Toolbar.php:820
 msgid "Reading aloud uses the voices of your browser. We only offer voices that, according to your browser, work on your device. If we allow online voices, we ask you before such a voice is used: the browser then sends the text of the page to the provider of the voice."
 msgstr "Das Vorlesen nutzt die Stimmen deines Browsers. Wir bieten nur Stimmen an, die laut deinem Browser auf deinem Gerät arbeiten. Erlauben wir Online-Stimmen, fragen wir dich, bevor eine solche Stimme genutzt wird: Der Browser sendet dann den Text der Seite an den Anbieter der Stimme."
 
-#: inc/Accessibility/Toolbar.php:797
+#: inc/Accessibility/Toolbar.php:821
 msgid "Suggested text, not legal advice. Please check and adapt it."
 msgstr "Textvorschlag, keine Rechtsberatung. Bitte prüfen und anpassen."
 
-#: inc/Accessibility/Toolbar.php:798
+#: inc/Accessibility/Toolbar.php:822
 msgid "Wir-mittendrin accessibility aids"
 msgstr "Wir-mittendrin-Bedienungshilfen"
 

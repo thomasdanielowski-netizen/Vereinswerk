@@ -288,10 +288,6 @@
 	border: 1px solid var(--vwt-line);
 }
 
-.vwt-panel[hidden] {
-	display: none;
-}
-
 .vwt-panel__head {
 	display: flex;
 	gap: 1rem;
@@ -323,7 +319,8 @@
 
 /* --------------------------------------------- Wurzel und Ladezustand */
 
-.vwt[hidden] {
+.vwt[hidden],
+.vwt-guide[hidden] {
 	display: none;
 }
 
@@ -401,6 +398,26 @@
 .vwt-bar .vwt-button[aria-pressed="true"],
 .vwt-bar .vwt-opener[aria-expanded="true"] {
 	background: var(--vwt-on);
+}
+
+/* Vorlesen (W-1): drei Zustände in einem Feld, Breite konstant. */
+.vwt-quick {
+	display: inline-grid;
+}
+
+.vwt-quick > span {
+	display: inline-flex;
+	grid-area: 1 / 1;
+	gap: 0.4em;
+	align-items: center;
+}
+
+.vwt-quick > :not([data-on]) {
+	visibility: hidden;
+}
+
+.vwt-bar__hint {
+	flex-basis: 100%;
 }
 
 /* Bedienfeld unter Leiste bzw. Kopf: Inhalt so breit wie die Seite. */
@@ -647,10 +664,6 @@ html[data-vw-motion="aus"] *::after {
 	background: linear-gradient(to bottom, rgb(0 0 0 / 0.38) 0, rgb(0 0 0 / 0.38) calc(var(--vwt-guide-y) - 2.25rem), transparent calc(var(--vwt-guide-y) - 2.25rem), transparent calc(var(--vwt-guide-y) + 2.25rem), rgb(0 0 0 / 0.38) calc(var(--vwt-guide-y) + 2.25rem));
 }
 
-.vwt-guide[hidden] {
-	display: none;
-}
-
 .vwt-reading {
 	outline: 3px solid var(--vw-focus, var(--wp--preset--color--focus, #000)) !important;
 	outline-offset: 4px;
@@ -683,6 +696,7 @@ html[data-vw-motion="aus"] *::after {
 	}
 
 	.vwt-button[aria-pressed="true"],
+	.vwt-quick[data-state="playing"],
 	.vwt-switch[aria-pressed="true"],
 	.vwt-opener[aria-expanded="true"] {
 		outline: 3px solid Highlight;

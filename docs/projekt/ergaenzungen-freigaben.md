@@ -542,6 +542,98 @@ Wortlaut: „Freigabe 17 ok, Empfehlungen übernehmen“. Grundlage: Bericht `do
 | Rückverweis auf Fassungen | automatisch am Anfang einer Fassung **und** per Block |
 | Übrige Punkte von Freigabe 15 | **weiter ausstehend** (Phase 7, A17–A19, Tradition-Menü, Bewertung der Designs, Fragen aus den Bögen, Nutzertests, Merge, Phase 8) |
 
+### Änderung W-1 (30.11.2026): Vorlesen in der Leiste als Schnellfunktion, Version 0.10.1
+
+> Wörtliche Ablage des Änderungswunsches des Auftraggebers vom 30.11.2026 (nach Freigabe 17). Backlog: W03.21–W03.24 (neu, P1); keine bestehende Anforderung entfällt. Umsetzung: Konzept `docs/konzepte/werkzeugleiste.md` §10.1, Bericht `docs/berichte/phase-7b.md` (Nachtrag Änderung W-1).
+
+> ich habe da noch eine änderung: Bitte ändere das Verhalten der bereits implementierten Barrierefreiheits-Werkzeugleiste für Webseitenbesucher.
+> Die bestehende Implementierung gefällt mir grundsätzlich sehr gut. Es soll ausdrücklich keine grundlegende Neugestaltung oder Neuentwicklung der Werkzeugleiste erfolgen, sondern lediglich eine gezielte Verbesserung der Bedienung der Vorlesefunktion.
+> Aktuelles Verhalten
+> Bei der Darstellungsvariante „Leiste über der Navigation“ öffnet sich beim Klick auf die Schaltfläche „Vorlesen“ automatisch das gesamte Bedienungsfeld „Alle Hilfen“.
+> Dort befinden sich die erweiterten Einstellungen der Vorlesefunktion, beispielsweise Pause, Stopp, vorheriger und nächster Absatz, Geschwindigkeit und Stimme.
+> Dieses Verhalten möchte ich ändern.
+> Gewünschtes Verhalten
+> Die Schaltfläche „Vorlesen“ in der horizontalen Barrierefreiheits-Werkzeugleiste soll als eigenständige Schnellfunktion arbeiten.
+> Beim Klick auf „Vorlesen“ soll:
+>
+> * Die Vorlesefunktion unmittelbar gestartet werden.
+> * Das erweiterte Bedienungsfeld „Alle Hilfen“ geschlossen bleiben.
+> * Die Webseite vollständig sichtbar bleiben.
+> * Die Schaltfläche „Vorlesen“ ihre Beschriftung in „Pause“ ändern.
+> * Das Lautsprecher-Icon durch ein Pause-Icon ersetzt werden.
+>
+> Beim anschließenden Klick auf „Pause“ soll:
+>
+> * Die aktuelle Wiedergabe pausiert werden.
+> * Die aktuelle Leseposition erhalten bleiben.
+> * Die Beschriftung der Schaltfläche in „Fortsetzen“ geändert werden.
+> * Das Pause-Icon durch ein Wiedergabe-Icon ersetzt werden.
+>
+> Beim Klick auf „Fortsetzen“ soll:
+>
+> * Die Wiedergabe an der bisherigen Position fortgesetzt werden.
+> * Die Beschriftung wieder in „Pause“ geändert werden.
+>
+> Sobald die Wiedergabe vollständig beendet oder über die erweiterten Einstellungen gestoppt wurde, soll die Schaltfläche automatisch wieder das ursprüngliche Lautsprecher-Icon und die Beschriftung „Vorlesen“ anzeigen.
+> Erweiterte Einstellungen
+> Das Bedienungsfeld „Alle Hilfen“ soll weiterhin vollständig erhalten bleiben.
+> Sämtliche bisherigen Funktionen und Einstellmöglichkeiten sollen unverändert zur Verfügung stehen:
+>
+> * Start, Pause und Fortsetzen
+> * Stopp
+> * Vorheriger Absatz
+> * Nächster Absatz
+> * Lesegeschwindigkeit
+> * Stimmauswahl
+> * Hervorhebung des vorgelesenen Absatzes, sofern aktiviert
+> * Alle weiteren bestehenden Bedienungshilfen
+>
+> Das erweiterte Bedienungsfeld soll sich ausschließlich dann öffnen, wenn der Besucher es ausdrücklich über „Alle Hilfen“ aufruft.
+> Das Öffnen oder Schließen des Bedienungsfeldes darf eine laufende oder pausierte Vorlesefunktion nicht unterbrechen.
+> Synchronisierung der Bedienelemente
+> Die Schnellfunktion in der horizontalen Werkzeugleiste und die Vorlesesteuerung innerhalb von „Alle Hilfen“ müssen jederzeit vollständig synchronisiert sein.
+> Beispiele:
+>
+> * Wird die Wiedergabe über die Werkzeugleiste gestartet, muss das erweiterte Bedienungsfeld beim späteren Öffnen den korrekten Wiedergabestatus anzeigen.
+> * Wird die Wiedergabe innerhalb von „Alle Hilfen“ pausiert, muss die Schaltfläche in der horizontalen Werkzeugleiste „Fortsetzen“ anzeigen.
+> * Wird die Wiedergabe innerhalb von „Alle Hilfen“ gestoppt, muss die Schaltfläche wieder „Vorlesen“ anzeigen.
+> * Änderungen an Stimme und Geschwindigkeit müssen weiterhin von beiden Bedienmöglichkeiten berücksichtigt werden.
+>
+> Verwende dafür den bereits vorhandenen zentralen Wiedergabestatus. Entwickle keine zweite unabhängige Vorlesefunktion.
+> Gestaltung
+> Die Schaltfläche soll sich weiterhin harmonisch in das bestehende Design der Werkzeugleiste einfügen.
+> Während der aktiven Wiedergabe darf sie dezent hervorgehoben werden, sofern dies zum gewählten Design passt und ausreichende Farbkontraste gewährleistet bleiben.
+> Die Breite der Schaltfläche sollte möglichst konstant bleiben, damit sich die übrigen Elemente der Werkzeugleiste beim Wechsel zwischen „Vorlesen“, „Pause“ und „Fortsetzen“ nicht verschieben.
+> Barrierefreiheit
+> Berücksichtige weiterhin WCAG 2.2 AA als Entwicklungsziel.
+> Insbesondere:
+>
+> * Vollständige Tastaturbedienbarkeit.
+> * Verständliche und dynamisch aktualisierte zugängliche Beschriftungen.
+> * Screenreader-Kompatibilität.
+> * Sichtbare Fokusmarkierungen.
+> * Keine unbeabsichtigten Fokuswechsel.
+> * Keine automatische Öffnung von Dialogen.
+> * Keine automatische Wiedergabe beim Seitenaufruf.
+> * Korrekte Rückkehr zum Ausgangszustand bei Wiedergabeende oder Fehlern.
+>
+> Bei fehlender Browserunterstützung oder nicht verfügbaren geeigneten Stimmen soll ein verständlicher Hinweis ausgegeben werden, ohne automatisch das gesamte Bedienungsfeld zu öffnen.
+> Geltungsbereich
+> Diese Änderung betrifft ausdrücklich die Darstellungsvariante „Leiste über der Navigation“ und dort die direkt sichtbare Schaltfläche „Vorlesen“.
+> Die Änderung muss mit allen vier Design-Presets funktionieren.
+> Alle anderen Darstellungsvarianten, Funktionen, Einstellungen und Gestaltungsmöglichkeiten der Barrierefreiheits-Werkzeugleiste sollen unverändert erhalten bleiben.
+> Prüfe zunächst die bestehende Implementierung und setze die Änderung möglichst gezielt und ohne unnötige strukturelle Umbauten um.
+> Führe anschließend die entsprechenden Funktionstests durch, aktualisiere die betroffenen automatisierten Tests, die Dokumentation und den Changelog.
+> Ziel ist eine möglichst intuitive Bedienung: Ein Klick startet das Vorlesen, ein weiterer Klick pausiert es und der nächste Klick setzt es fort. Erweiterte Einstellungen werden nur bei Bedarf geöffnet.
+
+| Punkt | Umsetzung (zur Freigabe 18) |
+|---|---|
+| Schnellfunktion | Start → „Pause“ → „Fortsetzen“ mit Lautsprecher-, Pause- und Wiedergabesymbol; Bedienfeld bleibt zu, Fokus bleibt auf der Schaltfläche |
+| Synchronisierung | ein Wiedergabestatus in `speech.js` (`idle`, `playing`, `paused`); Leiste und „Alle Hilfen“ zeigen ihn beide; keine zweite Vorlesefunktion |
+| Hinweise | ohne Sprachausgabe oder Stimme, bei Abbruch: Zeile in der Leiste und Ansage, Bedienfeld bleibt zu; Online-Stimmen weiter nur nach Rückfrage in „Alle Hilfen“ |
+| Gestaltung | Breite konstant (drei Beschriftungen im selben Feld), während der Wiedergabe hervorgehoben wie ein gewählter Zustand |
+| Andere Varianten | unverändert (keine Schnellschaltfläche) |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

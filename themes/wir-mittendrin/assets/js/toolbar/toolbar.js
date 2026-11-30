@@ -254,7 +254,17 @@ function init() {
 	/* Vorlesen (Modul erst beim ersten Start) */
 	const slot = root.querySelector( '[data-vwt-speech-slot]' );
 	const status = root.querySelector( '[data-vwt-speech-status]' );
-	const startSpeech = async () => {
+	// Schnellschaltfläche der Leiste (Änderung W-1) mit Hinweiszeile; beide zeigen denselben
+	// Status wie das Bedienfeld, es gibt nur eine Vorlesefunktion.
+	const quick = root.querySelector( '[data-vwt-speech-quick]' );
+	const hint = root.querySelector( '[data-vwt-speech-hint]' );
+	const showHint = ( text ) => {
+		if ( hint ) {
+			hint.textContent = text;
+			hint.hidden = ! text;
+		}
+	};
+	const ensureSpeech = async () => {
 		if ( ! speech ) {
 			const m = await import( cfg.urls.speech );
 			speech = m.createSpeech( {
@@ -262,21 +272,54 @@ function init() {
 				voice: state.voice,
 				online: !! cfg.speechOnline,
 				t,
-				onStatus: ( text ) => ( status.textContent = text ),
+				onStatus: ( text, kind ) => {
+					status.textContent = text;
+					// Bedienfeld zu: Meldung über die Live-Region, Hinweise sichtbar in der Leiste.
+					if ( panel.hidden ) {
+						say( text );
+						if ( kind === 'warn' ) {
+							showHint( text );
+						}
+					}
+				},
 				onReady: ( ui ) => slot.replaceChildren( ui ),
 				onSettings: ( rate, voice ) => {
 					state.rate = rate;
 					state.voice = voice;
 					persist();
 				},
+				onChange: ( now ) => {
+					quick?.setAttribute( 'data-state', now );
+					// Hervorhebung während der Wiedergabe wie eine Hauptschaltfläche.
+					quick?.classList.toggle(
+						'vwt-button--primary',
+						now === 'playing'
+					);
+					quick
+						?.querySelectorAll( '[data-for]' )
+						.forEach( ( el ) =>
+							el.toggleAttribute(
+								'data-on',
+								el.dataset.for === now
+							)
+						);
+					if ( now === 'playing' ) {
+						showHint( '' );
+					}
+				},
 			} );
 		}
-		speech.start();
+		return speech;
 	};
 	root.querySelector( '[data-vwt-speech-start]' )?.addEventListener(
 		'click',
-		startSpeech
+		async () => ( await ensureSpeech() ).start()
 	);
+	// Kein Öffnen des Bedienfelds, kein Fokuswechsel: starten, anhalten, fortsetzen.
+	quick?.addEventListener( 'click', async () => {
+		showHint( '' );
+		( await ensureSpeech() ).toggle();
+	} );
 
 	/* Aufklappen (Disclosure, §6.2): Escape schließt, Fokus zurück. */
 	const openers = [ ...document.querySelectorAll( '[data-vwt-open]' ) ];
@@ -314,18 +357,6 @@ function init() {
 			closeAndReturn();
 		}
 	} );
-	root.querySelector( '[data-vwt-speech-quick]' )?.addEventListener(
-		'click',
-		( e ) => {
-			if ( panel.hidden ) {
-				setOpen(
-					true,
-					root.querySelector( '.vwt-opener--more' ) || e.currentTarget
-				);
-			}
-			startSpeech();
-		}
-	);
 
 	/* Smartphone: Eintrag im mobilen Menü oder Schaltfläche am Rand (§6.1). */
 	const home = panel.parentElement;

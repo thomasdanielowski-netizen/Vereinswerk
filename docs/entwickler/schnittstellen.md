@@ -402,4 +402,6 @@ Konzept: [docs/konzepte/werkzeugleiste.md](../konzepte/werkzeugleiste.md).
 
 **Dateien:** `assets/js/toolbar/head.js` (inline im `<head>`, ≤ 1 KB), `toolbar.js` und `state.js` (Skriptmodul), `speech.js` und `guide.js` (bei Nutzung nachgeladen), `assets/css/toolbar.css`, `toolbar-contrast.css` (bei Nutzung). Budget: `node tools/check-toolbar-budget.mjs`.
 
+**Vorlesen (`assets/js/toolbar/speech.js`, Änderung W-1):** `createSpeech( { rate, voice, online, t, onStatus, onReady, onSettings, onChange } )` gibt `{ start( { focus } ), stop, pause, resume, toggle, state }` zurück. `state()` liefert `idle`, `playing` oder `paused`; `onChange( state )` meldet jeden Wechsel (auch Ende und Fehler, dann `idle`). `onStatus( text, kind )` mit `kind` `info` oder `warn` (Hinweis ohne API, ohne Stimme, Abbruch, Rückfrage nötig). `toggle()` ist die Schnellschaltfläche der Leiste (`[data-vwt-speech-quick]`, Zustand in `data-state`, sichtbare Beschriftung `[data-on]`) und startet ohne Fokuswechsel; die Steuerung im Bedienfeld nutzt dieselben Methoden. Hinweise ohne Bedienfeld stehen in `[data-vwt-speech-hint]`.
+
 **Hauptmenü (OE-11):** `assets/js/nav-fit.js` wird inline nach dem Hauptmenü ausgegeben und setzt `vw-nav-collapsed`, wenn die Menüpunkte nicht in eine Zeile passen; dann zeigt der Kopf den Menü-Button.
