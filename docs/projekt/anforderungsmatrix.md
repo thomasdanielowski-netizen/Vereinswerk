@@ -376,3 +376,4 @@ Stand: Phase 7 (29.11.2026), aus dem Backlog neu berechnet (Einträge A und E; P
 | 30.11.2026 | Freigabe 17: Teilphase 7b abgenommen; Teststatus W01–W13 unverändert |
 | 30.11.2026 | Änderung W-1 (0.10.1): W03.21–W03.24 neu (Schnellfunktion „Vorlesen“ in der Leiste); W03 jetzt 24 Einträge |
 | 30.11.2026 | Änderung K-1 (0.10.2): A15.33–A15.36 neu (Kopfbereich beim Scrollen); A15 jetzt 36 Einträge; neue Tests T-UNIT-HEADER-STICKY, T-E2E-HEADER-STICKY, T-VIS-HEADER-STICKY |
+| 30.11.2026 | Freigabe 15 und 18: Phase 7, W-1 und K-1 abgenommen; Teststatus unverändert |

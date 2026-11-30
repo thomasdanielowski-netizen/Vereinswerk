@@ -486,7 +486,7 @@ Wortlaut: „habe getestet alles funktioniert jetzt. können wir die offenen ent
 | ADR-021, ADR-023 | **entschieden**: Demo-Entfernung nur für Unverändertes und nirgends Verwendetes (Vorschau, Papierkorb, Medien nach zweiter Bestätigung, Übernehmen als eigener Inhalt; gilt auch für Beispieldaten der Module und das Importpaket); Abnahme jedes Designs an einer vollständigen Demo-Webseite (17 Seitentypen, 4 Breiten), Bewertungsbogen von Claude vorausgefüllt („emuliert“), Bewertung durch den Auftraggeber |
 | Phase 7 | beginnt nach Plan auf Branch `claude/phase-7-demos`; Version am Ende 0.9.0 |
 
-## Freigabe 15 – Phase 7 (ausstehend)
+## Freigabe 15 – Phase 7 (erteilt am 30.11.2026, siehe „Freigabe 15 und 18“)
 
 Vorgelegt mit dem [Bericht Phase 7](../berichte/phase-7.md) (Version 0.9.0, 29.11.2026). Zur Entscheidung stehen:
 
@@ -724,6 +724,29 @@ Wortlaut: „Freigabe 17 ok, Empfehlungen übernehmen“. Grundlage: Bericht `do
 | Einstellungen | Logogröße, Innenabstand, Schatten, Linie (Expertenmodus, leer = Design) mit echter Vorschau „beim Scrollen“ |
 | Barrierefreiheit | Sprungmarken und Fokus nicht verdeckt (Adminleiste und Werkzeugleiste eingerechnet), Schriftstufen bis 200 % ohne Abschneiden, Kontrastmodi, reduzierte Bewegung |
 | Normaler Kopfbereich | unverändert |
+
+### Freigabe 15 und Freigabe 18 (30.11.2026)
+
+Wortlaut: „können wir die offenen fragen durchgehen?“; die Entscheidungen sind die Antworten des Auftraggebers auf die Auswahlfragen im Chat (jeweils die empfohlene Option, außer bei der Bewertung der Designs). Grundlage: Berichte `docs/berichte/phase-7.md` §8 und `docs/berichte/phase-7b.md` §10–§11, CI-Läufe 46374354417 und 46385603937 (je 17/17).
+
+| Punkt | Entscheidung |
+|---|---|
+| Phase 7 (Freigabe 15) | **freigegeben**; die in Phase 7 umgesetzten Einträge sind abgenommen |
+| Änderungen W-1 und K-1, Version 0.10.2 (Freigabe 18) | **freigegeben** |
+| Tradition A17–A19 (OE-10) | alle drei **beibehalten** (Schleier 60 %, Seitentitel in Dunkelorange, Spenden-Button zwischen 600 und 1199 px) |
+| Klarheit, Kopfbereich beim Scrollen | nur die Hauptzeile; die Infoleiste bleibt oben auf der Seite |
+| Tradition, Logo beim Scrollen | 56 px, Kopf 80 px |
+| Schatten und Linie beim Scrollen | Schatten bei Gemeinschaft, Lebensfreude und Tradition, Linie bei Klarheit |
+| Vorlesen in der Leiste (W-1) | Hervorhebung nur während der Wiedergabe; Hinweiszeile wie umgesetzt |
+| Vorlesen auf Smartphones | **keine** Schnellfunktion; Vorlesen bleibt im Bedienfeld |
+| Silbentrennung in Überschriften | **nur lange Wörter** trennen (Anlass „au-ßen“ in der H1 der Tradition-Demo) → Nachbesserung 0.10.3 |
+| Tradition-Demo, Hauptmenü | **5 Menüpunkte** wie die Referenz → Nachbesserung 0.10.3 |
+| Beitragstabelle der Klarheit-Demo (Mitgliedsbeiträge) | auf Smartphones **als Karten** (je Zeile eine Karte) → Nachbesserung 0.10.3. Hinweis: In der Frage stand „je Beitrag ein Block“; gemeint war die Tabelle der Mitgliedsbeiträge |
+| „Hello world!“ beim Demo-Import | unveränderten Beispielbeitrag **auf Entwurf setzen**, beim Entfernen der Demo wiederherstellen → Nachbesserung 0.10.3 |
+| Nutzertests Runde 1 und 2 | in **Phase 8** zusammen mit Runde 3; Unterlagen auf den aktuellen Stand bringen |
+| Bewertung der vier Designs | trägt der Auftraggeber **selbst** in die Bögen `docs/designs/abnahme/` ein; bleibt offen |
+| Branch | **Pull Request** nach `main` anlegen; zusammenführen tut der Auftraggeber |
+| Phase 8 | **Plan vorlegen** (ohne Umsetzung) |
 
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 

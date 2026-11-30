@@ -5,7 +5,7 @@
 | Phase | 7b-2 – Umsetzung der Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, Freigabe 16) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-7b-werkzeugleiste` |
-| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün · **Nachträge §10: Änderung W-1 (0.10.1) und §11: Änderung K-1 (0.10.2), Freigabe 18 ausstehend** |
+| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün · **Nachträge §10: Änderung W-1 (0.10.1) und §11: Änderung K-1 (0.10.2), freigegeben mit Freigabe 18 (30.11.2026)** |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe | **erteilt (Freigabe 17, 30.11.2026)** – „Freigabe 17 ok, Empfehlungen übernehmen“ |
 

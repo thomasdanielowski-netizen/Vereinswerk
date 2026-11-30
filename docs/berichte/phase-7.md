@@ -7,7 +7,7 @@
 | Branch | `claude/phase-7-demos` (von `claude/phase-6b-formulare` mit dem Importpaket aus `claude/migration-wir-mittendrin`) |
 | Stand | Version **0.9.0**; CI-Lauf **46273668244** (Baseline neu, danach drei Befunde behoben) und Prüflauf **46277270037**: **17 von 17 Jobs grün**; Abschlusslauf **46299236219**: **17 von 17 Jobs grün** (Abschnitt 4) |
 | Verfasst von | Claude (Projektteam) |
-| Freigabe | **ausstehend (Freigabe 15)** |
+| Freigabe | **erteilt (Freigabe 15, 30.11.2026)**; Entscheidungen in `docs/projekt/ergaenzungen-freigaben.md`, Abschnitt „Freigabe 15 und Freigabe 18“ |
 
 > **Hinweis zum Teststatus:** Alle Tests in diesem Bericht sind automatisiert. Sie liefen lokal (PHP 8.3, SQLite) und in der CI in nachgebildeten Browsern (Chromium, Firefox, WebKit), also „emuliert“. Es gab keine Tests mit Menschen, keine Screenreader und keine echten Geräte. Die Bewertungsbögen der Designs hat Claude **vorausgefüllt**; die Bewertung triffst du. Die Live-Seite www.wir-mittendrin.de wurde in Phase 7 **nicht** erneut abgerufen; verglichen wurde mit den gespeicherten Messwerten aus Phase 1b.
 
