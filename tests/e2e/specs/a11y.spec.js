@@ -44,7 +44,8 @@ test.describe( 'Barrierefreiheit (axe)', () => {
 			browserName !== 'chromium',
 			'Umfangreiche axe-Prüfung nur in Chromium.'
 		);
-		test.setTimeout( 600_000 );
+		// Rund 30 Bildschirme × 2 Modi × 4 Breiten: in der CI zuletzt 9,5 bis über 10 Minuten.
+		test.setTimeout( 1_200_000 );
 		const routes = [
 			'/',
 			'/inhalte',
