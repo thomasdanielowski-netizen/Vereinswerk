@@ -35,6 +35,7 @@
 		"seed:review": "node tools/local-env/seed-review-site.mjs",
 		"check:previews": "node tools/patterns/check-previews.mjs",
 		"check:toolbar-budget": "node tools/check-toolbar-budget.mjs",
+		"check:secrets": "node tools/check-secrets.mjs",
 		"check": "npm run check:requirements && npm run check:kernel && npm run check:theme-json && npm run check:previews && npm run check:toolbar-budget && npm run check:manifest-strings && npm run check:contrast && npm run check:backlog",
 		"zip": "npm run build && node tools/build-zip.mjs",
 		"i18n": "node tools/i18n/build.mjs",

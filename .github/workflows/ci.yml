@@ -235,8 +235,28 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node tools/build-zip.mjs
+      - name: Secret-Scan der Installationspakete (T-SEC-SECRETS)
+        run: node tools/check-secrets.mjs --dist
       - run: node tools/local-env/local-env.mjs setup
       - run: tools/local-env/check-packages.sh
+
+  # Phase 8-2 (Freigabe 19): Abhängigkeiten und Zugangsdaten, ohne fremde Dienste außer den
+  # Paketregistern selbst (Advisory-Datenbanken von Packagist und npm).
+  security:
+    name: Sicherheit (Abhängigkeiten, Secret-Scan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', coverage: none, tools: composer }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - name: Bekannte Schwachstellen in PHP-Abhängigkeiten (T-SEC-DEPS)
+        run: composer audit --no-interaction --locked
+      - name: Bekannte Schwachstellen in ausgelieferten npm-Abhängigkeiten (T-SEC-DEPS)
+        run: npm audit --omit=dev --audit-level=low
+      - name: Secret-Scan des Repositorys (T-SEC-SECRETS)
+        run: node tools/check-secrets.mjs
 
   # Seit Teilphase 6b blockierend (ADR-024): Aktivierung und Formularmodul auf MariaDB.
   wp-env-mariadb:
