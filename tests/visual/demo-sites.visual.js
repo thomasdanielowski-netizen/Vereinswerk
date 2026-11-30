@@ -291,6 +291,37 @@ async function open( page, url ) {
 	}
 }
 
+/** Anfragen der aktuellen Seite ohne Antwort (für die Meldung von `within`). */
+const pending = new Set();
+
+/**
+ * Einen Schritt höchstens `ms` Millisekunden abwarten. Bleibt er hängen, scheitert der Test mit
+ * dem Namen des Schritts statt nach 20 Minuten ohne Hinweis (Läufe 46424584418, 46429641741).
+ *
+ * @param {string}           label Schritt.
+ * @param {Promise<unknown>} work  Ablauf.
+ * @param {number}           ms    Grenze.
+ */
+function within( label, work, ms = 60_000 ) {
+	let timer;
+	return Promise.race( [
+		work,
+		new Promise( ( resolve, reject ) => {
+			timer = setTimeout(
+				() =>
+					reject(
+						new Error(
+							`Hängt: ${ label } (${ ms } ms); offene Anfragen: ${
+								[ ...pending ].join( ', ' ) || 'keine'
+							}`
+						)
+					),
+				ms
+			);
+		} ),
+	] ).finally( () => clearTimeout( timer ) );
+}
+
 for ( const set of SETS ) {
 	test( `Demo-Webseite ${ set } (T-VIS-SITE-${ set.toUpperCase() })`, async ( {
 		browser,
@@ -328,6 +359,14 @@ for ( const set of SETS ) {
 					} );
 					const page = await context.newPage();
 					const external = [];
+					pending.clear();
+					page.on( 'request', ( req ) => pending.add( req.url() ) );
+					page.on( 'requestfinished', ( req ) =>
+						pending.delete( req.url() )
+					);
+					page.on( 'requestfailed', ( req ) =>
+						pending.delete( req.url() )
+					);
 					page.on( 'request', ( req ) => {
 						const url = new URL( req.url() );
 						if (
@@ -372,18 +411,26 @@ for ( const set of SETS ) {
 							'*,*::before,*::after{transition:none!important;animation:none!important}',
 					} );
 					// Verzögert geladene Bilder laden, dann zurück nach oben.
-					await page.evaluate( async () => {
-						for (
-							let y = 0;
-							y < document.body.scrollHeight;
-							y += 700
-						) {
-							window.scrollTo( 0, y );
-							await new Promise( ( r ) => setTimeout( r, 30 ) );
-						}
-						window.scrollTo( 0, 0 );
-					} );
-					await page.evaluate( () => document.fonts.ready );
+					await within(
+						`Scrollen ${ where }`,
+						page.evaluate( async () => {
+							for (
+								let y = 0;
+								y < document.body.scrollHeight;
+								y += 700
+							) {
+								window.scrollTo( 0, y );
+								await new Promise( ( r ) =>
+									setTimeout( r, 30 )
+								);
+							}
+							window.scrollTo( 0, 0 );
+						} )
+					);
+					await within(
+						`Schriften ${ where }`,
+						page.evaluate( () => document.fonts.ready )
+					);
 					expect
 						.soft( external, `fremde Hosts ${ where }` )
 						.toEqual( [] );
@@ -393,12 +440,9 @@ for ( const set of SETS ) {
 							window.innerWidth
 					);
 					expect.soft( overflow, `Überlauf ${ where }` ).toBe( 0 );
-					await nachbesserungen(
-						page,
-						set,
-						target.key,
-						width,
-						where
+					await within(
+						`Nachbesserungen ${ where }`,
+						nachbesserungen( page, set, target.key, width, where )
 					);
 					const broken = await page.evaluate( () =>
 						[ ...document.images ]
@@ -414,9 +458,12 @@ for ( const set of SETS ) {
 						.soft( broken, `kaputte Bilder ${ where }` )
 						.toEqual( [] );
 					if ( CHECK_WIDTHS.includes( width ) ) {
-						const axe = await new AxeBuilder( { page } )
-							.withTags( TAGS )
-							.analyze();
+						const axe = await within(
+							`axe ${ where }`,
+							new AxeBuilder( { page } )
+								.withTags( TAGS )
+								.analyze()
+						);
 						const severe = axe.violations
 							.filter( ( v ) =>
 								[ 'serious', 'critical' ].includes( v.impact )
@@ -445,6 +492,7 @@ for ( const set of SETS ) {
 							);
 					}
 					await page.screenshot( {
+						timeout: 60_000,
 						path: path.join(
 							SHOTS,
 							`${ set }-${ target.key }-${ width }.jpg`
