@@ -283,6 +283,10 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 | PHPUnit `StickyHeaderTest` (neu, 5) | bestanden; PHPUnit gesamt **317/317** |
 | Bildvergleich `sticky-header.visual.js` (neu) | Referenzbilder aus der CI (`[visual-baseline]`), siehe 11.4 |
 | Lint JS/CSS/PHP, PHPStan, `npm run check` | bestanden |
+| E2E gesamt Chromium (lokal) | **129/129 bestanden** |
+| Paketprüfung (`check-packages.sh`) | Pakete installiert, Theme Check ohne Pflichtverstöße, Plugin Check ohne Fehler (zugelassen: „Update URI“) |
+
+**Dabei gefunden und behoben:** Beim Aufruf mit Sprungmarke scrollte der Browser, bevor die Höhe des kompakten Kopfes feststand; ohne Logo (Wechsel nur im Innenabstand) meldete der Größenbeobachter die Änderung nicht. Jetzt: kompakter Zustand ohne Übergang beim Laden, Sprungziel neu ausgerichtet, Beobachtung der vollen Höhe. Der Test prüft beide Fälle.
 
 ### 11.3 Fragen zur Freigabe 18
 
