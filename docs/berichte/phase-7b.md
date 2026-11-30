@@ -5,7 +5,7 @@
 | Phase | 7b-2 – Umsetzung der Barrierefreiheits-Werkzeugleiste für Besucher (Ergänzung W, Freigabe 16) |
 | Zeitraum | 29.11.2026 |
 | Branch | `claude/phase-7b-werkzeugleiste` |
-| Stand | Version 0.10.0; CI siehe Abschnitt 4 |
+| Stand | Version 0.10.0; CI-Lauf 46331957216: 17/17 Jobs grün |
 | Verfasst von | Claude (Projektteam) |
 | Freigabe | **ausstehend (Freigabe 17)** |
 
@@ -133,7 +133,8 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 | E2E Firefox und WebKit, neue Specs (lokal) | **26 / 26** (`toolbar`) und **6 / 6** (`toolbar-admin`) |
 | Größenbudget | Kopf-Skript 818 B (≤ 1 KB), CSS 3,9 KB, JS 4,0 KB gzip (≤ 4 / 6 KB) |
 | Lint, PHPCS, PHPStan, `npm run check` | ohne Fehler |
-| CI | wird nach dem Lauf nachgetragen |
+| CI | Lauf 46324934328 (`[visual-baseline]`): 16/17, PHPUnit unter PHP 8.5 rot (`setAccessible()` veraltet); Bildvergleich deckte eine ungewollte Textänderung in Vorlagen auf (Abschnitt 5). Lauf 46328662399 (`[visual-baseline]`): **17/17**, Referenzbilder neu erzeugt. Kontrolllauf **46331957216 ohne Marker: 17/17 Jobs grün** |
+| Referenzbilder | 40 neu (Werkzeugleiste), 370 aktualisiert: Verwaltung (neuer Menüpunkt), Kopfbereiche mit Menü-Button bei Umbruch (OE-11), Demos mit eingeschalteter Leiste. Etwa 190 Vorlagenbilder weichen nur um Subpixel bzw. 1 px Höhe ab; in Stichproben ohne sichtbaren Unterschied, Ursache nicht eindeutig (Schriftglättung oder Rundung der neuen Schriftgrößen-Regel) |
 
 ---
 
@@ -190,4 +191,4 @@ Einzelheiten je Test-ID: `docs/tests/testkatalog.md`, Abschnitt „Ergebnisse Te
 | `444b20b` | Plugin: Sprachfassungen, Block, Slider, Datenschutz; Vorlage „Seite in Einfacher Sprache“ |
 | `0f1282c` | Verwaltung mit Vorschau, Hinweise in Cockpit, Assistent und Editor |
 | `bcc73f9` | Demos mit Leiste, Übersetzungen |
-| (folgende) | Tests, Version 0.10.0, Doku, Bericht, Referenzbilder |
+| `4e9f4c5` … `4fe9180` | Tests, Version 0.10.0, Doku, Backlog, Bericht, Korrekturen aus der CI, Referenzbilder |

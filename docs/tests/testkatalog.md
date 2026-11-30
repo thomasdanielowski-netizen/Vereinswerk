@@ -874,7 +874,7 @@ Geprüft wurden nur die klickbaren Entwürfe (`docs/ux/werkzeugleiste/`, `docs/u
 
 ## Ergebnisse Teilphase 7b-2 (29.11.2026): Barrierefreiheits-Werkzeugleiste, Version 0.10.0
 
-Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Ergebnis im Bericht `docs/berichte/phase-7b.md`). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit); Vorlesen mit **nachgebildeter** Sprachausgabe.
+Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf 46331957216: 17/17 Jobs grün; Referenzbilder aus Lauf 46328662399). Alle Browser-Tests laufen **emuliert** (Playwright: Chromium, Firefox, WebKit); Vorlesen mit **nachgebildeter** Sprachausgabe.
 
 | Test | Umfang des Nachweises |
 |---|---|
