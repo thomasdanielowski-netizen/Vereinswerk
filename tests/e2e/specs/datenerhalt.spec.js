@@ -33,7 +33,7 @@ test.describe( 'Datenerhalt der Module (Phase 8-1)', () => {
 		const easy = await create( 'pages', {
 			title: 'Erhalt – Leichte Sprache',
 			content:
-				'<!-- wp:paragraph --><p>Leicht gesagt.</p><!-- /wp:paragraph -->',
+				'<!-- wp:paragraph --><p>Leicht gesagt, das bleibt so.</p><!-- /wp:paragraph -->',
 		} );
 		const page = await create( 'pages', {
 			title: 'Erhalt – Ausgangsseite',

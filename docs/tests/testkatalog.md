@@ -939,3 +939,22 @@ Lokal auf der Testumgebung (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Kon
 | Bildvergleich gesamt | 296 geänderte Referenzbilder durchgesehen: alle erwartet (Zeilenumbrüche durch die Silbentrennung, Karten, Tradition-Menü, Demo-Beitragslisten ohne „Hello world!“) |
 | E2E gesamt | Chromium lokal 128/129 (der eine Fehlschlag ist ein Zustand der lokalen Umgebung, allein und in der CI grün); CI in drei Browsern grün |
 | `T-MAN-*` (echte Geräte, Screenreader, Zoom 400 %) | **nicht durchgeführt** (Phase 8) |
+
+## Ergebnisse Phase 8, Pakete 8-0 bis 8-3 (30.11.2026, Zwischenstand)
+
+Lokal (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf: siehe Zwischenbericht `docs/berichte/phase-8-zwischenbericht.md`). Alle Browser-Tests laufen **emuliert**. Manuelle Prüfungen und Nutzertests sind **nicht durchgeführt**; sie werden vom Auftraggeber organisiert (Freigabe 19, Matrix `docs/tests/manuell.md`).
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-SEC-PREVIEW` | `SecurityAuditTest`: Vorschau nur mit Anmeldung, `edit_theme_options` und gültigem Nonce; Klasse der Scroll-Vorschau ohne gültige Vorschau wirkungslos |
+| `T-SEC-NONCE-CSRF` | `SecurityAuditTest`: Reihenfolge ändern nur mit Nonce und Recht (die einzige schreibende Admin-Aktion; keine AJAX-Aktionen) |
+| `T-SEC-XSS` | `SecurityAuditTest`: alle dynamischen Blöcke von Theme und Plugin mit Angriffswerten in jedem Text-Attribut |
+| `T-SEC-PERSON-DATA` | zusätzlich `SecurityAuditTest::test_s1_…`: Kontaktdaten nicht über die Blockbindung `core/post-meta` (Befund S-1) |
+| `T-SEC-DEPS`, `T-SEC-SECRETS` | CI-Job „Sicherheit“: `composer audit`, `npm audit --omit=dev`, `tools/check-secrets.mjs`; Secret-Scan der ZIPs im Paket-Job |
+| `T-SEC-UPDATE-SIGNATURE` | zusätzlich: eigene Pakete nur über HTTPS, kein Zurückstufen (`SignatureVerifierTest`) |
+| `T-MAN-SEC-AUDIT` | durchgeführt durch Claude (Freigabe 19, kein externer Audit): `docs/berichte/phase-8-sicherheitsaudit.md`, 0 kritisch/hoch, 1 mittel, 3 niedrig – alle behoben |
+| `T-PERF-LIGHTHOUSE` | `tools/perf/lighthouse.mjs`, 32 Messungen (emuliert): Computer 98–100; mobil 9 von 16 Seiten mit LCP über 2,5 s. Protokoll `docs/berichte/phase-8/lighthouse-messung.md`; CI-Job „Performance“ (nicht blockierend) |
+| `T-PERF-BUDGET-ASSETS` | aus derselben Messung: JS 22–28 kB, CSS 16–25 kB (gzip) auf allen Seiten |
+| `T-PERF-HERO-IMAGE` | `HeroImageTest` (3): erstes Cover-Bild mit `fetchpriority="high"`, ohne `loading`, mit `srcset`; danach Laden bei Bedarf |
+| `T-E2E-THEME-SWITCH`, `T-E2E-PLUGIN-DEACTIVATE` | zusätzlich Modulanteil: `datenerhalt.spec.js` (Projekte, Personen, Sprachfassung, SEO-Beschreibung unverändert) |
+| `T-MAN-EXTREME-CONTENT` (automatisierter Teil) | `extremdaten.spec.js` bei 390 und 1440 px: langer Titel und Wort, fehlendes Bild, breite Tabelle, 40 Projekte, viele Beiträge, leeres Archiv, Suche ohne Treffer. Befund: überlange Wörter im Fließtext (1591 px Überlauf) → `overflow-wrap` behoben |
