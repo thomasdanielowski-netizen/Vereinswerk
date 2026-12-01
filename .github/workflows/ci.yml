@@ -64,6 +64,8 @@ jobs:
         run: node tools/check-zip.mjs
       - name: Vorlagenprüfung (T-UNIT-PATTERN-LINT)
         run: node tools/check-patterns.mjs
+      - name: Handbücher (Bilder, Sprungmarken, Bezeichnungen der Oberfläche)
+        run: node tools/handbuch/check-handbuch.mjs
       - uses: actions/upload-artifact@v4
         with: { name: pakete, path: dist/ }
 

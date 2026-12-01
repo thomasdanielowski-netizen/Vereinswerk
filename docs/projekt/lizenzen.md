@@ -35,6 +35,7 @@ Lizenzen laut `npm view <paket> license`, abgefragt am 27.11.2026 (angegeben ist
 | `@wordpress/e2e-test-utils-playwright` – Auslieferung: Entwicklung | 3.3.0 | GPL-2.0-or-later | ja | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | `@playwright/test` – Auslieferung: Entwicklung | 1.65.1 | Apache-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | `@axe-core/playwright` – Auslieferung: Entwicklung | 4.14.1 | MPL-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
+| `markdown-it` – Auslieferung: Entwicklung (PDF der Handbücher) | 14.3.3 | MIT | ja | npm-Registry | Lizenz laut Paket geprüft (01.12.2026) |
 | `@lhci/cli` (Lighthouse CI) – Auslieferung: Entwicklung | 0.16.1 | Apache-2.0 | Bewertung zu prüfen; nur Entwicklung | npm-Registry | geplant, Lizenz laut Registry geprüft |
 | ESLint, Stylelint, Prettier, Jest – Auslieferung: Entwicklung | über `@wordpress/scripts` | zu prüfen | zu prüfen | – | geplant, Lizenz zu prüfen |
 | `smtp-server` (SMTP-Testempfänger, ADR-024) – Auslieferung: Entwicklung | 3.21.7 | MIT-0 | ja | npm-Registry | **verwendet** (Teilphase 6b) |
@@ -106,6 +107,7 @@ Stand 28.11.2026 (Phase 3). **Quelle:** Repository `google/fonts`, fester Commit
 | Vorlagenvideo `themes/wir-mittendrin/assets/videos/vorlage.mp4` (52 KB, ohne Ton) und Standbild `vorlagen/video-poster.jpg` | Phase 5a | CC0 (selbst erzeugt) | ja | mit FFmpeg aus synthetischen Quellen (`lavfi`, Farbverläufe und Formen) erzeugt, H.264; Standbild = Bild bei Sekunde 2; kein fremdes Material | **ausgeliefert** |
 | Vorschaubilder der Vorlagen `themes/wir-mittendrin/assets/previews/*.webp` (113 Dateien, 0,55 MB) und `manifest.json` | Phase 5b | GPL-2.0-or-later (Teil des Themes) | ja | Bildschirmfotos der eigenen Vorlagen im Design „Gemeinschaft“, erzeugt mit `tools/patterns/previews.mjs`; enthalten nur die oben genannten eigenen Platzhalterbilder, eigene Schriften (OFL, siehe oben) und Beispieltexte | **ausgeliefert** |
 | Test-PDF `tests/fixtures/files/satzung.pdf` (193 Byte) | Phase 5b | CC0 (selbst erstellt, leere Seite) | ja | minimale PDF-Datei für die E2E-Tests des Blocks „Downloads“; nur Testdaten, nicht im Produkt | **vorhanden** |
+| Bildschirmfotos der Handbücher `docs/anwender/bilder/*.png, *.jpg` | 01.12.2026 | GPL-2.0-or-later (eigene Aufnahmen der Oberfläche von WordPress und Wir-mittendrin) | ja | erzeugt mit `tools/handbuch/screenshots.mjs` aus einer Testinstallation mit der Demo „Tradition“ (selbst erstellte Platzhalterbilder, CC0) und WordPress-Oberfläche (GPL); keine Vereins- oder Personendaten | **vorhanden** |
 
 ## 7. Referenz-Ressourcen „Wir mittendrin e. V.“
 

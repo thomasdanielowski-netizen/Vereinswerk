@@ -206,7 +206,7 @@ Zuordnung jeder Einzelkomponente (Namen gemäß Plan §4–§12, z. B. Design-Ma
 | Build/CI (allgemein) | Build/CI | 8 | A44.10–A44.11, A45.04, A45.07–A45.11 | 2, 3, 4a, 4b, 5, 6, 7, 8, 9 |
 | GitHub Actions | Build/CI | 10 | A43.02–A43.11 | 2, 3 |
 | docs/administrator/ | Doku | 12 | A40.23–A40.33, A44.53 | 9 |
-| docs/anwender/ | Doku | 22 | A40.02–A40.22, A44.52 | 9 |
+| docs/anwender/ | Doku | 22 | A40.02–A40.22, A44.52 | 8 (Entwurf), 9 |
 | docs/berichte/ | Doku | 10 | E12.13–E12.21, E12.33 | 1b |
 | docs/designs/tradition.md | Doku | 24 | A04.63–A04.82, A04.91, A46.38–A46.39, E09.13 | 1b, 7, 8 |
 | docs/entwickler/ | Doku | 14 | A40.34–A40.46, A44.54 | 9 |

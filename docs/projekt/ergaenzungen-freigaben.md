@@ -801,6 +801,8 @@ Antworten des Auftraggebers auf die Auswahlfragen im Chat zu `docs/berichte/phas
 | LCP mobil auf drei Seiten (Projekte Gemeinschaft 2,71 s, Startseite Lebensfreude 2,63 s, Projekte Klarheit 2,63 s) | **so lassen.** Keine weiteren Maßnahmen; bekannte Einschränkung BE-15. Der Performance-Job bleibt dauerhaft berichtend |
 | Tradition-Vergleich mit den Vereinsinhalten (Importpaket) | **nur auf Anfrage** des Auftraggebers; in der CI läuft der Vergleich mit der Demo |
 
+**Nachtrag 01.12.2026 (Handbücher vorgezogen):** Auf Wunsch des Auftraggebers entstehen eine **Bedienungsanleitung** (Schritt für Schritt) und ein **Funktionshandbuch** (Nachschlagewerk) für Menschen ohne WordPress-Erfahrung, jetzt statt erst in Phase 9. Gewählt: zwei getrennte Handbücher, mit Bildschirmfotos (automatisch aus einer Testinstallation mit Demo-Inhalten, ohne Vereinsdaten), Quelle als Markdown in `docs/anwender/` und daraus erzeugte PDFs, Installation als erstes Kapitel. Einordnung: Teil von A40.01/A40.02–A40.22 (Status „in Arbeit“, Phase „8, 9“). In Phase 9 bleiben die Einbindung unter „Hilfe“ (im Admin durchsuchbar) und das Review durch Menschen (T-MAN-DOC-REVIEW). Keine Umfangsänderung.
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

@@ -6,6 +6,10 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added (Handbücher, vorgezogen aus Phase 9)
+- Bedienungsanleitung und Funktionshandbuch für Menschen ohne WordPress-Erfahrung in `docs/anwender/`, mit 73 Bildschirmfotos aus einer Testinstallation mit der Demo „Tradition“ (keine Vereinsdaten) und als PDF (`node tools/handbuch/build-pdf.mjs`)
+- Werkzeuge `tools/handbuch/`: Testinstallation, automatische Bildschirmfotos mit markierten Klickzielen, Bildoptimierung, PDF-Bau; Prüfung `check-handbuch.mjs` (Bilder, Alternativtexte, Sprungmarken, Bezeichnungen der Oberfläche) in `npm run check` und in der CI
+
 ### Changed (Freigabe 21, Teil)
 - Kartenbilder auf Listen (Abfrage-Schleifen): nur das erste Beitragsbild lädt sofort, alle weiteren bei Bedarf und ohne hohe Priorität
 - Schriften in zwei Teilmengen: Latin (wird vorgeladen) und Latin-Ext (lädt nur bei Bedarf, `unicode-range`). Abdeckung und Aussehen gleich; Lebensfreude lädt anfangs 81 statt 135 kB Schrift. Gespeicherte Schriftpaare älterer Versionen werden beim Ausliefern ergänzt
