@@ -146,7 +146,9 @@ Darstellungsfehler habe ich keine gefunden.
 |---|---|---|
 | 46644345438 `[visual-baseline]` | 3851650 | E2E in allen drei Browsern rot: Der Galerie-Test fand V-9. „Installationspakete“ rot: Die neue Übersetzungsprüfung verglich Zeilenverweise; korrigiert |
 | 46650719521 `[visual-baseline]` | e7fb866 | alle Pflicht-Jobs grün außer „Demo-Webseiten“ (T-1, Lebensfreude Kontakt 768 px). Visuelle Prüfung, Update-Test und E2E grün; Lighthouse 26/32 |
-| Kontrolllauf | (folgt) | (folgt) |
+| 46668063631 Kontrolllauf (ohne Marker) | 163a857 | **grün**: alle 20 Pflicht-Jobs, darunter E2E Chromium/Firefox/WebKit, visuelle Prüfung, Demo-Webseiten (4/4, kein Hänger, Wiederholung nicht nötig), Update-Test. Rot nur der berichtende Job „Performance“ (6 Seiten LCP mobil, §7.1) |
+
+**Statusspalten:** Im Testkatalog stehen 221 Tests auf „automatisiert – bestanden (CI-Lauf 46668063631)“; 9 davon mit dem Zusatz „teilweise“ und Verweis auf die Lücke. Im Backlog stehen 191 Zeilen auf „automatisiert – bestanden“, deren Tests alle belegt sind.
 
 ### 7.5 Fragen zur Freigabe 21
 
