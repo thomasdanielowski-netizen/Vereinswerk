@@ -43,7 +43,12 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 
 **Schreibweise:** Was du auf dem Bildschirm anklickst, steht **fett** – genau so, wie es dort steht. Ein Pfeil **›** bedeutet „und dann“. **Webseite gestalten › Farben und Schriften** heißt also: Klicke auf „Webseite gestalten“ und dann auf „Farben und Schriften“.
 
-**Keine Angst vor Fehlern:** Fast alles lässt sich rückgängig machen. Änderungen am Aussehen landen zuerst in einem Entwurf, Seiten und Beiträge haben frühere Fassungen. Wie das geht, steht in Kapitel 5 und 13.
+**Keine Angst vor Fehlern:** Vieles lässt sich rückgängig machen. Änderungen am Aussehen landen zuerst in einem Entwurf, Seiten und Beiträge haben frühere Fassungen (Kapitel 5 und 13).
+
+> **Vorsicht – das lässt sich nicht zurückholen:**
+> - Ein Bild oder eine Datei in der Mediathek **löschen**. Das Bild fehlt dann auch auf allen Seiten, auf denen es steht.
+> - Im Papierkorb auf **Endgültig löschen** klicken.
+> - Bei einer schon veröffentlichten Seite auf **Speichern** klicken: Die Änderung ist sofort für alle sichtbar (frühere Fassungen gibt es aber unter **Revisionen**, Kapitel 13.3).
 
 ### Wörter, die du kennen solltest
 
@@ -65,6 +70,20 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 | **Design** | das Aussehen der ganzen Webseite: Farben, Schriften, Formen. Es gibt vier Designs. |
 | **Menü** (auch „Navigation“) | die Links oben auf jeder Seite. |
 | **Alternativtext** (auch „Bildbeschreibung“) | ein kurzer Text, der beschreibt, was auf einem Bild zu sehen ist. Blinde Menschen lassen ihn sich vorlesen. |
+| **Plugin** | ein Zusatzprogramm für WordPress. Wir-mittendrin Core ist ein Plugin. |
+| **Modul** | ein Teil von Wir-mittendrin, den du ein- und ausschalten kannst, zum Beispiel Veranstaltungen |
+| **Einsteiger- / Expertenmodus** | zwei Ansichten der Verwaltung: wenige oder alle Einstellungen (Kapitel 3.3) |
+| **Seitenleiste** (im Editor) | der Bereich rechts im Editor mit den Einstellungen der Seite oder des ausgewählten Blocks |
+| **Kategorie** | ein Thema, dem du Beiträge oder Projekte zuordnest, zum Beispiel „Feste“. In der Vorlagenbibliothek heißen die Gruppen von Vorlagen ebenfalls Kategorien. |
+| **Revision** | eine ältere, automatisch gespeicherte Fassung einer Seite oder eines Beitrags |
+| **Papierkorb** | gelöschte Seiten und Beiträge liegen hier 30 Tage, bevor sie endgültig verschwinden |
+| **Slider** (auch Slideshow, Karussell) | mehrere Bilder oder Karten, die nacheinander an derselben Stelle erscheinen. Eine einzelne Folie heißt **Slide**. |
+| **Demo-Inhalte** / **Beispielinhalte** | erfundene Inhalte zum Ausprobieren: Demo-Inhalte sind ein ganzer Beispielverein, Beispielinhalte nur einige Projekte, Termine und Personen. Beides gehört nicht auf die echte Webseite. |
+| **Test-Webseite** | eine Kopie eurer Webseite zum Ausprobieren, die Besucher nicht sehen. Euer Webhoster kann sie einrichten. |
+| **Webhoster** | die Firma, bei der eure Webseite gespeichert ist |
+| **Cache** | ein Zwischenspeicher, der die Webseite schneller macht, aber manchmal noch eine alte Fassung zeigt |
+| **SMTP-Plugin** | ein Zusatzprogramm, damit E-Mails der Webseite zuverlässig ankommen |
+| **ICS-Datei** | eine Datei mit einem Termin, die Kalender-Apps öffnen können |
 
 ---
 
@@ -78,7 +97,8 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 - die zwei Dateien von Wir-mittendrin:
   - `wir-mittendrin-0.10.3.zip` – das Theme (Aussehen)
   - `wir-mittendrin-core-0.10.3.zip` – das Plugin (Funktionen wie Projekte, Termine, Formulare)
-- **Wichtig:** Probiere neue Versionen zuerst auf einer **Testseite** aus, nicht auf eurer echten Vereinswebseite.
+- **Wichtig:** Probiere neue Versionen zuerst auf einer **Test-Webseite** aus, nicht auf eurer echten Vereinswebseite.
+- Eine **Sicherung** der ganzen Webseite (Kapitel 13.1), bevor du etwas installierst oder aktualisierst.
 
 > **Tipp:** Lade die ZIP-Dateien so hoch, wie du sie bekommen hast. Entpacke sie **nicht**.
 
@@ -96,7 +116,7 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 2. Klicke oben auf **Theme hinzufügen** und dann auf **Theme hochladen**.
 3. Klicke auf **Datei auswählen** (je nach Browser auch „Durchsuchen“) und wähle die Datei `wir-mittendrin-0.10.3.zip`.
 4. Klicke auf **Jetzt installieren**.
-5. Wenn die Installation fertig ist, klicke auf **Aktivieren**.
+5. Wenn die Installation fertig ist, klicke auf **Aktivieren**. **Achtung:** Das ändert sofort das Aussehen eurer echten Webseite.
 
 ![Seite „Themes hinzufügen“ mit dem Feld zum Hochladen einer ZIP-Datei und der Schaltfläche „Jetzt installieren“](bilder/a02-theme-hochladen.png)
 
@@ -119,7 +139,7 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 
 - *„Der Link, dem du gefolgt bist, ist abgelaufen“* oder *„Die hochgeladene Datei überschreitet …“*: Die Datei ist für die Einstellungen eures Webhosters zu groß. Bitte euren Hoster, die Grenze für Uploads zu erhöhen (mindestens 16 MB).
 - *„Das Paket konnte nicht installiert werden“*: Prüfe, ob du die richtige Datei gewählt hast (Theme bei Themes, Plugin bei Plugins).
-- Für ein **Update** auf eine neuere Version lädst du die neue ZIP-Datei genauso hoch. WordPress fragt dann, ob die vorhandene Version ersetzt werden soll. Klicke dann auf **Installiertes durch Hochgeladenes ersetzen**. Eure Inhalte und Einstellungen bleiben erhalten. Mach vorher eine Sicherung (Kapitel 13).
+- Für ein **Update** auf eine neuere Version lädst du die neue ZIP-Datei genauso hoch. WordPress fragt dann, ob die vorhandene Version ersetzt werden soll. Klicke dann auf **Installiertes durch Hochgeladenes ersetzen**. Eure Inhalte und Einstellungen bleiben erhalten.
 
 ---
 
@@ -146,7 +166,7 @@ Du musst diese Anleitung nicht von vorne bis hinten lesen. Lies Kapitel 3 und 5 
 - **Fehlt noch** – eine Liste mit Dingen, die eure Webseite noch braucht, zum Beispiel ein Impressum oder ein Logo. Jeder Punkt hat einen Link, der direkt an die richtige Stelle führt.
 - **Aktuelle Projekte**, **Nächste Termine**, **Zuletzt bearbeitet**, **Entwürfe** – was gerade los ist.
 
-Bereiche, die du nicht brauchst, blendest du mit dem **×** oben rechts im Bereich aus.
+Bereiche, die du nicht brauchst, blendest du mit dem **×** oben rechts im Bereich aus. Zurückholen kannst du sie mit **Ausgeblendete Hinweise und Bereiche wieder zeigen** ganz unten in der Übersicht.
 
 ### 3.2 Die Kopfleiste
 
@@ -157,7 +177,7 @@ Ganz oben in Wir-mittendrin steht immer die gleiche Leiste:
 - **Design … veröffentlicht** oder **Entwurf** – zeigt, ob es Änderungen gibt, die noch nicht sichtbar sind.
 - **Suchfeld** – tippe ein Wort, zum Beispiel „Logo“, und du kommst direkt zur passenden Einstellung.
 - **Einsteiger / Experte** – siehe 3.3.
-- **Zur Webseite** – öffnet eure Webseite, so wie Besucher sie sehen.
+- **Zur Webseite** – öffnet eure Webseite in einem neuen Tab, so wie Besucher sie sehen. Zur Verwaltung kommst du über den vorherigen Tab oben im Browser zurück.
 
 ![Die Suche: Nach Eingabe von „Logo“ erscheinen passende Einstellungen zur Auswahl](bilder/b03-suche.png)
 
@@ -165,6 +185,7 @@ Ganz oben in Wir-mittendrin steht immer die gleiche Leiste:
 
 - Im **Einsteigermodus** siehst du nur die wichtigsten Einstellungen. **Das ist für die meisten Aufgaben genau richtig.**
 - Der **Expertenmodus** zeigt alle Möglichkeiten, zum Beispiel einzelne Farben.
+- Zum Umschalten klickst du oben rechts in der Kopfleiste auf **Experte** bzw. **Einsteiger**.
 - Der Wechsel blendet Einstellungen nur ein oder aus. **Es geht nie etwas verloren.**
 
 Unter einer Einstellung steht oft „4 weitere Einstellungen im Expertenmodus“. Dann weißt du, dass es dort mehr gibt.
@@ -190,7 +211,9 @@ Fahre oben rechts mit der Maus über **Willkommen, …** und klicke auf **Abmeld
 
 **Das brauchst du:** Administrator-Rechte. Das Logo als Bilddatei (PNG, JPG oder SVG) – wenn ihr noch keins habt, überspringst du den Schritt.
 
-**So startest du ihn:** In der **Übersicht** im Bereich **Einrichtung** auf **Einrichtung starten**. Später kannst du ihn unter **Hilfe › Einrichtungsassistent erneut starten** noch einmal aufrufen.
+**So startest du ihn:** Klicke in der **Übersicht** im Bereich **Einrichtung** auf **Einrichtung starten**. Später rufst du ihn unter **Hilfe › Einrichtungsassistent erneut starten** noch einmal auf.
+
+Die Anzeige „0 von 4 Schritten erledigt“ in der Übersicht zählt etwas anderes als der Assistent: Impressum, Datenschutzerklärung, Logo und Kontaktangaben.
 
 ![Die Übersicht einer neuen Webseite, die Schaltfläche „Einrichtung starten“ ist rot umrahmt](bilder/a06-uebersicht-neu.png)
 
@@ -267,14 +290,24 @@ Die neue Startseite wird erst zur Startseite, wenn du sie veröffentlichst.
 ### Schritt 9: Zusammenfassung
 
 1. Prüfe die Zusammenfassung.
-2. Wenn du die Webseite erst einmal ausprobieren möchtest, setze den Haken bei **Auch die Demo-Inhalte dieses Designs ergänzen**. Dann bekommst du einen vollständigen Beispielverein. Er lässt sich jederzeit wieder entfernen (Kapitel 13.4).
+2. Nur auf einer **Test-Webseite**: Setze den Haken bei **Auch die Demo-Inhalte dieses Designs ergänzen**. Dann bekommst du einen vollständigen Beispielverein zum Ausprobieren. Er lässt sich wieder entfernen (Kapitel 13.4). Auf eurer echten Webseite setzt du den Haken **nicht** – sonst erscheinen dort erfundene Personen, Termine und Projekte.
 3. Klicke auf **Einrichtung abschließen**.
 
 ![Schritt 9 „Zusammenfassung“, die Schaltfläche „Einrichtung abschließen“ ist rot umrahmt](bilder/a18-assistent-zusammenfassung.png)
 
 **So siehst du, dass es geklappt hat:** Du landest in der Übersicht. Im Bereich **Fehlt noch** stehen nur noch Punkte, die du selbst erledigen musst – zum Beispiel das Impressum ausfüllen.
 
-**Wenn etwas schiefgeht:** Starte den Assistenten unter **Hilfe › Einrichtungsassistent erneut starten** noch einmal. Vorhandene Seiten werden dabei nie überschrieben.
+**Wenn etwas schiefgeht:** Starte den Assistenten unter **Hilfe › Einrichtungsassistent erneut starten** noch einmal. Vorhandene Seiten überschreibt er nie.
+
+### Jetzt noch: die Seiten fertig machen
+
+Der Assistent legt alle neuen Seiten als **Entwurf** an – auch **Impressum**, **Datenschutzerklärung** und die Startseite. Besucher sehen sie erst, wenn du sie veröffentlichst.
+
+1. Klicke links auf **Seiten**.
+2. Öffne **Impressum**. Ersetze alle Texte in eckigen Klammern [so] durch eure Angaben.
+3. Lass Impressum und Datenschutzerklärung von einer fachkundigen Person prüfen. Die Vorlagen sind ein Vorschlag, **keine Rechtsberatung**.
+4. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen** (Kapitel 7.2).
+5. Mach dasselbe mit der **Datenschutzerklärung**, den anderen Seiten und der Startseite.
 
 ---
 
@@ -282,13 +315,20 @@ Die neue Startseite wird erst zur Startseite, wenn du sie veröffentlichst.
 
 Das ist das Wichtigste in dieser Anleitung. **Alles, was du am Aussehen änderst, ist zuerst nur ein Entwurf.** Besucher sehen nichts davon, bis du auf **Veröffentlichen** klickst.
 
-![Seite „Farben und Schriften“ mit einem anderen Schriftpaar; in der Kopfleiste steht „Entwurf“, die Schaltflächen „Vorschau“ und „Veröffentlichen“ sind rot umrahmt](bilder/h01-entwurf.png)
+![Seite „Farben und Schriften“ mit einem anderen Schriftpaar; rot umrahmt sind der Hinweis auf den Entwurf und die Schaltflächen „Vorschau“ und „Veröffentlichen“](bilder/h01-entwurf.png)
 
 **So gehst du immer vor:**
 
 1. **Ändern:** Wähle eine Einstellung. Sie wird sofort als Entwurf gespeichert. In der Kopfleiste steht dann **Entwurf**.
 2. **Vorschau:** Klicke auf **Vorschau**. Du siehst eure echte Webseite mit der Änderung – nur du.
-3. **Veröffentlichen:** Wenn alles passt, klicke auf **Veröffentlichen**. Unten erscheint kurz die Bestätigung „Veröffentlicht. Die Änderung ist jetzt auf deiner Webseite sichtbar.“ Vor Schritten, die mehr verändern – zum Beispiel ein Design zurücksetzen oder eine Sicherung wiederherstellen –, fragt Wir-mittendrin vorher nach.
+3. **Veröffentlichen:** Wenn alles passt, klicke auf **Veröffentlichen**. Unten erscheint kurz die Bestätigung „Veröffentlicht. Die Änderungen sind jetzt auf deiner Webseite sichtbar.“
+
+Vor Schritten, die mehr verändern, fragt Wir-mittendrin vorher nach. Das gilt zum Beispiel, wenn du ein Design zurücksetzt oder eine Sicherung wiederherstellst.
+
+**Welcher Veröffentlichen-Knopf?**
+
+- **Veröffentlichen unten auf einer Einstellungsseite** macht nur die Änderungen dieser Seite sichtbar.
+- **Veröffentlichen oben in der Kopfleiste** macht **alle** offenen Änderungen aus allen Bereichen sichtbar – auch die anderer Personen. Vorher fragt Wir-mittendrin „Alle Änderungen veröffentlichen?“ und zeigt dir die Liste.
 
 Solange es einen Entwurf gibt, steht auf der Seite ein Hinweis wie „Du siehst einen unveröffentlichten Entwurf (1 Änderung)“ mit **Vorschau anzeigen**, **Veröffentlichen** und **Verwerfen**.
 
@@ -301,15 +341,20 @@ Solange es einen Entwurf gibt, steht auf der Seite ein Hinweis wie „Du siehst 
 
 ![Bereich „Gestaltungsversionen“ mit einer früheren Version und der Schaltfläche „Wiederherstellen“](bilder/h03-fruehere-version.png)
 
-**Seiten und Beiträge** funktionieren ähnlich: Du arbeitest im Editor, speicherst einen Entwurf, siehst dir die Vorschau an und klickst auf **Veröffentlichen**. Frühere Fassungen findest du im Editor unter **Revisionen** (Kapitel 13.3).
+**Seiten und Beiträge** haben zwei Fälle:
 
-> **Merke:** Speichern ist nicht Veröffentlichen. Erst „Veröffentlichen“ macht eine Änderung für alle sichtbar.
+- **Die Seite ist noch ein Entwurf:** Du siehst oben **Entwurf speichern** und **Veröffentlichen**. Speichern ist hier noch nicht öffentlich.
+- **Die Seite ist schon veröffentlicht:** Du siehst oben nur **Speichern**. **Jeder Klick auf Speichern ist sofort auf der Webseite sichtbar.** Willst du erst prüfen, wie es aussieht, nutze vorher die Vorschau (Symbol **Anzeigen** oben rechts).
+
+Frühere Fassungen findest du unter **Revisionen** (Kapitel 13.3).
+
+> **Merke:** Bei Einstellungen macht erst **Veröffentlichen** eine Änderung sichtbar. Bei schon veröffentlichten Seiten und Beiträgen tut das bereits **Speichern**.
 
 ---
 
 ## 6. Das Aussehen der Webseite gestalten
 
-Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webseite gestalten**. Denk an das Grundprinzip aus Kapitel 5: ändern, Vorschau, veröffentlichen.
+Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webseite gestalten**. Diesen Bereich sehen nur Administratoren. Denk an das Grundprinzip aus Kapitel 5: ändern, Vorschau, veröffentlichen.
 
 ![Die Seite „Webseite gestalten“ mit allen Bereichen von „Designs“ bis „Seitenlayouts“](bilder/g08-gestalten.png)
 
@@ -343,7 +388,7 @@ Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webse
 1. Öffne **Webseite gestalten › Farben und Schriften**.
 2. Wähle bei **Farbset** eine Farbgruppe, zum Beispiel **Natur**. (Das Design **Tradition** behält seine Originalfarben; einzelne Farben änderst du dort im Expertenmodus.)
 3. Wähle bei **Schriftpaar** eine Schrift. **Besonders klar** ist besonders gut lesbar.
-4. Klicke auf **Vorschau mit deinen Inhalten** oder **Vorschau**.
+4. Klicke auf **Vorschau** (unten neben **Veröffentlichen**). Du siehst eure Webseite mit der Änderung.
 5. Klicke auf **Veröffentlichen**.
 
 ![Die Seite „Farben und Schriften“ mit Farbsets, Schriftpaaren und Vorschau](bilder/c03-farben.png)
@@ -371,7 +416,7 @@ Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webse
 **Kopfbereich** (**Webseite gestalten › Kopfbereich**):
 
 - **Aufbau des Kopfbereichs** – zum Beispiel Logo links und Menü rechts, oder Logo mittig.
-- **Hervorgehobener Button** – eine auffällige Schaltfläche oben rechts, zum Beispiel „Jetzt spenden“. Trage eine **Beschriftung** ein und bei **Führt zu** die Adresse der Seite, zum Beispiel `/spenden/`.
+- **Hervorgehobener Button** – eine auffällige Schaltfläche oben rechts, zum Beispiel „Jetzt spenden“. Trage eine **Beschriftung** ein und bei **Führt zu** die Adresse der Seite, zum Beispiel `/spenden/`. Die Adresse einer Seite findest du im Editor rechts unter **Titelform** (zum Beispiel `spenden`); schreibe sie mit Schrägstrichen davor und dahinter.
 - **Beim Scrollen oben bleiben** – der Kopfbereich bleibt sichtbar, wenn Besucher nach unten scrollen.
 - **Menü auf Smartphones** – wie sich das Menü auf dem Handy öffnet.
 
@@ -400,7 +445,7 @@ Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webse
 
 **Gut zu wissen:**
 
-- Impressum und Datenschutzerklärung stehen automatisch im Fußbereich. Sie müssen nicht ins Hauptmenü.
+- Impressum und Datenschutzerklärung stehen automatisch im Fußbereich. Die beiden Seiten müssen nicht ins Hauptmenü.
 - **Achtung:** Anders als beim Aussehen gibt es beim Menü keinen Entwurf. Nach **Menü speichern** ist das neue Menü sofort sichtbar. Direkt danach kannst du es mit **Rückgängig** zurücknehmen.
 - Eine Seite erscheint erst im Menü, wenn sie **veröffentlicht** ist.
 - Das Menü sollte höchstens sechs Hauptpunkte haben. Unterseiten gehören ins Untermenü.
@@ -413,9 +458,12 @@ Alle Einstellungen für das Aussehen findest du unter **Wir-mittendrin › Webse
 **Schritte:**
 
 1. Öffne **Webseite gestalten › Startseite**.
-2. Hast du schon eine Startseite, klicke auf **Startseite im Seitenaufbau bearbeiten**. Möchtest du ganz neu anfangen, klicke auf **Neue Startseite als Entwurf anlegen** (gibt es noch keine Startseite: **Startseite anlegen**) und wähle einen Aufbau. Die bisherige Startseite bleibt erhalten, bis du die neue veröffentlichst.
+2. Wähle, was passt:
+   - **Es gibt schon eine Startseite:** Klicke auf **Startseite im Seitenaufbau bearbeiten**.
+   - **Du willst neu anfangen:** Klicke auf **Neue Startseite als Entwurf anlegen** und wähle einen Aufbau. Die bisherige Startseite bleibt, bis du die neue veröffentlichst.
+   - **Es gibt noch keine Startseite:** Klicke auf **Startseite anlegen** und wähle einen Aufbau.
 3. Im Editor ersetzt du Texte und Bilder und ordnest die Abschnitte im **Seitenaufbau** (Kapitel 7.3).
-4. Klicke auf **Veröffentlichen** bzw. **Speichern**.
+4. Klicke auf **Veröffentlichen** (neue Startseite) oder **Speichern** (schon veröffentlichte Startseite – sofort sichtbar, siehe Kapitel 5).
 
 ![Die Seite „Startseite“](bilder/c08-startseite.png)
 
@@ -471,13 +519,21 @@ Unter **Wir-mittendrin › Inhalte pflegen** findest du **Seiten**, **Beiträge*
 
 | Knopf | Was er tut |
 |---|---|
-| **‹** (ganz links) | zurück zur Liste |
-| **+** (blau) | einen Block einfügen, zum Beispiel ein Bild oder eine Überschrift |
-| **↶ ↷** | rückgängig machen / wiederherstellen |
-| Seitenaufbau-Symbol | rechts die Liste aller Abschnitte zeigen (7.3) |
-| Einstellungen-Symbol | rechts die Einstellungen der Seite oder des Blocks zeigen |
-| **Speichern** / **Veröffentlichen** | sichern bzw. sichtbar machen |
+| **‹** (Pfeil ganz links) | zurück zur Liste |
+| **+** (blaues Quadrat) | einen Block einfügen, zum Beispiel ein Bild oder eine Überschrift |
+| **↶ ↷** (gebogene Pfeile) | rückgängig machen / wiederherstellen |
+| drei waagerechte Striche | Übersicht aller Blöcke der Seite |
+| Kästchen mit Pfeil nach rechts oben | die Seite auf der Webseite ansehen |
+| Bildschirm-Symbol (**Anzeigen**) | Vorschau, auch als **Mobil** (Smartphone) |
+| Symbol mit Raster (**Seitenaufbau**) | rechts die Liste aller Abschnitte zeigen (7.3) |
+| Rechteck mit Streifen rechts (**Einstellungen**) | rechts die Einstellungen der Seite oder des Blocks zeigen |
+| **Entwurf speichern** | nur bei Entwürfen: speichern, ohne zu veröffentlichen |
+| **Veröffentlichen** / **Speichern** | sichtbar machen; bei schon veröffentlichten Seiten heißt der Knopf **Speichern** und wirkt sofort (Kapitel 5) |
 | **⋮** | weitere Optionen, zum Beispiel Einsteiger- und Expertenmodus |
+
+Fährst du mit der Maus über ein Symbol, erscheint sein Name.
+
+**Veröffentlichen geht in zwei Klicks:** Nach dem ersten Klick auf **Veröffentlichen** öffnet sich rechts das Fenster **Bereit zur Veröffentlichung?**. Klicke dort oben noch einmal auf **Veröffentlichen**. Mit **Abbrechen** kehrst du zurück (Kapitel 7.6).
 
 **Text ändern:**
 
@@ -507,13 +563,13 @@ Unter **Wir-mittendrin › Inhalte pflegen** findest du **Seiten**, **Beiträge*
 
 1. Öffne die Seite im Editor.
 2. Klicke oben rechts auf das Symbol **Seitenaufbau**. Rechts erscheint die Liste.
-3. Bei jedem Abschnitt gibt es Knöpfe:
-   - **Nach oben** / **Nach unten** – verschieben
-   - **Duplizieren** – eine Kopie darunter anlegen
-   - **Auf der Webseite ausblenden** – vorübergehend verstecken. Der Abschnitt bleibt erhalten und lässt sich mit **Auf der Webseite zeigen** zurückholen.
-   - **Als Vorlage speichern** – für andere Seiten wiederverwenden
-   - **Löschen** – mit Rückfrage; danach mit **Rückgängig** zurückholbar
-4. Klicke auf **Speichern** bzw. **Veröffentlichen**.
+3. Bei jedem Abschnitt gibt es Symbole (der Name erscheint, wenn du mit der Maus darüberfährst):
+   - **↑** / **↓** (**Nach oben** / **Nach unten**) – verschieben
+   - zwei Kästchen (**Duplizieren**) – eine Kopie darunter anlegen
+   - durchgestrichenes Auge (**Auf der Webseite ausblenden**) – vorübergehend verstecken. Der Abschnitt bleibt erhalten; mit demselben Symbol (**Auf der Webseite zeigen**) holst du ihn zurück.
+   - Raute (**Als Vorlage speichern**) – für andere Seiten wiederverwenden
+   - rote Mülltonne (**Löschen**) – mit Rückfrage; danach mit **Rückgängig** zurückholbar
+4. Klicke auf **Speichern** bzw. **Veröffentlichen** (Kapitel 5: bei schon veröffentlichten Seiten ist **Speichern** sofort sichtbar).
 
 ![Der Seitenaufbau mit den Abschnitten „Seiteneinstieg“, „Icon-Boxen“ und „Vier Kennzahlen“ und ihren Knöpfen](bilder/d06-seitenaufbau.png)
 
@@ -535,7 +591,9 @@ Unter **Wir-mittendrin › Inhalte pflegen** findest du **Seiten**, **Beiträge*
 
 **Wozu?** Bilder machen eure Webseite lebendig. Jedes Bild braucht eine **Bildbeschreibung (Alternativtext)** – für blinde Menschen und für Suchmaschinen.
 
-**Das brauchst du:** Fotos als JPG, am besten zwischen 1600 und 2400 Pixel breit und kleiner als 500 KB. Ihr müsst die Rechte an den Fotos haben, und abgebildete Personen müssen einverstanden sein.
+**Das brauchst du:** Fotos als JPG, am besten zwischen 1600 und 2400 Pixel breit und kleiner als 500 KB.
+
+> **Bevor du ein Foto hochlädst:** Frag alle Personen, die gut zu erkennen sind, ob sie einverstanden sind – am besten schriftlich. Bei Kindern fragst du die Eltern. Nimm nur Fotos, die ihr selbst gemacht habt oder benutzen dürft.
 
 **Bilder hochladen:**
 
@@ -567,7 +625,7 @@ Unter **Wir-mittendrin › Inhalte pflegen** findest du **Seiten**, **Beiträge*
 3. Klicke darunter in die Zeile und schreibe den Text. Neue Absätze mit der Eingabetaste.
 4. Rechts unter **Beitrag**: Klicke auf **Beitragsbild festlegen** und wähle ein Bild. Es erscheint in der Übersicht der Neuigkeiten.
 5. Wähle unter **Kategorien** ein Thema, zum Beispiel „Feste“.
-6. Klicke auf **Veröffentlichen**.
+6. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Der Editor für einen neuen Beitrag mit Titel; „Veröffentlichen“ ist rot umrahmt, rechts die Kategorien](bilder/d12-beitrag.png)
 
@@ -592,7 +650,7 @@ Die Hinweise stehen im Fenster **Bereit zur Veröffentlichung?** im Bereich **Vo
 2. Gib den Titel der Seite ein, zum Beispiel „Sommerfest 2026“, und klicke auf **Weiter**.
 3. Klicke auf **Fotos aus der Mediathek wählen**. Wähle mehrere Bilder (mit gedrückter **Strg**-Taste oder einfach nacheinander anklicken) und bestätige.
 4. Wähle die Darstellung und klicke auf **Entwurf anlegen und öffnen**.
-5. Prüfe die Seite im Editor und klicke auf **Veröffentlichen**.
+5. Prüfe die Seite im Editor. Klicke dann auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Schnellstart „Meine erste Bildergalerie“ mit der Schaltfläche „Fotos aus der Mediathek wählen“](bilder/d13-schnellstart-galerie.png)
 
@@ -608,8 +666,8 @@ Die Hinweise stehen im Fenster **Bereit zur Veröffentlichung?** im Bereich **Vo
 2. Am einfachsten: **Seitenaufbau › Abschnitt hinzufügen**, Kategorie **Medien**, Vorlage **Bild-Slideshow** oder **Kartenkarussell**.
 3. Oder: Klicke auf **+**, suche „Slider“ und füge den Block **Slider** ein.
 4. Ersetze die Bilder: Klicke auf ein Bild und dann auf **Ersetzen**.
-5. Weitere Folien fügst du hinzu, indem du eine Folie (Slide) auswählst und sie dupliziert.
-6. Klicke auf **Speichern** bzw. **Veröffentlichen**.
+5. Für eine weitere Folie klickst du auf eine Folie (Slide), dann in der kleinen Leiste darüber auf **⋮** und auf **Duplizieren**. Ersetze danach Bild und Text der Kopie.
+6. Klicke auf **Speichern** bzw. **Veröffentlichen** (siehe Kapitel 5).
 
 **Gut zu wissen:** Automatisches Abspielen ist am Anfang aus – das ist für viele Menschen angenehmer. Die Grundeinstellungen aller Slider findest du unter **Webseite gestalten › Bewegung und Slider**.
 
@@ -623,13 +681,16 @@ Die Hinweise stehen im Fenster **Bereit zur Veröffentlichung?** im Bereich **Vo
 2. Wähle die Kategorie **Boxen**, zum Beispiel **Infoboxen mit Icon** oder **Drei Karten mit Bild**.
 3. Klicke auf **Diese Vorlage einfügen** und ersetze die Texte.
 
-**Aussehen aller Boxen ändern:** unter **Webseite gestalten › Boxen und Abschnitte**. Dort gilt die Einstellung für alle Boxen der Webseite. Eine einzelne Box kannst du im Editor rechts unter **Gestaltung dieses Elements** anders gestalten; mit **Globale Einstellung verwenden** kehrt sie zur gemeinsamen Gestaltung zurück.
+**Aussehen aller Boxen ändern:** unter **Webseite gestalten › Boxen und Abschnitte**. Dort gilt die Einstellung für alle Boxen der Webseite. Eine einzelne Box kannst du im Editor rechts unter **Gestaltung dieses Elements** anders gestalten (nur im Expertenmodus, siehe 3.3); mit **Globale Einstellung verwenden** kehrt sie zur gemeinsamen Gestaltung zurück.
 
 ### 7.10 Dateien zum Herunterladen anbieten
 
 1. Lade die Datei (zum Beispiel eure Satzung als PDF) in die Mediathek hoch (7.4).
 2. Füge im Editor über **Seitenaufbau › Abschnitt hinzufügen** aus der Kategorie **FAQ & Downloads** eine Vorlage wie **Satzung** ein – oder den Block **Downloads**.
-3. Ersetze die Beispieleinträge durch eure Dateien.
+3. Klicke in den Block mit den Beispieleinträgen. Entferne die Beispieleinträge mit **Entfernen**.
+4. Klicke auf **Dateien hinzufügen** und wähle eure Dateien aus der Mediathek. Die Reihenfolge änderst du mit **Nach oben** / **Nach unten**.
+
+Dafür muss das Modul **Downloads** eingeschaltet sein (Kapitel 12).
 
 Format, Größe und Datum ergänzt Wir-mittendrin automatisch.
 
@@ -643,7 +704,7 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 
 ### 8.1 Ein Förderprojekt veröffentlichen
 
-**Wozu?** Zeigt, was euer Verein unterstützt – mit Status, Bildern und auf Wunsch mit Finanzierungsstand.
+**Wozu?** Ein Projekt zeigt, was euer Verein unterstützt – mit Status, Bildern und auf Wunsch mit Finanzierungsstand.
 
 **Schritte:**
 
@@ -658,7 +719,7 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
    - **Spendenlink für dieses Projekt**
    - **Ansprechperson** aus dem Team, **Beteiligte Partner**, **Bildergalerie**
    - **Dieses Projekt hervorheben** – erscheint dann groß auf der Startseite
-7. Klicke auf **Veröffentlichen**.
+7. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Liste der Projekte mit der Schaltfläche zum Hinzufügen](bilder/e01-projekte-liste.png)
 
@@ -671,10 +732,10 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 **Schritte:**
 
 1. Öffne den **Schnellstart › Meine erste Veranstaltung** – oder links **Veranstaltungen › Veranstaltung anlegen**.
-2. Gib den **Titel** ein, wähle **Datum** und **Beginn**. Ohne Beginn ist es eine ganztägige Veranstaltung.
+2. Gib den **Titel** ein, wähle **Datum** und **Beginn**. Lässt du im Schnellstart die Uhrzeit leer, wird die Veranstaltung ganztägig. (Im Editor setzt du dafür den Haken bei **Ganztägige Veranstaltung**.)
 3. Klicke auf **Entwurf anlegen und öffnen**.
 4. Öffne rechts **Termin und Ort** und ergänze **Ende**, **Ort**, **Adresse**, **Kosten** und **Hinweise zur Anmeldung**.
-5. Klicke auf **Veröffentlichen**.
+5. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Der Editor einer Veranstaltung mit dem Bereich „Termin und Ort“](bilder/e03-termin.png)
 
@@ -688,7 +749,7 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 
 ![Der Bereich „Wiederholung“ einer wöchentlichen Veranstaltung](bilder/e04-wiederholung.png)
 
-**Eine Veranstaltung absagen oder verschieben:** Stelle unter **Termin und Ort** den **Status** auf **Abgesagt**, **Verschoben** oder **Ausgebucht** und speichere. Löschen ist nicht nötig – Besucher sehen dann den Hinweis.
+**Eine Veranstaltung absagen oder verschieben:** Stelle unter **Termin und Ort** den **Status** auf **Abgesagt**, **Verschoben** oder **Ausgebucht** und klicke auf **Speichern**. Das ist sofort sichtbar. Löschen ist nicht nötig – Besucher sehen dann den Hinweis.
 
 **Für Besucher:** Auf jeder Veranstaltungsseite gibt es **In den Kalender übernehmen**. Damit laden sie den Termin in ihren eigenen Kalender.
 
@@ -705,19 +766,21 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 5. Öffne rechts den Bereich **Person**:
    - **E-Mail-Adresse** und **Telefonnummer** eintragen
    - **E-Mail-Adresse auf der Webseite zeigen** und **Telefonnummer auf der Webseite zeigen** – **nur einschalten, wenn die Person einverstanden ist**
-6. Setze rechts im Bereich **Gruppen** den Haken bei **Vorstand**.
-7. Klicke auf **Veröffentlichen**.
+6. Prüfe rechts im Bereich **Gruppen**, ob **Vorstand** angehakt ist (beim Schnellstart ist das schon so).
+7. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Der Editor einer Person mit dem Bereich „Person“](bilder/e05-person.png)
 
-**Gut zu wissen:** Die Seite „Vorstand“ zeigt automatisch alle Personen der Gruppe „Vorstand“. Wer ausscheidet, nimmst du aus der Gruppe heraus oder setzt ihn auf Entwurf.
+**Gut zu wissen:** Die Seite „Vorstand“ zeigt automatisch alle Personen der Gruppe „Vorstand“. Scheidet jemand aus, nimm den Haken bei **Vorstand** heraus. Lösche außerdem Foto, E-Mail-Adresse und Telefonnummer – oder lösche die Person ganz (Mülltonne bzw. **In den Papierkorb verschieben**).
+
+> **Datenschutz:** Auch für das Foto braucht ihr das Einverständnis der Person, nicht nur für E-Mail und Telefon.
 
 ### 8.4 Partner und Sponsoren
 
 1. Links **Partner › Partner hinzufügen**.
 2. Gib den Namen ein und lege rechts das **Logo** fest (**Logo festlegen**).
-3. Im Bereich **Partner**: **Webseite** eintragen, **Logo mit der Webseite verlinken**, auf Wunsch **Diesen Partner hervorheben** (für Hauptsponsoren).
-4. Klicke auf **Veröffentlichen**.
+3. Im Bereich **Partner**: **Webseite** eintragen, **Logo mit der Webseite verlinken**, auf Wunsch **Diesen Partner hervorheben** (für Hauptsponsoren). Fragt den Partner, ob ihr sein Logo zeigen dürft.
+4. Klicke auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Der Editor eines Partners mit dem Bereich „Partner“](bilder/e06-partner.png)
 
@@ -731,7 +794,7 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 2. Gib den **Titel der Seite** ein, zum Beispiel „Spenden“.
 3. Trage einen **Verwendungszweck** und **Beispielbeträge** ein (nur Vorschläge).
 4. Entscheide, ob die Seite ins Menü soll, und klicke auf **Entwurf anlegen und öffnen**.
-5. Prüfe die Seite und klicke auf **Veröffentlichen**.
+5. Prüfe die Seite. Klicke dann auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 ![Die Spendenbox auf der Webseite mit Bankverbindung, „IBAN kopieren“ und QR-Code](bilder/f03-spendenbox.png)
 
@@ -750,15 +813,15 @@ Diese Inhalte haben eigene Menüpunkte links in WordPress: **Projekte**, **Veran
 1. Öffne den **Schnellstart › Meine Kontaktseite**.
 2. Trage bei **E-Mail-Adresse für Nachrichten** eine allgemeine Adresse eures Vereins ein.
 3. Klicke auf **Weiter**, entscheide über das Menü und klicke auf **Entwurf anlegen und öffnen**.
-4. Prüfe die Seite und klicke auf **Veröffentlichen**.
+4. Prüfe die Seite. Klicke dann auf **Veröffentlichen** und im Fenster rechts noch einmal auf **Veröffentlichen**.
 
 **Ein Formular einstellen:**
 
-1. Links **Formulare** und das Formular öffnen, zum Beispiel „Kontakt“.
-2. Rechts im Bereich **Versand und Speicherung**:
+1. Klicke links auf **Formulare** und öffne das Formular, zum Beispiel „Kontakt“.
+2. Klicke rechts auf den Reiter **Formular** und scrolle nach unten zum Bereich **Versand und Speicherung**:
    - **Empfänger** – wer die Nachrichten bekommt (mehrere Adressen mit Komma trennen)
    - **Meldung nach dem Senden** – was Besucher nach dem Absenden lesen
-   - **Nachrichten auch auf der Webseite speichern** – standardmäßig aus; sonst kommen Nachrichten nur per E-Mail
+   - **Nachrichten auch auf der Webseite speichern** – ist der Schalter aus (so ist es am Anfang), kommen Nachrichten nur per E-Mail. Ist er an, liegen sie zusätzlich verschlüsselt auf der Webseite. Sie enthalten persönliche Daten: Nennt das in eurer Datenschutzerklärung. Lesen können sie nur Administratoren.
 3. Klicke auf **Speichern**.
 4. Klicke auf **Testnachricht senden** und prüfe, ob die E-Mail ankommt.
 
@@ -793,7 +856,11 @@ Die Fassung schreibt ein Mensch – die Webseite vereinfacht nichts selbst. Text
 
 **So siehst du, dass es geklappt hat:** Öffne die Ausgangsseite auf der Webseite. In der Werkzeugleiste steht **Leichte Sprache** bzw. **Einfache Sprache**. Oben auf der Fassung führt **Zur ausführlichen Fassung** zurück.
 
-Die ausführliche Anleitung mit Schreibtipps steht in `docs/anleitungen/seiten-in-einfacher-und-leichter-sprache.md`.
+**Tipps zum Schreiben:**
+
+- Einfache Sprache: kurze Sätze, ein Gedanke pro Satz, Fachwörter erklären, Zwischenüberschriften.
+- Leichte Sprache: eine Aussage pro Satz, keine Fremdwörter, lange Wörter mit Bindestrich trennen („Mitglieder-Versammlung“), Zahlen als Ziffern, Leser direkt ansprechen.
+- Lass Texte in Leichter Sprache von Menschen prüfen, die Leichte Sprache brauchen.
 
 ---
 
@@ -881,11 +948,11 @@ Feinheiten stellst du unter **Webseite gestalten › Mobile Darstellung** ein.
 
 ### 13.1 Eine Gesamtsicherung beim Hoster
 
-Die wichtigste Sicherung umfasst **die ganze Webseite**: Datenbank und Dateien. Das macht ihr bei eurem Webhoster oder mit einem Sicherungs-Plugin (zum Beispiel UpdraftPlus).
+Die wichtigste Sicherung umfasst **die ganze Webseite**: Datenbank und Dateien. Das machst du bei eurem Webhoster oder mit einem Sicherungs-Plugin (zum Beispiel UpdraftPlus).
 
-- Sichert **regelmäßig** (zum Beispiel wöchentlich) und **vor jedem Update**.
-- Bewahrt mindestens eine Sicherung **außerhalb** des Servers auf.
-- Probiert einmal aus, ob ihr eine Sicherung zurückspielen könnt – am besten auf einer Testseite.
+- Sichere **regelmäßig** (zum Beispiel wöchentlich) und **vor jedem Update**.
+- Bewahre mindestens eine Sicherung **außerhalb** des Servers auf.
+- Probiere einmal aus, ob du eine Sicherung zurückspielen kannst – am besten auf einer Test-Webseite.
 
 ### 13.2 Einstellungen exportieren
 
@@ -908,20 +975,21 @@ Die Datei enthält **keine** Seiten, Beiträge, Bilder oder Nachrichten – nur 
 | Was | Wo |
 |---|---|
 | Gestaltung (Farben, Schriften) | **Webseite gestalten › Farben und Schriften › Gestaltungsversionen › Wiederherstellen** |
-| Design nach einem Wechsel oder Zurücksetzen | **Webseite verwalten › Werkzeuge › Design-Sicherungen** |
-| Einzelne Einstellungsbereiche (Kopfbereich, Vereinsdaten, Module …) | **Webseite verwalten › Werkzeuge**, Bereich mit dem passenden Namen |
-| Seiten und Beiträge | im Editor rechts unter **Revisionen**: Wähle eine frühere Fassung und klicke auf **Wiederherstellen** |
+| Design nach einem Wechsel | direkt danach **Rückgängig** oder das alte Design wieder wählen – die Anpassungen sind pro Design gespeichert |
+| Design nach einem Zurücksetzen oder Import | **Webseite verwalten › Werkzeuge › Design-Sicherungen** |
+| Einzelne Einstellungsbereiche (Kopfbereich, Vereinsdaten, Module …) | **Webseite verwalten › Werkzeuge**, Bereich mit dem passenden Namen › **Als Entwurf laden**, dann prüfen und **Veröffentlichen** |
+| Seiten und Beiträge | Im Editor oben rechts auf **Einstellungen** (Rechteck mit Streifen rechts) klicken, Reiter **Seite** bzw. **Beitrag**: Dort steht **Revisionen**, sobald die Seite mindestens zweimal gespeichert wurde. Frühere Fassung wählen und **Wiederherstellen** klicken. |
 | Ein gelöschter Abschnitt | sofort danach **Rückgängig** (Strg + Z), sonst über die Revisionen |
 
 ![Die Seite „Werkzeuge“ mit Design-Sicherungen, Demo-Webseiten und den Sicherungen der Einstellungsbereiche](bilder/g03-werkzeuge.png)
 
 ### 13.4 Demo-Webseiten
 
-Unter **Webseite verwalten › Werkzeuge › Demo-Webseiten** gibt es für jedes Design einen vollständigen Beispielverein – zum Ausprobieren und für Schulungen. Mit **Importieren …** holst du ihn auf die Seite, mit **Entfernen** wieder weg. Eigene Inhalte werden dabei nicht überschrieben. **Nutzt Demo-Webseiten nur auf einer Testseite.**
+Unter **Webseite verwalten › Werkzeuge › Demo-Webseiten** gibt es für jedes Design einen vollständigen Beispielverein – zum Ausprobieren und für Schulungen. Mit **Importieren …** holst du ihn auf die Webseite, mit **Entfernen …** wieder weg. Eigene Inhalte überschreibt der Import nicht. **Nutze Demo-Webseiten nur auf einer Test-Webseite.**
 
 ### 13.5 Der Wiederherstellungsschlüssel für Formulare
 
-Wenn ihr Formularnachrichten auf der Webseite speichert, sind sie verschlüsselt. Unter **Webseite verwalten › Formulare** könnt ihr einen **Wiederherstellungsschlüssel** erzeugen. Bewahrt ihn sicher auf, getrennt von der Webseite, zum Beispiel ausgedruckt beim Vorstand. Ohne ihn lassen sich gespeicherte Nachrichten nach einem Serverumzug eventuell nicht mehr lesen.
+Wenn ihr Formularnachrichten auf der Webseite speichert, sind sie verschlüsselt. Unter **Webseite verwalten › Formulare** kannst du einen **Wiederherstellungsschlüssel** erzeugen. Bewahre ihn sicher auf, getrennt von der Webseite, zum Beispiel ausgedruckt beim Vorstand. Ohne ihn lassen sich gespeicherte Nachrichten nach einem Serverumzug eventuell nicht mehr lesen.
 
 ---
 
@@ -952,7 +1020,7 @@ Wenn ihr Formularnachrichten auf der Webseite speichert, sind sie verschlüsselt
 
 - Schau im Spam-Ordner nach.
 - Prüfe beim Formular unter **Versand und Speicherung** den **Empfänger** und nutze **Testnachricht senden**.
-- Viele Webserver verschicken E-Mails unzuverlässig. Installiert ein **SMTP-Plugin** (zum Beispiel WP Mail SMTP) und tragt dort die Daten eures E-Mail-Postfachs ein. Die Übersicht weist unter **Fehlt noch** darauf hin.
+- Viele Webserver verschicken E-Mails unzuverlässig. Installiere ein **SMTP-Plugin** (zum Beispiel WP Mail SMTP) und trage dort die Daten eures E-Mail-Postfachs ein – oder bitte die Person darum, die eure Technik betreut. Die Übersicht weist unter **Fehlt noch** darauf hin.
 
 **Ein Bild ist unscharf oder lädt langsam.**
 
@@ -962,13 +1030,13 @@ Wenn ihr Formularnachrichten auf der Webseite speichert, sind sie verschlüsselt
 **Ich habe aus Versehen etwas gelöscht oder verändert.**
 
 - Direkt danach: **Strg + Z** oder **Rückgängig**.
-- Seiten und Beiträge: im Editor unter **Revisionen** eine frühere Fassung wiederherstellen.
-- Gelöschte Seiten liegen 30 Tage im **Papierkorb** (links unter **Seiten** bzw. **Beiträge**, oben der Link „Papierkorb“). Dort klickst du auf **Wiederherstellen**.
+- Seiten und Beiträge: unter **Revisionen** eine frühere Fassung wiederherstellen (wo genau, steht in Kapitel 13.3).
+- Gelöschte Seiten liegen 30 Tage im **Papierkorb** (links unter **Seiten** bzw. **Beiträge**, oben der Link „Papierkorb“). Dort klickst du auf **Wiederherstellen**. Bilder aus der Mediathek kommen **nicht** in den Papierkorb – gelöscht ist gelöscht.
 - Gestaltung und Einstellungen: Kapitel 13.3.
 
 **Das Design sieht nach einem Wechsel seltsam aus.**
 
-- Klicke auf **Rückgängig** direkt nach dem Wechsel, oder hole unter **Webseite verwalten › Werkzeuge › Design-Sicherungen** den vorigen Stand zurück.
+- Klicke direkt nach dem Wechsel auf **Rückgängig**, oder wähle das vorige Design wieder – deine Anpassungen sind pro Design gespeichert.
 - Mit **Design zurücksetzen** (unter **Designs**) stellst du die Grundeinstellungen des Designs wieder her. Vorher wird automatisch gesichert.
 
 **Die Webseite zeigt eine Fehlermeldung oder eine weiße Seite.**

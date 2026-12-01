@@ -92,6 +92,7 @@ hr{display:none}
 .cover h1{font-size:40pt}
 .cover p{font-size:14pt}
 .cover table{margin-top:10mm;font-size:10.5pt}
+.cover thead{display:none}
 .cover blockquote{font-size:9.5pt}
 .toc h2{break-before:page}
 </style></head><body>${ body }</body></html>`;

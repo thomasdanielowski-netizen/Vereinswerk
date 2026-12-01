@@ -68,30 +68,31 @@ Menüpunkte von ausgeschalteten Modulen sind ausgeblendet (Kapitel 5.2).
 | **Einsteiger / Experte** | schaltet den Bedienmodus um (Kapitel 6). Ist der Modus für die Rolle fest vorgegeben, steht hier ein Hinweis. |
 | **Zur Webseite** | öffnet die Webseite in einem neuen Tab |
 
-### 1.3 Seitenleiste von Wir-mittendrin
+### 1.3 Linke Leiste von Wir-mittendrin
 
 Links neben dem Inhalt stehen **Übersicht**, **Inhalte pflegen**, **Webseite gestalten** (mit allen Unterseiten), **Webseite verwalten** (mit allen Unterseiten) und **Hilfe**. Bereiche, für die eine Person keine Rechte hat, erscheinen nicht (Kapitel 12).
 
 ### 1.4 Schutz vor Datenverlust
 
 - **Ungespeicherte Änderungen:** Verlässt du einen Bildschirm mit ungespeicherten Änderungen, fragt Wir-mittendrin nach.
-- **Gleichzeitiges Arbeiten:** Ändern zwei Personen gleichzeitig denselben Bereich, wird die zweite Änderung nicht einfach überschrieben. Wir-mittendrin meldet den Konflikt und lässt dich entscheiden.
-- **Rückfragen:** Vor dem Veröffentlichen, Zurücksetzen, Wiederherstellen, Importieren und Löschen fragt Wir-mittendrin nach. Erst die Bestätigung ändert etwas.
+- **Gleichzeitiges Arbeiten:** Haben zwei Personen gleichzeitig denselben Bereich geändert, speichert Wir-mittendrin deine Änderung zunächst nicht. So wird nichts überschrieben. Du siehst beide Fassungen und entscheidest, welche gilt.
+- **Rückfragen:** Vor dem Zurücksetzen, Wiederherstellen, Importieren und Löschen fragt Wir-mittendrin nach, ebenso vor **Veröffentlichen** in der Kopfleiste (alle Änderungen). Erst die Bestätigung ändert etwas. **Veröffentlichen** unten auf einer Einstellungsseite wirkt sofort für diese Seite.
 - **Sicherungen:** Vor jedem Zurücksetzen, Wiederherstellen und Import wird der bisherige Stand automatisch gesichert (Kapitel 13).
 
 ### 1.5 Entwurf, Vorschau, Veröffentlichen
 
-Alle Einstellungen unter **Webseite gestalten** und **Webseite verwalten** werden zuerst als **Entwurf** gespeichert. Am Ende jedes Bildschirms stehen:
+Wir-mittendrin speichert alle Einstellungen unter **Webseite gestalten** und **Webseite verwalten** zuerst als **Entwurf**. Auf den Einstellungsseiten stehen unten:
 
 | Schaltfläche | Funktion |
 |---|---|
 | Hinweis „Du siehst einen unveröffentlichten Entwurf (… Änderung)“ | erscheint, solange es einen Entwurf gibt, mit **Vorschau anzeigen**, **Veröffentlichen** und **Verwerfen** |
 | **Vorschau** | zeigt die echte Webseite mit dem Entwurf – nur dir |
-| **Veröffentlichen** | macht den Entwurf für alle sichtbar; danach erscheint eine kurze Bestätigung |
+| **Veröffentlichen** (unten auf der Seite) | macht die Änderungen dieser Seite für alle sichtbar; danach erscheint „Veröffentlicht. Die Änderungen sind jetzt auf deiner Webseite sichtbar.“ |
+| **Veröffentlichen** (oben in der Kopfleiste) | macht **alle** offenen Änderungen aus allen Bereichen sichtbar, auch die anderer Personen – nach der Rückfrage „Alle Änderungen veröffentlichen?“ mit Liste |
 | **Änderungen verwerfen** | verwirft den Entwurf; der veröffentlichte Stand bleibt |
 | **Zurück zu … / … zurücksetzen** | verwirft den Entwurf bzw. stellt die Vorgaben des Designs wieder her |
 
-Ausnahmen ohne Entwurf: das **Menü** (sofort sichtbar nach **Menü speichern**, danach **Rückgängig** möglich) sowie Seiten, Beiträge und andere Inhalte – sie haben in WordPress ihren eigenen Entwurf und Revisionen.
+Ausnahmen ohne diesen Entwurf: das **Menü** (sofort sichtbar nach **Menü speichern**, danach **Rückgängig** möglich) sowie Seiten, Beiträge und andere Inhalte. Sie haben in WordPress ihren eigenen Ablauf: Solange sie Entwurf sind, gibt es **Entwurf speichern** und **Veröffentlichen**. Sind sie veröffentlicht, heißt der Knopf **Speichern** – und jede Speicherung ist sofort sichtbar. Frühere Fassungen gibt es unter **Revisionen**.
 
 Der Bereich **Sichtbar auf:** mit **Zeigen** zeigt, wo eine Einstellung auf der Webseite wirkt.
 
@@ -117,7 +118,7 @@ Der Bereich **Sichtbar auf:** mit **Zeigen** zeigt, wo eine Einstellung auf der 
 | **Gespeicherte Nachrichten** | Anzahl neuer und gespeicherter Formularnachrichten; **Nachrichten öffnen** |
 | **Entwürfe** | unveröffentlichte Seiten und Beiträge |
 
-Jeder Bereich lässt sich mit **×** ausblenden („Bereich … ausblenden“). Bereiche zu ausgeschalteten Modulen erscheinen nicht.
+Jeder Bereich lässt sich mit **×** ausblenden („Bereich … ausblenden“). Ganz unten holt **Ausgeblendete Hinweise und Bereiche wieder zeigen** sie zurück. Bereiche zu ausgeschalteten Modulen erscheinen nicht.
 
 ---
 
@@ -452,14 +453,14 @@ Die Bankverbindung kommt aus den Vereinsdaten. Auf der Webseite werden keine Zah
 
 | Element | Funktion |
 |---|---|
-| **Eingebettete Videos, Karten und Beiträge** | **Zwei Klicks (empfohlen)**: Besucher sehen zuerst einen Platzhalter und entscheiden selbst. **Cookie-Plugin entscheidet (falls installiert)**: ein Einwilligungs-Plugin (Complianz, Real Cookie Banner, Borlabs) übernimmt. **Direkt laden (nicht empfohlen)**: Daten gehen ungefragt an den Dienst. |
+| **Eingebettete Videos, Karten und Beiträge** (zum Beispiel ein YouTube-Video auf einer Seite) | **Zwei Klicks (empfohlen)**: Besucher sehen zuerst einen Platzhalter und entscheiden selbst. **Cookie-Plugin entscheidet (falls installiert)**: ein Zusatzprogramm für Einwilligungen (Complianz, Real Cookie Banner, Borlabs) übernimmt. **Direkt laden (nicht empfohlen)**: Daten gehen ungefragt an den Dienst. |
 | **Datenschutz-Checkliste** | was die Webseite lädt, versendet und speichert – mit **In Ordnung**, **Hinweis** oder **Bitte prüfen**; als Orientierung für die Datenschutzerklärung, keine Rechtsberatung |
 
 ### 5.6 Suchmaschinen
 
 | Einstellung | Was sie bewirkt |
 |---|---|
-| **Grundangaben für Suchmaschinen** | ergänzt eine Beschreibung, ein Vorschaubild für soziale Medien und strukturierte Daten über den Verein. Schaltet sich automatisch ab, solange ein SEO-Plugin (z. B. Yoast SEO, Rank Math) aktiv ist. |
+| **Grundangaben für Suchmaschinen** | ergänzt eine Beschreibung, ein Vorschaubild für soziale Medien und maschinenlesbare Angaben über den Verein (Name, Adresse, Logo). Schaltet sich automatisch ab, solange ein SEO-Plugin aktiv ist (ein Zusatzprogramm für Suchmaschinen, z. B. Yoast SEO, Rank Math). |
 
 Die Beschreibung einer einzelnen Seite stellst du im Editor im Bereich **Suchmaschinen** ein (Kapitel 8.7).
 
@@ -642,7 +643,7 @@ Beim Klick auf **Veröffentlichen** erscheinen unter **Vor dem Veröffentlichen*
 
 ### 8.4 Hinweise zum Bild
 
-Bei einem ausgewählten Bild zeigt die Seitenleiste **Hinweise zum Bild**: große Datei (empfohlen: JPG oder WebP unter 500 KB), zu kleines Bild (mindestens 1600 Pixel für volle Breite, 1200 Pixel für breit), Foto als PNG.
+Bei einem ausgewählten Bild zeigt der rechte Bereich des Editors **Hinweise zum Bild**: große Datei (empfohlen: JPG oder WebP unter 500 KB), zu kleines Bild (mindestens 1600 Pixel für volle Breite, 1200 Pixel für breit), Foto als PNG.
 
 ### 8.5 Gestaltung dieses Elements (global und individuell)
 
@@ -875,7 +876,7 @@ Alle Schriften werden von der eigenen Webseite geladen, nicht von Google oder an
 
 WordPress kennt Rollen. Wir-mittendrin richtet sich danach:
 
-| Bereich | Administrator | Redaktion | Autor/in | Mitarbeitende |
+| Bereich | Administrator | Redaktion (in WordPress: Redakteur) | Autor/in (Autor) | Mitarbeitende (Mitarbeiter) |
 |---|---|---|---|---|
 | **Übersicht**, **Inhalte pflegen**, **Hilfe**, **Schnellstart** | ja | ja | ja | ja |
 | Eigene Beiträge, Projekte, Veranstaltungen, Personen und Partner anlegen | ja | ja | ja | ja, nur zur Prüfung einreichen |
@@ -888,7 +889,7 @@ WordPress kennt Rollen. Wir-mittendrin richtet sich danach:
 
 Bereiche ohne Recht werden ausgeblendet. Den Bedienmodus je Rolle legen Administratoren fest (5.7). Benutzer legst du in WordPress unter **Benutzer › Benutzer hinzufügen** an.
 
-> **Empfehlung:** Gebt nur wenigen Personen die Rolle Administrator. Für das Schreiben von Neuigkeiten reicht **Autor/in**.
+> **Empfehlung:** Gib nur wenigen Personen die Rolle Administrator. Für das Schreiben von Neuigkeiten reicht die Rolle Autor.
 
 ---
 
@@ -899,13 +900,13 @@ Bereiche ohne Recht werden ausgeblendet. Den Bedienmodus je Rolle legen Administ
 | Was | Wann | Zurückholen |
 |---|---|---|
 | Gestaltungsversion (Farben, Schriften, Kopfbereich) | bei jedem Veröffentlichen | **Farben und Schriften › Gestaltungsversionen › Wiederherstellen** |
-| Design-Sicherung | vor Zurücksetzen, Import eines Designs, Import von Demo-Inhalten, Wiederherstellen | **Werkzeuge › Design-Sicherungen** |
+| Design-Sicherung | vor Zurücksetzen, Import eines Designs, Import von Demo-Inhalten, Wiederherstellen (nicht bei einem einfachen Designwechsel – dort bleiben die Anpassungen pro Design gespeichert) | **Werkzeuge › Design-Sicherungen** |
 | Sicherung eines Einstellungsbereichs | vor Zurücksetzen, Wiederherstellen und Import | **Werkzeuge** › Bereich › **Als Entwurf laden**, danach veröffentlichen |
 | Revisionen von Seiten und Beiträgen | bei jedem Speichern (WordPress) | Editor › **Revisionen** |
 
 Vor jedem Wiederherstellen wird auch der aktuelle Stand gesichert. Inhalte wie Seiten und Bilder sind von Einstellungssicherungen nie betroffen.
 
-**Nicht automatisch gesichert** ist die ganze Webseite mit Datenbank und Dateien. Dafür braucht ihr eine Sicherung beim Hoster oder ein Sicherungs-Plugin.
+**Nicht automatisch gesichert** ist die ganze Webseite mit Datenbank und Dateien. Dafür brauchst du eine Sicherung beim Webhoster oder ein Sicherungs-Plugin.
 
 ### 13.2 Schlüsselverwaltung (gespeicherte Formularnachrichten)
 
@@ -935,6 +936,7 @@ Jede Demo hat 15 bis 16 Seiten, Beiträge, Termine, Projekte, Team, Partner, For
 | Stichwort | Kapitel |
 |---|---|
 | Abschnitt ausblenden, verschieben, duplizieren | 8.2 |
+| Ausgeblendete Bereiche der Übersicht | 2 |
 | Alternativtext (Bildbeschreibung) | 8.3, Bedienungsanleitung 7.4 |
 | Animationen | 4.9, 8.6 |
 | Bankverbindung | 5.1, 11.6 |
@@ -948,6 +950,8 @@ Jede Demo hat 15 bis 16 Seiten, Beiträge, Termine, Projekte, Team, Partner, For
 | Design wechseln, zurücksetzen | 4.1 |
 | Downloads | 9.1 |
 | Einbettungen (Videos, Karten) | 5.5, 11.7 |
+| Einsteigermodus, Expertenmodus | 6.4 |
+| Entwurf, Vorschau, Veröffentlichen | 1.5 |
 | Einfache und Leichte Sprache | 11.2, 8.7, 4.12 |
 | Einrichtungsassistent | 7.1 |
 | Export, Import | 5.9 |
@@ -958,6 +962,7 @@ Jede Demo hat 15 bis 16 Seiten, Beiträge, Termine, Projekte, Team, Partner, For
 | Hervorgehobener Button | 4.3 |
 | Hilfe | 6.1, 6.2 |
 | Impressum | 5.1, 9.2 |
+| ICS-Datei | 11.5 |
 | Kalender, Kalenderdatei | 9.1, 11.5 |
 | Kopfbereich | 4.3, 11.4 |
 | Logo | 4.3 |
@@ -967,7 +972,10 @@ Jede Demo hat 15 bis 16 Seiten, Beiträge, Termine, Projekte, Team, Partner, For
 | Partner | 10.4 |
 | Projekte | 10.1 |
 | QR-Code | 11.6 |
+| Papierkorb, Löschen | 13.1, Bedienungsanleitung 1 |
 | Rechte, Rollen | 12 |
+| Revisionen | 13.1 |
+| Rückgängig | 1.4, 4.1, 4.5 |
 | Schriften | 4.2, 4.7, 11.8 |
 | Schnellstart | 7.2 |
 | Seitenaufbau | 8.2 |
@@ -984,4 +992,5 @@ Jede Demo hat 15 bis 16 Seiten, Beiträge, Termine, Projekte, Team, Partner, For
 | Verschlüsselung, Wiederherstellungsschlüssel | 13.2 |
 | Vor dem Veröffentlichen | 8.3 |
 | Vorlagen, Vorlagenbibliothek | 8.1, 9.2 |
+| Werkzeuge (Sicherungen) | 5.8 |
 | Werkzeugleiste (Barrierefreiheit) | 4.12, 11.1 |
