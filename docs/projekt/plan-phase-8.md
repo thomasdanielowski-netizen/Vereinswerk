@@ -60,6 +60,8 @@
 2. **8-4, 8-5 (Geräte) und 8-6** brauchen Menschen. Ich bereite alles vor und warte auf die Protokolle; Ergebnisse trage ich ehrlich ein.
 3. **8-7:** Fehlerbehebung, danach Abschlussbericht und Freigabe.
 
+**Stand 01.12.2026:** Die Fragen aus Paket 8-1 sind mit **Freigabe 21 (Teil)** entschieden (`ergaenzungen-freigaben.md`): LCP-Maßnahmen, `help_anchor` streichen, Migrationsprüfung zurückstellen, Design-Entwurf wie bisher, sieben Teilnachweise jetzt schließen, Demo-Hänger an echten Geräten prüfen. Die Freigabe 21 zum Abschluss (8-7) bleibt offen.
+
 ## 5. Grenzen und ehrliche Kennzeichnung
 
 - **Was ich nicht selbst tun kann:** reale Nutzertests, Screenreader-Prüfungen und Tests auf echten Mobilgeräten (Entwicklungsplan §20). Diese Einträge bleiben „geplant“ oder „nicht durchgeführt“, bis Protokolle vorliegen.

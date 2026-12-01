@@ -781,6 +781,19 @@ Die Entscheidungen sind die Antworten des Auftraggebers auf die Auswahlfragen im
 - Befund A-1 im selben Referenzbild-Lauf mitbeheben.
 - Werkzeugleiste: beide Sprach-Schnelllinks, Core unverändert (Befund W-2).
 
+### Freigabe 21 (Teil) – Fragen aus Paket 8-1 (01.12.2026)
+
+Antworten des Auftraggebers auf die Auswahlfragen im Chat zu `docs/berichte/phase-8-zwischenbericht.md` §7.5. Gewählt hat er jeweils die empfohlene Option. Die Freigabe 21 zum Abschluss von Phase 8 (Paket 8-7) bleibt offen.
+
+| Frage | Entscheidung |
+|---|---|
+| LCP mobil auf 6 Seiten | **beides umsetzen:** Auf Listen lädt nur das erste Kartenbild sofort, die übrigen bei Bedarf. Die Schriften werden in Latin und Latin-Ext geteilt (`unicode-range`). Danach neu messen; halten alle 32 Messungen das Budget, wird der Performance-Job blockierend |
+| `help_anchor` (T-UNIT-HELP-INDEX) | **Feld streichen.** Der Test prüft Beschriftung und Hilfetext je Einstellung |
+| Migrationsprüfung (T-UNIT-MIGRATION-SCHEMA) | **zurückstellen** bis zur ersten Änderung des Datenformats. Bis dahin ist der Update-Test der Nachweis für den Datenerhalt |
+| Design-Entwurf ohne If-Match (T-UNIT-OPTIMISTIC-LOCK) | **reicht so:** Der Entwurf ist privat, die Prüfung findet beim Veröffentlichen statt (409 mit Rückfrage) |
+| Sieben teilweise belegte Tests | **jetzt schließen**, vor 8-4 bis 8-6 |
+| Demo-Hänger T-1 | **so lassen:** Die Umgehung im Test bleibt; der Prüfpunkt an echten Geräten (T-MAN-VIEWPORTS) entscheidet. Friert die Seite dort ein, wird es ein Produktfehler mit Priorität in 8-7 |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

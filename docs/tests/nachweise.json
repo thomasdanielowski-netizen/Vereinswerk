@@ -10,7 +10,7 @@
 	],
 	"spaeter": {
 		"T-PERF-CACHE": "Paket 8-5: Seiten-Cache auf echtem Hosting (WP Super Cache, LiteSpeed)",
-		"T-UNIT-MIGRATION-SCHEMA": "offen, Frage an den Auftraggeber (Bericht 8-1): Es gibt keinen Migrationsmechanismus, weil sich das Datenformat seit 0.9.0 nicht geändert hat. Der Update-Test (tools/update-test) prüft den Datenerhalt; die Migrationsprüfung entsteht mit der ersten Formatänderung"
+		"T-UNIT-MIGRATION-SCHEMA": "zurückgestellt mit Freigabe 21 (Teil) vom 01.12.2026 bis zur ersten Änderung des Datenformats; bis dahin prüft der Update-Test (tools/update-test, CI-Job update-test) den Datenerhalt"
 	},
 	"nachweise": {
 		"T-UNIT-LINT-PHP": [
@@ -130,15 +130,12 @@
 			],
 			"luecke": "kein formales JSON-Schema für design.json; geprüft werden Pflichtfelder"
 		},
-		"T-UNIT-HELP-INDEX": {
-			"belege": [
-				{
-					"datei": "tests/php/CompletenessTest.php",
-					"enthaelt": "test_every_setting_has_label_and_help"
-				}
-			],
-			"luecke": "help_anchor ist bei keiner Einstellung gesetzt und wird in der Oberfläche nicht genutzt; die Hilfe steht an der Einstellung und in Hilfeartikeln je Bereich (Frage an den Auftraggeber, Bericht 8-1)"
-		},
+		"T-UNIT-HELP-INDEX": [
+			{
+				"datei": "tests/php/CompletenessTest.php",
+				"enthaelt": "test_every_setting_has_label_and_help"
+			}
+		],
 		"T-UNIT-CARD-EXCERPT": {
 			"belege": [
 				{
@@ -152,19 +149,20 @@
 			],
 			"luecke": "Kürzung in gerenderten Karten und Sonderfälle (lange Wörter, Mehrbyte) nicht als Unit-Test"
 		},
-		"T-UNIT-OPTIMISTIC-LOCK": {
-			"belege": [
-				{
-					"datei": "tests/php/SettingsRestTest.php",
-					"enthaelt": "test_every_section_and_write_action_requires_current_etag"
-				},
-				{
-					"datei": "tests/php/AdminRestTest.php",
-					"enthaelt": "test_conflicting_draft_can_be_published_with_explicit_force"
-				}
-			],
-			"luecke": "Design-Entwurf: Änderungen ohne If-Match, Konflikt erst beim Veröffentlichen (409 über die Prüfsumme des Ausgangsstands)"
-		},
+		"T-UNIT-OPTIMISTIC-LOCK": [
+			{
+				"datei": "tests/php/SettingsRestTest.php",
+				"enthaelt": "test_every_section_and_write_action_requires_current_etag"
+			},
+			{
+				"datei": "tests/php/AdminRestTest.php",
+				"enthaelt": "test_conflicting_draft_can_be_published_with_explicit_force"
+			},
+			{
+				"datei": "docs/projekt/ergaenzungen-freigaben.md",
+				"enthaelt": "Design-Entwurf ohne If-Match (T-UNIT-OPTIMISTIC-LOCK) | **reicht so"
+			}
+		],
 		"T-UNIT-BACKLOG-CONSISTENCY": [
 			{
 				"job": "checks"
