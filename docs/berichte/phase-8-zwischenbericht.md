@@ -43,6 +43,8 @@
 | V-7 | Projekt (8-1) | 93 automatisierte Tests ohne Ergebnisnachweis, 59 davon im Testcode nirgends; im Testkatalog stand seit Phase 3 „geplant“ statt „automatisiert – bestanden“ in der Statustabelle | Nachweis-Abgleich in `npm run check` und CI; Tests ergänzt (§7); Statustabelle korrigiert |
 | V-8 | Darstellung (8-1) | Akkordeon: Lange Wörter in Fragen wurden mit den Textabständen nach WCAG 1.4.12 in WebKit abgeschnitten (Titel mit `overflow: hidden` von WordPress) | Titel bricht um (`overflow: visible`, `overflow-wrap: anywhere`, Silbentrennung); gefunden von `a11y-durchlauf.spec.js` |
 | V-9 | Performance (8-1, eigener Fehler) | Erste Fassung von P-6 setzte `fetchpriority="auto"`. WordPress zählte diese Bilder nicht mehr mit und lud alle weiteren Bilder sofort statt bei Bedarf | Gefunden vom Galerie-Test in der CI (Lauf 46644345438). Neue Fassung entfernt nur die hohe Priorität; Regressionstest für das Laden bei Bedarf |
+| V-10 | Darstellung (Freigabe 21 Teil) | Werkzeugleiste: Auf Seiten mit Fassungen in Einfacher oder Leichter Sprache stand zwischen Leiste und Kopfbereich ein Abstand von 1,5em. Das `<noscript>` mit den Links zu den Fassungen steht hinter der Leiste, darum griff die Regel „kein Blockabstand nach der Leiste“ nicht. Seit den Sprachfassungen (7b) | CSS-Regel auch nach dem `<noscript>`; Regressionstest in `toolbar.spec.js`, Gegenprobe ohne Korrektur: 24 px. Gefunden mit dem neuen Tradition-Vergleich |
+| V-11 | Robustheit (Freigabe 21 Teil) | Gespeicherte Schriftpaare aus dem Assistenten (0.10.3 und älter) hätten nach der Teilung der Schriften auf Latin gezeigt; Zeichen wie Ł, Ž, Ş wären in einer Ersatzschrift erschienen | `Design/FontSubsets` ergänzt beim Ausliefern die Latin-Ext-Datei, die gespeicherten Daten bleiben unverändert; `FontSubsetsTest` |
 
 ## 3. Tests
 
@@ -165,3 +167,36 @@ Darstellungsfehler habe ich keine gefunden.
    - Versionsangaben in der Doku;
    - Tradition-Vergleich in der CI.
 6. **T-1:** Die Umgehung im Test belassen und den Prüfpunkt an echten Geräten abwarten?
+
+## 8. Nachtrag Freigabe 21 (Teil) (01.12.2026)
+
+Antworten auf §7.5 (`docs/projekt/ergaenzungen-freigaben.md`): LCP-Maßnahmen umsetzen, `help_anchor` streichen, Migrationsprüfung zurückstellen, Design-Entwurf wie bisher, sieben Teilnachweise jetzt schließen, Demo-Hänger an echten Geräten prüfen. Nachfrage zu A39.10: Das Abnahmekriterium lautet jetzt „Link je Einstellungsbereich ins Handbuch“; umgesetzt wird es mit den Handbüchern in Phase 9.
+
+### 8.1 Umgesetzt
+
+| Punkt | Ergebnis |
+|---|---|
+| Kartenbilder auf Listen | Nur das erste Beitragsbild einer Abfrage-Schleife lädt sofort; PHPUnit mit Gegenprobe |
+| Schriften | Latin und Latin-Ext getrennt (`unicode-range`). Vorgeladen wird nur Latin. Lebensfreude lädt anfangs 81 statt 135 kB. E2E in drei Browsern: deutscher Text lädt kein Latin-Ext, „Łódź, Žižkov, Şişli“ schon. Gespeicherte Schriftpaare werden ergänzt (V-11) |
+| `help_anchor` | Feld entfernt (Registry, beide Kernkopien); A39.10 neu gefasst |
+| Teilnachweise | alle sieben geschlossen. Neu: <br>– `check-patterns.mjs` <br>– `check-zip.mjs` <br>– `schemas/design.schema.json` und `DesignManifestTest` <br>– `CardExcerptTest` <br>– Versionsangaben in der Doku <br>– Veröffentlichungsschutz (E2E über alle Verwaltungsbildschirme und PHPUnit-Inventur aller 35 schreibenden Routen) <br>– Tradition-Vergleich in der CI |
+| Nachweis-Abgleich | 229 automatisierte Tests: **221 belegt, 0 teilweise**, 6 Phase 9, 2 später (T-PERF-CACHE in 8-5; T-UNIT-MIGRATION-SCHEMA zurückgestellt) |
+
+**Ergebnisse der neuen Prüfungen:**
+
+- **Veröffentlichungsschutz:** 43 Aktionen auf 23 Bildschirmen geklickt, keine Veröffentlichung und keine Löschung ohne Bestätigung.
+  - Löschen, Zurücksetzen, Wiederherstellen, Importieren und Veröffentlichen fragen nach.
+  - „Entfernen“ in Navigation und Kopfbereich ändert nur den Entwurf.
+- **Tradition-Vergleich:** 59 bekannte Abweichungen, davon 32 seit Phase 7. Die übrigen 27 sind Logo-Positionen: Das Logo sitzt genau um die Höhe der Werkzeugleiste tiefer (53 px Desktop, 105 px bei 1024 und 768 px). Die Leiste ist seit dem Importpaket 0.10.3.1 eingeschaltet. Die CI scheitert nur bei neuen Abweichungen.
+- **Befund V-10** wurde dabei gefunden und behoben.
+
+### 8.2 CI
+
+| Lauf | Commit | Ergebnis |
+|---|---|---|
+| 46704790442 `[visual-baseline]` | 44976ca | (folgt) |
+| Kontrolllauf | (folgt) | (folgt) |
+
+### 8.3 Lighthouse
+
+(folgt nach dem CI-Lauf)
