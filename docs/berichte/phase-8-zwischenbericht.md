@@ -3,7 +3,7 @@
 | Feld | Wert |
 |---|---|
 | Stand | 01.12.2026, Branch `claude/phase-8-qualitaet` (Basis: Version 0.10.3, PR thomasdanielowski-netizen/Vereinswerk#1 noch nicht zusammengeführt) |
-| Freigabe | Freigabe 19 (Plan Phase 8). Nach diesem Bericht **Halt**: Fragen in §6 |
+| Freigabe | Freigabe 19 (Plan Phase 8). Fragen in §6 am 01.12.2026 entschieden: **Freigabe 20** (`docs/projekt/ergaenzungen-freigaben.md`) |
 | Version | unverändert 0.10.3 im Code. Version 0.11.0 folgt mit Paket 8-7 |
 | Teststatus | automatisiert und **emuliert** (Playwright, Lighthouse). Keine manuellen Prüfungen, keine Nutzertests, keine echten Geräte |
 
@@ -86,3 +86,5 @@ Darstellungsfehler habe ich keine gefunden.
 3. **Lighthouse blockierend:** Soll der CI-Job „Performance“ blockieren, sobald die Budgets erreicht sind, oder dauerhaft nur berichten?
 4. **Weiter mit 8-1:** Update-Test von 0.9 auf die aktuelle Version und die restlichen geplanten Tests aus dem Katalog. Einverstanden, das als Nächstes zu machen, während du die Termine für 8-4 bis 8-6 planst?
 5. **PR #1:** Soll ich auf das Zusammenführen warten, bevor ein PR für Phase 8 entsteht? Oder soll der Phase-8-PR auf den Branch von PR #1 zielen?
+
+**Entscheidungen (Freigabe 20, 01.12.2026):** 1. nur Demo-Fotos komprimieren; 2. hohe Ladepriorität auf den ersten Abschnitt beschränken; 3. Performance-Job blockierend, sobald die Budgets erreicht sind (Toleranz ±2 Punkte); 4. als Nächstes 8-1 mit P-5, P-6 und dem Performance-Job; 5. Entwurfs-PR auf den Branch von PR #1.
