@@ -27,6 +27,8 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Fehlermeldung zur BIC nannte als Beispiel die BIC des Referenzvereins; jetzt die der Bundesbank
 - 8 Hooks ohne Dokumentation; ergänzt
 - Lizenzregister um 6 Dateien und 25 Abhängigkeiten ergänzt
+- Akkordeon: Lange Wörter in Fragen wurden in schmalen Spalten (Textabstände nach WCAG 1.4.12, WebKit) abgeschnitten; der Titel bricht jetzt um
+- P-6, erste Fassung: Bilder ab dem zweiten Abschnitt bekamen `fetchpriority="auto"`; WordPress zählte sie dann nicht mehr mit und lud alle weiteren Bilder sofort statt bei Bedarf (gefunden in der CI, Galerie-Test). Jetzt wird die hohe Priorität nach dem Zählen entfernt; Test für das Laden bei Bedarf weiter unten
 
 ### Fixed (Theme, Phase 8)
 - Galerien: Bilder mit Bild-ID, die erst beim Scrollen laden, waren auf Smartphones (Bildunterschrift unter dem Bild) 0 px hoch. Im Stil „Masonry“ waren sie auf allen Breiten flach. Ursache: Für `sizes="auto"` (WordPress) setzt der Browser `contain: size`. Das Bild bestimmt seine Höhe jetzt aus Breite und Seitenverhältnis. Masonry behält das Seitenverhältnis aus width/height

@@ -365,7 +365,13 @@ for ( const set of SETS ) {
 		}
 		try {
 			fs.mkdirSync( SHOTS, { recursive: true } );
-			for ( const target of targets ) {
+			// Diagnose T-1: WM_DEMO_KEYS=projekte,spenden beschränkt die Seitentypen.
+			const keys = ( process.env.WM_DEMO_KEYS || '' )
+				.split( ',' )
+				.filter( Boolean );
+			for ( const target of targets.filter(
+				( t ) => ! keys.length || keys.includes( t.key )
+			) ) {
 				for ( const width of WIDTHS ) {
 					const context = await browser.newContext( {
 						viewport: { width, height: 900 },
@@ -374,6 +380,24 @@ for ( const set of SETS ) {
 						reducedMotion: 'reduce',
 					} );
 					const page = await context.newPage();
+					let cdp = null;
+					const paused = [];
+					if ( TIMING ) {
+						// Diagnose T-1: Debugger bereit, um ein blockiertes Skript anzuhalten (Aufrufstapel).
+						cdp = await context.newCDPSession( page );
+						cdp.on( 'Debugger.paused', ( e ) =>
+							paused.push(
+								e.callFrames
+									.slice( 0, 12 )
+									.map(
+										( f ) =>
+											`${ f.functionName || '(anonym)' } ${ f.url.replace( /^.*\/wp-content\//, '' ) }:${ f.location.lineNumber + 1 }:${ f.location.columnNumber + 1 }`
+									)
+									.join( ' <- ' )
+							)
+						);
+						await cdp.send( 'Debugger.enable' );
+					}
 					if ( TIMING ) {
 						// Diagnose T-1 (Paket 8-1): Dialoge, Abstürze, Skriptfehler, Navigation.
 						const tag = `${ set } ${ target.key } ${ width }px`;
@@ -520,9 +544,46 @@ for ( const set of SETS ) {
 									( e ) =>
 										`keine Aufnahme: ${ e.message.split( '\n' )[ 0 ] }`
 								);
+							const stack = await Promise.race( [
+								cdp
+									.send( 'Debugger.pause' )
+									.then(
+										() =>
+											new Promise( ( r ) =>
+												setTimeout( r, 3000 )
+											)
+									)
+									.then( () =>
+										paused.length
+											? `Stapel: ${ paused[ 0 ] }`
+											: 'angehalten, kein Stapel'
+									),
+								new Promise( ( r ) =>
+									setTimeout(
+										() =>
+											r(
+												'Anhalten ohne Antwort (kein Skript aktiv?)'
+											),
+										8000
+									)
+								),
+							] ).catch( ( e ) => `Anhalten: ${ e.message }` );
 							console.log(
-								`Diagnose ${ where }: Seite ${ ping }; ${ shot }; Adresse ${ page.url() }`
+								`Diagnose ${ where }: Seite ${ ping }; ${ shot }; ${ stack }; Adresse ${ page.url() }`
 							);
+							try {
+								console.log(
+									require( 'node:child_process' ).execFileSync(
+										path.join(
+											__dirname,
+											'../../tools/demo/renderer-zustand.sh'
+										),
+										{ encoding: 'utf8', timeout: 180_000 }
+									)
+								);
+							} catch ( e ) {
+								console.log( `Rendererzustand: ${ e.message }` );
+							}
 						}
 						throw error;
 					} );
