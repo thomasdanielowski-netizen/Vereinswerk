@@ -6,9 +6,10 @@
  * Zusätzlich für jedes Design (`designs/<slug>/theme.json`, ADR-025):
  * - vollständige Palette mit genau den Slugs der Basis (Designs tauschen Werte, nie Namen),
  * - Schriftfamilien `body` und `heading`, lokale Schriftdateien vorhanden,
- * - Manifest `design.json` vorhanden und mit Pflichtfeldern.
+ * - Manifest `design.json` vorhanden, gültig nach `schemas/design.schema.json`, Kopf- und
+ *   Fußvariante als Vorlage vorhanden.
  *
- * Test-IDs (Testkatalog): T-UNIT-TOKENS.
+ * Test-IDs (Testkatalog): T-UNIT-TOKENS, T-UNIT-DESIGN-MANIFEST.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -51,6 +52,14 @@ delete schema.$schema;
 const ajv = new Ajv( { allErrors: true, strict: false } );
 addFormats( ajv );
 const validate = ajv.compile( schema );
+
+const manifestSchema = JSON.parse(
+	fs.readFileSync( path.join( ROOT, 'schemas/design.schema.json' ), 'utf8' )
+);
+delete manifestSchema.$schema;
+const validateManifest = new Ajv( { allErrors: true } ).compile(
+	manifestSchema
+);
 
 const THEME = path.join( ROOT, 'themes/wir-mittendrin' );
 const designSlugs = fs
@@ -148,6 +157,25 @@ for ( const slug of designSlugs ) {
 		for ( const key of MANIFEST_KEYS ) {
 			if ( manifest[ key ] === undefined ) {
 				errors.push( `design.json: Feld „${ key }“ fehlt` );
+			}
+		}
+		// Formales Schema (T-UNIT-DESIGN-MANIFEST, Freigabe 21 Teil).
+		if ( ! validateManifest( manifest ) ) {
+			for ( const e of validateManifest.errors ) {
+				errors.push(
+					`design.json${ e.instancePath || '' }: ${ e.message }`
+				);
+			}
+		}
+		for ( const part of [ 'header', 'footer' ] ) {
+			const file = path.join(
+				THEME,
+				`patterns/${ part }-${ manifest[ part ] }.php`
+			);
+			if ( manifest[ part ] && ! fs.existsSync( file ) ) {
+				errors.push(
+					`design.json: ${ part } „${ manifest[ part ] }“ ohne Vorlage patterns/${ part }-${ manifest[ part ] }.php`
+				);
 			}
 		}
 	}

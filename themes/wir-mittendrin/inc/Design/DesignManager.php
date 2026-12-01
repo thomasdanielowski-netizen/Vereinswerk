@@ -91,7 +91,35 @@ final class DesignManager {
 		 *
 		 * @param array<string,array{title: string, file: string, dir: string}> $designs Designs.
 		 */
-		return (array) apply_filters( 'wir_mittendrin_designs', $cache );
+		$designs = (array) apply_filters( 'wir_mittendrin_designs', $cache );
+		// Ungültige Einträge aus dem Filter verwerfen (T-UNIT-DESIGN-MANIFEST): Kennung aus
+		// Kleinbuchstaben, Ziffern und Bindestrichen, lesbare theme.json mit gültigem JSON.
+		foreach ( $designs as $slug => $design ) {
+			if ( isset( $cache[ $slug ] ) && $cache[ $slug ] === $design ) {
+				continue;
+			}
+			if ( ! self::valid_design( $slug, $design ) ) {
+				unset( $designs[ $slug ] );
+			}
+		}
+		return $designs;
+	}
+
+	/**
+	 * Gültiger Design-Eintrag? (siehe designs()).
+	 *
+	 * @param mixed $slug   Kennung.
+	 * @param mixed $design Eintrag.
+	 */
+	private static function valid_design( $slug, $design ): bool {
+		if ( ! is_string( $slug ) || ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug ) || ! is_array( $design ) ) {
+			return false;
+		}
+		$file = $design['file'] ?? null;
+		if ( ! is_string( $file ) || 'theme.json' !== basename( $file ) || ! is_readable( $file ) || ! is_string( $design['dir'] ?? null ) ) {
+			return false;
+		}
+		return is_array( wp_json_file_decode( $file, array( 'associative' => true ) ) );
 	}
 
 	/**
