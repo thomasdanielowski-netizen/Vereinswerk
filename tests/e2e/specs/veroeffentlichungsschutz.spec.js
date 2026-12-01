@@ -97,7 +97,7 @@ test.describe( 'Veröffentlichungsschutz (Freigabe 21)', () => {
 	} ) => {
 		test.setTimeout( 900_000 );
 		const sent = [];
-		const allowDraft = false;
+		let allowDraft = false;
 		const drafts = new Set();
 		await page.route( '**/*', ( route ) => {
 			const req = route.request();
@@ -201,16 +201,17 @@ test.describe( 'Veröffentlichungsschutz (Freigabe 21)', () => {
 		}
 		// „Veröffentlichen“ ist ohne Änderung gesperrt. Nach einer Änderung im Entwurf sendet nur
 		// die ausdrückliche Schaltfläche die Veröffentlichung, das Ändern selbst nicht.
+		allowDraft = true;
 		for ( const screen of [
-			'/verwalten/einstellungen',
 			'/gestalten/bewegung',
+			'/verwalten/suchmaschinen',
 		] ) {
 			await open( page, screen );
 			sent.length = 0;
 			const field = page
 				.locator( '.vw-main input[type="checkbox"]:visible' )
 				.first();
-			await field.click();
+			await field.click( { timeout: 15_000 } );
 			await page.waitForTimeout( 800 );
 			if ( sent.filter( live ).length ) {
 				violations.push( `${ screen }: Ändern veröffentlicht sofort` );
