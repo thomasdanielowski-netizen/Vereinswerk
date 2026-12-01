@@ -6,6 +6,28 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added (Paket 8-1, Freigabe 20)
+- Nachweis-Abgleich `tools/projekt/check-testnachweise.py` mit `docs/tests/nachweise.json`: Jede automatisierte Test-ID im Testkatalog braucht einen Nachweis (Testdatei, Prüfwerkzeug oder CI-Job); Teilnachweise stehen mit ihrer Lücke da. Läuft in `npm run check` und in der CI
+- Update-Test `tools/update-test/`: Vereinswebseite mit 0.9.0 bzw. 0.10.3 anlegen, Pakete per „Ersetzen“ austauschen, Daten, Einstellungen und verschlüsselte Einsendung vergleichen, Seiten ohne PHP-Fehler. CI-Job „Update-Test“ baut die alten Pakete aus den Commits der Auslieferung nach
+- Prüfwerkzeuge: Daten des Referenzvereins im Produkt (`tools/check-no-hardcode.mjs`), Lizenzregister (`tools/check-licenses.mjs`), Hooks und REST-Routen dokumentiert (`tools/check-hooks-doc.mjs`, Referenz `docs/entwickler/hook-referenz.md`), Übersetzungen vollständig (CI)
+- Tests (emuliert): Akkordeon und Registerkarten mit Tastatur und ohne JavaScript, Vorschau unveröffentlichter Seiten, Kind-Theme, Darstellung von rechts nach links, Barrierefreiheit im Durchlauf (Textabstände, Zielgrößen, Fokus, keine Tastaturfalle), Plugin mit Twenty Twenty-Five, Mitglied werden, Fußbereich je Design, Untermenü am Computer; PHPUnit `CompletenessTest` (Hilfetexte, Rollen, Designs per Filter, Kernauswahl, SQL-Injection, Brotkrumen, Maskierung aller Vorlagen), ETag für alle Einstellungsbereiche
+
+### Changed (Paket 8-1, Freigabe 20)
+- P-5: Demo-Bilder werden beim Import mit Bildqualität 70 statt 86 verkleinert (rund 35 % weniger Daten). Bilder, die ein Verein selbst hochlädt, bleiben unverändert
+- P-6: Ohne Banner bekommt nur ein Bild im ersten Abschnitt des Seiteninhalts hohe Ladepriorität; WordPress gab sie sonst auch Bildern weit unten
+- Lighthouse-Werkzeug: Budget für mobil und Computer, Score mit 2 Punkten Toleranz, Exit-Code bei Verstoß
+- `build-zip`: Zielordner wählbar; bricht ab, wenn gebaute Blöcke eine andere Version tragen als das Paket
+- Kernel: Auswahl der Kernkopie als `wir_mittendrin_kernel_pick()` (gleiches Verhalten, testbar)
+
+### Fixed (Paket 8-1)
+- Akkordeon und Registerkarten: Ohne JavaScript waren alle Antworten und Karteninhalte verborgen. Jetzt sichtbar, jede Karte mit Beschriftung; mit JavaScript unverändert
+- Haupt- und Fußmenü hatten keinen bzw. den Namen „ 2“ für Bildschirmleser; jetzt „Hauptmenü“ und „Menü im Fußbereich“
+- 32 Einstellungen ohne Hilfetext; Texte ergänzt (Deutsch in Du-Form)
+- Die Einstellungssuche fand keine Hilfetexte (A05.46)
+- Fehlermeldung zur BIC nannte als Beispiel die BIC des Referenzvereins; jetzt die der Bundesbank
+- 8 Hooks ohne Dokumentation; ergänzt
+- Lizenzregister um 6 Dateien und 25 Abhängigkeiten ergänzt
+
 ### Fixed (Theme, Phase 8)
 - Galerien: Bilder mit Bild-ID, die erst beim Scrollen laden, waren auf Smartphones (Bildunterschrift unter dem Bild) 0 px hoch. Im Stil „Masonry“ waren sie auf allen Breiten flach. Ursache: Für `sizes="auto"` (WordPress) setzt der Browser `contain: size`. Das Bild bestimmt seine Höhe jetzt aus Breite und Seitenverhältnis. Masonry behält das Seitenverhältnis aus width/height
 - Design Tradition: Markenwort in Überschriften auf hellgrauem Abschnitt mit 2,85 : 1 statt mindestens 3 : 1. Neues Token `brandword.heading-alt` (Tradition: Textvariante #B9520A, andere Designs unverändert)

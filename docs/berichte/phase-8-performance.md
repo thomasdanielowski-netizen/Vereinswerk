@@ -75,3 +75,32 @@ Je Zelle: Performance-Score und LCP.
 - Alle Werte sind **emuliert**: simulierte Drosselung, lokale Testumgebung. Echte Geräte, Mobilfunk und Felddaten (INP) gehören zu Paket 8-5 und zum Betrieb.
 - Die Messung schwankt: Score ± 2 Punkte und LCP ± 0,1 s zwischen zwei Läufen derselben Seite (eigene Wiederholungen).
 - Zwei frühere Messläufe habe ich verworfen, weil sie sich überlagert hatten (Fehler im Ablauf, kein Befund).
+
+## 6. Nachtrag Paket 8-1: P-5, P-6 und Budget mit Toleranz (01.12.2026, Freigabe 20)
+
+**Umsetzung:**
+
+- **P-5:** Der Demo-Import verkleinert Fotos mit Bildqualität 70 statt 86 (`Demo/Importer::IMAGE_QUALITY`, Filter `wp_editor_set_quality` nur während des Imports; PHPUnit `DemoTest::test_p5_…`). Gemessen an allen Demo-Fotos in 768 px: 3,2 MB → 2,1 MB (−35 %). Qualität 75 spart 31 %, 60 spart 41 %. Im Sichtvergleich bei 1 : 1 ist zwischen 86 und 70 kein Unterschied zu sehen, bei 60 werden feine Strukturen weicher. Eigene Uploads eines Vereins bleiben unverändert.
+- **P-6:** Ohne Banner bekommen Bilder ab dem zweiten Abschnitt des Seiteninhalts `fetchpriority="auto"`; WordPress gibt dort keine hohe Priorität mehr (`Design/Media::later_section`, PHPUnit `HeroImageTest::test_p6_…`, Gegenprobe ohne Änderung: 3 Tests schlagen fehl).
+- **Werkzeug:** Budget für jede Messung (mobil und Computer), Score mit 2 Punkten Toleranz (≥ 88), LCP, CLS, JS, CSS und fremde Hosts ohne Toleranz, Exit-Code 1 bei Verstoß.
+
+**Messung** (Protokoll `phase-8/lighthouse-messung-8-1.md`, emuliert, mobil; vorher → nachher):
+
+| Seite | Score | LCP (s) | übertragen (kB) |
+|---|---|---|---|
+| Klarheit Startseite (P-6) | 91 → **100** | 3,45 → **1,20** | 427 → 297 |
+| Gemeinschaft Startseite | 93 → 97 | 3,15 → 2,63 | 783 → 544 |
+| Projektlisten (Gemeinschaft, Klarheit) | 87/88 → 92 | 3,98/3,91 → 3,30 | 527/530 → 386/398 |
+| Beiträge (drei Designs) | 96–97 → 97–99 | 2,55–2,85 → 2,25–2,55 | −15 bis −25 % |
+| Lebensfreude Startseite | 95 → 93 | 2,93 → 3,15 | 382 → 443 |
+
+**Ergebnis:** 26 von 32 Messungen im Budget (vorher 23). Alle Scores ≥ 92. Außerhalb liegt nur noch der LCP mobil auf sechs Seiten: drei Projektlisten (3,0–3,3 s), Startseiten Gemeinschaft (2,63 s) und Lebensfreude (3,15 s), Beitrag Lebensfreude (2,55 s).
+
+**Ursachen der Rest-Überschreitungen:**
+
+- **Projektlisten:** Auf dem Smartphone laden die drei Kartenbilder gleichzeitig mit mittlerer Priorität (WordPress lädt die ersten drei Bilder sofort); das größte Bild der ersten Karte teilt sich die Leitung mit den beiden anderen.
+- **Lebensfreude:** Die beiden Schriften (Inter 82 kB, Fraunces 54 kB) sind zusammen größer als das Bannerbild; sie laden vor dem Bild.
+- **Schwankung:** Die Kontaktseiten (ohne Bilder, ohne Änderung im Code) lagen bei 1,8 statt 1,2 s; Lebensfreude Startseite wurde trotz kleinerer Bilder langsamer. Eine Wiederholungsmessung steht in §7.
+
+**Performance-Job:** Weil nicht alle 32 Messungen im Budget liegen, bleibt der Job nach Plan **berichtend** (`continue-on-error`). Er meldet Verstöße jetzt mit Exit-Code, die Liste steht im Artefakt. Weitere Maßnahmen (Kartenbilder auf Listen nach dem ersten bei Bedarf laden; Schriften der Designs auf die benötigten Zeichen reduzieren) gehen über P-5/P-6 hinaus und sind Frage zur Freigabe 21.
+

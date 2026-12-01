@@ -22,7 +22,14 @@ const { test, expect, request } = require( '@playwright/test' );
 const { RequestUtils } = require( '@wordpress/e2e-test-utils-playwright' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
-const SETS = [ 'gemeinschaft', 'lebensfreude', 'klarheit', 'tradition' ];
+// WM_DEMO_SETS=lebensfreude wählt einzelne Sets (Untersuchung T-1, Paket 8-1).
+const SETS = [ 'gemeinschaft', 'lebensfreude', 'klarheit', 'tradition' ].filter(
+	( set ) =>
+		! process.env.WM_DEMO_SETS ||
+		process.env.WM_DEMO_SETS.split( ',' ).includes( set )
+);
+// WM_DEMO_TIMING=1 protokolliert die Dauer jedes begrenzten Schritts.
+const TIMING = '1' === process.env.WM_DEMO_TIMING;
 const WIDTHS = [ 1440, 1024, 768, 390 ];
 const CHECK_WIDTHS = [ 1440, 390 ];
 const SHOTS = path.join( __dirname, '../../test-results/visual/demo' );
@@ -305,6 +312,14 @@ const pending = new Set();
  */
 function within( label, work, ms = 60_000 ) {
 	let timer;
+	const start = Date.now();
+	if ( TIMING ) {
+		Promise.resolve( work )
+			.catch( () => {} )
+			.then( () =>
+				console.log( `Dauer ${ Date.now() - start } ms: ${ label }` )
+			);
+	}
 	return Promise.race( [
 		work,
 		new Promise( ( resolve, reject ) => {
@@ -536,7 +551,9 @@ for ( const set of SETS ) {
 						quality: 60,
 						fullPage: true,
 					} );
-					await context.close();
+					// Letzter Schritt ohne eigene Grenze (Hänger im Lauf 46510198804 nach dem
+					// Bildvergleich der Galerie, 8-1).
+					await within( `Schließen ${ where }`, context.close() );
 				}
 			}
 		} finally {

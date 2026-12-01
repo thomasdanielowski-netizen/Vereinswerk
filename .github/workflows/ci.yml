@@ -228,8 +228,9 @@ jobs:
             test-results/visual/demo-output/
 
   # Phase 8-3 (Freigabe 19): Lighthouse gegen die vier Demo-Webseiten, mobil und am Computer.
-  # Nur die eigene CI, kein Upload. Vorerst nicht blockierend, bis die Messwerte stabil sind
-  # (Budgets: Entwicklungsplan §16); der Bericht liegt als Artefakt bei.
+  # Nur die eigene CI, kein Upload. Freigabe 20: blockierend, sobald alle 32 Messungen im Budget
+  # liegen (Score mit 2 Punkten Toleranz). Stand 8-1: 26 von 32, sechs mobile LCP-Werte darüber
+  # (Bericht phase-8-performance.md §6) – deshalb weiter berichtend; der Bericht liegt als Artefakt bei.
   performance:
     name: Performance (Lighthouse, Demo-Webseiten)
     runs-on: ubuntu-latest
