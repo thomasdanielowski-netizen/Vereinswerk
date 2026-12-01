@@ -794,6 +794,13 @@ Antworten des Auftraggebers auf die Auswahlfragen im Chat zu `docs/berichte/phas
 | Sieben teilweise belegte Tests | **jetzt schließen**, vor 8-4 bis 8-6 |
 | Demo-Hänger T-1 | **so lassen:** Die Umgehung im Test bleibt; der Prüfpunkt an echten Geräten (T-MAN-VIEWPORTS) entscheidet. Friert die Seite dort ein, wird es ein Produktfehler mit Priorität in 8-7 |
 
+**Nachtrag 01.12.2026 (Fragen aus Zwischenbericht §8.4):**
+
+| Frage | Entscheidung |
+|---|---|
+| LCP mobil auf drei Seiten (Projekte Gemeinschaft 2,71 s, Startseite Lebensfreude 2,63 s, Projekte Klarheit 2,63 s) | **so lassen.** Keine weiteren Maßnahmen; bekannte Einschränkung BE-15. Der Performance-Job bleibt dauerhaft berichtend |
+| Tradition-Vergleich mit den Vereinsinhalten (Importpaket) | **nur auf Anfrage** des Auftraggebers; in der CI läuft der Vergleich mit der Demo |
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

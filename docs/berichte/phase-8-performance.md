@@ -164,8 +164,6 @@ Messung: CI-Lauf 46704790442 (Protokoll `phase-8/lighthouse-ci-f21.md` und `.jso
   - Projekte Klarheit (2,63 s).
 - Die Schriftmenge sinkt in allen Designs um 19 bis 39 %.
 
-**Performance-Job:** Er bleibt berichtend (`continue-on-error`), wie in Freigabe 20 vereinbart; blockierend wird er erst bei 32 von 32.
+**Performance-Job:** Er bleibt **dauerhaft berichtend** (`continue-on-error`). Das hat der Auftraggeber am 01.12.2026 entschieden: Die drei Seiten bleiben, wie sie sind (bekannte Einschränkung BE-15 im Backlog).
 
-**Verbleibende Ursache:** Auf den drei Seiten ist das größte Element ein Foto in voller Breite (Banner bzw. erstes Kartenbild). Bei der emulierten Drosselung (1,6 Mbit/s) brauchen allein seine Daten etwa 1 s. Mögliche weitere Schritte, als Frage zur Freigabe 21:
-- kleinere Bildgröße für Smartphones im Banner;
-- Demo-Fotos der Listen mit Qualität 60.
+**Verbleibende Ursache:** Auf den drei Seiten ist das größte Element ein Foto in voller Breite (Banner bzw. erstes Kartenbild). Bei der emulierten Drosselung (1,6 Mbit/s) brauchen allein seine Daten etwa 1 s. Weitere Maßnahmen (kleinere Bilder für Smartphones, stärkere Kompression) sind nach der Entscheidung vom 01.12.2026 nicht vorgesehen.

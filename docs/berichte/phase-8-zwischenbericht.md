@@ -219,3 +219,7 @@ CI-Lauf 46704790442 ([Performance-Bericht §8](phase-8-performance.md)):
 
 1. **LCP auf drei Seiten:** Kleinere Banner- und Kartenbilder für Smartphones (z. B. Bildgröße 640 px statt 768 px für die ersten Bilder) oder die Demo-Fotos der Listen mit Qualität 60? Erst bei 32 von 32 wird der Performance-Job blockierend.
 2. **Tradition-Vergleich mit Vereinsinhalten:** Er läuft weiter nur lokal. Soll ich ihn vor jedem Release ausführen und das Ergebnis im Bericht festhalten?
+
+**Entscheidungen (01.12.2026):**
+1. LCP auf drei Seiten: so lassen. Das ist jetzt die bekannte Einschränkung BE-15; der Performance-Job bleibt dauerhaft berichtend.
+2. Tradition-Vergleich mit Vereinsinhalten: nur auf Anfrage.

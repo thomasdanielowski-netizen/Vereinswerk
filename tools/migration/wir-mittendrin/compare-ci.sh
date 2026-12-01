@@ -5,8 +5,9 @@
 #
 # - mit --demo (CI): Tradition-Demo mit eigenen CC0-Inhalten; keine Vereinsinhalte nötig
 #   (Entscheidung des Auftraggebers vom 01.12.2026).
-# - ohne --demo (lokal): Importpaket „Wir mittendrin e. V.“ aus den lokal erfassten Inhalten
-#   (.local/migration, nicht im Repository), Ergebnis in docs/designs/abnahme/tradition-vergleich/.
+# - ohne --demo (lokal, nur auf Anfrage des Auftraggebers): Importpaket „Wir mittendrin e. V.“ aus
+#   den lokal erfassten Inhalten (.local/migration, nicht im Repository), Ergebnis in
+#   docs/designs/abnahme/tradition-vergleich/.
 #
 # Voraussetzung: node tools/local-env/local-env.mjs setup (Cache mit WordPress, SQLite, WP-CLI).
 # Aufruf: tools/migration/wir-mittendrin/compare-ci.sh [--demo] [--streng|--bekannte-schreiben]

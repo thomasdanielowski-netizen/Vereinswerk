@@ -1015,10 +1015,12 @@ Kontrolllauf **46718616302 grün** (alle Pflicht-Jobs). Alle Browser-Tests laufe
 | `T-UNIT-DESIGN-MANIFEST` | `schemas/design.schema.json`, geprüft in `check-theme-json.mjs` (Gegenprobe: 3 Fehler erkannt). `DesignManifestTest`: ungültige Designs aus dem Filter verworfen, kaputtes design.json ergibt Standardwerte mit Warnung |
 | `T-UNIT-PATTERN-LINT` | `tools/check-patterns.mjs`: 206 Dateien, 1800 Blöcke. Markup geschlossen; Farben und Schriftgrößen nur über Tokens; Pixel nur in Layoutmaßen (Gegenprobe: 6 Verstöße erkannt) |
 | `T-UNIT-REQUIREMENTS-SYNC` | `check-requirements.mjs` prüft auch Angaben zur Mindestversion in README und docs/ (Gegenprobe erkannt). Berichte, ADRs und Backlog sind ausgenommen |
-| `T-VIS-TRAD-COMPARE` | CI-Job „Tradition-Vergleich“: Demo Tradition gegen die Referenzaufnahmen aus Phase 1b, Überlagerungsbilder als Artefakt; scheitert bei neuen Abweichungen (104 bekannte, eigene Demo-Inhalte). Mit Vereinsinhalten nur lokal (`compare-ci.sh`, 59 bekannte Abweichungen; Entscheidung 01.12.2026) |
+| `T-VIS-TRAD-COMPARE` | CI-Job „Tradition-Vergleich“: Demo Tradition gegen die Referenzaufnahmen aus Phase 1b, Überlagerungsbilder als Artefakt; scheitert bei neuen Abweichungen (104 bekannte, eigene Demo-Inhalte). Mit Vereinsinhalten nur lokal und nur auf Anfrage des Auftraggebers (`compare-ci.sh`, 59 bekannte Abweichungen; Entscheidungen 01.12.2026) |
 | `T-UNIT-HELP-INDEX` | `CompletenessTest`: jede Einstellung mit Beschriftung und Hilfetext; `help_anchor` entfallen (Freigabe 21 Teil) |
 | `T-UNIT-OPTIMISTIC-LOCK` | wie 8-1; Design-Entwurf: Prüfung beim Veröffentlichen genügt (Freigabe 21 Teil) |
 | `T-PERF-FONTS` | `FontSubsetsTest` und `schriften-teilmengen.spec.js` (3 Browser): Latin und Latin-Ext getrennt, nur Latin vorgeladen, Ext lädt nur bei Bedarf |
 | `T-E2E-TOOLBAR-LANGUAGE` | zusätzlich: kein Abstand zwischen Leiste und Kopfbereich (Befund V-10; Gegenprobe 24 px) |
 
 Zurückgestellt: `T-UNIT-MIGRATION-SCHEMA`, bis zur ersten Änderung des Datenformats.
+
+Hinweis T-PERF-LIGHTHOUSE: LCP mobil auf drei Demo-Seiten knapp über 2,5 s; mit Zustimmung belassen (BE-15). Der Job „Performance“ ist dauerhaft berichtend.
