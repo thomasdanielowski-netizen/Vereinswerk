@@ -196,9 +196,26 @@ Antworten auf §7.5 (`docs/projekt/ergaenzungen-freigaben.md`): LCP-Maßnahmen u
 
 | Lauf | Commit | Ergebnis |
 |---|---|---|
-| 46704790442 `[visual-baseline]` | 44976ca | (folgt) |
-| Kontrolllauf | (folgt) | (folgt) |
+| 46704790442 `[visual-baseline]` | 44976ca | Visuelle Prüfung, E2E und Demo-Webseiten grün. Rot waren: <br>– „Installationspakete“: Die CI lädt WP-CLI jeweils neu, und die neue Version 2.13 kennt `i18n make-json --no-purge` nicht mehr; jetzt fest auf 2.12.0. <br>– „Tradition-Vergleich“: Die Vereinsinhalte liegen nicht im Repository; nach deiner Entscheidung vergleicht die CI jetzt die Demo. <br>55 Referenzbilder geprüft und übernommen: Kartenbilder laden bei Bedarf, dadurch wird der Text im Platzhalterfoto anders verkleinert; sonst Kantenglättung ≤ 12 Tonwerte. Die Schriftteilung ändert die Darstellung nicht |
+| 46712486233 Kontrolllauf | a011b07 | alle Pflicht-Jobs grün außer „Demo-Webseiten“: Der Renderer blockierte bei Tradition während der Ganzseiten-Aufnahme (T-1). Der zweite Versuch griff dort noch nicht; jetzt erweitert |
+| 46718616302 Kontrolllauf | d1fae18 | **grün**: alle 21 Pflicht-Jobs, darunter die neuen Prüfungen (Vorlagen, ZIP-Inhalt, Tradition-Vergleich der Demo, Veröffentlichungsschutz in E2E). Rot nur der berichtende Job „Performance“ |
+
+**Statusspalten:**
+- Im Testkatalog stehen 11 Tests auf „automatisiert – bestanden (CI-Lauf 46718616302)“: die sieben bisher teilweise belegten, dazu Hilfetexte, optimistisches Sperren, Schriften und Sprachfassungen in der Werkzeugleiste.
+- Keine Zeile ist mehr „teilweise“.
+- Im Backlog wechseln 9 Zeilen auf „automatisiert – bestanden“. A39.10 bleibt „geplant“ (Phase 9).
 
 ### 8.3 Lighthouse
 
-(folgt nach dem CI-Lauf)
+CI-Lauf 46704790442 ([Performance-Bericht §8](phase-8-performance.md)):
+- **29 von 32** Messungen im Budget (vorher 26), alle Scores ≥ 96.
+- Außerhalb liegt nur noch der LCP mobil auf drei Seiten:
+  - Projekte Gemeinschaft: 2,71 s;
+  - Startseite Lebensfreude: 2,63 s;
+  - Projekte Klarheit: 2,63 s.
+- Der Job bleibt berichtend.
+
+### 8.4 Fragen zur Freigabe 21 (Abschluss Phase 8)
+
+1. **LCP auf drei Seiten:** Kleinere Banner- und Kartenbilder für Smartphones (z. B. Bildgröße 640 px statt 768 px für die ersten Bilder) oder die Demo-Fotos der Listen mit Qualität 60? Erst bei 32 von 32 wird der Performance-Job blockierend.
+2. **Tradition-Vergleich mit Vereinsinhalten:** Er läuft weiter nur lokal. Soll ich ihn vor jedem Release ausführen und das Ergebnis im Bericht festhalten?
