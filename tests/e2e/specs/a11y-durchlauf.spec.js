@@ -218,7 +218,13 @@ test.describe( 'Barrierefreiheit im Durchlauf (8-1)', () => {
 				await page.keyboard.press( 'Tab' );
 				const info = await page.evaluate( () => {
 					const el = document.body.ownerDocument.activeElement;
-					if ( ! el || el === document.body ) {
+					// Nach dem letzten Element verlässt der Fokus die Seite (Firefox lässt
+					// activeElement dabei stehen).
+					if (
+						! el ||
+						el === document.body ||
+						! document.hasFocus()
+					) {
 						return null;
 					}
 					const s = window.getComputedStyle( el );
@@ -242,10 +248,28 @@ test.describe( 'Barrierefreiheit im Durchlauf (8-1)', () => {
 						key: path.join( '>' ),
 						label: `${ el.tagName.toLowerCase() } „${ ( el.textContent || el.getAttribute( 'aria-label' ) || '' ).trim().slice( 0, 30 ) }“`,
 						ok: outline >= 2 || shadow,
+						isLast:
+							[
+								...document.querySelectorAll(
+									'a[href], button, input, select, textarea, summary, [tabindex]'
+								),
+							]
+								.filter(
+									( n ) =>
+										n.tabIndex >= 0 &&
+										! n.disabled &&
+										n.getClientRects().length > 0
+								)
+								.pop() === el,
 						footer: !! el.closest( 'footer' ),
 					};
 				} );
 				if ( ! info ) {
+					break;
+				}
+				// Bleibt der Fokus auf dem letzten tabbaren Element stehen, ist die Seite zu Ende
+				// (Firefox lässt den Fokus dort); anderswo wäre es eine Tastaturfalle.
+				if ( info.key === last && info.isLast ) {
 					break;
 				}
 				repeated = info.key === last ? repeated + 1 : 0;

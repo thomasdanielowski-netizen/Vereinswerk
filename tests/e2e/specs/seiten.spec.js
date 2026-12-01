@@ -429,6 +429,19 @@ test.describe( 'Mobile Navigation (T-E2E-NAV-MOBILE)', () => {
 		await page.keyboard.press( 'Enter' );
 		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'true' );
 		await expect( sub ).toBeVisible();
+		// Erst nach dem Einblenden (Übergang des Untermenüs) ist der Link per Tab erreichbar.
+		await expect
+			.poll( () =>
+				sub.evaluate(
+					( el ) =>
+						window.getComputedStyle(
+							el.closest(
+								'.wp-block-navigation__submenu-container'
+							)
+						).opacity
+				)
+			)
+			.toBe( '1' );
 		await page.keyboard.press( 'Tab' );
 		await expect( sub ).toBeFocused();
 		await page.keyboard.press( 'Escape' );

@@ -157,22 +157,23 @@ class HeroImageTest extends WP_UnitTestCase {
 	public function test_p6_image_in_first_section_keeps_high_priority(): void {
 		$html = $this->render_page( $this->section( 'oben' ) . "\n\n" . $this->section( 'unten' ) );
 		$this->assertSame( 'high', $this->priority( $html, 'oben' ), 'WordPress-Standard im ersten Abschnitt' );
-		$this->assertSame( 'auto', $this->priority( $html, 'unten' ) );
+		$this->assertNull( $this->priority( $html, 'unten' ) );
 		$this->assertSame( 1, substr_count( $html, 'fetchpriority="high"' ) );
 	}
 
 	public function test_p6_no_high_priority_for_images_further_down(): void {
 		$html = $this->render_page( $this->section( 'text', false ) . "\n\n" . $this->section( 'zwei' ) . "\n\n" . $this->section( 'drei' ) );
 		$this->assertStringNotContainsString( 'fetchpriority="high"', $html, 'Text-Banner: kein Bild weiter unten vorgezogen (Klarheit-Startseite)' );
-		$this->assertSame( 'auto', $this->priority( $html, 'zwei' ) );
-		$this->assertSame( 'auto', $this->priority( $html, 'drei' ) );
+		$this->assertNull( $this->priority( $html, 'zwei' ) );
+		$this->assertNull( $this->priority( $html, 'drei' ) );
+		$this->assertStringNotContainsString( 'data-wm-later', $html, 'Markierung entfernt' );
 	}
 
 	public function test_p6_nested_image_in_first_section_counts_as_first(): void {
 		$first = '<!-- wp:group --><div class="wp-block-group"><!-- wp:columns --><div class="wp-block-columns"><!-- wp:column --><div class="wp-block-column">' . $this->section( 'tief' ) . '</div><!-- /wp:column --></div><!-- /wp:columns --></div><!-- /wp:group -->';
 		$html  = $this->render_page( $first . "\n\n" . $this->section( 'unten' ) );
 		$this->assertSame( 'high', $this->priority( $html, 'tief' ) );
-		$this->assertSame( 'auto', $this->priority( $html, 'unten' ) );
+		$this->assertNull( $this->priority( $html, 'unten' ) );
 	}
 
 	public function test_p6_with_hero_only_the_banner_is_prioritised(): void {
@@ -185,5 +186,16 @@ class HeroImageTest extends WP_UnitTestCase {
 	public function test_p6_blocks_outside_the_page_content_stay_unchanged(): void {
 		$html = do_blocks( $this->section( 'eins' ) . $this->section( 'zwei' ) );
 		$this->assertStringNotContainsString( 'fetchpriority', $html, 'Template-Ebene (Kopf, Fuß) ohne Eingriff' );
+	}
+	public function test_p6_images_further_down_still_load_lazily(): void {
+		$sections = array( $this->section( 'text', false ) );
+		foreach ( range( 1, 6 ) as $n ) {
+			$sections[] = $this->section( "bild{$n}" );
+		}
+		$html = $this->render_page( implode( "\n\n", $sections ) );
+		$this->assertStringNotContainsString( 'fetchpriority="high"', $html );
+		// WordPress lädt die ersten drei Bilder sofort, alle weiteren bei Bedarf (Befund CI-Lauf 46644345438).
+		$this->assertSame( 3, preg_match_all( '/<img(?![^>]*loading="lazy")[^>]*>/', $html ) );
+		$this->assertSame( 3, substr_count( $html, 'loading="lazy"' ) );
 	}
 }

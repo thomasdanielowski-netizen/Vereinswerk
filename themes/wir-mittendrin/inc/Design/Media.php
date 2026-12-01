@@ -29,6 +29,7 @@ final class Media {
 		add_filter( 'the_content', array( self::class, 'content_end' ), 11 );
 		add_filter( 'render_block_data', array( self::class, 'count_section' ), 10, 3 );
 		add_filter( 'render_block', array( self::class, 'later_section' ), 10, 2 );
+		add_filter( 'the_content', array( self::class, 'drop_later_priority' ), 13 );
 	}
 
 	/**
@@ -83,9 +84,10 @@ final class Media {
 	 *
 	 * WordPress gibt dem ersten großen Bild im Inhalt `fetchpriority="high"`, auch wenn es weit
 	 * unten steht (Phase 8-3: Klarheit-Startseite mit Text-Banner, LCP 1,2 → 3,5 s). Bilder ab dem
-	 * zweiten Abschnitt bekommen deshalb `fetchpriority="auto"`: WordPress vergibt dort keine hohe
-	 * Priorität und danach auch an kein weiteres Bild. Ein Bild im ersten Abschnitt behält die
-	 * Standardregel; ein Banner (cover()) bleibt das einzige vorgezogene Bild.
+	 * zweiten Abschnitt werden hier markiert; nachdem WordPress Priorität und Laden bei Bedarf
+	 * vergeben hat, nimmt drop_later_priority() ihnen nur die hohe Priorität wieder.
+	 * Nicht über `fetchpriority="auto"`: Solche Bilder zählt WordPress nicht mit und lädt dann alle
+	 * folgenden Bilder sofort (Befund im CI-Lauf 46644345438).
 	 *
 	 * @param string               $content HTML des Blocks.
 	 * @param array<string, mixed> $block   Geparster Block.
@@ -98,8 +100,32 @@ final class Media {
 		$tags = new \WP_HTML_Tag_Processor( $content );
 		while ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
 			if ( null === $tags->get_attribute( 'fetchpriority' ) ) {
-				$tags->set_attribute( 'fetchpriority', 'auto' );
+				$tags->set_attribute( 'data-wm-later', '1' );
 			}
+		}
+		return $tags->get_updated_html();
+	}
+
+	/**
+	 * Nach `wp_filter_content_tags`: markierten Bildern die hohe Priorität nehmen, Markierung
+	 * entfernen. Laden bei Bedarf bleibt, wie WordPress es vergeben hat.
+	 *
+	 * @param mixed $content Inhalt.
+	 * @return mixed
+	 */
+	public static function drop_later_priority( $content ) {
+		if ( ! is_string( $content ) || ! str_contains( $content, 'data-wm-later' ) ) {
+			return $content;
+		}
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			if ( null === $tags->get_attribute( 'data-wm-later' ) ) {
+				continue;
+			}
+			if ( 'high' === $tags->get_attribute( 'fetchpriority' ) ) {
+				$tags->remove_attribute( 'fetchpriority' );
+			}
+			$tags->remove_attribute( 'data-wm-later' );
 		}
 		return $tags->get_updated_html();
 	}

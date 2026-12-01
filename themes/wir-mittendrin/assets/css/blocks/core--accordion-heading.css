@@ -1,0 +1,15 @@
+/**
+ * Akkordeon-Überschrift (Paket 8-1, T-A11Y-ZOOM, WCAG 1.4.12):
+ * Core schneidet den Schalter mit `overflow: hidden` ab. Mit größeren
+ * Textabständen ragten lange Wörter (z. B. „Fördermitgliedschaft“ bei
+ * 320 px) über den Rand. Der Titel bricht jetzt um.
+ */
+.wp-block-accordion-heading__toggle {
+	overflow: visible;
+}
+
+.wp-block-accordion-heading__toggle-title {
+	min-width: 0;
+	overflow-wrap: anywhere;
+	hyphens: auto;
+}

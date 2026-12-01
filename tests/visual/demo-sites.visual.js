@@ -429,19 +429,44 @@ for ( const set of SETS ) {
 					// Verzögert geladene Bilder laden, dann zurück nach oben.
 					await within(
 						`Scrollen ${ where }`,
-						page.evaluate( async () => {
-							for (
-								let y = 0;
-								y < document.body.scrollHeight;
-								y += 700
-							) {
-								window.scrollTo( 0, y );
-								await new Promise( ( r ) =>
-									setTimeout( r, 30 )
-								);
-							}
-							window.scrollTo( 0, 0 );
-						} )
+						page
+							.evaluate( async () => {
+								// Messwerte für die Untersuchung T-1 (Paket 8-1).
+								const start = document.body.scrollHeight;
+								let steps = 0;
+								let gap = 0;
+								for (
+									let y = 0;
+									y < document.body.scrollHeight;
+									y += 700
+								) {
+									window.scrollTo( 0, y );
+									const before = performance.now();
+									await new Promise( ( r ) =>
+										setTimeout( r, 30 )
+									);
+									gap = Math.max(
+										gap,
+										performance.now() - before
+									);
+									steps++;
+								}
+								window.scrollTo( 0, 0 );
+								return {
+									steps,
+									start,
+									end: document.body.scrollHeight,
+									gap: Math.round( gap ),
+									hidden: document.hidden,
+								};
+							} )
+							.then( ( m ) => {
+								if ( TIMING ) {
+									console.log(
+										`Scrollmessung ${ where }: ${ JSON.stringify( m ) }`
+									);
+								}
+							} )
 					);
 					// Bilder mit loading="lazy" (Demo-Bilder mit Bild-ID, Phase 8-3) vor der
 					// Aufnahme vollständig laden – sonst fehlen sie im Bild (Lauf 46490403154).
