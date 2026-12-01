@@ -1,7 +1,8 @@
 <?php
 /**
  * T-PERF-HERO-IMAGE (Phase 8-3): Das erste Cover-Bild der Seite lädt mit hoher Priorität und
- * nie verzögert; Cover-Bilder ohne `srcset` bekommen es aus der Mediathek.
+ * nie verzögert; Cover-Bilder ohne `srcset` bekommen es aus der Mediathek. Ohne Banner bekommt
+ * nur ein Bild im ersten Abschnitt des Seiteninhalts hohe Priorität (P-6, Freigabe 20).
  *
  * @package WirMittendrin
  */
@@ -101,5 +102,88 @@ class HeroImageTest extends WP_UnitTestCase {
 		$reset->setValue( null, false );
 		wp_high_priority_element_flag( true );
 		wp_omit_loading_attr_threshold( true );
+	}
+	/**
+	 * Seiteninhalt wie im Frontend ausgeben (Hauptabfrage, in der Schleife).
+	 *
+	 * @param string $content Blockmarkup.
+	 */
+	private function render_page( string $content ): string {
+		$id = self::factory()->post->create(
+			array(
+				'post_type'    => 'page',
+				'post_content' => $content,
+			)
+		);
+		$this->go_to( get_permalink( $id ) );
+		$GLOBALS['wp_query']->the_post();
+		( new ReflectionProperty( Media::class, 'hero_done' ) )->setValue( null, false );
+		wp_high_priority_element_flag( true );
+		wp_omit_loading_attr_threshold( true );
+		wp_increase_content_media_count( - wp_increase_content_media_count( 0 ) );
+		$html = apply_filters( 'the_content', get_the_content() );
+		wp_reset_postdata();
+		return $html;
+	}
+
+	/**
+	 * Ein Abschnitt (Gruppe) mit Text und optional einem großen Bild.
+	 *
+	 * @param string $name  Bildname.
+	 * @param bool   $image Mit Bild.
+	 */
+	private function section( string $name, bool $image = true ): string {
+		$img = $image ? '<!-- wp:image --><figure class="wp-block-image"><img src="https://example.org/' . $name . '.jpg" alt="" width="1200" height="800"/></figure><!-- /wp:image -->' : '';
+		return '<!-- wp:group --><div class="wp-block-group"><!-- wp:paragraph --><p>Text ' . $name . '</p><!-- /wp:paragraph -->' . $img . '</div><!-- /wp:group -->';
+	}
+
+	/**
+	 * Attribut fetchpriority des Bildes mit diesem Namen (null: nicht gesetzt).
+	 *
+	 * @param string $html HTML.
+	 * @param string $name Bildname.
+	 */
+	private function priority( string $html, string $name ): ?string {
+		$tags = new WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag( 'IMG' ) ) {
+			if ( str_contains( (string) $tags->get_attribute( 'src' ), '/' . $name . '.jpg' ) ) {
+				$value = $tags->get_attribute( 'fetchpriority' );
+				return null === $value ? null : (string) $value;
+			}
+		}
+		$this->fail( "Bild {$name} fehlt" );
+	}
+
+	public function test_p6_image_in_first_section_keeps_high_priority(): void {
+		$html = $this->render_page( $this->section( 'oben' ) . "\n\n" . $this->section( 'unten' ) );
+		$this->assertSame( 'high', $this->priority( $html, 'oben' ), 'WordPress-Standard im ersten Abschnitt' );
+		$this->assertSame( 'auto', $this->priority( $html, 'unten' ) );
+		$this->assertSame( 1, substr_count( $html, 'fetchpriority="high"' ) );
+	}
+
+	public function test_p6_no_high_priority_for_images_further_down(): void {
+		$html = $this->render_page( $this->section( 'text', false ) . "\n\n" . $this->section( 'zwei' ) . "\n\n" . $this->section( 'drei' ) );
+		$this->assertStringNotContainsString( 'fetchpriority="high"', $html, 'Text-Banner: kein Bild weiter unten vorgezogen (Klarheit-Startseite)' );
+		$this->assertSame( 'auto', $this->priority( $html, 'zwei' ) );
+		$this->assertSame( 'auto', $this->priority( $html, 'drei' ) );
+	}
+
+	public function test_p6_nested_image_in_first_section_counts_as_first(): void {
+		$first = '<!-- wp:group --><div class="wp-block-group"><!-- wp:columns --><div class="wp-block-columns"><!-- wp:column --><div class="wp-block-column">' . $this->section( 'tief' ) . '</div><!-- /wp:column --></div><!-- /wp:columns --></div><!-- /wp:group -->';
+		$html  = $this->render_page( $first . "\n\n" . $this->section( 'unten' ) );
+		$this->assertSame( 'high', $this->priority( $html, 'tief' ) );
+		$this->assertSame( 'auto', $this->priority( $html, 'unten' ) );
+	}
+
+	public function test_p6_with_hero_only_the_banner_is_prioritised(): void {
+		$hero = '<!-- wp:cover {"url":"https://example.org/banner.jpg","dimRatio":50} --><div class="wp-block-cover"><img class="wp-block-cover__image-background" alt="" src="https://example.org/banner.jpg" data-object-fit="cover"/><span aria-hidden="true" class="wp-block-cover__background has-background-dim"></span><div class="wp-block-cover__inner-container"><!-- wp:paragraph --><p>Hallo</p><!-- /wp:paragraph --></div></div><!-- /wp:cover -->';
+		$html = $this->render_page( $hero . "\n\n" . $this->section( 'unten' ) );
+		$this->assertSame( 'high', $this->priority( $html, 'banner' ) );
+		$this->assertSame( 1, substr_count( $html, 'fetchpriority="high"' ) );
+	}
+
+	public function test_p6_blocks_outside_the_page_content_stay_unchanged(): void {
+		$html = do_blocks( $this->section( 'eins' ) . $this->section( 'zwei' ) );
+		$this->assertStringNotContainsString( 'fetchpriority', $html, 'Template-Ebene (Kopf, Fuß) ohne Eingriff' );
 	}
 }

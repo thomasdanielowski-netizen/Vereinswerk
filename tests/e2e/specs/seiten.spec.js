@@ -4,7 +4,8 @@
  * Beitragsübersicht, Autor, ähnliche Beiträge), T-E2E-DOWNLOADS (Angaben aus der Mediathek,
  * Ein-/Ausblenden, ohne Plugin Linkliste), T-E2E-NAV-MOBILE (Tastatur, Untermenüs, Escape,
  * Fokus, seitlich; in allen drei Engines), T-E2E-FOOTER (Elemente), T-E2E-LOCKING (Redakteur im
- * Einsteigermodus), T-E2E-MODE-SWITCH (Bereich „Erweitert“), Schieberegler mit Zahlenfeld.
+ * Einsteigermodus), T-E2E-MODE-SWITCH und T-E2E-BEGINNER-EDITOR (Bereich „Erweitert“,
+ * Schieberegler mit Zahlenfeld).
  */
 const path = require( 'node:path' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );

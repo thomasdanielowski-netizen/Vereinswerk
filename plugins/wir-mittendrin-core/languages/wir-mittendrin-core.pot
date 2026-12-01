@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T18:34:31+00:00\n"
+"POT-Creation-Date: 2026-12-01T11:35:33+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -260,19 +260,19 @@ msgid "The design could not be switched."
 msgstr ""
 
 #. translators: %s: title of an entry.
-#: src/Demo/Importer.php:239
+#: src/Demo/Importer.php:268
 #, php-format
 msgid "“%s” was skipped because its module is switched off."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/Demo/Importer.php:291
+#: src/Demo/Importer.php:320
 #, php-format
 msgid "The page “%s” already exists and was kept; the demo page was skipped."
 msgstr ""
 
 #. translators: %s: name of the demo club.
-#: src/Demo/Importer.php:395
+#: src/Demo/Importer.php:424
 #, php-format
 msgid "Main menu (demo: %s)"
 msgstr ""
@@ -760,7 +760,7 @@ msgid "The IBAN seems to contain a typing error (the check digits do not match).
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:198
-msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgid "The BIC must have 8 or 11 characters, for example MARKDEF1."
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:342

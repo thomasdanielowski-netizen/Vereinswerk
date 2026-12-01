@@ -1,5 +1,8 @@
 /**
- * T-VIS-SITE-*: Alle Designs an vollständig gerenderten Demo-Seiten in vier Breiten (Q6).
+ * T-VIS-DESIGNS, T-VIS-RESPONSIVE, T-A11Y-TEMPLATES (Phase 3): alle vier Designs und die Option
+ * „Originalfarbe“ an sechs Seitentypen der Bewertungsseite in 1440/1024/768/390 px, dazu alle
+ * Seiten bei 320 px ohne Überlauf und axe in 1440/390 px. Die vollständigen Demo-Webseiten
+ * (T-VIS-SITE-GEMEINSCHAFT, -LEBENSFREUDE, -KLARHEIT, -TRADITION) prüft demo-sites.visual.js.
  */
 const fs = require( 'node:fs' );
 const path = require( 'node:path' );

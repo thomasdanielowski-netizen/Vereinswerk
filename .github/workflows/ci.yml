@@ -44,6 +44,12 @@ jobs:
         if: always()
         with: { name: kontrastbericht, path: test-results/contrast/ }
       - run: WIR_MITTENDRIN_PHASE=8 python3 tools/projekt/check-backlog.py
+      - name: Nachweis je automatisiertem Test (Paket 8-1)
+        run: python3 tools/projekt/check-testnachweise.py
+      - name: Keine Daten des Referenzvereins im Produkt (T-UNIT-NO-HARDCODE)
+        run: node tools/check-no-hardcode.mjs
+      - name: Übersetzungen aktuell (T-UNIT-I18N, Texte aus den Design-Manifesten)
+        run: node tools/gen-manifest-strings.mjs --check
       - name: Reproduzierbarer ZIP-Build
         run: |
           node tools/build-zip.mjs
@@ -272,6 +278,54 @@ jobs:
         run: node tools/check-secrets.mjs --dist
       - run: node tools/local-env/local-env.mjs setup
       - run: tools/local-env/check-packages.sh
+      - name: Übersetzungen vollständig und POT aktuell (T-UNIT-I18N)
+        run: |
+          npm run i18n
+          git diff --exit-code -I 'POT-Creation-Date' -- '*.po' '*.pot'
+
+  # Paket 8-1 (A43.28, A46.34): Update einer bestehenden Vereinswebseite auf den aktuellen Stand,
+  # wie im Alltag per ZIP „Ersetzen“. Die alten Pakete werden aus dem Commit der Auslieferung
+  # nachgebaut: 0.9.0 = b7c755c (beide Pakete byte-genau), 0.10.3 = 9a3424a (Theme byte-genau;
+  # das ausgelieferte Core-Paket trug veraltete Block-Versionen, sonst identisch).
+  update-test:
+    name: Update-Test (0.9.0 und 0.10.3 → aktuell)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: .local/update-zips/0.9.0
+          key: update-zips-b7c755c
+      - uses: actions/cache@v4
+        with:
+          path: .local/update-zips/0.10.3
+          key: update-zips-9a3424a
+      - name: Pakete der älteren Versionen nachbauen
+        run: |
+          for spec in 0.9.0:b7c755c 0.10.3:9a3424a; do
+            v="${spec%%:*}"; c="${spec##*:}"; out="$PWD/.local/update-zips/$v"
+            if ls "$out"/wir-mittendrin-core-*.zip >/dev/null 2>&1; then continue; fi
+            git worktree add "../alt-$v" "$c"
+            (cd "../alt-$v" && npm ci --no-audit --no-fund && npm run build && node tools/build-zip.mjs)
+            mkdir -p "$out" && cp "../alt-$v"/dist/wir-mittendrin-*"$v".zip "$out"/
+          done
+          ls -l .local/update-zips/*
+      - run: npm ci
+      - run: npm run build
+      - run: WIR_MITTENDRIN_DIST=.local/update-zips/aktuell node tools/build-zip.mjs
+      - run: node tools/local-env/local-env.mjs setup
+      - name: Update 0.9.0 → aktuell
+        run: tools/update-test/update-test.sh .local/update-zips/0.9.0 .local/update-zips/aktuell
+      - name: Update 0.10.3 → aktuell
+        run: tools/update-test/update-test.sh .local/update-zips/0.10.3 .local/update-zips/aktuell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: update-test, path: test-results/update-test/ }
 
   # Phase 8-2 (Freigabe 19): Abhängigkeiten und Zugangsdaten, ohne fremde Dienste außer den
   # Paketregistern selbst (Advisory-Datenbanken von Packagist und npm).

@@ -12,6 +12,8 @@ use WirMittendrin\Theme\Design\DesignManager;
 use WirMittendrin\Theme\Design\Layout;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-DESIGN-SNAPSHOT.
+ *
  * @covers \WirMittendrin\Theme\Design\Layout
  * @covers \WirMittendrin\Theme\Design\BlockStyles
  * @covers \WirMittendrin\Theme\Design\DesignManager

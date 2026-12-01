@@ -1,0 +1,423 @@
+{
+	"_hinweis": "Zuordnung Test-ID → Nachweis für Tests, deren ID nicht wörtlich im Testcode steht. Geprüft von tools/projekt/check-testnachweise.py (npm run check). Ein Eintrag ist entweder {\"datei\": Pfad, \"enthaelt\": Text} oder {\"job\": CI-Job aus .github/workflows/ci.yml}.",
+	"phase9": [
+		"T-UNIT-UPDATE-COMPAT",
+		"T-UNIT-UPDATE-AUTO",
+		"T-UNIT-RELEASE-MANIFEST",
+		"T-E2E-INSTALL-ZIP",
+		"T-E2E-UPDATE",
+		"T-E2E-UPDATE-NEGATIVE"
+	],
+	"spaeter": {
+		"T-PERF-CACHE": "Paket 8-5: Seiten-Cache auf echtem Hosting (WP Super Cache, LiteSpeed)",
+		"T-UNIT-MIGRATION-SCHEMA": "offen, Frage an den Auftraggeber (Bericht 8-1): Es gibt keinen Migrationsmechanismus, weil sich das Datenformat seit 0.9.0 nicht geändert hat. Der Update-Test (tools/update-test) prüft den Datenerhalt; die Migrationsprüfung entsteht mit der ersten Formatänderung"
+	},
+	"nachweise": {
+		"T-UNIT-LINT-PHP": [
+			{
+				"job": "php-lint"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "PHPCompatibilityWP"
+			}
+		],
+		"T-UNIT-LINT-JS": {
+			"belege": [
+				{
+					"job": "js"
+				},
+				{
+					"datei": "package.json",
+					"enthaelt": "\"lint:js\""
+				}
+			],
+			"luecke": "Prettier läuft nur als Regel in ESLint (@wordpress/scripts), kein eigener prettier --check"
+		},
+		"T-UNIT-LINT-CSS": [
+			{
+				"job": "js"
+			},
+			{
+				"datei": "package.json",
+				"enthaelt": "\"lint:css\""
+			}
+		],
+		"T-UNIT-THEMECHECK": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/local-env/check-packages.sh",
+				"enthaelt": "theme-check run"
+			},
+			{
+				"datei": "tools/check-theme-json.mjs",
+				"enthaelt": "schemas.wp.org"
+			}
+		],
+		"T-UNIT-PLUGINCHECK": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/local-env/check-packages.sh",
+				"enthaelt": "plugin check"
+			}
+		],
+		"T-UNIT-PATTERN-LINT": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/design-system.spec.js",
+					"enthaelt": "alle Theme-Patterns und Templates sind im Editor gültig"
+				}
+			],
+			"luecke": "keine Prüfung auf feste Farben und Größen außerhalb der Tokens in Patterns"
+		},
+		"T-UNIT-REQUIREMENTS-SYNC": {
+			"belege": [
+				{
+					"job": "checks"
+				},
+				{
+					"datei": "tools/check-requirements.mjs"
+				}
+			],
+			"luecke": "Versionsangaben in der Dokumentation (docs/, README) werden nicht geprüft"
+		},
+		"T-UNIT-REGISTRY-DRAFT": {
+			"belege": [
+				{
+					"datei": "tests/php/SettingsRegistryTest.php",
+					"enthaelt": "test_draft_only_stores_differences"
+				},
+				{
+					"datei": "tests/php/SettingsRegistryTest.php",
+					"enthaelt": "test_draft_is_not_published_until_publish"
+				}
+			],
+			"luecke": "die Basis-Revision des Entwurfs wird nicht geprüft"
+		},
+		"T-UNIT-I18N": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/i18n/fill_po.py",
+				"enthaelt": "sys.exit(1 if missing else 0)"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "WordPress.WP.I18n"
+			},
+			{
+				"datei": "tests/php/MediaTest.php",
+				"enthaelt": "test_plugin_texts_are_translated"
+			}
+		],
+		"T-UNIT-BUILD-ZIP": {
+			"belege": [
+				{
+					"job": "checks"
+				},
+				{
+					"job": "packages"
+				},
+				{
+					"datei": "tools/build-zip.mjs",
+					"enthaelt": "EXCLUDE"
+				}
+			],
+			"luecke": "kein eigener Abgleich des ZIP-Inhalts gegen Entwicklungsdateien (nur Ausschlussliste, Theme/Plugin Check)"
+		},
+		"T-UNIT-DESIGN-MANIFEST": {
+			"belege": [
+				{
+					"datei": "tools/check-theme-json.mjs",
+					"enthaelt": "design.json"
+				},
+				{
+					"datei": "tests/php/DesignSystemTest.php",
+					"enthaelt": "test_every_design_has_a_manifest_and_valid_variants"
+				}
+			],
+			"luecke": "kein JSON-Schema für design.json; Registrierung per Filter wir_mittendrin_designs ungetestet"
+		},
+		"T-UNIT-ORG": {
+			"belege": [
+				{
+					"datei": "tests/php/KernelFeaturesTest.php",
+					"enthaelt": "test_both_kernel_copies_are_candidates_and_one_is_loaded"
+				},
+				{
+					"datei": "tests/php/KernelFeaturesTest.php",
+					"enthaelt": "test_binding_source_returns_escaped_published_value_only"
+				}
+			],
+			"luecke": "„neuere Version gewinnt“ ist nicht mit unterschiedlichen Versionen geprüft"
+		},
+		"T-UNIT-CAPABILITIES": {
+			"belege": [
+				{
+					"datei": "tests/php/ModulesTest.php",
+					"enthaelt": "test_roles_get_capabilities_like_posts"
+				},
+				{
+					"datei": "tests/php/AdminRestTest.php",
+					"enthaelt": "test_capability_matrix_per_role"
+				}
+			],
+			"luecke": "keine Prüfung, dass keine neuen Rollen entstehen; Rechte stichprobenartig"
+		},
+		"T-UNIT-ESCAPING": {
+			"belege": [
+				{
+					"datei": "tests/php/SecurityAuditTest.php",
+					"enthaelt": "test_dynamic_blocks_escape_attack_values_in_every_text_attribute"
+				},
+				{
+					"datei": "tests/php/LayoutExtrasTest.php",
+					"enthaelt": "test_topbar_links_are_escaped"
+				}
+			],
+			"luecke": "Templates, Template-Teile und Patterns nicht mit Angriffswerten geprüft"
+		},
+		"T-UNIT-HELP-INDEX": {
+			"belege": [
+				{
+					"datei": "tests/php/SettingsRegistryTest.php",
+					"enthaelt": "test_kernel_registry_has_no_duplicate_keys_and_known_owners"
+				}
+			],
+			"luecke": "Hilfetext und help_anchor je Einstellung nicht geprüft"
+		},
+		"T-UNIT-SEARCH-SETTINGS": {
+			"belege": [
+				{
+					"datei": "tests/js/admin-ui.test.js",
+					"enthaelt": "finds by synonym, ignores umlauts and case"
+				}
+			],
+			"luecke": "Hilfetexte werden nicht durchsucht"
+		},
+		"T-UNIT-DOWNLOADS": {
+			"belege": [
+				{
+					"datei": "tests/php/DownloadsTest.php",
+					"enthaelt": "test_details_come_from_the_media_library"
+				}
+			],
+			"luecke": "das Datum aus der Mediathek wird nur als Beschriftung, nicht als Wert geprüft"
+		},
+		"T-UNIT-CARD-EXCERPT": {
+			"belege": [
+				{
+					"datei": "tests/php/ContentModulesTest.php",
+					"enthaelt": "test_content_helpers"
+				},
+				{
+					"datei": "tests/e2e/specs/bausteine.spec.js",
+					"enthaelt": "T-VIS-CARDS-EXTREME"
+				}
+			],
+			"luecke": "Kürzung in gerenderten Karten und Sonderfälle (lange Wörter, Mehrbyte) nicht als Unit-Test"
+		},
+		"T-UNIT-OPTIMISTIC-LOCK": {
+			"belege": [
+				{
+					"datei": "tests/php/SettingsRestTest.php",
+					"enthaelt": "test_conflict_returns_409_with_understandable_message"
+				},
+				{
+					"datei": "tests/php/SettingsRegistryTest.php",
+					"enthaelt": "test_stale_etag_raises_conflict_instead_of_overwriting"
+				}
+			],
+			"luecke": "nur Einstellungs- und Design-Entwürfe; nicht jede schreibende Route"
+		},
+		"T-UNIT-BACKLOG-CONSISTENCY": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/projekt/check-backlog.py",
+				"enthaelt": "Katalog: Test-ID doppelt"
+			}
+		],
+		"T-E2E-PLUGIN-NO-THEME": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/frontend.spec.js",
+					"enthaelt": "Inhalte und Vereinsdaten bleiben bei Theme-Wechsel und Plugin-Deaktivierung erhalten"
+				},
+				{
+					"datei": "tests/e2e/specs/datenerhalt.spec.js",
+					"enthaelt": "T-E2E-THEME-SWITCH"
+				}
+			],
+			"luecke": "Blöcke und Module des Plugins unter Twenty Twenty-Five nicht einzeln geprüft"
+		},
+		"T-E2E-DESIGN-CUSTOM-PARTS": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/design-system.spec.js",
+					"enthaelt": "ein angepasster Kopfbereich gehört zu seinem Design"
+				}
+			],
+			"luecke": "nur Kopfbereich, per REST statt im Website-Editor; Fußbereich fehlt"
+		},
+		"T-E2E-BREADCRUMBS": {
+			"belege": [
+				{
+					"datei": "tests/php/PrivacySeoTest.php",
+					"enthaelt": "test_front_page_organization_and_switch"
+				},
+				{
+					"datei": "tests/php/LayoutExtrasTest.php",
+					"enthaelt": "test_topbar_search_and_breadcrumbs"
+				}
+			],
+			"luecke": "nicht für jeden Seitentyp (Archive, Projekte, Kategorien, Suche, 404)"
+		},
+		"T-E2E-MEMBERSHIP": {
+			"belege": [
+				{
+					"datei": "tests/php/FormsTest.php",
+					"enthaelt": "test_kinds_have_their_own_required_fields"
+				},
+				{
+					"datei": "tests/visual/forms.visual.js"
+				}
+			],
+			"luecke": "kein Ablauf im Browser: Mitgliedsarten, Beitrittsantrag zum Herunterladen, Absenden der Anfrage"
+		},
+		"T-E2E-PUBLISH-GUARD": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/demo.spec.js",
+					"enthaelt": "T-E2E-DEMO-REMOVE"
+				},
+				{
+					"datei": "tests/e2e/specs/admin-design.spec.js",
+					"enthaelt": "T-E2E-DESIGN-RESET"
+				},
+				{
+					"datei": "tests/e2e/specs/quick-start.spec.js",
+					"enthaelt": "Startseite als Entwurf"
+				}
+			],
+			"luecke": "Einzelaktionen; keine systematische Prüfung aller veröffentlichenden oder löschenden Aktionen"
+		},
+		"T-A11Y-KEYBOARD": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/toolbar.spec.js",
+					"enthaelt": "T-E2E-TOOLBAR-KEYBOARD"
+				},
+				{
+					"datei": "tests/e2e/specs/a11y.spec.js",
+					"enthaelt": "T-A11Y-DIALOG"
+				},
+				{
+					"datei": "tests/e2e/specs/bausteine.spec.js",
+					"enthaelt": "T-E2E-SLIDER-KEYBOARD"
+				}
+			],
+			"luecke": "Einzelkomponenten; kein Durchlauf aller interaktiven Elemente auf Tastaturfallen"
+		},
+		"T-A11Y-FOCUS": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/sticky-header.spec.js",
+					"enthaelt": "Sprungmarken und Fokus werden nicht verdeckt"
+				},
+				{
+					"datei": "tools/check-contrast.mjs",
+					"enthaelt": "Fokus"
+				}
+			],
+			"luecke": "Fokusrahmen ≥ 2 px nicht über alle Elemente einer Seite geprüft"
+		},
+		"T-A11Y-NAV": {
+			"belege": [
+				{
+					"datei": "tests/e2e/specs/frontend.spec.js",
+					"enthaelt": "Landmarks"
+				},
+				{
+					"datei": "tests/e2e/specs/seiten.spec.js",
+					"enthaelt": "Tastatur, Untermenü, Escape und Fokus"
+				}
+			],
+			"luecke": "Untermenüs am Computer per Tastatur und Escape nicht geprüft"
+		},
+		"T-A11Y-ACCORDION-TABS": {
+			"belege": [
+				{
+					"datei": "tests/visual/patterns.visual.js",
+					"enthaelt": "AxeBuilder"
+				}
+			],
+			"luecke": "nur axe; Öffnen/Schließen und Pfeiltasten nicht geprüft"
+		},
+		"T-A11Y-ZOOM": {
+			"belege": [
+				{
+					"datei": "tests/visual/designs.visual.js",
+					"enthaelt": "alle Seiten @ 320px ohne Überlauf"
+				},
+				{
+					"datei": "tests/e2e/specs/bausteine.spec.js",
+					"enthaelt": "T-VIS-CARDS-EXTREME"
+				}
+			],
+			"luecke": "Textabstände nach WCAG 1.4.12 nicht über mehrere Seiten geprüft"
+		},
+		"T-A11Y-TARGET-SIZE": {
+			"belege": [
+				{
+					"datei": "tests/visual/pages.visual.js",
+					"enthaelt": "wcag22aa"
+				},
+				{
+					"datei": "tests/e2e/specs/sticky-header.spec.js",
+					"enthaelt": "44"
+				}
+			],
+			"luecke": "44 × 44 px mobil nur für Menü-Knopf und Untermenü-Schalter geprüft"
+		},
+		"T-VIS-TRAD-COMPARE": {
+			"belege": [
+				{
+					"datei": "tools/migration/wir-mittendrin/compare.mjs"
+				}
+			],
+			"luecke": "Bildpaare je Referenzseite, ohne Overlay und nicht in der CI"
+		},
+		"T-SEC-STATIC": [
+			{
+				"job": "php-lint"
+			},
+			{
+				"datei": "phpstan.neon.dist",
+				"enthaelt": "level: 6"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "WordPress"
+			}
+		],
+		"T-SEC-SQLI": {
+			"belege": [
+				{
+					"job": "php-lint"
+				},
+				{
+					"datei": "phpcs.xml.dist",
+					"enthaelt": "WordPress"
+				}
+			],
+			"luecke": "nur statisch (PHPCS PreparedSQL); keine Angriffswerte an Abfragen"
+		}
+	}
+}

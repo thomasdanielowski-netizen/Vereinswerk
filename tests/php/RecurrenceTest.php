@@ -8,6 +8,8 @@
 use WirMittendrin\Core\Modules\Events\Recurrence;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-EVENT-RECURRENCE.
+ *
  * @covers \WirMittendrin\Core\Modules\Events\Recurrence
  */
 class RecurrenceTest extends WP_UnitTestCase {

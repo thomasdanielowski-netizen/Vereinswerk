@@ -10,10 +10,13 @@
  *
  * Budgets (Entwicklungsplan §16, A32): Performance ≥ 90, LCP < 2,5 s, CLS < 0,1, JS < 30 kB
  * (übertragen, gzip) auf Seiten ohne interaktive Blöcke, CSS < 35 kB (übertragen, gzip).
- * Gilt mobil (Lighthouse-Standard: emuliertes Mittelklasse-Smartphone, simulierte Drosselung).
+ * Gilt mobil (Lighthouse-Standard: emuliertes Mittelklasse-Smartphone, simulierte Drosselung)
+ * und am Computer; der Score mit 2 Punkten Toleranz (Freigabe 20). Exit-Code 1 bei Verstoß.
  *
  * Aufruf: WP_BASE_URL=http://localhost:8889 node tools/perf/lighthouse.mjs [--sets=a,b] [--no-fail]
  * Ergebnis: test-results/perf/ (HTML-Berichte, summary.json, summary.md)
+ *
+ * Test-IDs (Testkatalog): T-PERF-BUDGET-ASSETS.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,7 +44,13 @@ const SETS = (
 ).split( ',' );
 const FAIL = ! process.argv.includes( '--no-fail' );
 
-/** Budgets, mobil. Seiten mit interaktiven Blöcken (Slider, Formular) haben kein JS-Budget. */
+/**
+ * Budgets für jede Messung (mobil und Computer). Seiten mit interaktiven Blöcken (Slider,
+ * Formular) haben kein JS-Budget. Der Score schwankt zwischen Läufen um 1–2 Punkte; er gilt mit
+ * einer Toleranz von 2 Punkten (Freigabe 20). LCP, CLS, JS, CSS und fremde Hosts gelten ohne
+ * Toleranz.
+ */
+const SCORE_TOLERANCE = 2;
 const BUDGET = {
 	score: 90,
 	lcp: 2500,
@@ -163,12 +172,11 @@ async function measure( port, url, form ) {
 }
 
 function violations( row ) {
-	if ( 'mobil' !== row.form ) {
-		return [];
-	}
 	const out = [];
-	if ( row.score < BUDGET.score ) {
-		out.push( `Performance ${ row.score } < ${ BUDGET.score }` );
+	if ( row.score < BUDGET.score - SCORE_TOLERANCE ) {
+		out.push(
+			`Performance ${ row.score } < ${ BUDGET.score } (Toleranz ${ SCORE_TOLERANCE })`
+		);
 	}
 	if ( row.lcp >= BUDGET.lcp ) {
 		out.push( `LCP ${ row.lcp } ms ≥ ${ BUDGET.lcp } ms` );

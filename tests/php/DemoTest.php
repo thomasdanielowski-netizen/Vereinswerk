@@ -2,7 +2,7 @@
 /**
  * Demo-Webseiten: Import, Fingerabdruck, Verwendungsprüfung, Entfernen in Schritten,
  * Übernehmen, Rechte (T-UNIT-DEMO-FINGERPRINT, T-UNIT-DEMO-USAGE, ADR-021, Q2.01–06,
- * A37.19–21).
+ * A37.19–21). P-5 (Freigabe 20): geringere Bildqualität nur beim Demo-Import.
  *
  * @package WirMittendrin
  */
@@ -106,6 +106,24 @@ class DemoTest extends WP_Test_REST_TestCase {
 		$this->assertSame( 'wir_mittendrin_demo_installed', Importer::run( self::SET )->get_error_code(), 'nur einmal' );
 		$this->assertArrayHasKey( 'wir_mittendrin_demo', apply_filters( 'display_post_states', array(), $start ), 'Kennzeichnung „Beispiel“ in der Liste (A37.19)' );
 		$this->assertNotNull( get_post( $own_front ) );
+	}
+
+	public function test_p5_lower_image_quality_only_during_demo_import(): void {
+		$seen    = array();
+		$capture = static function ( $metadata ) use ( &$seen ) {
+			$seen[] = apply_filters( 'wp_editor_set_quality', 86, 'image/webp' );
+			return $metadata;
+		};
+		add_filter( 'wp_generate_attachment_metadata', $capture );
+		$this->import();
+		remove_filter( 'wp_generate_attachment_metadata', $capture );
+
+		$this->assertNotEmpty( $seen, 'Demo-Bilder werden verarbeitet' );
+		$this->assertSame( array( Importer::IMAGE_QUALITY ), array_values( array_unique( $seen ) ), 'Zwischengrößen der Demo-Bilder mit geringerer Qualität (P-5)' );
+		$this->assertGreaterThanOrEqual( 60, Importer::IMAGE_QUALITY );
+		$this->assertLessThanOrEqual( 75, Importer::IMAGE_QUALITY );
+		$this->assertSame( 86, apply_filters( 'wp_editor_set_quality', 86, 'image/webp' ), 'eigene Uploads danach unverändert' );
+		$this->assertFalse( has_filter( 'wp_editor_set_quality', array( Importer::class, 'image_quality' ) ) );
 	}
 
 	public function test_existing_pages_and_choices_are_never_overwritten(): void {

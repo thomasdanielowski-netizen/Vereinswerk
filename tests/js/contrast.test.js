@@ -1,5 +1,7 @@
 /**
  * Kontrastmodul (packages/contrast): Rechenregeln nach WCAG 2.2 und Token-Auflösung.
+ *
+ * Test-IDs (Testkatalog): T-UNIT-CONTRAST.
  */
 import { describe, expect, it } from 'vitest';
 import {

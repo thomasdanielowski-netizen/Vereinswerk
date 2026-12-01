@@ -23,6 +23,85 @@ final class Media {
 		add_filter( 'render_block_core/table', array( self::class, 'table' ) );
 		add_filter( 'render_block_core/cover', array( self::class, 'cover' ) );
 		add_filter( 'wp_omit_loading_attr_threshold', array( self::class, 'lazy_threshold' ) );
+		// Hohe Ladepriorität nur im ersten Abschnitt (P-6, Freigabe 20). `do_blocks` läuft auf
+		// `the_content` mit Priorität 9, `wp_filter_content_tags` (vergibt die Priorität) mit 12.
+		add_filter( 'the_content', array( self::class, 'content_start' ), 1 );
+		add_filter( 'the_content', array( self::class, 'content_end' ), 11 );
+		add_filter( 'render_block_data', array( self::class, 'count_section' ), 10, 3 );
+		add_filter( 'render_block', array( self::class, 'later_section' ), 10, 2 );
+	}
+
+	/**
+	 * Zähler der Abschnitte je Aufruf von `the_content` (verschachtelte Aufrufe als Stapel).
+	 *
+	 * @var int[]
+	 */
+	private static array $sections = array();
+
+	/**
+	 * Beginn eines Seiteninhalts: neuer Zähler.
+	 *
+	 * @param mixed $content Inhalt (unverändert).
+	 * @return mixed
+	 */
+	public static function content_start( $content ) {
+		self::$sections[] = 0;
+		return $content;
+	}
+
+	/**
+	 * Ende der Blockausgabe des Seiteninhalts.
+	 *
+	 * @param mixed $content Inhalt (unverändert).
+	 * @return mixed
+	 */
+	public static function content_end( $content ) {
+		array_pop( self::$sections );
+		return $content;
+	}
+
+	/**
+	 * Abschnitte zählen: Blöcke der obersten Ebene im Seiteninhalt (ohne leere Zwischenräume).
+	 *
+	 * @param array<string, mixed> $block        Geparster Block.
+	 * @param array<string, mixed> $source_block Ursprünglicher Block.
+	 * @param mixed|null           $parent_block Elternblock oder null.
+	 * @return array<string, mixed>
+	 */
+	public static function count_section( $block, $source_block = array(), $parent_block = null ) {
+		if ( null !== $parent_block || array() === self::$sections || ! is_array( $block ) || empty( $block['blockName'] ) ) {
+			return $block;
+		}
+		$last                        = array_key_last( self::$sections );
+		self::$sections[ $last ]    += 1;
+		$block['wm_content_section'] = self::$sections[ $last ];
+		return $block;
+	}
+
+	/**
+	 * Hohe Ladepriorität nur für Bilder im ersten Abschnitt des Seiteninhalts (P-6, Freigabe 20).
+	 *
+	 * WordPress gibt dem ersten großen Bild im Inhalt `fetchpriority="high"`, auch wenn es weit
+	 * unten steht (Phase 8-3: Klarheit-Startseite mit Text-Banner, LCP 1,2 → 3,5 s). Bilder ab dem
+	 * zweiten Abschnitt bekommen deshalb `fetchpriority="auto"`: WordPress vergibt dort keine hohe
+	 * Priorität und danach auch an kein weiteres Bild. Ein Bild im ersten Abschnitt behält die
+	 * Standardregel; ein Banner (cover()) bleibt das einzige vorgezogene Bild.
+	 *
+	 * @param string               $content HTML des Blocks.
+	 * @param array<string, mixed> $block   Geparster Block.
+	 * @return string
+	 */
+	public static function later_section( $content, $block ) {
+		if ( is_admin() || ! is_string( $content ) || ( $block['wm_content_section'] ?? 0 ) < 2 || false === stripos( $content, '<img' ) ) {
+			return $content;
+		}
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			if ( null === $tags->get_attribute( 'fetchpriority' ) ) {
+				$tags->set_attribute( 'fetchpriority', 'auto' );
+			}
+		}
+		return $tags->get_updated_html();
 	}
 
 	/**

@@ -5,6 +5,8 @@
  * kein horizontaler Überlauf, keine schweren axe-Verstöße, keine fremden Hosts. Pixelvergleich
  * je Abschnitt (Baseline in __snapshots__, CI-maßgeblich, ADR-023); Ganzseiten-Aufnahmen für
  * die Sichtprüfung unter test-results/visual/vorlagen/.
+ *
+ * Test-IDs (Testkatalog): T-A11Y-PATTERNS, T-VIS-HERO, T-VIS-BOX, T-VIS-GALLERY, T-VIS-SLIDER.
  */
 const path = require( 'node:path' );
 const { test, expect, request } = require( '@playwright/test' );

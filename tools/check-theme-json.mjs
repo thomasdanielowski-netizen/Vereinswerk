@@ -7,6 +7,8 @@
  * - vollständige Palette mit genau den Slugs der Basis (Designs tauschen Werte, nie Namen),
  * - Schriftfamilien `body` und `heading`, lokale Schriftdateien vorhanden,
  * - Manifest `design.json` vorhanden und mit Pflichtfeldern.
+ *
+ * Test-IDs (Testkatalog): T-UNIT-TOKENS.
  */
 import fs from 'node:fs';
 import path from 'node:path';

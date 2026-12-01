@@ -195,7 +195,7 @@ final class Organization {
 			if ( ! preg_match( '/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic ) ) {
 				return new WP_Error(
 					'wir_mittendrin_invalid_bic',
-					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'wir-mittendrin' ),
+					__( 'The BIC must have 8 or 11 characters, for example MARKDEF1.', 'wir-mittendrin' ),
 					array(
 						'status' => 400,
 						'field'  => 'bic',

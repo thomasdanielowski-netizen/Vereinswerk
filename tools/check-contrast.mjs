@@ -13,6 +13,8 @@
  * wählbar (Entscheidung A3): Ihre Unterschreitungen erscheinen als Warnung, nicht als Fehler.
  *
  * Ausgabe: Konsole, test-results/contrast/report.md und (mit --write-docs) docs/designs/kontrast.md.
+ *
+ * Test-IDs (Testkatalog): T-UNIT-CONTRAST, T-A11Y-CONTRAST.
  */
 import fs from 'node:fs';
 import path from 'node:path';

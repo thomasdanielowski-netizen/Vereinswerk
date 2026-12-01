@@ -9,6 +9,8 @@
 use WirMittendrin\Kernel\V1\Updates\SignatureVerifier;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-UPDATE-SIGNATURE.
+ *
  * @covers \WirMittendrin\Kernel\V1\Updates\SignatureVerifier
  */
 class SignatureVerifierTest extends WP_UnitTestCase {

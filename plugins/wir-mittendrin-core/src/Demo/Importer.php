@@ -167,9 +167,38 @@ final class Importer {
 	}
 
 	/**
+	 * Bildqualität der Zwischengrößen von Demo-Bildern (P-5, Freigabe 20). WordPress nimmt für WebP
+	 * sonst 86. Die Demo-Fotos sind damit in 768 px 110–190 KB groß; auf der simulierten
+	 * Mobilverbindung liegt der LCP dann über 2,5 s (Phase 8-3). Gilt nur während des Demo-Imports;
+	 * Bilder, die ein Verein selbst hochlädt, bleiben unverändert.
+	 */
+	public const IMAGE_QUALITY = 70;
+
+	/**
+	 * Qualität für Demo-Bilder (Filter `wp_editor_set_quality`, nur während media()).
+	 *
+	 * @return int
+	 */
+	public static function image_quality(): int {
+		return self::IMAGE_QUALITY;
+	}
+
+	/**
 	 * Bilder und Dokumente in die Mediathek übernehmen.
 	 */
 	private function media(): void {
+		add_filter( 'wp_editor_set_quality', array( self::class, 'image_quality' ), 20 );
+		try {
+			$this->media_files();
+		} finally {
+			remove_filter( 'wp_editor_set_quality', array( self::class, 'image_quality' ), 20 );
+		}
+	}
+
+	/**
+	 * Dateien des Sets einzeln übernehmen.
+	 */
+	private function media_files(): void {
 		foreach ( (array) ( $this->manifest['media'] ?? array() ) as $key => $info ) {
 			$file = (string) ( $info['file'] ?? '' );
 			$path = realpath( $this->manifest['dir'] . '/' . $file );

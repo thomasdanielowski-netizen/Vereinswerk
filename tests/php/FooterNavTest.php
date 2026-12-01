@@ -12,6 +12,8 @@ use WirMittendrin\Theme\Design\Layout;
 use WirMittendrin\Theme\Design\MobileNav;
 
 /**
+ * Test-IDs (Testkatalog): T-E2E-EXPERT-CSS.
+ *
  * @covers \WirMittendrin\Theme\Design\MobileNav
  * @covers \WirMittendrin\Theme\Design\FooterElements
  * @covers \WirMittendrin\Theme\Design\Layout

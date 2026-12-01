@@ -1,5 +1,6 @@
 /**
- * T-VIS-SITE-GEMEINSCHAFT, -LEBENSFREUDE, -KLARHEIT, -TRADITION (Phase 7, ADR-023, Q6.01–06):
+ * T-VIS-SITE-GEMEINSCHAFT, T-VIS-SITE-LEBENSFREUDE, T-VIS-SITE-KLARHEIT, T-VIS-SITE-TRADITION
+ * (Phase 7, ADR-023, Q6.01–06):
  * Abnahme an vollständigen Demo-Webseiten statt an Einzelkomponenten.
  *
  * Je Demo-Set: importieren (Design wird mitgewechselt), 19 Seitentypen (ADR-023: Start, Über uns,

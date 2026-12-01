@@ -13,6 +13,8 @@ use WirMittendrin\Kernel\V1\Organization\Organization;
 use WirMittendrin\Kernel\V1\Render\HiddenSections;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-MODE, T-UNIT-USAGE-INDEX, T-UNIT-VISIBILITY.
+ *
  * @covers \WirMittendrin\Kernel\V1\Kernel
  */
 class KernelFeaturesTest extends WP_UnitTestCase {

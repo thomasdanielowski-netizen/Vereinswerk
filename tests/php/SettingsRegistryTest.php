@@ -11,6 +11,8 @@ use WirMittendrin\Kernel\V1\Settings\Registry;
 use WirMittendrin\Kernel\V1\Settings\Store;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-REGISTRY-OWNER.
+ *
  * @covers \WirMittendrin\Kernel\V1\Settings\Registry
  * @covers \WirMittendrin\Kernel\V1\Settings\Store
  */
