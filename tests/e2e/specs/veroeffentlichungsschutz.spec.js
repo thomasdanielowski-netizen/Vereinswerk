@@ -224,6 +224,19 @@ test.describe( 'Veröffentlichungsschutz (Freigabe 21)', () => {
 			await expect( publish ).toBeEnabled();
 			await publish.click();
 			await page.waitForTimeout( 800 );
+			// Mit Rückfrage: erst die Bestätigung im Dialog sendet die Veröffentlichung.
+			const confirm = page.locator( '[role="dialog"]' );
+			if ( await confirm.isVisible().catch( () => false ) ) {
+				if ( sent.filter( live ).length ) {
+					violations.push(
+						`${ screen }: vor der Bestätigung gesendet`
+					);
+				}
+				await confirm
+					.getByRole( 'button', { name: EXPLICIT_PUBLISH } )
+					.click();
+				await page.waitForTimeout( 800 );
+			}
 			clicked.push( `${ screen }: „Publish“ nach Änderung` );
 			const published = sent.filter( live );
 			if (
@@ -237,9 +250,13 @@ test.describe( 'Veröffentlichungsschutz (Freigabe 21)', () => {
 		}
 		// Entwürfe aus dem zweiten Teil verwerfen (veröffentlicht wurde nichts).
 		for ( const section of drafts ) {
+			const current = await requestUtils.rest( {
+				path: `/wir-mittendrin/v1/settings/${ section }`,
+			} );
 			await requestUtils.rest( {
 				path: `/wir-mittendrin/v1/settings/${ section }/discard`,
 				method: 'POST',
+				headers: { 'If-Match': `"${ current.etag }"` },
 			} );
 		}
 		console.log( `Geklickt:\n  ${ clicked.join( '\n  ' ) }` );

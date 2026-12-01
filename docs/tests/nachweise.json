@@ -172,31 +172,33 @@
 				"enthaelt": "Katalog: Test-ID doppelt"
 			}
 		],
-		"T-E2E-PUBLISH-GUARD": {
-			"belege": [
-				{
-					"datei": "tests/e2e/specs/demo.spec.js",
-					"enthaelt": "T-E2E-DEMO-REMOVE"
-				},
-				{
-					"datei": "tests/e2e/specs/admin-design.spec.js",
-					"enthaelt": "T-E2E-DESIGN-RESET"
-				},
-				{
-					"datei": "tests/e2e/specs/quick-start.spec.js",
-					"enthaelt": "Startseite als Entwurf"
-				}
-			],
-			"luecke": "Einzelaktionen; keine systematische Prüfung aller veröffentlichenden oder löschenden Aktionen"
-		},
-		"T-VIS-TRAD-COMPARE": {
-			"belege": [
-				{
-					"datei": "tools/migration/wir-mittendrin/compare.mjs"
-				}
-			],
-			"luecke": "Bildpaare je Referenzseite, ohne Overlay und nicht in der CI"
-		},
+		"T-E2E-PUBLISH-GUARD": [
+			{
+				"datei": "tests/e2e/specs/veroeffentlichungsschutz.spec.js"
+			},
+			{
+				"datei": "tests/php/PublishGuardRoutesTest.php"
+			},
+			{
+				"datei": "tests/e2e/specs/demo.spec.js",
+				"enthaelt": "T-E2E-DEMO-REMOVE"
+			}
+		],
+		"T-VIS-TRAD-COMPARE": [
+			{
+				"datei": "tools/migration/wir-mittendrin/compare.mjs",
+				"enthaelt": "--streng"
+			},
+			{
+				"datei": "tools/migration/wir-mittendrin/compare-ci.sh"
+			},
+			{
+				"job": "tradition-compare"
+			},
+			{
+				"datei": "docs/designs/abnahme/tradition-vergleich/bekannte-abweichungen.json"
+			}
+		],
 		"T-SEC-STATIC": [
 			{
 				"job": "php-lint"
