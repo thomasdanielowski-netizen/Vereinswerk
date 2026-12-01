@@ -1048,6 +1048,20 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 			] );
 		}
 
+		// Kein Abstand zwischen Leiste und Kopfbereich, auch wenn hinter der Leiste der Hinweis
+		// für Besucher ohne JavaScript steht (Befund V-10, Freigabe 21 Teil).
+		await page.goto( both.link );
+		const gap = await page.evaluate( () => {
+			const bar = document
+				.querySelector( '.vwt' )
+				.getBoundingClientRect();
+			const header = document
+				.querySelector( 'header.wp-block-template-part' )
+				.getBoundingClientRect();
+			return Math.round( header.top - bar.bottom );
+		} );
+		expect( gap, 'Kopfbereich direkt unter der Leiste' ).toBe( 0 );
+
 		// Tastatur: jeder Schnelllink erreichbar, mit sichtbarem Fokusrahmen.
 		await page.goto( both.link );
 		const focusRing = () =>

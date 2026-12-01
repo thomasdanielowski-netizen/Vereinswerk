@@ -338,9 +338,9 @@
 	}
 }
 
-/* Die eingefügte Leiste erbt nicht den Blockabstand von WordPress … */
+/* Kein Blockabstand an der Leiste (V-10) */
 .wp-site-blocks > .vwt,
-.wp-site-blocks > .vwt + *,
+.wp-site-blocks > :is(.vwt, .vwt + noscript) + *,
 .wp-site-blocks > * + .vwt {
 	margin-block-start: 0;
 }

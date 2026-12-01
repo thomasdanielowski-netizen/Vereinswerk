@@ -6,6 +6,20 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Changed (Freigabe 21, Teil)
+- Kartenbilder auf Listen (Abfrage-Schleifen): nur das erste Beitragsbild lädt sofort, alle weiteren bei Bedarf und ohne hohe Priorität
+- Schriften in zwei Teilmengen: Latin (wird vorgeladen) und Latin-Ext (lädt nur bei Bedarf, `unicode-range`). Abdeckung und Aussehen gleich; Lebensfreude lädt anfangs 81 statt 135 kB Schrift. Gespeicherte Schriftpaare älterer Versionen werden beim Ausliefern ergänzt
+- Einstellungs-Registry: Feld `help_anchor` entfernt (war nie gesetzt); Links ins Handbuch je Bereich folgen mit den Handbüchern (Phase 9, A39.10)
+- Designs, die per Filter `wir_mittendrin_designs` registriert werden, müssen eine gültige theme.json mitbringen; ungültige Einträge werden verworfen
+
+### Added (Freigabe 21, Teil)
+- Prüfwerkzeuge: Vorlagen (`tools/check-patterns.mjs`), Inhalt der Installationspakete (`tools/check-zip.mjs`), JSON-Schema für design.json (`schemas/design.schema.json`), Versionsangaben in der Dokumentation (`check-requirements.mjs`)
+- Tests: Veröffentlichungsschutz auf allen Verwaltungsbildschirmen (E2E) mit Inventur aller schreibenden Routen (PHPUnit), Kartenauszüge, Schriftteilmengen (PHPUnit, E2E in drei Browsern), Design-Manifeste
+- Tradition-Vergleich in der CI gegen die Referenzaufnahmen aus Phase 1b, mit Überlagerungsbildern; scheitert bei neuen Abweichungen
+
+### Fixed (Freigabe 21, Teil)
+- Werkzeugleiste: Auf Seiten mit Fassungen in Einfacher oder Leichter Sprache stand zwischen Leiste und Kopfbereich ein Abstand von 1,5em (Hinweis `<noscript>` hinter der Leiste). Gefunden mit dem Tradition-Vergleich; Regressionstest in `toolbar.spec.js`
+
 ### Added (Paket 8-1, Freigabe 20)
 - Nachweis-Abgleich `tools/projekt/check-testnachweise.py` mit `docs/tests/nachweise.json`: Jede automatisierte Test-ID im Testkatalog braucht einen Nachweis (Testdatei, Prüfwerkzeug oder CI-Job); Teilnachweise stehen mit ihrer Lücke da. Läuft in `npm run check` und in der CI
 - Update-Test `tools/update-test/`: Vereinswebseite mit 0.9.0 bzw. 0.10.3 anlegen, Pakete per „Ersetzen“ austauschen, Daten, Einstellungen und verschlüsselte Einsendung vergleichen, Seiten ohne PHP-Fehler. CI-Job „Update-Test“ baut die alten Pakete aus den Commits der Auslieferung nach
