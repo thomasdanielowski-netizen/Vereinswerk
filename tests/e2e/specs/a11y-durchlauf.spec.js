@@ -217,7 +217,7 @@ test.describe( 'Barrierefreiheit im Durchlauf (8-1)', () => {
 			for ( let i = 0; i < 120; i++ ) {
 				await page.keyboard.press( 'Tab' );
 				const info = await page.evaluate( () => {
-					const el = document.activeElement;
+					const el = document.body.ownerDocument.activeElement;
 					if ( ! el || el === document.body ) {
 						return null;
 					}
@@ -274,7 +274,7 @@ test.describe( 'Barrierefreiheit im Durchlauf (8-1)', () => {
 			const first = await page.evaluate( () => {
 				const path = [];
 				for (
-					let n = document.activeElement;
+					let n = document.body.ownerDocument.activeElement;
 					n && n !== document.body;
 					n = n.parentElement
 				) {

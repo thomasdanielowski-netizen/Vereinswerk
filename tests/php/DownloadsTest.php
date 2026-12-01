@@ -71,7 +71,20 @@ class DownloadsTest extends WP_UnitTestCase {
 	}
 
 	public function test_each_detail_can_be_switched_off(): void {
-		$id   = $this->attachment();
+		$id = $this->attachment();
+		// Datum aus der Mediathek (T-UNIT-DOWNLOADS, 8-1): Änderungsdatum des Anhangs.
+		global $wpdb;
+		// WordPress setzt das Änderungsdatum beim Speichern neu; deshalb direkt in der Tabelle.
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		$wpdb->update(
+			$wpdb->posts,
+			array(
+				'post_modified'     => '2026-03-14 10:00:00',
+				'post_modified_gmt' => '2026-03-14 09:00:00',
+			),
+			array( 'ID' => $id )
+		);
+		clean_post_cache( $id );
 		$html = do_blocks(
 			$this->markup(
 				array(
@@ -93,6 +106,7 @@ class DownloadsTest extends WP_UnitTestCase {
 		$this->assertStringNotContainsString( 'PDF', $html );
 		$this->assertStringNotContainsString( 'Fassung', $html );
 		$this->assertStringContainsString( 'updated ', $html );
+		$this->assertStringContainsString( date_i18n( get_option( 'date_format' ), strtotime( '2026-03-14 10:00:00' ) ), $html, 'Datum aus der Mediathek' );
 		$this->assertStringNotContainsString( '__button', $html );
 		$this->assertMatchesRegularExpression( '#<a class="wp-block-wir-mittendrin-downloads__title" href="[^"]+">Satzung</a>#', $html, 'ohne Schaltfläche ist der Titel der Link' );
 	}

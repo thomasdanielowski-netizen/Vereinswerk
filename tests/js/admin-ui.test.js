@@ -49,6 +49,21 @@ describe( 'searchSettings', () => {
 		expect( searchSettings( index, 'blau' )[ 0 ].id ).toBe( 'colors' );
 		expect( searchSettings( index, '' ) ).toEqual( [] );
 	} );
+	it( 'finds help texts too, label matches first (T-UNIT-SEARCH-SETTINGS)', () => {
+		const hits = searchSettings(
+			[
+				{
+					id: 'help',
+					label: 'Schriftgröße',
+					area: 'x',
+					help: 'Gilt auch für Überschriften im Fußbereich.',
+				},
+				{ id: 'label', label: 'Fußbereich', area: 'y' },
+			],
+			'fußbereich'
+		);
+		expect( hits.map( ( h ) => h.id ) ).toEqual( [ 'label', 'help' ] );
+	} );
 	it( 'ranks label matches first', () => {
 		const hits = searchSettings(
 			[

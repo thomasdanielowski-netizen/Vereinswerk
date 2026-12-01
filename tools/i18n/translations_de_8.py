@@ -70,4 +70,8 @@ PHASE8 = {
         "Logos der Partner, die du angelegt hast.",
     "Space between the buttons in the bar.":
         "Abstand zwischen den Knöpfen in der Leiste.",
+    "Main menu":
+        "Hauptmenü",
+    "Footer menu":
+        "Menü im Fußbereich",
 }

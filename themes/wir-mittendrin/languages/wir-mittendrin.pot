@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T11:57:38+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:06:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -1114,6 +1114,7 @@ msgstr ""
 
 #: inc/Admin/Assistant.php:791
 #: inc/Admin/QuickStart.php:271
+#: inc/Design/MobileNav.php:56
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr ""
@@ -2440,25 +2441,29 @@ msgstr ""
 msgid "Image gallery – scroll sideways for more images"
 msgstr ""
 
-#: inc/Design/MobileNav.php:108
+#: inc/Design/MobileNav.php:58
+msgid "Footer menu"
+msgstr ""
+
+#: inc/Design/MobileNav.php:131
 #: src/admin/screens/header-settings.js:642
 msgid "Menu on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:109
+#: inc/Design/MobileNav.php:132
 msgid "How the menu opens after tapping the menu button. The menu on computers stays unchanged."
 msgstr ""
 
-#: inc/Design/MobileNav.php:121
+#: inc/Design/MobileNav.php:144
 msgid "Fold submenus on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:122
+#: inc/Design/MobileNav.php:145
 msgid "Submenus open with an arrow button. Switched off, all entries are shown one below the other."
 msgstr ""
 
 #. translators: %s: Name des Menüpunkts.
-#: inc/Design/MobileNav.php:176
+#: inc/Design/MobileNav.php:199
 #, php-format
 msgid "Submenu of %s"
 msgstr ""

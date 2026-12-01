@@ -32,9 +32,32 @@ final class MobileNav {
 		add_action( 'wir_mittendrin_kernel_loaded', array( self::class, 'register_settings' ), 11 );
 		add_filter( 'body_class', array( self::class, 'body_class' ) );
 		add_action( 'wp_enqueue_scripts', array( self::class, 'register_script' ) );
+		add_filter( 'render_block_data', array( self::class, 'navigation_label' ) );
 		add_filter( 'render_block_core/navigation', array( self::class, 'render_navigation' ) );
 		add_filter( 'render_block_core/navigation', array( self::class, 'nav_fit' ), 25, 2 );
 		add_filter( 'render_block_core/template-part', array( self::class, 'print_nav_fit' ), 25, 2 );
+	}
+
+	/**
+	 * Eindeutige Namen der Menüs (T-A11Y-NAV, Befund 8-1): WordPress benennt eine Navigation nach
+	 * dem Titel des Menüs und hängt bei gleichen Namen eine Nummer an. Ohne Titel hieß das
+	 * Hauptmenü gar nicht, das Fußmenü „ 2“. Haupt- und Fußmenü des Themes heißen deshalb
+	 * „Hauptmenü“ und „Menü im Fußbereich“, solange im Block kein eigener Name steht.
+	 *
+	 * @param array<string, mixed> $block Geparster Block.
+	 * @return array<string, mixed>
+	 */
+	public static function navigation_label( $block ) {
+		if ( ! is_array( $block ) || 'core/navigation' !== ( $block['blockName'] ?? '' ) || '' !== trim( (string) ( $block['attrs']['ariaLabel'] ?? '' ) ) ) {
+			return $block;
+		}
+		$class = ' ' . (string) ( $block['attrs']['className'] ?? '' ) . ' ';
+		if ( str_contains( $class, ' vw-main-nav ' ) ) {
+			$block['attrs']['ariaLabel'] = __( 'Main menu', 'wir-mittendrin' );
+		} elseif ( str_contains( $class, ' vw-footer-nav ' ) ) {
+			$block['attrs']['ariaLabel'] = __( 'Footer menu', 'wir-mittendrin' );
+		}
+		return $block;
 	}
 
 	/**

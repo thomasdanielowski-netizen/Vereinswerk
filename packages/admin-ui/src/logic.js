@@ -71,10 +71,14 @@ export function searchSettings( index, query ) {
 	}
 	return index
 		.map( ( entry ) => {
+			// Beschriftung, Bereich, Synonyme und Hilfetext (A05.46, T-UNIT-SEARCH-SETTINGS).
 			const haystack = normalize(
-				[ entry.label, entry.area, ...( entry.keywords ?? [] ) ].join(
-					' '
-				)
+				[
+					entry.label,
+					entry.area,
+					...( entry.keywords ?? [] ),
+					entry.help ?? '',
+				].join( ' ' )
 			);
 			if ( ! words.every( ( word ) => haystack.includes( word ) ) ) {
 				return null;

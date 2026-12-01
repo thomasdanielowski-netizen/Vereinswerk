@@ -108,6 +108,24 @@ class SettingsRegistryTest extends WP_UnitTestCase {
 		$this->assertNotSame( '', $etag );
 	}
 
+	/**
+	 * T-UNIT-REGISTRY-DRAFT (8-1): Der Entwurf merkt sich die veröffentlichte Revision, auf der er
+	 * beruht; Veröffentlichen erhöht sie und legt eine Sicherung an.
+	 */
+	public function test_draft_records_base_revision_and_publish_creates_backup(): void {
+		$etag  = $this->store->save_draft( 'demo', array( 'title' => 'Eins' ), $this->store->etag( 'demo' ) );
+		$draft = $this->store->draft( 'demo' );
+		$this->assertArrayHasKey( 'base_revision', $draft );
+		$base    = (int) $draft['base_revision'];
+		$backups = count( $this->store->backups( 'demo' ) );
+		$etag    = $this->store->publish( 'demo', $etag );
+		$this->assertSame( $backups + 1, count( $this->store->backups( 'demo' ) ), 'Sicherung beim Veröffentlichen' );
+
+		$this->store->save_draft( 'demo', array( 'title' => 'Zwei' ), $etag );
+		$this->assertSame( $base + 1, (int) $this->store->draft( 'demo' )['base_revision'], 'neuer Entwurf beruht auf der neuen Revision' );
+		$this->assertSame( array( 'title' => 'Zwei' ), $this->store->draft( 'demo' )['changes'], 'nur Differenzen' );
+	}
+
 	public function test_stale_etag_raises_conflict_instead_of_overwriting(): void {
 		$stale = $this->store->etag( 'demo' );
 		$this->store->save_draft( 'demo', array( 'title' => 'Von Anna' ), $stale );
