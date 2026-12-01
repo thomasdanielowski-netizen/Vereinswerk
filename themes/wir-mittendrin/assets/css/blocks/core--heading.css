@@ -9,6 +9,14 @@
 }
 
 /*
+ * Auf hellgrauem Abschnitt eigenes Token: Das Original-Orange von Tradition
+ * erreicht dort keine 3 : 1 (Befund A-1, Phase 8).
+ */
+.is-style-abschnitt-alternativ .wp-block-heading.is-style-markenwort :is(strong, b, mark) {
+	color: var(--wp--custom--brandword--heading-alt);
+}
+
+/*
  * Kleine Überschrift für Karten direkt unter einer H1
  * (richtige Ebene, ruhige Größe; A29.25).
  */

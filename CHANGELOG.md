@@ -6,6 +6,14 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Fixed (Theme, Phase 8)
+- Galerien: Bilder mit Bild-ID, die erst beim Scrollen laden, waren auf Smartphones (Bildunterschrift unter dem Bild) 0 px hoch. Im Stil „Masonry“ waren sie auf allen Breiten flach. Ursache: Für `sizes="auto"` (WordPress) setzt der Browser `contain: size`. Das Bild bestimmt seine Höhe jetzt aus Breite und Seitenverhältnis. Masonry behält das Seitenverhältnis aus width/height
+- Design Tradition: Markenwort in Überschriften auf hellgrauem Abschnitt mit 2,85 : 1 statt mindestens 3 : 1. Neues Token `brandword.heading-alt` (Tradition: Textvariante #B9520A, andere Designs unverändert)
+- Kontrastprüfung `tools/check-contrast.mjs` prüft zusätzlich das Markenwort in Überschriften auf „Abschnitt alternativ“ (244 statt 240 Paare)
+
+### Added (Tests, Phase 8)
+- `galerie-bildhoehen.spec.js`: alle Galeriestile mit Bild-IDs bei 390 und 1440 px (Höhe, eigenes Format, Kacheln quadratisch); schlägt ohne die Korrektur fehl
+
 ### Importpaket „Wir mittendrin e. V.“ 0.10.3.1 – 30.11.2026 (nur Testinstallationen; Theme und Core bleiben 0.10.3)
 
 #### Added

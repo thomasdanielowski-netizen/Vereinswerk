@@ -966,4 +966,6 @@ Lokal (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf: siehe Zwischenberi
 | `T-PERF-BUDGET-ASSETS` | aus derselben Messung: JS 22–28 kB, CSS 16–25 kB (gzip) auf allen Seiten |
 | `T-PERF-HERO-IMAGE` | `HeroImageTest` (3): erstes Cover-Bild mit `fetchpriority="high"`, ohne `loading`, mit `srcset`; danach Laden bei Bedarf |
 | `T-E2E-THEME-SWITCH`, `T-E2E-PLUGIN-DEACTIVATE` | zusätzlich Modulanteil: `datenerhalt.spec.js` (Projekte, Personen, Sprachfassung, SEO-Beschreibung unverändert) |
+| `T-E2E-GALLERY` (Teil Bildhöhen) | `galerie-bildhoehen.spec.js`: Raster, Kacheln, Masonry, Collage, waagerecht mit Bild-IDs und Bildunterschriften bei 390 und 1440 px; jedes Bild höher als 20 px, Masonry und Raster (Smartphone) im eigenen Format, Kacheln quadratisch. Gegenprobe ohne die Korrektur: schlägt fehl (Befund G-1) |
+| `T-A11Y-CONTRAST` (Teil Markenwort) | `tools/check-contrast.mjs`: zusätzlich Markenwort in Überschriften auf „Abschnitt alternativ“; 244 Paare, 0 Fehler. Gegenprobe ohne Tradition-Token: 1 Fehler (2,85 : 1, Befund A-1) |
 | `T-MAN-EXTREME-CONTENT` (automatisierter Teil) | `extremdaten.spec.js` bei 390 und 1440 px: langer Titel und Wort, fehlendes Bild, breite Tabelle, 40 Projekte, viele Beiträge, leeres Archiv, Suche ohne Treffer. Befund: überlange Wörter im Fließtext (1591 px Überlauf) → `overflow-wrap` behoben |

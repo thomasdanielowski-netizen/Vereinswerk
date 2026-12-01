@@ -367,6 +367,7 @@
 			},
 			"brandword": {
 				"heading": "var(--wp--preset--color--primary)",
+				"heading-alt": "var(--wp--preset--color--primary-strong)",
 				"text": "var(--wp--preset--color--accent-strong)",
 				"weight": "700"
 			},

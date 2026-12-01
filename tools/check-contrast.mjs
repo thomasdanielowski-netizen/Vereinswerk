@@ -92,6 +92,14 @@ function pairs( data ) {
 		'heading',
 		C( 'heading--level-2' )
 	);
+	// Abschnitt „alternativ“ (Befund A-1, Phase 8): eigenes Token heading-alt.
+	add(
+		'Markenwort in Überschrift (H2) auf base-alt',
+		C( 'brandword--heading-alt' ),
+		P( 'base-alt' ),
+		'heading',
+		C( 'heading--level-2' )
+	);
 	for ( const status of [ 'success', 'warning', 'danger' ] ) {
 		add(
 			`Statusfarbe ${ status } als Text auf base`,
