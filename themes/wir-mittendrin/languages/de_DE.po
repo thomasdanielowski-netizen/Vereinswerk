@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T12:06:38+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:18:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -182,12 +182,12 @@ msgstr "Nur für große Schrift geeignet"
 msgid "Hard to read"
 msgstr "Schwer lesbar"
 
-#: packages/admin-ui/src/logic.js:101
+#: packages/admin-ui/src/logic.js:105
 msgid "All changes are published."
 msgstr "Alle Änderungen sind veröffentlicht."
 
 #. translators: %d: number of unpublished changes.
-#: packages/admin-ui/src/logic.js:105
+#: packages/admin-ui/src/logic.js:109
 #, js-format
 msgid "You are looking at an unpublished draft (%d change)."
 msgid_plural "You are looking at an unpublished draft (%d changes)."

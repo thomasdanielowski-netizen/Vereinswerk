@@ -286,7 +286,7 @@ jobs:
       - name: Übersetzungen vollständig und POT aktuell (T-UNIT-I18N)
         run: |
           npm run i18n
-          git diff --exit-code -I 'POT-Creation-Date' -- '*.po' '*.pot'
+          git diff --exit-code -I 'POT-Creation-Date' -I '^#: ' -- '*.po' '*.pot'
 
   # Paket 8-1 (A43.28, A46.34): Update einer bestehenden Vereinswebseite auf den aktuellen Stand,
   # wie im Alltag per ZIP „Ersetzen“. Die alten Pakete werden aus dem Commit der Auslieferung

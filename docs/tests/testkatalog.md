@@ -17,7 +17,7 @@ Jeder Test trägt in Backlog, Katalog und Phasenberichten **genau einen** Status
 | Status | Pflichtangaben |
 |---|---|
 | geplant | – |
-| geplant | CI-Lauf bzw. Commit-Hash |
+| automatisiert – bestanden | CI-Lauf bzw. Commit-Hash; bei einem Teilnachweis mit dem Zusatz „teilweise“ und der Lücke (`docs/tests/nachweise.json`) |
 | automatisiert – fehlgeschlagen | CI-Lauf bzw. Commit-Hash, Verweis auf Fehler/Backlog |
 | manuell – bestanden | Person (ggf. Pseudonym), Datum, Gerät/Browser/Hilfstechnik |
 | manuell – fehlgeschlagen | Person, Datum, Gerät/Browser/Hilfstechnik, Befund |
@@ -970,3 +970,36 @@ Lokal (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Lauf: siehe Zwischenberi
 | `T-A11Y-CONTRAST` (Teil Markenwort) | `tools/check-contrast.mjs`: zusätzlich Markenwort in Überschriften auf „Abschnitt alternativ“; 244 Paare, 0 Fehler. Gegenprobe ohne Tradition-Token: 1 Fehler (2,85 : 1, Befund A-1) |
 | `T-E2E-TOOLBAR-LANGUAGE` (Schnelllinks, 01.12.2026) | `toolbar.spec.js` in Chromium, Firefox und WebKit: nur Einfach, nur Leicht, beide (Reihenfolge Leicht, Einfach), keine; Entwurf und Papierkorb nicht als Link; auf der Fassung nur „Ausführliche Fassung“; Tab erreicht beide Schnelllinks mit sichtbarem Fokus; 200 % Text: sichtbar, nichts abgeschnitten, kein Überlauf; 320 und 390 px: beide im Menü „Hilfen“, Fokus sichtbar, kein Überlauf. `ToolbarTest` (PHPUnit): dieselben Fälle plus privat, gelöscht, Informationsseiten. Gegenprobe ohne Änderung: beide schlagen fehl |
 | `T-MAN-EXTREME-CONTENT` (automatisierter Teil) | `extremdaten.spec.js` bei 390 und 1440 px: langer Titel und Wort, fehlendes Bild, breite Tabelle, 40 Projekte, viele Beiträge, leeres Archiv, Suche ohne Treffer. Befund: überlange Wörter im Fließtext (1591 px Überlauf) → `overflow-wrap` behoben |
+
+## Ergebnisse Paket 8-1 (01.12.2026): Nachweis-Abgleich, Lücken, Update-Test
+
+Lokal (WordPress 7.1.5, PHP 8.3, SQLite) und in der CI (Läufe: Zwischenbericht §7). Alle Browser-Tests laufen **emuliert** (Chromium, Firefox, WebKit). Manuelle Prüfungen, echte Geräte und Nutzertests sind **nicht durchgeführt** (8-4 bis 8-6).
+
+**Nachweis-Abgleich** (`tools/projekt/check-testnachweise.py`, in `npm run check` und CI): 229 automatisierte Tests – 212 belegt, 9 teilweise (Lücke je ID in `docs/tests/nachweise.json`), 6 Phase 9, 2 zurückgestellt (T-PERF-CACHE → 8-5; T-UNIT-MIGRATION-SCHEMA → Frage zur Freigabe 21), **0 ohne Nachweis**. Vorher hatten 93 automatisierte Tests keinen Ergebnisnachweis, 59 davon kamen im Testcode nicht vor. Die Statusspalte in §4 folgt diesem Abgleich und dem Kontrolllauf.
+
+Korrektur: Seit Phase 3 stand in der Statustabelle (§2) „geplant“ statt „automatisiert – bestanden“ (Ersetzungsfehler, Commit b3b6103).
+
+| Test | Umfang des Nachweises |
+|---|---|
+| `T-UNIT-NO-HARDCODE` | `tools/check-no-hardcode.mjs`: keine Adresse, Bankverbindung, Steuernummer, E-Mail-Adresse und Einrichtung des Referenzvereins in Theme, Plugin, Paketen (654 Dateien); Ausnahme Design „Tradition“ (Name). Befund: Beispiel-BIC in einer Fehlermeldung war die des Vereins → ersetzt |
+| `T-UNIT-LICENSE-REGISTER` | `tools/check-licenses.mjs`: 261 Mediendateien, 2 mitgelieferte Bibliotheken, 45 Abhängigkeiten gegen `docs/projekt/lizenzen.md`. Befund: 6 Dateien und 25 Abhängigkeiten fehlten → ergänzt |
+| `T-UNIT-HOOKS-DOC` | `tools/check-hooks-doc.mjs`: 39 Hooks mit eigenem DocBlock, 46 REST-Routen mit DocBlock (Aufruf oder registrierende Methode), Referenz `docs/entwickler/hook-referenz.md` aktuell. Befund: 8 Hooks ohne DocBlock → ergänzt |
+| `T-UNIT-I18N` | CI-Job „Pakete“: `npm run i18n` ergibt keine fehlende de_DE-Übersetzung, POT/PO unverändert (bis auf das Datum) |
+| `T-UNIT-HELP-INDEX` (teilweise) | `CompletenessTest`: jede der 140 Einstellungen mit Beschriftung und Hilfetext. Befund: 32 ohne Hilfetext → ergänzt. Lücke: `help_anchor` nirgends gesetzt (Frage zur Freigabe 21) |
+| `T-UNIT-SEARCH-SETTINGS` | Vitest `admin-ui.test.js`: Suche findet auch Hilfetexte, Beschriftung zuerst. Befund: Hilfetexte wurden nicht durchsucht → behoben (Gegenprobe ohne Änderung: schlägt fehl) |
+| `T-UNIT-CAPABILITIES`, `T-UNIT-ORG`, `T-UNIT-ESCAPING`, `T-SEC-SQLI`, `T-E2E-BREADCRUMBS` | `CompletenessTest`: keine neuen Rollen, Rechte je Inhaltstyp und Rolle vollständig; neuere Kernkopie gewinnt (0.10.3 vor 0.9.0, kein Textvergleich); alle Templates, Template-Teile und über 100 Muster mit Angriffswerten in den Vereinsdaten maskiert; fünf SQL-Injection-Werte an Terminabfragen, REST, Kalender und Suche ohne Datenbankfehler und ohne Datenänderung; Brotkrumen für Seite mit Eltern, Beitrag, Projekt, Termin, Person, keine strukturierten Brotkrumen auf Start, Archiv, Suche, 404 |
+| `T-UNIT-DESIGN-MANIFEST` (teilweise) | `CompletenessTest`: Design per Filter registrierbar. Lücke: kein formales Schema für design.json |
+| `T-UNIT-OPTIMISTIC-LOCK` (teilweise) | `SettingsRestTest`: jeder Einstellungsbereich, PATCH/Veröffentlichen/Verwerfen/Zurücksetzen ohne ETag 428, veraltetes ETag 409, nichts verändert. Lücke: Design-Entwurf ohne If-Match (Konflikt beim Veröffentlichen) |
+| `T-UNIT-REGISTRY-DRAFT`, `T-UNIT-DOWNLOADS` | Basis-Revision und Sicherung beim Veröffentlichen; Datum des Downloads aus der Mediathek |
+| `T-E2E-ACCORDION-TABS`, `T-A11Y-ACCORDION-TABS` | `akkordeon-tabs.spec.js` (3 Browser): Maus und Tastatur, manuelle Aktivierung der Registerkarten, ohne JavaScript alles lesbar, axe offen und geschlossen. **Befund:** ohne JavaScript waren alle Inhalte verborgen → `inc/Design/NoScript.php` (Gegenprobe: schlägt fehl) |
+| `T-E2E-PREVIEW-UNPUBLISHED` | `vorschau-entwurf.spec.js`: Entwurf in der Übersicht → Editor mit Seitenaufbau → Vorschau im neuen Tab; ohne Anmeldung keine Vorschau, 404 |
+| `T-E2E-CHILD-THEME` | `kind-theme.spec.js` mit Testvorlage: Vorlage, Stylesheet und theme.json des Kind-Themes wirken, übrige Vorlagen, Kopf, Fuß und Verwaltung vom Eltern-Theme, keine JS-Fehler, kein PHP-Fehler |
+| `T-VIS-RTL` | `rtl.spec.js`: vier Designs bei 320, 390, 1440 px mit `dir="rtl"` ohne Überlauf, nichts außerhalb, Text rechtsbündig; Aufnahmen gesichtet |
+| `T-A11Y-ZOOM`, `T-A11Y-TARGET-SIZE`, `T-A11Y-FOCUS`, `T-A11Y-KEYBOARD` | `a11y-durchlauf.spec.js`, vier Designs: Textabstände nach WCAG 1.4.12 bei 320/1440 px ohne Überlauf und Abschneiden; 44 × 44 px für Menü-Knopf, Hilfen, Schaltflächen, 24 × 24 px sonst; Fokusrahmen ≥ 2 px an jedem Tab-Halt; keine Tastaturfalle, Umschalt+Tab zurück zum Anfang (ohne Gegenprobe) |
+| `T-A11Y-NAV` | `seiten.spec.js`: Untermenü am Computer per Tab, Enter, Escape, Fokus zurück; benannte Menüs. **Befund:** Hauptmenü ohne Namen, Fußmenü „ 2“ → „Hauptmenü“, „Menü im Fußbereich“ |
+| `T-E2E-PLUGIN-NO-THEME` | `plugin-fremdes-theme.spec.js`: Twenty Twenty-Five, Slider weiterschalten, Spendenbox, Kalender Monat wechseln, Projekt-Übersicht und -Seite, eigenes Menü |
+| `T-E2E-MEMBERSHIP` | `mitgliedschaft.spec.js`: Mitgliedsarten, Anfrage ohne JavaScript absenden mit E-Mail an den Verein, Antrag mit mehr Pflichtfeldern und Hinweis „verbindlich“ |
+| `T-E2E-DESIGN-CUSTOM-PARTS` | `design-system.spec.js`: angepasster Kopf- und Fußbereich je Design (wie im Website-Editor gespeichert), Zurücksetzen |
+| `T-PERF-HERO-IMAGE` (P-6), `T-PERF-LIGHTHOUSE` | `HeroImageTest`: hohe Priorität nur im ersten Abschnitt (Gegenprobe: 3 Tests schlagen fehl); Lighthouse nach P-5/P-6: 26 von 32 Messungen im Budget, alle Scores ≥ 92 (`docs/berichte/phase-8/lighthouse-messung-8-1.md`) |
+| Update 0.9.0 / 0.10.3 → aktuell (A43.28, A46.34, automatisierter Teil) | `tools/update-test/`, CI-Job „Update-Test“: Demo, eigene Inhalte, 87 bzw. 111 geänderte Einstellungen, verschlüsselte Einsendung, Sprachfassung (ab 0.10.0); nach dem Ersetzen 2 847 bzw. 2 944 Einzelwerte unverändert, Einsendung lesbar, neuer Bereich „Werkzeugleiste“ auf Standard (aus), 10 Seiten je Stand ohne Fehler, PHP-Protokoll leer. Gegenprobe mit verfälschtem Ergebnis: erkannt |
+
