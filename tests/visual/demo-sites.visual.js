@@ -374,6 +374,33 @@ for ( const set of SETS ) {
 						reducedMotion: 'reduce',
 					} );
 					const page = await context.newPage();
+					if ( TIMING ) {
+						// Diagnose T-1 (Paket 8-1): Dialoge, Abstürze, Skriptfehler, Navigation.
+						const tag = `${ set } ${ target.key } ${ width }px`;
+						page.on( 'dialog', ( d ) => {
+							console.log(
+								`Diagnose ${ tag }: Dialog ${ d.type() } ${ d.message() }`
+							);
+							d.dismiss().catch( () => {} );
+						} );
+						page.on( 'crash', () =>
+							console.log(
+								`Diagnose ${ tag }: Renderer abgestürzt`
+							)
+						);
+						page.on( 'pageerror', ( e ) =>
+							console.log(
+								`Diagnose ${ tag }: Skriptfehler ${ e.message }`
+							)
+						);
+						page.on( 'framenavigated', ( f ) => {
+							if ( f === page.mainFrame() ) {
+								console.log(
+									`Diagnose ${ tag }: navigiert ${ f.url() }`
+								);
+							}
+						} );
+					}
 					const external = [];
 					pending.clear();
 					page.on( 'request', ( req ) => pending.add( req.url() ) );
@@ -467,7 +494,38 @@ for ( const set of SETS ) {
 									);
 								}
 							} )
-					);
+					).catch( async ( error ) => {
+						if ( TIMING ) {
+							const ping = await Promise.race( [
+								page
+									.evaluate( () => document.readyState )
+									.then( ( s ) => `antwortet (${ s })` ),
+								new Promise( ( r ) =>
+									setTimeout(
+										() => r( 'antwortet nicht' ),
+										5000
+									)
+								),
+							] ).catch( ( e ) => `Fehler ${ e.message }` );
+							const shot = await page
+								.screenshot( {
+									timeout: 10_000,
+									path: path.join(
+										SHOTS,
+										`haenger-${ set }-${ target.key }-${ width }.png`
+									),
+								} )
+								.then( () => 'Aufnahme ok' )
+								.catch(
+									( e ) =>
+										`keine Aufnahme: ${ e.message.split( '\n' )[ 0 ] }`
+								);
+							console.log(
+								`Diagnose ${ where }: Seite ${ ping }; ${ shot }; Adresse ${ page.url() }`
+							);
+						}
+						throw error;
+					} );
 					// Bilder mit loading="lazy" (Demo-Bilder mit Bild-ID, Phase 8-3) vor der
 					// Aufnahme vollständig laden – sonst fehlen sie im Bild (Lauf 46490403154).
 					await within(
