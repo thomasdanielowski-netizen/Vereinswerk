@@ -37,7 +37,9 @@ const BASE = (
 ).replace( /\/$/, '' );
 const REF = path.join( ROOT, 'docs/analyse/referenz-wir-mittendrin' );
 const OUT = path.join( ROOT, '.local/compare' );
-const DOCS = path.join( ROOT, 'docs/designs/abnahme/tradition-vergleich' );
+const DOCS = process.argv.includes( '--demo' )
+	? path.join( ROOT, '.local/compare/demo' )
+	: path.join( ROOT, 'docs/designs/abnahme/tradition-vergleich' );
 const MEASURED = JSON.parse(
 	fs.readFileSync( path.join( REF, 'messwerte.json' ), 'utf8' )
 );
@@ -50,17 +52,35 @@ const DEVICES = {
 };
 
 // Referenzseite → Adresse bei uns. „sitemap“ ist laut Migration optional und wird nicht importiert.
-const PAGES = {
-	startseite: '/',
-	'anna-roles-haus': '/?pagename=anna-roles-haus',
-	'ueber-uns': '/?pagename=ueber-uns',
-	foerderprojekte: '/?pagename=foerderprojekte',
-	'freunde-foerderer': '/?pagename=freunde-foerderer',
-	kontakt: '/?pagename=kontakt',
-	spenden: '/?pagename=spenden',
-	impressum: '/?pagename=impressum',
-	datenschutz: '/?pagename=datenschutz',
-};
+/*
+ * Quelle (Freigabe 21 Teil): `--demo` vergleicht die Tradition-Demo (eigene CC0-Inhalte, gleicher
+ * Aufbau der Seitentypen) statt des Importpakets – ohne Vereinsinhalte, für die CI. Die Ergebnisse
+ * gehen dann nur nach .local/compare (Artefakt), die Dokumentation bleibt beim Importpaket.
+ */
+const DEMO = process.argv.includes( '--demo' );
+const PAGES = DEMO
+	? {
+			startseite: '/',
+			'anna-roles-haus': '/?pagename=haus-beispielhof',
+			'ueber-uns': '/?pagename=ueber-uns',
+			foerderprojekte: '/?pagename=projekte',
+			'freunde-foerderer': '/?pagename=partner',
+			kontakt: '/?pagename=kontakt',
+			spenden: '/?pagename=spenden',
+			impressum: '/?pagename=impressum',
+			datenschutz: '/?pagename=datenschutz',
+		}
+	: {
+			startseite: '/',
+			'anna-roles-haus': '/?pagename=anna-roles-haus',
+			'ueber-uns': '/?pagename=ueber-uns',
+			foerderprojekte: '/?pagename=foerderprojekte',
+			'freunde-foerderer': '/?pagename=freunde-foerderer',
+			kontakt: '/?pagename=kontakt',
+			spenden: '/?pagename=spenden',
+			impressum: '/?pagename=impressum',
+			datenschutz: '/?pagename=datenschutz',
+		};
 
 /*
  * Messpunkte: Name, Selektor der Referenz (wie in der Analyse erhoben), Selektor bei uns,
@@ -471,7 +491,11 @@ console.log(
  * (`bekannte-abweichungen.json`, seit Phase 7 im Messprotokoll). `--bekannte-schreiben`
  * schreibt die Liste neu – nur nach Durchsicht.
  */
-const KNOWN_FILE = path.join( DOCS, 'bekannte-abweichungen.json' );
+const KNOWN_FILE = path.join(
+	ROOT,
+	'docs/designs/abnahme/tradition-vergleich',
+	DEMO ? 'bekannte-abweichungen-demo.json' : 'bekannte-abweichungen.json'
+);
 const open = [];
 for ( const [ id, r ] of Object.entries( results ) ) {
 	for ( const row of r.rows.filter( ( x ) => ! x.ok && ! x.accepted ) ) {

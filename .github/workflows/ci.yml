@@ -340,7 +340,7 @@ jobs:
   # gespeicherten Referenzaufnahmen aus Phase 1b (die Live-Seite wird nicht abgerufen). Scheitert bei
   # neuen Abweichungen außerhalb der begründeten (A1–A19) und der bekannten offenen.
   tradition-compare:
-    name: Tradition-Vergleich (Referenz Phase 1b)
+    name: Tradition-Vergleich (Demo gegen Referenz Phase 1b)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -353,7 +353,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node tools/local-env/local-env.mjs setup
       - name: Vergleich (streng)
-        run: tools/migration/wir-mittendrin/compare-ci.sh --streng
+        run: tools/migration/wir-mittendrin/compare-ci.sh --demo --streng
       - uses: actions/upload-artifact@v4
         if: always()
         with:

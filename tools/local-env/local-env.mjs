@@ -40,8 +40,9 @@ const DOWNLOADS = {
 		'https://downloads.wordpress.org/plugin/theme-check.latest-stable.zip',
 	'plugin-check.zip':
 		'https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip',
+	// Feste Version: WP-CLI 2.13 kennt `i18n make-json --no-purge` nicht mehr (CI-Lauf 46704790442).
 	'wp-cli.phar':
-		'https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar',
+		'https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar',
 };
 
 function run( cmd, args, opts = {} ) {

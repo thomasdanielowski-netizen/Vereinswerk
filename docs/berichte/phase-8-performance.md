@@ -137,3 +137,35 @@ Die lokale Messung in §6 entstand mit der ersten P-6-Fassung. Maßgeblich ist d
 
 - Kartenbilder auf Listen nach dem ersten erst bei Bedarf laden;
 - Schriften von Lebensfreude auf die benötigten Zeichen reduzieren (136 kB, größer als das Bannerbild).
+
+## 8. Nach Freigabe 21 (Teil): Kartenbilder und Schriften (01.12.2026)
+
+Maßnahmen:
+- Auf Listen lädt nur das erste Kartenbild sofort.
+- Die Schriften sind in Latin und Latin-Ext geteilt (`unicode-range`); vorgeladen wird nur Latin.
+
+Messung: CI-Lauf 46704790442 (Protokoll `phase-8/lighthouse-ci-f21.md` und `.json`), verglichen mit Lauf 46650719521 (§7). Alles emuliert.
+
+| Seite (mobil) | Score | LCP (s) | Schriften (kB) |
+|---|---|---|---|
+| Gemeinschaft Startseite | 97 → 97 | 2,56 → **2,48** | 57 → 41 |
+| Gemeinschaft Projekte | 93 → 96 | 3,16 → 2,71 | 57 → 41 |
+| Lebensfreude Startseite | 93 → 97 | 3,16 → 2,63 | 136 → 83 |
+| Lebensfreude Projekte | 95 → 98 | 2,86 → **2,40** | 136 → 83 |
+| Lebensfreude Beitrag | 97 → 98 | 2,63 → **2,41** | 136 → 83 |
+| Klarheit Projekte | 93 → 97 | 3,23 → 2,63 | 32 → 26 |
+| Tradition Startseite | 99 → 99 | 2,11 → 1,88 | 75 → 53 |
+
+**Ergebnis:**
+- **29 von 32 Messungen** im Budget (vorher 26), alle Scores ≥ 96.
+- Außerhalb liegt nur noch der LCP mobil auf drei Seiten:
+  - Projekte Gemeinschaft (2,71 s);
+  - Startseite Lebensfreude (2,63 s);
+  - Projekte Klarheit (2,63 s).
+- Die Schriftmenge sinkt in allen Designs um 19 bis 39 %.
+
+**Performance-Job:** Er bleibt berichtend (`continue-on-error`), wie in Freigabe 20 vereinbart; blockierend wird er erst bei 32 von 32.
+
+**Verbleibende Ursache:** Auf den drei Seiten ist das größte Element ein Foto in voller Breite (Banner bzw. erstes Kartenbild). Bei der emulierten Drosselung (1,6 Mbit/s) brauchen allein seine Daten etwa 1 s. Mögliche weitere Schritte, als Frage zur Freigabe 21:
+- kleinere Bildgröße für Smartphones im Banner;
+- Demo-Fotos der Listen mit Qualität 60.
