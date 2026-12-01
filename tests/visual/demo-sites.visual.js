@@ -738,9 +738,12 @@ for ( const set of SETS ) {
 					try {
 						await check( 1 );
 					} catch ( error ) {
-						if (
-							! String( error?.message ).startsWith( 'Hängt:' )
-						) {
+						// Blockierter Renderer: eigene Zeitgrenze („Hängt:“) oder Zeitüberschreitung von
+						// Playwright (z. B. bei der Ganzseiten-Aufnahme, CI-Lauf 46712486233).
+						const blocked =
+							String( error?.message ).startsWith( 'Hängt:' ) ||
+							'TimeoutError' === error?.name;
+						if ( ! blocked ) {
 							throw error;
 						}
 						console.warn(

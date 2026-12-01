@@ -126,6 +126,8 @@ Darstellungsfehler habe ich keine gefunden.
 
 **Umgehung im Test:** Blockiert eine Seite, öffnet der Demo-Test sie einmal in einem frischen Browserkontext neu und prüft sie dort vollständig. Erst ein zweiter Hänger lässt den Test scheitern. Lokal geprüft: Der zweite Versuch bestand, der Lauf ging weiter.
 
+**Nachtrag 01.12.2026:** Im Kontrolllauf 46712486233 blockierte der Renderer erstmals bei der Demo **Tradition**, diesmal bei der Ganzseiten-Aufnahme statt beim Scrollen. Der zweite Versuch greift seitdem bei jeder Zeitüberschreitung eines Seitenschritts, nicht nur beim Scrollen.
+
 **Offen:** Ob echte Browser auf echten Geräten betroffen sind, ist nicht bekannt. Prüfpunkt in `docs/tests/manuell.md` (T-MAN-VIEWPORTS): Lebensfreude zügig durchscrollen und auf Einfrieren achten.
 
 ### 7.3 Referenzbilder
