@@ -74,13 +74,14 @@ test.describe( 'Kind-Theme (8-1)', () => {
 		await expect( marker ).toHaveText( 'Vorlage aus dem Kind-Theme' );
 		expect(
 			await marker.evaluate(
-				( el ) => getComputedStyle( el ).outlineColor
+				( el ) => window.getComputedStyle( el ).outlineColor
 			),
 			'Stylesheet des Kind-Themes'
 		).toBe( 'rgb(0, 128, 0)' );
 		expect(
 			await front.evaluate( () =>
-				getComputedStyle( document.body )
+				window
+					.getComputedStyle( document.body )
 					.getPropertyValue( '--wp--custom--kind-test' )
 					.trim()
 			),
@@ -89,7 +90,8 @@ test.describe( 'Kind-Theme (8-1)', () => {
 		// Eltern-Theme: Design-Tokens, Kopfbereich mit Navigation, Fußbereich, Inhalt.
 		expect(
 			await front.evaluate( () =>
-				getComputedStyle( document.body )
+				window
+					.getComputedStyle( document.body )
 					.getPropertyValue( '--wp--preset--color--primary' )
 					.trim()
 			)

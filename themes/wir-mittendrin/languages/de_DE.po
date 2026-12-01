@@ -10,7 +10,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-01T11:35:30+00:00\n"
+"POT-Creation-Date: 2026-12-01T11:57:38+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -283,7 +283,7 @@ msgid "Visitors can enlarge all text in steps up to 200 %."
 msgstr "Besucher können alle Texte in Stufen bis 200 % vergrößern."
 
 #: inc/Accessibility/Toolbar.php:126
-#: inc/Accessibility/Toolbar.php:691
+#: inc/Accessibility/Toolbar.php:697
 msgctxt "accessibility toolbar"
 msgid "High contrast"
 msgstr "Hoher Kontrast"
@@ -301,7 +301,7 @@ msgid "More space between lines, letters and words – helps with dyslexia and l
 msgstr "Mehr Abstand zwischen Zeilen, Buchstaben und Wörtern – hilft bei Lese-Rechtschreib-Schwäche und Sehschwäche."
 
 #: inc/Accessibility/Toolbar.php:128
-#: inc/Accessibility/Toolbar.php:766
+#: inc/Accessibility/Toolbar.php:772
 msgid "Highlight links"
 msgstr "Links hervorheben"
 
@@ -318,7 +318,7 @@ msgid "Turns off animations and automatic slideshows."
 msgstr "Schaltet Animationen und automatische Slideshows aus."
 
 #: inc/Accessibility/Toolbar.php:130
-#: inc/Accessibility/Toolbar.php:773
+#: inc/Accessibility/Toolbar.php:779
 msgid "Reading guide"
 msgstr "Leselinie"
 
@@ -328,7 +328,7 @@ msgstr "Ein waagerechtes Band folgt der Maus und dem Tastaturfokus und hilft, in
 
 #: inc/Accessibility/Toolbar.php:131
 #: inc/Accessibility/Toolbar.php:503
-#: inc/Accessibility/Toolbar.php:787
+#: inc/Accessibility/Toolbar.php:793
 msgid "Read aloud"
 msgstr "Vorlesen"
 
@@ -396,6 +396,10 @@ msgstr "Bedienelemente werden nie kleiner als 24 × 24 Pixel."
 #: inc/Accessibility/Toolbar.php:139
 msgid "Spacing in the bar"
 msgstr "Abstände in der Leiste"
+
+#: inc/Accessibility/Toolbar.php:139
+msgid "Space between the buttons in the bar."
+msgstr "Abstand zwischen den Knöpfen in der Leiste."
 
 #: inc/Accessibility/Toolbar.php:140
 msgid "When scrolling"
@@ -597,13 +601,13 @@ msgid "Without an online voice this page cannot be read aloud. Tip: many devices
 msgstr "Ohne Online-Stimme kann diese Seite nicht vorgelesen werden. Tipp: Viele Geräte haben eine eingebaute Vorlesefunktion in den Einstellungen für Bedienungshilfen."
 
 #: inc/Accessibility/Toolbar.php:404
-#: inc/Accessibility/Toolbar.php:782
+#: inc/Accessibility/Toolbar.php:788
 msgid "On – this is how your device is set up."
 msgstr "An – so ist es auf deinem Gerät eingestellt."
 
 #: inc/Accessibility/Toolbar.php:456
-#: inc/Accessibility/Toolbar.php:684
-#: inc/Accessibility/Toolbar.php:809
+#: inc/Accessibility/Toolbar.php:690
+#: inc/Accessibility/Toolbar.php:815
 msgid "Accessibility aids"
 msgstr "Bedienungshilfen"
 
@@ -615,158 +619,158 @@ msgstr "Schrift kleiner"
 msgid "Larger text"
 msgstr "Schrift größer"
 
-#: inc/Accessibility/Toolbar.php:609
+#: inc/Accessibility/Toolbar.php:615
 msgid "This page in easy-to-read language"
 msgstr "Diese Seite in Leichter Sprache"
 
-#: inc/Accessibility/Toolbar.php:610
-#: inc/Accessibility/Toolbar.php:619
+#: inc/Accessibility/Toolbar.php:616
+#: inc/Accessibility/Toolbar.php:625
 msgid "Easy-to-read"
 msgstr "Leichte Sprache"
 
-#: inc/Accessibility/Toolbar.php:618
+#: inc/Accessibility/Toolbar.php:624
 msgid "Information in easy-to-read language"
 msgstr "Informationen in Leichter Sprache"
 
-#: inc/Accessibility/Toolbar.php:627
+#: inc/Accessibility/Toolbar.php:633
 msgid "This page in plain language"
 msgstr "Diese Seite in Einfacher Sprache"
 
-#: inc/Accessibility/Toolbar.php:628
-#: inc/Accessibility/Toolbar.php:637
+#: inc/Accessibility/Toolbar.php:634
+#: inc/Accessibility/Toolbar.php:643
 msgid "Plain language"
 msgstr "Einfache Sprache"
 
-#: inc/Accessibility/Toolbar.php:636
+#: inc/Accessibility/Toolbar.php:642
 msgid "Information in plain language"
 msgstr "Informationen in Einfacher Sprache"
 
-#: inc/Accessibility/Toolbar.php:648
+#: inc/Accessibility/Toolbar.php:654
 msgid "To the full version"
 msgstr "Zur ausführlichen Fassung"
 
-#: inc/Accessibility/Toolbar.php:649
+#: inc/Accessibility/Toolbar.php:655
 msgid "Full version"
 msgstr "Ausführliche Fassung"
 
-#: inc/Accessibility/Toolbar.php:706
+#: inc/Accessibility/Toolbar.php:712
 msgid "All aids"
 msgstr "Alle Hilfen"
 
-#: inc/Accessibility/Toolbar.php:713
+#: inc/Accessibility/Toolbar.php:719
 msgid "Aids"
 msgstr "Hilfen"
 
-#: inc/Accessibility/Toolbar.php:738
+#: inc/Accessibility/Toolbar.php:744
 msgctxt "accessibility toolbar group"
 msgid "Text"
 msgstr "Schrift"
 
-#: inc/Accessibility/Toolbar.php:742
+#: inc/Accessibility/Toolbar.php:748
 msgid "Standard (design)"
 msgstr "Standard (Design)"
 
-#: inc/Accessibility/Toolbar.php:743
+#: inc/Accessibility/Toolbar.php:749
 msgid "High contrast light"
 msgstr "Hoher Kontrast hell"
 
-#: inc/Accessibility/Toolbar.php:744
+#: inc/Accessibility/Toolbar.php:750
 msgid "High contrast dark"
 msgstr "Hoher Kontrast dunkel"
 
-#: inc/Accessibility/Toolbar.php:747
+#: inc/Accessibility/Toolbar.php:753
 msgid "Yellow on black"
 msgstr "Gelb auf Schwarz"
 
-#: inc/Accessibility/Toolbar.php:754
+#: inc/Accessibility/Toolbar.php:760
 msgid "Contrast"
 msgstr "Kontrast"
 
-#: inc/Accessibility/Toolbar.php:756
+#: inc/Accessibility/Toolbar.php:762
 msgid "Your device is currently setting the colours (contrast theme). The contrast modes are therefore hidden."
 msgstr "Dein Gerät bestimmt gerade die Farben (Kontrastdesign). Die Kontrastmodi sind deshalb ausgeblendet."
 
-#: inc/Accessibility/Toolbar.php:761
+#: inc/Accessibility/Toolbar.php:767
 msgid "More line spacing"
 msgstr "Mehr Zeilenabstand"
 
-#: inc/Accessibility/Toolbar.php:762
+#: inc/Accessibility/Toolbar.php:768
 msgid "More letter spacing"
 msgstr "Mehr Buchstabenabstand"
 
-#: inc/Accessibility/Toolbar.php:763
+#: inc/Accessibility/Toolbar.php:769
 msgid "More word spacing"
 msgstr "Mehr Wortabstand"
 
-#: inc/Accessibility/Toolbar.php:769
-#: inc/Accessibility/Toolbar.php:770
+#: inc/Accessibility/Toolbar.php:775
+#: inc/Accessibility/Toolbar.php:776
 msgid "Underline links"
 msgstr "Links unterstreichen"
 
-#: inc/Accessibility/Toolbar.php:769
+#: inc/Accessibility/Toolbar.php:775
 msgid "On – the website always underlines links."
 msgstr "An – die Webseite unterstreicht Links immer."
 
-#: inc/Accessibility/Toolbar.php:776
+#: inc/Accessibility/Toolbar.php:782
 msgid "Reading"
 msgstr "Lesen"
 
-#: inc/Accessibility/Toolbar.php:780
+#: inc/Accessibility/Toolbar.php:786
 #: inc/Design/Effects.php:66
 #: src/admin/screens/fine-tuning.js:404
 #: src/editor/effects.js:123
 msgid "Motion"
 msgstr "Bewegung"
 
-#: inc/Accessibility/Toolbar.php:781
+#: inc/Accessibility/Toolbar.php:787
 msgid "Turn off animations and automatic slideshows"
 msgstr "Animationen und automatische Slideshows aus"
 
-#: inc/Accessibility/Toolbar.php:789
+#: inc/Accessibility/Toolbar.php:795
 msgid "Read page aloud"
 msgstr "Seite vorlesen"
 
-#: inc/Accessibility/Toolbar.php:791
+#: inc/Accessibility/Toolbar.php:797
 msgid "Uses the voices of your browser. Reading aloud does not replace a screen reader."
 msgstr "Nutzt die Stimmen deines Browsers. Das Vorlesen ersetzt keinen Screenreader."
 
-#: inc/Accessibility/Toolbar.php:799
+#: inc/Accessibility/Toolbar.php:805
 msgid "Language"
 msgstr "Sprache"
 
-#: inc/Accessibility/Toolbar.php:803
+#: inc/Accessibility/Toolbar.php:809
 msgid "Remember settings on this device"
 msgstr "Einstellungen auf diesem Gerät merken"
 
-#: inc/Accessibility/Toolbar.php:804
+#: inc/Accessibility/Toolbar.php:810
 msgid "Stored only in your browser, not sent to us."
 msgstr "Nur in deinem Browser gespeichert, nicht an uns übertragen."
 
-#: inc/Accessibility/Toolbar.php:806
+#: inc/Accessibility/Toolbar.php:812
 msgid "Reset all settings"
 msgstr "Alle Einstellungen zurücksetzen"
 
-#: inc/Accessibility/Toolbar.php:807
+#: inc/Accessibility/Toolbar.php:813
 msgid "These aids only change how the website looks. They do not replace a screen reader."
 msgstr "Diese Hilfen ändern nur die Darstellung. Sie ersetzen keinen Screenreader."
 
-#: inc/Accessibility/Toolbar.php:810
+#: inc/Accessibility/Toolbar.php:816
 msgid "Close accessibility aids"
 msgstr "Bedienungshilfen schließen"
 
-#: inc/Accessibility/Toolbar.php:823
+#: inc/Accessibility/Toolbar.php:829
 msgid "Our website offers accessibility aids for visitors (for example larger text, high contrast, reading aloud). If you switch on an aid, your choice is stored in your browser for this session (sessionStorage) so that it also applies on the next page. Only if you tick “Remember settings on this device” is it stored permanently in your browser (localStorage, key “wir-mittendrin-bedienungshilfen”). The choice is not transmitted to us, no cookie is set and no profile is created. You can delete it at any time with “Reset all settings” or in your browser settings."
 msgstr "Unsere Webseite bietet Bedienungshilfen für Besucher an (zum Beispiel größere Schrift, hoher Kontrast, Vorlesen). Schaltest du eine Hilfe ein, wird deine Wahl für diese Sitzung in deinem Browser gespeichert (sessionStorage), damit sie auch auf der nächsten Seite gilt. Nur wenn du „Einstellungen auf diesem Gerät merken“ anhakst, wird sie dauerhaft in deinem Browser gespeichert (localStorage, Schlüssel „wir-mittendrin-bedienungshilfen“). Die Wahl wird nicht an uns übertragen, es wird kein Cookie gesetzt und kein Profil gebildet. Du kannst sie jederzeit mit „Alle Einstellungen zurücksetzen“ oder in den Einstellungen deines Browsers löschen."
 
-#: inc/Accessibility/Toolbar.php:824
+#: inc/Accessibility/Toolbar.php:830
 msgid "Reading aloud uses the voices of your browser. We only offer voices that, according to your browser, work on your device. If we allow online voices, we ask you before such a voice is used: the browser then sends the text of the page to the provider of the voice."
 msgstr "Das Vorlesen nutzt die Stimmen deines Browsers. Wir bieten nur Stimmen an, die laut deinem Browser auf deinem Gerät arbeiten. Erlauben wir Online-Stimmen, fragen wir dich, bevor eine solche Stimme genutzt wird: Der Browser sendet dann den Text der Seite an den Anbieter der Stimme."
 
-#: inc/Accessibility/Toolbar.php:825
+#: inc/Accessibility/Toolbar.php:831
 msgid "Suggested text, not legal advice. Please check and adapt it."
 msgstr "Textvorschlag, keine Rechtsberatung. Bitte prüfen und anpassen."
 
-#: inc/Accessibility/Toolbar.php:826
+#: inc/Accessibility/Toolbar.php:832
 msgid "Wir-mittendrin accessibility aids"
 msgstr "Wir-mittendrin-Bedienungshilfen"
 
@@ -828,33 +832,33 @@ msgstr "Bedienungshilfen für Besucher"
 msgid "The toolbar is on with: %s."
 msgstr "Die Leiste ist an mit: %s."
 
-#: inc/Accessibility/ToolbarChecks.php:175
+#: inc/Accessibility/ToolbarChecks.php:180
 msgid "No version in plain or easy-to-read language yet"
 msgstr "Noch keine Fassung in Einfacher oder Leichter Sprache"
 
-#: inc/Accessibility/ToolbarChecks.php:176
+#: inc/Accessibility/ToolbarChecks.php:181
 msgid "The toolbar can link to versions in plain or easy-to-read language, but none exists yet. Create a page from the template “Plain-language page” or “Easy-to-read page” and assign it – or switch the function off."
 msgstr "Die Leiste kann auf Fassungen in Einfacher oder Leichter Sprache verweisen, aber es gibt noch keine. Lege eine Seite aus der Vorlage „Seite in Einfacher Sprache“ oder „Seite in Leichter Sprache“ an und ordne sie zu – oder schalte die Funktion aus."
 
-#: inc/Accessibility/ToolbarChecks.php:186
+#: inc/Accessibility/ToolbarChecks.php:191
 msgid "Colours of the toolbar are hard to see"
 msgstr "Farben der Leiste sind schwer zu erkennen"
 
 #. translators: 1: contrast of text, 2: contrast of symbols.
-#: inc/Accessibility/ToolbarChecks.php:189
+#: inc/Accessibility/ToolbarChecks.php:194
 #, php-format
 msgid "Text %1$s : 1 (needed: 4.5 : 1), symbols %2$s : 1 (needed: 3 : 1). Choose stronger colours or use the colours of the design."
 msgstr "Text %1$s : 1 (nötig: 4,5 : 1), Symbole %2$s : 1 (nötig: 3 : 1). Wähle kräftigere Farben oder nutze die Farben des Designs."
 
-#: inc/Accessibility/ToolbarChecks.php:200
+#: inc/Accessibility/ToolbarChecks.php:205
 msgid "Reading aloud depends on the browser"
 msgstr "Vorlesen hängt vom Browser ab"
 
-#: inc/Accessibility/ToolbarChecks.php:202
+#: inc/Accessibility/ToolbarChecks.php:207
 msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar asks before an online voice is used."
 msgstr "Besucher hören die Stimmen ihres Browsers. Gibt es auf dem Gerät keine Stimme, fragt die Leiste, bevor eine Online-Stimme genutzt wird."
 
-#: inc/Accessibility/ToolbarChecks.php:203
+#: inc/Accessibility/ToolbarChecks.php:208
 msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar shows a note instead – for example in some browsers on Linux."
 msgstr "Besucher hören die Stimmen ihres Browsers. Gibt es auf dem Gerät keine Stimme, zeigt die Leiste stattdessen einen Hinweis – zum Beispiel in manchen Browsern unter Linux."
 
@@ -1715,9 +1719,17 @@ msgstr "Die Beschreibung aus den Vereinsdaten."
 msgid "Address"
 msgstr "Adresse"
 
+#: inc/Design/FooterElements.php:148
+msgid "The address from the organisation details."
+msgstr "Die Adresse aus den Vereinsdaten."
+
 #: inc/Design/FooterElements.php:149
 msgid "Phone and e-mail"
 msgstr "Telefon und E-Mail"
+
+#: inc/Design/FooterElements.php:149
+msgid "Phone number and e-mail address from the organisation details."
+msgstr "Telefonnummer und E-Mail-Adresse aus den Vereinsdaten."
 
 #: inc/Design/FooterElements.php:150
 #: patterns/footer-3sp.php:35
@@ -1742,6 +1754,10 @@ msgstr "Das Menü im Fußbereich."
 msgid "Bank details"
 msgstr "Bankverbindung"
 
+#: inc/Design/FooterElements.php:151
+msgid "The bank details from the organisation details."
+msgstr "Die Bankverbindung aus den Vereinsdaten."
+
 #: inc/Design/FooterElements.php:152
 msgid "Legal links"
 msgstr "Rechtliche Links"
@@ -1753,6 +1769,10 @@ msgstr "Links zum Impressum und zur Datenschutzerklärung. Blende sie nur aus, w
 #: inc/Design/FooterElements.php:153
 msgid "Copyright notice"
 msgstr "Copyright-Hinweis"
+
+#: inc/Design/FooterElements.php:153
+msgid "A line with © and the name of your organisation."
+msgstr "Eine Zeile mit © und dem Namen deines Vereins."
 
 #: inc/Design/FooterElements.php:154
 #: inc/Design/FooterElements.php:155
@@ -1774,6 +1794,14 @@ msgstr "Text und Schaltfläche darunter; die Bankverbindung kann zusätzlich ers
 #: inc/Design/FooterElements.php:157
 msgid "Newsletter link"
 msgstr "Newsletter-Link"
+
+#: inc/Design/FooterElements.php:157
+msgid "A link to the sign-up page of your newsletter."
+msgstr "Ein Link zur Anmeldeseite deines Newsletters."
+
+#: inc/Design/FooterElements.php:158
+msgid "Logos of the partners you have entered."
+msgstr "Logos der Partner, die du angelegt hast."
 
 #: inc/Design/FooterElements.php:251
 #: inc/Design/Layout.php:823
@@ -1949,9 +1977,17 @@ msgstr "Eine schmale Leiste mit Telefon, E-Mail und Social Media aus den Vereins
 msgid "Phone number in the information bar"
 msgstr "Telefonnummer in der Infoleiste"
 
+#: inc/Design/Layout.php:364
+msgid "The phone number from the organisation details."
+msgstr "Die Telefonnummer aus den Vereinsdaten."
+
 #: inc/Design/Layout.php:365
 msgid "E-mail address in the information bar"
 msgstr "E-Mail-Adresse in der Infoleiste"
+
+#: inc/Design/Layout.php:365
+msgid "The e-mail address from the organisation details."
+msgstr "Die E-Mail-Adresse aus den Vereinsdaten."
 
 #: inc/Design/Layout.php:366
 msgid "Social media links in the information bar"
@@ -2029,6 +2065,10 @@ msgstr "Macht alle Texte etwas kleiner oder größer – hilfreich für ältere 
 msgid "Weight of the headings"
 msgstr "Stärke der Überschriften"
 
+#: inc/Design/Layout.php:384
+msgid "How bold headings appear. If nothing is chosen, the design decides."
+msgstr "Wie fett Überschriften erscheinen. Ohne Auswahl entscheidet das Design."
+
 #: inc/Design/Layout.php:385
 msgid "Line height of texts"
 msgstr "Zeilenabstand der Texte"
@@ -2040,6 +2080,10 @@ msgstr "Mehr Abstand zwischen den Zeilen macht lange Texte leichter lesbar."
 #: inc/Design/Layout.php:386
 msgid "Letter spacing of headings"
 msgstr "Buchstabenabstand der Überschriften"
+
+#: inc/Design/Layout.php:386
+msgid "Space between the letters of headings. If nothing is chosen, the design decides."
+msgstr "Abstand zwischen den Buchstaben von Überschriften. Ohne Auswahl entscheidet das Design."
 
 #: inc/Design/Layout.php:387
 msgid "Responsive font sizes"
@@ -2069,10 +2113,18 @@ msgstr "Breite der breiten Abschnitte, etwa Kartenraster."
 msgid "Space between sections"
 msgstr "Abstand zwischen Abschnitten"
 
+#: inc/Design/Layout.php:390
+msgid "Space above and below each section. If nothing is chosen, the design decides."
+msgstr "Abstand über und unter jedem Abschnitt. Ohne Auswahl entscheidet das Design."
+
 #: inc/Design/Layout.php:391
 #: src/editor/index.js:196
 msgid "Button style"
 msgstr "Stil der Buttons"
+
+#: inc/Design/Layout.php:391
+msgid "Shape of all buttons. If nothing is chosen, the design decides."
+msgstr "Form aller Schaltflächen. Ohne Auswahl entscheidet das Design."
 
 #: inc/Design/Layout.php:392
 msgid "Image style"
@@ -3122,13 +3174,25 @@ msgstr "Ein oder zwei Sätze darüber, was dein Verein macht."
 msgid "Street and number"
 msgstr "Straße und Hausnummer"
 
+#: inc/kernel/Organization/Organization.php:64
+msgid "Shown in the footer and on the contact page."
+msgstr "Erscheint im Fußbereich und auf der Kontaktseite."
+
 #: inc/kernel/Organization/Organization.php:65
 msgid "Postal code"
 msgstr "Postleitzahl"
 
+#: inc/kernel/Organization/Organization.php:65
+msgid "Shown together with the city in the footer and on the contact page."
+msgstr "Erscheint zusammen mit dem Ort im Fußbereich und auf der Kontaktseite."
+
 #: inc/kernel/Organization/Organization.php:66
 msgid "City"
 msgstr "Ort"
+
+#: inc/kernel/Organization/Organization.php:66
+msgid "Shown together with the postal code in the footer and on the contact page."
+msgstr "Erscheint zusammen mit der Postleitzahl im Fußbereich und auf der Kontaktseite."
 
 #: inc/kernel/Organization/Organization.php:68
 msgid "Email address"
@@ -3141,6 +3205,10 @@ msgstr "Öffentliche Kontaktadresse. Nutze lieber eine allgemeine als eine pers�
 #: inc/kernel/Organization/Organization.php:87
 msgid "Phone number"
 msgstr "Telefonnummer"
+
+#: inc/kernel/Organization/Organization.php:87
+msgid "Shown in the information bar, the footer and the contact sections where you switch it on."
+msgstr "Erscheint in der Infoleiste, im Fußbereich und in den Kontakt-Abschnitten, wo du sie einschaltest."
 
 #: inc/kernel/Organization/Organization.php:89
 msgid "Facebook page"
@@ -3177,6 +3245,10 @@ msgstr "Genau so, wie bei der Bank hinterlegt."
 msgid "Bank"
 msgstr "Bank"
 
+#: inc/kernel/Organization/Organization.php:133
+msgid "Name of your bank, shown with the bank details in the donation box."
+msgstr "Name deiner Bank; erscheint mit der Bankverbindung in der Spendenbox."
+
 #: inc/kernel/Organization/Organization.php:134
 msgid "IBAN"
 msgstr "IBAN"
@@ -3188,6 +3260,10 @@ msgstr "Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler gepr�
 #: inc/kernel/Organization/Organization.php:135
 msgid "BIC"
 msgstr "BIC"
+
+#: inc/kernel/Organization/Organization.php:135
+msgid "Bank identifier code with 8 or 11 characters. Not required for transfers within the euro area."
+msgstr "Bankleitzahl mit 8 oder 11 Zeichen. Für Überweisungen innerhalb des Euro-Raums nicht nötig."
 
 #: inc/kernel/Organization/Organization.php:140
 msgid "Legal notice page"

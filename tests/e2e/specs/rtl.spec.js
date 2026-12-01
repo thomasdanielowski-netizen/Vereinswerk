@@ -108,7 +108,10 @@ test.describe( 'Rechts nach links (8-1)', () => {
 										'.has-text-align-center, .is-content-justification-center'
 									)
 							)
-							.map( ( el ) => getComputedStyle( el ).textAlign )
+							.map(
+								( el ) =>
+									window.getComputedStyle( el ).textAlign
+							)
 							.filter(
 								( a ) =>
 									! [
