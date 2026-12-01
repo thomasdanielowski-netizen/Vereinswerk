@@ -693,8 +693,12 @@ final class Toolbar {
 			if ( $has( 'speech' ) ) {
 				$quick .= self::speech_quick();
 			}
-			if ( array() !== $links ) {
-				$quick .= '<a class="vwt-link vwt-link--quick" href="' . esc_url( $links[0]['url'] ) . '">' . esc_html( $links[0]['short'] ) . '</a>';
+			// Sprachlinks als Schnelllinks: auf der Originalseite alle (Leichte und Einfache Sprache),
+			// auf einer Fassung nur der Weg zurück zur ausführlichen Fassung. language_links() gibt
+			// nur veröffentlichte Seiten aus; „Alle Hilfen“ zeigt weiter die vollständige Liste.
+			$quick_links = ( array() !== $links && 'original' === $links[0]['type'] ) ? array( $links[0] ) : $links;
+			foreach ( $quick_links as $link ) {
+				$quick .= '<a class="vwt-link vwt-link--quick" href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['short'] ) . '</a>';
 			}
 			$html .= '<div class="vwt-bar" role="region" aria-label="' . esc_attr( $label ) . '"><div class="vwt-bar__inner">'
 				. '<span class="vwt-bar__title" aria-hidden="true">' . ( 'text' === $settings['labels'] ? '' : self::icon( 'person' ) ) . esc_html( $label ) . '</span>'

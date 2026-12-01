@@ -191,10 +191,20 @@ for ( const url of PAGES ) {
 			const hrefs = await page.$$eval( 'a.vwt-link[href]', ( as ) =>
 				as.map( ( a ) => new URL( a.href ).pathname )
 			);
+			// Leiste: jede vorhandene Fassung auch als Schnelllink (Entscheidung 01.12.2026).
+			const quick = await page.$$eval(
+				'.vwt-bar .vwt-link--quick[href]',
+				( as ) => as.map( ( a ) => new URL( a.href ).pathname )
+			);
 			for ( const v of versions ) {
 				if ( ! hrefs.includes( `/${ v.slug }/` ) ) {
 					fail(
 						`${ where }: Werkzeugleiste ohne Link zu /${ v.slug }/`
+					);
+				}
+				if ( ! quick.includes( `/${ v.slug }/` ) ) {
+					fail(
+						`${ where }: kein Schnelllink in der Leiste zu /${ v.slug }/`
 					);
 				}
 			}

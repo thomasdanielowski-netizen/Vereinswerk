@@ -11,7 +11,19 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 - Design Tradition: Markenwort in Überschriften auf hellgrauem Abschnitt mit 2,85 : 1 statt mindestens 3 : 1. Neues Token `brandword.heading-alt` (Tradition: Textvariante #B9520A, andere Designs unverändert)
 - Kontrastprüfung `tools/check-contrast.mjs` prüft zusätzlich das Markenwort in Überschriften auf „Abschnitt alternativ“ (244 statt 240 Paare)
 
+### Changed (Theme, Rückmeldung 01.12.2026)
+- Werkzeugleiste: Die Leiste zeigt auf einer Seite mit Fassungen jetzt beide Schnelllinks, „Leichte Sprache“ und „Einfache Sprache“. Bisher stand dort nur der erste
+  - Auf einer Fassung bleibt es beim Schnelllink „Ausführliche Fassung“
+  - Nur veröffentlichte Fassungen erscheinen
+  - Core und Sprachverwaltung unverändert
+
 ### Added (Tests, Phase 8)
+- Schnelllinks der Sprachfassungen (PHPUnit `ToolbarTest`, E2E `toolbar.spec.js`):
+  - nur Einfach, nur Leicht, beide, keine Fassung;
+  - Entwurf, privat, Papierkorb, gelöscht;
+  - 200 % Text, 320 und 390 px;
+  - sichtbarer Tastaturfokus;
+  - kein Überlauf, nichts abgeschnitten
 - `galerie-bildhoehen.spec.js`: alle Galeriestile mit Bild-IDs bei 390 und 1440 px (Höhe, eigenes Format, Kacheln quadratisch); schlägt ohne die Korrektur fehl
 
 ### Importpaket „Wir mittendrin e. V.“ 0.10.3.1 – 30.11.2026 (nur Testinstallationen; Theme und Core bleiben 0.10.3)

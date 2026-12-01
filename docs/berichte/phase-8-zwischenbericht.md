@@ -2,7 +2,7 @@
 
 | Feld | Wert |
 |---|---|
-| Stand | 30.11.2026, Branch `claude/phase-8-qualitaet` (Basis: Version 0.10.3, PR thomasdanielowski-netizen/Vereinswerk#1 noch nicht zusammengeführt) |
+| Stand | 01.12.2026, Branch `claude/phase-8-qualitaet` (Basis: Version 0.10.3, PR thomasdanielowski-netizen/Vereinswerk#1 noch nicht zusammengeführt) |
 | Freigabe | Freigabe 19 (Plan Phase 8). Nach diesem Bericht **Halt**: Fragen in §6 |
 | Version | unverändert 0.10.3 im Code. Version 0.11.0 folgt mit Paket 8-7 |
 | Teststatus | automatisiert und **emuliert** (Playwright, Lighthouse). Keine manuellen Prüfungen, keine Nutzertests, keine echten Geräte |
@@ -33,12 +33,13 @@
 | A-1 | Barrierefreiheit | Design Tradition: Markenwort-Orange `#ea670c` in Überschriften auf hellgrauem Abschnitt `#f0f0f0` mit 2,85 : 1 (nötig 3 : 1 für große Schrift). Gefunden am 30.11.2026 beim Prüflauf des Importpakets; `tools/check-contrast.mjs` prüfte dieses Paar nicht | Neues Token `brandword.heading-alt` (Tradition: #B9520A auf „Abschnitt alternativ“), Paar in der Kontrastprüfung ergänzt; Gegenprobe ohne Token meldet 2,85 : 1 als Fehler |
 | G-1 | Darstellung | Galerien: Bilder mit Bild-ID ab dem 4. Bild 0 px hoch (390 px, mit Bildunterschrift); im Stil „Masonry“ flach auf allen Breiten. Folge von P-3: Mit Bild-ID ergänzt WordPress `sizes="auto"`, der Browser setzt dafür `contain: size`, die Bilder haben in der Flex-Spalte von Core keine eigene Höhe mehr | Bild bestimmt seine Höhe aus Breite und Seitenverhältnis (schmale Bildschirme), Masonry behält das Seitenverhältnis aus width/height; Regressionstest `galerie-bildhoehen.spec.js` (Gegenprobe ohne Korrektur schlägt fehl) |
 | T-2 | Test | Referenzbilder der Suchseiten zeigten das Datum der Seiten der Testseite, also den Tag des CI-Laufs. Ein Kontrolllauf an einem anderen Tag wäre deshalb fehlgeschlagen | Seiten der Testseite mit festem Datum (`seed-review-site.php`). Der Galerie-Test holt jedes Bild gezielt ins Bild, statt per Mausrad zu scrollen; das lud in Firefox und WebKit nicht alle Bilder |
+| W-2 | Werkzeugleiste (Rückmeldung des Auftraggebers) | Auf einer Seite mit beiden Fassungen zeigte die Leiste nur „Leichte Sprache“ als Schnelllink. „Einfache Sprache“ stand nur unter „Alle Hilfen“ | Leiste zeigt jede vorhandene Fassung als Schnelllink; auf der Fassung nur „Ausführliche Fassung“; nur veröffentlichte Fassungen. Tests: PHPUnit und E2E (Chromium, Firefox, WebKit) mit allen geforderten Fällen, Gegenprobe ohne Änderung schlägt fehl |
 
 ## 3. Tests
 
 | Prüfung | Ergebnis |
 |---|---|
-| PHPUnit | 338/338 (neu: `SecurityAuditTest` 10, `HeroImageTest` 3, `SignatureVerifierTest` +2, `DemoTest` +Bild-IDs) |
+| PHPUnit | 340/340 (zusätzlich `ToolbarTest` +2: Schnelllinks, nur Veröffentlichtes) (neu: `SecurityAuditTest` 10, `HeroImageTest` 3, `SignatureVerifierTest` +2, `DemoTest` +Bild-IDs) |
 | PHPCS, PHPStan, Lint, `npm run check` | bestanden |
 | Vitest | 101/101 |
 | E2E Chromium (lokal, neue und betroffene Specs) | `datenerhalt`, `extremdaten`, `design-roundtrip`: bestanden |
@@ -62,8 +63,21 @@ Der Auftraggeber organisiert Personen, Termine und Geräte (Freigabe 19).
 
 ## 5. CI
 
-- Lauf mit `[visual-baseline]`: ERGEBNIS
-- Kontrolllauf: ERGEBNIS
+| Lauf | Commit | Ergebnis |
+|---|---|---|
+| 46584656065 `[visual-baseline]` | Galerie G-1, Kontrast A-1 | Pflicht-Jobs grün außer E2E Firefox/WebKit. Ursache: Der neue Galerie-Test lud Bilder per Mausrad, das ist dort unzuverlässig; behoben (T-2). Dazu je ein einmalig instabiler Test (T-E2E-LOCKING, T-E2E-FORM-BUILDER), lokal bestanden. Referenzbilder geprüft: 58 Abweichungen, alle erklärbar; die Suchseiten waren datumsabhängig (T-2) |
+| 46589926221 `[visual-baseline]` | festes Seitendatum, Galerie-Test | **grün**. Gegenüber Lauf 46584656065 ändern sich nur die Suchseiten (festes Datum, beabsichtigt) und Kantenglättung. 77 Referenzbilder übernommen, nach Sichtprüfung aller Abweichungsgruppen |
+| Kontrolllauf | Schnelllinks W-2, übernommene Referenzbilder | KONTROLLLAUF |
+
+**Geprüfte Abweichungsgruppen der übernommenen Referenzbilder:**
+
+- Galerien: sichtbar gleich, die Bilder sind jetzt in passenden Größen geladen (srcset).
+- Demo-Seiten mit Fotos: Bildneuberechnung, sichtbar gleich.
+- Suchseiten: festes Datum, Reihenfolge der Treffer jetzt stabil.
+- Klarheit, Zeitraum im Projekt: passt durch E-1 (Umbruch langer Wörter, auch `dd`) in eine Zeile; die Daten sind maskiert.
+- Logos und Knöpfe: 1–2 px Kantenglättung.
+
+Darstellungsfehler habe ich keine gefunden.
 
 ## 6. Fragen zur Freigabe
 

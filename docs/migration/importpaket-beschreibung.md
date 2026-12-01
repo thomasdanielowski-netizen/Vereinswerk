@@ -116,7 +116,7 @@ Das Plugin merkt sich vorher, wie diese Einstellungen waren. Beim Entfernen stel
 
 - An jeder Originalseite trägt das Plugin die beiden Fassungen ein. Dieselben Felder findest du im Editor unter „Einfache und Leichte Sprache“.
 - Hat eine Seite dort schon eine eigene Fassung, bleibt diese.
-- Auf der Originalseite zeigt die Werkzeugleiste „Diese Seite in Einfacher Sprache“ und „… in Leichter Sprache“.
+- Auf der Originalseite zeigt die Werkzeugleiste beide Fassungen als Schnelllinks, „Leichte Sprache“ und „Einfache Sprache“, und unter „Alle Hilfen“ in voller Länge. Auf dem Smartphone stehen sie im Menü „Hilfen“. Seit dem Theme-Stand vom 01.12.2026; vorher erschien in der Leiste nur „Leichte Sprache“.
 - Auf jeder Fassung steht oben automatisch „Zur ausführlichen Fassung“.
 
 **Links:**
