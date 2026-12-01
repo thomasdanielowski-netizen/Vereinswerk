@@ -198,7 +198,7 @@ Antworten auf §7.5 (`docs/projekt/ergaenzungen-freigaben.md`): LCP-Maßnahmen u
 |---|---|---|
 | 46704790442 `[visual-baseline]` | 44976ca | Visuelle Prüfung, E2E und Demo-Webseiten grün. Rot waren: <br>– „Installationspakete“: Die CI lädt WP-CLI jeweils neu, und die neue Version 2.13 kennt `i18n make-json --no-purge` nicht mehr; jetzt fest auf 2.12.0. <br>– „Tradition-Vergleich“: Die Vereinsinhalte liegen nicht im Repository; nach deiner Entscheidung vergleicht die CI jetzt die Demo. <br>55 Referenzbilder geprüft und übernommen: Kartenbilder laden bei Bedarf, dadurch wird der Text im Platzhalterfoto anders verkleinert; sonst Kantenglättung ≤ 12 Tonwerte. Die Schriftteilung ändert die Darstellung nicht |
 | 46712486233 Kontrolllauf | a011b07 | alle Pflicht-Jobs grün außer „Demo-Webseiten“: Der Renderer blockierte bei Tradition während der Ganzseiten-Aufnahme (T-1). Der zweite Versuch griff dort noch nicht; jetzt erweitert |
-| 46718616302 Kontrolllauf | d1fae18 | **grün**: alle 21 Pflicht-Jobs, darunter die neuen Prüfungen (Vorlagen, ZIP-Inhalt, Tradition-Vergleich der Demo, Veröffentlichungsschutz in E2E). Rot nur der berichtende Job „Performance“ |
+| 46718616302 Kontrolllauf | d1fae18 | **grün**: alle 20 Pflicht-Jobs, darunter die neuen Prüfungen (Vorlagen, ZIP-Inhalt, Tradition-Vergleich der Demo, Veröffentlichungsschutz in E2E). Rot nur der berichtende Job „Performance“ |
 
 **Statusspalten:**
 - Im Testkatalog stehen 11 Tests auf „automatisiert – bestanden (CI-Lauf 46718616302)“: die sieben bisher teilweise belegten, dazu Hilfetexte, optimistisches Sperren, Schriften und Sprachfassungen in der Werkzeugleiste.
