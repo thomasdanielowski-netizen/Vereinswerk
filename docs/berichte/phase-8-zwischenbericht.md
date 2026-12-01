@@ -67,7 +67,7 @@ Der Auftraggeber organisiert Personen, Termine und Geräte (Freigabe 19).
 |---|---|---|
 | 46584656065 `[visual-baseline]` | Galerie G-1, Kontrast A-1 | Pflicht-Jobs grün außer E2E Firefox/WebKit. Ursache: Der neue Galerie-Test lud Bilder per Mausrad, das ist dort unzuverlässig; behoben (T-2). Dazu je ein einmalig instabiler Test (T-E2E-LOCKING, T-E2E-FORM-BUILDER), lokal bestanden. Referenzbilder geprüft: 58 Abweichungen, alle erklärbar; die Suchseiten waren datumsabhängig (T-2) |
 | 46589926221 `[visual-baseline]` | festes Seitendatum, Galerie-Test | **grün**. Gegenüber Lauf 46584656065 ändern sich nur die Suchseiten (festes Datum, beabsichtigt) und Kantenglättung. 77 Referenzbilder übernommen, nach Sichtprüfung aller Abweichungsgruppen |
-| Kontrolllauf | Schnelllinks W-2, übernommene Referenzbilder | KONTROLLLAUF |
+| 46620129845 Kontrolllauf (ohne Marker) | Schnelllinks W-2, übernommene Referenzbilder | **grün**: alle 19 Pflicht-Jobs, darunter E2E Chromium/Firefox/WebKit, visuelle Prüfung, Demo-Webseiten. Rot nur der nicht blockierende Job „Performance“ (bekannte mobile LCP-Werte, Frage P-5 in §6) |
 
 **Geprüfte Abweichungsgruppen der übernommenen Referenzbilder:**
 
