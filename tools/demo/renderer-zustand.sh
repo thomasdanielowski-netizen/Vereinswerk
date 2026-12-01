@@ -11,9 +11,25 @@ for pid in $(pgrep -f -- '--type=renderer'); do
 	state=$(awk '{print $3}' "/proc/$pid/stat")
 	wchan=$(cat "/proc/$pid/wchan" 2>/dev/null)
 	echo "Renderer $pid: Zustand $state, CPU $((b - a)) Ticks/s, wartet in ${wchan:-?}"
-	if [ "$((b - a))" -gt 50 ] || [ "${RENDERER_ALLE:-0}" = 1 ]; then
-		if command -v gdb > /dev/null; then
-			timeout 60 gdb -q -batch -p "$pid" -ex 'bt 40' 2>/dev/null | grep -E '^#' | sed "s/^/  /"
-		fi
+	# Aufrufstapel aller Threads (gdb), auch wenn der Renderer nur wartet.
+	if command -v gdb > /dev/null; then
+		timeout 90 gdb -q -batch -p "$pid" -ex 'thread apply all bt 30' 2>/dev/null |
+			grep -E '^(Thread|#)' | sed "s/^/  /"
 	fi
+done
+# Browserprozess (beantwortet synchrone Anfragen des Renderers): Threads mit Stapel.
+for pid in $(pgrep -f -- 'chrome-headless-shell|chrome-linux' | while read -r p; do
+	grep -qa -- '--type=' "/proc/$p/cmdline" 2>/dev/null || echo "$p"; done); do
+	echo "Browser $pid:"
+	timeout 90 gdb -q -batch -p "$pid" -ex 'thread apply all bt 20' 2>/dev/null |
+		grep -E '^(Thread|#)' | sed "s/^/  /"
+done
+# GPU-/Viz-Prozess (zeichnet die Bilder; der Renderer wartet beim Darstellen auf ihn).
+for pid in $(pgrep -f -- '--type=gpu-process'); do
+	a=$(awk '{print $14+$15}' "/proc/$pid/stat")
+	sleep 1
+	b=$(awk '{print $14+$15}' "/proc/$pid/stat" 2>/dev/null) || continue
+	echo "GPU $pid: Zustand $(awk '{print $3}' "/proc/$pid/stat"), CPU $((b - a)) Ticks/s"
+	timeout 90 gdb -q -batch -p "$pid" -ex 'thread apply all bt 20' 2>/dev/null |
+		grep -E '^(Thread|#)' | sed "s/^/  /"
 done
