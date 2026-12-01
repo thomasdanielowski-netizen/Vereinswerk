@@ -22,6 +22,7 @@ use WirMittendrin\Theme\Design\Blog;
 use WirMittendrin\Theme\Design\DesignManager;
 use WirMittendrin\Theme\Design\DesignRestController;
 use WirMittendrin\Theme\Design\Effects;
+use WirMittendrin\Theme\Design\FontSubsets;
 use WirMittendrin\Theme\Design\FooterElements;
 use WirMittendrin\Theme\Design\Media;
 use WirMittendrin\Theme\Design\MobileNav;
@@ -54,6 +55,7 @@ final class Theme {
 		Toolbar::register();
 		ToolbarChecks::register();
 		Media::register();
+		FontSubsets::register();
 		NoScript::register();
 		( new DesignRestController() )->register();
 		EditorAssets::register();

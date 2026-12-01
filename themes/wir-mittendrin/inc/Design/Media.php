@@ -30,6 +30,70 @@ final class Media {
 		add_filter( 'render_block_data', array( self::class, 'count_section' ), 10, 3 );
 		add_filter( 'render_block', array( self::class, 'later_section' ), 10, 2 );
 		add_filter( 'the_content', array( self::class, 'drop_later_priority' ), 13 );
+		// Kartenbilder in Listen: nur das erste sofort (Freigabe 21, Teil).
+		add_filter( 'render_block_data', array( self::class, 'count_card' ) );
+		add_filter( 'render_block_core/post-featured-image', array( self::class, 'later_card' ) );
+		add_filter( 'render_block_core/post-template', array( self::class, 'end_cards' ) );
+	}
+
+	/**
+	 * Beitragsbilder der aktuellen Abfrage-Schleife (`core/post-template`), gezählt beim Rendern;
+	 * -1 außerhalb einer Schleife.
+	 *
+	 * @var int
+	 */
+	private static int $cards = -1;
+
+	/**
+	 * Beginn einer Abfrage-Schleife (`core/post-template`): Zählung der Beitragsbilder beginnt.
+	 *
+	 * @param array<string, mixed> $block Geparster Block.
+	 * @return array<string, mixed>
+	 */
+	public static function count_card( $block ) {
+		if ( is_array( $block ) && 'core/post-template' === ( $block['blockName'] ?? '' ) ) {
+			self::$cards = 0;
+		}
+		return $block;
+	}
+
+	/**
+	 * Ende einer Abfrage-Schleife: Beitragsbilder außerhalb (z. B. auf Einzelseiten) bleiben
+	 * unverändert.
+	 *
+	 * @param string $content HTML (unverändert).
+	 * @return string
+	 */
+	public static function end_cards( $content ) {
+		self::$cards = -1;
+		return $content;
+	}
+
+	/**
+	 * Kartenbilder auf Listen (Freigabe 21, Teil): Nur das erste Beitragsbild einer Abfrage-Schleife
+	 * lädt sofort. Alle weiteren laden bei Bedarf und ohne hohe Priorität. WordPress lädt sonst die
+	 * ersten drei Bilder sofort; auf dem Smartphone teilt sich das Bild der ersten Karte die Leitung
+	 * mit den beiden anderen (Projektlisten mobil: LCP 2,9–3,2 s, Phase 8-1).
+	 *
+	 * @param string $content HTML des Blocks.
+	 * @return string
+	 */
+	public static function later_card( $content ) {
+		if ( self::$cards < 0 || ! is_string( $content ) || false === stripos( $content, '<img' ) ) {
+			return $content;
+		}
+		++self::$cards;
+		if ( is_admin() || self::$cards < 2 ) {
+			return $content;
+		}
+		$tags = new \WP_HTML_Tag_Processor( $content );
+		while ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+			$tags->set_attribute( 'loading', 'lazy' );
+			if ( 'high' === $tags->get_attribute( 'fetchpriority' ) ) {
+				$tags->remove_attribute( 'fetchpriority' );
+			}
+		}
+		return $tags->get_updated_html();
 	}
 
 	/**

@@ -71,3 +71,12 @@
 - Projektauftrag Abschnitte 17, 30, 32, 45; Ergänzung E10
 - `docs/projekt/lizenzen.md`
 - Verwandt: ADR-012
+
+## Nachtrag 01.12.2026 (Freigabe 21, Teil): zwei Teilmengen je Schnitt
+
+- Jeder Schnitt liegt als **Latin** (`<familie>-<stil>.woff2`) und **Latin-Ext** (`<familie>-<stil>-ext.woff2`) vor; Bereiche in `tools/fonts/fonts.json` (`subsets`).
+- Die Designs binden beide mit `unicodeRange` ein. Vorgeladen wird nur Latin; Latin-Ext lädt der Browser nur, wenn eine Seite solche Zeichen enthält (polnische, tschechische oder türkische Namen). Abdeckung und Aussehen bleiben gleich.
+- Anlass: LCP mobil (Lighthouse, Phase 8). Lebensfreude lädt anfangs 81 statt 135 kB Schrift.
+- Gespeicherte Schriftpaare aus älteren Versionen (ohne `unicodeRange`) ergänzt `Design/FontSubsets` beim Ausliefern um die Latin-Ext-Datei. Die gespeicherten Daten bleiben unverändert.
+- „Höchstens 4 Dateien“ bezieht sich weiter auf die tatsächlich geladenen Dateien; bei deutschem Text sind das nur die Latin-Dateien.
+- Tests: `FontSubsetsTest` (PHPUnit), `schriften-teilmengen.spec.js` (Chromium, Firefox, WebKit).

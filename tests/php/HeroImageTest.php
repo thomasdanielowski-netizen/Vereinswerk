@@ -198,4 +198,66 @@ class HeroImageTest extends WP_UnitTestCase {
 		$this->assertSame( 3, preg_match_all( '/<img(?![^>]*loading="lazy")[^>]*>/', $html ) );
 		$this->assertSame( 3, substr_count( $html, 'loading="lazy"' ) );
 	}
+
+	/**
+	 * Seite mit einer Abfrage-Schleife über vier Beiträge mit Beitragsbild (Kartenliste).
+	 */
+	private function card_list_page(): string {
+		foreach ( range( 1, 4 ) as $n ) {
+			$post = self::factory()->post->create(
+				array(
+					'post_title' => "Karte {$n}",
+					'post_date'  => "2026-11-0{$n} 10:00:00",
+				)
+			);
+			set_post_thumbnail( $post, $this->attachment() );
+		}
+		return $this->render_page(
+			$this->section( 'text', false ) . "\n\n" .
+			'<!-- wp:query {"queryId":7,"query":{"perPage":4,"postType":"post","order":"asc","orderBy":"date","inherit":false}} --><div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-featured-image /--><!-- wp:post-title /--><!-- /wp:post-template --></div><!-- /wp:query -->'
+		);
+	}
+
+	/**
+	 * Beitragsbilder (img mit Klasse wp-post-image) mit loading und fetchpriority.
+	 *
+	 * @param string $html HTML.
+	 * @return array<int, array{loading: ?string, priority: ?string}>
+	 */
+	private function card_images( string $html ): array {
+		$found = array();
+		$tags  = new WP_HTML_Tag_Processor( $html );
+		while ( $tags->next_tag( 'IMG' ) ) {
+			if ( str_contains( (string) $tags->get_attribute( 'class' ), 'wp-post-image' ) ) {
+				$loading  = $tags->get_attribute( 'loading' );
+				$priority = $tags->get_attribute( 'fetchpriority' );
+				$found[]  = array(
+					'loading'  => null === $loading ? null : (string) $loading,
+					'priority' => null === $priority ? null : (string) $priority,
+				);
+			}
+		}
+		return $found;
+	}
+
+	public function test_card_lists_load_only_the_first_image_immediately(): void {
+		$cards = $this->card_images( $this->card_list_page() );
+		$this->assertCount( 4, $cards );
+		$this->assertNotSame( 'lazy', $cards[0]['loading'], 'erstes Kartenbild sofort' );
+		foreach ( array_slice( $cards, 1 ) as $i => $card ) {
+			$this->assertSame( 'lazy', $card['loading'], 'Kartenbild ' . ( $i + 2 ) . ' bei Bedarf' );
+			$this->assertNotSame( 'high', $card['priority'] );
+		}
+	}
+
+	public function test_card_lists_counter_check_without_the_change(): void {
+		remove_filter( 'render_block_core/post-featured-image', array( Media::class, 'later_card' ), 10 );
+		try {
+			$cards = $this->card_images( $this->card_list_page() );
+		} finally {
+			add_filter( 'render_block_core/post-featured-image', array( Media::class, 'later_card' ) );
+		}
+		$eager = array_filter( $cards, static fn( array $card ): bool => 'lazy' !== $card['loading'] );
+		$this->assertGreaterThan( 1, count( $eager ), 'Gegenprobe: WordPress lädt ohne die Änderung mehrere Kartenbilder sofort' );
+	}
 }

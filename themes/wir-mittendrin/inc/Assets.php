@@ -65,7 +65,8 @@ final class Assets {
 	}
 
 	/**
-	 * Haupt-Textschrift des wirksamen Designs vorladen (Plan §16: kein Layoutsprung, schnelle Darstellung).
+	 * Haupt-Textschrift des wirksamen Designs vorladen (Plan §16: kein Layoutsprung, schnelle Darstellung),
+	 * nur die Latin-Teilmenge (Freigabe 21, Teil).
 	 */
 	public static function preload_fonts(): void {
 		$families = wp_get_global_settings( array( 'typography', 'fontFamilies', 'theme' ) );
@@ -80,6 +81,10 @@ final class Assets {
 				}
 				$src = (array) ( $face['src'] ?? array() );
 				$src = (string) reset( $src );
+				// Nur die Latin-Teilmenge vorladen; Latin-Ext lädt bei Bedarf über unicode-range.
+				if ( str_ends_with( $src, '-ext.woff2' ) ) {
+					continue;
+				}
 				if ( str_starts_with( $src, 'file:./' ) ) {
 					$urls[ $src ] = Theme::url( substr( $src, 7 ) );
 				}

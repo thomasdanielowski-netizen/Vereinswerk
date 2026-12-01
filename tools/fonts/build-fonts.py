@@ -3,7 +3,8 @@
 Quelle: google/fonts (fester Commit, tools/fonts/fonts.json). Je Familie:
 - Achsen außer `wght` auf feste Werte gesetzt (kleinere Dateien),
 - `wght` auf den benötigten Bereich begrenzt,
-- Teilmenge Latin + Latin-Ext, WOFF2, ohne Hinting,
+- je Schnitt zwei Teilmengen (Latin, Latin-Ext; `subsets` in fonts.json) als WOFF2, ohne
+  Hinting. Das Theme bindet sie mit `unicode-range` ein (Freigabe 21, Teil),
 - OFL.txt wird mitkopiert.
 
 Aufruf (Entwicklungswerkzeug, benötigt fonttools + brotli):
@@ -49,21 +50,21 @@ def build(slug: str, family: dict) -> None:
         # Neu laden, damit die Teilmengenbildung auf vollständig geladenen Tabellen arbeitet.
         buffer = io.BytesIO()
         font.save(buffer)
-        buffer.seek(0)
-        font = TTFont(buffer)
-        options = subset.Options()
-        options.flavor = "woff2"
-        options.hinting = False
-        options.layout_features = ["*"]
-        options.name_IDs = ["*"]
-        options.notdef_outline = True
-        subsetter = subset.Subsetter(options)
-        subsetter.populate(unicodes=subset.parse_unicodes(CONFIG["unicodes"]))
-        subsetter.subset(font)
-        target = folder / f"{slug}-{style}.woff2"
-        font.flavor = "woff2"
-        font.save(target)
-        print(f"✓ {target.relative_to(ROOT)} ({target.stat().st_size // 1024} kB, wght {family['wght'][0]}–{family['wght'][1]})")
+        for subset_name, part in CONFIG["subsets"].items():
+            options = subset.Options()
+            options.flavor = "woff2"
+            options.hinting = False
+            options.layout_features = ["*"]
+            options.name_IDs = ["*"]
+            options.notdef_outline = True
+            piece = TTFont(io.BytesIO(buffer.getvalue()))
+            subsetter = subset.Subsetter(options)
+            subsetter.populate(unicodes=subset.parse_unicodes(part["unicodes"]))
+            subsetter.subset(piece)
+            target = folder / f"{slug}-{style}{part['suffix']}.woff2"
+            piece.flavor = "woff2"
+            piece.save(target)
+            print(f"✓ {target.relative_to(ROOT)} ({target.stat().st_size // 1024} kB, {subset_name}, wght {family['wght'][0]}–{family['wght'][1]})")
 
 
 for slug, family in CONFIG["families"].items():
