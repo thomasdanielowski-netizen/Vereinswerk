@@ -1,4 +1,4 @@
-# Zwischenbericht Phase 8 – Pakete 8-0 bis 8-3
+# Zwischenbericht Phase 8 – Pakete 8-0 bis 8-3, Nachtrag 8-1
 
 | Feld | Wert |
 |---|---|
@@ -12,7 +12,7 @@
 | Paket | Stand |
 |---|---|
 | 8-0 Start | erledigt: Freigabe 19 dokumentiert, Testmatrix `docs/tests/manuell.md` für alle 33 `T-MAN-*` und 22 Nutzertest-Szenarien |
-| 8-1 Funktion und Regression | **teilweise**: Datenerhalt der Module über Theme-Wechsel und Plugin-Aus, Extremdaten (ein Befund behoben). Offen: Update-Test 0.9 → aktuell, weitere geplante Tests aus dem Katalog, Ursache des Demo-Hängers |
+| 8-1 Funktion und Regression | **erledigt** (Nachtrag §7): von 229 automatisierten Tests 212 belegt, 9 teilweise, 8 für Phase 9 oder später, keiner ohne Nachweis; Update-Test 0.9.0/0.10.3 → aktuell; 9 Befunde behoben (V-1 bis V-9). Demo-Hänger untersucht: Blockade im Browser, Umgehung im Test, Ursache im Browser offen |
 | 8-2 Sicherheitsaudit | erledigt: 0 kritisch/hoch, 1 mittel, 3 niedrig, alle behoben und getestet; 7 Härtungen; CI-Job „Sicherheit“ ([Bericht](phase-8-sicherheitsaudit.md)) |
 | 8-3 Performance | Messung und CI-Job eingerichtet; 4 Befunde behoben. Mobil erfüllen 7 von 16 Seiten alle Budgets, 9 Seiten mit großen Fotos verfehlen das LCP-Ziel ([Bericht](phase-8-performance.md)) |
 | Vorbereitung 8-4 bis 8-6 | Testmatrix mit Kurzanleitungen für NVDA, VoiceOver, TalkBack und Zoom 400 %; Nutzertest-Runde 3 vorbereitet |
@@ -29,7 +29,7 @@
 | P-2/P-3 | Performance | Banner ohne Priorität; Demo-Bilder ohne Bild-ID (1,2 MB auf der Startseite) | Banner priorisiert, Demo-Bilder verknüpft, Laden bei Bedarf |
 | P-4 | Performance | 8 blockierende Stylesheets | 2 kleine eingebettet |
 | E-1 | Darstellung | Überlange Wörter im Fließtext: 1591 px seitlicher Überlauf bei 390 px | `overflow-wrap` für Fließtext |
-| T-1 | Test | Demo-Bildvergleich hing in zwei CI-Läufen 20 Minuten (Lebensfreude) | Zeitgrenzen je Schritt mit Meldung, Serverprotokoll als Artefakt; Ursache offen |
+| T-1 | Test | Demo-Bildvergleich hing in zwei CI-Läufen 20 Minuten (Lebensfreude) | Zeitgrenzen je Schritt mit Meldung, Serverprotokoll als Artefakt. Untersuchung und Umgehung in Paket 8-1, siehe §7 |
 | A-1 | Barrierefreiheit | Design Tradition: Markenwort-Orange `#ea670c` in Überschriften auf hellgrauem Abschnitt `#f0f0f0` mit 2,85 : 1 (nötig 3 : 1 für große Schrift). Gefunden am 30.11.2026 beim Prüflauf des Importpakets; `tools/check-contrast.mjs` prüfte dieses Paar nicht | Neues Token `brandword.heading-alt` (Tradition: #B9520A auf „Abschnitt alternativ“), Paar in der Kontrastprüfung ergänzt; Gegenprobe ohne Token meldet 2,85 : 1 als Fehler |
 | G-1 | Darstellung | Galerien: Bilder mit Bild-ID ab dem 4. Bild 0 px hoch (390 px, mit Bildunterschrift); im Stil „Masonry“ flach auf allen Breiten. Folge von P-3: Mit Bild-ID ergänzt WordPress `sizes="auto"`, der Browser setzt dafür `contain: size`, die Bilder haben in der Flex-Spalte von Core keine eigene Höhe mehr | Bild bestimmt seine Höhe aus Breite und Seitenverhältnis (schmale Bildschirme), Masonry behält das Seitenverhältnis aus width/height; Regressionstest `galerie-bildhoehen.spec.js` (Gegenprobe ohne Korrektur schlägt fehl) |
 | T-2 | Test | Referenzbilder der Suchseiten zeigten das Datum der Seiten der Testseite, also den Tag des CI-Laufs. Ein Kontrolllauf an einem anderen Tag wäre deshalb fehlgeschlagen | Seiten der Testseite mit festem Datum (`seed-review-site.php`). Der Galerie-Test holt jedes Bild gezielt ins Bild, statt per Mausrad zu scrollen; das lud in Firefox und WebKit nicht alle Bilder |
@@ -41,6 +41,8 @@
 | V-5 | Dokumentation (8-1) | 8 Hooks ohne DocBlock; Lizenzregister ohne 6 Dateien (Design-Vorschaubilder, Theme-Bild, ein Partner-Logo) und 25 Abhängigkeiten | ergänzt; Prüfungen `check-hooks-doc.mjs` (mit Hook-Referenz) und `check-licenses.mjs` in der CI |
 | V-6 | Paketbau (8-1) | Das ausgelieferte Core-Paket 0.10.3 wurde mit veraltetem Build gepackt: alle `block.json` tragen 0.10.0 (betrifft nur die Cache-Kennung der Block-Dateien) | `build-zip` bricht künftig ab, wenn Block-Version ≠ Paketversion (Gegenprobe: bricht ab) |
 | V-7 | Projekt (8-1) | 93 automatisierte Tests ohne Ergebnisnachweis, 59 davon im Testcode nirgends; im Testkatalog stand seit Phase 3 „geplant“ statt „automatisiert – bestanden“ in der Statustabelle | Nachweis-Abgleich in `npm run check` und CI; Tests ergänzt (§7); Statustabelle korrigiert |
+| V-8 | Darstellung (8-1) | Akkordeon: Lange Wörter in Fragen wurden mit den Textabständen nach WCAG 1.4.12 in WebKit abgeschnitten (Titel mit `overflow: hidden` von WordPress) | Titel bricht um (`overflow: visible`, `overflow-wrap: anywhere`, Silbentrennung); gefunden von `a11y-durchlauf.spec.js` |
+| V-9 | Performance (8-1, eigener Fehler) | Erste Fassung von P-6 setzte `fetchpriority="auto"`. WordPress zählte diese Bilder nicht mehr mit und lud alle weiteren Bilder sofort statt bei Bedarf | Gefunden vom Galerie-Test in der CI (Lauf 46644345438). Neue Fassung entfernt nur die hohe Priorität; Regressionstest für das Laden bei Bedarf |
 
 ## 3. Tests
 
@@ -95,3 +97,69 @@ Darstellungsfehler habe ich keine gefunden.
 5. **PR #1:** Soll ich auf das Zusammenführen warten, bevor ein PR für Phase 8 entsteht? Oder soll der Phase-8-PR auf den Branch von PR #1 zielen?
 
 **Entscheidungen (Freigabe 20, 01.12.2026):** 1. nur Demo-Fotos komprimieren; 2. hohe Ladepriorität auf den ersten Abschnitt beschränken; 3. Performance-Job blockierend, sobald die Budgets erreicht sind (Toleranz ±2 Punkte); 4. als Nächstes 8-1 mit P-5, P-6 und dem Performance-Job; 5. Entwurfs-PR auf den Branch von PR #1.
+
+## 7. Nachtrag Paket 8-1 (01.12.2026, Freigabe 20)
+
+### 7.1 Ergebnis
+
+| Schritt | Ergebnis |
+|---|---|
+| Nachweis-Abgleich | 229 automatisierte Tests: **212 belegt**, 9 teilweise (mit benannter Lücke), 6 Phase 9, 2 später, **0 ohne Nachweis**. Prüfung `tools/projekt/check-testnachweise.py` in `npm run check` und CI |
+| Lücken geschlossen | neue Tests (emuliert): Akkordeon und Registerkarten (Tastatur, ohne JavaScript), Vorschau unveröffentlichter Seiten, Kind-Theme, Rechts-nach-links, Barrierefreiheit im Durchlauf (Textabstände, Zielgrößen, Fokus, Tastaturfalle) in 4 Designs, Plugin mit Twenty Twenty-Five, Mitglied werden, Fußbereich je Design, Untermenü; PHPUnit `CompletenessTest` (Hilfetexte, Rollen, SQL-Injection, Brotkrumen, Maskierung aller Vorlagen, Designs per Filter); Prüfwerkzeuge für Vereinsdaten im Code, Lizenzregister, Hook-Dokumentation, Übersetzungen |
+| Update-Test | 0.9.0 → aktuell und 0.10.3 → aktuell: Daten, Einstellungen, verschlüsselte Einsendung erhalten, Seiten ohne PHP-Fehler. Neuer CI-Job „Update-Test“ |
+| P-5, P-6 | umgesetzt; P-6 nach einem eigenen Fehler korrigiert (V-9) |
+| Performance-Job | 26 von 32 Messungen im Budget (vorher 24). Er bleibt berichtend, weil 6 Seiten mobil das LCP-Ziel verfehlen ([Performance-Bericht §7](phase-8-performance.md)) |
+| Befunde | V-1 bis V-9 in §2, alle behoben und mit Test |
+
+### 7.2 Demo-Hänger (T-1)
+
+**Beobachtung:**
+- CI: In 20 Läufen bis 30.11., 11:55 Uhr hing der Demo-Job nie, danach in 4 von 13 Läufen. Zwischen dem letzten guten und dem ersten hängenden Lauf änderten sich nur Referenzbilder; Browser (Chromium 153) und Runner-Image waren gleich.
+- Lokal reproduziert, mit eigener Installation (`tools/demo/haenger-test.sh`): **12 Hänger in 90 Läufen**, nur im Design Lebensfreude, nur beim Scrollen durch die Seite, auf allen Breiten.
+
+**Diagnose** (`WM_DEMO_TIMING=1`, `tools/demo/renderer-zustand.sh`):
+- Die Seite antwortet nicht mehr: kein Skript, keine Bildschirmaufnahme, kein Anhalten im Debugger. Kein Dialog, kein Absturz, kein Skriptfehler, keine offene Anfrage.
+- Betriebssystem: Der Haupt-Thread des Renderers wartet unbegrenzt auf ein Ereignis (Bedingungsvariable ohne Zeitlimit, 0 CPU). Alle übrigen Threads in Renderer, Browserprozess und GPU-Prozess sind untätig.
+- Folgerung: Die Blockade sitzt im Browser selbst (eine Wartestelle, die nie geweckt wird), nicht in einem Skript der Seite. Ohne Symbole des Browsers lässt sich die Stelle nicht benennen. Welche Eigenschaft von Lebensfreude sie auslöst, ist offen. Silbentrennung und Werkzeugleiste kommen in allen Designs vor, und die Vorlesefunktion startet nur auf Klick.
+
+**Umgehung im Test:** Blockiert eine Seite, öffnet der Demo-Test sie einmal in einem frischen Browserkontext neu und prüft sie dort vollständig. Erst ein zweiter Hänger lässt den Test scheitern. Lokal geprüft: Der zweite Versuch bestand, der Lauf ging weiter.
+
+**Offen:** Ob echte Browser auf echten Geräten betroffen sind, ist nicht bekannt. Prüfpunkt in `docs/tests/manuell.md` (T-MAN-VIEWPORTS): Lebensfreude zügig durchscrollen und auf Einfrieren achten.
+
+### 7.3 Referenzbilder
+
+Lauf 46650719521 (`[visual-baseline]`) brachte 74 geänderte Referenzbilder. Jede Gruppe ist geprüft und erklärbar:
+
+| Gruppe | Bilder | Erklärung |
+|---|---|---|
+| Verwaltung „Bewegung“, „Schrift und Layout“ | 3 | neue Hilfetexte (V-3) |
+| FAQ/Akkordeon 390 px | 7 | Kante von 1 px am ersten Buchstaben, Titel schneidet nicht mehr ab (V-8) |
+| Beiträge/Slider 390 px | 8 | Text im Platzhalterfoto. Das Bild wechselt seit Wochen zwischen zwei Zuständen ohne zugehörige Codeänderung (bytegleich mit Commit 34cade6). Lokal ist es mit und ohne P-6 pixelgleich; unter der Toleranz |
+| Lebensfreude Startseite, Tradition Projekte | 3 | höchstens 16 Tonwerte, Kantenglättung |
+| Demo-Webseiten | 53 | Fotos mit Bildqualität 70 (P-5): sichtbar gleich, höchstens 0,01 % der Pixel deutlich verschieden |
+
+Darstellungsfehler habe ich keine gefunden.
+
+### 7.4 CI
+
+| Lauf | Commit | Ergebnis |
+|---|---|---|
+| 46644345438 `[visual-baseline]` | 3851650 | E2E in allen drei Browsern rot: Der Galerie-Test fand V-9. „Installationspakete“ rot: Die neue Übersetzungsprüfung verglich Zeilenverweise; korrigiert |
+| 46650719521 `[visual-baseline]` | e7fb866 | alle Pflicht-Jobs grün außer „Demo-Webseiten“ (T-1, Lebensfreude Kontakt 768 px). Visuelle Prüfung, Update-Test und E2E grün; Lighthouse 26/32 |
+| Kontrolllauf | (folgt) | (folgt) |
+
+### 7.5 Fragen zur Freigabe 21
+
+1. **LCP mobil auf 6 Seiten** (Projektlisten, Startseiten Gemeinschaft und Lebensfreude, Beitrag Lebensfreude): Kartenbilder auf Listen nach dem ersten erst bei Bedarf laden und die Schriften von Lebensfreude auf die benötigten Zeichen reduzieren? Erst dann kann der Performance-Job blockieren.
+2. **`help_anchor`** (T-UNIT-HELP-INDEX): Das Feld ist bei keiner Einstellung gesetzt und wird nicht genutzt, die Hilfe steht direkt an der Einstellung. Feld streichen oder Sprungmarken in die Hilfeartikel einführen?
+3. **Migrationsprüfung** (T-UNIT-MIGRATION-SCHEMA): Es gibt keinen Migrationsmechanismus, weil sich das Datenformat seit 0.9.0 nicht geändert hat; der Update-Test prüft den Datenerhalt. Test zurückstellen, bis die erste Formatänderung kommt?
+4. **Design-Entwurf ohne If-Match** (T-UNIT-OPTIMISTIC-LOCK, teilweise): Konflikte fallen erst beim Veröffentlichen auf (409). Reicht das, oder soll jede Änderung am Entwurf schon geprüft werden?
+5. **Weitere teilweise belegte Tests:** Sollen die übrigen sieben Lücken in 8-7 geschlossen werden oder mit Begründung offen bleiben?
+   - Veröffentlichungsschutz aller Aktionen;
+   - ZIP-Inhalt gegen Entwicklungsdateien;
+   - Kartenauszug als Unit-Test;
+   - JSON-Schema für `design.json`;
+   - feste Farben in Patterns;
+   - Versionsangaben in der Doku;
+   - Tradition-Vergleich in der CI.
+6. **T-1:** Die Umgehung im Test belassen und den Prüfpunkt an echten Geräten abwarten?

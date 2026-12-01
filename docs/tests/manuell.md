@@ -27,7 +27,7 @@
 |---|---|---|---|---|
 | T-MAN-BROWSER | Kernabläufe (Seite bearbeiten, Beitrag veröffentlichen, Design wechseln) und die Demo-Seiten | aktuelle Chrome, Firefox, Edge; Safari unter macOS | E2E in Chromium, Firefox, WebKit | |
 | T-MAN-MOBILE-DEVICES | Touch, Wischen im Slider, mobiles Menü, Formulare absenden | ein Android-Smartphone, ein iPhone | Breiten 390/768 px, emuliert | |
-| T-MAN-VIEWPORTS | Sichtprüfung aller Seitentypen der Demo | Computer, Tablet, Smartphone | Bildvergleich 4 Breiten | |
+| T-MAN-VIEWPORTS | Sichtprüfung aller Seitentypen der Demo. **Zusätzlich (T-1, Paket 8-1):** Demo Lebensfreude, Seiten Projekte, Spenden, Kontakt und Downloads zügig bis zum Ende scrollen. Friert die Seite ein (keine Reaktion mehr)? Wenn ja: Browser, Version und Gerät notieren | Computer, Tablet, Smartphone | Bildvergleich 4 Breiten; im emulierten Chromium blockierte der Renderer in 12 von 90 Läufen | |
 | T-MAN-TOOLBAR-BROWSERS | Werkzeugleiste: Funktionen, Vorlesen mit den Stimmen des Geräts | Chrome, Firefox, Safari, Edge; Android, iOS | `toolbar.spec.js` in 3 Engines | |
 
 ### 1.2 Bedienung ohne Maus und Hilfstechnik
