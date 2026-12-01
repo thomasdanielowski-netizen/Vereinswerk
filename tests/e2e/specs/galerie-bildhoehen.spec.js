@@ -101,16 +101,22 @@ test.describe( 'Galerie: Bildhöhen mit Bild-ID (Phase 8)', () => {
 			} );
 			const page = await visitor.newPage();
 			await page.goto( pageLink );
-			// Durchscrollen, damit alle Bilder laden (loading="lazy").
-			for ( let y = 0; y < 12000; y += 400 ) {
-				await page.mouse.wheel( 0, 400 );
-				await page.waitForTimeout( 30 );
+			// Jedes Bild in den sichtbaren Bereich holen, damit es lädt (loading="lazy").
+			// Ein 0 px hohes Bild lädt in Chromium trotzdem; die Höhe prüft der Test unten.
+			const images = page.locator( '.wp-block-gallery img' );
+			const count = await images.count();
+			for ( let n = 0; n < count; n++ ) {
+				await images.nth( n ).scrollIntoViewIfNeeded();
+				await expect
+					.poll( () =>
+						images
+							.nth( n )
+							.evaluate(
+								( i ) => i.complete && i.naturalWidth > 0
+							)
+					)
+					.toBe( true );
 			}
-			await page.waitForFunction( () =>
-				[
-					...document.querySelectorAll( '.wp-block-gallery img' ),
-				].every( ( i ) => i.complete && i.naturalWidth > 0 )
-			);
 			const galleries = await page.$$eval(
 				'.wp-block-gallery',
 				( list ) =>

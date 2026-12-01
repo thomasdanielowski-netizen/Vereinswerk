@@ -250,6 +250,6 @@ Das Plugin übernimmt die Inhalte so, wie sie öffentlich standen. Einiges muss 
 > - Entfernen getestet;
 > - ab 0.10.3.1: alle 26 Sprachfassungen mit denselben Prüfungen, dazu Sprachform der Links, Zuordnung, Werkzeugleiste, Menü und Startseite; Ablauftest für erneuten Import, Bearbeiten, Entfernen, Übernehmen und „Sprachfassungen ergänzen“ nach einem Import mit 0.10.3.
 >
-> Bekannt und nicht Teil dieses Pakets: ein zu geringer Farbkontrast beim orangen Markenwort auf hellgrauem Grund auf vier Originalseiten (Theme, wird in Phase 8 behoben).
+> Ein zu geringer Farbkontrast beim orangen Markenwort auf hellgrauem Grund (vier Originalseiten) lag am Theme. Er ist dort seit 01.12.2026 behoben (Phase 8); mit diesem Theme-Stand läuft der Prüflauf ohne Befund.
 >
 > Die inhaltliche Abnahme durch den Verein steht noch aus. Einzelheiten: `docs/migration/import-bericht.md`.

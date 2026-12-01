@@ -32,6 +32,7 @@
 | T-1 | Test | Demo-Bildvergleich hing in zwei CI-Läufen 20 Minuten (Lebensfreude) | Zeitgrenzen je Schritt mit Meldung, Serverprotokoll als Artefakt; Ursache offen |
 | A-1 | Barrierefreiheit | Design Tradition: Markenwort-Orange `#ea670c` in Überschriften auf hellgrauem Abschnitt `#f0f0f0` mit 2,85 : 1 (nötig 3 : 1 für große Schrift). Gefunden am 30.11.2026 beim Prüflauf des Importpakets; `tools/check-contrast.mjs` prüfte dieses Paar nicht | Neues Token `brandword.heading-alt` (Tradition: #B9520A auf „Abschnitt alternativ“), Paar in der Kontrastprüfung ergänzt; Gegenprobe ohne Token meldet 2,85 : 1 als Fehler |
 | G-1 | Darstellung | Galerien: Bilder mit Bild-ID ab dem 4. Bild 0 px hoch (390 px, mit Bildunterschrift); im Stil „Masonry“ flach auf allen Breiten. Folge von P-3: Mit Bild-ID ergänzt WordPress `sizes="auto"`, der Browser setzt dafür `contain: size`, die Bilder haben in der Flex-Spalte von Core keine eigene Höhe mehr | Bild bestimmt seine Höhe aus Breite und Seitenverhältnis (schmale Bildschirme), Masonry behält das Seitenverhältnis aus width/height; Regressionstest `galerie-bildhoehen.spec.js` (Gegenprobe ohne Korrektur schlägt fehl) |
+| T-2 | Test | Referenzbilder der Suchseiten zeigten das Datum der Seiten der Testseite, also den Tag des CI-Laufs. Ein Kontrolllauf an einem anderen Tag wäre deshalb fehlgeschlagen | Seiten der Testseite mit festem Datum (`seed-review-site.php`). Der Galerie-Test holt jedes Bild gezielt ins Bild, statt per Mausrad zu scrollen; das lud in Firefox und WebKit nicht alle Bilder |
 
 ## 3. Tests
 

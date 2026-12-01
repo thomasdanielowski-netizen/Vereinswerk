@@ -169,7 +169,7 @@ Die Extraktion wurde dafür **offline** aus den gespeicherten Seiten neu ausgewe
 |---|---|
 | „Entfernen“ ließ alle Fassungen als „verwendet“ stehen. Ursache: Der zweite Durchgang für Links legte Revisionen der Originalseiten an. Die Revisionen übernahmen die neue Zuordnung (`wm_*`), und die Verwendungsprüfung zählt Revisionen mit | behoben im Import-Plugin: keine Revision im zweiten Durchgang |
 | Die Zuordnung zählt zum Fingerabdruck der Originalseite (`wm_*`-Meta). Beim Ergänzen wären unveränderte Originale sonst „geändert“ | Unveränderte Originale bekommen nach dem Eintragen einen neuen Fingerabdruck. Geänderte bleiben „geändert“. Der Plan hatte das anders angenommen („Meta zählt nicht“) |
-| Farbkontrast 2,85:1 beim Markenwort-Orange `#ea670c` auf hellgrauem Abschnitt (Startseite, Anna-Roles-Haus, Über uns, Förderprojekte; Originalseiten) | **offen, Theme**. Besteht schon mit Theme 0.10.3 und Importpaket 0.10.3, mit und ohne Werkzeugleiste. Die Fassungen nutzen das Markenwort nicht. Im Phase-8-Zwischenbericht als A-1 vermerkt |
+| Farbkontrast 2,85:1 beim Markenwort-Orange `#ea670c` auf hellgrauem Abschnitt (Startseite, Anna-Roles-Haus, Über uns, Förderprojekte; Originalseiten) | Bestand schon mit Theme 0.10.3 und Importpaket 0.10.3. **Im Theme behoben** am 01.12.2026 (Phase 8, A-1); das Importpaket bleibt unverändert, siehe unten |
 
 ### Grenzen
 
@@ -186,3 +186,19 @@ Die Extraktion wurde dafür **offline** aus den gespeicherten Seiten neu ausgewe
   - Leichte Sprache durch eine Prüfgruppe;
   - Impressum und Datenschutz zusätzlich rechtlich.
 - **Teststatus:** Der Ablauftest prüft die Funktionen direkt über WP-CLI. Den Knopf „Sprachfassungen ergänzen“ prüft er nur als Ausgabe des Bildschirms, nicht per Klick im Browser.
+
+### Nachprüfung 01.12.2026 (Theme mit den Korrekturen G-1 und A-1)
+
+- **Testinstallation:** Theme aus dem aktuellen Stand, Core und Importpaket 0.10.3.1 unverändert.
+- **Import wie im echten Einsatz:** im Verwaltungsbereich per Klick auf „Jetzt importieren“, mit `tools/migration/wir-mittendrin/import-admin.mjs`. Die Meldung „Import abgeschlossen“ nennt alle Zahlen, darunter 26 Sprachfassungen und 20 Zuordnungen.
+- **`check.mjs`:** **keine Befunde**:
+  - 39 Adressen in 1440 und 390 px;
+  - axe ohne Kontrastfehler;
+  - 42 Links und Downloads;
+  - 20 Zuordnungen;
+  - 42 Inhalte im Editor.
+- **Hinweis zum Testablauf:** Die früheren Läufe importierten per WP-CLI.
+  - Ohne Verwaltungsbereich und ohne sprechende Adressen beim Laden registriert WordPress die Adressen der Förderprojekte nicht. Die Links der Projekt-Fassungen entstehen dann als `?vw_project=…`. Sie funktionieren weiterhin, weil WordPress umleitet.
+  - Ob das passierte, hing davon ab, ob vorher schon eine Seitenanfrage lief.
+  - Im Verwaltungsbereich, also im echten Einsatz, entstehen immer die richtigen Adressen.
+  - Prüfläufe importieren deshalb jetzt über den Verwaltungsbereich. `ablauftest.sh` prüft keine Projekt-Adressen und bleibt bei WP-CLI.

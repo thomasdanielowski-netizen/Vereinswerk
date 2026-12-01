@@ -101,12 +101,15 @@ $vw_menu = array();
 foreach ( $vw_site['pages'] as $vw_page ) {
 	$vw_id = wp_insert_post(
 		array(
-			'post_type'    => 'page',
-			'post_status'  => 'publish',
-			'post_name'    => $vw_page['slug'],
-			'post_title'   => $vw_page['title'],
-			'post_content' => wp_slash( $vw_render( $vw_page['file'] ) ),
-			'meta_input'   => array( '_wir_mittendrin_fixture' => 1 ),
+			'post_type'     => 'page',
+			'post_status'   => 'publish',
+			'post_name'     => $vw_page['slug'],
+			'post_title'    => $vw_page['title'],
+			'post_content'  => wp_slash( $vw_render( $vw_page['file'] ) ),
+			// Festes Datum: Suchergebnisse zeigen es (visuelle Referenzbilder sonst je Tag anders).
+			'post_date'     => '2026-05-01 10:00:00',
+			'post_date_gmt' => get_gmt_from_date( '2026-05-01 10:00:00' ),
+			'meta_input'    => array( '_wir_mittendrin_fixture' => 1 ),
 		),
 		true
 	);

@@ -946,7 +946,7 @@ Ohne neue Test-ID: Werkzeuge des Importpakets, Nachweis in `docs/migration/impor
 
 | Werkzeug | Umfang des Nachweises |
 |---|---|
-| `tools/migration/wir-mittendrin/check.mjs` | 39 Adressen in 1440/390 px (H1, Ebenen, axe, Überlauf, fremde Hosts); Links der Fassungen nur in derselben Sprachform; Rückverweis; Links der Werkzeugleiste; 20 Zuordnungen per REST; Menü und Startseite; 42 Inhalte im Editor gültig. Ergebnis: Fassungen ohne Befund. 8 Befunde axe `color-contrast` auf 4 Originalseiten, vorbestehend im Theme (Phase-8-Zwischenbericht A-1) |
+| `tools/migration/wir-mittendrin/check.mjs` | 39 Adressen in 1440/390 px (H1, Ebenen, axe, Überlauf, fremde Hosts); Links der Fassungen nur in derselben Sprachform; Rückverweis; Links der Werkzeugleiste; 20 Zuordnungen per REST; Menü und Startseite; 42 Inhalte im Editor gültig. Ergebnis: Fassungen ohne Befund. 8 Befunde axe `color-contrast` auf 4 Originalseiten, vorbestehend im Theme (Phase-8-Zwischenbericht A-1). Nachprüfung 01.12.2026 mit korrigiertem Theme und Import über den Verwaltungsbereich (`import-admin.mjs`): keine Befunde |
 | `tools/migration/wir-mittendrin/ablauftest.sh` | 36 Prüfungen, bestanden: erneuter Import ohne Duplikate, bearbeitete Fassung bleibt beim Entfernen und wird wieder übernommen, „Als eigene Inhalte übernehmen“, „Sprachfassungen ergänzen“ nach einem Import mit 0.10.3 (Originale unverändert, keine neuen Medien), Entfernen mit Rücksetzen der Werkzeugleiste |
 
 ## Ergebnisse Phase 8, Pakete 8-0 bis 8-3 (30.11.2026, Zwischenstand)
