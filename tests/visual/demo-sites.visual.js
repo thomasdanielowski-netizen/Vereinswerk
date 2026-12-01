@@ -582,7 +582,9 @@ for ( const set of SETS ) {
 									)
 								);
 							} catch ( e ) {
-								console.log( `Rendererzustand: ${ e.message }` );
+								console.log(
+									`Rendererzustand: ${ e.message }`
+								);
 							}
 						}
 						throw error;
