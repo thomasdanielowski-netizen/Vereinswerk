@@ -20,7 +20,11 @@ const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'..'
 );
-const DIRS = [ 'themes/wir-mittendrin', 'plugins/wir-mittendrin-core', 'packages' ];
+const DIRS = [
+	'themes/wir-mittendrin',
+	'plugins/wir-mittendrin-core',
+	'packages',
+];
 const SKIP = /(^|\/)(node_modules|build|vendor|tests?)(\/|$)/;
 const EXT = /\.(php|js|mjs|json|html|css|txt|po|pot)$/;
 
@@ -44,7 +48,9 @@ const ALLOWED = {
 	'themes/wir-mittendrin/inc/Design/manifest-strings.php': [
 		'Name des Vereins',
 	],
-	'themes/wir-mittendrin/languages/wir-mittendrin.pot': [ 'Name des Vereins' ],
+	'themes/wir-mittendrin/languages/wir-mittendrin.pot': [
+		'Name des Vereins',
+	],
 	'themes/wir-mittendrin/languages/de_DE.po': [ 'Name des Vereins' ],
 };
 
@@ -68,10 +74,15 @@ let count = 0;
 for ( const dir of DIRS ) {
 	for ( const rel of files( path.join( ROOT, dir ) ) ) {
 		count++;
-		const lines = fs.readFileSync( path.join( ROOT, rel ), 'utf8' ).split( '\n' );
+		const lines = fs
+			.readFileSync( path.join( ROOT, rel ), 'utf8' )
+			.split( '\n' );
 		lines.forEach( ( line, i ) => {
 			for ( const [ pattern, what ] of MARKERS ) {
-				if ( pattern.test( line ) && ! ( ALLOWED[ rel ] || [] ).includes( what ) ) {
+				if (
+					pattern.test( line ) &&
+					! ( ALLOWED[ rel ] || [] ).includes( what )
+				) {
 					errors.push( `${ rel }:${ i + 1 }: ${ what }` );
 				}
 			}
@@ -80,7 +91,9 @@ for ( const dir of DIRS ) {
 }
 if ( errors.length ) {
 	console.error( errors.map( ( e ) => `✗ ${ e }` ).join( '\n' ) );
-	console.error( `\n${ errors.length } Fundstellen mit Daten des Referenzvereins.` );
+	console.error(
+		`\n${ errors.length } Fundstellen mit Daten des Referenzvereins.`
+	);
 	process.exit( 1 );
 }
 console.log(

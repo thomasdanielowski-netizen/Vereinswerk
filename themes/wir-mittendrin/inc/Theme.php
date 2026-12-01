@@ -25,6 +25,7 @@ use WirMittendrin\Theme\Design\Effects;
 use WirMittendrin\Theme\Design\FooterElements;
 use WirMittendrin\Theme\Design\Media;
 use WirMittendrin\Theme\Design\MobileNav;
+use WirMittendrin\Theme\Design\NoScript;
 use WirMittendrin\Theme\Design\Layout;
 use WirMittendrin\Theme\Editor\EditorAssets;
 use WirMittendrin\Theme\Editor\PatternLibrary;
@@ -53,6 +54,7 @@ final class Theme {
 		Toolbar::register();
 		ToolbarChecks::register();
 		Media::register();
+		NoScript::register();
 		( new DesignRestController() )->register();
 		EditorAssets::register();
 		PatternLibrary::register();

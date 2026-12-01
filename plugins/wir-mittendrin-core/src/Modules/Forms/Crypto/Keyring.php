@@ -410,7 +410,12 @@ final class Keyring {
 	 * @return list<string>
 	 */
 	private static function other_candidates(): array {
-		$out      = array();
+		$out = array();
+		/**
+		 * Bisheriger Schlüssel beim Wechsel (statt der Konstante WIR_MITTENDRIN_ENCRYPTION_KEY_PREVIOUS).
+		 *
+		 * @param string|null $previous Wert der Konstante oder null.
+		 */
 		$previous = apply_filters( 'wir_mittendrin_encryption_key_previous', defined( self::PREVIOUS ) ? (string) constant( self::PREVIOUS ) : null );
 		if ( is_string( $previous ) && '' !== $previous ) {
 			$out[] = self::derive( $previous );
@@ -426,6 +431,11 @@ final class Keyring {
 	 * Konfigurierter Schlüssel (Konstante oder Filter).
 	 */
 	private static function configured_secret(): ?string {
+		/**
+		 * Schlüssel für die Verschlüsselung der Einsendungen (statt der Konstante WIR_MITTENDRIN_ENCRYPTION_KEY).
+		 *
+		 * @param string|null $secret Wert der Konstante oder null.
+		 */
 		$secret = apply_filters( 'wir_mittendrin_encryption_key', defined( self::CONSTANT ) ? (string) constant( self::CONSTANT ) : null );
 		return is_string( $secret ) && '' !== $secret ? $secret : null;
 	}

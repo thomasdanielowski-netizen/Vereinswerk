@@ -83,6 +83,11 @@ final class Integrations {
 		} elseif ( defined( 'WP_ROCKET_VERSION' ) ) {
 			$found = 'WP Rocket';
 		}
+		/**
+		 * Name des erkannten Plugins für Seiten-Cache, für Hinweise in Cockpit und Werkzeugen (A44).
+		 *
+		 * @param string $found Erkannter Name oder leer.
+		 */
 		return (string) apply_filters( 'wir_mittendrin_cache_plugin', $found );
 	}
 
@@ -96,6 +101,11 @@ final class Integrations {
 		} elseif ( defined( 'ICL_SITEPRESS_VERSION' ) ) {
 			$found = 'WPML';
 		}
+		/**
+		 * Name des erkannten Plugins für Mehrsprachigkeit, für Hinweise in Cockpit und Werkzeugen (A44).
+		 *
+		 * @param string $found Erkannter Name oder leer.
+		 */
 		return (string) apply_filters( 'wir_mittendrin_multilingual_plugin', $found );
 	}
 
@@ -111,6 +121,11 @@ final class Integrations {
 		} elseif ( class_exists( 'FluentMail\\App\\App' ) ) {
 			$found = 'FluentSMTP';
 		}
+		/**
+		 * Name des erkannten Plugins für E-Mail-Versand (SMTP), für Hinweise in Cockpit und Werkzeugen (A44).
+		 *
+		 * @param string $found Erkannter Name oder leer.
+		 */
 		return (string) apply_filters( 'wir_mittendrin_smtp_plugin', $found );
 	}
 

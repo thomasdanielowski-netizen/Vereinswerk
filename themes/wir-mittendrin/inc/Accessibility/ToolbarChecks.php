@@ -165,6 +165,11 @@ final class ToolbarChecks {
 			sprintf( __( 'The toolbar is on with: %s.', 'wir-mittendrin' ), implode( ', ', $active ) ) . ' ' . $no_proof
 		);
 		if ( ! empty( $settings['f_language'] ) ) {
+			/**
+			 * Zahl der Seiten mit zugeordneter Sprachfassung (liefert das Plugin, Modul Sprachfassungen).
+			 *
+			 * @param int $count Zahl der Seiten, ohne Plugin 0.
+			 */
 			$assigned = (int) apply_filters( 'wir_mittendrin_language_versions_count', 0 );
 			$site     = (int) $settings['simple_page'] + (int) $settings['easy_page'];
 			if ( 0 === $assigned && 0 === $site ) {

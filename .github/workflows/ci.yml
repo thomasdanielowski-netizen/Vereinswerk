@@ -48,6 +48,10 @@ jobs:
         run: python3 tools/projekt/check-testnachweise.py
       - name: Keine Daten des Referenzvereins im Produkt (T-UNIT-NO-HARDCODE)
         run: node tools/check-no-hardcode.mjs
+      - name: Lizenzregister vollständig (T-UNIT-LICENSE-REGISTER)
+        run: node tools/check-licenses.mjs
+      - name: Hooks und REST-Routen dokumentiert, Hook-Referenz aktuell (T-UNIT-HOOKS-DOC)
+        run: node tools/check-hooks-doc.mjs
       - name: Übersetzungen aktuell (T-UNIT-I18N, Texte aus den Design-Manifesten)
         run: node tools/gen-manifest-strings.mjs --check
       - name: Reproduzierbarer ZIP-Build

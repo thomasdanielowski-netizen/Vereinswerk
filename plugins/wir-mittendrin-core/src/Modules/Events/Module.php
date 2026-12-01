@@ -402,6 +402,12 @@ final class Module implements ModuleInterface {
 	 * @param int $post_id Veranstaltung.
 	 */
 	public static function registration_html( int $post_id ): string {
+		/**
+		 * Anmeldelösungen anderer Plugins (A20.30).
+		 *
+		 * @param array<int,array{id:string,label:string,render:callable}> $providers Einträge, `render` erhält die ID der Veranstaltung.
+		 * @param int                                                       $post_id   Veranstaltung.
+		 */
 		$providers = (array) apply_filters( 'wir_mittendrin_event_registration_providers', array(), $post_id );
 		$out       = '';
 		foreach ( $providers as $provider ) {

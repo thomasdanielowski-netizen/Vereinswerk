@@ -113,6 +113,11 @@ function setup() {
 			path.join( ROOT, 'plugins/wir-mittendrin-core' ),
 			path.join( content, 'plugins/wir-mittendrin-core' ),
 		],
+		// Kind-Theme nur für den E2E-Test T-E2E-CHILD-THEME (Paket 8-1).
+		[
+			path.join( ROOT, 'tests/e2e/fixtures/themes/wir-mittendrin-kind' ),
+			path.join( content, 'themes/wir-mittendrin-kind' ),
+		],
 	];
 	for ( const [ src, dest ] of links ) {
 		if ( ! fs.existsSync( dest ) ) {
@@ -122,7 +127,11 @@ function setup() {
 	// Test-Hilfen für E2E: Hinweis eines „fremden“ Plugins (nur mit Parameter aktiv) und
 	// Versand an den SMTP-Testempfänger (nur wenn er läuft).
 	fs.mkdirSync( path.join( content, 'mu-plugins' ), { recursive: true } );
-	for ( const name of [ 'vw-e2e-notice.php', 'vw-e2e-mail.php' ] ) {
+	for ( const name of [
+		'vw-e2e-notice.php',
+		'vw-e2e-mail.php',
+		'vw-e2e-rtl.php',
+	] ) {
 		const target = path.join( content, 'mu-plugins', name );
 		if ( ! fs.existsSync( target ) ) {
 			fs.symlinkSync(

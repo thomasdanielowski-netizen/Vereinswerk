@@ -583,7 +583,13 @@ final class Toolbar {
 		if ( empty( $settings['f_language'] ) ) {
 			return array();
 		}
-		$current  = is_singular() ? (int) get_queried_object_id() : 0;
+		$current = is_singular() ? (int) get_queried_object_id() : 0;
+		/**
+		 * Sprachfassungen der aktuellen Seite (liefert das Plugin, Modul Sprachfassungen).
+		 *
+		 * @param array{simple:?array,easy:?array,original:?array} $versions Je Fassung Adresse und Titel oder null.
+		 * @param int                                               $current  ID der aufgerufenen Seite, sonst 0.
+		 */
 		$versions = (array) apply_filters(
 			'wir_mittendrin_language_versions',
 			array(
