@@ -81,7 +81,7 @@ Je Zelle: Performance-Score und LCP.
 **Umsetzung:**
 
 - **P-5:** Der Demo-Import verkleinert Fotos mit Bildqualität 70 statt 86 (`Demo/Importer::IMAGE_QUALITY`, Filter `wp_editor_set_quality` nur während des Imports; PHPUnit `DemoTest::test_p5_…`). Gemessen an allen Demo-Fotos in 768 px: 3,2 MB → 2,1 MB (−35 %). Qualität 75 spart 31 %, 60 spart 41 %. Im Sichtvergleich bei 1 : 1 ist zwischen 86 und 70 kein Unterschied zu sehen, bei 60 werden feine Strukturen weicher. Eigene Uploads eines Vereins bleiben unverändert.
-- **P-6:** Ohne Banner bekommen Bilder ab dem zweiten Abschnitt des Seiteninhalts `fetchpriority="auto"`; WordPress gibt dort keine hohe Priorität mehr (`Design/Media::later_section`, PHPUnit `HeroImageTest::test_p6_…`, Gegenprobe ohne Änderung: 3 Tests schlagen fehl).
+- **P-6:** Ohne Banner verlieren Bilder ab dem zweiten Abschnitt des Seiteninhalts die hohe Ladepriorität (`Design/Media`: Abschnitte zählen, Bilder ab Abschnitt 2 markieren, `fetchpriority="high"` nach `wp_filter_content_tags` entfernen; PHPUnit `HeroImageTest::test_p6_…`). Die erste Fassung setzte stattdessen `fetchpriority="auto"`. WordPress zählte diese Bilder dann nicht mehr als Inhaltsbilder und lud alle weiteren Bilder sofort statt bei Bedarf. Gefunden hat das der Galerie-Test in der CI; behoben in b7d496b, mit Regressionstest `test_p6_images_further_down_still_load_lazily` (Gegenprobe: 6 statt 3 sofort geladene Bilder).
 - **Werkzeug:** Budget für jede Messung (mobil und Computer), Score mit 2 Punkten Toleranz (≥ 88), LCP, CLS, JS, CSS und fremde Hosts ohne Toleranz, Exit-Code 1 bei Verstoß.
 
 **Messung** (Protokoll `phase-8/lighthouse-messung-8-1.md`, emuliert, mobil; vorher → nachher):
@@ -100,7 +100,40 @@ Je Zelle: Performance-Score und LCP.
 
 - **Projektlisten:** Auf dem Smartphone laden die drei Kartenbilder gleichzeitig mit mittlerer Priorität (WordPress lädt die ersten drei Bilder sofort); das größte Bild der ersten Karte teilt sich die Leitung mit den beiden anderen.
 - **Lebensfreude:** Die beiden Schriften (Inter 82 kB, Fraunces 54 kB) sind zusammen größer als das Bannerbild; sie laden vor dem Bild.
-- **Schwankung:** Die Kontaktseiten (ohne Bilder, ohne Änderung im Code) lagen bei 1,8 statt 1,2 s; Lebensfreude Startseite wurde trotz kleinerer Bilder langsamer. Eine Wiederholungsmessung steht in §7.
+- **Schwankung:** Die Kontaktseiten (ohne Bilder, ohne Änderung im Code) lagen bei 1,8 statt 1,2 s; Lebensfreude Startseite wurde trotz kleinerer Bilder langsamer. Die Messung in der CI (§7) bestätigt das: dort lagen die Kontaktseiten schon vorher bei 1,2 s.
 
 **Performance-Job:** Weil nicht alle 32 Messungen im Budget liegen, bleibt der Job nach Plan **berichtend** (`continue-on-error`). Er meldet Verstöße jetzt mit Exit-Code, die Liste steht im Artefakt. Weitere Maßnahmen (Kartenbilder auf Listen nach dem ersten bei Bedarf laden; Schriften der Designs auf die benötigten Zeichen reduzieren) gehen über P-5/P-6 hinaus und sind Frage zur Freigabe 21.
 
+## 7. Messung in der CI nach P-5 und korrigiertem P-6 (01.12.2026)
+
+Die lokale Messung in §6 entstand mit der ersten P-6-Fassung. Maßgeblich ist deshalb die Messung des CI-Jobs „Performance“ mit der korrigierten Fassung (Lauf 46650719521, Protokoll `phase-8/lighthouse-ci-8-1.md` und `.json`). Verglichen wird sie mit dem Kontrolllauf 46620129845 vor P-5/P-6: gleiche Umgebung, gleiches Werkzeug, emuliert.
+
+| Seite (mobil) | Score | LCP (s) | übertragen (kB) |
+|---|---|---|---|
+| Gemeinschaft Startseite | 94 → 97 | 3,09 → 2,56 | 751 → 520 |
+| Gemeinschaft Projekte | 88 → 93 | 3,91 → 3,16 | 504 → 366 |
+| Gemeinschaft Beitrag | 97 → 99 | 2,56 → **2,26** | 264 → 214 |
+| Lebensfreude Startseite | 92 → 93 | 3,38 → 3,16 | 559 → 433 |
+| Lebensfreude Projekte | 93 → 95 | 3,24 → 2,86 | 372 → 311 |
+| Lebensfreude Beitrag | 96 → 97 | 2,78 → 2,63 | 310 → 271 |
+| Klarheit Startseite | 100 → 100 | 1,21 → 1,21 | 409 → 283 |
+| Klarheit Projekte | 88 → 93 | 3,91 → 3,23 | 514 → 380 |
+| Klarheit Beitrag | 97 → 99 | 2,63 → **2,25** | 278 → 204 |
+| Tradition (vier Seiten) | 99–100, unverändert | 1,2–2,2, im Budget | 0 bis −5 % |
+| Kontaktseiten (vier Designs) | 99–100 → 100 | 1,2–1,9 → 1,2 | unverändert |
+
+**Ergebnis:**
+
+- **26 von 32 Messungen** im Budget, vorher 24.
+- Alle Scores ≥ 93; das Score-Budget (≥ 88 mit Toleranz) halten alle 32 Messungen.
+- CLS, JS, CSS und fremde Hosts sind überall im Budget.
+- Außerhalb liegt nur der LCP mobil auf sechs Seiten:
+  - drei Projektlisten mit 2,86–3,23 s;
+  - die Startseiten Gemeinschaft (2,56 s) und Lebensfreude (3,16 s);
+  - der Beitrag in Lebensfreude (2,63 s).
+- Am Computer liegen alle 16 Messungen im Budget.
+
+**Performance-Job:** Er bleibt berichtend (`continue-on-error`), wie in Freigabe 20 für diesen Fall vereinbart. Die verbleibenden Maßnahmen sind Frage zur Freigabe 21:
+
+- Kartenbilder auf Listen nach dem ersten erst bei Bedarf laden;
+- Schriften von Lebensfreude auf die benötigten Zeichen reduzieren (136 kB, größer als das Bannerbild).
