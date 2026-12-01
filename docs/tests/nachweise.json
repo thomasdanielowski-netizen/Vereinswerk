@@ -65,26 +65,27 @@
 				"enthaelt": "plugin check"
 			}
 		],
-		"T-UNIT-PATTERN-LINT": {
-			"belege": [
-				{
-					"datei": "tests/e2e/specs/design-system.spec.js",
-					"enthaelt": "alle Theme-Patterns und Templates sind im Editor gültig"
-				}
-			],
-			"luecke": "keine Prüfung auf feste Farben und Größen außerhalb der Tokens in Patterns"
-		},
-		"T-UNIT-REQUIREMENTS-SYNC": {
-			"belege": [
-				{
-					"job": "checks"
-				},
-				{
-					"datei": "tools/check-requirements.mjs"
-				}
-			],
-			"luecke": "Versionsangaben in der Dokumentation (docs/, README) werden nicht geprüft"
-		},
+		"T-UNIT-PATTERN-LINT": [
+			{
+				"datei": "tools/check-patterns.mjs"
+			},
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tests/e2e/specs/design-system.spec.js",
+				"enthaelt": "alle Theme-Patterns und Templates sind im Editor gültig"
+			}
+		],
+		"T-UNIT-REQUIREMENTS-SYNC": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/check-requirements.mjs",
+				"enthaelt": "DOC_SKIP"
+			}
+		],
 		"T-UNIT-I18N": [
 			{
 				"job": "packages"
@@ -102,53 +103,52 @@
 				"enthaelt": "test_plugin_texts_are_translated"
 			}
 		],
-		"T-UNIT-BUILD-ZIP": {
-			"belege": [
-				{
-					"job": "checks"
-				},
-				{
-					"job": "packages"
-				},
-				{
-					"datei": "tools/build-zip.mjs",
-					"enthaelt": "EXCLUDE"
-				}
-			],
-			"luecke": "kein eigener Abgleich des ZIP-Inhalts gegen Entwicklungsdateien (nur Ausschlussliste, Theme/Plugin Check)"
-		},
-		"T-UNIT-DESIGN-MANIFEST": {
-			"belege": [
-				{
-					"datei": "tests/php/CompletenessTest.php",
-					"enthaelt": "test_design_can_be_registered_by_filter"
-				},
-				{
-					"datei": "tools/check-theme-json.mjs",
-					"enthaelt": "design.json"
-				}
-			],
-			"luecke": "kein formales JSON-Schema für design.json; geprüft werden Pflichtfelder"
-		},
+		"T-UNIT-BUILD-ZIP": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/check-zip.mjs"
+			},
+			{
+				"datei": "tools/build-zip.mjs",
+				"enthaelt": "EXCLUDE"
+			},
+			{
+				"job": "packages"
+			}
+		],
+		"T-UNIT-DESIGN-MANIFEST": [
+			{
+				"datei": "schemas/design.schema.json"
+			},
+			{
+				"datei": "tools/check-theme-json.mjs",
+				"enthaelt": "validateManifest"
+			},
+			{
+				"datei": "tests/php/DesignManifestTest.php"
+			},
+			{
+				"datei": "tests/php/CompletenessTest.php",
+				"enthaelt": "test_design_can_be_registered_by_filter"
+			}
+		],
 		"T-UNIT-HELP-INDEX": [
 			{
 				"datei": "tests/php/CompletenessTest.php",
 				"enthaelt": "test_every_setting_has_label_and_help"
 			}
 		],
-		"T-UNIT-CARD-EXCERPT": {
-			"belege": [
-				{
-					"datei": "tests/php/ContentModulesTest.php",
-					"enthaelt": "test_content_helpers"
-				},
-				{
-					"datei": "tests/e2e/specs/bausteine.spec.js",
-					"enthaelt": "T-VIS-CARDS-EXTREME"
-				}
-			],
-			"luecke": "Kürzung in gerenderten Karten und Sonderfälle (lange Wörter, Mehrbyte) nicht als Unit-Test"
-		},
+		"T-UNIT-CARD-EXCERPT": [
+			{
+				"datei": "tests/php/CardExcerptTest.php"
+			},
+			{
+				"datei": "tests/php/ContentModulesTest.php",
+				"enthaelt": "test_content_helpers"
+			}
+		],
 		"T-UNIT-OPTIMISTIC-LOCK": [
 			{
 				"datei": "tests/php/SettingsRestTest.php",

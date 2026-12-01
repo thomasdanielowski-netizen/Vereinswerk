@@ -60,6 +60,10 @@ jobs:
           sha256sum dist/*.zip > first.sha
           node tools/build-zip.mjs
           sha256sum -c first.sha
+      - name: Inhalt der Installationspakete (T-UNIT-BUILD-ZIP)
+        run: node tools/check-zip.mjs
+      - name: Vorlagenprüfung (T-UNIT-PATTERN-LINT)
+        run: node tools/check-patterns.mjs
       - uses: actions/upload-artifact@v4
         with: { name: pakete, path: dist/ }
 
@@ -331,6 +335,32 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: update-test, path: test-results/update-test/ }
+
+  # T-VIS-TRAD-COMPARE (Freigabe 21 Teil): Design Tradition mit dem Importpaket gegen die
+  # gespeicherten Referenzaufnahmen aus Phase 1b (die Live-Seite wird nicht abgerufen). Scheitert bei
+  # neuen Abweichungen außerhalb der begründeten (A1–A19) und der bekannten offenen.
+  tradition-compare:
+    name: Tradition-Vergleich (Referenz Phase 1b)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/local-env/local-env.mjs setup
+      - name: Vergleich (streng)
+        run: tools/migration/wir-mittendrin/compare-ci.sh --streng
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tradition-vergleich
+          path: |
+            .local/compare/
+            docs/designs/abnahme/tradition-vergleich/
 
   # Phase 8-2 (Freigabe 19): Abhängigkeiten und Zugangsdaten, ohne fremde Dienste außer den
   # Paketregistern selbst (Advisory-Datenbanken von Packagist und npm).

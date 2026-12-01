@@ -15,7 +15,9 @@
  * Ausgabe: `.local/compare/` (alle Bilder, `messwerte.json`), `docs/designs/abnahme/tradition-vergleich/`
  * (Bildpaare erster Bildschirm 1440 und 390 px, `messwerte.md`).
  *
- * Aufruf: node tools/migration/wir-mittendrin/compare.mjs [Basis-URL]   (Standard http://localhost:8892)
+ * Aufruf: node tools/migration/wir-mittendrin/compare.mjs [Basis-URL] [--streng]   (Standard http://localhost:8892)
+ *
+ * Test-IDs (Testkatalog): T-VIS-TRAD-COMPARE.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -29,10 +31,10 @@ const ROOT = path.resolve(
 	path.dirname( fileURLToPath( import.meta.url ) ),
 	'../../..'
 );
-const BASE = ( process.argv[ 2 ] || 'http://localhost:8892' ).replace(
-	/\/$/,
-	''
-);
+const BASE = (
+	process.argv.slice( 2 ).find( ( a ) => ! a.startsWith( '--' ) ) ||
+	'http://localhost:8892'
+).replace( /\/$/, '' );
 const REF = path.join( ROOT, 'docs/analyse/referenz-wir-mittendrin' );
 const OUT = path.join( ROOT, '.local/compare' );
 const DOCS = path.join( ROOT, 'docs/designs/abnahme/tradition-vergleich' );
@@ -282,6 +284,31 @@ async function pair( browser, left, right, target, width ) {
 	await page.close();
 }
 
+// Überlagerung (Freigabe 21 Teil): beide Aufnahmen übereinander mit „difference“ – gleiche
+// Bereiche werden schwarz, Abweichungen hell.
+async function overlay( browser, left, right, target, width ) {
+	const data = ( f ) =>
+		`data:image/${ f.endsWith( 'png' ) ? 'png' : 'jpeg' };base64,${ fs
+			.readFileSync( f )
+			.toString( 'base64' ) }`;
+	const page = await browser.newPage( {
+		viewport: { width, height: 400 },
+	} );
+	await page.setContent(
+		`<body style="margin:0;background:#000"><div style="position:relative;width:${ width }px">` +
+			`<img style="display:block;width:100%" src="${ data( left ) }">` +
+			`<img style="position:absolute;inset:0;width:100%;mix-blend-mode:difference" src="${ data( right ) }"></div></body>`
+	);
+	await page.waitForLoadState( 'load' );
+	await page.screenshot( {
+		path: target,
+		fullPage: true,
+		type: 'jpeg',
+		quality: 70,
+	} );
+	await page.close();
+}
+
 fs.mkdirSync( OUT, { recursive: true } );
 fs.mkdirSync( DOCS, { recursive: true } );
 const browser = await chromium.launch();
@@ -352,6 +379,15 @@ for ( const [ device, viewport ] of Object.entries( DEVICES ) ) {
 				view,
 				target,
 				Math.round( viewport.width * scale )
+			);
+		}
+		if ( fs.existsSync( refView ) ) {
+			await overlay(
+				browser,
+				refView,
+				view,
+				path.join( OUT, device, `${ key }-ueberlagerung.jpg` ),
+				viewport.width
 			);
 		}
 		const bad = rows.filter( ( r ) => ! r.ok && ! r.accepted ).length;
@@ -428,3 +464,44 @@ const total = Object.values( results ).reduce(
 console.log(
 	`Fertig: ${ total } Abweichungen außerhalb der Toleranz (ohne A1–A19). Bericht: docs/designs/abnahme/tradition-vergleich/messwerte.md`
 );
+
+/*
+ * Strenger Modus für die CI (T-VIS-TRAD-COMPARE, Freigabe 21 Teil): scheitert bei jeder
+ * Abweichung, die weder begründet (A1–A19) noch als bekannt offen geführt ist
+ * (`bekannte-abweichungen.json`, seit Phase 7 im Messprotokoll). `--bekannte-schreiben`
+ * schreibt die Liste neu – nur nach Durchsicht.
+ */
+const KNOWN_FILE = path.join( DOCS, 'bekannte-abweichungen.json' );
+const open = [];
+for ( const [ id, r ] of Object.entries( results ) ) {
+	for ( const row of r.rows.filter( ( x ) => ! x.ok && ! x.accepted ) ) {
+		open.push( `${ id }|${ row.name }|${ row.prop }` );
+	}
+}
+open.sort();
+if ( process.argv.includes( '--bekannte-schreiben' ) ) {
+	fs.writeFileSync( KNOWN_FILE, JSON.stringify( open, null, '\t' ) + '\n' );
+	console.log( `${ open.length } bekannte Abweichungen geschrieben.` );
+} else if ( process.argv.includes( '--streng' ) ) {
+	const known = new Set(
+		fs.existsSync( KNOWN_FILE )
+			? JSON.parse( fs.readFileSync( KNOWN_FILE, 'utf8' ) )
+			: []
+	);
+	const fresh = open.filter( ( k ) => ! known.has( k ) );
+	const fixed = [ ...known ].filter( ( k ) => ! open.includes( k ) );
+	if ( fixed.length ) {
+		console.log(
+			`Nicht mehr abweichend (Liste kann gekürzt werden):\n  ${ fixed.join( '\n  ' ) }`
+		);
+	}
+	if ( fresh.length ) {
+		console.error(
+			`✗ ${ fresh.length } neue Abweichungen außerhalb der Toleranz:\n  ${ fresh.join( '\n  ' ) }`
+		);
+		process.exit( 1 );
+	}
+	console.log(
+		`✓ Keine neuen Abweichungen (${ open.length } bekannte offen, siehe bekannte-abweichungen.json).`
+	);
+}
