@@ -5,6 +5,7 @@
 | Stand | 30.11.2026, Version 0.10.3 (Phase 8, Paket 8-0) |
 | Grundlage | Testkatalog §4.7 (T-MAN-\*) und §4.8 (T-USER-\*), Plan Phase 8, Freigabe 19 |
 | Organisation | **Auftraggeber:** Personen, Termine, Geräte (Freigabe 19). **Claude:** Vorbereitung, Testinstallation, Auswertung |
+| Für Helfer aus dem Verein | Aufgabenliste nach Gruppen zum Weitergeben: [aufgaben-verein.md](aufgaben-verein.md) (01.12.2026; Rückmeldungen werden hier in §4 übertragen) |
 | Testinstallation | eigene Test-WordPress-Seite nach `docs/testinstallation/README.md`, mit einer Demo-Webseite (Abschnitt 4a). **Nie die Live-Webseite** |
 
 ## So wird eingetragen
