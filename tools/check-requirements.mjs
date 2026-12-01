@@ -1,7 +1,10 @@
 #!/usr/bin/env node
 /**
  * Prüft, dass die Systemvoraussetzungen überall mit tools/requirements.json übereinstimmen
- * (Plan §2 „Konsistenz“). `--write` aktualisiert die Angaben.
+ * (Plan §2 „Konsistenz“), auch in der Dokumentation. `--write` aktualisiert die Angaben in den
+ * Paketdateien; Dokumente werden nur gemeldet.
+ *
+ * Test-IDs (Testkatalog): T-UNIT-REQUIREMENTS-SYNC.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -93,6 +96,62 @@ for ( const [ file, rules ] of Object.entries( checks ) ) {
 	}
 }
 
+/*
+ * Dokumentation (T-UNIT-REQUIREMENTS-SYNC, Freigabe 21 Teil): Angaben zur Mindestversion in
+ * README und docs/ müssen stimmen. Ausgenommen sind Berichte, Analysen, ADRs, Backlog und
+ * Changelog – sie beschreiben einen früheren Stand. Geprüft werden Formen wie „PHP ≥ 8.3“,
+ * „WP >= 7.1“, „PHP 8.3 oder neuer“ und „PHP 8.3+“.
+ */
+const DOC_SKIP = [
+	'docs/berichte/',
+	'docs/analyse/',
+	'docs/adr/',
+	'docs/projekt/backlog.md',
+	'docs/projekt/ergaenzungen-freigaben.md',
+];
+const docs = [ 'README.md' ];
+( function walk( dir ) {
+	for ( const entry of fs.readdirSync( path.join( ROOT, dir ), {
+		withFileTypes: true,
+	} ) ) {
+		const rel = `${ dir }/${ entry.name }`;
+		if ( DOC_SKIP.some( ( skip ) => rel.startsWith( skip ) ) ) {
+			continue;
+		}
+		if ( entry.isDirectory() ) {
+			walk( rel );
+		} else if ( entry.name.endsWith( '.md' ) ) {
+			docs.push( rel );
+		}
+	}
+} )( 'docs' );
+const CLAIM =
+	/\b(PHP|WordPress|WP)\s*(?:(?:≥|>=)\s*(\d+\.\d+)|(\d+\.\d+)\s*(?:oder neuer|or later|\+))/g;
+let docClaims = 0;
+for ( const file of docs ) {
+	const full = path.join( ROOT, file );
+	if ( ! fs.existsSync( full ) ) {
+		continue;
+	}
+	const lines = fs.readFileSync( full, 'utf8' ).split( '\n' );
+	lines.forEach( ( line, i ) => {
+		// Zitierte Empfehlungen Dritter (z. B. Hosting-Handbuch) sind keine Mindestversion.
+		if ( /empfiehlt|Empfehlung|recommend/i.test( line ) ) {
+			return;
+		}
+		for ( const m of line.matchAll( CLAIM ) ) {
+			docClaims++;
+			const found = m[ 2 ] || m[ 3 ];
+			const expected = 'PHP' === m[ 1 ] ? PHP : WP;
+			if ( found !== expected ) {
+				problems.push(
+					`${ file }:${ i + 1 }: „${ m[ 0 ].trim() }“ – Mindestversion laut requirements.json ist ${ m[ 1 ] } ${ expected }`
+				);
+			}
+		}
+	} );
+}
+
 if ( problems.length ) {
 	console.error(
 		'Systemvoraussetzungen weichen von tools/requirements.json ab:\n  ' +
@@ -102,5 +161,5 @@ if ( problems.length ) {
 	process.exit( 1 );
 }
 console.log(
-	`✓ Systemvoraussetzungen konsistent (WordPress ≥ ${ WP }, getestet bis ${ TESTED }, PHP ≥ ${ PHP }; Theme ${ THEME_V }, Plugin ${ PLUGIN_V }).`
+	`✓ Systemvoraussetzungen konsistent (WordPress ≥ ${ WP }, getestet bis ${ TESTED }, PHP ≥ ${ PHP }; Theme ${ THEME_V }, Plugin ${ PLUGIN_V }; ${ docClaims } Angaben in ${ docs.length } Dokumenten).`
 );

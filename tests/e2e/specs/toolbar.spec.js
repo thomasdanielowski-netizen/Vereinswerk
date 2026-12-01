@@ -975,6 +975,228 @@ test.describe( 'Barrierefreiheits-Werkzeugleiste', () => {
 		await context.close();
 	} );
 
+	test( 'Sprachfassungen als Schnelllinks: beide auf dem Original, nur der Rückweg auf der Fassung, nichts Unveröffentlichtes (T-E2E-TOOLBAR-LANGUAGE)', async ( {
+		browser,
+		requestUtils,
+	} ) => {
+		await publish( requestUtils, { enabled: true } );
+		const make = ( title, status = 'publish' ) =>
+			requestUtils.rest( {
+				method: 'POST',
+				path: '/wp/v2/pages',
+				data: { title, status, content: CONTENT },
+			} );
+		const link = async ( original, meta ) =>
+			requestUtils.rest( {
+				method: 'POST',
+				path: `/wp/v2/pages/${ original.id }`,
+				data: { meta },
+			} );
+		const simpleOnly = await make( 'Nur Einfach' );
+		const simpleA = await make( 'Nur Einfach – Einfache Sprache' );
+		await link( simpleOnly, { wm_simple_language_page: simpleA.id } );
+		const easyOnly = await make( 'Nur Leicht' );
+		const easyA = await make( 'Nur Leicht – Leichte Sprache' );
+		await link( easyOnly, { wm_easy_language_page: easyA.id } );
+		const both = await make( 'Beide' );
+		const bothSimple = await make( 'Beide – Einfache Sprache' );
+		const bothEasy = await make( 'Beide – Leichte Sprache' );
+		await link( both, {
+			wm_simple_language_page: bothSimple.id,
+			wm_easy_language_page: bothEasy.id,
+		} );
+		const none = await make( 'Ohne Fassung' );
+		const hidden = await make( 'Mit verborgenen Fassungen' );
+		const draft = await make( 'Entwurf – Einfache Sprache', 'draft' );
+		const trashed = await make( 'Papierkorb – Leichte Sprache' );
+		await link( hidden, {
+			wm_simple_language_page: draft.id,
+			wm_easy_language_page: trashed.id,
+		} );
+		await requestUtils.rest( {
+			method: 'DELETE',
+			path: `/wp/v2/pages/${ trashed.id }`,
+		} );
+
+		const { context, page } = await visitor( browser );
+		const quick = page.locator( '.vwt-bar .vwt-link--quick' );
+		const quickOf = async ( target ) => {
+			await page.goto( target.link );
+			await expect( page.locator( '.vwt-bar' ) ).toBeVisible();
+			return quick.evaluateAll( ( as ) =>
+				as.map( ( a ) => [ a.textContent.trim(), a.href ] )
+			);
+		};
+		expect( await quickOf( simpleOnly ) ).toEqual( [
+			[ 'Einfache Sprache', simpleA.link ],
+		] );
+		expect( await quickOf( easyOnly ) ).toEqual( [
+			[ 'Leichte Sprache', easyA.link ],
+		] );
+		expect( await quickOf( both ) ).toEqual( [
+			[ 'Leichte Sprache', bothEasy.link ],
+			[ 'Einfache Sprache', bothSimple.link ],
+		] );
+		expect( await quickOf( none ) ).toEqual( [] );
+		expect(
+			await quickOf( hidden ),
+			'Entwurf und Papierkorb sind nicht öffentlich'
+		).toEqual( [] );
+		for ( const version of [ bothEasy, bothSimple ] ) {
+			expect( await quickOf( version ) ).toEqual( [
+				[ 'Ausführliche Fassung', both.link ],
+			] );
+		}
+
+		// Kein Abstand zwischen Leiste und Kopfbereich, auch wenn hinter der Leiste der Hinweis
+		// für Besucher ohne JavaScript steht (Befund V-10, Freigabe 21 Teil).
+		await page.goto( both.link );
+		const gap = await page.evaluate( () => {
+			const bar = document
+				.querySelector( '.vwt' )
+				.getBoundingClientRect();
+			const header = document
+				.querySelector( 'header.wp-block-template-part' )
+				.getBoundingClientRect();
+			return Math.round( header.top - bar.bottom );
+		} );
+		expect( gap, 'Kopfbereich direkt unter der Leiste' ).toBe( 0 );
+
+		// Tastatur: jeder Schnelllink erreichbar, mit sichtbarem Fokusrahmen.
+		await page.goto( both.link );
+		const focusRing = () =>
+			page.locator( ':focus' ).evaluate( ( el ) => {
+				const cs = el.ownerDocument.defaultView.getComputedStyle( el );
+				return {
+					text: el.textContent.trim(),
+					quick: el.classList.contains( 'vwt-link--quick' ),
+					ring:
+						( cs.outlineStyle !== 'none' &&
+							parseFloat( cs.outlineWidth ) >= 2 ) ||
+						cs.boxShadow !== 'none',
+				};
+			} );
+		const reached = [];
+		for ( let n = 0; n < 40 && reached.length < 2; n++ ) {
+			await page.keyboard.press( 'Tab' );
+			const f = await focusRing();
+			if ( f.quick ) {
+				expect( f.ring, `Fokus sichtbar: ${ f.text }` ).toBe( true );
+				reached.push( f.text );
+			}
+		}
+		expect( reached ).toEqual( [ 'Leichte Sprache', 'Einfache Sprache' ] );
+
+		// Nichts abgeschnitten: jeder Link ganz sichtbar und im Fenster.
+		const clipped = ( selector ) =>
+			page.locator( selector ).evaluateAll( ( as ) =>
+				as
+					.filter( ( a ) => {
+						const r = a.getBoundingClientRect();
+						return (
+							a.scrollWidth > a.clientWidth + 1 ||
+							r.width === 0 ||
+							r.left < 0 ||
+							r.right > document.documentElement.clientWidth + 1
+						);
+					} )
+					.map( ( a ) => a.textContent.trim() )
+			);
+
+		// 200 % Text (Bedienungshilfe „Schrift größer“) am Computer.
+		const larger = page.locator( '.vwt-bar [data-vwt-text="1"]' );
+		for ( let n = 0; n < 4; n++ ) {
+			await larger.click();
+		}
+		await expect( page.locator( 'html' ) ).toHaveAttribute(
+			'data-vw-text',
+			'200'
+		);
+		await expect( quick ).toHaveCount( 2 );
+		for ( const a of await quick.all() ) {
+			await expect( a ).toBeVisible();
+		}
+		expect( await clipped( '.vwt-bar .vwt-link--quick' ) ).toEqual( [] );
+		expect( await noOverflow( page ), '200 % bei 1440 px' ).toBe( true );
+		await context.close();
+
+		// Smartphone (320 und 390 px): Leiste wird zum Menü „Alle Hilfen“, beide Fassungen darin.
+		for ( const width of [ 320, 390 ] ) {
+			const mobile = await visitor( browser, {
+				viewport: { width, height: 800 },
+			} );
+			await mobile.page.goto( both.link );
+			expect( await noOverflow( mobile.page ), `${ width } px` ).toBe(
+				true
+			);
+			// Smartphone-Standard: Eintrag „Hilfen“ im Hauptmenü (Freigabe 16).
+			await mobile.page
+				.locator(
+					'.vw-site-header .wp-block-navigation__responsive-container-open'
+				)
+				.click();
+			await mobile.page.locator( '.vwt-opener--menu' ).click();
+			await expect( mobile.page.locator( '#vwt-panel' ) ).toBeVisible();
+			const panelLinks = mobile.page.locator( '#vwt-panel .vwt-links a' );
+			await expect( panelLinks ).toHaveText( [
+				'Diese Seite in Leichter Sprache',
+				'Diese Seite in Einfacher Sprache',
+			] );
+			for ( const a of await panelLinks.all() ) {
+				await a.scrollIntoViewIfNeeded();
+				await expect( a ).toBeVisible();
+			}
+			// Tastatur: mit Tab zu beiden Links im Bedienfeld, Fokusrahmen sichtbar.
+			const seen = [];
+			for ( let n = 0; n < 60 && seen.length < 2; n++ ) {
+				await mobile.page.keyboard.press( 'Tab' );
+				const f = await mobile.page
+					.locator( ':focus' )
+					.evaluate( ( el ) => {
+						const cs =
+							el.ownerDocument.defaultView.getComputedStyle( el );
+						return {
+							text: el.textContent.trim(),
+							lang: !! el.closest( '#vwt-panel .vwt-links' ),
+							ring:
+								( cs.outlineStyle !== 'none' &&
+									parseFloat( cs.outlineWidth ) >= 2 ) ||
+								cs.boxShadow !== 'none',
+						};
+					} );
+				if ( f.lang && ! seen.includes( f.text ) ) {
+					expect(
+						f.ring,
+						`Fokus sichtbar bei ${ width } px: ${ f.text }`
+					).toBe( true );
+					seen.push( f.text );
+				}
+			}
+			expect( seen ).toHaveLength( 2 );
+			const cut = await mobile.page
+				.locator( '#vwt-panel .vwt-links a' )
+				.evaluateAll( ( as ) =>
+					as
+						.filter( ( a ) => {
+							const r = a.getBoundingClientRect();
+							return (
+								a.scrollWidth > a.clientWidth + 1 ||
+								r.left < 0 ||
+								r.right >
+									document.documentElement.clientWidth + 1
+							);
+						} )
+						.map( ( a ) => a.textContent.trim() )
+				);
+			expect( cut, `abgeschnitten bei ${ width } px` ).toEqual( [] );
+			expect(
+				await noOverflow( mobile.page ),
+				`${ width } px, Menü offen`
+			).toBe( true );
+			await mobile.context.close();
+		}
+	} );
+
 	test( 'Datenschutz: keine fremden Hosts, kein Cookie, Speicher nur nach Wahl (T-SEC-TOOLBAR-PRIVACY)', async ( {
 		browser,
 		requestUtils,

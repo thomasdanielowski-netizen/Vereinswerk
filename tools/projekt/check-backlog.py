@@ -114,7 +114,12 @@ for line in TK.splitlines():
         if m.group(1) in cat_tests:
             err.append(f"Katalog: Test-ID doppelt {m.group(1)}")
         cat_tests[m.group(1)] = c
-        if c[5] != "geplant":
+        # „geplant“ oder ein Status aus §2 mit Nachweis in Klammern (seit Paket 8-1); ob der Nachweis
+        # existiert, prüft tools/projekt/check-testnachweise.py.
+        if c[5] != "geplant" and not re.match(
+            r"(automatisiert – (bestanden|fehlgeschlagen)|manuell – (bestanden|fehlgeschlagen)|nicht durchgeführt)(, teilweise)? \(.+\)$",
+            c[5],
+        ):
             err.append(f"Katalog: {m.group(1)} Status {c[5]!r}")
         if c[2] not in ("automatisiert", "manuell", "Nutzertest"):
             err.append(f"Katalog: {m.group(1)} Art {c[2]!r}")

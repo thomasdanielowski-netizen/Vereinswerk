@@ -25,6 +25,25 @@ if ( ! defined( 'WIR_MITTENDRIN_KERNEL_CANDIDATE_REGISTERED_' . md5( __DIR__ ) )
 	unset( $wir_mittendrin_kernel_dir );
 }
 
+if ( ! function_exists( 'wir_mittendrin_kernel_pick' ) ) {
+	/**
+	 * Kernkopie mit der höchsten Version (bei gleicher Version die erste nach Verzeichnis).
+	 *
+	 * @param array<string,string> $candidates Verzeichnis => Version.
+	 * @return string Verzeichnis oder leer.
+	 */
+	function wir_mittendrin_kernel_pick( array $candidates ): string {
+		uksort(
+			$candidates,
+			static function ( $a, $b ) use ( $candidates ): int {
+				$cmp = version_compare( (string) $candidates[ $b ], (string) $candidates[ $a ] );
+				return 0 !== $cmp ? $cmp : strcmp( (string) $a, (string) $b );
+			}
+		);
+		return (string) array_key_first( $candidates );
+	}
+}
+
 if ( ! function_exists( 'wir_mittendrin_kernel_boot' ) ) {
 	/**
 	 * Lädt die höchste angemeldete Kernversion (einmalig).
@@ -42,14 +61,7 @@ if ( ! function_exists( 'wir_mittendrin_kernel_boot' ) ) {
 		if ( array() === $candidates ) {
 			return;
 		}
-		uksort(
-			$candidates,
-			static function ( $a, $b ) use ( $candidates ): int {
-				$cmp = version_compare( $candidates[ $b ], $candidates[ $a ] );
-				return 0 !== $cmp ? $cmp : strcmp( (string) $a, (string) $b );
-			}
-		);
-		$dir = (string) array_key_first( $candidates );
+		$dir = wir_mittendrin_kernel_pick( $candidates );
 		require_once $dir . '/autoload.php';
 		\WirMittendrin\Kernel\V1\Kernel::boot( $dir, (string) $candidates[ $dir ] );
 	}

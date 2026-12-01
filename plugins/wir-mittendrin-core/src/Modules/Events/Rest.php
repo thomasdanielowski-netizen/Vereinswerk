@@ -159,12 +159,16 @@ final class Rest {
 		}
 		$post = get_post( $id );
 		$new  = wp_insert_post(
-			array(
-				'post_type'    => Module::TYPE,
-				'post_status'  => 'draft',
-				'post_title'   => $post->post_title,
-				'post_content' => $post->post_content,
-				'post_excerpt' => $post->post_excerpt,
+			// wp_insert_post() erwartet maskierte Daten; ohne wp_slash() gingen Backslashes im
+			// Inhalt verloren (Sicherheitsaudit Phase 8-2, Datenintegrität).
+			wp_slash(
+				array(
+					'post_type'    => Module::TYPE,
+					'post_status'  => 'draft',
+					'post_title'   => $post->post_title,
+					'post_content' => $post->post_content,
+					'post_excerpt' => $post->post_excerpt,
+				)
 			),
 			true
 		);

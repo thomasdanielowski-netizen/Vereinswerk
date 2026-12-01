@@ -91,7 +91,35 @@ final class DesignManager {
 		 *
 		 * @param array<string,array{title: string, file: string, dir: string}> $designs Designs.
 		 */
-		return (array) apply_filters( 'wir_mittendrin_designs', $cache );
+		$designs = (array) apply_filters( 'wir_mittendrin_designs', $cache );
+		// Ungültige Einträge aus dem Filter verwerfen (T-UNIT-DESIGN-MANIFEST): Kennung aus
+		// Kleinbuchstaben, Ziffern und Bindestrichen, lesbare theme.json mit gültigem JSON.
+		foreach ( $designs as $slug => $design ) {
+			if ( isset( $cache[ $slug ] ) && $cache[ $slug ] === $design ) {
+				continue;
+			}
+			if ( ! self::valid_design( $slug, $design ) ) {
+				unset( $designs[ $slug ] );
+			}
+		}
+		return $designs;
+	}
+
+	/**
+	 * Gültiger Design-Eintrag? (siehe designs()).
+	 *
+	 * @param mixed $slug   Kennung.
+	 * @param mixed $design Eintrag.
+	 */
+	private static function valid_design( $slug, $design ): bool {
+		if ( ! is_string( $slug ) || ! preg_match( '/^[a-z0-9]+(-[a-z0-9]+)*$/', $slug ) || ! is_array( $design ) ) {
+			return false;
+		}
+		$file = $design['file'] ?? null;
+		if ( ! is_string( $file ) || 'theme.json' !== basename( $file ) || ! is_readable( $file ) || ! is_string( $design['dir'] ?? null ) ) {
+			return false;
+		}
+		return is_array( wp_json_file_decode( $file, array( 'associative' => true ) ) );
 	}
 
 	/**
@@ -410,6 +438,7 @@ final class DesignManager {
 	 * @param array<string,mixed> $changes Pfad (z. B. "styles.color.background") => Wert.
 	 */
 	public static function save_draft( array $changes ): void {
+		$changes        = self::safe_changes( $changes );
 		$state          = self::state();
 		$base           = $state['draft']['base'] ?? self::current_user_data();
 		$state['draft'] = array(
@@ -420,6 +449,35 @@ final class DesignManager {
 			'user'      => get_current_user_id(),
 		);
 		update_option( self::OPTION, $state, false );
+	}
+
+	/**
+	 * Stile im Entwurf ohne unsichere Werte, wenn die Person kein eigenes CSS schreiben darf
+	 * (`edit_css`, z. B. Website-Administratoren in Multisite). Sonst könnte sie über den Entwurf
+	 * CSS hinterlegen, das erst jemand mit mehr Rechten in der Vorschau sieht oder veröffentlicht
+	 * (Sicherheitsaudit Phase 8-2). Einstellungen (`settings.*`) prüft das Schema der App.
+	 *
+	 * @param array<string,mixed> $changes Pfad => Wert.
+	 * @return array<string,mixed>
+	 */
+	private static function safe_changes( array $changes ): array {
+		if ( current_user_can( 'edit_css' ) ) {
+			return $changes;
+		}
+		foreach ( $changes as $path => $value ) {
+			$path = (string) $path;
+			if ( ! str_starts_with( $path, 'styles.' ) ) {
+				continue;
+			}
+			$doc   = \WP_Theme_JSON::remove_insecure_properties( self::set_path( array( 'version' => 3 ), $path, $value ), 'custom' );
+			$clean = _wp_array_get( $doc, explode( '.', $path ), null );
+			if ( null === $clean ) {
+				unset( $changes[ $path ] );
+			} else {
+				$changes[ $path ] = $clean;
+			}
+		}
+		return $changes;
 	}
 
 	/**

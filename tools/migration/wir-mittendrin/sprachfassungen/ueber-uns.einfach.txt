@@ -1,0 +1,34 @@
+// Über uns in Einfacher Sprache. Format: LIESMICH.md
+== banner Gruppe-mit-Luftballons.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Der Verein Wir mittendrin e.V.
+
+== abschnitt
+## Junge Menschen mit Behinderung gehören mitten ins Leben
+Eltern haben den Verein „Wir mittendrin“ im Jahr 2000 gegründet. Ihre Kinder haben komplexe Beeinträchtigungen. Das heißt: Die Beeinträchtigungen betreffen viele Bereiche des Lebens.
+
+Die Eltern hatten ein Ziel: Ihre Kinder sollen eine Wohnung bekommen. Die Wohnung soll mittendrin sein, im Leben der Gemeinde.
+
+### Warum war das wichtig?
+Wir Eltern wollten eine Zukunft für unsere Kinder. Damals waren sie noch Kinder. Junge Menschen mit komplexen Beeinträchtigungen sollen bei den Eltern ausziehen können. So wie alle anderen Menschen auch. Sie sollen selbstständig leben. Am besten zusammen mit Freunden.
+
+Nur in einer Gemeinschaft erleben sie Freude und Sicherheit. Dort bekommen sie Anregungen und können sich entwickeln. Deshalb haben wir uns für ein Wohnprojekt eingesetzt.
+
+### Das Anna-Roles-Haus
+Mit der Josefsgesellschaft haben wir einen starken Partner gefunden. Die Josefsgesellschaft hat unsere Ideen im Anna-Roles-Haus umgesetzt. Das Haus war im Jahr 2005 fertig.
+
+### Was macht der Verein heute?
+Unsere Arbeit hat danach nicht aufgehört. Der Verein unterstützt weiter die Bewohner des Hauses und seine Wohngruppen.
+
+Wir bezahlen viele verschiedene Wünsche der Bewohnerinnen und Bewohner. Dabei schauen wir genau: Was brauchen die Menschen?
+
+== abschnitt abschnitt-alternativ
+## Der Vorstand des Vereins
+Der Vorstand leitet den Verein. Im Vorstand gibt es verschiedene Aufgaben:
+- Die Vorsitzende leitet den Vorstand.
+- Die stellvertretende Vorsitzende vertritt die Vorsitzende.
+- Der Kassenwart kümmert sich um das Geld des Vereins.
+- Die Schriftführerin schreibt auf, was bei den Treffen besprochen wird.
+- Die Beisitzerin arbeitet im Vorstand mit.
+
+Das sind die Mitglieder des Vorstands:
+[vorstand]

@@ -11,6 +11,8 @@ use WirMittendrin\Core\Modules\ModuleRegistry;
 use WirMittendrin\Core\Modules\Templates;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-CPT-PROJECT, T-UNIT-PROGRESS, T-UNIT-CPT-PERSON, T-UNIT-CPT-PARTNER.
+ *
  * @covers \WirMittendrin\Core\Modules\ModuleRegistry
  * @covers \WirMittendrin\Core\Modules\Capabilities
  * @covers \WirMittendrin\Core\Modules\Content

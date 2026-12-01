@@ -32,6 +32,9 @@ final class ModuleSamples {
 		add_action(
 			'rest_api_init',
 			static function (): void {
+				/**
+				 * Beispielinhalte der Module: Stand abfragen, anlegen, entfernen.
+				 */
 				register_rest_route(
 					'wir-mittendrin/v1',
 					'/samples',

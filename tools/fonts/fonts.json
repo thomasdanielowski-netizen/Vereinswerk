@@ -1,8 +1,17 @@
 {
-	"$comment": "Schriftquellen (ADR-010). Quelle: github.com/google/fonts, fester Commit. Achsen außer wght werden auf den Standard fixiert, Teilmenge Latin + Latin-Ext.",
+	"$comment": "Schriftquellen (ADR-010). Quelle: github.com/google/fonts, fester Commit. Achsen außer wght werden auf den Standard fixiert. Je Schnitt zwei Teilmengen (Freigabe 21, Teil): Latin (Westeuropa, wird vorgeladen) und Latin-Ext (Mittel-/Osteuropa, Türkisch, Vietnamesisch; lädt nur, wenn die Seite solche Zeichen enthält, über unicode-range).",
 	"source": "https://raw.githubusercontent.com/google/fonts",
 	"commit": "5026800714d07231937d92eb4cceabf06e05d74e",
-	"unicodes": "U+0000-00FF,U+0100-024F,U+0259,U+1E00-1EFF,U+2000-206F,U+20A0-20CF,U+2100-214F,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD",
+	"subsets": {
+		"latin": {
+			"suffix": "",
+			"unicodes": "U+0000-00FF,U+0131,U+0152-0153,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2190-21FF,U+2212,U+2215,U+FEFF,U+FFFD"
+		},
+		"latin-ext": {
+			"suffix": "-ext",
+			"unicodes": "U+0100-0130,U+0132-0151,U+0154-024F,U+0259,U+1E00-1EFF,U+20A0-20AB,U+20AD-20CF,U+2100-2121,U+2123-214F"
+		}
+	},
 	"families": {
 		"figtree": {
 			"dir": "ofl/figtree",

@@ -40,8 +40,9 @@ const DOWNLOADS = {
 		'https://downloads.wordpress.org/plugin/theme-check.latest-stable.zip',
 	'plugin-check.zip':
 		'https://downloads.wordpress.org/plugin/plugin-check.latest-stable.zip',
+	// Feste Version: WP-CLI 2.13 kennt `i18n make-json --no-purge` nicht mehr (CI-Lauf 46704790442).
 	'wp-cli.phar':
-		'https://raw.githubusercontent.com/wp-cli/builds/gh-pages/phar/wp-cli.phar',
+		'https://github.com/wp-cli/wp-cli/releases/download/v2.12.0/wp-cli-2.12.0.phar',
 };
 
 function run( cmd, args, opts = {} ) {
@@ -113,6 +114,11 @@ function setup() {
 			path.join( ROOT, 'plugins/wir-mittendrin-core' ),
 			path.join( content, 'plugins/wir-mittendrin-core' ),
 		],
+		// Kind-Theme nur für den E2E-Test T-E2E-CHILD-THEME (Paket 8-1).
+		[
+			path.join( ROOT, 'tests/e2e/fixtures/themes/wir-mittendrin-kind' ),
+			path.join( content, 'themes/wir-mittendrin-kind' ),
+		],
 	];
 	for ( const [ src, dest ] of links ) {
 		if ( ! fs.existsSync( dest ) ) {
@@ -122,7 +128,11 @@ function setup() {
 	// Test-Hilfen für E2E: Hinweis eines „fremden“ Plugins (nur mit Parameter aktiv) und
 	// Versand an den SMTP-Testempfänger (nur wenn er läuft).
 	fs.mkdirSync( path.join( content, 'mu-plugins' ), { recursive: true } );
-	for ( const name of [ 'vw-e2e-notice.php', 'vw-e2e-mail.php' ] ) {
+	for ( const name of [
+		'vw-e2e-notice.php',
+		'vw-e2e-mail.php',
+		'vw-e2e-rtl.php',
+	] ) {
 		const target = path.join( content, 'mu-plugins', name );
 		if ( ! fs.existsSync( target ) ) {
 			fs.symlinkSync(

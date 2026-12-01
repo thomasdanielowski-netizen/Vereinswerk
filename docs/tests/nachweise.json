@@ -1,0 +1,216 @@
+{
+	"_hinweis": "Zuordnung Test-ID → Nachweis für Tests, deren ID nicht wörtlich im Testcode steht. Geprüft von tools/projekt/check-testnachweise.py (npm run check). Ein Eintrag ist entweder {\"datei\": Pfad, \"enthaelt\": Text} oder {\"job\": CI-Job aus .github/workflows/ci.yml}.",
+	"phase9": [
+		"T-UNIT-UPDATE-COMPAT",
+		"T-UNIT-UPDATE-AUTO",
+		"T-UNIT-RELEASE-MANIFEST",
+		"T-E2E-INSTALL-ZIP",
+		"T-E2E-UPDATE",
+		"T-E2E-UPDATE-NEGATIVE"
+	],
+	"spaeter": {
+		"T-PERF-CACHE": "Paket 8-5: Seiten-Cache auf echtem Hosting (WP Super Cache, LiteSpeed)",
+		"T-UNIT-MIGRATION-SCHEMA": "zurückgestellt mit Freigabe 21 (Teil) vom 01.12.2026 bis zur ersten Änderung des Datenformats; bis dahin prüft der Update-Test (tools/update-test, CI-Job update-test) den Datenerhalt"
+	},
+	"nachweise": {
+		"T-UNIT-LINT-PHP": [
+			{
+				"job": "php-lint"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "PHPCompatibilityWP"
+			}
+		],
+		"T-UNIT-LINT-JS": [
+			{
+				"job": "js"
+			},
+			{
+				"datei": "package.json",
+				"enthaelt": "\"lint:js\""
+			},
+			{
+				"datei": "eslint.config.cjs"
+			}
+		],
+		"T-UNIT-LINT-CSS": [
+			{
+				"job": "js"
+			},
+			{
+				"datei": "package.json",
+				"enthaelt": "\"lint:css\""
+			}
+		],
+		"T-UNIT-THEMECHECK": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/local-env/check-packages.sh",
+				"enthaelt": "theme-check run"
+			},
+			{
+				"datei": "tools/check-theme-json.mjs",
+				"enthaelt": "schemas.wp.org"
+			}
+		],
+		"T-UNIT-PLUGINCHECK": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/local-env/check-packages.sh",
+				"enthaelt": "plugin check"
+			}
+		],
+		"T-UNIT-PATTERN-LINT": [
+			{
+				"datei": "tools/check-patterns.mjs"
+			},
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tests/e2e/specs/design-system.spec.js",
+				"enthaelt": "alle Theme-Patterns und Templates sind im Editor gültig"
+			}
+		],
+		"T-UNIT-REQUIREMENTS-SYNC": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/check-requirements.mjs",
+				"enthaelt": "DOC_SKIP"
+			}
+		],
+		"T-UNIT-I18N": [
+			{
+				"job": "packages"
+			},
+			{
+				"datei": "tools/i18n/fill_po.py",
+				"enthaelt": "sys.exit(1 if missing else 0)"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "WordPress.WP.I18n"
+			},
+			{
+				"datei": "tests/php/MediaTest.php",
+				"enthaelt": "test_plugin_texts_are_translated"
+			}
+		],
+		"T-UNIT-BUILD-ZIP": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/check-zip.mjs"
+			},
+			{
+				"datei": "tools/build-zip.mjs",
+				"enthaelt": "EXCLUDE"
+			},
+			{
+				"job": "packages"
+			}
+		],
+		"T-UNIT-DESIGN-MANIFEST": [
+			{
+				"datei": "schemas/design.schema.json"
+			},
+			{
+				"datei": "tools/check-theme-json.mjs",
+				"enthaelt": "validateManifest"
+			},
+			{
+				"datei": "tests/php/DesignManifestTest.php"
+			},
+			{
+				"datei": "tests/php/CompletenessTest.php",
+				"enthaelt": "test_design_can_be_registered_by_filter"
+			}
+		],
+		"T-UNIT-HELP-INDEX": [
+			{
+				"datei": "tests/php/CompletenessTest.php",
+				"enthaelt": "test_every_setting_has_label_and_help"
+			}
+		],
+		"T-UNIT-CARD-EXCERPT": [
+			{
+				"datei": "tests/php/CardExcerptTest.php"
+			},
+			{
+				"datei": "tests/php/ContentModulesTest.php",
+				"enthaelt": "test_content_helpers"
+			}
+		],
+		"T-UNIT-OPTIMISTIC-LOCK": [
+			{
+				"datei": "tests/php/SettingsRestTest.php",
+				"enthaelt": "test_every_section_and_write_action_requires_current_etag"
+			},
+			{
+				"datei": "tests/php/AdminRestTest.php",
+				"enthaelt": "test_conflicting_draft_can_be_published_with_explicit_force"
+			},
+			{
+				"datei": "docs/projekt/ergaenzungen-freigaben.md",
+				"enthaelt": "Design-Entwurf ohne If-Match (T-UNIT-OPTIMISTIC-LOCK) | **reicht so"
+			}
+		],
+		"T-UNIT-BACKLOG-CONSISTENCY": [
+			{
+				"job": "checks"
+			},
+			{
+				"datei": "tools/projekt/check-backlog.py",
+				"enthaelt": "Katalog: Test-ID doppelt"
+			}
+		],
+		"T-E2E-PUBLISH-GUARD": [
+			{
+				"datei": "tests/e2e/specs/veroeffentlichungsschutz.spec.js"
+			},
+			{
+				"datei": "tests/php/PublishGuardRoutesTest.php"
+			},
+			{
+				"datei": "tests/e2e/specs/demo.spec.js",
+				"enthaelt": "T-E2E-DEMO-REMOVE"
+			}
+		],
+		"T-VIS-TRAD-COMPARE": [
+			{
+				"datei": "tools/migration/wir-mittendrin/compare.mjs",
+				"enthaelt": "--streng"
+			},
+			{
+				"datei": "tools/migration/wir-mittendrin/compare-ci.sh"
+			},
+			{
+				"job": "tradition-compare"
+			},
+			{
+				"datei": "docs/designs/abnahme/tradition-vergleich/bekannte-abweichungen.json"
+			}
+		],
+		"T-SEC-STATIC": [
+			{
+				"job": "php-lint"
+			},
+			{
+				"datei": "phpstan.neon.dist",
+				"enthaelt": "level: 6"
+			},
+			{
+				"datei": "phpcs.xml.dist",
+				"enthaelt": "WordPress"
+			}
+		]
+	}
+}

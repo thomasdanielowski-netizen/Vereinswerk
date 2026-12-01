@@ -43,13 +43,29 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: kontrastbericht, path: test-results/contrast/ }
-      - run: WIR_MITTENDRIN_PHASE=7 python3 tools/projekt/check-backlog.py
+      - run: WIR_MITTENDRIN_PHASE=8 python3 tools/projekt/check-backlog.py
+      - name: Nachweis je automatisiertem Test (Paket 8-1)
+        run: python3 tools/projekt/check-testnachweise.py
+      - name: Keine Daten des Referenzvereins im Produkt (T-UNIT-NO-HARDCODE)
+        run: node tools/check-no-hardcode.mjs
+      - name: Lizenzregister vollständig (T-UNIT-LICENSE-REGISTER)
+        run: node tools/check-licenses.mjs
+      - name: Hooks und REST-Routen dokumentiert, Hook-Referenz aktuell (T-UNIT-HOOKS-DOC)
+        run: node tools/check-hooks-doc.mjs
+      - name: Übersetzungen aktuell (T-UNIT-I18N, Texte aus den Design-Manifesten)
+        run: node tools/gen-manifest-strings.mjs --check
       - name: Reproduzierbarer ZIP-Build
         run: |
           node tools/build-zip.mjs
           sha256sum dist/*.zip > first.sha
           node tools/build-zip.mjs
           sha256sum -c first.sha
+      - name: Inhalt der Installationspakete (T-UNIT-BUILD-ZIP)
+        run: node tools/check-zip.mjs
+      - name: Vorlagenprüfung (T-UNIT-PATTERN-LINT)
+        run: node tools/check-patterns.mjs
+      - name: Handbücher (Bilder, Sprungmarken, Bezeichnungen der Oberfläche)
+        run: node tools/handbuch/check-handbuch.mjs
       - uses: actions/upload-artifact@v4
         with: { name: pakete, path: dist/ }
 
@@ -207,6 +223,40 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: demo-ganzseiten, path: test-results/visual/demo/ }
+      # Ungeklärter Hänger bei Lebensfreude (Läufe 46424584418, 46429641741, Phase 8-1):
+      # Protokoll des PHP-Servers und die Fehlerkontexte sichern, wenn der Job scheitert.
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: demo-fehlerkontext
+          path: |
+            .local/server.log
+            test-results/visual/demo-output/
+
+  # Phase 8-3 (Freigabe 19): Lighthouse gegen die vier Demo-Webseiten, mobil und am Computer.
+  # Nur die eigene CI, kein Upload. Dauerhaft berichtend (Entscheidung 01.12.2026): 29 von 32 im
+  # Budget, drei mobile LCP-Werte knapp darüber bleiben (BE-15, phase-8-performance.md §8); der Bericht
+  # liegt als Artefakt bei.
+  performance:
+    name: Performance (Lighthouse, Demo-Webseiten)
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run build
+      # Wie ein üblicher Webhoster: Text und HTML komprimiert (Budgets gelten für gzip).
+      - run: WIR_MITTENDRIN_COMPRESS=1 npm run env:start
+      - name: Lighthouse, 4 Designs × 4 Seiten × mobil/Computer (T-PERF-LIGHTHOUSE)
+        run: WP_BASE_URL=http://localhost:8889 node tools/perf/lighthouse.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: lighthouse, path: test-results/perf/ }
 
   ux:
     name: UX-Entwürfe (Build, axe, Tastaturabläufe)
@@ -235,8 +285,102 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node tools/build-zip.mjs
+      - name: Secret-Scan der Installationspakete (T-SEC-SECRETS)
+        run: node tools/check-secrets.mjs --dist
       - run: node tools/local-env/local-env.mjs setup
       - run: tools/local-env/check-packages.sh
+      - name: Übersetzungen vollständig und POT aktuell (T-UNIT-I18N)
+        run: |
+          npm run i18n
+          git diff --exit-code -I 'POT-Creation-Date' -I '^#: ' -- '*.po' '*.pot'
+
+  # Paket 8-1 (A43.28, A46.34): Update einer bestehenden Vereinswebseite auf den aktuellen Stand,
+  # wie im Alltag per ZIP „Ersetzen“. Die alten Pakete werden aus dem Commit der Auslieferung
+  # nachgebaut: 0.9.0 = b7c755c (beide Pakete byte-genau), 0.10.3 = 9a3424a (Theme byte-genau;
+  # das ausgelieferte Core-Paket trug veraltete Block-Versionen, sonst identisch).
+  update-test:
+    name: Update-Test (0.9.0 und 0.10.3 → aktuell)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - uses: actions/cache@v4
+        with:
+          path: .local/update-zips/0.9.0
+          key: update-zips-b7c755c
+      - uses: actions/cache@v4
+        with:
+          path: .local/update-zips/0.10.3
+          key: update-zips-9a3424a
+      - name: Pakete der älteren Versionen nachbauen
+        run: |
+          for spec in 0.9.0:b7c755c 0.10.3:9a3424a; do
+            v="${spec%%:*}"; c="${spec##*:}"; out="$PWD/.local/update-zips/$v"
+            if ls "$out"/wir-mittendrin-core-*.zip >/dev/null 2>&1; then continue; fi
+            git worktree add "../alt-$v" "$c"
+            (cd "../alt-$v" && npm ci --no-audit --no-fund && npm run build && node tools/build-zip.mjs)
+            mkdir -p "$out" && cp "../alt-$v"/dist/wir-mittendrin-*"$v".zip "$out"/
+          done
+          ls -l .local/update-zips/*
+      - run: npm ci
+      - run: npm run build
+      - run: WIR_MITTENDRIN_DIST=.local/update-zips/aktuell node tools/build-zip.mjs
+      - run: node tools/local-env/local-env.mjs setup
+      - name: Update 0.9.0 → aktuell
+        run: tools/update-test/update-test.sh .local/update-zips/0.9.0 .local/update-zips/aktuell
+      - name: Update 0.10.3 → aktuell
+        run: tools/update-test/update-test.sh .local/update-zips/0.10.3 .local/update-zips/aktuell
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: update-test, path: test-results/update-test/ }
+
+  # T-VIS-TRAD-COMPARE (Freigabe 21 Teil): Design Tradition mit dem Importpaket gegen die
+  # gespeicherten Referenzaufnahmen aus Phase 1b (die Live-Seite wird nicht abgerufen). Scheitert bei
+  # neuen Abweichungen außerhalb der begründeten (A1–A19) und der bekannten offenen.
+  tradition-compare:
+    name: Tradition-Vergleich (Demo gegen Referenz Phase 1b)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', extensions: 'sodium, pdo_sqlite, gd', coverage: none }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: node tools/local-env/local-env.mjs setup
+      - name: Vergleich (streng)
+        run: tools/migration/wir-mittendrin/compare-ci.sh --demo --streng
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tradition-vergleich
+          path: |
+            .local/compare/
+            docs/designs/abnahme/tradition-vergleich/
+
+  # Phase 8-2 (Freigabe 19): Abhängigkeiten und Zugangsdaten, ohne fremde Dienste außer den
+  # Paketregistern selbst (Advisory-Datenbanken von Packagist und npm).
+  security:
+    name: Sicherheit (Abhängigkeiten, Secret-Scan)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with: { php-version: '8.3', coverage: none, tools: composer }
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc }
+      - name: Bekannte Schwachstellen in PHP-Abhängigkeiten (T-SEC-DEPS)
+        run: composer audit --no-interaction --locked
+      - name: Bekannte Schwachstellen in ausgelieferten npm-Abhängigkeiten (T-SEC-DEPS)
+        run: npm audit --omit=dev --audit-level=low
+      - name: Secret-Scan des Repositorys (T-SEC-SECRETS)
+        run: node tools/check-secrets.mjs
 
   # Seit Teilphase 6b blockierend (ADR-024): Aktivierung und Formularmodul auf MariaDB.
   wp-env-mariadb:

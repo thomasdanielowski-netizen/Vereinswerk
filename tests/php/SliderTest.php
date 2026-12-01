@@ -11,6 +11,8 @@ use WirMittendrin\Kernel\V1\Kernel;
 use WirMittendrin\Theme\Design\Effects;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-SLIDER-ATTR.
+ *
  * @covers \WirMittendrin\Core\Blocks\Blocks
  */
 class SliderTest extends WP_UnitTestCase {

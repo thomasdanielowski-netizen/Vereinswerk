@@ -1,0 +1,26 @@
+// Kontakt in Einfacher Sprache. Format: LIESMICH.md
+// Das Formular selbst kommt aus „Wir-mittendrin Core“; seine Beschriftungen stehen in Alltagssprache.
+== banner Gruppe-mit-Luftballons.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Kontakt zum Verein
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+== spalten-oben
+## Schreiben Sie uns!
+Sie haben eine Frage? Oder Sie möchten uns etwas sagen? Dann schreiben Sie uns hier eine Nachricht.
+
+Schreiben Sie Ihren Namen, Ihre E-Mail-Adresse und Ihre Nachricht in das Formular. Felder mit Stern müssen Sie ausfüllen. Dann schicken Sie das Formular ab. Wir antworten Ihnen per E-Mail.
+[formular: contact]
+--
+## Zum Herunterladen
+Hier können Sie zwei Dokumente herunterladen:
+- **Mitgliedsantrag:** Mit diesem Formular werden Sie Mitglied in unserem Verein.
+- **Einverständniserklärung Foto:** Mit dieser Erklärung sagen Sie, ob wir Fotos von Ihnen machen und zeigen dürfen.
+[downloads: Mietgliedsantrag_neu_03.11.2025_mit_Eintragsfeldern_11.05.pdf = Mitgliedsantrag; Einverstaendniserklaerung_zu_Fotoaufnahmen.pdf = Einverständniserklärung Foto]
+
+Sie möchten Mitglied werden? [Alles zur Mitgliedschaft](/mitglied-werden-einfache-sprache/)

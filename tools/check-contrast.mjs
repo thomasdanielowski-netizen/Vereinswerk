@@ -13,6 +13,8 @@
  * wählbar (Entscheidung A3): Ihre Unterschreitungen erscheinen als Warnung, nicht als Fehler.
  *
  * Ausgabe: Konsole, test-results/contrast/report.md und (mit --write-docs) docs/designs/kontrast.md.
+ *
+ * Test-IDs (Testkatalog): T-UNIT-CONTRAST, T-A11Y-CONTRAST.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -89,6 +91,14 @@ function pairs( data ) {
 		'Markenwort in Überschrift (H2) auf base',
 		C( 'brandword--heading' ),
 		P( 'base' ),
+		'heading',
+		C( 'heading--level-2' )
+	);
+	// Abschnitt „alternativ“ (Befund A-1, Phase 8): eigenes Token heading-alt.
+	add(
+		'Markenwort in Überschrift (H2) auf base-alt',
+		C( 'brandword--heading-alt' ),
+		P( 'base-alt' ),
 		'heading',
 		C( 'heading--level-2' )
 	);

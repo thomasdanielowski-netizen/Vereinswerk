@@ -167,9 +167,38 @@ final class Importer {
 	}
 
 	/**
+	 * Bildqualität der Zwischengrößen von Demo-Bildern (P-5, Freigabe 20). WordPress nimmt für WebP
+	 * sonst 86. Die Demo-Fotos sind damit in 768 px 110–190 KB groß; auf der simulierten
+	 * Mobilverbindung liegt der LCP dann über 2,5 s (Phase 8-3). Gilt nur während des Demo-Imports;
+	 * Bilder, die ein Verein selbst hochlädt, bleiben unverändert.
+	 */
+	public const IMAGE_QUALITY = 70;
+
+	/**
+	 * Qualität für Demo-Bilder (Filter `wp_editor_set_quality`, nur während media()).
+	 *
+	 * @return int
+	 */
+	public static function image_quality(): int {
+		return self::IMAGE_QUALITY;
+	}
+
+	/**
 	 * Bilder und Dokumente in die Mediathek übernehmen.
 	 */
 	private function media(): void {
+		add_filter( 'wp_editor_set_quality', array( self::class, 'image_quality' ), 20 );
+		try {
+			$this->media_files();
+		} finally {
+			remove_filter( 'wp_editor_set_quality', array( self::class, 'image_quality' ), 20 );
+		}
+	}
+
+	/**
+	 * Dateien des Sets einzeln übernehmen.
+	 */
+	private function media_files(): void {
 		foreach ( (array) ( $this->manifest['media'] ?? array() ) as $key => $info ) {
 			$file = (string) ( $info['file'] ?? '' );
 			$path = realpath( $this->manifest['dir'] . '/' . $file );
@@ -587,19 +616,78 @@ final class Importer {
 		if ( '' !== $file ) {
 			$path = realpath( $this->manifest['dir'] . '/' . $file );
 			if ( $path && str_starts_with( $path, (string) realpath( $this->manifest['dir'] ) ) && is_readable( $path ) ) {
-				return $this->render( (string) file_get_contents( $path ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
+				return $this->image_ids( $this->render( (string) file_get_contents( $path ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- lokale Datei des Plugins.
 			}
 			return '';
 		}
 		$text = (string) ( $item['content'] ?? '' );
 		if ( '' === $text || str_contains( $text, '<!-- wp:' ) ) {
-			return $this->render( $text );
+			return $this->image_ids( $this->render( $text ) );
 		}
 		$out = '';
 		foreach ( preg_split( "/\n\s*\n/", trim( $text ) ) as $paragraph ) {
 			$out .= "<!-- wp:paragraph -->\n<p>" . esc_html( trim( $paragraph ) ) . "</p>\n<!-- /wp:paragraph -->\n\n";
 		}
 		return trim( $out );
+	}
+
+	/**
+	 * Bild- und Cover-Blöcke der Demo mit ihrem Anhang verknüpfen (`id` und `wp-image-<ID>`),
+	 * wie beim Einfügen im Editor. Erst damit ergänzt WordPress `srcset`, Größen und verzögertes
+	 * Laden; ohne lud die Startseite mobil 1,2 MB Bilder in voller Größe (Phase 8-3).
+	 *
+	 * @param string $content Blockinhalt.
+	 */
+	private function image_ids( string $content ): string {
+		if ( ! str_contains( $content, '<!-- wp:image' ) && ! str_contains( $content, '<!-- wp:cover' ) ) {
+			return $content;
+		}
+		$ids = array();
+		foreach ( (array) ( $this->map['media'] ?? array() ) as $media ) {
+			foreach ( array( 'large', 'url' ) as $key ) {
+				if ( ! empty( $media[ $key ] ) && ! empty( $media['id'] ) ) {
+					$ids[ (string) $media[ $key ] ] = (int) $media['id'];
+				}
+			}
+		}
+		if ( array() === $ids ) {
+			return $content;
+		}
+		$walk = function ( array $blocks ) use ( &$walk, $ids ): array {
+			foreach ( $blocks as $i => $block ) {
+				if ( ! empty( $block['innerBlocks'] ) ) {
+					$blocks[ $i ]['innerBlocks'] = $walk( $block['innerBlocks'] );
+				}
+				$name = (string) ( $block['blockName'] ?? '' );
+				if ( ! in_array( $name, array( 'core/image', 'core/cover' ), true ) || ! empty( $block['attrs']['id'] ) ) {
+					continue;
+				}
+				$url = (string) ( 'core/cover' === $name ? ( $block['attrs']['url'] ?? '' ) : '' );
+				if ( '' === $url && preg_match( '/<img[^>]*\ssrc="([^"]+)"/', (string) $block['innerHTML'], $m ) ) {
+					$url = html_entity_decode( $m[1] );
+				}
+				$id = $ids[ $url ] ?? 0;
+				if ( ! $id ) {
+					continue;
+				}
+				$blocks[ $i ]['attrs']['id'] = $id;
+				$add                         = static function ( string $html ) use ( $id ): string {
+					$tags = new \WP_HTML_Tag_Processor( $html );
+					if ( $tags->next_tag( array( 'tag_name' => 'IMG' ) ) ) {
+						$tags->add_class( 'wp-image-' . $id );
+					}
+					return $tags->get_updated_html();
+				};
+				$blocks[ $i ]['innerHTML']   = $add( (string) $block['innerHTML'] );
+				foreach ( (array) $block['innerContent'] as $j => $part ) {
+					if ( is_string( $part ) && str_contains( $part, '<img' ) ) {
+						$blocks[ $i ]['innerContent'][ $j ] = $add( $part );
+					}
+				}
+			}//end foreach
+			return $blocks;
+		};
+		return serialize_blocks( $walk( parse_blocks( $content ) ) );
 	}
 
 	/**

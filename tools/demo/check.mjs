@@ -11,6 +11,8 @@
  *
  * Aufruf: WPDIR=<Pfad zu WordPress> node tools/demo/check.mjs <Basis-URL> [set …]
  * Anmeldung: admin / password (nur Testinstallationen).
+ *
+ * Test-IDs (Testkatalog): T-E2E-DEMO-IMPORT.
  */
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';

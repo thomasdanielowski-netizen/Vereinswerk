@@ -430,6 +430,7 @@
 			},
 			"brandword": {
 				"heading": "var(--wp--preset--color--accent-strong)",
+				"heading-alt": "var(--wp--custom--brandword--heading)",
 				"text": "var(--wp--preset--color--accent-strong)",
 				"weight": "700"
 			},

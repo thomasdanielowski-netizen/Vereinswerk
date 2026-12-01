@@ -10,6 +10,8 @@ use WirMittendrin\Kernel\V1\Kernel;
 use WirMittendrin\Theme\Design\Blog;
 
 /**
+ * Test-IDs (Testkatalog): T-PERF-QUERIES.
+ *
  * @covers \WirMittendrin\Theme\Design\Blog
  */
 class BlogTest extends WP_UnitTestCase {

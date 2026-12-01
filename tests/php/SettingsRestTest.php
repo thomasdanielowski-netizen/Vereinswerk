@@ -116,4 +116,30 @@ class SettingsRestTest extends WP_Test_REST_TestCase {
 		$request = new WP_REST_Request( 'GET', '/wir-mittendrin/v1/settings-index' );
 		$this->assertSame( 401, rest_get_server()->dispatch( $request )->get_status() );
 	}
+	/**
+	 * T-UNIT-OPTIMISTIC-LOCK (Paket 8-1): Jeder Einstellungsbereich und jede schreibende Aktion
+	 * verlangt das ETag; ein veraltetes ETag ergibt 409, nichts wird überschrieben.
+	 */
+	public function test_every_section_and_write_action_requires_current_etag(): void {
+		wp_set_current_user( $this->admin );
+		$sections = array_keys( \WirMittendrin\Kernel\V1\Kernel::instance()->registry->sections() );
+		$this->assertGreaterThanOrEqual( 10, count( $sections ) );
+		foreach ( $sections as $section ) {
+			$get = $this->request( 'GET', "/{$section}" );
+			$this->assertSame( 200, $get->get_status(), $section );
+			$etag = $get->get_data()['etag'];
+			foreach ( array(
+				'PATCH' => '',
+				'POST'  => '/publish',
+			) as $method => $suffix ) {
+				$this->assertSame( 428, $this->request( $method, "/{$section}{$suffix}", array( 'values' => array() ) )->get_status(), "{$method} {$section}{$suffix} ohne ETag" );
+			}
+			foreach ( array( '/discard', '/reset' ) as $suffix ) {
+				$this->assertSame( 428, $this->request( 'POST', "/{$section}{$suffix}", array( 'keys' => array() ) )->get_status(), "POST {$section}{$suffix} ohne ETag" );
+			}
+			$stale = $this->request( 'PATCH', "/{$section}", array( 'values' => array() ), 'veraltet-' . $etag );
+			$this->assertSame( 409, $stale->get_status(), "{$section}: veraltetes ETag" );
+			$this->assertSame( $etag, $this->request( 'GET', "/{$section}" )->get_data()['etag'], "{$section}: nichts verändert" );
+		}
+	}
 }

@@ -9,6 +9,8 @@
 use WirMittendrin\Theme\Design\DesignManager;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-DESIGN-SNAPSHOT, T-UNIT-PREVIEW-NOWRITE.
+ *
  * @covers \WirMittendrin\Theme\Design\DesignManager
  */
 class DesignManagerTest extends WP_UnitTestCase {

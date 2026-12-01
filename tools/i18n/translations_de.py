@@ -33,7 +33,7 @@ DE = {
 'International bank account number. It is checked for typing errors when you save.':'Internationale Kontonummer. Beim Speichern wird sie auf Tippfehler geprüft.',
 'BIC':'BIC',
 'The IBAN seems to contain a typing error (the check digits do not match). Please compare it with your bank statement.':'Die IBAN enthält vermutlich einen Tippfehler (die Prüfziffern stimmen nicht). Bitte vergleiche sie mit deinem Kontoauszug.',
-'The BIC must have 8 or 11 characters, for example COLSDE33.':'Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel COLSDE33.',
+'The BIC must have 8 or 11 characters, for example MARKDEF1.':'Die BIC muss 8 oder 11 Zeichen haben, zum Beispiel MARKDEF1.',
 'This settings area does not exist.':'Diesen Einstellungsbereich gibt es nicht.',
 'The current state of the settings is missing. Please reload the page and try again.':'Der aktuelle Stand der Einstellungen fehlt. Bitte lade die Seite neu und versuche es noch einmal.',
 'Someone else':'Jemand anderes',
@@ -257,4 +257,9 @@ DE.update(MUSTER)
 from translations_de_7b import PHASE7B  # noqa: E402
 
 for _k, _v in PHASE7B.items():
+    DE.setdefault(_k, _v)
+
+from translations_de_8 import PHASE8  # noqa: E402
+
+for _k, _v in PHASE8.items():
     DE.setdefault(_k, _v)

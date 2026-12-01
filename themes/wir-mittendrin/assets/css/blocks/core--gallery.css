@@ -29,8 +29,17 @@
 }
 
 .wp-block-gallery.is-style-masonry > .wp-block-image img {
-	aspect-ratio: auto !important;
 	height: auto !important;
+}
+
+/*
+ * Eigenen Zuschnitt (Inline-Stil) aufheben: jedes Bild in seinem Format.
+ * Nicht bei `sizes="auto"`: Dort setzt der Browser `contain: size`, und
+ * ohne das Seitenverhältnis aus width/height würde das Bild flach (300 × 150).
+ */
+.wp-block-gallery.is-style-masonry > .wp-block-image
+img[style*="aspect-ratio"]:not([sizes^="auto" i]) {
+	aspect-ratio: auto !important;
 }
 
 /* Collage: ein großes Bild, die übrigen darum herum. */
@@ -116,6 +125,17 @@
 		padding: 0.25rem 0 0;
 		position: static;
 		text-shadow: none;
+	}
+
+	/*
+	 * Mit der Unterschrift unter dem Bild bestimmt das Bild seine Höhe selbst
+	 * (Breite und Seitenverhältnis). Sonst schrumpfen Bilder mit `sizes="auto"`
+	 * (WordPress bei Bildern, die erst beim Scrollen laden; der Browser setzt
+	 * dafür `contain: size`) in der Flex-Spalte von Core auf 0 px.
+	 */
+	.wp-block-gallery.has-nested-images.is-cropped figure.wp-block-image:not(#individual-image) img {
+		flex: 0 0 auto;
+		height: auto;
 	}
 }
 

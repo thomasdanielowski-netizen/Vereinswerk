@@ -259,16 +259,18 @@ final class AdminShell {
 						continue;
 					}
 					$seen[ $src ] = true;
+					$range        = preg_replace( '/[^0-9A-Fa-fU+,\- ]/', '', (string) ( $face['unicodeRange'] ?? '' ) );
 					$css         .= sprintf(
-						'@font-face{font-family:"%s";font-style:%s;font-weight:%s;font-display:swap;src:url("%s") format("woff2");}',
+						'@font-face{font-family:"%s";font-style:%s;font-weight:%s;font-display:swap;src:url("%s") format("woff2");%s}',
 						esc_attr( (string) ( $face['fontFamily'] ?? '' ) ),
 						esc_attr( (string) ( $face['fontStyle'] ?? 'normal' ) ),
 						esc_attr( (string) ( $face['fontWeight'] ?? '400' ) ),
-						esc_url( Theme::url( substr( $src, 7 ) ) )
+						esc_url( Theme::url( substr( $src, 7 ) ) ),
+						'' === $range ? '' : 'unicode-range:' . $range . ';'
 					);
 				}
 			}
-		}
+		}//end foreach
 		return $css;
 	}
 

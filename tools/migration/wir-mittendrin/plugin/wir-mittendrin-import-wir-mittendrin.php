@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Wir-mittendrin – Import „Wir mittendrin e. V.“ (nur Testinstallation)
- * Description:       Legt die Inhalte der bisherigen Vereinsseite www.wir-mittendrin.de mit den Wir-mittendrin-Bausteinen an (Seiten, Förderprojekte, Vorstand, Spendenbox, Kontaktformular, Downloads, Menü, Vereinsdaten, Logo, Design „Tradition“). Werkzeuge › Wir mittendrin importieren. Nur für Testinstallationen.
+ * Description:       Legt die Inhalte der bisherigen Vereinsseite www.wir-mittendrin.de mit den Wir-mittendrin-Bausteinen an (Seiten, Förderprojekte, Vorstand, Spendenbox, Kontaktformular, Downloads, Menü, Vereinsdaten, Logo, Design „Tradition“) und dazu jede Seite und jedes Förderprojekt als Entwurf in Einfacher und Leichter Sprache. Werkzeuge › Wir mittendrin importieren. Nur für Testinstallationen.
  * Version:           {{version}}
  * Requires at least: 7.1
  * Requires PHP:      8.3
@@ -15,6 +15,10 @@
  * den Demo-Webseiten (ADR-021): Vorschau, nur Unverändertes und nirgends Verwendetes, Inhalte in
  * den Papierkorb, Bilder erst nach einer zweiten Bestätigung; Startseite, Logo, Titel, Design und
  * Einstellungen gehen auf den Stand vor dem Import zurück.
+ *
+ * Ab 0.10.3.1: Fassungen in Einfacher und Leichter Sprache als eigene Seiten, über die vorhandene
+ * Zuordnung des Plugins „Wir-mittendrin Core“ (Seiten-Meta der Originalseite) verknüpft. Bestehende
+ * Importe lassen sich um fehlende Fassungen ergänzen, ohne Originale, Menü oder Startseite zu ändern.
  *
  * @package WirMittendrin
  */
@@ -182,7 +186,7 @@ function wir_mittendrin_import_convert(): void {
  */
 function wir_mittendrin_import_render( string $content, array $map ): string {
 	return (string) preg_replace_callback(
-		'/\{\{(img|id|url|form|block|home|theme|page)(?::([^}]+))?\}\}/',
+		'/\{\{(img|id|url|form|block|home|theme|page|project)(?::([^}]+))?\}\}/',
 		static function ( array $m ) use ( $map ): string {
 			$key = $m[2] ?? '';
 			switch ( $m[1] ) {
@@ -201,6 +205,21 @@ function wir_mittendrin_import_render( string $content, array $map ): string {
 						return (string) get_permalink( $map['pages'][ $key ] );
 					}
 					return empty( $map['final'] ) ? $m[0] : home_url( user_trailingslashit( $key, 'page' ) );
+				case 'project':
+					// Förderprojekt (Rückverweis aus den Sprachfassungen): angelegtes oder vorhandenes Projekt.
+					$project = (int) ( $map['projects'][ $key ] ?? 0 );
+					if ( ! $project ) {
+						$found   = get_posts(
+							array(
+								'post_type'      => 'vw_project',
+								'name'           => $key,
+								'posts_per_page' => 1,
+								'fields'         => 'ids',
+							)
+						);
+						$project = (int) ( $found[0] ?? 0 );
+					}
+					return $project ? (string) get_permalink( $project ) : home_url( '/' );
 				case 'home':
 					return untrailingslashit( home_url() );
 				case 'theme':
@@ -223,6 +242,296 @@ function wir_mittendrin_import_store( string $section, array $values ): void {
 	$values = array_merge( $store->effective( $section ), $values );
 	$etag   = $store->save_draft( $section, $values, $store->etag( $section ) );
 	$store->publish( $section, $etag );
+}
+
+/**
+ * Ein Bild oder Dokument des Pakets in die Mediathek legen und markieren.
+ *
+ * @param string              $name Dateiname im Paket.
+ * @param array<string,mixed> $info Alternativtext.
+ * @return int|WP_Error
+ */
+function wir_mittendrin_import_medium( string $name, array $info ) {
+	$tmp = wp_tempnam( $name );
+	copy( __DIR__ . '/medien/' . $name, $tmp );
+	$id = media_handle_sideload(
+		array(
+			'name'     => $name,
+			'tmp_name' => $tmp,
+		),
+		0,
+		pathinfo( $name, PATHINFO_FILENAME )
+	);
+	if ( is_wp_error( $id ) ) {
+		return $id;
+	}
+	update_post_meta( $id, WIR_MITTENDRIN_IMPORT_META, WIR_MITTENDRIN_IMPORT_SOURCE );
+	update_post_meta( $id, '_wir_mittendrin_import_name', $name );
+	if ( ! empty( $info['alt'] ) ) {
+		update_post_meta( $id, '_wp_attachment_image_alt', $info['alt'] );
+	}
+	return (int) $id;
+}
+
+/**
+ * Adressen eines Mediums für die Platzhalter.
+ *
+ * @param int $id Anhang.
+ * @return array{id:int,url:string,large:string}
+ */
+function wir_mittendrin_import_media_entry( int $id ): array {
+	$large = wp_get_attachment_image_url( $id, 'large' );
+	return array(
+		'id'    => $id,
+		'url'   => (string) wp_get_attachment_url( $id ),
+		'large' => (string) ( $large ? $large : wp_get_attachment_url( $id ) ),
+	);
+}
+
+/**
+ * Vorhandene Seite mit dieser Adresse (nicht im Papierkorb): zuerst aus diesem Import, sonst
+ * irgendeine – etwa eine übernommene oder selbst angelegte Seite gleicher Adresse.
+ *
+ * @param string $slug Adresse.
+ */
+function wir_mittendrin_import_find_page( string $slug ): int {
+	$ids = get_posts(
+		array(
+			'post_type'      => 'page',
+			'post_status'    => array( 'publish', 'draft', 'pending', 'private', 'future' ),
+			'name'           => $slug,
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+			'meta_key'       => '_wir_mittendrin_demo', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => WIR_MITTENDRIN_IMPORT_SET, // phpcs:ignore WordPress.DB.SlowDBQuery
+		)
+	);
+	if ( $ids ) {
+		return (int) $ids[0];
+	}
+	$page = get_page_by_path( $slug, OBJECT, 'page' );
+	return ( $page instanceof WP_Post && 'trash' !== $page->post_status ) ? (int) $page->ID : 0;
+}
+
+/**
+ * Sprachfassungen anlegen und der Originalseite zuordnen.
+ *
+ * - Eine von dir geänderte Fassung aus einem früheren Import wird übernommen, nicht doppelt angelegt.
+ * - Die Zuordnung (Seiten-Meta der Originalseite, Plugin „Wir-mittendrin Core“) wird nur gesetzt,
+ *   wenn sie leer ist oder auf eine gelöschte Seite zeigt. Eine eigene Zuordnung bleibt.
+ * - Förderprojekte haben keine Zuordnung (sie gibt es nur für Seiten); ihre Fassungen verlinken
+ *   das Projekt im Text.
+ *
+ * @param list<array<string,mixed>> $pages    Sprachfassungen aus dem Paket.
+ * @param array<string,mixed>       $map      Platzhalter; neue Seiten kommen unter `pages` hinzu.
+ * @param int[]                     $posts    Angelegte Einträge (für den zweiten Durchgang).
+ * @param string[]                  $warnings Hinweise.
+ * @return array{pages:int,assigned:int,originals:int[]}
+ */
+function wir_mittendrin_import_languages( array $pages, array &$map, array &$posts, array &$warnings ): array {
+	$keys      = array(
+		'simple' => \WirMittendrin\Core\Modules\LanguageVersions::META_SIMPLE,
+		'easy'   => \WirMittendrin\Core\Modules\LanguageVersions::META_EASY,
+	);
+	$count     = 0;
+	$assigned  = 0;
+	$originals = array();
+	foreach ( $pages as $page ) {
+		$id = wir_mittendrin_import_kept( 'page', $page['slug'] );
+		if ( $id ) {
+			$warnings[] = 'Seite „' . $page['title'] . '“ aus dem früheren Import behalten (von dir geändert).';
+		} else {
+			$id = wir_mittendrin_import_insert(
+				array(
+					'post_type'     => 'page',
+					'post_name'     => $page['slug'],
+					'post_title'    => $page['title'],
+					'post_content'  => wir_mittendrin_import_render( $page['content'], $map ),
+					'page_template' => $page['template'] ?? '',
+				)
+			);
+			++$count;
+		}
+		$posts[]                       = $id;
+		$map['pages'][ $page['slug'] ] = $id;
+
+		$original = (string) $page['original'];
+		if ( str_starts_with( $original, 'project:' ) || ! isset( $keys[ $page['form'] ] ) ) {
+			continue;
+		}
+		$target = (int) ( $map['pages'][ $original ] ?? wir_mittendrin_import_find_page( $original ) );
+		if ( ! $target ) {
+			$warnings[] = 'Seite „' . $page['title'] . '“: Originalseite „' . $original . '“ fehlt, keine Zuordnung.';
+			continue;
+		}
+		$ours = WIR_MITTENDRIN_IMPORT_SOURCE === get_post_meta( $target, WIR_MITTENDRIN_IMPORT_META, true )
+			|| WIR_MITTENDRIN_IMPORT_SET === get_post_meta( $target, '_wir_mittendrin_demo', true );
+		if ( ! $ours ) {
+			// Übernommene oder eigene Seite: nichts daran ändern. Zuordnen lässt sie sich in der Seite selbst.
+			$warnings[] = 'Seite „' . get_the_title( $target ) . '“ gehört dir; die Fassung „' . $page['title'] . '“ ist angelegt, aber nicht zugeordnet.';
+			continue;
+		}
+		$current = (int) get_post_meta( $target, $keys[ $page['form'] ], true );
+		if ( $current && $current !== $id && get_post( $current ) && 'trash' !== get_post_status( $current ) ) {
+			$warnings[] = 'Seite „' . get_the_title( $target ) . '“ hat schon eine eigene Fassung in ' . ( 'easy' === $page['form'] ? 'Leichter' : 'Einfacher' ) . ' Sprache; Zuordnung bleibt.';
+			continue;
+		}
+		if ( $current !== $id ) {
+			update_post_meta( $target, $keys[ $page['form'] ], $id );
+			++$assigned;
+		}
+		$originals[] = $target;
+	}//end foreach
+	return array(
+		'pages'     => $count,
+		'assigned'  => $assigned,
+		'originals' => array_values( array_unique( $originals ) ),
+	);
+}
+
+/**
+ * Sprachfassungen des Pakets, die in dieser Installation fehlen (z. B. nach einem Import mit 0.10.3).
+ *
+ * @return list<array<string,mixed>>
+ */
+function wir_mittendrin_import_languages_missing(): array {
+	return array_values(
+		array_filter(
+			(array) ( wir_mittendrin_import_site()['language_pages'] ?? array() ),
+			static fn( array $page ): bool => 0 === wir_mittendrin_import_find_page( (string) $page['slug'] )
+		)
+	);
+}
+
+/**
+ * Bestehenden Import um fehlende Sprachfassungen ergänzen. Legt nur Fehlendes an, setzt nur leere
+ * Zuordnungen und schaltet die Werkzeugleiste ein; Originale, Menü, Startseite, Medien und übrige
+ * Einstellungen bleiben unverändert. Der Zustand für das Entfernen wird um die Werkzeugleiste ergänzt.
+ *
+ * @return array{created:array<string,int>,warnings:string[]}
+ */
+function wir_mittendrin_import_supplement(): array {
+	$site     = wir_mittendrin_import_site();
+	$warnings = array();
+	$missing  = wir_mittendrin_import_languages_missing();
+	$map      = array(
+		'media'    => array(),
+		'forms'    => array(),
+		'blocks'   => array(),
+		'pages'    => array(),
+		'projects' => array(),
+	);
+	foreach ( \WirMittendrin\Core\Demo\DemoSets::items( WIR_MITTENDRIN_IMPORT_SET ) as $post ) {
+		if ( 'attachment' === $post->post_type ) {
+			$name = (string) get_post_meta( $post->ID, '_wir_mittendrin_import_name', true );
+			if ( '' !== $name ) {
+				$map['media'][ $name ] = wir_mittendrin_import_media_entry( $post->ID );
+			}
+		} elseif ( 'vw_form' === $post->post_type ) {
+			foreach ( (array) $site['forms'] as $form ) {
+				if ( $form['title'] === $post->post_title ) {
+					$map['forms'][ $form['key'] ] = $post->ID;
+				}
+			}
+		} elseif ( 'vw_project' === $post->post_type ) {
+			$map['projects'][ $post->post_name ] = $post->ID;
+		}
+	}
+	foreach ( (array) $site['pages'] as $page ) {
+		$id = wir_mittendrin_import_find_page( (string) $page['slug'] );
+		if ( $id ) {
+			$map['pages'][ $page['slug'] ] = $id;
+		}
+	}
+	foreach ( (array) ( $site['language_pages'] ?? array() ) as $page ) {
+		$id = wir_mittendrin_import_find_page( (string) $page['slug'] );
+		if ( $id ) {
+			$map['pages'][ $page['slug'] ] = $id;
+		}
+	}
+
+	// Medien, die eine Fassung braucht und die fehlen (gelöscht), wieder anlegen – nie doppelt.
+	foreach ( $missing as $page ) {
+		preg_match_all( '/\{\{(?:img|id|url):([^}]+)\}\}/', (string) $page['content'], $m );
+		foreach ( array_unique( $m[1] ) as $name ) {
+			if ( isset( $map['media'][ $name ] ) || ! isset( $site['media'][ $name ] ) ) {
+				continue;
+			}
+			require_once ABSPATH . 'wp-admin/includes/media.php';
+			require_once ABSPATH . 'wp-admin/includes/file.php';
+			require_once ABSPATH . 'wp-admin/includes/image.php';
+			$id = wir_mittendrin_import_medium( $name, (array) $site['media'][ $name ] );
+			if ( is_wp_error( $id ) ) {
+				$warnings[] = $name . ': ' . $id->get_error_message();
+				continue;
+			}
+			$map['media'][ $name ] = wir_mittendrin_import_media_entry( $id );
+		}
+	}
+
+	// Unveränderte Originale vorher merken: Die Zuordnung ist Seiten-Meta (`wm_*`) und zählt zum
+	// Fingerabdruck. Nur diese Seiten bekommen danach einen neuen Fingerabdruck.
+	$unchanged = array();
+	foreach ( $map['pages'] as $id ) {
+		$post = get_post( (int) $id );
+		if ( $post && WIR_MITTENDRIN_IMPORT_SET === get_post_meta( $post->ID, '_wir_mittendrin_demo', true ) && \WirMittendrin\Core\Demo\Fingerprint::unchanged( $post ) ) {
+			$unchanged[] = (int) $id;
+		}
+	}
+
+	$posts     = array();
+	$languages = wir_mittendrin_import_languages( $missing, $map, $posts, $warnings );
+
+	// Zweiter Durchgang für Links zwischen den neuen Fassungen.
+	$map['final'] = true;
+	// Ohne Revision: Sie würde die Zuordnung (`wm_*`) mitnehmen und beim Entfernen als Verwendung zählen.
+	add_filter( 'wp_revisions_to_keep', '__return_zero' );
+	foreach ( $posts as $post_id ) {
+		$post = get_post( $post_id );
+		if ( ! $post || ! str_contains( $post->post_content, '{{' ) || get_post_meta( $post->ID, WIR_MITTENDRIN_IMPORT_HASH, true ) !== wir_mittendrin_import_hash( $post ) ) {
+			continue;
+		}
+		wp_update_post(
+			wp_slash(
+				array(
+					'ID'           => $post->ID,
+					'post_content' => wir_mittendrin_import_render( $post->post_content, $map ),
+				)
+			)
+		);
+		update_post_meta( $post->ID, WIR_MITTENDRIN_IMPORT_HASH, wir_mittendrin_import_hash( get_post( $post->ID ) ) );
+	}
+	remove_filter( 'wp_revisions_to_keep', '__return_zero' );
+	foreach ( array_intersect( $unchanged, $languages['originals'] ) as $id ) {
+		\WirMittendrin\Core\Demo\Fingerprint::mark( (int) $id, WIR_MITTENDRIN_IMPORT_SET );
+	}
+
+	// Werkzeugleiste einschalten, vorherigen Stand für das Entfernen festhalten.
+	$state = \WirMittendrin\Core\Demo\DemoSets::state( WIR_MITTENDRIN_IMPORT_SET );
+	if ( isset( $site['toolbar'] ) && array() !== $state && ! isset( $state['settings']['toolbar'] ) ) {
+		$store  = \WirMittendrin\Kernel\V1\Kernel::instance()->store;
+		$before = $store->published( 'toolbar' );
+		try {
+			wir_mittendrin_import_store( 'toolbar', (array) $site['toolbar'] );
+			foreach ( $store->published( 'toolbar' ) as $key => $value ) {
+				if ( ( $before[ $key ] ?? null ) !== $value ) {
+					$state['settings']['toolbar'][ $key ]          = $value;
+					$state['settings_previous']['toolbar'][ $key ] = $before[ $key ] ?? null;
+				}
+			}
+			\WirMittendrin\Core\Demo\DemoSets::save_state( WIR_MITTENDRIN_IMPORT_SET, $state );
+		} catch ( Throwable $e ) {
+			$warnings[] = 'Werkzeugleiste: ' . $e->getMessage();
+		}
+	}
+	wir_mittendrin_import_convert();
+	return array(
+		'created'  => array(
+			'Sprachfassungen' => $languages['pages'],
+			'Zuordnungen'     => $languages['assigned'],
+		),
+		'warnings' => $warnings,
+	);
 }
 
 /**
@@ -250,10 +559,11 @@ function wir_mittendrin_import_import(): array {
 		'imported' => current_time( 'mysql' ),
 	);
 	$map      = array(
-		'media'  => array(),
-		'forms'  => array(),
-		'blocks' => array(),
-		'pages'  => array(),
+		'media'    => array(),
+		'forms'    => array(),
+		'blocks'   => array(),
+		'pages'    => array(),
+		'projects' => array(),
 	);
 
 	// Sprechende Adressen vor dem Anlegen, damit alle Links schon in der endgültigen Form entstehen.
@@ -265,32 +575,14 @@ function wir_mittendrin_import_import(): array {
 
 	// 1. Medien.
 	foreach ( $site['media'] as $name => $info ) {
-		$tmp = wp_tempnam( $name );
-		copy( __DIR__ . '/medien/' . $name, $tmp );
-		$id = media_handle_sideload(
-			array(
-				'name'     => $name,
-				'tmp_name' => $tmp,
-			),
-			0,
-			pathinfo( $name, PATHINFO_FILENAME )
-		);
+		$id = wir_mittendrin_import_medium( $name, (array) $info );
 		if ( is_wp_error( $id ) ) {
 			$warnings[] = $name . ': ' . $id->get_error_message();
 			continue;
 		}
-		update_post_meta( $id, WIR_MITTENDRIN_IMPORT_META, WIR_MITTENDRIN_IMPORT_SOURCE );
-		update_post_meta( $id, '_wir_mittendrin_import_name', $name );
-		if ( ! empty( $info['alt'] ) ) {
-			update_post_meta( $id, '_wp_attachment_image_alt', $info['alt'] );
-		}
 		$state['posts'][]      = $id;
-		$map['media'][ $name ] = array(
-			'id'    => $id,
-			'url'   => (string) wp_get_attachment_url( $id ),
-			'large' => (string) ( wp_get_attachment_image_url( $id, 'large' ) ? wp_get_attachment_image_url( $id, 'large' ) : wp_get_attachment_url( $id ) ),
-		);
-	}//end foreach
+		$map['media'][ $name ] = wir_mittendrin_import_media_entry( $id );
+	}
 
 	// 2. Formulare – Empfänger ist die Admin-Adresse dieser Installation, nie die des Vereins.
 	foreach ( $site['forms'] as $form ) {
@@ -356,11 +648,13 @@ function wir_mittendrin_import_import(): array {
 
 	// 5. Förderprojekte.
 	foreach ( $site['projects'] as $project ) {
-		if ( wir_mittendrin_import_kept( 'vw_project', $project['slug'] ) ) {
-			$warnings[] = 'Projekt „' . $project['title'] . '“ aus dem früheren Import behalten (von dir geändert).';
+		$kept = wir_mittendrin_import_kept( 'vw_project', $project['slug'] );
+		if ( $kept ) {
+			$map['projects'][ $project['slug'] ] = $kept;
+			$warnings[]                          = 'Projekt „' . $project['title'] . '“ aus dem früheren Import behalten (von dir geändert).';
 			continue;
 		}
-		$id               = wir_mittendrin_import_insert(
+		$id                                  = wir_mittendrin_import_insert(
 			array(
 				'post_type'    => 'vw_project',
 				'post_name'    => $project['slug'],
@@ -369,7 +663,8 @@ function wir_mittendrin_import_import(): array {
 				'post_content' => wir_mittendrin_import_render( $project['content'], $map ),
 			)
 		);
-		$state['posts'][] = $id;
+		$state['posts'][]                    = $id;
+		$map['projects'][ $project['slug'] ] = $id;
 		wp_set_object_terms( $id, $project['status'], 'vw_project_status' );
 		if ( isset( $map['media'][ $project['image'] ] ) ) {
 			set_post_thumbnail( $id, $map['media'][ $project['image'] ]['id'] );
@@ -397,9 +692,14 @@ function wir_mittendrin_import_import(): array {
 		wp_set_object_terms( $id, 'vorstand', 'vw_person_group' );
 	}
 
+	// 6a. Fassungen in Einfacher und Leichter Sprache (nicht im Menü), Zuordnung an der Originalseite.
+	$languages = wir_mittendrin_import_languages( (array) ( $site['language_pages'] ?? array() ), $map, $state['posts'], $warnings );
+
 	// 6b. Interne Links, deren Zielseite beim ersten Durchgang noch fehlte (synchronisierte Vorlagen,
 	// Seiten vor ihrer Zielseite). Behaltene, von dir geänderte Inhalte werden nicht angefasst.
 	$map['final'] = true;
+	// Ohne Revision: Sie würde die Zuordnung (`wm_*`) mitnehmen und beim Entfernen als Verwendung zählen.
+	add_filter( 'wp_revisions_to_keep', '__return_zero' );
 	foreach ( $state['posts'] as $post_id ) {
 		$post = get_post( $post_id );
 		if ( ! $post || ! str_contains( $post->post_content, '{{page:' ) ) {
@@ -418,6 +718,7 @@ function wir_mittendrin_import_import(): array {
 		);
 		update_post_meta( $post->ID, WIR_MITTENDRIN_IMPORT_HASH, wir_mittendrin_import_hash( get_post( $post->ID ) ) );
 	}
+	remove_filter( 'wp_revisions_to_keep', '__return_zero' );
 
 	// 7. Hauptmenü (Kopf- und Fußbereich nutzen das zuletzt angelegte Menü).
 	ksort( $menu );
@@ -456,7 +757,9 @@ function wir_mittendrin_import_import(): array {
 	}
 	$store  = \WirMittendrin\Kernel\V1\Kernel::instance()->store;
 	$before = array();
-	foreach ( array( 'organization', 'layout', 'donations' ) as $section ) {
+	// Werkzeugleiste mit „Einfache und Leichte Sprache“ (ab 0.10.3.1); vorheriger Stand für das Entfernen.
+	$sections = isset( $site['toolbar'] ) ? array( 'organization', 'layout', 'donations', 'toolbar' ) : array( 'organization', 'layout', 'donations' );
+	foreach ( $sections as $section ) {
 		$before[ $section ] = $store->published( $section );
 		// Platzhalter auch in Einstellungen auflösen (z. B. Knopf „Jetzt spenden“ im Kopfbereich).
 		array_walk_recursive(
@@ -509,6 +812,8 @@ function wir_mittendrin_import_import(): array {
 			'Formulare'                => count( $map['forms'] ),
 			'Synchronisierte Vorlagen' => count( $map['blocks'] ),
 			'Bilder und Dokumente'     => count( $map['media'] ),
+			'Sprachfassungen'          => $languages['pages'],
+			'Zuordnungen'              => $languages['assigned'],
 		),
 		'warnings' => $warnings,
 	);
@@ -591,6 +896,28 @@ function wir_mittendrin_import_list( array $items ): string {
 }
 
 /**
+ * Sprachfassungen für die Vorschau, nach Ausgangsseite gruppiert (Listenpunkte).
+ *
+ * @param list<array<string,mixed>> $pages Sprachfassungen.
+ */
+function wir_mittendrin_import_language_list( array $pages ): string {
+	if ( ! $pages ) {
+		return '';
+	}
+	$groups = array();
+	foreach ( $pages as $page ) {
+		$base                             = (string) preg_replace( '/ – (Einfache|Leichte) Sprache$/u', '', (string) $page['title'] );
+		$groups[ $base ][ $page['form'] ] = 'easy' === $page['form'] ? 'Leichte Sprache' : 'Einfache Sprache';
+	}
+	$items = array();
+	foreach ( $groups as $base => $forms ) {
+		ksort( $forms );
+		$items[] = $base . ' (' . implode( ', ', array_reverse( $forms ) ) . ')';
+	}
+	return '<li>' . esc_html( count( $pages ) . ' Fassungen in Einfacher und Leichter Sprache, als Entwurf zur Prüfung (nicht im Menü): ' . implode( '; ', $items ) ) . '</li>';
+}
+
+/**
  * Formular mit einer Aktion.
  *
  * @param string $action Aktion.
@@ -631,6 +958,14 @@ function wir_mittendrin_import_screen(): void {
 					$message .= '<p>Hinweise: ' . esc_html( implode( '; ', $result['warnings'] ) ) . '</p>';
 				}
 				$message .= '<p><a class="button button-primary" href="' . esc_url( home_url( '/' ) ) . '">Webseite ansehen</a></p></div>';
+			} elseif ( 'supplement' === $action && wir_mittendrin_import_unchanged() && wir_mittendrin_import_languages_missing() ) {
+				$result  = wir_mittendrin_import_supplement();
+				$message = '<div class="notice notice-success"><p><strong>Sprachfassungen ergänzt.</strong> '
+					. esc_html( $result['created']['Sprachfassungen'] . ' Seiten angelegt · ' . $result['created']['Zuordnungen'] . ' Zuordnungen gesetzt' ) . '</p>';
+				if ( $result['warnings'] ) {
+					$message .= '<p>Hinweise: ' . esc_html( implode( '; ', $result['warnings'] ) ) . '</p>';
+				}
+				$message .= '</div>';
 			} elseif ( 'remove' === $action ) {
 				$result  = \WirMittendrin\Core\Demo\Remover::remove( WIR_MITTENDRIN_IMPORT_SET );
 				$message = '<div class="notice notice-success"><p><strong>' . esc_html( $result['removed'] . ' importierte Inhalte in den Papierkorb gelegt.' ) . '</strong>'
@@ -672,11 +1007,20 @@ function wir_mittendrin_import_screen(): void {
 		echo '<li>Vorstand: ' . esc_html( count( $site['people'] ) ) . ' Personen (Name und Funktion, keine Kontaktdaten)</li>';
 		echo '<li>Kontaktformular und Mitgliedschaftsanfrage (Empfänger: ' . esc_html( (string) get_option( 'admin_email' ) ) . ')</li>';
 		echo '<li>Spendenbox mit Bankverbindung, QR-Code und PayPal-Link; 2 Dokumente zum Herunterladen</li>';
-		echo '<li>' . esc_html( count( $site['media'] ) ) . ' Bilder und Dokumente in der Mediathek</li></ul>';
-		echo '<h2>Was geändert wird</h2><p>Titel und Untertitel der Webseite, Logo, Startseite, Seite für die Datenschutzerklärung, Vereinsdaten, Spendeneinstellungen, Schaltfläche im Kopfbereich und das Design (→ „Tradition“; das bisherige Design wird gesichert). Beim Entfernen geht all das auf den Stand vor dem Import zurück, soweit du es nicht selbst geändert hast.</p>';
+		echo '<li>' . esc_html( count( $site['media'] ) ) . ' Bilder und Dokumente in der Mediathek</li>';
+		echo wir_mittendrin_import_language_list( (array) ( $site['language_pages'] ?? array() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+		echo '</ul>';
+		echo '<h2>Was geändert wird</h2><p>Titel und Untertitel der Webseite, Logo, Startseite, Seite für die Datenschutzerklärung, Vereinsdaten, Spendeneinstellungen, Schaltfläche im Kopfbereich, die Werkzeugleiste (eingeschaltet, mit „Einfache und Leichte Sprache“) und das Design (→ „Tradition“; das bisherige Design wird gesichert). Beim Entfernen geht all das auf den Stand vor dem Import zurück, soweit du es nicht selbst geändert hast.</p>';
 		if ( $ready ) {
 			echo wir_mittendrin_import_form( 'import', 'Jetzt importieren', '', 'button button-primary button-hero' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
 		}
+	}
+	$missing = $ready && wir_mittendrin_import_unchanged() ? wir_mittendrin_import_languages_missing() : array();
+	if ( $missing ) {
+		echo '<h2>Sprachfassungen ergänzen</h2><p>Dieses Paket enthält Fassungen in Einfacher und Leichter Sprache, die in dieser Installation fehlen. Angelegt wird nur, was fehlt:</p><ul style="list-style:disc;margin-left:2em">';
+		echo wir_mittendrin_import_language_list( $missing ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
+		echo '</ul><p>Die Fassungen werden den Originalseiten zugeordnet, wenn dort noch keine Fassung eingetragen ist. Die Werkzeugleiste wird mit „Einfache und Leichte Sprache“ eingeschaltet. Originalseiten, Menü, Startseite, Bilder und übrige Einstellungen bleiben unverändert. Beim Entfernen werden auch die Fassungen erfasst.</p>';
+		echo wir_mittendrin_import_form( 'supplement', 'Sprachfassungen ergänzen', '', 'button button-primary' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- intern escaped.
 	}
 	if ( $preview['remove'] ) {
 		echo '<h2>Entfernen</h2><p>' . esc_html( count( $preview['remove'] ) ) . ' unveränderte Inhalte kommen in den Papierkorb:</p>';

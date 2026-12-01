@@ -10,6 +10,8 @@ use WirMittendrin\Kernel\V1\Kernel;
 use WirMittendrin\Theme\Design\Layout;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-HEADER-STICKY.
+ *
  * @covers \WirMittendrin\Theme\Design\Layout
  */
 class StickyHeaderTest extends WP_UnitTestCase {

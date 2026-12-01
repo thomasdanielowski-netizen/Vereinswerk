@@ -1,0 +1,47 @@
+// Spenden in Einfacher Sprache. Format: LIESMICH.md
+// Bankdaten, Steuernummer und Beträge genau wie auf der Ausgangsseite.
+== banner Gruppe-mit-Luftballons-453061.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Geben, fördern und erhalten
+Unser Verein unterstützt die Bewohnerinnen und Bewohner des Anna-Roles-Hauses. Sie sollen am Leben in der Gemeinschaft teilhaben. Unsere Mitglieder setzen sich sehr dafür ein. Trotzdem braucht der Verein Spenden und neue Mitglieder.
+
+== spalten
+## Wofür verwenden wir Ihre Spende?
+Mit Spenden und Mitgliedsbeiträgen unterstützen und fördern wir vor allem das Anna-Roles-Haus und die Einrichtungen, die dazugehören.
+
+### Spenden und Steuern
+Spenden und Mitgliedsbeiträge können Sie von der Steuer absetzen. Das heißt: Sie müssen dann weniger Steuern bezahlen.
+
+Dafür brauchen Sie oft eine Spendenbescheinigung. Das ist ein Nachweis über Ihre Spende. Wir stellen Ihnen gerne eine Spendenbescheinigung aus, die Sie beim Finanzamt einreichen können. Sagen Sie uns einfach Bescheid.
+
+Bei Spenden bis 300 € erkennt das Finanzamt die Spende auch ohne Spendenbescheinigung an. Wenn nötig, verweisen Sie dabei auf den Freistellungsbescheid des Finanzamts Köln Porz, Steuernummer 216/5736/0188.
+--
+[bild: Gruppe-2-f6c6cb.jpg | Gruppenfoto aus dem Vereinsleben]
+
+== abschnitt abschnitt-alternativ
+## Spendenkonto
+So können Sie spenden:
+- per Überweisung auf unser Konto
+- mit dem QR-Code in Ihrer Banking-App
+- über PayPal
+
+Die Bankverbindung und den QR-Code finden Sie hier:
+[spendenbox]
+### Andere Hilfe
+Die Bewohnerinnen und Bewohner freuen sich auch über kostenlose Auftritte von Künstlerinnen und Künstlern. Oder über andere Veranstaltungen für einen guten Zweck. Solche Veranstaltungen nennt man auch Benefiz-Veranstaltungen.
+
+== hintergrund Gruppe_mit_Luftballons-47e162.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+## Jeden Tag Dank
+Jede Spende freut uns sehr. Sie zeigt uns: Wir sind nicht allein. Viele Menschen setzen sich mit uns für ein gutes Leben mit Behinderung ein.
+
+Eine Spende öffnet dem Anna-Roles-Haus neue Türen. Viele junge Menschen mit geistiger und körperlicher Behinderung bekommen dadurch neue Möglichkeiten.
+
+== kasten Gruppe_Peters_GmbH_-0e8d46.jpg | Gruppenfoto mit der Unternehmensgruppe Peters
+## Wir sagen Danke
+Wir danken der Unternehmensgruppe Peters für ihre großzügige Spende an unseren Verein.
+
+== spalten
+[foto: Wirmittendrin_Logo_RGB-79a9f5.png | Logo von Wir mittendrin e.V.]
+--
+## Unser Logo für Spender
+Sie haben gespendet? Dann können Sie hier unser Logo herunterladen. Sie können es auf Ihre Internetseite stellen. So zeigen Sie, dass Sie sich sozial engagieren.
+[Knopf: Logo herunterladen -> /fileadmin/wirmittendrin/logo.svg]

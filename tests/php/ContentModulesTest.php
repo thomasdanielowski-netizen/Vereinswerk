@@ -17,6 +17,8 @@ use WirMittendrin\Core\Modules\Query;
 use WirMittendrin\Core\Modules\QueryFilter;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-CPT-PROJECT, T-UNIT-PROGRESS, T-UNIT-CPT-PERSON, T-UNIT-CPT-PARTNER.
+ *
  * @covers \WirMittendrin\Core\Modules\Projects\Module
  * @covers \WirMittendrin\Core\Modules\Projects\Progress
  * @covers \WirMittendrin\Core\Modules\People\Module

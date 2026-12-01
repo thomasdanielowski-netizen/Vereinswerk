@@ -1,0 +1,62 @@
+// Datenschutzerklärung in Einfacher Sprache: erklärt nur, ersetzt die Datenschutzerklärung nicht. Format: LIESMICH.md
+// Vor der Veröffentlichung rechtlich prüfen lassen (keine Rechtsberatung).
+== banner Gruppe-mit-Luftballons-dbe0bf.jpg | Eine Gruppe von Menschen mit bunten Luftballons | 360
+# Datenschutzerklärung
+
+== hinweis warnung
+**Wichtig:** Diese Seite erklärt den Datenschutz in einfachen Worten. Rechtlich gilt nur die vollständige Datenschutzerklärung.
+[Knopf: Zur vollständigen Datenschutzerklärung -> /datenschutz/]
+
+== hinweis info
+**Hinweis für den Verein:** Die vollständige Datenschutzerklärung stammt noch von der bisherigen Webseite. Sie nennt zum Beispiel Matomo (Besucherstatistik) und MapBox (Karte). Diese Dienste sind in der neuen Webseite nicht eingebaut. Die Datenschutzerklärung muss vor der Veröffentlichung aktualisiert werden. Danach diese Seite anpassen und diesen Hinweis löschen.
+
+== abschnitt
+## Worum geht es?
+Wenn Sie diese Internetseite besuchen, entstehen Daten. Manche Daten sind personenbezogen. Das heißt: Man kann damit herausfinden, wer Sie sind. Zum Beispiel Ihr Name oder Ihre E-Mail-Adresse.
+
+Wir behandeln Ihre Daten vertraulich und halten uns an die Gesetze zum Datenschutz.
+
+## Wer ist verantwortlich?
+Verantwortlich für die Daten auf dieser Internetseite ist:
+
+Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+
+Telefon: 02203 - 67905
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+## Welche Daten entstehen?
+**Daten, die Sie uns geben:** Zum Beispiel, wenn Sie das Kontaktformular ausfüllen. Oder wenn Sie uns eine E-Mail schreiben oder anrufen. Wir speichern Ihre Anfrage, damit wir sie bearbeiten können. Wir geben diese Daten nicht ohne Ihre Einwilligung weiter.
+
+**Daten, die automatisch entstehen:** Ihr Browser schickt beim Besuch technische Daten an den Server. Ein Server ist ein Computer, auf dem die Internetseite gespeichert ist. Diese Daten sind:
+- welchen Browser Sie benutzen und in welcher Version
+- welches Betriebssystem Sie benutzen
+- von welcher Seite Sie kommen
+- der Name Ihres Computers im Netz
+- die Uhrzeit des Besuchs
+- Ihre IP-Adresse. Das ist die Adresse Ihres Geräts im Internet.
+
+Diese Daten brauchen wir, damit die Internetseite technisch fehlerfrei funktioniert.
+
+## Wie lange speichern wir Ihre Daten?
+Wir speichern Ihre Daten so lange, wie wir sie für den Zweck brauchen. Zum Beispiel, bis Ihre Anfrage erledigt ist. Manche Daten müssen wir nach dem Gesetz länger aufbewahren.
+
+## Welche Rechte haben Sie?
+Sie haben diese Rechte:
+- **Auskunft:** Sie können fragen, welche Daten wir über Sie gespeichert haben. Das kostet nichts.
+- **Berichtigung:** Sie können falsche Daten korrigieren lassen.
+- **Löschung:** Sie können verlangen, dass wir Ihre Daten löschen.
+- **Einschränkung:** Sie können verlangen, dass wir Ihre Daten nur noch eingeschränkt verwenden.
+- **Datenübertragbarkeit:** Sie können Ihre Daten in einem üblichen Format bekommen.
+- **Widerspruch:** Sie können der Verwendung Ihrer Daten widersprechen.
+- **Widerruf:** Sie haben uns erlaubt, Ihre Daten zu verwenden? Dann können Sie diese Erlaubnis jederzeit zurücknehmen.
+- **Beschwerde:** Sie können sich bei einer Aufsichtsbehörde für Datenschutz beschweren.
+
+Bei Fragen zum Datenschutz können Sie sich jederzeit an uns wenden.
+
+## Sichere Verbindung
+Diese Seite nutzt eine verschlüsselte Verbindung. Das erkennen Sie an „https://“ in der Adresszeile Ihres Browsers und an einem Schloss-Zeichen. Bei einer verschlüsselten Verbindung können andere Ihre Daten nicht mitlesen.
+
+Bitte beachten Sie: Daten im Internet sind nie ganz sicher. Zum Beispiel bei E-Mails kann es Sicherheitslücken geben.
+[Knopf: Zur vollständigen Datenschutzerklärung -> /datenschutz/]

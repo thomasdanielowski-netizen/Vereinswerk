@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:28:59+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:18:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin-core\n"
@@ -71,9 +71,17 @@ msgstr ""
 msgid "Visible slides on large screens"
 msgstr ""
 
+#: src/Blocks/Blocks.php:215
+msgid "How many slides are visible next to each other on large screens."
+msgstr ""
+
 #: src/Blocks/Blocks.php:216
 #: src-js/blocks/slider/edit.js:162
 msgid "Visible slides on tablets"
+msgstr ""
+
+#: src/Blocks/Blocks.php:216
+msgid "How many slides are visible next to each other on tablets."
 msgstr ""
 
 #: src/Blocks/Blocks.php:217
@@ -81,9 +89,17 @@ msgstr ""
 msgid "Visible slides on smartphones"
 msgstr ""
 
+#: src/Blocks/Blocks.php:217
+msgid "How many slides are visible next to each other on smartphones."
+msgstr ""
+
 #: src/Blocks/Blocks.php:218
 #: src-js/blocks/slider/edit.js:188
 msgid "Space between slides"
+msgstr ""
+
+#: src/Blocks/Blocks.php:218
+msgid "Space between two slides that are visible at the same time."
 msgstr ""
 
 #: src/Blocks/Blocks.php:219
@@ -91,9 +107,17 @@ msgstr ""
 msgid "Image aspect ratio"
 msgstr ""
 
+#: src/Blocks/Blocks.php:219
+msgid "Width to height of the images. If nothing is chosen, each image keeps its own format."
+msgstr ""
+
 #: src/Blocks/Blocks.php:220
 #: src-js/blocks/slider/edit.js:248
 msgid "Height"
+msgstr ""
+
+#: src/Blocks/Blocks.php:220
+msgid "Fixed height as a share of the screen height. If nothing is chosen, the height follows the content."
 msgstr ""
 
 #: src/Blocks/Blocks.php:221
@@ -101,8 +125,16 @@ msgstr ""
 msgid "Play automatically"
 msgstr ""
 
+#: src/Blocks/Blocks.php:221
+msgid "Off by default. If it is on, visitors can always pause the slider."
+msgstr ""
+
 #: src/Blocks/Blocks.php:222
 msgid "Milliseconds per slide"
+msgstr ""
+
+#: src/Blocks/Blocks.php:222
+msgid "How long a slide is shown before the next one appears (1000 ms = 1 second)."
 msgstr ""
 
 #: src/Blocks/Blocks.php:223
@@ -110,9 +142,17 @@ msgstr ""
 msgid "Duration of the transition (ms)"
 msgstr ""
 
+#: src/Blocks/Blocks.php:223
+msgid "How long the change to the next slide takes. With reduced motion there is no animation."
+msgstr ""
+
 #: src/Blocks/Blocks.php:224
 #: src-js/blocks/slider/edit.js:312
 msgid "Transition"
+msgstr ""
+
+#: src/Blocks/Blocks.php:224
+msgid "Slide sideways or fade over to the next slide."
 msgstr ""
 
 #: src/Blocks/Blocks.php:225
@@ -120,9 +160,17 @@ msgstr ""
 msgid "Start again after the last slide"
 msgstr ""
 
+#: src/Blocks/Blocks.php:225
+msgid "After the last slide, the first one follows."
+msgstr ""
+
 #: src/Blocks/Blocks.php:226
 #: src-js/blocks/slider/edit.js:356
 msgid "Previous and next buttons"
+msgstr ""
+
+#: src/Blocks/Blocks.php:226
+msgid "Buttons to go back and forward. Recommended, so that everyone can operate the slider."
 msgstr ""
 
 #: src/Blocks/Blocks.php:227
@@ -130,115 +178,119 @@ msgstr ""
 msgid "Position dots"
 msgstr ""
 
-#: src/Blocks/Blocks.php:336
-msgid "carousel"
+#: src/Blocks/Blocks.php:227
+msgid "Small dots below the slider show the position and lead directly to a slide."
 msgstr ""
 
 #: src/Blocks/Blocks.php:337
+msgid "carousel"
+msgstr ""
+
+#: src/Blocks/Blocks.php:338
 msgid "Slideshow"
 msgstr ""
 
-#: src/Blocks/Blocks.php:375
+#: src/Blocks/Blocks.php:376
 #: src-js/blocks/slider/slides-panel.js:136
 msgid "Slides"
 msgstr ""
 
-#: src/Blocks/Blocks.php:383
+#: src/Blocks/Blocks.php:384
 msgid "slide"
 msgstr ""
 
 #. translators: 1: Nummer der Slide, 2: Anzahl.
-#: src/Blocks/Blocks.php:385
+#: src/Blocks/Blocks.php:386
 #, php-format
 msgid "%1$d of %2$d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:408
+#: src/Blocks/Blocks.php:409
 msgid "Pause"
 msgstr ""
 
-#: src/Blocks/Blocks.php:409
+#: src/Blocks/Blocks.php:410
 msgid "Play"
 msgstr ""
 
-#: src/Blocks/Blocks.php:413
+#: src/Blocks/Blocks.php:414
 msgid "Previous slide"
 msgstr ""
 
-#: src/Blocks/Blocks.php:416
+#: src/Blocks/Blocks.php:417
 msgid "Choose a slide"
 msgstr ""
 
 #. translators: %d: Nummer der Slide.
-#: src/Blocks/Blocks.php:419
+#: src/Blocks/Blocks.php:420
 #, php-format
 msgid "Show slide %d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:424
+#: src/Blocks/Blocks.php:425
 msgid "Next slide"
 msgstr ""
 
 #. translators: 1: Nummer der Position, 2: Anzahl. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:428
+#: src/Blocks/Blocks.php:429
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
-#: src/Blocks/Blocks.php:439
+#: src/Blocks/Blocks.php:440
 #: src-js/blocks/before-after/index.js:60
 msgid "Before"
 msgstr ""
 
-#: src/Blocks/Blocks.php:439
+#: src/Blocks/Blocks.php:440
 #: src-js/blocks/before-after/index.js:61
 msgid "After"
 msgstr ""
 
-#: src/Blocks/Blocks.php:461
+#: src/Blocks/Blocks.php:462
 msgid "Comparison: move to show more of the first or the second image"
 msgstr ""
 
 #. translators: %s: Anteil des ersten Bildes in Prozent.
-#: src/Blocks/Blocks.php:463
+#: src/Blocks/Blocks.php:464
 #, php-format
 msgid "%s % of the first image"
 msgstr ""
 
 #. translators: %s: Datum der letzten Änderung.
-#: src/Blocks/Blocks.php:532
+#: src/Blocks/Blocks.php:533
 #, php-format
 msgid "updated %s"
 msgstr ""
 
 #. translators: 1: Name der Datei, 2: Format und Größe.
-#: src/Blocks/Blocks.php:558
+#: src/Blocks/Blocks.php:559
 #, php-format
 msgid "Download: %1$s (%2$s)"
 msgstr ""
 
 #. translators: %s: Name der Datei.
-#: src/Blocks/Blocks.php:560
+#: src/Blocks/Blocks.php:561
 #, php-format
 msgid "Download: %s"
 msgstr ""
 
-#: src/Blocks/Blocks.php:562
+#: src/Blocks/Blocks.php:563
 msgid "Download"
 msgstr ""
 
-#: src/Blocks/Blocks.php:603
+#: src/Blocks/Blocks.php:604
 msgid "Filter images"
 msgstr ""
 
-#: src/Blocks/Blocks.php:604
+#: src/Blocks/Blocks.php:605
 #: src/Modules/QueryFilter.php:62
 #: src-js/blocks/query-filter/index.js:80
 msgid "All"
 msgstr ""
 
 #. translators: %d: Anzahl der gezeigten Bilder. Wird von JavaScript eingesetzt.
-#: src/Blocks/Blocks.php:610
+#: src/Blocks/Blocks.php:611
 #, php-format
 msgid "%d images shown"
 msgstr ""
@@ -260,76 +312,76 @@ msgid "The design could not be switched."
 msgstr ""
 
 #. translators: %s: title of an entry.
-#: src/Demo/Importer.php:239
+#: src/Demo/Importer.php:268
 #, php-format
 msgid "“%s” was skipped because its module is switched off."
 msgstr ""
 
 #. translators: %s: page title.
-#: src/Demo/Importer.php:291
+#: src/Demo/Importer.php:320
 #, php-format
 msgid "The page “%s” already exists and was kept; the demo page was skipped."
 msgstr ""
 
 #. translators: %s: name of the demo club.
-#: src/Demo/Importer.php:395
+#: src/Demo/Importer.php:424
 #, php-format
 msgid "Main menu (demo: %s)"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:280
+#: src/Demo/ModuleSamples.php:283
 msgid "Anna Beispiel"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:280
+#: src/Demo/ModuleSamples.php:283
 msgid "Chair"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:280
+#: src/Demo/ModuleSamples.php:283
 msgid "Anna has been leading the club since 2019 and is the first point of contact for partners and the press."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:281
+#: src/Demo/ModuleSamples.php:284
 msgid "Ben Muster"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:281
+#: src/Demo/ModuleSamples.php:284
 msgid "Deputy chair"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:281
+#: src/Demo/ModuleSamples.php:284
 msgid "Ben looks after the projects and the volunteers."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:282
+#: src/Demo/ModuleSamples.php:285
 msgid "Clara Probe"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:282
+#: src/Demo/ModuleSamples.php:285
 msgid "Treasurer"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:282
+#: src/Demo/ModuleSamples.php:285
 msgid "Clara keeps an eye on the money and answers questions about donations and membership fees."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:283
+#: src/Demo/ModuleSamples.php:286
 msgid "David Vorlage"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:283
+#: src/Demo/ModuleSamples.php:286
 msgid "Garden project"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:283
+#: src/Demo/ModuleSamples.php:286
 msgid "David coordinates the school garden together with the pupils."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:284
+#: src/Demo/ModuleSamples.php:287
 msgid "Emma Entwurf"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:284
+#: src/Demo/ModuleSamples.php:287
 #: src/Modules/Events/Module.php:67
 #: src/Modules/Events/Module.php:82
 #: src/Modules/Events/Module.php:83
@@ -339,66 +391,66 @@ msgstr ""
 msgid "Events"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:284
+#: src/Demo/ModuleSamples.php:287
 msgid "Emma plans the festivals and the regular get-togethers."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:285
+#: src/Demo/ModuleSamples.php:288
 msgid "Finn Platzhalter"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:285
-#: src/Demo/ModuleSamples.php:385
+#: src/Demo/ModuleSamples.php:288
+#: src/Demo/ModuleSamples.php:388
 msgid "Neighbourhood help"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:285
+#: src/Demo/ModuleSamples.php:288
 msgid "Finn helps out wherever a hand is needed."
 msgstr ""
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:298
+#: src/Demo/ModuleSamples.php:301
 #, php-format
 msgid "Sample picture for %s (no real person)"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:321
-msgid "Bakery Example"
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:321
-#: src/Demo/ModuleSamples.php:322
-#: src/Demo/ModuleSamples.php:323
-msgid "Sponsors"
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:321
-msgid "Provides bread and cakes for our festivals."
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:322
-msgid "Sample Savings Bank"
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:322
-msgid "Supports the school garden with a donation."
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:323
-msgid "Sample Town Utilities"
-msgstr ""
-
-#: src/Demo/ModuleSamples.php:323
-msgid "Pays the water for the garden."
-msgstr ""
-
 #: src/Demo/ModuleSamples.php:324
-msgid "Greenfinch Garden Centre"
+msgid "Bakery Example"
 msgstr ""
 
 #: src/Demo/ModuleSamples.php:324
 #: src/Demo/ModuleSamples.php:325
 #: src/Demo/ModuleSamples.php:326
+msgid "Sponsors"
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:324
+msgid "Provides bread and cakes for our festivals."
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Sample Savings Bank"
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:325
+msgid "Supports the school garden with a donation."
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Sample Town Utilities"
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:326
+msgid "Pays the water for the garden."
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:327
+msgid "Greenfinch Garden Centre"
+msgstr ""
+
+#: src/Demo/ModuleSamples.php:327
+#: src/Demo/ModuleSamples.php:328
+#: src/Demo/ModuleSamples.php:329
 #: src/Modules/Details.php:54
 #: src/Modules/Partners/Module.php:51
 #: src/Modules/Partners/Module.php:66
@@ -406,178 +458,178 @@ msgstr ""
 msgid "Partners"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:324
+#: src/Demo/ModuleSamples.php:327
 msgid "Advises us on plants and seeds."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:328
 msgid "Paper Plane Print Shop"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:325
+#: src/Demo/ModuleSamples.php:328
 msgid "Prints our flyers at a reduced price."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:326
+#: src/Demo/ModuleSamples.php:329
 msgid "Sample Village Sports Club"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:326
+#: src/Demo/ModuleSamples.php:329
 msgid "Organises the children’s games at the summer festival with us."
 msgstr ""
 
 #. translators: %s: Name.
-#: src/Demo/ModuleSamples.php:338
+#: src/Demo/ModuleSamples.php:341
 #, php-format
 msgid "Sample logo of %s"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:362
-#: src/Demo/ModuleSamples.php:510
+#: src/Demo/ModuleSamples.php:365
+#: src/Demo/ModuleSamples.php:513
 msgid "School garden"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:363
+#: src/Demo/ModuleSamples.php:366
 msgid "Pupils plant a garden and learn where food comes from."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:364
+#: src/Demo/ModuleSamples.php:367
 msgid "Together with the primary school we are creating a garden with raised beds, a herb spiral and a small greenhouse. The children sow, water and harvest – and cook together at the end of the season."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:366
+#: src/Demo/ModuleSamples.php:369
 msgid "Environment"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:377
+#: src/Demo/ModuleSamples.php:380
 msgid "Report in the local newspaper"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:386
+#: src/Demo/ModuleSamples.php:389
 msgid "Volunteers help older neighbours with shopping and small errands."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:387
+#: src/Demo/ModuleSamples.php:390
 msgid "Our volunteers go shopping, accompany people to the doctor or simply come by for a chat. Anyone who needs help or wants to help can contact us."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:389
+#: src/Demo/ModuleSamples.php:392
 msgid "Social"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:397
+#: src/Demo/ModuleSamples.php:400
 msgid "Playground on Linden Street"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:398
+#: src/Demo/ModuleSamples.php:401
 msgid "A new, accessible playground for the neighbourhood."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:399
+#: src/Demo/ModuleSamples.php:402
 msgid "The old playground is to be replaced by a new one that children with and without disabilities can use together. Planning is under way with the town."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:401
+#: src/Demo/ModuleSamples.php:404
 msgid "Children and young people"
 msgstr ""
 
 #. translators: %s: Projekt.
-#: src/Demo/ModuleSamples.php:423
+#: src/Demo/ModuleSamples.php:426
 #, php-format
 msgid "Sample picture for the project “%s”"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:450
+#: src/Demo/ModuleSamples.php:453
 msgid "Summer festival"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:451
+#: src/Demo/ModuleSamples.php:454
 msgid "Music, games for children, cake and a lot of good company."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:452
+#: src/Demo/ModuleSamples.php:455
 msgid "Our big summer festival on the meadow behind the club house. There is live music, a children’s programme and a cake buffet. Everyone is welcome."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:454
+#: src/Demo/ModuleSamples.php:457
 msgid "Festivals"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:458
+#: src/Demo/ModuleSamples.php:461
 msgid "Meadow behind the club house"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:459
-#: src/Demo/ModuleSamples.php:476
-#: src/Demo/ModuleSamples.php:496
+#: src/Demo/ModuleSamples.php:462
+#: src/Demo/ModuleSamples.php:479
+#: src/Demo/ModuleSamples.php:499
 msgid ""
 "Sample Street 1\n"
 "12345 Sample Town"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:460
+#: src/Demo/ModuleSamples.php:463
 msgid "Free admission"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:461
+#: src/Demo/ModuleSamples.php:464
 msgid "No registration needed. If you would like to bring a cake, please let us know."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:467
+#: src/Demo/ModuleSamples.php:470
 msgid "Open get-together"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:468
+#: src/Demo/ModuleSamples.php:471
 msgid "Every Tuesday evening: meet, talk, plan."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:469
+#: src/Demo/ModuleSamples.php:472
 msgid "Members and everyone interested meet every Tuesday in the club house. No registration, just drop by."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:471
-#: src/Demo/ModuleSamples.php:491
+#: src/Demo/ModuleSamples.php:474
+#: src/Demo/ModuleSamples.php:494
 msgid "Meetings"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:475
-#: src/Demo/ModuleSamples.php:495
+#: src/Demo/ModuleSamples.php:478
+#: src/Demo/ModuleSamples.php:498
 msgid "Club house"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:477
+#: src/Demo/ModuleSamples.php:480
 msgid "Free"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:487
+#: src/Demo/ModuleSamples.php:490
 msgid "Annual general meeting"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:488
+#: src/Demo/ModuleSamples.php:491
 msgid "Review of the year, report of the board, elections."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:489
+#: src/Demo/ModuleSamples.php:492
 msgid "All members are cordially invited. The agenda will be sent by email two weeks in advance."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:497
+#: src/Demo/ModuleSamples.php:500
 msgid "Only members are entitled to vote."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:502
+#: src/Demo/ModuleSamples.php:505
 msgid "Autumn clean-up in the school garden"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:503
+#: src/Demo/ModuleSamples.php:506
 msgid "We prepared the beds for the winter together."
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:504
+#: src/Demo/ModuleSamples.php:507
 msgid "Thank you to the 25 helpers who came along!"
 msgstr ""
 
-#: src/Demo/ModuleSamples.php:506
+#: src/Demo/ModuleSamples.php:509
 #: src/Modules/Forms/Kinds.php:171
 #: src/Modules/Projects/Module.php:66
 #: src/Modules/Projects/Module.php:81
@@ -587,7 +639,7 @@ msgid "Projects"
 msgstr ""
 
 #. translators: %s: Veranstaltung.
-#: src/Demo/ModuleSamples.php:524
+#: src/Demo/ModuleSamples.php:527
 #, php-format
 msgid "Sample picture for “%s”"
 msgstr ""
@@ -671,14 +723,26 @@ msgstr ""
 msgid "Street and number"
 msgstr ""
 
+#: src/kernel/Organization/Organization.php:64
+msgid "Shown in the footer and on the contact page."
+msgstr ""
+
 #: src/kernel/Organization/Organization.php:65
 #: src/Modules/Forms/Kinds.php:138
 msgid "Postal code"
 msgstr ""
 
+#: src/kernel/Organization/Organization.php:65
+msgid "Shown together with the city in the footer and on the contact page."
+msgstr ""
+
 #: src/kernel/Organization/Organization.php:66
 #: src/Modules/Forms/Kinds.php:139
 msgid "City"
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:66
+msgid "Shown together with the postal code in the footer and on the contact page."
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:68
@@ -694,6 +758,10 @@ msgstr ""
 #: src/Modules/Forms/Kinds.php:103
 #: src-js/modules/people.js:56
 msgid "Phone number"
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:87
+msgid "Shown in the information bar, the footer and the contact sections where you switch it on."
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:89
@@ -733,6 +801,10 @@ msgstr ""
 msgid "Bank"
 msgstr ""
 
+#: src/kernel/Organization/Organization.php:133
+msgid "Name of your bank, shown with the bank details in the donation box."
+msgstr ""
+
 #: src/kernel/Organization/Organization.php:134
 #: src/Modules/Donations/Render.php:48
 msgid "IBAN"
@@ -745,6 +817,10 @@ msgstr ""
 #: src/kernel/Organization/Organization.php:135
 #: src/Modules/Donations/Render.php:55
 msgid "BIC"
+msgstr ""
+
+#: src/kernel/Organization/Organization.php:135
+msgid "Bank identifier code with 8 or 11 characters. Not required for transfers within the euro area."
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:140
@@ -760,7 +836,7 @@ msgid "The IBAN seems to contain a typing error (the check digits do not match).
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:198
-msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgid "The BIC must have 8 or 11 characters, for example MARKDEF1."
 msgstr ""
 
 #: src/kernel/Organization/Organization.php:342
@@ -877,36 +953,46 @@ msgstr ""
 msgid "The values in the file are not valid: %s"
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:115
+#: src/kernel/Updates/SignatureVerifier.php:119
+msgid "The update was offered over an insecure connection and was not installed. Wir-mittendrin updates are only loaded via HTTPS."
+msgstr ""
+
+#: src/kernel/Updates/SignatureVerifier.php:124
 msgid "Checking the origin of the Wir-mittendrin update …"
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:121
+#: src/kernel/Updates/SignatureVerifier.php:130
 msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:152
+#. translators: 1: offered version, 2: installed version.
+#: src/kernel/Updates/SignatureVerifier.php:149
+#, php-format
+msgid "The offered version %1$s is older than the installed version %2$s. The update was not installed."
+msgstr ""
+
+#: src/kernel/Updates/SignatureVerifier.php:175
 msgid "This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page."
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:156
+#: src/kernel/Updates/SignatureVerifier.php:179
 msgid "The update signature is invalid. The update was not installed."
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:170
+#: src/kernel/Updates/SignatureVerifier.php:193
 msgid "The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed."
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:174
+#: src/kernel/Updates/SignatureVerifier.php:197
 msgid "The update information does not belong to this package. The update was not installed."
 msgstr ""
 
-#: src/kernel/Updates/SignatureVerifier.php:178
+#: src/kernel/Updates/SignatureVerifier.php:201
 msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
 msgstr ""
 
 #. translators: 1: package name, 2: required version.
-#: src/kernel/Updates/SignatureVerifier.php:207
+#: src/kernel/Updates/SignatureVerifier.php:230
 #, php-format
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr ""
@@ -1368,12 +1454,12 @@ msgstr ""
 msgid "Categories"
 msgstr ""
 
-#: src/Modules/Events/Module.php:313
+#: src/Modules/Events/Module.php:327
 msgid "All day"
 msgstr ""
 
 #. translators: %s: Uhrzeit(en), z. B. „19:00–21:00“.
-#: src/Modules/Events/Module.php:328
+#: src/Modules/Events/Module.php:342
 #, php-format
 msgctxt "event time, e.g. 19:00–21:00 (German adds “Uhr”)"
 msgid "%s"
@@ -2096,12 +2182,12 @@ msgid "You are not allowed to change the order."
 msgstr ""
 
 #. translators: %s: Name.
-#: src/Modules/Ordering.php:142
+#: src/Modules/Ordering.php:148
 #, php-format
 msgid "“%s” was moved."
 msgstr ""
 
-#: src/Modules/Ordering.php:143
+#: src/Modules/Ordering.php:149
 msgid "The entry is already at the edge of the list."
 msgstr ""
 

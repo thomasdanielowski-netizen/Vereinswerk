@@ -212,21 +212,21 @@ final class Blocks {
 		);
 		$enum = static fn( array $values ): array => array( 'enum' => $values );
 		$defs = array(
-			'perView'       => array( 'integer', __( 'Visible slides on large screens', 'wir-mittendrin-core' ), $int( 1, 5 ) ),
-			'perViewTablet' => array( 'integer', __( 'Visible slides on tablets', 'wir-mittendrin-core' ), $int( 1, 3 ) ),
-			'perViewMobile' => array( 'integer', __( 'Visible slides on smartphones', 'wir-mittendrin-core' ), $int( 1, 2 ) ),
-			'gap'           => array( 'string', __( 'Space between slides', 'wir-mittendrin-core' ), $enum( array( '0', '1rem', '1.5rem', '2.5rem' ) ) ),
-			'aspectRatio'   => array( 'string', __( 'Image aspect ratio', 'wir-mittendrin-core' ), $enum( array( '', '16/9', '3/2', '4/3', '1', '3/4' ) ) ),
-			'height'        => array( 'string', __( 'Height', 'wir-mittendrin-core' ), $enum( array( '', '40vh', '60vh', '80vh' ) ) ),
-			'autoplay'      => array( 'boolean', __( 'Play automatically', 'wir-mittendrin-core' ), array() ),
-			'interval'      => array( 'integer', __( 'Milliseconds per slide', 'wir-mittendrin-core' ), $int( 3000, 15000 ) ),
-			'duration'      => array( 'integer', __( 'Duration of the transition (ms)', 'wir-mittendrin-core' ), $int( 200, 1200 ) ),
-			'effect'        => array( 'string', __( 'Transition', 'wir-mittendrin-core' ), $enum( array( 'slide', 'fade' ) ) ),
-			'loop'          => array( 'boolean', __( 'Start again after the last slide', 'wir-mittendrin-core' ), array() ),
-			'arrows'        => array( 'boolean', __( 'Previous and next buttons', 'wir-mittendrin-core' ), array() ),
-			'dots'          => array( 'boolean', __( 'Position dots', 'wir-mittendrin-core' ), array() ),
+			'perView'       => array( 'integer', __( 'Visible slides on large screens', 'wir-mittendrin-core' ), $int( 1, 5 ), __( 'How many slides are visible next to each other on large screens.', 'wir-mittendrin-core' ) ),
+			'perViewTablet' => array( 'integer', __( 'Visible slides on tablets', 'wir-mittendrin-core' ), $int( 1, 3 ), __( 'How many slides are visible next to each other on tablets.', 'wir-mittendrin-core' ) ),
+			'perViewMobile' => array( 'integer', __( 'Visible slides on smartphones', 'wir-mittendrin-core' ), $int( 1, 2 ), __( 'How many slides are visible next to each other on smartphones.', 'wir-mittendrin-core' ) ),
+			'gap'           => array( 'string', __( 'Space between slides', 'wir-mittendrin-core' ), $enum( array( '0', '1rem', '1.5rem', '2.5rem' ) ), __( 'Space between two slides that are visible at the same time.', 'wir-mittendrin-core' ) ),
+			'aspectRatio'   => array( 'string', __( 'Image aspect ratio', 'wir-mittendrin-core' ), $enum( array( '', '16/9', '3/2', '4/3', '1', '3/4' ) ), __( 'Width to height of the images. If nothing is chosen, each image keeps its own format.', 'wir-mittendrin-core' ) ),
+			'height'        => array( 'string', __( 'Height', 'wir-mittendrin-core' ), $enum( array( '', '40vh', '60vh', '80vh' ) ), __( 'Fixed height as a share of the screen height. If nothing is chosen, the height follows the content.', 'wir-mittendrin-core' ) ),
+			'autoplay'      => array( 'boolean', __( 'Play automatically', 'wir-mittendrin-core' ), array(), __( 'Off by default. If it is on, visitors can always pause the slider.', 'wir-mittendrin-core' ) ),
+			'interval'      => array( 'integer', __( 'Milliseconds per slide', 'wir-mittendrin-core' ), $int( 3000, 15000 ), __( 'How long a slide is shown before the next one appears (1000 ms = 1 second).', 'wir-mittendrin-core' ) ),
+			'duration'      => array( 'integer', __( 'Duration of the transition (ms)', 'wir-mittendrin-core' ), $int( 200, 1200 ), __( 'How long the change to the next slide takes. With reduced motion there is no animation.', 'wir-mittendrin-core' ) ),
+			'effect'        => array( 'string', __( 'Transition', 'wir-mittendrin-core' ), $enum( array( 'slide', 'fade' ) ), __( 'Slide sideways or fade over to the next slide.', 'wir-mittendrin-core' ) ),
+			'loop'          => array( 'boolean', __( 'Start again after the last slide', 'wir-mittendrin-core' ), array(), __( 'After the last slide, the first one follows.', 'wir-mittendrin-core' ) ),
+			'arrows'        => array( 'boolean', __( 'Previous and next buttons', 'wir-mittendrin-core' ), array(), __( 'Buttons to go back and forward. Recommended, so that everyone can operate the slider.', 'wir-mittendrin-core' ) ),
+			'dots'          => array( 'boolean', __( 'Position dots', 'wir-mittendrin-core' ), array(), __( 'Small dots below the slider show the position and lead directly to a slide.', 'wir-mittendrin-core' ) ),
 		);
-		foreach ( $defs as $key => list( $type, $label, $schema ) ) {
+		foreach ( $defs as $key => list( $type, $label, $schema, $help ) ) {
 			$registry->register(
 				self::SLIDER_SECTION,
 				self::setting_key( $key ),
@@ -234,6 +234,7 @@ final class Blocks {
 					'type'     => $type,
 					'default'  => self::SLIDER_FALLBACK[ $key ],
 					'label'    => $label,
+					'help'     => $help,
 					'keywords' => array( 'slider', 'slideshow', 'carousel' ),
 					'schema'   => $schema,
 				)

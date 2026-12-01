@@ -24,7 +24,6 @@ defined( 'ABSPATH' ) || exit;
  *   keywords?: string[],
  *   mode?: string,
  *   owner?: string,
- *   help_anchor?: string,
  *   schema?: array<string,mixed>,
  *   visible_on?: string,
  *   ref?: string
@@ -108,17 +107,16 @@ final class Registry {
 		$args = wp_parse_args(
 			$args,
 			array(
-				'type'        => 'string',
-				'default'     => null,
-				'label'       => $key,
-				'help'        => '',
-				'keywords'    => array(),
-				'mode'        => self::MODE_BEGINNER,
-				'owner'       => $this->sections[ $section ]['owner'],
-				'help_anchor' => '',
-				'schema'      => array(),
-				'visible_on'  => '',
-				'ref'         => '',
+				'type'       => 'string',
+				'default'    => null,
+				'label'      => $key,
+				'help'       => '',
+				'keywords'   => array(),
+				'mode'       => self::MODE_BEGINNER,
+				'owner'      => $this->sections[ $section ]['owner'],
+				'schema'     => array(),
+				'visible_on' => '',
+				'ref'        => '',
 			)
 		);
 		if ( '' !== $args['ref'] && ! in_array( $args['ref'], array( 'attachment', 'page', 'post' ), true ) ) {
@@ -274,7 +272,6 @@ final class Registry {
 					'help'         => $setting['help'],
 					'keywords'     => array_values( $setting['keywords'] ),
 					'mode'         => $setting['mode'],
-					'helpAnchor'   => $setting['help_anchor'],
 					'visibleOn'    => $setting['visible_on'],
 				);
 			}

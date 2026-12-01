@@ -1,0 +1,46 @@
+// Anna-Roles-Haus in Einfacher Sprache. Format: LIESMICH.md
+== banner Gruppe-mit-Luftballons-2c486a.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Anna-Roles-Haus
+
+== spalten
+## Zuhause und Zukunft unter einem Dach
+Das Anna-Roles-Haus ist eine moderne Wohneinrichtung. Hier wohnen 24 Erwachsene. Sie haben ganz unterschiedliche Beeinträchtigungen. Oft sind die Beeinträchtigungen komplex. Das heißt: Sie betreffen viele Bereiche des Lebens.
+
+Der Träger des Hauses ist die JOVITA Rheinland. Das heißt: Die JOVITA Rheinland betreibt das Haus.
+
+Das Haus liegt gut. Geschäfte, Arztpraxen und Apotheken sind gut zu erreichen. Auch andere soziale Dienste sind in der Nähe.
+
+Der Alltag im Haus ist verlässlich und hat feste Abläufe. Er ist so normal wie möglich. Die Bewohnerinnen und Bewohner können am Alltag teilnehmen. Sie können sich aber auch zurückziehen und ungestört sein. Sie sollen sich geborgen fühlen. Das Haus unterstützt sie dabei, möglichst selbst zu bestimmen und selbstständig zu leben.
+
+Das Anna-Roles-Haus gibt es seit 2005. Seitdem hat es sich immer weiter entwickelt. Heute ist es nicht nur eine Wohneinrichtung. Es ist auch das Mutterhaus von einigen Wohngruppen im Betreuten Wohnen. Mutterhaus heißt: Die Wohngruppen gehören zum Anna-Roles-Haus. In diesen Wohngruppen leben Menschen mit Beeinträchtigungen meistens selbstständig.
+--
+[bild: 2006-10-30_16.32.24-cf64f3.jpg | Das Anna-Roles-Haus von hinten, mit Garten]
+
+== abschnitt abschnitt-alternativ
+## Förderung für das ganze Leben
+Die jungen Menschen im Anna-Roles-Haus bekommen Förderung in allen Bereichen des Lebens. Das nennt man ganzheitliche Förderung.
+
+Sie sind Teil einer Gemeinschaft: im Haus und auch außerhalb vom Haus. Das hilft ihnen, sich zu entwickeln und ihr Leben zu gestalten.
+[Knopf: Jetzt spenden -> /spenden-einfache-sprache/]
+[slider: Fotos vom Anna-Roles-Haus | Das Anna-Roles-Haus von hinten, mit Garten | 2006-10-30_16.32.24-e0e001.jpg, 2006-10-30_16.33.41-4f2f28.jpg | 3/2]
+
+== hintergrund 2006-10-30_16.32.24-1f3fb1.jpg | Das Anna-Roles-Haus von hinten, mit Garten
+## Mehr Informationen
+Mehr über das Anna-Roles-Haus und die JOVITA Rheinland finden Sie auf der Internetseite der JOVITA Rheinland.
+[Knopf: Zur Internetseite der JOVITA Rheinland -> https://jovita-rheinland.de/anna-roles-haus/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## Schreiben Sie uns
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+[Knopf: Zum Kontaktformular -> /kontakt-einfache-sprache/]
+
+== hintergrund Gruppe-83c197.jpg | Gruppenfoto aus dem Vereinsleben
+## Geben, fördern und erhalten!
+Der Verein unterstützt die Bewohnerinnen und Bewohner. Sie sollen am Leben in der Gemeinschaft teilhaben.
+
+Helfen auch Sie. Dann können wir weiter helfen.
+[Knopf2: Jetzt spenden -> /spenden-einfache-sprache/]

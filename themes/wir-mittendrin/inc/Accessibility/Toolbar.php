@@ -136,7 +136,7 @@ final class Toolbar {
 			'color_text'      => $color( __( 'Text colour of the bar', 'wir-mittendrin' ), __( 'Needs a contrast of at least 4.5 : 1 to the background.', 'wir-mittendrin' ) ),
 			'color_icon'      => $color( __( 'Symbol colour', 'wir-mittendrin' ), __( 'Needs a contrast of at least 3 : 1 to the background.', 'wir-mittendrin' ) ),
 			'size'            => $enum( __( 'Size of the controls', 'wir-mittendrin' ), __( 'Controls never get smaller than 24 × 24 pixels.', 'wir-mittendrin' ), array( 'klein', 'mittel', 'gross' ), 'mittel', 'expert', array( 'size', 'target size' ) ),
-			'spacing'         => $enum( __( 'Spacing in the bar', 'wir-mittendrin' ), '', array( 'kompakt', 'normal', 'weit' ), 'normal', 'expert', array( 'spacing' ) ),
+			'spacing'         => $enum( __( 'Spacing in the bar', 'wir-mittendrin' ), __( 'Space between the buttons in the bar.', 'wir-mittendrin' ), array( 'kompakt', 'normal', 'weit' ), 'normal', 'expert', array( 'spacing' ) ),
 			'scroll'          => $enum( __( 'When scrolling', 'wir-mittendrin' ), __( 'Only for the bar above the navigation: scrolls away with the page or stays at the top.', 'wir-mittendrin' ), array( 'mit-seite', 'mitlaufend' ), 'mit-seite', 'expert', array( 'sticky', 'scroll' ) ),
 			'remember'        => $bool( __( 'Let visitors remember their choice', 'wir-mittendrin' ), __( 'Visitors can tick “Remember settings on this device”. The choice is then stored in their browser only – never on the server, without cookies.', 'wir-mittendrin' ), true, 'beginner', array( 'remember', 'storage', 'privacy' ) ),
 			'speech_online'   => $bool( __( 'Allow online voices after asking', 'wir-mittendrin' ), __( 'Some browsers only offer voices that send the text to a provider. If you allow this, visitors are asked explicitly first. Off by default; the privacy checklist then lists it.', 'wir-mittendrin' ), false, 'expert', array( 'online voices', 'privacy', 'read aloud' ) ),
@@ -583,7 +583,13 @@ final class Toolbar {
 		if ( empty( $settings['f_language'] ) ) {
 			return array();
 		}
-		$current  = is_singular() ? (int) get_queried_object_id() : 0;
+		$current = is_singular() ? (int) get_queried_object_id() : 0;
+		/**
+		 * Sprachfassungen der aktuellen Seite (liefert das Plugin, Modul Sprachfassungen).
+		 *
+		 * @param array{simple:?array,easy:?array,original:?array} $versions Je Fassung Adresse und Titel oder null.
+		 * @param int                                               $current  ID der aufgerufenen Seite, sonst 0.
+		 */
 		$versions = (array) apply_filters(
 			'wir_mittendrin_language_versions',
 			array(
@@ -693,8 +699,12 @@ final class Toolbar {
 			if ( $has( 'speech' ) ) {
 				$quick .= self::speech_quick();
 			}
-			if ( array() !== $links ) {
-				$quick .= '<a class="vwt-link vwt-link--quick" href="' . esc_url( $links[0]['url'] ) . '">' . esc_html( $links[0]['short'] ) . '</a>';
+			// Sprachlinks als Schnelllinks: auf der Originalseite alle (Leichte und Einfache Sprache),
+			// auf einer Fassung nur der Weg zurück zur ausführlichen Fassung. language_links() gibt
+			// nur veröffentlichte Seiten aus; „Alle Hilfen“ zeigt weiter die vollständige Liste.
+			$quick_links = ( array() !== $links && 'original' === $links[0]['type'] ) ? array( $links[0] ) : $links;
+			foreach ( $quick_links as $link ) {
+				$quick .= '<a class="vwt-link vwt-link--quick" href="' . esc_url( $link['url'] ) . '">' . esc_html( $link['short'] ) . '</a>';
 			}
 			$html .= '<div class="vwt-bar" role="region" aria-label="' . esc_attr( $label ) . '"><div class="vwt-bar__inner">'
 				. '<span class="vwt-bar__title" aria-hidden="true">' . ( 'text' === $settings['labels'] ? '' : self::icon( 'person' ) ) . esc_html( $label ) . '</span>'

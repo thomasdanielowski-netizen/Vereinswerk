@@ -1,5 +1,6 @@
 /**
- * T-VIS-SITE-GEMEINSCHAFT, -LEBENSFREUDE, -KLARHEIT, -TRADITION (Phase 7, ADR-023, Q6.01–06):
+ * T-VIS-SITE-GEMEINSCHAFT, T-VIS-SITE-LEBENSFREUDE, T-VIS-SITE-KLARHEIT, T-VIS-SITE-TRADITION
+ * (Phase 7, ADR-023, Q6.01–06):
  * Abnahme an vollständigen Demo-Webseiten statt an Einzelkomponenten.
  *
  * Je Demo-Set: importieren (Design wird mitgewechselt), 19 Seitentypen (ADR-023: Start, Über uns,
@@ -21,7 +22,14 @@ const { test, expect, request } = require( '@playwright/test' );
 const { RequestUtils } = require( '@wordpress/e2e-test-utils-playwright' );
 const AxeBuilder = require( '@axe-core/playwright' ).default;
 
-const SETS = [ 'gemeinschaft', 'lebensfreude', 'klarheit', 'tradition' ];
+// WM_DEMO_SETS=lebensfreude wählt einzelne Sets (Untersuchung T-1, Paket 8-1).
+const SETS = [ 'gemeinschaft', 'lebensfreude', 'klarheit', 'tradition' ].filter(
+	( set ) =>
+		! process.env.WM_DEMO_SETS ||
+		process.env.WM_DEMO_SETS.split( ',' ).includes( set )
+);
+// WM_DEMO_TIMING=1 protokolliert die Dauer jedes begrenzten Schritts.
+const TIMING = '1' === process.env.WM_DEMO_TIMING;
 const WIDTHS = [ 1440, 1024, 768, 390 ];
 const CHECK_WIDTHS = [ 1440, 390 ];
 const SHOTS = path.join( __dirname, '../../test-results/visual/demo' );
@@ -304,6 +312,14 @@ const pending = new Set();
  */
 function within( label, work, ms = 60_000 ) {
 	let timer;
+	const start = Date.now();
+	if ( TIMING ) {
+		Promise.resolve( work )
+			.catch( () => {} )
+			.then( () =>
+				console.log( `Dauer ${ Date.now() - start } ms: ${ label }` )
+			);
+	}
 	return Promise.race( [
 		work,
 		new Promise( ( resolve, reject ) => {
@@ -349,159 +365,394 @@ for ( const set of SETS ) {
 		}
 		try {
 			fs.mkdirSync( SHOTS, { recursive: true } );
-			for ( const target of targets ) {
+			// Diagnose T-1: WM_DEMO_KEYS=projekte,spenden beschränkt die Seitentypen.
+			const keys = ( process.env.WM_DEMO_KEYS || '' )
+				.split( ',' )
+				.filter( Boolean );
+			for ( const target of targets.filter(
+				( t ) => ! keys.length || keys.includes( t.key )
+			) ) {
 				for ( const width of WIDTHS ) {
-					const context = await browser.newContext( {
-						viewport: { width, height: 900 },
-						deviceScaleFactor: 1,
-						locale: 'de-DE',
-						reducedMotion: 'reduce',
-					} );
-					const page = await context.newPage();
-					const external = [];
-					pending.clear();
-					page.on( 'request', ( req ) => pending.add( req.url() ) );
-					page.on( 'requestfinished', ( req ) =>
-						pending.delete( req.url() )
-					);
-					page.on( 'requestfailed', ( req ) =>
-						pending.delete( req.url() )
-					);
-					page.on( 'request', ( req ) => {
-						const url = new URL( req.url() );
-						if (
-							! [ 'localhost', '127.0.0.1' ].includes(
-								url.hostname
-							) &&
-							! url.protocol.startsWith( 'data' )
-						) {
-							external.push( req.url() );
-						}
-					} );
-					// Fester Kalendermonat nur auf den Terminseiten: Mit einem Parameter in der Adresse
-					// zeigt WordPress auf „/“ die Beitragsübersicht statt der Startseite.
-					const sep = target.url.includes( '?' ) ? '&' : '?';
-					const url = [ 'termine', 'termin' ].includes( target.key )
-						? `${ target.url }${ sep }wm-month=2030-06`
-						: target.url;
-					const res = await open( page, url );
-					const where = `${ set } ${ target.key } ${ width }px`;
-					if ( 'start' === target.key ) {
-						// Die Startseite der Demo, nicht die Beitragsübersicht.
-						expect
-							.soft(
-								await page.evaluate(
-									() =>
-										document.body.classList.contains(
-											'home'
-										) &&
-										document.body.classList.contains(
-											'page'
+					// T-1 (Paket 8-1): Selten blockiert der Renderer von Chromium beim Scrollen
+					// dauerhaft (Haupt-Thread wartet, alle übrigen Threads untätig; nur Lebensfreude,
+					// lokal 6 von 49 Läufen). Dann wird die Seite einmal in einem frischen Kontext
+					// vollständig neu geprüft; ein zweiter Hänger lässt den Test scheitern.
+					const hung = [];
+					const check = async ( attempt ) => {
+						const context = await browser.newContext( {
+							viewport: { width, height: 900 },
+							deviceScaleFactor: 1,
+							locale: 'de-DE',
+							reducedMotion: 'reduce',
+						} );
+						hung.push( context );
+						const page = await context.newPage();
+						let cdp = null;
+						const paused = [];
+						if ( TIMING ) {
+							// Diagnose T-1: Debugger bereit, um ein blockiertes Skript anzuhalten (Aufrufstapel).
+							cdp = await context.newCDPSession( page );
+							cdp.on( 'Debugger.paused', ( e ) =>
+								paused.push(
+									e.callFrames
+										.slice( 0, 12 )
+										.map(
+											( f ) =>
+												`${ f.functionName || '(anonym)' } ${ f.url.replace( /^.*\/wp-content\//, '' ) }:${ f.location.lineNumber + 1 }:${ f.location.columnNumber + 1 }`
 										)
-								),
-								`statische Startseite ${ where }`
-							)
-							.toBe( true );
-					}
-					expect
-						.soft( res.status(), `Status ${ where }` )
-						.toBe( '404' === target.key ? 404 : 200 );
-					await page.addStyleTag( {
-						content:
-							'*,*::before,*::after{transition:none!important;animation:none!important}',
-					} );
-					// Verzögert geladene Bilder laden, dann zurück nach oben.
-					await within(
-						`Scrollen ${ where }`,
-						page.evaluate( async () => {
-							for (
-								let y = 0;
-								y < document.body.scrollHeight;
-								y += 700
-							) {
-								window.scrollTo( 0, y );
-								await new Promise( ( r ) =>
-									setTimeout( r, 30 )
-								);
-							}
-							window.scrollTo( 0, 0 );
-						} )
-					);
-					await within(
-						`Schriften ${ where }`,
-						page.evaluate( () => document.fonts.ready )
-					);
-					expect
-						.soft( external, `fremde Hosts ${ where }` )
-						.toEqual( [] );
-					const overflow = await page.evaluate(
-						() =>
-							document.documentElement.scrollWidth -
-							window.innerWidth
-					);
-					expect.soft( overflow, `Überlauf ${ where }` ).toBe( 0 );
-					await within(
-						`Nachbesserungen ${ where }`,
-						nachbesserungen( page, set, target.key, width, where )
-					);
-					const broken = await page.evaluate( () =>
-						[ ...document.images ]
-							.filter(
-								( i ) =>
-									i.getAttribute( 'src' ) &&
-									i.complete &&
-									i.naturalWidth === 0
-							)
-							.map( ( i ) => i.getAttribute( 'src' ) )
-					);
-					expect
-						.soft( broken, `kaputte Bilder ${ where }` )
-						.toEqual( [] );
-					if ( CHECK_WIDTHS.includes( width ) ) {
-						const axe = await within(
-							`axe ${ where }`,
-							new AxeBuilder( { page } )
-								.withTags( TAGS )
-								.analyze()
-						);
-						const severe = axe.violations
-							.filter( ( v ) =>
-								[ 'serious', 'critical' ].includes( v.impact )
-							)
-							.map( ( v ) => `${ v.id }: ${ v.nodes.length }×` );
-						expect.soft( severe, `axe ${ where }` ).toEqual( [] );
-						const h = await headings( page );
-						expect
-							.soft( h.h1, `genau eine H1 ${ where }` )
-							.toBe( 1 );
-						expect
-							.soft( h.skips, `Überschriftenebenen ${ where }` )
-							.toEqual( [] );
-						await expect
-							.soft( page )
-							.toHaveScreenshot(
-								`demo-${ set }-${ target.key }-${ width }.png`,
-								{
-									// Datumsangaben hängen vom Tag des Imports ab.
-									mask: [
-										page.locator(
-											'time, .wp-block-post-date, .wm-calendar'
-										),
-									],
-								}
+										.join( ' <- ' )
+								)
 							);
+							await cdp.send( 'Debugger.enable' );
+						}
+						if ( TIMING ) {
+							// Diagnose T-1 (Paket 8-1): Dialoge, Abstürze, Skriptfehler, Navigation.
+							const tag = `${ set } ${ target.key } ${ width }px`;
+							page.on( 'dialog', ( d ) => {
+								console.log(
+									`Diagnose ${ tag }: Dialog ${ d.type() } ${ d.message() }`
+								);
+								d.dismiss().catch( () => {} );
+							} );
+							page.on( 'crash', () =>
+								console.log(
+									`Diagnose ${ tag }: Renderer abgestürzt`
+								)
+							);
+							page.on( 'pageerror', ( e ) =>
+								console.log(
+									`Diagnose ${ tag }: Skriptfehler ${ e.message }`
+								)
+							);
+							page.on( 'framenavigated', ( f ) => {
+								if ( f === page.mainFrame() ) {
+									console.log(
+										`Diagnose ${ tag }: navigiert ${ f.url() }`
+									);
+								}
+							} );
+						}
+						const external = [];
+						pending.clear();
+						page.on( 'request', ( req ) =>
+							pending.add( req.url() )
+						);
+						page.on( 'requestfinished', ( req ) =>
+							pending.delete( req.url() )
+						);
+						page.on( 'requestfailed', ( req ) =>
+							pending.delete( req.url() )
+						);
+						page.on( 'request', ( req ) => {
+							const url = new URL( req.url() );
+							if (
+								! [ 'localhost', '127.0.0.1' ].includes(
+									url.hostname
+								) &&
+								! url.protocol.startsWith( 'data' )
+							) {
+								external.push( req.url() );
+							}
+						} );
+						// Fester Kalendermonat nur auf den Terminseiten: Mit einem Parameter in der Adresse
+						// zeigt WordPress auf „/“ die Beitragsübersicht statt der Startseite.
+						const sep = target.url.includes( '?' ) ? '&' : '?';
+						const url = [ 'termine', 'termin' ].includes(
+							target.key
+						)
+							? `${ target.url }${ sep }wm-month=2030-06`
+							: target.url;
+						const res = await open( page, url );
+						const where = `${ set } ${ target.key } ${ width }px`;
+						if ( 'start' === target.key ) {
+							// Die Startseite der Demo, nicht die Beitragsübersicht.
+							expect
+								.soft(
+									await page.evaluate(
+										() =>
+											document.body.classList.contains(
+												'home'
+											) &&
+											document.body.classList.contains(
+												'page'
+											)
+									),
+									`statische Startseite ${ where }`
+								)
+								.toBe( true );
+						}
+						expect
+							.soft( res.status(), `Status ${ where }` )
+							.toBe( '404' === target.key ? 404 : 200 );
+						await page.addStyleTag( {
+							content:
+								'*,*::before,*::after{transition:none!important;animation:none!important}',
+						} );
+						// Verzögert geladene Bilder laden, dann zurück nach oben.
+						await within(
+							`Scrollen ${ where }`,
+							page
+								.evaluate( async () => {
+									// Messwerte für die Untersuchung T-1 (Paket 8-1).
+									const start = document.body.scrollHeight;
+									let steps = 0;
+									let gap = 0;
+									for (
+										let y = 0;
+										y < document.body.scrollHeight;
+										y += 700
+									) {
+										window.scrollTo( 0, y );
+										const before = performance.now();
+										await new Promise( ( r ) =>
+											setTimeout( r, 30 )
+										);
+										gap = Math.max(
+											gap,
+											performance.now() - before
+										);
+										steps++;
+									}
+									window.scrollTo( 0, 0 );
+									return {
+										steps,
+										start,
+										end: document.body.scrollHeight,
+										gap: Math.round( gap ),
+										hidden: document.hidden,
+									};
+								} )
+								.then( ( m ) => {
+									if ( TIMING ) {
+										console.log(
+											`Scrollmessung ${ where }: ${ JSON.stringify( m ) }`
+										);
+									}
+								} )
+						).catch( async ( error ) => {
+							if ( TIMING ) {
+								const ping = await Promise.race( [
+									page
+										.evaluate( () => document.readyState )
+										.then( ( s ) => `antwortet (${ s })` ),
+									new Promise( ( r ) =>
+										setTimeout(
+											() => r( 'antwortet nicht' ),
+											5000
+										)
+									),
+								] ).catch( ( e ) => `Fehler ${ e.message }` );
+								const shot = await page
+									.screenshot( {
+										timeout: 10_000,
+										path: path.join(
+											SHOTS,
+											`haenger-${ set }-${ target.key }-${ width }.png`
+										),
+									} )
+									.then( () => 'Aufnahme ok' )
+									.catch(
+										( e ) =>
+											`keine Aufnahme: ${ e.message.split( '\n' )[ 0 ] }`
+									);
+								const stack = await Promise.race( [
+									cdp
+										.send( 'Debugger.pause' )
+										.then(
+											() =>
+												new Promise( ( r ) =>
+													setTimeout( r, 3000 )
+												)
+										)
+										.then( () =>
+											paused.length
+												? `Stapel: ${ paused[ 0 ] }`
+												: 'angehalten, kein Stapel'
+										),
+									new Promise( ( r ) =>
+										setTimeout(
+											() =>
+												r(
+													'Anhalten ohne Antwort (kein Skript aktiv?)'
+												),
+											8000
+										)
+									),
+								] ).catch(
+									( e ) => `Anhalten: ${ e.message }`
+								);
+								console.log(
+									`Diagnose ${ where }: Seite ${ ping }; ${ shot }; ${ stack }; Adresse ${ page.url() }`
+								);
+								try {
+									console.log(
+										require( 'node:child_process' ).execFileSync(
+											path.join(
+												__dirname,
+												'../../tools/demo/renderer-zustand.sh'
+											),
+											{
+												encoding: 'utf8',
+												timeout: 180_000,
+											}
+										)
+									);
+								} catch ( e ) {
+									console.log(
+										`Rendererzustand: ${ e.message }`
+									);
+								}
+							}
+							throw error;
+						} );
+						// Bilder mit loading="lazy" (Demo-Bilder mit Bild-ID, Phase 8-3) vor der
+						// Aufnahme vollständig laden – sonst fehlen sie im Bild (Lauf 46490403154).
+						await within(
+							`Bilder ${ where }`,
+							page.evaluate( async () => {
+								for ( const img of document.querySelectorAll(
+									'img[loading="lazy"]'
+								) ) {
+									img.loading = 'eager';
+								}
+								await Promise.all(
+									[ ...document.images ].map( ( img ) =>
+										img.complete
+											? img.decode().catch( () => {} )
+											: new Promise( ( resolve ) => {
+													img.addEventListener(
+														'load',
+														resolve,
+														{
+															once: true,
+														}
+													);
+													img.addEventListener(
+														'error',
+														resolve,
+														{
+															once: true,
+														}
+													);
+												} )
+									)
+								);
+							} )
+						);
+						await within(
+							`Schriften ${ where }`,
+							page.evaluate( () => document.fonts.ready )
+						);
+						expect
+							.soft( external, `fremde Hosts ${ where }` )
+							.toEqual( [] );
+						const overflow = await page.evaluate(
+							() =>
+								document.documentElement.scrollWidth -
+								window.innerWidth
+						);
+						expect
+							.soft( overflow, `Überlauf ${ where }` )
+							.toBe( 0 );
+						await within(
+							`Nachbesserungen ${ where }`,
+							nachbesserungen(
+								page,
+								set,
+								target.key,
+								width,
+								where
+							)
+						);
+						const broken = await page.evaluate( () =>
+							[ ...document.images ]
+								.filter(
+									( i ) =>
+										i.getAttribute( 'src' ) &&
+										i.complete &&
+										i.naturalWidth === 0
+								)
+								.map( ( i ) => i.getAttribute( 'src' ) )
+						);
+						expect
+							.soft( broken, `kaputte Bilder ${ where }` )
+							.toEqual( [] );
+						if ( CHECK_WIDTHS.includes( width ) ) {
+							const axe = await within(
+								`axe ${ where }`,
+								new AxeBuilder( { page } )
+									.withTags( TAGS )
+									.analyze()
+							);
+							const severe = axe.violations
+								.filter( ( v ) =>
+									[ 'serious', 'critical' ].includes(
+										v.impact
+									)
+								)
+								.map(
+									( v ) => `${ v.id }: ${ v.nodes.length }×`
+								);
+							expect
+								.soft( severe, `axe ${ where }` )
+								.toEqual( [] );
+							const h = await headings( page );
+							expect
+								.soft( h.h1, `genau eine H1 ${ where }` )
+								.toBe( 1 );
+							expect
+								.soft(
+									h.skips,
+									`Überschriftenebenen ${ where }`
+								)
+								.toEqual( [] );
+							await expect
+								.soft( page )
+								.toHaveScreenshot(
+									`demo-${ set }-${ target.key }-${ width }.png`,
+									{
+										// Datumsangaben hängen vom Tag des Imports ab.
+										mask: [
+											page.locator(
+												'time, .wp-block-post-date, .wm-calendar'
+											),
+										],
+									}
+								);
+						}
+						await page.screenshot( {
+							timeout: 60_000,
+							path: path.join(
+								SHOTS,
+								`${ set }-${ target.key }-${ width }.jpg`
+							),
+							type: 'jpeg',
+							quality: 60,
+							fullPage: true,
+						} );
+						// Letzter Schritt ohne eigene Grenze (Hänger im Lauf 46510198804 nach dem
+						// Bildvergleich der Galerie, 8-1).
+						await within( `Schließen ${ where }`, context.close() );
+						return attempt;
+					};
+					try {
+						await check( 1 );
+					} catch ( error ) {
+						// Blockierter Renderer: eigene Zeitgrenze („Hängt:“) oder Zeitüberschreitung von
+						// Playwright (z. B. bei der Ganzseiten-Aufnahme, CI-Lauf 46712486233).
+						const blocked =
+							String( error?.message ).startsWith( 'Hängt:' ) ||
+							'TimeoutError' === error?.name;
+						if ( ! blocked ) {
+							throw error;
+						}
+						console.warn(
+							`Renderer blockiert, zweiter Versuch in neuem Kontext: ${ error.message }`
+						);
+						// Den blockierten Kontext im Hintergrund schließen (wartet sonst ebenfalls).
+						hung.forEach( ( c ) => c.close().catch( () => {} ) );
+						await check( 2 );
 					}
-					await page.screenshot( {
-						timeout: 60_000,
-						path: path.join(
-							SHOTS,
-							`${ set }-${ target.key }-${ width }.jpg`
-						),
-						type: 'jpeg',
-						quality: 60,
-						fullPage: true,
-					} );
-					await context.close();
 				}
 			}
 		} finally {

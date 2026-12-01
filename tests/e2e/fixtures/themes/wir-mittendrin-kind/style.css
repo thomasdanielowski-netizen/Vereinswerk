@@ -1,0 +1,13 @@
+/*
+Theme Name: Wir-mittendrin Kind (Test)
+Template: wir-mittendrin
+Description: Kind-Theme nur für den E2E-Test T-E2E-CHILD-THEME (Paket 8-1). Überschreibt die Vorlage „Seite“, eine Farbe und einen Stil.
+Version: 1.0.0
+Requires at least: 7.1
+Requires PHP: 8.3
+License: GPL-2.0-or-later
+Text Domain: wir-mittendrin-kind
+*/
+.wm-kind-marker {
+	outline: 3px solid rgb(0, 128, 0);
+}

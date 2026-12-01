@@ -233,6 +233,103 @@ class ToolbarTest extends WP_UnitTestCase {
 		$this->assertSame( array(), Toolbar::language_links( $settings ) );
 	}
 
+	/**
+	 * Schnelllinks der Leiste (Variante „Leiste“): Kurztexte in Reihenfolge.
+	 *
+	 * @param int $page Aufgerufene Seite.
+	 * @return string[]
+	 */
+	private function quick_links( int $page ): array {
+		$this->go_to( get_permalink( $page ) );
+		preg_match_all( '#<a class="vwt-link vwt-link--quick" href="([^"]+)">([^<]+)</a>#', Toolbar::markup( Toolbar::settings(), 'leiste' ), $m );
+		return $m[2];
+	}
+
+	/**
+	 * Seite mit Zuordnung (vorhandene Sprachverwaltung aus Core: Seiten-Meta der Originalseite).
+	 *
+	 * @param array<string,string> $versions simple/easy => post_status der Fassung.
+	 * @return array{original:int,simple:int,easy:int}
+	 */
+	private function page_with_versions( array $versions ): array {
+		$ids = array( 'original' => self::factory()->post->create( array( 'post_type' => 'page' ) ) );
+		foreach ( array( 'simple', 'easy' ) as $form ) {
+			$ids[ $form ] = 0;
+			if ( isset( $versions[ $form ] ) ) {
+				$ids[ $form ] = self::factory()->post->create(
+					array(
+						'post_type'   => 'page',
+						'post_status' => $versions[ $form ],
+					)
+				);
+				update_post_meta( $ids['original'], 'simple' === $form ? 'wm_simple_language_page' : 'wm_easy_language_page', $ids[ $form ] );
+			}
+		}
+		return $ids;
+	}
+
+	public function test_quick_links_for_language_versions(): void {
+		$this->publish( array( 'enabled' => true ) );
+		$only_simple = $this->page_with_versions( array( 'simple' => 'publish' ) );
+		$only_easy   = $this->page_with_versions( array( 'easy' => 'publish' ) );
+		$both        = $this->page_with_versions(
+			array(
+				'simple' => 'publish',
+				'easy'   => 'publish',
+			)
+		);
+		$none        = $this->page_with_versions( array() );
+		$this->assertSame( array( 'Plain language' ), $this->quick_links( $only_simple['original'] ), 'nur Einfache Sprache' );
+		$this->assertSame( array( 'Easy-to-read' ), $this->quick_links( $only_easy['original'] ), 'nur Leichte Sprache' );
+		$this->assertSame( array( 'Easy-to-read', 'Plain language' ), $this->quick_links( $both['original'] ), 'beide, Leichte Sprache zuerst' );
+		$this->assertSame( array(), $this->quick_links( $none['original'] ), 'keine Fassung, kein Schnelllink' );
+		$this->assertSame( array( 'Full version' ), $this->quick_links( $both['easy'] ), 'auf der Fassung nur der Weg zurück' );
+		$this->assertSame( array( 'Full version' ), $this->quick_links( $both['simple'] ) );
+	}
+
+	public function test_quick_links_only_for_published_versions(): void {
+		$info = self::factory()->post->create( array( 'post_type' => 'page' ) );
+		$this->publish(
+			array(
+				'enabled'     => true,
+				'easy_page'   => $info,
+				'simple_page' => $info,
+			)
+		);
+		$drafts = $this->page_with_versions(
+			array(
+				'simple' => 'draft',
+				'easy'   => 'private',
+			)
+		);
+		$this->assertSame( array( 'Easy-to-read', 'Plain language' ), $this->quick_links( $drafts['original'] ), 'Entwurf und privat: nur die Informationsseiten' );
+		$links = Toolbar::language_links( Toolbar::settings() );
+		$this->assertSame( array( 'site-easy', 'site-simple' ), array_column( $links, 'type' ) );
+
+		$trashed = $this->page_with_versions( array( 'simple' => 'publish' ) );
+		wp_trash_post( $trashed['simple'] );
+		$deleted = $this->page_with_versions( array( 'easy' => 'publish' ) );
+		wp_delete_post( $deleted['easy'], true );
+		$this->publish(
+			array(
+				'easy_page'   => 0,
+				'simple_page' => 0,
+			)
+		);
+		$this->assertSame( array(), $this->quick_links( $trashed['original'] ), 'Fassung im Papierkorb' );
+		$this->assertSame( array(), $this->quick_links( $deleted['original'] ), 'gelöschte Fassung' );
+
+		// Auf einer Fassung bleiben die Informationsseiten der Einstellungen aus der Leiste.
+		$this->publish(
+			array(
+				'easy_page'   => $info,
+				'simple_page' => $info,
+			)
+		);
+		$both = $this->page_with_versions( array( 'easy' => 'publish' ) );
+		$this->assertSame( array( 'Full version' ), $this->quick_links( $both['easy'] ) );
+	}
+
 	public function test_noscript_links_without_javascript(): void {
 		$page = self::factory()->post->create( array( 'post_type' => 'page' ) );
 		$this->publish(

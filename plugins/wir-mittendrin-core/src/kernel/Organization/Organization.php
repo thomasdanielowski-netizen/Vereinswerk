@@ -61,9 +61,9 @@ final class Organization {
 		$fields = array(
 			'name'             => $text( __( 'Name of the organisation', 'wir-mittendrin-core' ), __( 'Shown in the header (if no logo is used), in the footer and in search results.', 'wir-mittendrin-core' ), 120 ),
 			'description'      => $text( __( 'Short description', 'wir-mittendrin-core' ), __( 'One or two sentences about what your organisation does.', 'wir-mittendrin-core' ), 300 ),
-			'street'           => $text( __( 'Street and number', 'wir-mittendrin-core' ), '', 120 ),
-			'postal_code'      => $text( __( 'Postal code', 'wir-mittendrin-core' ), '', 12 ),
-			'city'             => $text( __( 'City', 'wir-mittendrin-core' ), '', 80 ),
+			'street'           => $text( __( 'Street and number', 'wir-mittendrin-core' ), __( 'Shown in the footer and on the contact page.', 'wir-mittendrin-core' ), 120 ),
+			'postal_code'      => $text( __( 'Postal code', 'wir-mittendrin-core' ), __( 'Shown together with the city in the footer and on the contact page.', 'wir-mittendrin-core' ), 12 ),
+			'city'             => $text( __( 'City', 'wir-mittendrin-core' ), __( 'Shown together with the postal code in the footer and on the contact page.', 'wir-mittendrin-core' ), 80 ),
 			'email'            => $text(
 				__( 'Email address', 'wir-mittendrin-core' ),
 				__( 'Public contact address. Use a general address rather than a personal one.', 'wir-mittendrin-core' ),
@@ -84,7 +84,7 @@ final class Organization {
 					),
 				)
 			),
-			'phone'            => $text( __( 'Phone number', 'wir-mittendrin-core' ), '', 40 ),
+			'phone'            => $text( __( 'Phone number', 'wir-mittendrin-core' ), __( 'Shown in the information bar, the footer and the contact sections where you switch it on.', 'wir-mittendrin-core' ), 40 ),
 			'social_facebook'  => $text(
 				__( 'Facebook page', 'wir-mittendrin-core' ),
 				__( 'Full address of your page, e.g. https://… – shown as a link in the header bar and footer.', 'wir-mittendrin-core' ),
@@ -130,9 +130,9 @@ final class Organization {
 				)
 			),
 			'account_holder'   => $text( __( 'Account holder', 'wir-mittendrin-core' ), __( 'Exactly as registered with the bank.', 'wir-mittendrin-core' ), 120 ),
-			'bank_name'        => $text( __( 'Bank', 'wir-mittendrin-core' ), '', 120 ),
+			'bank_name'        => $text( __( 'Bank', 'wir-mittendrin-core' ), __( 'Name of your bank, shown with the bank details in the donation box.', 'wir-mittendrin-core' ), 120 ),
 			'iban'             => $text( __( 'IBAN', 'wir-mittendrin-core' ), __( 'International bank account number. It is checked for typing errors when you save.', 'wir-mittendrin-core' ), 42 ),
-			'bic'              => $text( __( 'BIC', 'wir-mittendrin-core' ), '', 11 ),
+			'bic'              => $text( __( 'BIC', 'wir-mittendrin-core' ), __( 'Bank identifier code with 8 or 11 characters. Not required for transfers within the euro area.', 'wir-mittendrin-core' ), 11 ),
 			'imprint_page'     => array(
 				'type'    => 'integer',
 				'ref'     => 'page',
@@ -195,7 +195,7 @@ final class Organization {
 			if ( ! preg_match( '/^[A-Z]{6}[A-Z0-9]{2}([A-Z0-9]{3})?$/', $bic ) ) {
 				return new WP_Error(
 					'wir_mittendrin_invalid_bic',
-					__( 'The BIC must have 8 or 11 characters, for example COLSDE33.', 'wir-mittendrin-core' ),
+					__( 'The BIC must have 8 or 11 characters, for example MARKDEF1.', 'wir-mittendrin-core' ),
 					array(
 						'status' => 400,
 						'field'  => 'bic',

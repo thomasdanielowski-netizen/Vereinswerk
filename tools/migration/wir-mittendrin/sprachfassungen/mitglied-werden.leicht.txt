@@ -1,0 +1,30 @@
+// Mitglied werden in Leichter Sprache. Format: LIESMICH.md
+// Die Ausgangsseite ist neu (Migrationskonzept). Beitragshöhen und Mitgliedsarten fehlen noch.
+== banner Gruppe-mit-Luftballons.jpg | Viele Menschen mit bunten Luft·ballons | 360
+# Mitglied werden
+
+== abschnitt
+## Was ist ein Mitglied?
+Ein Verein hat Mitglieder.
+Die Mitglieder gehören zum Verein.
+Die Mitglieder bezahlen Geld an den Verein.
+Das Geld heißt: Mitglieds·beitrag.
+Mit dem Geld hilft der Verein den Menschen im Anna-Roles-Haus.
+
+## So werden Sie Mitglied
+Laden Sie den Mitglieds·antrag herunter.
+Der Mitglieds·antrag ist ein Papier.
+Damit werden Sie Mitglied.
+[downloads: Mietgliedsantrag_neu_03.11.2025_mit_Eintragsfeldern_11.05.pdf = Mitgliedsantrag]
+
+== abschnitt abschnitt-alternativ
+## Sie haben Fragen?
+Dann schreiben Sie uns.
+Das geht mit diesem Formular.
+Sie müssen danach nicht Mitglied werden.
+Wir melden uns bei Ihnen.
+
+Felder mit einem Stern sind Pflicht.
+Das heißt:
+Diese Felder müssen Sie ausfüllen.
+[formular: membership]

@@ -1194,6 +1194,15 @@ body.vw-links-underlined :where(.wp-block-post-content, .wp-block-comment-conten
 	overflow-wrap: anywhere;
 }
 
+/*
+ * Überlange Wörter im Fließtext brechen um, statt die Seite seitlich zu
+ * verbreitern (Extremdaten, Phase 8-1: 1591 px Überlauf bei 390 px; A28.08).
+ * Wirkt nur, wenn ein Wort nicht in die Zeile passt.
+ */
+:where(p, li, dd, dt, figcaption, blockquote, .wp-block-post-excerpt) {
+	overflow-wrap: break-word;
+}
+
 /* Name und Untertitel neben dem Logo (A15.12/13). */
 .vw-brand__text {
 	display: flex;

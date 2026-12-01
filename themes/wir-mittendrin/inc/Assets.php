@@ -32,12 +32,16 @@ final class Assets {
 	 */
 	public static function enqueue(): void {
 		wp_enqueue_style( 'wir-mittendrin-base', Theme::url( 'assets/css/base.css' ), array(), WIR_MITTENDRIN_THEME_VERSION );
+		// Kleine Stylesheets mit Pfad: WordPress bettet sie im Rahmen von `styles_inline_size_limit`
+		// direkt ein – jede blockierende Anfrage kostet mobil eine Verbindungslatenz (Phase 8-3).
 		if ( defined( 'WIR_MITTENDRIN_CORE_VERSION' ) ) {
 			wp_enqueue_style( 'wir-mittendrin-modules', Theme::url( 'assets/css/modules.css' ), array( 'wir-mittendrin-base' ), WIR_MITTENDRIN_THEME_VERSION );
+			wp_style_add_data( 'wir-mittendrin-modules', 'path', Theme::path( 'assets/css/modules.css' ) );
 		}
 		$design = self::design_css();
 		if ( null !== $design ) {
 			wp_enqueue_style( 'wir-mittendrin-design', Theme::url( $design ), array( 'wir-mittendrin-base' ), WIR_MITTENDRIN_THEME_VERSION );
+			wp_style_add_data( 'wir-mittendrin-design', 'path', Theme::path( $design ) );
 		}
 	}
 
@@ -61,7 +65,8 @@ final class Assets {
 	}
 
 	/**
-	 * Haupt-Textschrift des wirksamen Designs vorladen (Plan §16: kein Layoutsprung, schnelle Darstellung).
+	 * Haupt-Textschrift des wirksamen Designs vorladen (Plan §16: kein Layoutsprung, schnelle Darstellung),
+	 * nur die Latin-Teilmenge (Freigabe 21, Teil).
 	 */
 	public static function preload_fonts(): void {
 		$families = wp_get_global_settings( array( 'typography', 'fontFamilies', 'theme' ) );
@@ -76,6 +81,10 @@ final class Assets {
 				}
 				$src = (array) ( $face['src'] ?? array() );
 				$src = (string) reset( $src );
+				// Nur die Latin-Teilmenge vorladen; Latin-Ext lädt bei Bedarf über unicode-range.
+				if ( str_ends_with( $src, '-ext.woff2' ) ) {
+					continue;
+				}
 				if ( str_starts_with( $src, 'file:./' ) ) {
 					$urls[ $src ] = Theme::url( substr( $src, 7 ) );
 				}

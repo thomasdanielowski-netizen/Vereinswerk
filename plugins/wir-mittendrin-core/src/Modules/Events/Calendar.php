@@ -25,7 +25,7 @@ final class Calendar {
 	public static function month(): DateTimeImmutable {
 		$tz = wp_timezone();
 		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- öffentlicher, lesender Parameter.
-		$raw = isset( $_GET['wm-month'] ) ? sanitize_text_field( wp_unslash( (string) $_GET['wm-month'] ) ) : '';
+		$raw = isset( $_GET['wm-month'] ) && is_string( $_GET['wm-month'] ) ? sanitize_text_field( wp_unslash( $_GET['wm-month'] ) ) : '';
 		if ( preg_match( '/^(\d{4})-(\d{2})$/', $raw, $m ) && (int) $m[2] >= 1 && (int) $m[2] <= 12 && (int) $m[1] >= 1970 && (int) $m[1] <= 2100 ) {
 			return new DateTimeImmutable( sprintf( '%04d-%02d-01', (int) $m[1], (int) $m[2] ), $tz );
 		}

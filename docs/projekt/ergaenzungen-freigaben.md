@@ -748,6 +748,61 @@ Wortlaut: „können wir die offenen fragen durchgehen?“; die Entscheidungen s
 | Branch | **Pull Request** nach `main` anlegen; zusammenführen tut der Auftraggeber |
 | Phase 8 | **Plan vorlegen** (ohne Umsetzung) |
 
+### Freigabe 19 – Plan Phase 8 (30.11.2026)
+
+Die Entscheidungen sind die Antworten des Auftraggebers auf die Auswahlfragen im Chat. Gewählt hat er jeweils die empfohlene Option, bei der letzten Frage „Ich organisiere es“.
+
+| Frage | Entscheidung |
+|---|---|
+| Plan Phase 8 (`docs/projekt/plan-phase-8.md`) | **freigegeben** |
+| Sicherheitsaudit | **nur durch Claude**: Durchsicht und automatische Prüfungen. Ein externer Audit bleibt später möglich |
+| Lighthouse CI | **in GitHub Actions einrichten**; läuft in der eigenen CI, ohne fremde Dienste |
+| Nutzertests und manuelle Prüfungen (Screenreader, echte Geräte) | **der Auftraggeber organisiert** Testpersonen, Termine und Geräte; Claude bereitet Protokolle, Testinstallation und Prüfseiten vor |
+
+**Umsetzung:** auf dem Branch `claude/phase-8-qualitaet`, abgezweigt vom Stand des PR thomasdanielowski-netizen/Vereinswerk#1, der noch nicht zusammengeführt ist.
+
+- **Erst** die Pakete 8-0 bis 8-3, die ohne Menschen laufen.
+- **Dann** ein Zwischenbericht mit Halt.
+
+### Freigabe 20 – Zwischenbericht Phase 8 (01.12.2026)
+
+Die Entscheidungen sind die Antworten des Auftraggebers auf die Auswahlfragen im Chat zu `docs/berichte/phase-8-zwischenbericht.md` §6. Gewählt hat er jeweils die empfohlene Option.
+
+| Frage | Entscheidung |
+|---|---|
+| P-5, Ladezeit mobil bei großen Fotos | **nur die Demo-Fotos stärker komprimieren**. Bilder, die ein Verein hochlädt, bleiben unverändert |
+| P-6, hohe Ladepriorität für Bilder | **auf Bilder im ersten Abschnitt beschränken**. Das ist ein gezielter Eingriff in eine WordPress-Standardregel, nur im Theme und mit Test |
+| CI-Job „Performance“ (Lighthouse) | **berichtend, bis alle Seiten die Budgets erreichen, dann blockierend**, mit Toleranz für Messschwankungen (±2 Punkte) |
+| Weiteres Vorgehen | **als Nächstes Paket 8-1 abschließen**, zusammen mit P-5, P-6 und dem Performance-Job. Der Auftraggeber plant parallel die Termine für 8-4 bis 8-6 |
+| Pull Request für Phase 8 | **Entwurfs-PR auf den Branch von PR thomasdanielowski-netizen/Vereinswerk#1** (`claude/phase-7b-werkzeugleiste`). Nach dessen Zusammenführen wird das Ziel auf `main` umgestellt |
+
+**Ebenfalls am 01.12.2026 entschieden** (vor dem Zwischenbericht):
+
+- Befund A-1 im selben Referenzbild-Lauf mitbeheben.
+- Werkzeugleiste: beide Sprach-Schnelllinks, Core unverändert (Befund W-2).
+
+### Freigabe 21 (Teil) – Fragen aus Paket 8-1 (01.12.2026)
+
+Antworten des Auftraggebers auf die Auswahlfragen im Chat zu `docs/berichte/phase-8-zwischenbericht.md` §7.5. Gewählt hat er jeweils die empfohlene Option. Die Freigabe 21 zum Abschluss von Phase 8 (Paket 8-7) bleibt offen.
+
+| Frage | Entscheidung |
+|---|---|
+| LCP mobil auf 6 Seiten | **beides umsetzen:** Auf Listen lädt nur das erste Kartenbild sofort, die übrigen bei Bedarf. Die Schriften werden in Latin und Latin-Ext geteilt (`unicode-range`). Danach neu messen; halten alle 32 Messungen das Budget, wird der Performance-Job blockierend |
+| `help_anchor` (T-UNIT-HELP-INDEX) | **Feld streichen.** Der Test prüft Beschriftung und Hilfetext je Einstellung |
+| Migrationsprüfung (T-UNIT-MIGRATION-SCHEMA) | **zurückstellen** bis zur ersten Änderung des Datenformats. Bis dahin ist der Update-Test der Nachweis für den Datenerhalt |
+| Design-Entwurf ohne If-Match (T-UNIT-OPTIMISTIC-LOCK) | **reicht so:** Der Entwurf ist privat, die Prüfung findet beim Veröffentlichen statt (409 mit Rückfrage) |
+| Sieben teilweise belegte Tests | **jetzt schließen**, vor 8-4 bis 8-6 |
+| Demo-Hänger T-1 | **so lassen:** Die Umgehung im Test bleibt; der Prüfpunkt an echten Geräten (T-MAN-VIEWPORTS) entscheidet. Friert die Seite dort ein, wird es ein Produktfehler mit Priorität in 8-7 |
+
+**Nachtrag 01.12.2026 (Fragen aus Zwischenbericht §8.4):**
+
+| Frage | Entscheidung |
+|---|---|
+| LCP mobil auf drei Seiten (Projekte Gemeinschaft 2,71 s, Startseite Lebensfreude 2,63 s, Projekte Klarheit 2,63 s) | **so lassen.** Keine weiteren Maßnahmen; bekannte Einschränkung BE-15. Der Performance-Job bleibt dauerhaft berichtend |
+| Tradition-Vergleich mit den Vereinsinhalten (Importpaket) | **nur auf Anfrage** des Auftraggebers; in der CI läuft der Vergleich mit der Demo |
+
+**Nachtrag 01.12.2026 (Handbücher vorgezogen):** Auf Wunsch des Auftraggebers entstehen eine **Bedienungsanleitung** (Schritt für Schritt) und ein **Funktionshandbuch** (Nachschlagewerk) für Menschen ohne WordPress-Erfahrung, jetzt statt erst in Phase 9. Gewählt: zwei getrennte Handbücher, mit Bildschirmfotos (automatisch aus einer Testinstallation mit Demo-Inhalten, ohne Vereinsdaten), Quelle als Markdown in `docs/anwender/` und daraus erzeugte PDFs, Installation als erstes Kapitel. Einordnung: Teil von A40.01/A40.02–A40.22 (Status „in Arbeit“, Phase „8, 9“). In Phase 9 bleiben die Einbindung unter „Hilfe“ (im Admin durchsuchbar) und das Review durch Menschen (T-MAN-DOC-REVIEW). Keine Umfangsänderung.
+
 ## Ergänzung W – Barrierefreiheits-Werkzeugleiste für Webseitenbesucher (29.11.2026)
 
 > Wörtliche Ablage der Erweiterung des Auftraggebers vom 29.11.2026 (übergeben während des Abschlusslaufs von Phase 7). Backlog-Bereiche `W01`–`W13` (je Abschnitt ein Bereich, je Aufzählungspunkt ein Eintrag). Einordnung in die Phasen: Vorschlag Teilphase 7b, Entscheidung mit Freigabe 15.

@@ -126,6 +126,7 @@ final class Module implements ModuleInterface {
 			Content::register_meta( self::TYPE, $key, $schema );
 		}
 		add_filter( 'rest_prepare_' . self::TYPE, array( self::class, 'rest_privacy' ), 10, 3 );
+		add_filter( 'block_bindings_source_value', array( self::class, 'binding_privacy' ), 10, 4 );
 		add_action( 'template_redirect', array( self::class, 'no_detail_page' ) );
 		add_filter( 'wp_sitemaps_posts_query_args', array( self::class, 'sitemap' ), 10, 2 );
 		add_filter( 'the_excerpt_rss', array( self::class, 'feed_excerpt' ) );
@@ -171,6 +172,30 @@ final class Module implements ModuleInterface {
 		}
 		$response->set_data( $data );
 		return $response;
+	}
+
+	/**
+	 * Blockbindung „core/post-meta“: E-Mail und Telefon nur mit Freigabe (Sicherheitsaudit Phase 8-2).
+	 * WordPress gibt sonst jedes Meta-Feld mit `show_in_rest` einer öffentlichen Person aus – etwa in
+	 * einer Abfrage-Schleife, die ein Mitarbeiter anlegt. Wer die Person bearbeiten darf, sieht alles.
+	 *
+	 * @param mixed               $value          Wert der Quelle.
+	 * @param string              $source         Name der Quelle.
+	 * @param array<string,mixed> $source_args    Argumente der Bindung.
+	 * @param \WP_Block|null      $block_instance Block.
+	 * @return mixed
+	 */
+	public static function binding_privacy( $value, $source, $source_args, $block_instance ) {
+		$key = is_array( $source_args ) ? (string) ( $source_args['key'] ?? '' ) : '';
+		if ( 'core/post-meta' !== $source || ! in_array( $key, array( 'wm_email', 'wm_phone' ), true ) || ! $block_instance instanceof \WP_Block ) {
+			return $value;
+		}
+		$post_id = (int) ( $block_instance->context['postId'] ?? 0 );
+		if ( self::TYPE !== get_post_type( $post_id ) || current_user_can( 'edit_post', $post_id ) ) {
+			return $value;
+		}
+		$contact = self::public_contact( $post_id );
+		return 'wm_email' === $key ? $contact['email'] : $contact['phone'];
 	}
 
 	/**

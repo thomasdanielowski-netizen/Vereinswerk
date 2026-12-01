@@ -104,11 +104,20 @@ final class SignatureVerifier {
 	 * @return bool|string|WP_Error
 	 */
 	public static function pre_download( $reply, $package, $upgrader, $hook_extra = array() ) {
-		if ( false !== $reply || ! is_string( $package ) || ! preg_match( '#^https://#i', $package ) ) {
+		if ( false !== $reply || ! is_string( $package ) ) {
 			return $reply;
 		}
 		$slug = self::own_slug( is_array( $hook_extra ) ? $hook_extra : array() );
 		if ( null === $slug ) {
+			return $reply;
+		}
+		// Lokale Dateien (manuell hochgeladene Pakete) bleiben unberührt. Eigene Pakete von einem
+		// anderen Server kommen nur über HTTPS – unverschlüsselt ließen sie sich unterwegs
+		// austauschen, ohne dass eine Signatur geladen würde (Sicherheitsaudit Phase 8-2).
+		if ( ! preg_match( '#^https://#i', $package ) ) {
+			if ( preg_match( '#^[a-z][a-z0-9+.-]*://#i', $package ) ) {
+				return self::error( 'wir_mittendrin_update_insecure', __( 'The update was offered over an insecure connection and was not installed. Wir-mittendrin updates are only loaded via HTTPS.', 'wir-mittendrin-kernel' ) );
+			}
 			return $reply;
 		}
 		if ( is_object( $upgrader ) && isset( $upgrader->skin ) && is_object( $upgrader->skin ) && method_exists( $upgrader->skin, 'feedback' ) ) {
@@ -129,6 +138,20 @@ final class SignatureVerifier {
 			return $file;
 		}
 		$result = self::verify( $file, $manifest, $signature, $slug );
+		// Kein Zurückstufen: Eine ältere, ebenfalls signierte Version mit bekannten Fehlern darf
+		// nicht als Update angeboten werden (Sicherheitsaudit Phase 8-2).
+		$installed = self::installed_version( $slug );
+		if ( ! is_wp_error( $result ) && null !== $installed && version_compare( (string) $result['version'], $installed, '<' ) ) {
+			$result = self::error(
+				'wir_mittendrin_update_downgrade',
+				sprintf(
+					/* translators: 1: offered version, 2: installed version. */
+					__( 'The offered version %1$s is older than the installed version %2$s. The update was not installed.', 'wir-mittendrin-kernel' ),
+					(string) $result['version'],
+					$installed
+				)
+			);
+		}
 		if ( is_wp_error( $result ) ) {
 			wp_delete_file( $file );
 			return $result;

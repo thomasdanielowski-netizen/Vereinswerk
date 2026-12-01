@@ -1,0 +1,61 @@
+// Freunde & Förderer in Einfacher Sprache. Format: LIESMICH.md
+// Namen genau wie auf der Ausgangsseite.
+== banner Gruppe-mit-Luftballons-453061.jpg | Eine Gruppe von Menschen mit bunten Luftballons
+# Unsere Freunde und Förderer
+
+== abschnitt
+## Jede Spende ist etwas Großes
+Jede Spende freut uns sehr. Sie zeigt uns: Wir sind nicht allein. Viele Menschen setzen sich mit uns für ein gutes Leben mit Behinderung ein.
+
+Eine Spende öffnet dem Anna-Roles-Haus neue Türen. Viele junge Menschen mit geistiger und körperlicher Behinderung bekommen dadurch neue Möglichkeiten.
+
+== kasten
+## Wir sagen ausdrücklich Danke
+### Privatspender
+Privatspender sind Menschen, die uns als Privatperson Geld gespendet haben:
+- Christiane Balshüsemann
+- Hartmut Brandt
+- Herr Eicker
+- Erich Fischer
+- Monika Gottmann
+- Dietmar Killimann
+- Harald und Monika Köster
+- Willi Koll
+- Johannes Keuser
+- Falk Langel
+- Michaela Mucke
+- Udo Robakowski
+- Cornelia Riethmüller
+- Ursula Schumacher
+- Jan Swoboda
+- Anna-Maia Trompertz
+- Vera Völlings
+
+### Firmen und Vereine
+- Billy Bottle GmbH, Getränkehandel
+- Citroen Niederlassung Köln, Filiale Köln-Porz
+- Kath. KG St. Laurentius
+- KG Grengeler Boore und Mädche e.V.
+- Kath. Kirchengemeinde St. Maria Geburt
+- Sparda-Bank West e.V., 40001 Düsseldorf
+- Freunde der Klarheit, Markenkommunikation & Design
+- Text und Konzept Daniel Halpern
+- Gewinnsparverein bei der Sparda-Bank West e.V. Düsseldorf
+- Mitarbeiter-/innen von ARD ZDF Deutschlandradio Beitragsservice
+- REWE-Markt Köln-Wahnheide
+
+== hintergrund Gruppe-83c197.jpg | Gruppenfoto aus dem Vereinsleben
+## Geben, fördern und erhalten!
+Der Verein unterstützt die Bewohnerinnen und Bewohner. Sie sollen am Leben in der Gemeinschaft teilhaben.
+
+Helfen auch Sie. Dann können wir weiter helfen.
+[Knopf2: Jetzt spenden -> /spenden-einfache-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## Schreiben Sie uns
+E-Mail: [info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Wir mittendrin e.V.
+Sportplatzstr. 64
+51147 Köln
+[Knopf: Zum Kontaktformular -> /kontakt-einfache-sprache/]

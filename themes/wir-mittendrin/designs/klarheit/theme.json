@@ -136,7 +136,18 @@
 							"fontDisplay": "swap",
 							"src": [
 								"file:./assets/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-normal.woff2"
-							]
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Atkinson Hyperlegible Next",
+							"fontStyle": "normal",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-normal-ext.woff2"
+							],
+							"unicodeRange": "U+0100-0130, U+0132-0151, U+0154-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2100-2121, U+2123-214F"
 						},
 						{
 							"fontFamily": "Atkinson Hyperlegible Next",
@@ -145,7 +156,18 @@
 							"fontDisplay": "swap",
 							"src": [
 								"file:./assets/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic.woff2"
-							]
+							],
+							"unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-21FF, U+2212, U+2215, U+FEFF, U+FFFD"
+						},
+						{
+							"fontFamily": "Atkinson Hyperlegible Next",
+							"fontStyle": "italic",
+							"fontWeight": "400 800",
+							"fontDisplay": "swap",
+							"src": [
+								"file:./assets/fonts/atkinson-hyperlegible-next/atkinson-hyperlegible-next-italic-ext.woff2"
+							],
+							"unicodeRange": "U+0100-0130, U+0132-0151, U+0154-024F, U+0259, U+1E00-1EFF, U+20A0-20AB, U+20AD-20CF, U+2100-2121, U+2123-214F"
 						}
 					]
 				},

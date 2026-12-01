@@ -1,0 +1,65 @@
+// Förderprojekte in Leichter Sprache. Format: LIESMICH.md
+// Die Projektkarten sind feste Texte. Die Projektliste der Ausgangsseite zeigt die Originaltitel.
+== banner Gruppe-mit-Luftballons.jpg | Viele Menschen mit bunten Luft·ballons
+# Unsere Förder·projekte
+
+== spalten
+## Was macht ein Förder·verein?
+Wir sind ein Förder·verein.
+Das heißt:
+Wir sammeln Geld.
+Mit dem Geld helfen wir.
+Wir helfen Menschen mit Behinderung.
+Vor allem den Menschen im Anna-Roles-Haus.
+Die Menschen sollen überall dabei sein.
+
+## Wofür geben wir Geld?
+Wir geben zum Beispiel Geld:
+- für Reisen in den Ferien
+- für Feste und Treffen
+- für Spiel·sachen und Sport·geräte
+- für ein Auto
+- für einen Raum zum Entspannen
+- für kleine Wünsche von den Menschen im Haus
+--
+[bild: Gruppe-2-d7bd19.jpg | Ein Gruppen·foto aus dem Verein]
+
+== spalten-oben abschnitt-alternativ
+## Diese Projekte gibt es
+Ein Projekt ist eine besondere Aufgabe.
+Für diese Projekte hat der Verein Geld gegeben.
+|||
+[bild: 2019-07-06_16.49.03-a4b716.jpg | Der Snoezel·raum im Anna-Roles-Haus | 4/3]
+### Der Snoezel·raum
+Das ist ein Raum zum Entspannen.
+[Knopf: Mehr über den Snoezel·raum -> /snoezelraum-leichte-sprache/]
+--
+[bild: image0-350730.jpeg | Ein Hühner·ei in einer Hand | 4/3]
+### Die Hühner
+Im Garten leben Hühner.
+[Knopf: Mehr über die Hühner -> /huehner-leichte-sprache/]
+--
+[bild: IMG_1107-1df700.jpg | Die Gruppe vom Anna-Roles-Haus beim Karneval | 4/3]
+### Karneval
+Die Menschen gehen beim Karnevals·zug mit.
+[Knopf: Mehr über Karneval -> /karnevals-fussgruppe-leichte-sprache/]
+
+== hintergrund Gruppe-83c197.jpg | Ein Gruppen·foto aus dem Verein
+## Bitte helfen Sie mit!
+Ihre Spende hilft dem Verein.
+Mit Ihrer Spende können wir weiter helfen.
+Menschen mit Behinderung sollen dazu·gehören.
+[Knopf2: Jetzt spenden -> /spenden-leichte-sprache/]
+
+== kasten Bild3-inverted-954118.jpg | Bild zum Kontakt
+## So erreichen Sie uns
+Schreiben Sie uns eine E-Mail.
+Das ist die E-Mail-Adresse:
+[info@wir-mittendrin.de](mailto:info@wir-mittendrin.de)
+
+Oder schreiben Sie uns einen Brief.
+Das ist die Adresse:
+Wir mittendrin e.V.
+Sportplatzstraße 64
+51147 Köln
+[Knopf: Zum Kontakt·formular -> /kontakt-leichte-sprache/]

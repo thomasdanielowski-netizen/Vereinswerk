@@ -130,7 +130,19 @@ Viele Seiten haben vielleicht noch keine eigene Fassung. Dann kannst du eine all
 
 Für Einfache Sprache gilt dasselbe, mit „Einfacher Sprache“.
 
-Die Leiste verspricht also nie eine Fassung, die es nicht gibt.
+**Schnelllinks in der Leiste (Computer und Tablet, ab 01.12.2026):**
+
+| Seite | Kurzlinks direkt in der Leiste |
+|---|---|
+| Ausgangsseite mit beiden Fassungen | „Leichte Sprache“ und „Einfache Sprache“ |
+| Ausgangsseite mit nur einer Fassung | nur diese, z. B. „Einfache Sprache“ |
+| Fassung (Leichte oder Einfache Sprache) | nur „Ausführliche Fassung“ |
+| Seite ohne Fassung | kein Sprachlink |
+
+- Unter „Alle Hilfen“ stehen dieselben Links in voller Länge.
+- Auf dem Smartphone erscheinen sie im Menü „Hilfen“.
+
+Die Leiste verspricht also nie eine Fassung, die es nicht gibt. Entwürfe, private Seiten und Seiten im Papierkorb erscheinen nicht.
 
 ## Wenn der Link nicht erscheint
 

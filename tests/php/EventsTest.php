@@ -13,6 +13,8 @@ use WirMittendrin\Core\Modules\Events\Rest;
 use WirMittendrin\Core\Modules\Query;
 
 /**
+ * Test-IDs (Testkatalog): T-UNIT-CPT-EVENT, T-UNIT-EVENT-ICS, T-UNIT-EVENT-RECURRENCE.
+ *
  * @covers \WirMittendrin\Core\Modules\Events\Module
  * @covers \WirMittendrin\Core\Modules\Events\Occurrences
  * @covers \WirMittendrin\Core\Modules\Events\Ics

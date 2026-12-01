@@ -20,7 +20,10 @@ const ROOT = path.resolve(
 const REQ = JSON.parse(
 	fs.readFileSync( path.join( ROOT, 'tools/requirements.json' ), 'utf8' )
 );
-const DIST = path.join( ROOT, 'dist' );
+// Zielordner; der Update-Test baut die aktuelle Version getrennt von den Paketen in dist/.
+const DIST = process.env.WIR_MITTENDRIN_DIST
+	? path.resolve( process.env.WIR_MITTENDRIN_DIST )
+	: path.join( ROOT, 'dist' );
 
 /** Auszuschließende Pfade (relativ zum Paket), gemeinsam für beide Pakete. */
 const EXCLUDE = [
@@ -160,6 +163,20 @@ for ( const pkg of PACKAGES ) {
 		throw new Error(
 			'Build fehlt – bitte zuerst `npm run build` ausführen.'
 		);
+	}
+	// Veralteter Build (Befund 8-1: Core 0.10.3 wurde mit block.json-Version 0.10.0 gepackt):
+	// Jeder gebaute Block muss dieselbe Version tragen wie das Paket.
+	for ( const rel of files.filter( ( f ) =>
+		/^build\/blocks\/[^/]+\/block\.json$/.test( f )
+	) ) {
+		const { version } = JSON.parse(
+			fs.readFileSync( path.join( dir, rel ), 'utf8' )
+		);
+		if ( version && version !== pkg.version ) {
+			throw new Error(
+				`${ pkg.slug }: ${ rel } hat Version ${ version } statt ${ pkg.version } – bitte zuerst \`npm run build\` ausführen.`
+			);
+		}
 	}
 	const entries = files.map( ( rel ) => ( {
 		name: `${ pkg.slug }/${ rel }`,

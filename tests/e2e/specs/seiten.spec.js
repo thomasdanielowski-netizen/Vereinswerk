@@ -4,7 +4,8 @@
  * Beitragsübersicht, Autor, ähnliche Beiträge), T-E2E-DOWNLOADS (Angaben aus der Mediathek,
  * Ein-/Ausblenden, ohne Plugin Linkliste), T-E2E-NAV-MOBILE (Tastatur, Untermenüs, Escape,
  * Fokus, seitlich; in allen drei Engines), T-E2E-FOOTER (Elemente), T-E2E-LOCKING (Redakteur im
- * Einsteigermodus), T-E2E-MODE-SWITCH (Bereich „Erweitert“), Schieberegler mit Zahlenfeld.
+ * Einsteigermodus), T-E2E-MODE-SWITCH und T-E2E-BEGINNER-EDITOR (Bereich „Erweitert“,
+ * Schieberegler mit Zahlenfeld).
  */
 const path = require( 'node:path' );
 const { test, expect } = require( '@wordpress/e2e-test-utils-playwright' );
@@ -392,6 +393,62 @@ test.describe( 'Mobile Navigation (T-E2E-NAV-MOBILE)', () => {
 			params: { force: true },
 		} );
 		await resetSection( requestUtils, 'layout' );
+	} );
+
+	test( 'Computer: Untermenü per Tastatur, Escape schließt, Fokus zurück (T-A11Y-NAV)', async ( {
+		browser,
+	} ) => {
+		const visitor = await browser.newContext( {
+			storageState: { cookies: [], origins: [] },
+			viewport: { width: 1440, height: 900 },
+		} );
+		const page = await visitor.newPage();
+		await page.goto( '/' );
+		// Benannte Menüs (Befund 8-1: vorher ohne Namen bzw. „ 2“).
+		await expect(
+			page.locator( 'header nav.vw-main-nav' )
+		).toHaveAccessibleName( /^(Main menu|Hauptmenü)$/ );
+		await expect(
+			page.locator( 'footer nav.vw-footer-nav' )
+		).toHaveAccessibleName( /^(Footer menu|Menü im Fußbereich)$/ );
+		const toggle = page
+			.locator( 'header .wp-block-navigation-submenu__toggle' )
+			.first();
+		await expect( toggle ).toBeVisible();
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'false' );
+		const sub = page.getByRole( 'link', { name: 'Vorstand' } ).first();
+		// Per Tab erreichbar (keine Maus): vom Seitenanfang bis zum Schalter.
+		let reached = false;
+		for ( let i = 0; i < 40 && ! reached; i++ ) {
+			await page.keyboard.press( 'Tab' );
+			reached = await toggle.evaluate(
+				( el ) => el === el.ownerDocument.activeElement
+			);
+		}
+		expect( reached, 'Untermenü-Schalter per Tab erreichbar' ).toBe( true );
+		await page.keyboard.press( 'Enter' );
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'true' );
+		await expect( sub ).toBeVisible();
+		// Erst nach dem Einblenden (Übergang des Untermenüs) ist der Link per Tab erreichbar.
+		await expect
+			.poll( () =>
+				sub.evaluate(
+					( el ) =>
+						window.getComputedStyle(
+							el.closest(
+								'.wp-block-navigation__submenu-container'
+							)
+						).opacity
+				)
+			)
+			.toBe( '1' );
+		await page.keyboard.press( 'Tab' );
+		await expect( sub ).toBeFocused();
+		await page.keyboard.press( 'Escape' );
+		await expect( toggle ).toHaveAttribute( 'aria-expanded', 'false' );
+		await expect( toggle ).toBeFocused();
+		await expect( sub ).toBeHidden();
+		await visitor.close();
 	} );
 
 	for ( const style of [ '', 'seitlich' ] ) {

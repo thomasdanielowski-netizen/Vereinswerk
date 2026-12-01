@@ -6,6 +6,94 @@ Das Format basiert auf [Keep a Changelog](https://keepachangelog.com/de/1.1.0/),
 
 ## [Unreleased]
 
+### Added (Handbücher, vorgezogen aus Phase 9)
+- Bedienungsanleitung und Funktionshandbuch für Menschen ohne WordPress-Erfahrung in `docs/anwender/`, mit 73 Bildschirmfotos aus einer Testinstallation mit der Demo „Tradition“ (keine Vereinsdaten) und als PDF (`node tools/handbuch/build-pdf.mjs`)
+- Werkzeuge `tools/handbuch/`: Testinstallation, automatische Bildschirmfotos mit markierten Klickzielen, Bildoptimierung, PDF-Bau; Prüfung `check-handbuch.mjs` (Bilder, Alternativtexte, Sprungmarken, Bezeichnungen der Oberfläche) in `npm run check` und in der CI
+
+### Changed (Freigabe 21, Teil)
+- Kartenbilder auf Listen (Abfrage-Schleifen): nur das erste Beitragsbild lädt sofort, alle weiteren bei Bedarf und ohne hohe Priorität
+- Schriften in zwei Teilmengen: Latin (wird vorgeladen) und Latin-Ext (lädt nur bei Bedarf, `unicode-range`). Abdeckung und Aussehen gleich; Lebensfreude lädt anfangs 81 statt 135 kB Schrift. Gespeicherte Schriftpaare älterer Versionen werden beim Ausliefern ergänzt
+- Einstellungs-Registry: Feld `help_anchor` entfernt (war nie gesetzt); Links ins Handbuch je Bereich folgen mit den Handbüchern (Phase 9, A39.10)
+- Designs, die per Filter `wir_mittendrin_designs` registriert werden, müssen eine gültige theme.json mitbringen; ungültige Einträge werden verworfen
+
+### Added (Freigabe 21, Teil)
+- Prüfwerkzeuge: Vorlagen (`tools/check-patterns.mjs`), Inhalt der Installationspakete (`tools/check-zip.mjs`), JSON-Schema für design.json (`schemas/design.schema.json`), Versionsangaben in der Dokumentation (`check-requirements.mjs`)
+- Tests: Veröffentlichungsschutz auf allen Verwaltungsbildschirmen (E2E) mit Inventur aller schreibenden Routen (PHPUnit), Kartenauszüge, Schriftteilmengen (PHPUnit, E2E in drei Browsern), Design-Manifeste
+- Tradition-Vergleich in der CI gegen die Referenzaufnahmen aus Phase 1b, mit Überlagerungsbildern; scheitert bei neuen Abweichungen
+
+### Fixed (Freigabe 21, Teil)
+- Werkzeugleiste: Auf Seiten mit Fassungen in Einfacher oder Leichter Sprache stand zwischen Leiste und Kopfbereich ein Abstand von 1,5em (Hinweis `<noscript>` hinter der Leiste). Gefunden mit dem Tradition-Vergleich; Regressionstest in `toolbar.spec.js`
+
+### Added (Paket 8-1, Freigabe 20)
+- Nachweis-Abgleich `tools/projekt/check-testnachweise.py` mit `docs/tests/nachweise.json`: Jede automatisierte Test-ID im Testkatalog braucht einen Nachweis (Testdatei, Prüfwerkzeug oder CI-Job); Teilnachweise stehen mit ihrer Lücke da. Läuft in `npm run check` und in der CI
+- Update-Test `tools/update-test/`: Vereinswebseite mit 0.9.0 bzw. 0.10.3 anlegen, Pakete per „Ersetzen“ austauschen, Daten, Einstellungen und verschlüsselte Einsendung vergleichen, Seiten ohne PHP-Fehler. CI-Job „Update-Test“ baut die alten Pakete aus den Commits der Auslieferung nach
+- Prüfwerkzeuge: Daten des Referenzvereins im Produkt (`tools/check-no-hardcode.mjs`), Lizenzregister (`tools/check-licenses.mjs`), Hooks und REST-Routen dokumentiert (`tools/check-hooks-doc.mjs`, Referenz `docs/entwickler/hook-referenz.md`), Übersetzungen vollständig (CI)
+- Tests (emuliert): Akkordeon und Registerkarten mit Tastatur und ohne JavaScript, Vorschau unveröffentlichter Seiten, Kind-Theme, Darstellung von rechts nach links, Barrierefreiheit im Durchlauf (Textabstände, Zielgrößen, Fokus, keine Tastaturfalle), Plugin mit Twenty Twenty-Five, Mitglied werden, Fußbereich je Design, Untermenü am Computer; PHPUnit `CompletenessTest` (Hilfetexte, Rollen, Designs per Filter, Kernauswahl, SQL-Injection, Brotkrumen, Maskierung aller Vorlagen), ETag für alle Einstellungsbereiche
+
+### Changed (Paket 8-1, Freigabe 20)
+- P-5: Demo-Bilder werden beim Import mit Bildqualität 70 statt 86 verkleinert (rund 35 % weniger Daten). Bilder, die ein Verein selbst hochlädt, bleiben unverändert
+- P-6: Ohne Banner bekommt nur ein Bild im ersten Abschnitt des Seiteninhalts hohe Ladepriorität; WordPress gab sie sonst auch Bildern weit unten
+- Lighthouse-Werkzeug: Budget für mobil und Computer, Score mit 2 Punkten Toleranz, Exit-Code bei Verstoß
+- `build-zip`: Zielordner wählbar; bricht ab, wenn gebaute Blöcke eine andere Version tragen als das Paket
+- Kernel: Auswahl der Kernkopie als `wir_mittendrin_kernel_pick()` (gleiches Verhalten, testbar)
+
+### Fixed (Paket 8-1)
+- Akkordeon und Registerkarten: Ohne JavaScript waren alle Antworten und Karteninhalte verborgen. Jetzt sichtbar, jede Karte mit Beschriftung; mit JavaScript unverändert
+- Haupt- und Fußmenü hatten keinen bzw. den Namen „ 2“ für Bildschirmleser; jetzt „Hauptmenü“ und „Menü im Fußbereich“
+- 32 Einstellungen ohne Hilfetext; Texte ergänzt (Deutsch in Du-Form)
+- Die Einstellungssuche fand keine Hilfetexte (A05.46)
+- Fehlermeldung zur BIC nannte als Beispiel die BIC des Referenzvereins; jetzt die der Bundesbank
+- 8 Hooks ohne Dokumentation; ergänzt
+- Lizenzregister um 6 Dateien und 25 Abhängigkeiten ergänzt
+- Akkordeon: Lange Wörter in Fragen wurden in schmalen Spalten (Textabstände nach WCAG 1.4.12, WebKit) abgeschnitten; der Titel bricht jetzt um
+- P-6, erste Fassung: Bilder ab dem zweiten Abschnitt bekamen `fetchpriority="auto"`; WordPress zählte sie dann nicht mehr mit und lud alle weiteren Bilder sofort statt bei Bedarf (gefunden in der CI, Galerie-Test). Jetzt wird die hohe Priorität nach dem Zählen entfernt; Test für das Laden bei Bedarf weiter unten
+
+### Fixed (Theme, Phase 8)
+- Galerien: Bilder mit Bild-ID, die erst beim Scrollen laden, waren auf Smartphones (Bildunterschrift unter dem Bild) 0 px hoch. Im Stil „Masonry“ waren sie auf allen Breiten flach. Ursache: Für `sizes="auto"` (WordPress) setzt der Browser `contain: size`. Das Bild bestimmt seine Höhe jetzt aus Breite und Seitenverhältnis. Masonry behält das Seitenverhältnis aus width/height
+- Design Tradition: Markenwort in Überschriften auf hellgrauem Abschnitt mit 2,85 : 1 statt mindestens 3 : 1. Neues Token `brandword.heading-alt` (Tradition: Textvariante #B9520A, andere Designs unverändert)
+- Kontrastprüfung `tools/check-contrast.mjs` prüft zusätzlich das Markenwort in Überschriften auf „Abschnitt alternativ“ (244 statt 240 Paare)
+
+### Changed (Theme, Rückmeldung 01.12.2026)
+- Werkzeugleiste: Die Leiste zeigt auf einer Seite mit Fassungen jetzt beide Schnelllinks, „Leichte Sprache“ und „Einfache Sprache“. Bisher stand dort nur der erste
+  - Auf einer Fassung bleibt es beim Schnelllink „Ausführliche Fassung“
+  - Nur veröffentlichte Fassungen erscheinen
+  - Core und Sprachverwaltung unverändert
+
+### Added (Tests, Phase 8)
+- Schnelllinks der Sprachfassungen (PHPUnit `ToolbarTest`, E2E `toolbar.spec.js`):
+  - nur Einfach, nur Leicht, beide, keine Fassung;
+  - Entwurf, privat, Papierkorb, gelöscht;
+  - 200 % Text, 320 und 390 px;
+  - sichtbarer Tastaturfokus;
+  - kein Überlauf, nichts abgeschnitten
+- `galerie-bildhoehen.spec.js`: alle Galeriestile mit Bild-IDs bei 390 und 1440 px (Höhe, eigenes Format, Kacheln quadratisch); schlägt ohne die Korrektur fehl
+
+### Importpaket „Wir mittendrin e. V.“ 0.10.3.1 – 30.11.2026 (nur Testinstallationen; Theme und Core bleiben 0.10.3)
+
+#### Added
+- 26 Fassungen in Einfacher und Leichter Sprache: je eine Fassung zu den 10 Seiten und den 3 Förderprojekten
+  - Titel nach dem Muster „Über uns – Einfache Sprache“, Adresse nach dem Muster `/ueber-uns-leichte-sprache/`
+  - redaktionelle Entwürfe ohne KI und ohne automatische Übersetzung, mit dem Hinweis „Entwurf“ für den Verein
+  - Aufbau wie das Original, mit denselben Medien (keine Duplikate)
+  - Texte in `tools/migration/wir-mittendrin/sprachfassungen/`
+- Zuordnung über die vorhandene Sprachverwaltung von „Wir-mittendrin Core“ (Seiten-Meta der Originalseite)
+  - Eine eigene Zuordnung bleibt erhalten; übernommene Seiten bleiben unberührt
+  - Die Werkzeugleiste wird mit „Einfache und Leichte Sprache“ eingeschaltet; „Entfernen“ stellt den vorigen Stand wieder her
+- Aktion „Sprachfassungen ergänzen“ für Installationen mit einem Import aus 0.10.3 oder älter
+  - Sie legt nur Fehlendes an
+  - Originale, Menü, Startseite, Medien und übrige Einstellungen bleiben unverändert, die Originale gelten weiter als unverändert
+- Vorschau „Was angelegt wird“ mit den Fassungen; fünf neue Punkte in „Bitte prüfen“, u. a. die rechtliche Prüfung von Impressum und Datenschutz in Einfacher und Leichter Sprache
+- Prüflauf `check.mjs` für die Fassungen:
+  - Sprachform der Links
+  - Rückverweis
+  - Werkzeugleiste
+  - Zuordnung per REST
+  - Menü und Startseite
+- Ablauftest `ablauftest.php`: erneuter Import, Bearbeiten, Entfernen, Übernehmen, Ergänzen nach 0.10.3
+
+#### Fixed
+- Import: Der zweite Durchgang für interne Links legt keine Revisionen mehr an. Eine Revision hätte die Zuordnung mitgenommen, und „Entfernen“ hätte die Fassungen dann als verwendet stehen lassen
+
 ## [0.10.3] – 30.11.2026 (Nachbesserungen nach Freigabe 15 und 18; nicht für den Produktivbetrieb)
 
 ### Changed

@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-30T10:28:56+00:00\n"
+"POT-Creation-Date: 2026-12-01T12:18:31+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wir-mittendrin\n"
@@ -181,12 +181,12 @@ msgstr ""
 msgid "Hard to read"
 msgstr ""
 
-#: packages/admin-ui/src/logic.js:101
+#: packages/admin-ui/src/logic.js:105
 msgid "All changes are published."
 msgstr ""
 
 #. translators: %d: number of unpublished changes.
-#: packages/admin-ui/src/logic.js:105
+#: packages/admin-ui/src/logic.js:109
 #, js-format
 msgid "You are looking at an unpublished draft (%d change)."
 msgid_plural "You are looking at an unpublished draft (%d changes)."
@@ -282,7 +282,7 @@ msgid "Visitors can enlarge all text in steps up to 200 %."
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:126
-#: inc/Accessibility/Toolbar.php:691
+#: inc/Accessibility/Toolbar.php:697
 msgctxt "accessibility toolbar"
 msgid "High contrast"
 msgstr ""
@@ -300,7 +300,7 @@ msgid "More space between lines, letters and words – helps with dyslexia and l
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:128
-#: inc/Accessibility/Toolbar.php:762
+#: inc/Accessibility/Toolbar.php:772
 msgid "Highlight links"
 msgstr ""
 
@@ -317,7 +317,7 @@ msgid "Turns off animations and automatic slideshows."
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:130
-#: inc/Accessibility/Toolbar.php:769
+#: inc/Accessibility/Toolbar.php:779
 msgid "Reading guide"
 msgstr ""
 
@@ -327,7 +327,7 @@ msgstr ""
 
 #: inc/Accessibility/Toolbar.php:131
 #: inc/Accessibility/Toolbar.php:503
-#: inc/Accessibility/Toolbar.php:783
+#: inc/Accessibility/Toolbar.php:793
 msgid "Read aloud"
 msgstr ""
 
@@ -394,6 +394,10 @@ msgstr ""
 
 #: inc/Accessibility/Toolbar.php:139
 msgid "Spacing in the bar"
+msgstr ""
+
+#: inc/Accessibility/Toolbar.php:139
+msgid "Space between the buttons in the bar."
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:140
@@ -596,13 +600,13 @@ msgid "Without an online voice this page cannot be read aloud. Tip: many devices
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:404
-#: inc/Accessibility/Toolbar.php:778
+#: inc/Accessibility/Toolbar.php:788
 msgid "On – this is how your device is set up."
 msgstr ""
 
 #: inc/Accessibility/Toolbar.php:456
-#: inc/Accessibility/Toolbar.php:684
-#: inc/Accessibility/Toolbar.php:805
+#: inc/Accessibility/Toolbar.php:690
+#: inc/Accessibility/Toolbar.php:815
 msgid "Accessibility aids"
 msgstr ""
 
@@ -614,158 +618,158 @@ msgstr ""
 msgid "Larger text"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:609
+#: inc/Accessibility/Toolbar.php:615
 msgid "This page in easy-to-read language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:610
-#: inc/Accessibility/Toolbar.php:619
+#: inc/Accessibility/Toolbar.php:616
+#: inc/Accessibility/Toolbar.php:625
 msgid "Easy-to-read"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:618
+#: inc/Accessibility/Toolbar.php:624
 msgid "Information in easy-to-read language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:627
+#: inc/Accessibility/Toolbar.php:633
 msgid "This page in plain language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:628
-#: inc/Accessibility/Toolbar.php:637
+#: inc/Accessibility/Toolbar.php:634
+#: inc/Accessibility/Toolbar.php:643
 msgid "Plain language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:636
+#: inc/Accessibility/Toolbar.php:642
 msgid "Information in plain language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:648
+#: inc/Accessibility/Toolbar.php:654
 msgid "To the full version"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:649
+#: inc/Accessibility/Toolbar.php:655
 msgid "Full version"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:702
+#: inc/Accessibility/Toolbar.php:712
 msgid "All aids"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:709
+#: inc/Accessibility/Toolbar.php:719
 msgid "Aids"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:734
+#: inc/Accessibility/Toolbar.php:744
 msgctxt "accessibility toolbar group"
 msgid "Text"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:738
+#: inc/Accessibility/Toolbar.php:748
 msgid "Standard (design)"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:739
+#: inc/Accessibility/Toolbar.php:749
 msgid "High contrast light"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:740
+#: inc/Accessibility/Toolbar.php:750
 msgid "High contrast dark"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:743
+#: inc/Accessibility/Toolbar.php:753
 msgid "Yellow on black"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:750
+#: inc/Accessibility/Toolbar.php:760
 msgid "Contrast"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:752
+#: inc/Accessibility/Toolbar.php:762
 msgid "Your device is currently setting the colours (contrast theme). The contrast modes are therefore hidden."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:757
+#: inc/Accessibility/Toolbar.php:767
 msgid "More line spacing"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:758
+#: inc/Accessibility/Toolbar.php:768
 msgid "More letter spacing"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:759
+#: inc/Accessibility/Toolbar.php:769
 msgid "More word spacing"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:765
-#: inc/Accessibility/Toolbar.php:766
+#: inc/Accessibility/Toolbar.php:775
+#: inc/Accessibility/Toolbar.php:776
 msgid "Underline links"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:765
+#: inc/Accessibility/Toolbar.php:775
 msgid "On – the website always underlines links."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:772
+#: inc/Accessibility/Toolbar.php:782
 msgid "Reading"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:776
+#: inc/Accessibility/Toolbar.php:786
 #: inc/Design/Effects.php:66
 #: src/admin/screens/fine-tuning.js:404
 #: src/editor/effects.js:123
 msgid "Motion"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:777
+#: inc/Accessibility/Toolbar.php:787
 msgid "Turn off animations and automatic slideshows"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:785
+#: inc/Accessibility/Toolbar.php:795
 msgid "Read page aloud"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:787
+#: inc/Accessibility/Toolbar.php:797
 msgid "Uses the voices of your browser. Reading aloud does not replace a screen reader."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:795
+#: inc/Accessibility/Toolbar.php:805
 msgid "Language"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:799
+#: inc/Accessibility/Toolbar.php:809
 msgid "Remember settings on this device"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:800
+#: inc/Accessibility/Toolbar.php:810
 msgid "Stored only in your browser, not sent to us."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:802
+#: inc/Accessibility/Toolbar.php:812
 msgid "Reset all settings"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:803
+#: inc/Accessibility/Toolbar.php:813
 msgid "These aids only change how the website looks. They do not replace a screen reader."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:806
+#: inc/Accessibility/Toolbar.php:816
 msgid "Close accessibility aids"
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:819
+#: inc/Accessibility/Toolbar.php:829
 msgid "Our website offers accessibility aids for visitors (for example larger text, high contrast, reading aloud). If you switch on an aid, your choice is stored in your browser for this session (sessionStorage) so that it also applies on the next page. Only if you tick “Remember settings on this device” is it stored permanently in your browser (localStorage, key “wir-mittendrin-bedienungshilfen”). The choice is not transmitted to us, no cookie is set and no profile is created. You can delete it at any time with “Reset all settings” or in your browser settings."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:820
+#: inc/Accessibility/Toolbar.php:830
 msgid "Reading aloud uses the voices of your browser. We only offer voices that, according to your browser, work on your device. If we allow online voices, we ask you before such a voice is used: the browser then sends the text of the page to the provider of the voice."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:821
+#: inc/Accessibility/Toolbar.php:831
 msgid "Suggested text, not legal advice. Please check and adapt it."
 msgstr ""
 
-#: inc/Accessibility/Toolbar.php:822
+#: inc/Accessibility/Toolbar.php:832
 msgid "Wir-mittendrin accessibility aids"
 msgstr ""
 
@@ -827,33 +831,33 @@ msgstr ""
 msgid "The toolbar is on with: %s."
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:175
+#: inc/Accessibility/ToolbarChecks.php:180
 msgid "No version in plain or easy-to-read language yet"
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:176
+#: inc/Accessibility/ToolbarChecks.php:181
 msgid "The toolbar can link to versions in plain or easy-to-read language, but none exists yet. Create a page from the template “Plain-language page” or “Easy-to-read page” and assign it – or switch the function off."
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:186
+#: inc/Accessibility/ToolbarChecks.php:191
 msgid "Colours of the toolbar are hard to see"
 msgstr ""
 
 #. translators: 1: contrast of text, 2: contrast of symbols.
-#: inc/Accessibility/ToolbarChecks.php:189
+#: inc/Accessibility/ToolbarChecks.php:194
 #, php-format
 msgid "Text %1$s : 1 (needed: 4.5 : 1), symbols %2$s : 1 (needed: 3 : 1). Choose stronger colours or use the colours of the design."
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:200
+#: inc/Accessibility/ToolbarChecks.php:205
 msgid "Reading aloud depends on the browser"
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:202
+#: inc/Accessibility/ToolbarChecks.php:207
 msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar asks before an online voice is used."
 msgstr ""
 
-#: inc/Accessibility/ToolbarChecks.php:203
+#: inc/Accessibility/ToolbarChecks.php:208
 msgid "Visitors hear the voices of their browser. Where there is no voice on the device, the toolbar shows a note instead – for example in some browsers on Linux."
 msgstr ""
 
@@ -1110,6 +1114,7 @@ msgstr ""
 
 #: inc/Admin/Assistant.php:791
 #: inc/Admin/QuickStart.php:271
+#: inc/Design/MobileNav.php:56
 #: src/admin/screens/navigation.js:194
 msgid "Main menu"
 msgstr ""
@@ -1537,37 +1542,37 @@ msgstr ""
 
 #: inc/Design/DesignManager.php:328
 #: inc/Design/DesignManager.php:390
-#: inc/Design/DesignManager.php:501
-#: inc/Design/DesignManager.php:577
+#: inc/Design/DesignManager.php:531
+#: inc/Design/DesignManager.php:607
 msgid "This design does not exist."
 msgstr ""
 
-#: inc/Design/DesignManager.php:460
+#: inc/Design/DesignManager.php:490
 msgid "Some of the properties in your draft were changed in the meantime (for example in the Site Editor). To avoid overwriting these changes, nothing was published. Review both versions and decide which one to keep."
 msgstr ""
 
-#: inc/Design/DesignManager.php:516
+#: inc/Design/DesignManager.php:546
 msgid "Pages, posts and their texts"
 msgstr ""
 
-#: inc/Design/DesignManager.php:517
+#: inc/Design/DesignManager.php:547
 msgid "Menus"
 msgstr ""
 
-#: inc/Design/DesignManager.php:518
+#: inc/Design/DesignManager.php:548
 #: src/admin/screens/hubs.js:88
 msgid "Images and documents"
 msgstr ""
 
-#: inc/Design/DesignManager.php:519
+#: inc/Design/DesignManager.php:549
 msgid "Organisation details and logo"
 msgstr ""
 
-#: inc/Design/DesignManager.php:520
+#: inc/Design/DesignManager.php:550
 msgid "Forms and module settings"
 msgstr ""
 
-#: inc/Design/DesignManager.php:523
+#: inc/Design/DesignManager.php:553
 #: src/admin/app.js:183
 #: src/admin/screens/colors-fonts.js:343
 #: src/admin/screens/hubs.js:140
@@ -1576,50 +1581,50 @@ msgstr ""
 msgid "Colours and fonts"
 msgstr ""
 
-#: inc/Design/DesignManager.php:524
+#: inc/Design/DesignManager.php:554
 msgid "Shapes of buttons, cards and images"
 msgstr ""
 
 #. translators: %s: header layout, e.g. "Logo left, menu right".
-#: inc/Design/DesignManager.php:526
+#: inc/Design/DesignManager.php:556
 #, php-format
 msgid "Header: %s"
 msgstr ""
 
 #. translators: %s: footer layout, e.g. "Four columns".
-#: inc/Design/DesignManager.php:528
+#: inc/Design/DesignManager.php:558
 #, php-format
 msgid "Footer: %s"
 msgstr ""
 
-#: inc/Design/DesignManager.php:614
-#: inc/Design/DesignManager.php:643
+#: inc/Design/DesignManager.php:644
+#: inc/Design/DesignManager.php:673
 msgid "There is an unpublished design draft. Publish or discard it first."
 msgstr ""
 
-#: inc/Design/DesignManager.php:623
+#: inc/Design/DesignManager.php:653
 msgid "This design is not active. The imported settings are saved for it and appear when you switch to it."
 msgstr ""
 
-#: inc/Design/DesignManager.php:679
+#: inc/Design/DesignManager.php:709
 msgid "The design in this file does not exist in this version of Wir-mittendrin."
 msgstr ""
 
-#: inc/Design/DesignManager.php:695
+#: inc/Design/DesignManager.php:725
 msgid "The layout values in this file are not valid."
 msgstr ""
 
-#: inc/Design/DesignManager.php:749
+#: inc/Design/DesignManager.php:779
 #: inc/kernel/Settings/RestController.php:236
 msgid "This backup no longer exists."
 msgstr ""
 
-#: inc/Design/DesignManager.php:812
-#: inc/Design/DesignManager.php:816
+#: inc/Design/DesignManager.php:842
+#: inc/Design/DesignManager.php:846
 msgid "This version no longer exists."
 msgstr ""
 
-#: inc/Design/DesignManager.php:1013
+#: inc/Design/DesignManager.php:1043
 msgid "The design settings could not be saved."
 msgstr ""
 
@@ -1714,8 +1719,16 @@ msgstr ""
 msgid "Address"
 msgstr ""
 
+#: inc/Design/FooterElements.php:148
+msgid "The address from the organisation details."
+msgstr ""
+
 #: inc/Design/FooterElements.php:149
 msgid "Phone and e-mail"
+msgstr ""
+
+#: inc/Design/FooterElements.php:149
+msgid "Phone number and e-mail address from the organisation details."
 msgstr ""
 
 #: inc/Design/FooterElements.php:150
@@ -1741,6 +1754,10 @@ msgstr ""
 msgid "Bank details"
 msgstr ""
 
+#: inc/Design/FooterElements.php:151
+msgid "The bank details from the organisation details."
+msgstr ""
+
 #: inc/Design/FooterElements.php:152
 msgid "Legal links"
 msgstr ""
@@ -1751,6 +1768,10 @@ msgstr ""
 
 #: inc/Design/FooterElements.php:153
 msgid "Copyright notice"
+msgstr ""
+
+#: inc/Design/FooterElements.php:153
+msgid "A line with © and the name of your organisation."
 msgstr ""
 
 #: inc/Design/FooterElements.php:154
@@ -1772,6 +1793,14 @@ msgstr ""
 
 #: inc/Design/FooterElements.php:157
 msgid "Newsletter link"
+msgstr ""
+
+#: inc/Design/FooterElements.php:157
+msgid "A link to the sign-up page of your newsletter."
+msgstr ""
+
+#: inc/Design/FooterElements.php:158
+msgid "Logos of the partners you have entered."
 msgstr ""
 
 #: inc/Design/FooterElements.php:251
@@ -1948,8 +1977,16 @@ msgstr ""
 msgid "Phone number in the information bar"
 msgstr ""
 
+#: inc/Design/Layout.php:364
+msgid "The phone number from the organisation details."
+msgstr ""
+
 #: inc/Design/Layout.php:365
 msgid "E-mail address in the information bar"
+msgstr ""
+
+#: inc/Design/Layout.php:365
+msgid "The e-mail address from the organisation details."
 msgstr ""
 
 #: inc/Design/Layout.php:366
@@ -2028,6 +2065,10 @@ msgstr ""
 msgid "Weight of the headings"
 msgstr ""
 
+#: inc/Design/Layout.php:384
+msgid "How bold headings appear. If nothing is chosen, the design decides."
+msgstr ""
+
 #: inc/Design/Layout.php:385
 msgid "Line height of texts"
 msgstr ""
@@ -2038,6 +2079,10 @@ msgstr ""
 
 #: inc/Design/Layout.php:386
 msgid "Letter spacing of headings"
+msgstr ""
+
+#: inc/Design/Layout.php:386
+msgid "Space between the letters of headings. If nothing is chosen, the design decides."
 msgstr ""
 
 #: inc/Design/Layout.php:387
@@ -2068,9 +2113,17 @@ msgstr ""
 msgid "Space between sections"
 msgstr ""
 
+#: inc/Design/Layout.php:390
+msgid "Space above and below each section. If nothing is chosen, the design decides."
+msgstr ""
+
 #: inc/Design/Layout.php:391
 #: src/editor/index.js:196
 msgid "Button style"
+msgstr ""
+
+#: inc/Design/Layout.php:391
+msgid "Shape of all buttons. If nothing is chosen, the design decides."
 msgstr ""
 
 #: inc/Design/Layout.php:392
@@ -2380,33 +2433,37 @@ msgstr ""
 msgid "The original colours of the design"
 msgstr ""
 
-#: inc/Design/Media.php:41
+#: inc/Design/Media.php:225
 msgid "Table – scroll sideways on small screens"
 msgstr ""
 
-#: inc/Design/Media.php:102
+#: inc/Design/Media.php:286
 msgid "Image gallery – scroll sideways for more images"
 msgstr ""
 
-#: inc/Design/MobileNav.php:83
+#: inc/Design/MobileNav.php:58
+msgid "Footer menu"
+msgstr ""
+
+#: inc/Design/MobileNav.php:131
 #: src/admin/screens/header-settings.js:642
 msgid "Menu on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:84
+#: inc/Design/MobileNav.php:132
 msgid "How the menu opens after tapping the menu button. The menu on computers stays unchanged."
 msgstr ""
 
-#: inc/Design/MobileNav.php:96
+#: inc/Design/MobileNav.php:144
 msgid "Fold submenus on smartphones"
 msgstr ""
 
-#: inc/Design/MobileNav.php:97
+#: inc/Design/MobileNav.php:145
 msgid "Submenus open with an arrow button. Switched off, all entries are shown one below the other."
 msgstr ""
 
 #. translators: %s: Name des Menüpunkts.
-#: inc/Design/MobileNav.php:151
+#: inc/Design/MobileNav.php:199
 #, php-format
 msgid "Submenu of %s"
 msgstr ""
@@ -3121,12 +3178,24 @@ msgstr ""
 msgid "Street and number"
 msgstr ""
 
+#: inc/kernel/Organization/Organization.php:64
+msgid "Shown in the footer and on the contact page."
+msgstr ""
+
 #: inc/kernel/Organization/Organization.php:65
 msgid "Postal code"
 msgstr ""
 
+#: inc/kernel/Organization/Organization.php:65
+msgid "Shown together with the city in the footer and on the contact page."
+msgstr ""
+
 #: inc/kernel/Organization/Organization.php:66
 msgid "City"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:66
+msgid "Shown together with the postal code in the footer and on the contact page."
 msgstr ""
 
 #: inc/kernel/Organization/Organization.php:68
@@ -3139,6 +3208,10 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:87
 msgid "Phone number"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:87
+msgid "Shown in the information bar, the footer and the contact sections where you switch it on."
 msgstr ""
 
 #: inc/kernel/Organization/Organization.php:89
@@ -3176,6 +3249,10 @@ msgstr ""
 msgid "Bank"
 msgstr ""
 
+#: inc/kernel/Organization/Organization.php:133
+msgid "Name of your bank, shown with the bank details in the donation box."
+msgstr ""
+
 #: inc/kernel/Organization/Organization.php:134
 msgid "IBAN"
 msgstr ""
@@ -3186,6 +3263,10 @@ msgstr ""
 
 #: inc/kernel/Organization/Organization.php:135
 msgid "BIC"
+msgstr ""
+
+#: inc/kernel/Organization/Organization.php:135
+msgid "Bank identifier code with 8 or 11 characters. Not required for transfers within the euro area."
 msgstr ""
 
 #: inc/kernel/Organization/Organization.php:140
@@ -3201,7 +3282,7 @@ msgid "The IBAN seems to contain a typing error (the check digits do not match).
 msgstr ""
 
 #: inc/kernel/Organization/Organization.php:198
-msgid "The BIC must have 8 or 11 characters, for example COLSDE33."
+msgid "The BIC must have 8 or 11 characters, for example MARKDEF1."
 msgstr ""
 
 #: inc/kernel/Settings/RestController.php:142
@@ -3296,36 +3377,46 @@ msgstr ""
 msgid "The values in the file are not valid: %s"
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:115
+#: inc/kernel/Updates/SignatureVerifier.php:119
+msgid "The update was offered over an insecure connection and was not installed. Wir-mittendrin updates are only loaded via HTTPS."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:124
 msgid "Checking the origin of the Wir-mittendrin update …"
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:121
+#: inc/kernel/Updates/SignatureVerifier.php:130
 msgid "The update could not be verified because its signature could not be loaded. Nothing was changed. Please try again later."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:152
+#. translators: 1: offered version, 2: installed version.
+#: inc/kernel/Updates/SignatureVerifier.php:149
+#, php-format
+msgid "The offered version %1$s is older than the installed version %2$s. The update was not installed."
+msgstr ""
+
+#: inc/kernel/Updates/SignatureVerifier.php:175
 msgid "This installation has no trusted key for Wir-mittendrin updates yet, so the update was not installed. Please install updates manually from the official release page."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:156
+#: inc/kernel/Updates/SignatureVerifier.php:179
 msgid "The update signature is invalid. The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:170
+#: inc/kernel/Updates/SignatureVerifier.php:193
 msgid "The update could not be confirmed as an official Wir-mittendrin release (signature check failed). The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:174
+#: inc/kernel/Updates/SignatureVerifier.php:197
 msgid "The update information does not belong to this package. The update was not installed."
 msgstr ""
 
-#: inc/kernel/Updates/SignatureVerifier.php:178
+#: inc/kernel/Updates/SignatureVerifier.php:201
 msgid "The downloaded update file is damaged or was modified (checksum does not match). The update was not installed."
 msgstr ""
 
 #. translators: 1: package name, 2: required version.
-#: inc/kernel/Updates/SignatureVerifier.php:207
+#: inc/kernel/Updates/SignatureVerifier.php:230
 #, php-format
 msgid "This update needs %1$s in version %2$s or newer. Please update %1$s first. Nothing was changed."
 msgstr ""

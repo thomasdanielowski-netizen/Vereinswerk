@@ -108,6 +108,48 @@ test.describe( 'Design-System', () => {
 		await expect( page.locator( '.vw-own-header' ) ).toHaveCount( 1 );
 	} );
 
+	test( 'ein angepasster Fußbereich gehört zu seinem Design und wird wiederhergestellt (T-E2E-DESIGN-CUSTOM-PARTS)', async ( {
+		page,
+		requestUtils,
+	} ) => {
+		await switchTo( requestUtils, 'lebensfreude' );
+		// So speichert der Website-Editor einen angepassten Template-Teil.
+		await requestUtils.rest( {
+			path: '/wp/v2/template-parts/wir-mittendrin//footer',
+			method: 'POST',
+			data: {
+				content:
+					'<!-- wp:paragraph {"className":"vw-own-footer"} --><p class="vw-own-footer">Eigener Fuß</p><!-- /wp:paragraph -->',
+			},
+		} );
+		await page.goto( '/' );
+		await expect( page.locator( 'footer .vw-own-footer' ) ).toHaveCount(
+			1
+		);
+
+		await switchTo( requestUtils, 'klarheit' );
+		await page.goto( '/' );
+		await expect( page.locator( '.vw-own-footer' ) ).toHaveCount( 0 );
+		await expect(
+			page.locator( 'footer.wp-block-template-part' )
+		).toBeVisible();
+
+		await switchTo( requestUtils, 'lebensfreude' );
+		await page.goto( '/' );
+		await expect( page.locator( 'footer .vw-own-footer' ) ).toHaveCount(
+			1
+		);
+
+		// Zurücksetzen im Website-Editor: wieder der Fußbereich des Designs.
+		await requestUtils.rest( {
+			path: '/wp/v2/template-parts/wir-mittendrin//footer',
+			method: 'DELETE',
+		} );
+		await page.goto( '/' );
+		await expect( page.locator( '.vw-own-footer' ) ).toHaveCount( 0 );
+		await switchTo( requestUtils, 'gemeinschaft' );
+	} );
+
 	test( 'alle Theme-Patterns und Templates sind im Editor gültig', async ( {
 		admin,
 		page,

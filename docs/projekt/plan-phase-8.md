@@ -4,8 +4,8 @@
 |---|---|
 | Stand | 30.11.2026, Version 0.10.3 |
 | Grundlage | Entwicklungsplan §20 (Teststrategie), §22 (Phase 8), §23 (Abnahmekriterien); Backlog; Testkatalog |
-| Status | **Plan, nicht begonnen.** Die Umsetzung startet erst nach deiner Freigabe (Freigabe 19). |
-| Branch | neuer Branch `claude/phase-8-qualitaet` nach dem Zusammenführen des PR nach `main` |
+| Status | **Freigegeben (Freigabe 19, 30.11.2026).** In Arbeit: Pakete 8-0 bis 8-3, danach Zwischenbericht und Halt. |
+| Branch | `claude/phase-8-qualitaet`, abgezweigt vom Stand des PR #1 (noch nicht zusammengeführt) |
 
 ## 1. Ziel und Abnahmekriterien (Entwicklungsplan §22)
 
@@ -52,13 +52,15 @@
 | **8-4 Barrierefreiheit** | axe über alle Templates × Designs × Breiten (vorhanden, ergänzen); **manuell:** Tastatur, Screenreader (NVDA mit Firefox, VoiceOver mit Safari unter macOS und iOS, TalkBack mit Chrome), Zoom 200/400 %, Kontrastmodi, Werkzeugleiste (T-MAN-TOOLBAR-*), Kopfbereich beim Scrollen | Claude bereitet Protokolle und Prüfseiten vor; **die manuellen Prüfungen machen Menschen** mit echten Geräten | Protokolle mit Person, Datum, Gerät, Hilfstechnik |
 | **8-5 Kompatibilität** | Browser (Chrome, Firefox, Safari, Edge – aktuelle und vorige Version), Geräte (Android, iOS, Tablet), WordPress 7.1 auf PHP 8.3–8.6, MariaDB und MySQL, Plugins aus A42 (SEO, Cache, Sicherheit, Backup, Mehrsprachigkeit: Polylang, WPML grundsätzlich) | Claude automatisiert, was emulierbar ist; echte Geräte durch Menschen | Kompatibilitätsmatrix `docs/projekt/kompatibilitaet.md` aktualisiert |
 | **8-6 Nutzertests Runde 1–3** | 22 Szenarien mit 3–5 Vereinsmitgliedern ohne Technikkenntnisse je Runde; Unterlagen in `docs/tests/nutzertests/`. Runde 1 und 2 laut Freigabe 15 jetzt in Phase 8 | **du und Testpersonen** (Termine, Personen); Claude bereitet Testinstallation, Protokolle und Auswertungsvorlage vor und wertet die Protokolle aus | ausgefüllte Protokolle, Auswertung, Befunde im Backlog |
-| **8-7 Fehlerbehebung und Abschluss** | Befunde aus 8-1 bis 8-6 beheben; Backlog, Matrix, Testkatalog nachführen; Bericht Phase 8, Version 0.11.0 | Claude | Bericht, ZIPs, CI grün, Freigabe 20 |
+| **8-7 Fehlerbehebung und Abschluss** | Befunde aus 8-1 bis 8-6 beheben; Backlog, Matrix, Testkatalog nachführen; Bericht Phase 8, Version 0.11.0 | Claude | Bericht, ZIPs, CI grün, Freigabe 21 (die Nummer 20 wurde für die Entscheidungen zum Zwischenbericht vergeben) |
 
 ## 4. Reihenfolge und Zwischenstopps
 
 1. **8-0, 8-1, 8-2 und 8-3** laufen ohne Menschen. Danach folgt ein Zwischenbericht mit den Befunden aus Sicherheit und Performance.
 2. **8-4, 8-5 (Geräte) und 8-6** brauchen Menschen. Ich bereite alles vor und warte auf die Protokolle; Ergebnisse trage ich ehrlich ein.
 3. **8-7:** Fehlerbehebung, danach Abschlussbericht und Freigabe.
+
+**Stand 01.12.2026:** Die Fragen aus Paket 8-1 sind mit **Freigabe 21 (Teil)** entschieden (`ergaenzungen-freigaben.md`): LCP-Maßnahmen, `help_anchor` streichen, Migrationsprüfung zurückstellen, Design-Entwurf wie bisher, sieben Teilnachweise jetzt schließen, Demo-Hänger an echten Geräten prüfen. Die Freigabe 21 zum Abschluss (8-7) bleibt offen.
 
 ## 5. Grenzen und ehrliche Kennzeichnung
 
@@ -73,3 +75,12 @@
 3. **Lighthouse CI** in GitHub Actions einrichten (läuft in der eigenen CI, keine fremden Dienste)?
 4. **Nutzertests:** Wer organisiert Termine und Testpersonen, und gibt es schon einen Zeitraum?
 5. **Manuelle Prüfungen mit Screenreadern und echten Geräten:** Wer übernimmt sie (du, Vereinsmitglieder, externe Prüfperson)? Welche Geräte stehen zur Verfügung?
+
+**Antworten (Freigabe 19, 30.11.2026):**
+
+1. Plan freigegeben.
+2. Sicherheitsaudit nur durch Claude.
+3. Lighthouse CI in GitHub Actions einrichten.
+4. und 5. Der Auftraggeber organisiert Nutzertests und manuelle Prüfungen (Personen, Termine, Geräte); Claude bereitet die Unterlagen vor.
+
+Wortlaut in `docs/projekt/ergaenzungen-freigaben.md`, Abschnitt „Freigabe 19“.
